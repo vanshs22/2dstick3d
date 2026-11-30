@@ -3,8 +3,8 @@ import { drawStick, HAIR } from '../web/char.js';
 const T = [
   ['read book', { action: 'stand', hands: { L: 'hold:book', R: 'hold:book' } }, 1],
   ['read book', { action: 'stand', hands: { L: 'hold:book', R: 'hold:book' } }, -1],
-  ['write (pad in L)', { action: 'stand', hands: { L: 'hold:notepad', R: 'write:notepad' } }, 1],
-  ['write (pad in L)', { action: 'stand', hands: { L: 'hold:notepad', R: 'write:notepad' } }, -1],
+  ['write: pad own-L (pic-right)', { action: 'stand', hands: { L: 'hold:notepad', R: 'write:notepad' } }, 1],
+  ['write: pad own-L (pic-right)', { action: 'stand', hands: { L: 'hold:notepad', R: 'write:notepad' } }, -1],
   ['newspaper', { action: 'stand', hands: { L: 'hold:newspaper', R: 'hold:newspaper' } }, 1],
   ['carry box', { action: 'carry', hands: { L: 'hold:box', R: 'hold:box' } }, 1],
   ['tray', { action: 'stand', hands: { L: 'hold:tray', R: 'hold:tray' } }, -1],

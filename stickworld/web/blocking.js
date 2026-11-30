@@ -17,6 +17,8 @@
 //     } } }]
 // }
 import { ACTIONS, ITEMS, PROPS } from './char.js';
+// Hands are the character's OWN left/right. Cards face the viewer, so own-L shows on the picture's RIGHT.
+export const SIDE = { L: 'own left = picture-right', R: 'own right = picture-left' };
 export const TWO_HANDED = new Set(['box', 'book', 'shovel']);
 const NEEDS = { plant: ['sapling'], dig: ['shovel', 'spade'], hammer: ['hammer'], read: ['book', 'paper'], drink: ['cup'], carry: ['box', 'bag'] };
 const GROUND_WORK = new Set(['plant', 'dig', 'pickup']);
@@ -33,15 +35,15 @@ export function resolve(film, i) {
     // hands: every hand declared; held items exist, are assigned to this hand, two-handed items use both
     const hold = {};
     for (const h of ['L', 'R']) {
-      const role = c.hands[h]; if (!role) { err(`${name}: hand ${h} has no role`); continue; }
+      const role = c.hands[h]; if (!role) { err(`${name}: hand ${h} (${SIDE[h]}) has no role`); continue; }
       const [kind, arg] = role.split(':');
-      if (!['free', 'gesture', 'wave', 'point', 'work', 'hold', 'write', 'touch', 'rest'].includes(kind)) err(`${name}: hand ${h} role '${role}' unknown`);
+      if (!['free', 'gesture', 'wave', 'point', 'work', 'hold', 'write', 'touch', 'rest'].includes(kind)) err(`${name}: hand ${h} (${SIDE[h]}) role '${role}' unknown`);
       if (kind === 'hold') { const p = props[arg]; if (!p) err(`${name}: holds '${arg}' but the shot has no such prop`);
         else if (p.holder !== name) err(`${name}: holds '${arg}' but its holder is ${p.holder}`); hold[h] = arg; }
       if ((kind === 'hold' || kind === 'write') && !ITEMS[arg] && !PROPS[arg]) err(`${name}: '${arg}' is not in the item library (add it to ITEMS/PROPS in char.js with grips)`);
       if (kind === 'write') { const other = c.hands[h === 'L' ? 'R' : 'L'] || '', onSurface = (c.objects || []).some(o => o.item === arg && ['table', 'lap', 'ground'].includes(o.at));
         if (other !== `hold:${arg}` && !onSurface) err(`${name}: writes on '${arg}' but the other hand doesn't hold it and it isn't on a table/lap`); }
-      if (kind === 'touch' && !(arg in props) && !(arg in (shot.chars || {})) && arg !== 'ground') err(`${name}: hand ${h} touches unknown '${arg}'`);
+      if (kind === 'touch' && !(arg in props) && !(arg in (shot.chars || {})) && arg !== 'ground') err(`${name}: hand ${h} (${SIDE[h]}) touches unknown '${arg}'`);
     }
     for (const it of Object.values(hold)) if (TWO_HANDED.has(it) && !(hold.L === it && hold.R === it) && c.action !== 'dig' && c.action !== 'holdLow') err(`${name}: '${it}' is two-handed (or say why not)`);
     for (const [it, p] of Object.entries(props)) if (p.holder === name && !Object.values(hold).includes(it)) err(`${name}: is the holder of '${it}' but no hand holds it`);
@@ -81,7 +83,8 @@ export function resolve(film, i) {
     if (!ACTIONS[c.action]) spec.action = 'stand';   // unknown verbs are built from pose + roles + objects
     if (c.gaze === 'cam') spec.pose = Object.assign({}, spec.pose, { gaze: [0, 0] });
     if (c.says && spec.emotion === 'neutral') spec.emotion = 'talk';
-    cards.push({ name, spec, at: c.at, gaze: c.gaze, face, holdLR: hold });
+    cards.push({ name, spec, at: c.at, gaze: c.gaze, face, holdLR: hold,
+      summary: `${name}: L [${SIDE.L}] ${c.hands.L} | R [${SIDE.R}] ${c.hands.R} | gaze ${c.gaze} | ${c.action}/${c.emotion}` });
   }
   for (const [it, p] of Object.entries(props)) if (p.holder && !shot.chars?.[p.holder]) err(`prop '${it}' held by ${p.holder} who is not in the shot`);
   return { cards, issues, place };
@@ -90,6 +93,6 @@ export function resolve(film, i) {
 // CLI: node web/blocking.js film.json  -> prints every issue of every shot (exit 1 if any)
 if (typeof process !== 'undefined' && process.argv?.[1]?.endsWith('blocking.js')) {
   const fs = await import('node:fs'); const film = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
-  let n = 0; film.shots.forEach((_, i) => { for (const m of resolve(film, i).issues) { console.log(m); n++; } });
+  let n = 0; film.shots.forEach((sh, i) => { const r = resolve(film, i); console.log(`shot ${sh.id}`); for (const c of r.cards) console.log('  ' + c.summary); for (const m of r.issues) { console.log('  ISSUE ' + m); n++; } });
   console.log(n ? `${n} blocking issue(s)` : 'blocking OK'); process.exit(n ? 1 : 0);
 }

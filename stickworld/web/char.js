@@ -336,7 +336,7 @@ export function drawStick(spec = {}) {
     let { E, T, reached } = score(a) > score(b) ? a : b;
     if (!reached && handT[k].y >= F.sh[k].y + 20) issues.push(`hand ${k} short of ground target`);
     const u1 = sub(F.sh[k], E), u2 = sub(T, E), ang = Math.acos(clamp((u1.x * u2.x + u1.y * u2.y) / ((len(u1) * len(u2)) || 1), -1, 1));
-    if (ang < 0.6) issues.push(`${k ? 'L' : 'R'} arm folded into a zig-zag (elbow ${Math.round(ang * 57)}°): move the hand target away from the shoulder`);
+    if (ang < 0.6) issues.push(`${k ? 'L (picture-right)' : 'R (picture-left)'} arm folded into a zig-zag (elbow ${Math.round(ang * 57)}°): move the hand target away from the shoulder`);
     noodle(g, F.sh[k], E, T, B.limb); hand(g, T, sub(T, E), shape[k], B.limb); return T; };
   const back = f > 0 ? 0 : 1, front = 1 - back;
   // draw order: a passive hand behind the body; any active hand (gesture, wave, point, holding, raised) in front of it
@@ -382,12 +382,12 @@ export function drawStick(spec = {}) {
   // --- character-logic validator (geometry, verb-agnostic)
   for (const o of objs) {
     for (const [h, gname] of Object.entries(o.hands || {})) { const k = HI(h), d = len(sub(hands[k], handT[k]));
-      if (d > 12) issues.push(`${h} hand misses the ${gname} grip of ${o.item} by ${Math.round(d)} px`); }
+      if (d > 12) issues.push(`${h} hand (${h === 'L' ? 'picture-right' : 'picture-left'}) misses the ${gname} grip of ${o.item} by ${Math.round(d)} px`); }
     const supported = Object.keys(o.hands || {}).length || ['table', 'ground', 'lap'].includes(o.at) || Array.isArray(o.at);
     if (!supported) issues.push(`${o.item} floats: no hand holds it and nothing supports it`);
   }
   for (const k of [0, 1]) { const S = F.sh[k], T = hands[k], { E } = ik(S, handT[k], B.upper, B.fore, 1);
-    if (len(sub(T, head)) < B.rx * 0.85 && !['facepalm', 'think', 'drink'].includes(s.action)) issues.push(`hand ${k ? 'L' : 'R'} is inside the head`); }
+    if (len(sub(T, head)) < B.rx * 0.85 && !['facepalm', 'think', 'drink'].includes(s.action)) issues.push(`hand ${k ? 'L (picture-right)' : 'R (picture-left)'} is inside the head`); }
   const com = (hip.x + at(0, B.torso).x * 1.4 + head.x) / 3.4, fx0 = Math.min(...feet.map(p => p.x)) - 70, fx1 = Math.max(...feet.map(p => p.x)) + 70;
   if (!act.air && !act.lie && act.sit === undefined && !['run', 'fall', 'push', 'pull'].includes(s.action) && (com < fx0 || com > fx1)) issues.push('off balance: body weight is outside the feet');
   // --- head: wide ellipse, warm crescent, brushy outline heavier at the bottom

@@ -50,6 +50,8 @@ arms cannot reach standing. If it reports `hand target out of reach`, the target
 closer to the work, never stretch the arm.
 
 ## 2. Hands: the left/right convention and hand roles (the cause of most wrong-looking frames)
+- Hands in the film file are the character's OWN left/right (decision: keep anatomy). The checker prints the picture side
+  next to every hand (`L [own left = picture-right]`), so read that before judging a frame.
 - Cards face the camera. The character's **RIGHT hand is on screen-LEFT** and the LEFT hand is on screen-right, whichever
   way the head turns. Write every blocking sheet in the character's own L/R. Never write "the hand on the right of the screen".
 - Every hand has a ROLE in every shot, and the posture comes from the roles:
