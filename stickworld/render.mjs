@@ -1,0 +1,21 @@
+// node render.mjs <scene> <frames e.g. 0,30> [outdir]  -> out/<scene>_<f>.png (page screenshot incl. captions)
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module'; const { chromium } = createRequire(import.meta.url)('/opt/node-tools/node_modules/playwright/index.js');
+const [scene, framesArg = '0', outDir = 'out'] = process.argv.slice(2);
+const root = path.dirname(new URL(import.meta.url).pathname);
+const types = { '.js': 'text/javascript', '.html': 'text/html', '.png': 'image/png', '.jpg': 'image/jpeg', '.hdr': 'application/octet-stream', '.glb': 'model/gltf-binary', '.json': 'application/json' };
+const srv = http.createServer((q, r) => { const p = path.join(root, decodeURIComponent(q.url.split('?')[0]));
+  if (!p.startsWith(root) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { r.writeHead(404); return r.end(); }
+  r.writeHead(200, { 'content-type': types[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(r); }).listen(0);
+const port = srv.address().port;
+const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+const pg = await b.newPage({ viewport: { width: 720, height: 1280 } });
+pg.on('console', m => m.type() === 'error' && console.error('page:', m.text())); pg.on('pageerror', e => console.error('pageerror:', e.message));
+await pg.goto(`http://localhost:${port}/web/index.html?scene=${scene}&exp=${process.env.EXP||1.25}`);
+await pg.waitForFunction('window.ready === true', null, { timeout: 180000 });
+fs.mkdirSync(path.join(root, outDir), { recursive: true });
+for (const f of framesArg.split(',').map(Number)) {
+  const t = Date.now(); await pg.evaluate(f => window.renderFrame(f), f);
+  const out = path.join(root, outDir, `${scene}_${String(f).padStart(4, '0')}.png`);
+  await pg.screenshot({ path: out, fullPage: true }); console.log(out, Date.now() - t, 'ms');
+}
+await b.close(); srv.close();
