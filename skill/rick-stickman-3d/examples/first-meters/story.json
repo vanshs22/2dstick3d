@@ -1,0 +1,17 @@
+{
+ "length": 45,
+ "true": "Carl Magee, an Oklahoma City attorney and newspaperman, built the coin-controlled Park-O-Meter after the Chamber of Commerce traffic committee asked him to tame the downtown parking problem (police enforcement of time limits worked only 5-10 %); the first meters went in downtown in the summer of 1935 at five cents for one hour, about 150 of them (sources say 150-175). Sources: okhistory.org encyclopedia PA015, history.com 'World's first parking meter installed', spokesman.com 'the first parking meters'.",
+ "invented": "the two shopkeepers and their jokes, the angry driver, the policeman's ticket scene, the crowd and the closing-time button",
+ "types": {
+  "hook": "HOOK",
+  "setup": "SETUP",
+  "doubt": "DOUBT",
+  "joke": "DOUBT",
+  "bolt": "ESCALATE",
+  "nickel": "ESCALATE",
+  "ticket": "ESCALATE",
+  "angry": "TURN",
+  "reveal": "REVEAL",
+  "button": "BUTTON"
+ }
+}

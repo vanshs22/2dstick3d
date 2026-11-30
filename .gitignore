@@ -1,0 +1,4 @@
+refs/videos/**/*.mp4
+refs/videos/**/*.mov
+node_modules/
+*.pyc

@@ -1,0 +1,43 @@
+{
+ "summary": {
+  "name": "ig_09",
+  "frames": 1288,
+  "fps": 30.0,
+  "dur": 42.93,
+  "shots": 1,
+  "shot_median": 42.93,
+  "shot_max": 42.93,
+  "cuts_per_10s": 0.23,
+  "moving_frac": 0.58,
+  "push_frac": 0.35,
+  "pull_frac": 0.21,
+  "dissolves": 0,
+  "moves": {
+   "push+tiltD": 1
+  },
+  "lum": 50.5,
+  "sat": 174.1
+ },
+ "shots": [
+  {
+   "a": 0,
+   "b": 1288,
+   "t": 0.0,
+   "dur": 42.93,
+   "into": "start",
+   "move": "push+tiltD",
+   "zoom_total": 1.493,
+   "zoom_per_s": 0.035,
+   "pan_x": 0.042,
+   "pan_y": -0.85,
+   "roll_deg": 4.44,
+   "still_frac": 0.42,
+   "lum": 50.5,
+   "sat": 174.1,
+   "warm": -23.8,
+   "dof": 0.52,
+   "words": "These / 3D / cartoon / shorts / got / this / channel / 169 / ,000 / subscribers. / One / of / them / hit / 9 / million / views. / And / you / can / make / style",
+   "zoom_decel": 0.29
+  }
+ ]
+}

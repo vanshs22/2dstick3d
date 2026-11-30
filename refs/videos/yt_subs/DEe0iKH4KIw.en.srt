@@ -1,0 +1,330 @@
+1
+00:00:00,100 --> 00:00:01,226
+
+Check out these two instant lottery tickets
+
+2
+00:00:01,226 --> 00:00:01,259
+Check out these two instant lottery tickets
+ 
+
+3
+00:00:01,259 --> 00:00:03,170
+Check out these two instant lottery tickets
+.  One is a winner and the other is
+
+4
+00:00:03,170 --> 00:00:03,228
+.  One is a winner and the other is
+ 
+
+5
+00:00:03,228 --> 00:00:05,069
+.  One is a winner and the other is
+useless.  Even so, there is a way to
+
+6
+00:00:05,069 --> 00:00:05,116
+useless.  Even so, there is a way to
+ 
+
+7
+00:00:05,116 --> 00:00:06,674
+useless.  Even so, there is a way to
+find out without scraping any of them.  It all
+
+8
+00:00:06,674 --> 00:00:06,721
+find out without scraping any of them.  It all
+ 
+
+9
+00:00:06,721 --> 00:00:08,549
+find out without scraping any of them.  It all
+started when a guy got fired and
+
+10
+00:00:08,549 --> 00:00:08,596
+started when a guy got fired and
+ 
+
+11
+00:00:08,596 --> 00:00:10,423
+started when a guy got fired and
+spent five dollars on two tickets on his
+
+12
+00:00:10,423 --> 00:00:10,470
+spent five dollars on two tickets on his
+ 
+
+13
+00:00:10,470 --> 00:00:12,531
+spent five dollars on two tickets on his
+way home.  He scratches one and gets his
+
+14
+00:00:12,531 --> 00:00:12,583
+way home.  He scratches one and gets his
+ 
+
+15
+00:00:12,583 --> 00:00:14,252
+way home.  He scratches one and gets his
+five dollars back, but instead of
+
+16
+00:00:14,252 --> 00:00:14,304
+five dollars back, but instead of
+ 
+
+17
+00:00:14,304 --> 00:00:16,025
+five dollars back, but instead of
+celebrating like a normal person,
+
+18
+00:00:16,025 --> 00:00:16,077
+celebrating like a normal person,
+ 
+
+19
+00:00:16,077 --> 00:00:17,917
+celebrating like a normal person,
+he starts to get suspicious.  If the lottery
+
+20
+00:00:17,917 --> 00:00:17,966
+he starts to get suspicious.  If the lottery
+ 
+
+21
+00:00:17,966 --> 00:00:19,788
+he starts to get suspicious.  If the lottery
+decides exactly how many winners
+
+22
+00:00:19,788 --> 00:00:19,837
+decides exactly how many winners
+ 
+
+23
+00:00:19,837 --> 00:00:21,658
+decides exactly how many winners
+are printed, how does the machine know
+
+24
+00:00:21,658 --> 00:00:21,708
+are printed, how does the machine know
+ 
+
+25
+00:00:21,708 --> 00:00:23,229
+are printed, how does the machine know
+who they are?  So he does what
+
+26
+00:00:23,229 --> 00:00:23,270
+who they are?  So he does what
+ 
+
+27
+00:00:23,270 --> 00:00:24,956
+who they are?  So he does what
+any sane person would do.  He spends
+
+28
+00:00:24,956 --> 00:00:25,008
+any sane person would do.  He spends
+ 
+
+29
+00:00:25,008 --> 00:00:26,917
+any sane person would do.  He spends
+his entire severance check on a
+
+30
+00:00:26,917 --> 00:00:26,968
+his entire severance check on a
+ 
+
+31
+00:00:26,968 --> 00:00:28,877
+his entire severance check on a
+huge pile, spreads them out on
+
+32
+00:00:28,877 --> 00:00:28,929
+huge pile, spreads them out on
+ 
+
+33
+00:00:28,929 --> 00:00:30,837
+huge pile, spreads them out on
+his apartment floor, and stares until
+
+34
+00:00:30,837 --> 00:00:30,889
+his apartment floor, and stares until
+ 
+
+35
+00:00:30,889 --> 00:00:32,636
+his apartment floor, and stares until
+something stands out.  Each card has
+
+36
+00:00:32,636 --> 00:00:32,690
+something stands out.  Each card has
+ 
+
+37
+00:00:32,690 --> 00:00:34,533
+something stands out.  Each card has
+small grids of numbers
+
+38
+00:00:34,533 --> 00:00:34,588
+small grids of numbers
+ 
+
+39
+00:00:34,588 --> 00:00:36,268
+small grids of numbers
+printed on the front;  Most
+
+40
+00:00:36,268 --> 00:00:36,323
+printed on the front;  Most
+ 
+
+41
+00:00:36,323 --> 00:00:38,437
+printed on the front;  Most
+appear two or three times, but some
+
+42
+00:00:38,437 --> 00:00:38,492
+appear two or three times, but some
+ 
+
+43
+00:00:38,492 --> 00:00:40,175
+appear two or three times, but some
+only once.  And whenever three of those
+
+44
+00:00:40,175 --> 00:00:40,217
+only once.  And whenever three of those
+ 
+
+45
+00:00:40,217 --> 00:00:41,650
+only once.  And whenever three of those
+unique numbers line up, it's a
+
+46
+00:00:41,650 --> 00:00:41,692
+unique numbers line up, it's a
+ 
+
+47
+00:00:41,692 --> 00:00:43,335
+unique numbers line up, it's a
+winner, which means this guy has just
+
+48
+00:00:43,335 --> 00:00:43,377
+winner, which means this guy has just
+ 
+
+49
+00:00:43,377 --> 00:00:45,134
+winner, which means this guy has just
+cracked the lottery.  I could
+
+50
+00:00:45,134 --> 00:00:45,184
+cracked the lottery.  I could
+ 
+
+51
+00:00:45,184 --> 00:00:47,039
+cracked the lottery.  I could
+go into every gas station in the state and
+
+52
+00:00:47,039 --> 00:00:47,089
+go into every gas station in the state and
+ 
+
+53
+00:00:47,089 --> 00:00:48,852
+go into every gas station in the state and
+empty them all.  So what does
+
+54
+00:00:48,852 --> 00:00:48,893
+empty them all.  So what does
+ 
+
+55
+00:00:48,893 --> 00:00:51,044
+empty them all.  So what does
+he do?  Call the lottery.  "Sir, that
+
+56
+00:00:51,044 --> 00:00:51,097
+he do?  Call the lottery.  "Sir, that
+ 
+
+57
+00:00:51,097 --> 00:00:53,292
+he do?  Call the lottery.  "Sir, that
+'s impossible."  Well, then he goes into
+
+58
+00:00:53,292 --> 00:00:53,351
+'s impossible."  Well, then he goes into
+ 
+
+59
+00:00:53,351 --> 00:00:55,228
+'s impossible."  Well, then he goes into
+his office with a box full of
+
+60
+00:00:55,228 --> 00:00:55,287
+his office with a box full of
+ 
+
+61
+00:00:55,287 --> 00:00:57,399
+his office with a box full of
+unscratched cards, sorted into
+
+62
+00:00:57,399 --> 00:00:57,457
+unscratched cards, sorted into
+ 
+
+63
+00:00:57,457 --> 00:00:59,745
+unscratched cards, sorted into
+winners and losers, and he gets 90
+
+64
+00:00:59,745 --> 00:01:01,520
+winners and losers, and he gets 90
+% of them right.  By the end of the week, the game had
+
+65
+00:01:01,520 --> 00:01:01,562
+% of them right.  By the end of the week, the game had
+ 
+
+66
+00:01:01,562 --> 00:01:04,000
+% of them right.  By the end of the week, the game had
+disappeared from all stores.
+

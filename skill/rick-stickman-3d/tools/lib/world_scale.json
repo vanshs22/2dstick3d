@@ -1,0 +1,9 @@
+{
+ "_why": "Real-world sizes in metres. The scaffold fails a scenery prop outside its range (a 2 m tree or a 9 m car reads as a toy). Kit people are about 1.5 m, cars 4.3 x 1.8 x 1.5.",
+ "tree": {"height": [5, 12], "trunk": [0.25, 0.7], "z": [[7.9, 8.6], [18.6, 21.5]], "spacing": [6, 14]},
+ "bench": {"length": [1.4, 2.0], "z": [[6.2, 8.3], [18.4, 21.5]]},
+ "tlight": {"height": [3.2, 4.6], "z": [[8.2, 8.7], [17.6, 18.4]]},
+ "car": {"length": [4.0, 4.6], "width": [1.7, 1.95], "z": [[9.6, 11.8], [14.3, 17.0]]},
+ "person": {"height": [1.4, 1.8], "z": [[4.5, 8.2], [17.5, 21.5]]},
+ "hill": {"height": [8, 40], "z": [[-120, -60], [60, 140]]}
+}

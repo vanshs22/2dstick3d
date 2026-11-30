@@ -1,0 +1,10 @@
+[hook] A newspaper editor bolts about one hundred fifty coin boxes onto the sidewalks of Oklahoma City.
+[setup] He is up against every driver who parks all day, and the prize is one open space.
+[doubt] A shopkeeper laughs at the first meter and shouts, "Nobody pays a nickel just to park!"
+[joke] A second shopkeeper jokes that the iron box eats coins and never feeds anyone.
+[bolt] The editor says nothing and bolts the next one to the curb.
+[nickel] Then a driver drops in a single nickel, and the dial swings to show one full hour.
+[ticket] Meanwhile a policeman walks the block, and a car parked all morning gets a ticket.
+[angry] But by noon an angry driver kicks a post and shouts that the box is a robber.
+[reveal] You see, paying by the hour makes drivers leave, so one space serves many shoppers a day. The shops fill up.
+[button] At closing time the shopkeeper who laughed drops a nickel into his own meter and smiles.

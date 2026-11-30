@@ -1,0 +1,12 @@
+{
+ "_why": "Verb -> what must be on screen. The lint fails a beat whose line says the verb but whose cast has no matching act / hold, so 'wrote' can never be staged as an empty hand.",
+ "fed|feed|feeds|feeding": {"need": ["hold:coins"], "show": "hand at the slot"},
+ "kicked|kick|kicks": {"need": ["act:bounce", "act:kick"], "show": "foot at the target"},
+ "wrote|write|writes|writing|drawing|drew|sketches|sketched": {"need": ["hold:pen"], "show": "pen hand on the pad, pad in the other hand"},
+ "begged|begs|beg|begging": {"need": ["act:talk", "act:slump", "hold:coins"], "show": "offering hand"},
+ "shrugged|shrug|shrugs": {"need": ["act:shrug"], "show": "shoulders and palms"},
+ "pointed|points|point": {"need": ["act:point"], "show": "arm toward the target"},
+ "waved|wave|waves": {"need": ["act:wave"], "show": "raised hand"},
+ "cheered|cheer|cheers": {"need": ["act:cheer"], "show": "both arms up"},
+ "paid|pays|pay": {"need": ["hold:coins"], "show": "coins leaving the hand"}
+}

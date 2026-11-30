@@ -1,0 +1,2106 @@
+{
+ "id": "fm",
+ "tod": "day",
+ "todAt": [
+  {
+   "beat": "button",
+   "tod": "golden"
+  }
+ ],
+ "clock": [
+  9,
+  17
+ ],
+ "props": {
+  "crate": [
+   [
+    7.2,
+    1.0,
+    7.7
+   ],
+   0.5
+  ],
+  "gap": [
+   [
+    4,
+    0.5,
+    10.2
+   ],
+   0.9
+  ],
+  "meterA": [
+   [
+    4.0,
+    1.2,
+    8.6
+   ],
+   0.45
+  ],
+  "pad": [
+   [
+    0,
+    0.8,
+    8
+   ],
+   0.3
+  ],
+  "meter2": [
+   [
+    -2.0,
+    1.2,
+    8.6
+   ],
+   0.45
+  ]
+ },
+ "atmos": {
+  "c": [
+   2,
+   1.8,
+   7
+  ],
+  "r": [
+   10,
+   4,
+   9
+  ],
+  "shafts": [
+   {
+    "p": [
+     -1.5,
+     4.5,
+     12.6
+    ],
+    "rz": -0.45,
+    "w": 1.8,
+    "h": 10,
+    "o": 0.12
+   }
+  ]
+ },
+ "padKind": "ticket",
+ "padTitle": "TICKET",
+ "scenery": [
+  {
+   "kind": "tree",
+   "p": [
+    -11,
+    8.45
+   ],
+   "h": 6.5
+  },
+  {
+   "kind": "tree",
+   "p": [
+    13,
+    8.45
+   ],
+   "h": 7.2
+  },
+  {
+   "kind": "tree",
+   "p": [
+    -24,
+    19.4
+   ],
+   "h": 8
+  },
+  {
+   "kind": "tree",
+   "p": [
+    -12,
+    19.4
+   ],
+   "h": 9
+  },
+  {
+   "kind": "tree",
+   "p": [
+    0,
+    19.4
+   ],
+   "h": 7.5
+  },
+  {
+   "kind": "tree",
+   "p": [
+    12,
+    19.4
+   ],
+   "h": 8.5
+  },
+  {
+   "kind": "tree",
+   "p": [
+    24,
+    19.4
+   ],
+   "h": 7
+  },
+  {
+   "kind": "bench",
+   "p": [
+    4,
+    19.1
+   ],
+   "ry": 3.1416
+  },
+  {
+   "kind": "tlight",
+   "p": [
+    -21,
+    8.45
+   ],
+   "ry": 0
+  },
+  {
+   "kind": "tlight",
+   "p": [
+    22,
+    18.1
+   ],
+   "ry": 3.1416
+  }
+ ],
+ "extras": [
+  {
+   "who": "man",
+   "route": [
+    [
+     -26,
+     20.9
+    ],
+    [
+     26,
+     20.9
+    ]
+   ],
+   "pace": 1.1
+  },
+  {
+   "who": "preacher",
+   "route": [
+    [
+     22,
+     21.3
+    ],
+    [
+     -22,
+     21.3
+    ]
+   ],
+   "pace": 0.9
+  }
+ ],
+ "sound": {
+  "musicStop": {
+   "beat": "reveal",
+   "at": "You"
+  },
+  "sfx": [
+   {
+    "beat": "hook",
+    "at": "bolts",
+    "kind": "thunk"
+   },
+   {
+    "beat": "doubt",
+    "at": "laughs",
+    "kind": "whoosh"
+   },
+   {
+    "beat": "bolt",
+    "at": "bolts",
+    "kind": "thunk"
+   },
+   {
+    "beat": "nickel",
+    "at": "single",
+    "kind": "coin"
+   },
+   {
+    "beat": "nickel",
+    "at": "dial",
+    "kind": "ting"
+   },
+   {
+    "beat": "nickel",
+    "at": "start",
+    "kind": "car"
+   },
+   {
+    "beat": "ticket",
+    "at": "policeman",
+    "kind": "scribble"
+   },
+   {
+    "beat": "ticket",
+    "at": "block",
+    "kind": "scribble"
+   },
+   {
+    "beat": "ticket",
+    "at": "ticket",
+    "kind": "whoosh"
+   },
+   {
+    "beat": "angry",
+    "at": "kicks",
+    "kind": "thunk"
+   },
+   {
+    "beat": "reveal",
+    "at": "You",
+    "kind": "sting"
+   },
+   {
+    "beat": "reveal",
+    "at": "leave",
+    "kind": "car"
+   },
+   {
+    "beat": "button",
+    "at": "drops",
+    "kind": "coin"
+   },
+   {
+    "beat": "button",
+    "at": "smiles",
+    "kind": "ting"
+   }
+  ]
+ },
+ "beats": {
+  "hook": {
+   "why": "hook: the editor bolts a meter onto the curb, the crate says 150",
+   "cars": [
+    {
+     "p": [
+      -14,
+      0,
+      10.7
+     ],
+     "ry": 3.1416,
+     "col": "#5b8a4a"
+    },
+    {
+     "p": [
+      -8,
+      0,
+      10.7
+     ],
+     "ry": 3.1416,
+     "col": "#2f5f9a"
+    },
+    {
+     "p": [
+      -2,
+      0,
+      10.7
+     ],
+     "ry": 3.1416,
+     "col": "#a8443a"
+    },
+    {
+     "p": [
+      10,
+      0,
+      10.7
+     ],
+     "ry": 3.1416,
+     "col": "#d4a43a"
+    }
+   ],
+   "meters": [
+    {
+     "p": [
+      -14,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    },
+    {
+     "p": [
+      -8,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    },
+    {
+     "p": [
+      -2,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    },
+    {
+     "p": [
+      4,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    },
+    {
+     "p": [
+      10,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    }
+   ],
+   "things": {
+    "placards": [
+     {
+      "p": [
+       7.2,
+       1.0,
+       7.7
+      ],
+      "text": "150 METERS",
+      "tilt": 0
+     }
+    ]
+   },
+   "cast": [
+    {
+     "who": "magee",
+     "at": [
+      4.3,
+      8.15
+     ],
+     "acts": [
+      [
+       0,
+       "idle",
+       "proud"
+      ],
+      [
+       60,
+       "idle",
+       "proud"
+      ]
+     ]
+    }
+   ],
+   "camera": [
+    {
+     "at": "start",
+     "sub": "magee",
+     "size": "WS",
+     "az": 182,
+     "el": 5,
+     "fov": 64,
+     "why": "establish"
+    },
+    {
+     "at": "bolts",
+     "sub": "magee",
+     "size": "FS",
+     "az": 188,
+     "el": 3,
+     "fov": 42,
+     "why": "hook"
+    },
+    {
+     "at": "hundred",
+     "sub": "prop:crate",
+     "size": "CU",
+     "az": 182,
+     "el": 3,
+     "fov": 40,
+     "why": "reveal"
+    },
+    {
+     "at": "sidewalks",
+     "sub": "car:1",
+     "size": "MS",
+     "az": 180,
+     "el": 14,
+     "fov": 100,
+     "why": "establish"
+    }
+   ],
+   "motions": [
+    {
+     "who": "magee",
+     "name": "crank",
+     "t0": 0.5,
+     "dur": 4.2,
+     "params": {
+      "bolt": [
+       4.0,
+       0.45,
+       8.5
+      ],
+      "side": "R",
+      "turns": 4
+     }
+    }
+   ]
+  },
+  "setup": {
+   "why": "setup: all-day cars, one open space, a driver circling",
+   "cars": [
+    {
+     "p": [
+      -14,
+      0,
+      10.7
+     ],
+     "ry": 3.1416,
+     "col": "#5b8a4a"
+    },
+    {
+     "p": [
+      -8,
+      0,
+      10.7
+     ],
+     "ry": 3.1416,
+     "col": "#2f5f9a"
+    },
+    {
+     "p": [
+      -2,
+      0,
+      10.7
+     ],
+     "ry": 3.1416,
+     "col": "#a8443a"
+    },
+    {
+     "p": [
+      10,
+      0,
+      10.7
+     ],
+     "ry": 3.1416,
+     "col": "#d4a43a"
+    },
+    {
+     "p": [
+      0,
+      0,
+      13.6
+     ],
+     "ry": 0,
+     "col": "#c0392b",
+     "drive": {
+      "from": [
+       -26,
+       13.6
+      ],
+      "to": [
+       22,
+       13.6
+      ],
+      "t0": 0,
+      "t1": 0.85
+     },
+     "dyn": true
+    }
+   ],
+   "meters": [
+    {
+     "p": [
+      -14,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    },
+    {
+     "p": [
+      -8,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    },
+    {
+     "p": [
+      -2,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    },
+    {
+     "p": [
+      4,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    },
+    {
+     "p": [
+      10,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    }
+   ],
+   "things": {
+    "placards": [
+     {
+      "p": [
+       7.2,
+       1.0,
+       7.7
+      ],
+      "text": "150 METERS",
+      "tilt": 0
+     }
+    ]
+   },
+   "cast": [
+    {
+     "who": "magee",
+     "at": [
+      6.6,
+      8.15
+     ],
+     "acts": [
+      [
+       0,
+       "cross",
+       "smug"
+      ]
+     ]
+    }
+   ],
+   "camera": [
+    {
+     "at": "start",
+     "sub": "car:1",
+     "size": "WS",
+     "az": 12,
+     "el": 18,
+     "fov": 74,
+     "why": "establish"
+    },
+    {
+     "at": "prize",
+     "sub": "prop:gap",
+     "size": "MCU",
+     "az": 180,
+     "el": 5,
+     "fov": 44,
+     "why": "reveal"
+    }
+   ],
+   "motions": []
+  },
+  "doubt": {
+   "why": "doubt: a shopkeeper laughs at the first meter",
+   "cars": [
+    {
+     "p": [
+      -14,
+      0,
+      10.7
+     ],
+     "ry": 3.1416,
+     "col": "#5b8a4a"
+    },
+    {
+     "p": [
+      -8,
+      0,
+      10.7
+     ],
+     "ry": 3.1416,
+     "col": "#2f5f9a"
+    },
+    {
+     "p": [
+      -2,
+      0,
+      10.7
+     ],
+     "ry": 3.1416,
+     "col": "#a8443a"
+    },
+    {
+     "p": [
+      10,
+      0,
+      10.7
+     ],
+     "ry": 3.1416,
+     "col": "#d4a43a"
+    }
+   ],
+   "meters": [
+    {
+     "p": [
+      -14,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    },
+    {
+     "p": [
+      -8,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    },
+    {
+     "p": [
+      -2,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    },
+    {
+     "p": [
+      4,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    },
+    {
+     "p": [
+      10,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    }
+   ],
+   "things": {
+    "placards": [
+     {
+      "p": [
+       7.2,
+       1.0,
+       7.7
+      ],
+      "text": "150 METERS",
+      "tilt": 0
+     }
+    ]
+   },
+   "cast": [
+    {
+     "who": "goldman",
+     "at": [
+      4.95,
+      8.15
+     ],
+     "acts": [
+      [
+       0,
+       "idle",
+       "smug"
+      ],
+      [
+       35,
+       "bounce",
+       "happy"
+      ],
+      [
+       80,
+       "talk",
+       "happy"
+      ]
+     ],
+     "gaze": [
+      4.0,
+      1.1,
+      8.4
+     ]
+    },
+    {
+     "who": "magee",
+     "at": [
+      3.2,
+      8.15
+     ],
+     "acts": [
+      [
+       0,
+       "cross",
+       "neutral"
+      ]
+     ]
+    }
+   ],
+   "camera": [
+    {
+     "at": "start",
+     "sub": "goldman",
+     "size": "WS",
+     "az": 12,
+     "el": 22,
+     "fov": 46,
+     "why": "establish"
+    },
+    {
+     "at": "first",
+     "sub": "goldman",
+     "size": "MS",
+     "az": 184,
+     "el": 4,
+     "fov": 58,
+     "why": "establish"
+    },
+    {
+     "at": "nickel",
+     "sub": "prop:meterA",
+     "size": "CU",
+     "az": 176,
+     "el": 3,
+     "fov": 38,
+     "why": "reveal"
+    }
+   ],
+   "motions": []
+  },
+  "joke": {
+   "why": "joke: a second shopkeeper mocks the iron box",
+   "cars": [
+    {
+     "p": [
+      -14,
+      0,
+      10.7
+     ],
+     "ry": 3.1416,
+     "col": "#5b8a4a"
+    },
+    {
+     "p": [
+      -8,
+      0,
+      10.7
+     ],
+     "ry": 3.1416,
+     "col": "#2f5f9a"
+    },
+    {
+     "p": [
+      -2,
+      0,
+      10.7
+     ],
+     "ry": 3.1416,
+     "col": "#a8443a"
+    },
+    {
+     "p": [
+      10,
+      0,
+      10.7
+     ],
+     "ry": 3.1416,
+     "col": "#d4a43a"
+    }
+   ],
+   "meters": [
+    {
+     "p": [
+      -14,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    },
+    {
+     "p": [
+      -8,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    },
+    {
+     "p": [
+      -2,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    },
+    {
+     "p": [
+      4,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    },
+    {
+     "p": [
+      10,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    }
+   ],
+   "things": {
+    "placards": [
+     {
+      "p": [
+       7.2,
+       1.0,
+       7.7
+      ],
+      "text": "150 METERS",
+      "tilt": 0
+     }
+    ]
+   },
+   "cast": [
+    {
+     "who": "shopper",
+     "at": [
+      3.1,
+      8.15
+     ],
+     "acts": [
+      [
+       0,
+       "idle",
+       "smirk"
+      ],
+      [
+       30,
+       "point",
+       "smug"
+      ],
+      [
+       90,
+       "shrug",
+       "smug"
+      ]
+     ],
+     "gaze": [
+      4.0,
+      1.1,
+      8.4
+     ]
+    },
+    {
+     "who": "goldman",
+     "at": [
+      5.0,
+      8.15
+     ],
+     "acts": [
+      [
+       0,
+       "bounce",
+       "happy"
+      ]
+     ]
+    }
+   ],
+   "camera": [
+    {
+     "at": "start",
+     "sub": "shopper",
+     "size": "WS",
+     "az": 12,
+     "el": 22,
+     "fov": 46,
+     "why": "establish"
+    },
+    {
+     "at": "jokes",
+     "sub": "shopper",
+     "size": "MS",
+     "az": 176,
+     "el": 4,
+     "fov": 42,
+     "why": "emphasis"
+    },
+    {
+     "at": "eats",
+     "sub": "prop:meterA",
+     "size": "CU",
+     "az": 184,
+     "el": 3,
+     "fov": 38,
+     "why": "reveal"
+    }
+   ],
+   "motions": []
+  },
+  "bolt": {
+   "why": "bolt: the editor says nothing and bolts the next one",
+   "cars": [
+    {
+     "p": [
+      -14,
+      0,
+      10.7
+     ],
+     "ry": 3.1416,
+     "col": "#5b8a4a"
+    },
+    {
+     "p": [
+      -8,
+      0,
+      10.7
+     ],
+     "ry": 3.1416,
+     "col": "#2f5f9a"
+    },
+    {
+     "p": [
+      -2,
+      0,
+      10.7
+     ],
+     "ry": 3.1416,
+     "col": "#a8443a"
+    },
+    {
+     "p": [
+      10,
+      0,
+      10.7
+     ],
+     "ry": 3.1416,
+     "col": "#d4a43a"
+    }
+   ],
+   "meters": [
+    {
+     "p": [
+      -14,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    },
+    {
+     "p": [
+      -8,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    },
+    {
+     "p": [
+      -2,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    },
+    {
+     "p": [
+      4,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    },
+    {
+     "p": [
+      10,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    }
+   ],
+   "things": {
+    "placards": [
+     {
+      "p": [
+       7.2,
+       1.0,
+       7.7
+      ],
+      "text": "150 METERS",
+      "tilt": 0
+     }
+    ]
+   },
+   "cast": [
+    {
+     "who": "magee",
+     "at": [
+      -1.7,
+      8.15
+     ],
+     "acts": [
+      [
+       0,
+       "idle",
+       "neutral"
+      ]
+     ]
+    }
+   ],
+   "camera": [
+    {
+     "at": "start",
+     "sub": "magee",
+     "size": "WS",
+     "az": 182,
+     "el": 5,
+     "fov": 64,
+     "why": "establish"
+    },
+    {
+     "at": "bolts",
+     "sub": "prop:meter2",
+     "size": "CU",
+     "az": 205,
+     "el": 3,
+     "fov": 38,
+     "why": "reveal"
+    }
+   ],
+   "motions": [
+    {
+     "who": "magee",
+     "name": "crank",
+     "t0": 0.2,
+     "dur": 2.8,
+     "params": {
+      "bolt": [
+       -2.0,
+       0.45,
+       8.5
+      ],
+      "side": "R",
+      "turns": 3
+     }
+    }
+   ]
+  },
+  "nickel": {
+   "why": "nickel: a driver parks in the open space, drops one nickel, the dial swings",
+   "cars": [
+    {
+     "p": [
+      -14,
+      0,
+      10.7
+     ],
+     "ry": 3.1416,
+     "col": "#5b8a4a"
+    },
+    {
+     "p": [
+      -8,
+      0,
+      10.7
+     ],
+     "ry": 3.1416,
+     "col": "#2f5f9a"
+    },
+    {
+     "p": [
+      -2,
+      0,
+      10.7
+     ],
+     "ry": 3.1416,
+     "col": "#a8443a"
+    },
+    {
+     "p": [
+      10,
+      0,
+      10.7
+     ],
+     "ry": 3.1416,
+     "col": "#d4a43a"
+    },
+    {
+     "p": [
+      4,
+      0,
+      10.7
+     ],
+     "ry": 3.1416,
+     "col": "#b8352b",
+     "drive": {
+      "path": [
+       [
+        -22,
+        13.6
+       ],
+       [
+        2.8,
+        13.6
+       ],
+       [
+        4,
+        10.7
+       ]
+      ],
+      "t0": 0,
+      "t1": 0.4
+     },
+     "dyn": true
+    }
+   ],
+   "meters": [
+    {
+     "p": [
+      -14,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    },
+    {
+     "p": [
+      -8,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    },
+    {
+     "p": [
+      -2,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    },
+    {
+     "p": [
+      4,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    },
+    {
+     "p": [
+      10,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    }
+   ],
+   "things": {
+    "placards": [
+     {
+      "p": [
+       7.2,
+       1.0,
+       7.7
+      ],
+      "text": "150 METERS",
+      "tilt": 0
+     }
+    ]
+   },
+   "cast": [
+    {
+     "who": "youngman",
+     "route": [
+      [
+       4.35,
+       9.0
+      ],
+      [
+       4.35,
+       8.2
+      ]
+     ],
+     "pace": 1.7,
+     "after": [
+      "idle",
+      "happy"
+     ],
+     "start": 50
+    }
+   ],
+   "camera": [
+    {
+     "at": "start",
+     "sub": "car:3",
+     "size": "WS",
+     "az": 12,
+     "el": 18,
+     "fov": 74,
+     "why": "establish"
+    },
+    {
+     "at": "single",
+     "sub": "youngman",
+     "size": "MS",
+     "az": 172,
+     "el": 4,
+     "fov": 58,
+     "why": "establish"
+    },
+    {
+     "at": "dial",
+     "sub": "prop:meterA",
+     "size": "CU",
+     "az": 184,
+     "el": 3,
+     "fov": 38,
+     "why": "reveal"
+    }
+   ],
+   "motions": [
+    {
+     "who": "youngman",
+     "name": "coinInsert",
+     "t0": 1.9,
+     "dur": 1.8,
+     "meter": 3,
+     "params": {
+      "slot": [
+       4.0,
+       1.1,
+       8.5
+      ],
+      "side": "R"
+     }
+    }
+   ]
+  },
+  "ticket": {
+   "why": "ticket: the policeman writes, tears and tucks the ticket on the car parked all morning",
+   "cars": [
+    {
+     "p": [
+      -14,
+      0,
+      10.7
+     ],
+     "ry": 3.1416,
+     "col": "#5b8a4a"
+    },
+    {
+     "p": [
+      -8,
+      0,
+      10.7
+     ],
+     "ry": 3.1416,
+     "col": "#2f5f9a"
+    },
+    {
+     "p": [
+      -2,
+      0,
+      10.7
+     ],
+     "ry": 3.1416,
+     "col": "#a8443a"
+    },
+    {
+     "p": [
+      10,
+      0,
+      10.7
+     ],
+     "ry": 3.1416,
+     "col": "#d4a43a"
+    },
+    {
+     "p": [
+      4,
+      0,
+      10.7
+     ],
+     "ry": 3.1416,
+     "col": "#b8352b",
+     "dyn": true
+    }
+   ],
+   "meters": [
+    {
+     "p": [
+      -14,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    },
+    {
+     "p": [
+      -8,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    },
+    {
+     "p": [
+      -2,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    },
+    {
+     "p": [
+      4,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    },
+    {
+     "p": [
+      10,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    }
+   ],
+   "things": {
+    "placards": [
+     {
+      "p": [
+       7.2,
+       1.0,
+       7.7
+      ],
+      "text": "150 METERS",
+      "tilt": 0
+     }
+    ]
+   },
+   "cast": [
+    {
+     "who": "cop",
+     "route": [
+      [
+       -5.2,
+       8.15
+      ],
+      [
+       -2.6,
+       9.3
+      ]
+     ],
+     "pace": 1.9,
+     "after": [
+      "idle",
+      "neutral"
+     ]
+    }
+   ],
+   "camera": [
+    {
+     "at": "start",
+     "sub": "cop",
+     "size": "WS",
+     "az": 182,
+     "el": 5,
+     "fov": 64,
+     "why": "follow"
+    },
+    {
+     "at": "walks",
+     "sub": "cop",
+     "size": "MS",
+     "az": 180,
+     "el": 4,
+     "fov": 42,
+     "why": "follow"
+    }
+   ],
+   "motions": [
+    {
+     "who": "cop",
+     "name": "writeTicket",
+     "t0": 0.7,
+     "dur": 1.0,
+     "params": {}
+    },
+    {
+     "who": "cop",
+     "name": "tearPlace",
+     "t0": 1.7,
+     "dur": 2.7,
+     "params": {
+      "place": [
+       -2.9,
+       1.0,
+       9.72
+      ],
+      "carryEnd": 1.6,
+      "side": "R"
+     }
+    }
+   ]
+  },
+  "angry": {
+   "why": "angry: a driver kicks a post and shouts that the box is a robber",
+   "cars": [
+    {
+     "p": [
+      -14,
+      0,
+      10.7
+     ],
+     "ry": 3.1416,
+     "col": "#5b8a4a"
+    },
+    {
+     "p": [
+      -8,
+      0,
+      10.7
+     ],
+     "ry": 3.1416,
+     "col": "#2f5f9a"
+    },
+    {
+     "p": [
+      -2,
+      0,
+      10.7
+     ],
+     "ry": 3.1416,
+     "col": "#a8443a"
+    },
+    {
+     "p": [
+      10,
+      0,
+      10.7
+     ],
+     "ry": 3.1416,
+     "col": "#d4a43a"
+    },
+    {
+     "p": [
+      4,
+      0,
+      10.7
+     ],
+     "ry": 3.1416,
+     "col": "#b8352b",
+     "dyn": true
+    }
+   ],
+   "meters": [
+    {
+     "p": [
+      -14,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    },
+    {
+     "p": [
+      -8,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    },
+    {
+     "p": [
+      -2,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    },
+    {
+     "p": [
+      4,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    },
+    {
+     "p": [
+      10,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    }
+   ],
+   "things": {
+    "placards": [
+     {
+      "p": [
+       7.2,
+       1.0,
+       7.7
+      ],
+      "text": "150 METERS",
+      "tilt": 0
+     }
+    ],
+    "ticket": {
+     "p": [
+      -2.9,
+      1.0,
+      9.72
+     ],
+     "s": 4
+    }
+   },
+   "cast": [
+    {
+     "who": "rancher",
+     "at": [
+      -1.55,
+      8.15
+     ],
+     "acts": [
+      [
+       0,
+       "idle",
+       "angry"
+      ],
+      [
+       40,
+       "kick",
+       "angry"
+      ],
+      [
+       95,
+       "idle",
+       "angry"
+      ]
+     ],
+     "dir": 1
+    }
+   ],
+   "camera": [
+    {
+     "at": "start",
+     "sub": "rancher",
+     "size": "WS",
+     "az": 12,
+     "el": 22,
+     "fov": 46,
+     "why": "establish"
+    },
+    {
+     "at": "kicks",
+     "sub": "rancher",
+     "size": "FS",
+     "az": 186,
+     "el": 2,
+     "fov": 60,
+     "why": "emphasis"
+    },
+    {
+     "at": "shouts",
+     "sub": "prop:meterA",
+     "size": "CU",
+     "az": 176,
+     "el": 3,
+     "fov": 38,
+     "why": "reveal"
+    }
+   ],
+   "motions": []
+  },
+  "reveal": {
+   "why": "reveal: the same space serves car after car, the shops fill up",
+   "cars": [
+    {
+     "p": [
+      -14,
+      0,
+      10.7
+     ],
+     "ry": 3.1416,
+     "col": "#5b8a4a"
+    },
+    {
+     "p": [
+      -8,
+      0,
+      10.7
+     ],
+     "ry": 3.1416,
+     "col": "#2f5f9a"
+    },
+    {
+     "p": [
+      -2,
+      0,
+      10.7
+     ],
+     "ry": 3.1416,
+     "col": "#a8443a"
+    },
+    {
+     "p": [
+      10,
+      0,
+      10.7
+     ],
+     "ry": 3.1416,
+     "col": "#d4a43a"
+    },
+    {
+     "p": [
+      4,
+      0,
+      10.7
+     ],
+     "ry": 3.1416,
+     "col": "#b8352b",
+     "drive": {
+      "path": [
+       [
+        4,
+        10.7
+       ],
+       [
+        4.6,
+        13.6
+       ],
+       [
+        34,
+        13.6
+       ]
+      ],
+      "t0": 0.08,
+      "t1": 0.34
+     },
+     "dyn": true
+    },
+    {
+     "p": [
+      4,
+      0,
+      10.7
+     ],
+     "ry": 3.1416,
+     "col": "#6a3d9a",
+     "drive": {
+      "path": [
+       [
+        -34,
+        13.6
+       ],
+       [
+        2.8,
+        13.6
+       ],
+       [
+        4,
+        10.7
+       ]
+      ],
+      "t0": 0.4,
+      "t1": 0.66
+     },
+     "dyn": true
+    }
+   ],
+   "meters": [
+    {
+     "p": [
+      -14,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    },
+    {
+     "p": [
+      -8,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    },
+    {
+     "p": [
+      -2,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    },
+    {
+     "p": [
+      4,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    },
+    {
+     "p": [
+      10,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    }
+   ],
+   "things": {
+    "placards": [
+     {
+      "p": [
+       7.2,
+       1.0,
+       7.7
+      ],
+      "text": "150 METERS",
+      "tilt": 0
+     }
+    ],
+    "ticket": {
+     "p": [
+      -2.9,
+      1.0,
+      9.72
+     ],
+     "s": 4
+    }
+   },
+   "cast": [
+    {
+     "who": "magee",
+     "at": [
+      6.6,
+      8.15
+     ],
+     "acts": [
+      [
+       0,
+       "idle",
+       "proud"
+      ]
+     ]
+    },
+    {
+     "who": "woman",
+     "route": [
+      [
+       -9,
+       7.3
+      ],
+      [
+       -2.6,
+       7.3
+      ]
+     ],
+     "pace": 1.1,
+     "after": [
+      "idle",
+      "happy"
+     ],
+     "bg": true
+    },
+    {
+     "who": "grandma",
+     "route": [
+      [
+       9,
+       7.2
+      ],
+      [
+       3.2,
+       7.2
+      ]
+     ],
+     "pace": 0.9,
+     "after": [
+      "idle",
+      "happy"
+     ],
+     "bg": true
+    }
+   ],
+   "camera": [
+    {
+     "at": "start",
+     "sub": "car:3",
+     "size": "WS",
+     "az": 12,
+     "el": 18,
+     "fov": 74,
+     "why": "establish"
+    },
+    {
+     "at": "leave",
+     "sub": "car:3",
+     "size": "MS",
+     "az": 180,
+     "el": 14,
+     "fov": 100,
+     "why": "geography"
+    },
+    {
+     "at": "shoppers",
+     "sub": "woman",
+     "size": "MS",
+     "az": 184,
+     "el": 4,
+     "fov": 58,
+     "why": "follow"
+    }
+   ],
+   "motions": []
+  },
+  "button": {
+   "why": "button: closing time, the laughing shopkeeper feeds his own meter and smiles",
+   "cars": [
+    {
+     "p": [
+      -14,
+      0,
+      10.7
+     ],
+     "ry": 3.1416,
+     "col": "#5b8a4a"
+    },
+    {
+     "p": [
+      -8,
+      0,
+      10.7
+     ],
+     "ry": 3.1416,
+     "col": "#2f5f9a"
+    },
+    {
+     "p": [
+      -2,
+      0,
+      10.7
+     ],
+     "ry": 3.1416,
+     "col": "#a8443a"
+    },
+    {
+     "p": [
+      10,
+      0,
+      10.7
+     ],
+     "ry": 3.1416,
+     "col": "#d4a43a"
+    },
+    {
+     "p": [
+      4,
+      0,
+      10.7
+     ],
+     "ry": 3.1416,
+     "col": "#6a3d9a",
+     "dyn": true
+    }
+   ],
+   "meters": [
+    {
+     "p": [
+      -14,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    },
+    {
+     "p": [
+      -8,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    },
+    {
+     "p": [
+      -2,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    },
+    {
+     "p": [
+      4,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    },
+    {
+     "p": [
+      10,
+      0,
+      8.6
+     ],
+     "flag": 0,
+     "rise": 1
+    }
+   ],
+   "things": {
+    "placards": [
+     {
+      "p": [
+       7.2,
+       1.0,
+       7.7
+      ],
+      "text": "150 METERS",
+      "tilt": 0
+     }
+    ],
+    "ticket": {
+     "p": [
+      -2.9,
+      1.0,
+      9.72
+     ],
+     "s": 4
+    }
+   },
+   "cast": [
+    {
+     "who": "goldman",
+     "route": [
+      [
+       5.6,
+       7.9
+      ],
+      [
+       4.3,
+       8.15
+      ]
+     ],
+     "pace": 1.4,
+     "after": [
+      "idle",
+      "happy"
+     ]
+    }
+   ],
+   "camera": [
+    {
+     "at": "start",
+     "sub": "goldman",
+     "size": "WS",
+     "az": 182,
+     "el": 5,
+     "fov": 64,
+     "why": "establish"
+    },
+    {
+     "at": "shopkeeper",
+     "sub": "goldman",
+     "size": "MCU",
+     "az": 184,
+     "el": 4,
+     "fov": 58,
+     "why": "follow"
+    },
+    {
+     "at": "nickel",
+     "sub": "prop:meterA",
+     "size": "CU",
+     "az": 208,
+     "el": 3,
+     "fov": 38,
+     "why": "reveal"
+    }
+   ],
+   "motions": [
+    {
+     "who": "goldman",
+     "name": "coinInsert",
+     "t0": 1.4,
+     "dur": 1.8,
+     "meter": 3,
+     "params": {
+      "slot": [
+       4.0,
+       1.1,
+       8.5
+      ],
+      "side": "R"
+     }
+    }
+   ]
+  }
+ },
+ "verbWaivers": [
+  {
+   "beat": "joke",
+   "verb": "feeds",
+   "why": "figurative: the doubter jokes that the box 'never feeds anyone'; the shot shows him mocking the meter"
+  }
+ ]
+}

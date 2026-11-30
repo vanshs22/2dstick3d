@@ -1,0 +1,247 @@
+{
+ "fps": 30.0,
+ "frames": 1785,
+ "dur": 59.5,
+ "shots": [
+  {
+   "a": 0,
+   "b": 298,
+   "t0": 0.0,
+   "len": 9.93,
+   "zoom_total_pct": 48.5,
+   "pan_x_pct_per_s": 3.5,
+   "tilt_y_pct_per_s": 4.0,
+   "move": "push-in"
+  },
+  {
+   "a": 298,
+   "b": 320,
+   "t0": 9.93,
+   "len": 0.73,
+   "zoom_total_pct": -14.6,
+   "pan_x_pct_per_s": 5.4,
+   "tilt_y_pct_per_s": 3.5,
+   "move": "pull-out"
+  },
+  {
+   "a": 320,
+   "b": 499,
+   "t0": 10.67,
+   "len": 5.97,
+   "zoom_total_pct": 52.4,
+   "pan_x_pct_per_s": 5.4,
+   "tilt_y_pct_per_s": 2.9,
+   "move": "push-in"
+  },
+  {
+   "a": 499,
+   "b": 568,
+   "t0": 16.63,
+   "len": 2.3,
+   "zoom_total_pct": 19.4,
+   "pan_x_pct_per_s": 2.1,
+   "tilt_y_pct_per_s": 0.6,
+   "move": "push-in"
+  },
+  {
+   "a": 568,
+   "b": 1119,
+   "t0": 18.93,
+   "len": 18.37,
+   "zoom_total_pct": 217.8,
+   "pan_x_pct_per_s": 6.3,
+   "tilt_y_pct_per_s": 1.5,
+   "move": "push-in+pan/track x"
+  },
+  {
+   "a": 1119,
+   "b": 1162,
+   "t0": 37.3,
+   "len": 1.43,
+   "zoom_total_pct": -50.2,
+   "pan_x_pct_per_s": 5.0,
+   "tilt_y_pct_per_s": 2.4,
+   "move": "pull-out"
+  },
+  {
+   "a": 1162,
+   "b": 1168,
+   "t0": 38.73,
+   "len": 0.2,
+   "zoom_total_pct": 15.2,
+   "pan_x_pct_per_s": 3.5,
+   "tilt_y_pct_per_s": 1.2,
+   "move": "push-in"
+  },
+  {
+   "a": 1168,
+   "b": 1174,
+   "t0": 38.93,
+   "len": 0.2,
+   "zoom_total_pct": 22.8,
+   "pan_x_pct_per_s": 13.7,
+   "tilt_y_pct_per_s": 17.8,
+   "move": "push-in+pan/track x+tilt/crane y"
+  },
+  {
+   "a": 1174,
+   "b": 1180,
+   "t0": 39.13,
+   "len": 0.2,
+   "zoom_total_pct": 5.1,
+   "pan_x_pct_per_s": 4.4,
+   "tilt_y_pct_per_s": 7.4,
+   "move": "push-in+tilt/crane y"
+  },
+  {
+   "a": 1180,
+   "b": 1186,
+   "t0": 39.33,
+   "len": 0.2,
+   "zoom_total_pct": 8.5,
+   "pan_x_pct_per_s": 9.0,
+   "tilt_y_pct_per_s": 2.5,
+   "move": "push-in+pan/track x"
+  },
+  {
+   "a": 1186,
+   "b": 1192,
+   "t0": 39.53,
+   "len": 0.2,
+   "zoom_total_pct": 6.5,
+   "pan_x_pct_per_s": 9.6,
+   "tilt_y_pct_per_s": 4.3,
+   "move": "push-in+pan/track x"
+  },
+  {
+   "a": 1192,
+   "b": 1205,
+   "t0": 39.73,
+   "len": 0.43,
+   "zoom_total_pct": 3.7,
+   "pan_x_pct_per_s": 1.4,
+   "tilt_y_pct_per_s": 0.6,
+   "move": "hold/creep"
+  },
+  {
+   "a": 1205,
+   "b": 1211,
+   "t0": 40.17,
+   "len": 0.2,
+   "zoom_total_pct": -3.6,
+   "pan_x_pct_per_s": 1.0,
+   "tilt_y_pct_per_s": 12.7,
+   "move": "tilt/crane y"
+  },
+  {
+   "a": 1211,
+   "b": 1217,
+   "t0": 40.37,
+   "len": 0.2,
+   "zoom_total_pct": -8.5,
+   "pan_x_pct_per_s": 13.2,
+   "tilt_y_pct_per_s": 9.8,
+   "move": "pull-out+pan/track x+tilt/crane y"
+  },
+  {
+   "a": 1217,
+   "b": 1223,
+   "t0": 40.57,
+   "len": 0.2,
+   "zoom_total_pct": -9.3,
+   "pan_x_pct_per_s": 4.2,
+   "tilt_y_pct_per_s": 26.0,
+   "move": "pull-out+tilt/crane y"
+  },
+  {
+   "a": 1223,
+   "b": 1229,
+   "t0": 40.77,
+   "len": 0.2,
+   "zoom_total_pct": -9.6,
+   "pan_x_pct_per_s": 12.5,
+   "tilt_y_pct_per_s": 19.3,
+   "move": "pull-out+pan/track x+tilt/crane y"
+  },
+  {
+   "a": 1229,
+   "b": 1241,
+   "t0": 40.97,
+   "len": 0.4,
+   "zoom_total_pct": -8.4,
+   "pan_x_pct_per_s": 0.9,
+   "tilt_y_pct_per_s": 6.7,
+   "move": "pull-out+tilt/crane y"
+  },
+  {
+   "a": 1241,
+   "b": 1251,
+   "t0": 41.37,
+   "len": 0.33,
+   "zoom_total_pct": -9.8,
+   "pan_x_pct_per_s": 15.5,
+   "tilt_y_pct_per_s": 9.7,
+   "move": "pull-out+pan/track x+tilt/crane y"
+  },
+  {
+   "a": 1251,
+   "b": 1257,
+   "t0": 41.7,
+   "len": 0.2,
+   "zoom_total_pct": -26.5,
+   "pan_x_pct_per_s": 24.2,
+   "tilt_y_pct_per_s": 10.0,
+   "move": "pull-out+pan/track x+tilt/crane y"
+  },
+  {
+   "a": 1257,
+   "b": 1361,
+   "t0": 41.9,
+   "len": 3.47,
+   "zoom_total_pct": -14.8,
+   "pan_x_pct_per_s": 2.4,
+   "tilt_y_pct_per_s": 1.3,
+   "move": "pull-out"
+  },
+  {
+   "a": 1361,
+   "b": 1390,
+   "t0": 45.37,
+   "len": 0.97,
+   "zoom_total_pct": 14.5,
+   "pan_x_pct_per_s": 3.5,
+   "tilt_y_pct_per_s": 2.1,
+   "move": "push-in"
+  },
+  {
+   "a": 1390,
+   "b": 1562,
+   "t0": 46.33,
+   "len": 5.73,
+   "zoom_total_pct": -15.9,
+   "pan_x_pct_per_s": 6.9,
+   "tilt_y_pct_per_s": 1.1,
+   "move": "pull-out+pan/track x"
+  },
+  {
+   "a": 1562,
+   "b": 1578,
+   "t0": 52.07,
+   "len": 0.53,
+   "zoom_total_pct": 1.6,
+   "pan_x_pct_per_s": 0.7,
+   "tilt_y_pct_per_s": 0.3,
+   "move": "hold/creep"
+  },
+  {
+   "a": 1578,
+   "b": 1785,
+   "t0": 52.6,
+   "len": 6.9,
+   "zoom_total_pct": -53.7,
+   "pan_x_pct_per_s": 3.1,
+   "tilt_y_pct_per_s": 3.6,
+   "move": "pull-out"
+  }
+ ]
+}

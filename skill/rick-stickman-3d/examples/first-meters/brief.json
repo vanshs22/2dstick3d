@@ -1,0 +1,26 @@
+{
+ "title": "The First Parking Meters",
+ "topic": "a newspaper editor bolts the first parking meters onto the sidewalks of Oklahoma City and everyone laughs",
+ "platform": "instagram-reels",
+ "aspect": "9:16",
+ "duration_sec": 45,
+ "language": "en",
+ "audience": "beginners who want to make things with free tools",
+ "goal": "true story, 45 seconds, Master Prompt v3 shape",
+ "style_pack": "stickman-world",
+ "voice": {
+  "engine": "kokoro",
+  "voice": "am_michael",
+  "speed": 1.38
+ },
+ "music": {
+  "direction": "light"
+ },
+ "captions": {
+  "preset": "soft-lower"
+ },
+ "cta": {
+  "keyword": "PANIC",
+  "text": "Comment PANIC"
+ }
+}
