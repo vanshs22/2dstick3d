@@ -1,0 +1,162 @@
+{
+ "cast": {
+  "man": {
+   "outfit": {
+    "garment": "shirt",
+    "color": "#c8392b",
+    "pattern": "pinstripe",
+    "patCol": "rgba(90,10,10,.35)",
+    "buttons": 6
+   },
+   "hair": [
+    "side",
+    "#3a2a2a"
+   ],
+   "mustache": true,
+   "height": 1.0
+  },
+  "wife": {
+   "outfit": {
+    "garment": "dress",
+    "color": "#e8866a",
+    "top": "#3a8a8a",
+    "collar": "#3a8a8a"
+   },
+   "hair": [
+    "bun",
+    "#6a4030",
+    "#efe2c4"
+   ],
+   "height": 0.86
+  },
+  "kid": {
+   "outfit": {
+    "garment": "dress",
+    "color": "#8ab0c8",
+    "collar": "#6a90a8"
+   },
+   "hair": [
+    "beanie",
+    "#4a8a5a",
+    "#e0c060"
+   ],
+   "height": 0.8
+  }
+ },
+ "places": {
+  "porch": {
+   "set": "porch_night",
+   "time": "night",
+   "weather": "snow",
+   "seats": {
+    "bench": [
+     1.0,
+     3.5
+    ]
+   }
+  }
+ },
+ "shots": [
+  {
+   "id": "a",
+   "place": "porch",
+   "words": "No, you go check!",
+   "props": {
+    "lantern": {
+     "holder": "wife",
+     "hand": "R"
+    },
+    "shovel": {
+     "holder": "wife",
+     "hand": "L"
+    }
+   },
+   "chars": {
+    "man": {
+     "at": [
+      0.8,
+      2.3
+     ],
+     "stance": "stand",
+     "action": "crossed",
+     "hands": {
+      "L": "rest:chest",
+      "R": "gesture"
+     },
+     "gaze": "wife",
+     "emotion": "nervous"
+    },
+    "wife": {
+     "at": [
+      -0.1,
+      2.0
+     ],
+     "stance": "stand",
+     "action": "holdLow",
+     "hands": {
+      "L": "hold:shovel",
+      "R": "hold:lantern"
+     },
+     "gaze": "man",
+     "emotion": "angry",
+     "says": true
+    },
+    "kid": {
+     "at": [
+      0.25,
+      4.6
+     ],
+     "stance": "stand",
+     "action": "stand",
+     "hands": {
+      "L": "free",
+      "R": "free"
+     },
+     "gaze": "wife",
+     "emotion": "annoyed"
+    }
+   }
+  },
+  {
+   "id": "b-broken",
+   "place": "porch",
+   "words": "(deliberate errors to prove the validator)",
+   "props": {
+    "lantern": {
+     "holder": "man",
+     "hand": "R"
+    }
+   },
+   "chars": {
+    "man": {
+     "at": [
+      3.5,
+      2.3
+     ],
+     "stance": "sit:chair",
+     "action": "talk",
+     "hands": {
+      "L": "free",
+      "R": "hold:lantern"
+     },
+     "gaze": "ghost",
+     "emotion": "talk"
+    },
+    "wife": {
+     "at": [
+      -0.1,
+      2.0
+     ],
+     "stance": "stand",
+     "action": "plant",
+     "hands": {
+      "L": "free",
+      "R": "free"
+     },
+     "gaze": "man",
+     "emotion": "focused"
+    }
+   }
+  }
+ ]
+}

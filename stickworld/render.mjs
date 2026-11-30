@@ -8,7 +8,7 @@ const srv = http.createServer((q, r) => { const p = path.join(root, decodeURICom
   r.writeHead(200, { 'content-type': types[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(r); }).listen(0);
 const port = srv.address().port;
 const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-const pg = await b.newPage({ viewport: { width: 720, height: 1280 } });
+const pg = await b.newPage({ viewport: { width: +(process.env.VW || 720), height: +(process.env.VH || 1280) } });
 pg.on('console', m => m.type() === 'error' && console.error('page:', m.text())); pg.on('pageerror', e => console.error('pageerror:', e.message));
 await pg.goto(`http://localhost:${port}/web/index.html?scene=${scene}&exp=${process.env.EXP||1.25}`);
 await pg.waitForFunction('window.ready === true', null, { timeout: 180000 });

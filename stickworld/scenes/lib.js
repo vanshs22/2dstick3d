@@ -47,3 +47,20 @@ export function house(THREE, scene, x, z, col, s = 1) {
   for (const [wx, wy] of [[-0.75, 1.2], [0.75, 1.2], [-0.75, 2.7], [0.75, 2.7]]) { const w = new THREE.Mesh(new THREE.PlaneGeometry(0.45, 0.6), wm); w.position.set(wx, wy, -1.51); w.rotation.y = Math.PI; g.add(w); }
   scene.add(g); return g;
 }
+
+export function grassField(THREE, scene, n, x0, x1, z0, z1, h = 0.45) {
+  const blade = new THREE.BufferGeometry();
+  blade.setAttribute('position', new THREE.Float32BufferAttribute([-0.02, 0, 0, 0.02, 0, 0, 0.0, 1, 0.02], 3));
+  blade.setAttribute('color', new THREE.Float32BufferAttribute([0.18, 0.35, 0.08, 0.18, 0.35, 0.08, 0.62, 0.8, 0.3], 3));
+  blade.computeVertexNormals();
+  const m = new THREE.InstancedMesh(blade, new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 0.9 }), n);
+  const o = new THREE.Object3D(), c = new THREE.Color();
+  for (let i = 0; i < n; i++) {
+    const z = z0 + Math.pow(Math.random(), 1.8) * (z1 - z0); // denser near the lens
+    o.position.set(x0 + Math.random() * (x1 - x0), 0, z);
+    o.rotation.set((Math.random() - 0.5) * 0.5, Math.random() * Math.PI, (Math.random() - 0.5) * 0.5);
+    o.scale.set(1 + z * 0.05, h * (0.6 + Math.random() * 0.8), 1); o.updateMatrix(); m.setMatrixAt(i, o.matrix);
+    m.setColorAt(i, c.setHSL(0.24 + Math.random() * 0.05, 0.55, 0.42 + Math.random() * 0.18));
+  }
+  m.userData.noInk = true; m.receiveShadow = true; scene.add(m); return m;
+}

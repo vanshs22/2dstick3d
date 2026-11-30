@@ -5,7 +5,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { drawStick } from './char.js';
+import { drawStick, HAIR } from './char.js';
 
 const P = new URLSearchParams(location.search);
 const W = +(P.get('w') || 720), H = +(P.get('h') || 1280);
@@ -18,15 +18,41 @@ const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(40, W / H, 0.1, 2000);
 
 // ---------- cards (2D stickmen in 3D) ----------
-const CARD_H = 2.0; // metres for the 1000px design canvas
-export function card(spec, x, z, { y = 0, yaw = 0, scale = 1 } = {}) {
-  const tex = new THREE.CanvasTexture(drawStick(spec)); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+import { CW, CH, GROUND } from './char.js';
+const CARD_H = 2.1; // metres for the 1000px design canvas (adult ~1.75 m tall)
+function softTex(inner, outer) { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
+  const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, inner); gr.addColorStop(1, outer); g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
+const shadowTex = softTex('rgba(10,5,15,.55)', 'rgba(10,5,15,0)');
+const dustTex = softTex('rgba(150,120,90,.75)', 'rgba(150,120,90,0)');
+export function card(spec, x, z, { y = 0, scale = 1 } = {}) {
+  if (Array.isArray(spec.hair)) spec = Object.assign({}, spec, { hair: HAIR[spec.hair[0]](...spec.hair.slice(1)) }); // film JSON form
+  const cv = drawStick(spec);
+  if (cv.issues.length) console.error('CARD ISSUES', spec.action, cv.issues.join(', '));
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
   const mat = new THREE.MeshStandardMaterial({ map: tex, alphaTest: 0.5, roughness: 1, metalness: 0,
-    emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: spec.selfLight ?? 0.55, side: THREE.DoubleSide });
-  const h = CARD_H * scale, m = new THREE.Mesh(new THREE.PlaneGeometry(h * 0.6, h), mat);
-  m.position.set(x, y + h / 2 - h * 0.02, z); m.rotation.y = yaw; m.userData.card = true;
+    emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: spec.selfLight ?? 0.5, side: THREE.DoubleSide });
+  const h = CARD_H * scale, w = h * CW / CH, m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+  const g0 = (1 - GROUND / CH) * h;                       // canvas ground line sits on y
+  m.position.set(x, y + h / 2 - g0, z); m.userData.card = true;
   m.castShadow = true; m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: tex, alphaTest: 0.5 });
-  scene.add(m); return m;
+  scene.add(m);
+  // canvas px -> card-local metres (cards are children-friendly: attach lights/fx to the mesh so they turn with it)
+  const local = (P) => new THREE.Vector3((P.x / CW - 0.5) * w, (0.5 - P.y / CH) * h, 0.02);
+  m.userData.anchor = (name, k = 0) => local(Array.isArray(cv.anchors[name]) ? cv.anchors[name][k] : cv.anchors[name]);
+  // contact shadow under the feet (grounds the card in 3D)
+  const sh = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.55, w * 0.22), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false }));
+  sh.rotation.x = -Math.PI / 2; sh.position.set(x, y + 0.01, z); sh.userData.noInk = true; scene.add(sh); m.userData.shadow = sh;
+  // fx requested by the action/emotion
+  for (const fx of cv.anchors.fx || []) {
+    if (fx === 'dust') for (let i = 0; i < 7; i++) { const p = new THREE.Sprite(new THREE.SpriteMaterial({ map: dustTex, transparent: true, depthWrite: false }));
+      const a = local(cv.anchors.hands[1]); p.position.set(a.x + (Math.random() - 0.5) * 0.5, -h / 2 + g0 + 0.08 + Math.random() * 0.25, (Math.random() - 0.5) * 0.3);
+      p.scale.setScalar(0.25 + Math.random() * 0.35); m.add(p); }
+  }
+  // held glowing props get a real light
+  if (spec.hold) for (const [k, name] of Object.entries(spec.hold)) if (name === 'lantern') {
+    const a = local({ x: cv.anchors.hands[k].x, y: cv.anchors.hands[k].y + 92 }); const L = new THREE.PointLight(0xffa850, 0.8 * scale, 3, 1.6); L.position.copy(a).setZ(0.25); m.add(L); }
+  return m;
 }
 
 // ---------- normal/depth prepass for ink + DOF ----------
@@ -92,14 +118,47 @@ function caption(text) {
   const el = document.getElementById('cap'); el.textContent = text || ''; el.style.display = text ? 'block' : 'none';
 }
 
-const ctx = { THREE, scene, camera, renderer, card, ink: inkPass.uniforms, dof: dofPass.uniforms, bloom, grade: gradePass.uniforms, caption };
+// stage(card, sx, headW): put a card on the ground so its head sits at screen x = sx (-1..1) with head width = headW
+// (fraction of frame width). Feet stay on the ground; prints where the head ended up vertically so the camera can be tuned.
+function stage(m, sx, headW) {
+  camera.updateMatrixWorld(); camera.updateProjectionMatrix();
+  const hl = m.userData.anchor('head'), hwM = m.geometry.parameters.width * (2 * 1.08 * 116 / CW); // head width in metres
+  const hfov = 2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * camera.aspect);
+  const d = hwM / (2 * Math.tan(hfov / 2) * headW);
+  for (let it = 0; it < 4; it++) {                      // aim the ray at head height, then drop the card to the ground
+    const ray = new THREE.Vector3(sx, 0, 0.5).unproject(camera).sub(camera.position).normalize();
+    const p = camera.position.clone().addScaledVector(ray, d);
+    m.position.x = p.x; m.position.z = p.z;
+  }
+  const hw = m.localToWorld(hl.clone()).project(camera);
+  console.error(`STAGE head at screen y=${(-hw.y * 0.5 + 0.5).toFixed(2)} (0 top..1 bottom), x=${(hw.x * 0.5 + 0.5).toFixed(2)}`);
+  return m;
+}
+// placeCast(resolved): create the cards of a blocked shot. Facing and gaze are decided on SCREEN (camera space), so a
+// character always turns toward the one it looks at, whichever side the camera is on.
+function placeCast(res) {
+  camera.updateMatrixWorld();
+  const scr = (x, z, y = 1.5) => new THREE.Vector3(x, y, z).project(camera);
+  const byName = Object.fromEntries(res.cards.map(c => [c.name, c])), out = {};
+  for (const c of res.cards) {
+    const me = scr(c.at[0], c.at[1]); let face = c.face, gz = null;
+    const t = byName[c.gaze]?.at || (Array.isArray(c.gaze) ? [c.gaze[0], c.gaze[2]] : null);
+    if (t) { const o = scr(t[0], t[1]); face = Math.sign(o.x - me.x) || 1; gz = [face * 0.8, 0]; }
+    if (c.gaze === 'cam') gz = [0, 0];
+    const spec = Object.assign({}, c.spec, { face, pose: Object.assign({}, c.spec.pose || {}, gz ? { gaze: gz } : {}) });
+    out[c.name] = card(spec, c.at[0], c.at[1], { scale: c.spec.height || 1 });
+  }
+  for (const m of res.issues) console.error('BLOCKING', m);
+  return out;
+}
+const ctx = { THREE, scene, camera, renderer, card, stage, placeCast, ink: inkPass.uniforms, dof: dofPass.uniforms, bloom, grade: gradePass.uniforms, caption };
 const mod = await import(`../scenes/${P.get('scene')}.js`);
 await mod.build(ctx);
 window.renderFrame = async (f) => {
   if (mod.frame) await mod.frame(ctx, f);
   camera.aspect = W / H; camera.updateProjectionMatrix();
   for (const u of [inkPass.uniforms, dofPass.uniforms]) { u.near.value = camera.near; u.far.value = camera.far; }
-  scene.traverse(o => { if (o.userData.card) o.lookAt(camera.position.x, o.position.y, camera.position.z); }); // yaw-only billboards
+  scene.traverse(o => { if (o.userData.card) { o.lookAt(camera.position.x, o.position.y, camera.position.z); if (o.userData.shadow) o.userData.shadow.position.set(o.position.x, o.userData.shadow.position.y, o.position.z); } }); // yaw-only billboards
   renderND(); composer.render();
 };
 window.ready = true;
