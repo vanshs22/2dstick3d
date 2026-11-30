@@ -184,7 +184,8 @@ export const HAIR = {
     g.strokeStyle = stripe; g.lineWidth = ry * 0.11; for (const k of [0.38, 0.66]) { g.beginPath(); g.moveTo(x - rx, y - ry * (0.2 + k * 0.7)); g.lineTo(x + rx, y - ry * (0.2 + k * 0.7)); g.stroke(); } g.restore();
     g.beginPath(); g.roundRect(x - rx * 1.04, y - ry * 0.32, rx * 2.08, ry * 0.2, 8); g.fillStyle = col; g.fill(); ink(g, 5);
     g.beginPath(); g.ellipse(x, y - ry * 1.12, rx * 0.2, ry * 0.18, 0, 0, Math.PI * 2); g.fillStyle = stripe; g.fill(); ink(g, 4); },
-  cap: (col = '#c8302a', panel = '#f2efe8', hair = '#6a4028') => (g, x, y, rx, ry, f) => {
+  cap: (col = '#c8302a', panel = '#f2efe8', hair = '#6a4028') => (g, x, y, rx, ry, f, back) => {
+    if (back) panel = col;   // seen from behind: crown only, no front panel
     g.beginPath(); g.ellipse(x - f * rx * 0.62, y - ry * 0.12, rx * 0.46, ry * 0.5, 0, 0, Math.PI * 2); g.fillStyle = hair; g.fill(); ink(g, 5);
     g.beginPath(); g.ellipse(x, y - ry * 0.34, rx * 1.03, ry * 0.86, 0, Math.PI, 0); g.closePath(); g.fillStyle = col; g.fill(); ink(g, rx * 0.07);
     g.save(); g.clip(); g.beginPath(); g.ellipse(x + f * rx * 0.25, y - ry * 0.62, rx * 0.62, ry * 0.78, 0, 0, Math.PI * 2); g.fillStyle = panel; g.fill(); ink(g, 4);
@@ -212,6 +213,9 @@ export function drawStick(spec = {}) {
   const s = Object.assign({ skin: '#f7e4d2', skinShade: '#e2aa90', headR: 116, face: 1, light: -1, action: 'stand', t: 0, outfit: {} }, spec);
   const o = Object.assign({ garment: 'shirt', color: '#c8402f', shade: 'rgba(55,10,55,.45)' }, s.outfit);
   const B = body(s.headR), f = s.face;
+  // view: front (default) | side (profile toward f) | back (camera behind: no face, own-left hand on the picture-left)
+  const view = s.view || 'front', BACK = view === 'back', SIDE_V = view === 'side';
+  if (SIDE_V) B.tw *= 0.68;
   const act = Object.assign({ feet: [-48, 48], hands: [[-150, 330], [150, 330]], lean: 0, drop: 0 }, (ACTIONS[s.action] || ACTIONS.stand)(f, s.t), s.pose || {});
   const em = Object.assign({}, EMOTIONS[s.emotion || act.emotion || 'neutral'], s.face_ || {});
   const issues = [];
@@ -230,7 +234,7 @@ export function drawStick(spec = {}) {
   const roles = s.hands || {}, shape = ['fist', 'fist'], hold = Object.assign({}, s.hold || {});
   const handT = act.hands.map(([dx, dy]) => V(400 + dx * f, GROUND - dy - (act.air || 0)));
   if (f < 0) { handT.reverse(); if (act.shapes) act.shapes = [...act.shapes].reverse(); } // mirrored: keep index 0 on the screen-left shoulder
-  [['R', 0, -1], ['L', 1, 1]].forEach(([h, k, side]) => {
+  (BACK ? [['R', 1, 1], ['L', 0, -1]] : [['R', 0, -1], ['L', 1, 1]]).forEach(([h, k, side]) => {
     // action-authored targets are facing-relative: re-sort them so index 0 is the screen-left one
     const role = roles[h]; if (!role) return;
     const [kind, arg] = role.split(':'), X = (dx) => 400 + side * dx, Y = (dy) => GROUND - dy - (act.air || 0);
@@ -259,7 +263,7 @@ export function drawStick(spec = {}) {
     if (kind === 'write') objs.push({ item: 'pen', hands: { [h]: 'main' }, tipTo: { item: arg, point: 'page' } }); }
   for (const [it, hs] of Object.entries(itemHands)) if (!objs.some(o => o.item === it)) objs.push({ item: it, at: ITEMS[it].carry, hands: Object.fromEntries(hs.map(h => [h, hs.length > 1 ? h : 'main'])) });
   for (const o of objs) for (const h of Object.keys(o.hands || {})) { delete hold[h === 'R' ? 0 : 1]; shape[h === 'R' ? 0 : 1] = 'fist'; }
-  const HI = (h) => (h === 'R' ? 0 : 1), PXM = CH / 2.1;                        // px per metre (card is 2.1 m)
+  const HI = (h) => ((h === 'R') !== BACK ? 0 : 1), PXM = CH / 2.1;                        // px per metre (card is 2.1 m)
   function placeObjects(Fr) {
     const one = (o) => o.hands && Object.keys(o.hands).length === 1 ? HI(Object.keys(o.hands)[0]) : null;
     for (const o of objs) { const I = ITEMS[o.item]; o.ang = o.angle ?? I.angle ?? 0;
@@ -358,7 +362,7 @@ export function drawStick(spec = {}) {
   const G = o.garment;
   inBody(() => {
     if (o.top) { g.fillStyle = o.top; g.fillRect(-w * 2, -T - 40, w * 4, T * 0.48); }
-    if (G === 'suit' || G === 'coat') { g.fillStyle = o.shirt || '#f2ede4'; g.beginPath(); g.moveTo(-w * 0.32, -T - 20); g.lineTo(0, -T * 0.35); g.lineTo(w * 0.32, -T - 20); g.fill(); if (o.tie !== false) { g.fillStyle = o.tie || '#a02020'; g.beginPath(); g.moveTo(-10, -T + 8); g.lineTo(10, -T + 8); g.lineTo(14, -T * 0.42); g.lineTo(0, -T * 0.34); g.lineTo(-14, -T * 0.42); g.closePath(); g.fill(); } g.beginPath(); g.moveTo(-w * 0.32, -T - 20); g.lineTo(0, -T * 0.35); g.lineTo(w * 0.32, -T - 20); ink(g, 4); }
+    if (!BACK && (G === 'suit' || G === 'coat')) { g.fillStyle = o.shirt || '#f2ede4'; g.beginPath(); g.moveTo(-w * 0.32, -T - 20); g.lineTo(0, -T * 0.35); g.lineTo(w * 0.32, -T - 20); g.fill(); if (o.tie !== false) { g.fillStyle = o.tie || '#a02020'; g.beginPath(); g.moveTo(-10, -T + 8); g.lineTo(10, -T + 8); g.lineTo(14, -T * 0.42); g.lineTo(0, -T * 0.34); g.lineTo(-14, -T * 0.42); g.closePath(); g.fill(); } g.beginPath(); g.moveTo(-w * 0.32, -T - 20); g.lineTo(0, -T * 0.35); g.lineTo(w * 0.32, -T - 20); ink(g, 4); }
     if (G === 'vest') { g.fillStyle = o.shirt || '#f2ede4'; g.fillRect(-w * 2, -T - 40, w * 4, T * 0.2); g.beginPath(); g.moveTo(-w * 0.4, -T - 20); g.lineTo(0, -T * 0.4); g.lineTo(w * 0.4, -T - 20); g.fill(); }
     if (G === 'overalls') { g.fillStyle = o.shirt || '#e8c040'; g.fillRect(-w * 2, -T - 40, w * 4, T * 0.5); g.fillStyle = o.color; g.fillRect(-w * 0.5, -T * 0.62, w, T); for (const k of [-1, 1]) { g.fillRect(k * w * 0.4 - 8, -T - 30, 16, T * 0.4); } g.beginPath(); g.rect(-w * 0.5, -T * 0.62, w, T * 0.4); ink(g, 4); }
     if (G === 'apron-dress' || o.apron) { g.fillStyle = o.apron || '#f0e6d2'; g.beginPath(); g.roundRect(-w * 0.58, -T * 0.5, w * 1.16, T * 0.6 + groundY, 30); g.fill(); ink(g, 4); }
@@ -372,9 +376,9 @@ export function drawStick(spec = {}) {
     if (o.collar || G === 'turtleneck' || G === 'sweater') { g.fillStyle = o.collar || o.color; g.fillRect(-w * 2, -T - 40, w * 4, 72); g.strokeStyle = 'rgba(0,0,0,.25)'; g.lineWidth = 3; for (let k = -w; k < w; k += 10) { g.beginPath(); g.moveTo(k, -T - 30); g.lineTo(k, -T + 30); g.stroke(); } g.beginPath(); g.moveTo(-w, -T + 32); g.lineTo(w, -T + 32); ink(g, 3); }
     if (G === 'shirt' && !o.collar) { g.fillStyle = o.shirtCollar || 'rgba(255,255,255,.0)'; g.beginPath(); g.moveTo(-34, -T + 4); g.lineTo(0, -T + 40); g.lineTo(34, -T + 4); ink(g, 4); }
   });
-  if (o.buttons) for (let i = 0; i < o.buttons; i++) { const P = at(f * 5, T - 70 - i * 40); dot(g, P, 7, '#f3e6cc'); ink(g, 2.5); }
-  if (o.pocket) { const P = at(-s.light * f * w * 0.42, 50); g.save(); g.translate(P.x, P.y); g.rotate(lean); g.beginPath(); g.roundRect(-22, -20, 44, 38, 6); g.fillStyle = o.pocket; g.fill(); ink(g, 4); g.restore(); }
-  if (o.badge) { const P = at(f * w * 0.4, T - 90); dot(g, P, 15, o.badge); ink(g, 3); }
+  if (!BACK && o.buttons) for (let i = 0; i < o.buttons; i++) { const P = at(f * 5, T - 70 - i * 40); dot(g, P, 7, '#f3e6cc'); ink(g, 2.5); }
+  if (!BACK && o.pocket) { const P = at(-s.light * f * w * 0.42, 50); g.save(); g.translate(P.x, P.y); g.rotate(lean); g.beginPath(); g.roundRect(-22, -20, 44, 38, 6); g.fillStyle = o.pocket; g.fill(); ink(g, 4); g.restore(); }
+  if (!BACK && o.badge) { const P = at(f * w * 0.4, T - 90); dot(g, P, 15, o.badge); ink(g, 3); }
   bodyPath(); ink(g, B.r * 0.095);
   for (const o of objs) { g.save(); g.translate(o.P.x, o.P.y); g.rotate(o.ang); if (!ITEMS[o.item].tool && f < 0) g.scale(1, 1); ITEMS[o.item].draw(g, o); g.restore(); }
   // --- front arm + prop
@@ -411,12 +415,15 @@ export function drawStick(spec = {}) {
   g.filter = 'none'; g.restore();
   headPath(); ink(g, B.r * 0.09);
   g.save(); headPath(); g.clip(); g.translate(0, 3); headPath(); g.restore(); g.save(); g.beginPath(); g.rect(0, head.y + ry * 0.2, CW, CH); g.clip(); headPath(); ink(g, B.r * 0.13); g.restore(); // heavier lower outline
-  if (s.hair) s.hair(g, head.x, head.y, rx, ry, f);
+  if (BACK) { g.save(); headPath(); g.clip(); g.fillStyle = s.hairColor || '#4a3020'; g.fillRect(head.x - rx * 1.2, head.y - ry * 1.2, rx * 2.4, ry * (s.bald ? 0 : 1.45)); g.restore(); headPath(); ink(g, B.r * 0.09); }
+  if (s.hair) s.hair(g, head.x, head.y, rx, ry, BACK ? -f : f, BACK);
+  if (!BACK) {
   // --- face: features shift toward the facing side and toward the gaze
   const gz = act.gaze || [0, 0], fx = head.x + f * rx * 0.1 + gz[0] * rx * 0.08, fy = head.y + gz[1] * -ry * 0.08;
   const ex = rx * 0.33, ey = fy - ry * 0.02;
   for (const k of [-1, 1]) {
-    const x = fx + k * ex, y = ey + (k > 0 ? A.eyeDy : 0), px = gz[0] * 7, py = -gz[1] * 6;
+    if (SIDE_V && k !== f) continue;
+    const x = SIDE_V ? head.x + f * rx * 0.45 : fx + k * ex, y = ey + (k > 0 ? A.eyeDy : 0), px = gz[0] * 7, py = -gz[1] * 6;
     g.save(); g.translate(x, y); const ek = k > 0 ? A.eyeK : 1; g.scale(ek, ek); g.translate(-x, -y);
     if (em.eyes === 'dot') { g.beginPath(); g.ellipse(x + px, y + py, 10, 14, 0, 0, Math.PI * 2); g.fillStyle = INK; g.fill(); g.beginPath(); g.arc(x + px + 3, y + py - 5, 3, 0, 7); g.fillStyle = '#fff'; g.fill(); }
     if (em.eyes === 'wide') { g.beginPath(); g.ellipse(x, y, 20, 24, 0, 0, Math.PI * 2); g.fillStyle = '#fff'; g.fill(); ink(g, 4.5); dot(g, V(x + px, y + py), 7); }
@@ -426,7 +433,7 @@ export function drawStick(spec = {}) {
     g.restore();
     const a = em.brows[k < 0 ? 0 : 1] + (k > 0 ? A.browA : 0), by = y - 34 + (k > 0 ? A.browDy : 0); g.beginPath(); g.moveTo(x - 24, by - a * k * 10); g.quadraticCurveTo(x, by - 4 - a * k * 2, x + 24, by + a * k * 10); ink(g, 10);
   }
-  const my = fy + ry * 0.42, mx = fx + f * 4 + A.mouthDx;
+  const my = fy + ry * 0.42, mx = SIDE_V ? head.x + f * rx * 0.62 : fx + f * 4 + A.mouthDx;
   g.save(); g.translate(mx, my); g.rotate(A.mouthA); g.translate(-mx, -my);
   const M = em.mouth;
   if (M === 'flat') { g.beginPath(); g.moveTo(mx - 20, my); g.lineTo(mx + 20, my); ink(g, 6); }
@@ -442,7 +449,8 @@ export function drawStick(spec = {}) {
   if (s.glasses) for (const k of [-1, 1]) { g.beginPath(); g.arc(fx + k * ex, ey + 2, 24, 0, 7); ink(g, 5); }
   if (em.sweat || s.sweat) { const x = head.x + f * rx * 0.82, y = head.y - ry * 0.55; g.beginPath(); g.moveTo(x, y - 24); g.quadraticCurveTo(x + 18, y + 8, x, y + 14); g.quadraticCurveTo(x - 18, y + 8, x, y - 24); g.fillStyle = '#86cdf3'; g.fill(); ink(g, 3.5); }
   if (em.tears) for (const k of [-1, 1]) { g.beginPath(); g.ellipse(fx + k * ex, ey + 34, 6, 12, 0, 0, Math.PI * 2); g.fillStyle = '#86cdf3'; g.fill(); }
-  c.anchors = { hands, feet, head, hip, fx: [...(act.fx || []), ...(em.fx || [])] };
+  }
+  c.anchors = { hands, feet, head, hip, view, fx: [...(act.fx || []), ...(em.fx || [])] };
   c.issues = issues;
   return c;
 }

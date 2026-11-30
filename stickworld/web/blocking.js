@@ -83,7 +83,7 @@ export function resolve(film, i) {
     if (!ACTIONS[c.action]) spec.action = 'stand';   // unknown verbs are built from pose + roles + objects
     if (c.gaze === 'cam') spec.pose = Object.assign({}, spec.pose, { gaze: [0, 0] });
     if (c.says && spec.emotion === 'neutral') spec.emotion = 'talk';
-    cards.push({ name, spec, at: c.at, gaze: c.gaze, face, holdLR: hold,
+    cards.push({ name, spec, at: c.at, gaze: c.gaze, face, holdLR: hold, yaw: c.facing !== undefined ? c.facing * Math.PI / 180 : undefined,
       summary: `${name}: L [${SIDE.L}] ${c.hands.L} | R [${SIDE.R}] ${c.hands.R} | gaze ${c.gaze} | ${c.action}/${c.emotion}` });
   }
   for (const [it, p] of Object.entries(props)) if (p.holder && !shot.chars?.[p.holder]) err(`prop '${it}' held by ${p.holder} who is not in the shot`);

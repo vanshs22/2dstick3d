@@ -26,7 +26,7 @@ function softTex(inner, outer) { const c = document.createElement('canvas'); c.w
 const shadowTex = softTex('rgba(10,5,15,.55)', 'rgba(10,5,15,0)');
 const dustTex = softTex('rgba(150,120,90,.75)', 'rgba(150,120,90,0)');
 export function card(spec, x, z, { y = 0, scale = 1 } = {}) {
-  if (Array.isArray(spec.hair)) spec = Object.assign({}, spec, { hair: HAIR[spec.hair[0]](...spec.hair.slice(1)) }); // film JSON form
+  if (Array.isArray(spec.hair)) spec = Object.assign({}, spec, { hair: HAIR[spec.hair[0]](...spec.hair.slice(1)) }); // film JSON form // film JSON form
   const cv = drawStick(spec);
   if (cv.issues.length) console.error('CARD ISSUES', spec.action, cv.issues.join(', '));
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
@@ -36,6 +36,7 @@ export function card(spec, x, z, { y = 0, scale = 1 } = {}) {
   const g0 = (1 - GROUND / CH) * h;                       // canvas ground line sits on y
   m.position.set(x, y + h / 2 - g0, z); m.userData.card = true;
   m.castShadow = true; m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: tex, alphaTest: 0.5 });
+  m.userData.spec = spec; m.userData.vkey = `${spec.view || 'front'}${spec.face}`;
   scene.add(m);
   // canvas px -> card-local metres (cards are children-friendly: attach lights/fx to the mesh so they turn with it)
   const local = (P) => new THREE.Vector3((P.x / CW - 0.5) * w, (0.5 - P.y / CH) * h, 0.02);
@@ -145,7 +146,12 @@ function placeCast(res) {
     const t = byName[c.gaze]?.at || (Array.isArray(c.gaze) ? [c.gaze[0], c.gaze[2]] : null);
     if (t) { const o = scr(t[0], t[1]); face = Math.sign(o.x - me.x) || 1; gz = [face * 0.8, 0]; }
     if (c.gaze === 'cam') gz = [0, 0];
-    const spec = Object.assign({}, c.spec, { face, pose: Object.assign({}, c.spec.pose || {}, gz ? { gaze: gz } : {}) });
+    const tw = byName[c.gaze]?.at || (Array.isArray(c.gaze) ? [c.gaze[0], c.gaze[2]] : null);
+    // film convention (refs): people facing each other CHEAT 55 % toward the camera so faces stay readable; 'facing' in the film overrides
+    const toCam = Math.atan2(camera.position.x - c.at[0], camera.position.z - c.at[1]);
+    let yaw = c.yaw !== undefined ? c.yaw : toCam;
+    if (c.yaw === undefined && tw) { const tg = Math.atan2(tw[0] - c.at[0], tw[1] - c.at[1]); const d = ((toCam - tg + Math.PI * 3) % (Math.PI * 2)) - Math.PI; yaw = tg + d * 0.55; }
+    const spec = Object.assign({}, c.spec, { face, yaw, pose: Object.assign({}, c.spec.pose || {}, gz ? { gaze: gz } : {}) });
     out[c.name] = card(spec, c.at[0], c.at[1], { scale: c.spec.height || 1 });
   }
   for (const m of res.issues) console.error('BLOCKING', m);
@@ -158,7 +164,20 @@ window.renderFrame = async (f) => {
   if (mod.frame) await mod.frame(ctx, f);
   camera.aspect = W / H; camera.updateProjectionMatrix();
   for (const u of [inkPass.uniforms, dofPass.uniforms]) { u.near.value = camera.near; u.far.value = camera.far; }
-  scene.traverse(o => { if (o.userData.card) { o.lookAt(camera.position.x, o.position.y, camera.position.z); if (o.userData.shadow) o.userData.shadow.position.set(o.position.x, o.userData.shadow.position.y, o.position.z); } }); // yaw-only billboards
+  scene.traverse(o => { if (!o.userData.card) return;
+    if (o.userData.shadow) o.userData.shadow.position.set(o.position.x, o.userData.shadow.position.y, o.position.z);
+    const cp = camera.position, dx = cp.x - o.position.x, dz = cp.z - o.position.z, dy = cp.y - (o.position.y + 0.3);
+    // high camera: tilt the card toward the lens so it never goes edge-on; otherwise yaw-only billboard
+    if (Math.atan2(dy, Math.hypot(dx, dz)) > 0.6) o.lookAt(cp); else o.lookAt(cp.x, o.position.y, cp.z);
+    const sp = o.userData.spec; if (sp.yaw === undefined) return;
+    // view from the angle between the character's world facing (yaw) and the direction to the camera
+    const toCam = Math.atan2(dx, dz); let d = Math.abs(((sp.yaw - toCam + Math.PI * 3) % (Math.PI * 2)) - Math.PI);
+    const view = d < 1.05 ? 'front' : d < 2.1 ? 'side' : 'back';
+    const a = new THREE.Vector3(o.position.x, o.position.y, o.position.z).project(camera), b = new THREE.Vector3(o.position.x + Math.sin(sp.yaw), o.position.y, o.position.z + Math.cos(sp.yaw)).project(camera);
+    const face = Math.sign(b.x - a.x) || 1, key = view + face;
+    if (key !== o.userData.vkey) { o.userData.vkey = key; const cv = drawStick(Object.assign({}, sp, { view, face }));
+      if (cv.issues.length) console.error('CARD ISSUES', sp.action, view, cv.issues.join(', '));
+      o.material.map.image = cv; o.material.map.needsUpdate = true; } }); // yaw-only billboards
   renderND(); composer.render();
 };
 window.ready = true;

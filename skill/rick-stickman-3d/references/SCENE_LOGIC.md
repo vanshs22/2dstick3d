@@ -70,6 +70,20 @@ closer to the work, never stretch the arm.
 - Elbows hang low. For low hands they bend slightly outward. They never point up unless the action asks (hands on hips
   = elbows out).
 
+## 2b. Views: cards are NOT always front-on (refs: over-the-shoulder, behind-the-rider, POV, top-down)
+- Every character has a world facing (`facing` in degrees in the film, else it turns toward its gaze target). The
+  renderer picks the drawn view from the angle between that facing and the camera:
+  - under 60°: **front**;
+  - 60-120°: **side** (profile: one eye at the front edge, narrower body);
+  - over 120°: **back** (no face, back of the head or hat, front details hidden; the own-left hand is on the picture-LEFT).
+- Conversation cheat (as in the refs): two characters facing each other turn 55 % toward the camera, so both faces read.
+  Use an explicit `facing` for a true profile or for over-the-shoulder shots.
+- Over-the-shoulder / POV / riding-behind shots: put the camera behind the character on purpose. The back view then
+  frames what they look at. The refs use this for reveals (bed to window, cart to loop, barrel to target).
+- High camera (above about 35°): the card tilts toward the lens, so it never goes edge-on. Top-down on a lying
+  character uses the `lie` action.
+- Test after any change: `node render.mjs views 0,1,2,3` (front, side, behind, high).
+
 ## 3. Bodies (validator rules, enforced in code)
 - Feet are on the ground unless the action is a jump or a step (`footLift`). The hips lower automatically to keep feet planted.
 - Knees bend toward the facing side. Elbows never bend backwards.
