@@ -117,3 +117,29 @@ closer to the work, never stretch the arm.
 2. Set the camera height and tilt to put the horizon at the same height.
 3. Move the character along the camera ray until the head size matches. Then shift sideways for screen position.
 4. Re-render, run `compare.py`, and fix the largest number gap first (luma → saturation → warmth → DOF → edges).
+
+## 7. Object-first staging (how any manipulation is built)
+Hands never hold "nothing". For any task with an object, place the OBJECT first, then send the hands to its grips:
+- The item is defined in `ITEMS` (char.js) with `grips` (L, R, main), `points` (page, x…) and, for tools, a `tip`.
+  A new object is added there with its grips before it is used.
+- Placement: `chest` (book, box, tray), `face` (newspaper, map: raised to reading height, below the chin), `lap`,
+  `table` (with `height` in m), `ground`, or `[dx, dy]` px. A one-hand item sits on its holding hand's side.
+- Tools: `write:<item>` puts a pen in that hand with its TIP on the item's `page`. The item must be held by the other
+  hand or rest on a table or lap. The same pattern covers pointing at a map (`points.x`), stirring a pot, and so on.
+- Gaze goes automatically to the task object (the pen tip when writing), and the head dips when the object is low.
+- Auto-repair: an object too close to the shoulders slides down and forward until the arms have room. If it still fails,
+  the validator reports it. Never accept a zig-zag arm.
+
+## 8. Visual checklist (look at every frame; any "no" is a fix)
+1. Does each hand do what the sheet says, and is it touching its object at a sensible place (edges of a book, middle
+   of a shovel shaft, the handle of a lantern)?
+2. Does any object float, sit inside the body, or pass through a limb?
+3. Are the arms smooth curves with natural elbows (no zig-zag, no backward elbow, no arm hidden behind the torso while
+   gesturing)?
+4. Is the body posed for the task (bent for ground work, upright for reading, leaning into a push), with both feet on
+   the ground, the seat or the step?
+5. Is the head looking at the work, the speaker or the listener, and does the face fit the beat?
+6. Is the right hand on screen-left (the character's own right)? Do the same props stay in the same hands as in the last
+   shot?
+7. Is the character in contact with the world: contact shadow, the same light tint as the set, and correct occlusion?
+8. Does the world agree with the story so far and the story next (hole dug, sign changed, time of day, weather)?

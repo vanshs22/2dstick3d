@@ -148,6 +148,28 @@ function blade(g, P, ang, c1, c2, k = 1) { g.save(); g.translate(P.x, P.y); g.ro
   g.beginPath(); g.moveTo(-40, 0); g.lineTo(40, 0); g.quadraticCurveTo(46, 72, 0, 112); g.quadraticCurveTo(-46, 72, -40, 0); g.closePath();
   const gr = g.createLinearGradient(-40, 0, 40, 0); gr.addColorStop(0, c1); gr.addColorStop(1, c2); g.fillStyle = gr; g.fill(); ink(g, 6); g.restore(); }
 
+// ---------------- ITEMS: object-first props. The object is placed first; hands go to its GRIPS; tools put their TIP on a POINT.
+// Local coords in canvas px, origin at the object's centre. grips: L/R = the character's left/right hand, main = one-hand grip.
+export const ITEMS = {
+  book:      { carry: 'chest', grips: { R: [-72, 10], L: [72, 10], main: [-72, 10] }, points: { page: [30, -5] },
+    draw(g) { g.beginPath(); g.roundRect(-80, -55, 160, 110, 6); g.fillStyle = '#9a3a2a'; g.fill(); ink(g, 5); g.fillStyle = '#f4ead0'; g.fillRect(-72, -48, 144, 96);
+      g.strokeStyle = 'rgba(0,0,0,.3)'; g.lineWidth = 2; for (let k = -34; k < 42; k += 12) { g.beginPath(); g.moveTo(-60, k); g.lineTo(-8, k); g.moveTo(8, k); g.lineTo(60, k); g.stroke(); } g.beginPath(); g.moveTo(0, -48); g.lineTo(0, 48); ink(g, 3); } },
+  newspaper: { carry: 'face', grips: { R: [-105, 20], L: [105, 20], main: [-105, -40] }, points: { page: [0, 0] },
+    draw(g, o) { g.beginPath(); g.rect(-110, -75, 220, 150); g.fillStyle = '#efe9da'; g.fill(); ink(g, 4); g.fillStyle = '#2a2020'; g.font = 'bold 26px Georgia'; g.textAlign = 'center'; g.fillText(o.text || 'DAILY NEWS', 0, -42);
+      g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = 2; for (let k = -20; k < 66; k += 11) { g.beginPath(); g.moveTo(-96, k); g.lineTo(-6, k); g.moveTo(6, k); g.lineTo(96, k); g.stroke(); } } },
+  notepad:   { carry: 'chest', grips: { R: [-55, 30], L: [-55, 30], main: [-55, 30] }, points: { page: [10, -5] },
+    draw(g) { g.beginPath(); g.rect(-60, -75, 120, 150); g.fillStyle = '#f6f2e4'; g.fill(); ink(g, 4); g.strokeStyle = 'rgba(60,90,160,.4)'; g.lineWidth = 2; for (let k = -50; k < 70; k += 14) { g.beginPath(); g.moveTo(-48, k); g.lineTo(48, k); g.stroke(); }
+      g.strokeStyle = '#3a3a3a'; g.lineWidth = 3; g.beginPath(); g.moveTo(-40, -30); g.bezierCurveTo(-20, -40, 0, -20, 20, -32); g.stroke(); } },
+  pen:       { tool: true, grips: { main: [0, 0] }, tip: [0, 52], angle: -0.5,
+    draw(g) { g.beginPath(); g.moveTo(0, -38); g.lineTo(0, 46); g.lineWidth = 11; g.strokeStyle = INK; g.lineCap = 'round'; g.stroke(); g.lineWidth = 6; g.strokeStyle = '#d8b040'; g.stroke(); g.beginPath(); g.moveTo(-4, 44); g.lineTo(0, 54); g.lineTo(4, 44); g.fillStyle = INK; g.fill(); } },
+  box:       { carry: 'chest', grips: { R: [-78, 20], L: [78, 20], main: [0, 55] },
+    draw(g) { g.beginPath(); g.roundRect(-80, -60, 160, 120, 6); g.fillStyle = '#c89a5a'; g.fill(); ink(g, 5); g.beginPath(); g.moveTo(-80, -20); g.lineTo(80, -20); ink(g, 3); g.fillStyle = 'rgba(0,0,0,.12)'; g.fillRect(-12, -60, 24, 120); } },
+  tray:      { carry: 'chest', grips: { R: [-95, 6], L: [95, 6], main: [0, 6] },
+    draw(g) { g.beginPath(); g.roundRect(-100, -6, 200, 16, 5); g.fillStyle = '#b8b8c0'; g.fill(); ink(g, 4); g.beginPath(); g.roundRect(-30, -50, 40, 44, 6); g.fillStyle = '#f0ece4'; g.fill(); ink(g, 4); } },
+  map:       { carry: 'face', grips: { R: [-115, 20], L: [115, 20], main: [-115, -50] }, points: { x: [30, 10] },
+    draw(g) { g.beginPath(); g.rect(-120, -80, 240, 160); g.fillStyle = '#e8d8a8'; g.fill(); ink(g, 4); g.strokeStyle = '#7a5a30'; g.lineWidth = 3; g.beginPath(); g.moveTo(-90, 40); g.bezierCurveTo(-40, -30, 10, 60, 60, -20); g.stroke(); g.strokeStyle = '#b02020'; g.lineWidth = 6; g.beginPath(); g.moveTo(20, 0); g.lineTo(40, 20); g.moveTo(40, 0); g.lineTo(20, 20); g.stroke(); } },
+};
+
 // ---------------- hair / headwear (drawn over the head: x,y centre, rx, ry, f facing) ----------------
 export const HAIR = {
   bald: () => () => {},
@@ -228,6 +250,43 @@ export function drawStick(spec = {}) {
   const frame = (ln, dr) => { const hip = V(400 + (act.hipX || 0) - f * (act.sit !== undefined ? B.thigh * 0.55 : 0) + Math.sin(ln) * -B.torso * 0.18, GROUND - hipH + dr - (act.air || 0));
     const up = rot(V(0, -1), ln), sd = rot(V(1, 0), ln), at = (lx, ly) => add(hip, add(mul(sd, lx), mul(up, ly)));
     return { hip, up, sd, at, sh: [at(-B.tw * 0.36, B.torso - 58), at(B.tw * 0.36, B.torso - 58)] }; };
+  // --- objects (object-first staging). Built from s.objects and from hand roles: hold:<ITEM> on both hands = two-hand
+  // object at its carry place; hold:<ITEM> on one hand = held by its main grip; write:<ITEM> = pen in that hand, tip on the
+  // item's page (the item itself must be held by the other hand or rest on a table/lap).
+  const objs = (s.objects || []).map(o => Object.assign({}, o));
+  const itemHands = {};
+  for (const [h, r] of Object.entries(roles)) { const [kind, arg] = r.split(':'); if (kind === 'hold' && ITEMS[arg]) (itemHands[arg] = itemHands[arg] || []).push(h);
+    if (kind === 'write') objs.push({ item: 'pen', hands: { [h]: 'main' }, tipTo: { item: arg, point: 'page' } }); }
+  for (const [it, hs] of Object.entries(itemHands)) if (!objs.some(o => o.item === it)) objs.push({ item: it, at: ITEMS[it].carry, hands: Object.fromEntries(hs.map(h => [h, hs.length > 1 ? h : 'main'])) });
+  for (const o of objs) for (const h of Object.keys(o.hands || {})) { delete hold[h === 'R' ? 0 : 1]; shape[h === 'R' ? 0 : 1] = 'fist'; }
+  const HI = (h) => (h === 'R' ? 0 : 1), PXM = CH / 2.1;                        // px per metre (card is 2.1 m)
+  function placeObjects(Fr) {
+    const one = (o) => o.hands && Object.keys(o.hands).length === 1 ? HI(Object.keys(o.hands)[0]) : null;
+    for (const o of objs) { const I = ITEMS[o.item]; o.ang = o.angle ?? I.angle ?? 0;
+      if (o.tipTo) continue;
+      let P;
+      const side = one(o) === null ? f : (one(o) === 1 ? 1 : -1);
+      if (Array.isArray(o.at)) P = V(400 + o.at[0] * f, GROUND - o.at[1]);
+      else if (o.at === 'face') P = Fr.at(f * 70, B.torso * 0.78);                       // raised reading height, below the chin
+      else if (o.at === 'lap') P = add(Fr.hip, V(f * 90, -30));
+      else if (o.at === 'table') P = V(400 + f * 170, GROUND - (o.height ?? 0.75) * PXM - 6);
+      else if (o.at === 'ground') P = V(400 + f * 170, GROUND - 8);
+      else P = one(o) !== null ? Fr.at(side * 70, B.torso * 0.5) : Fr.at(f * 55, B.torso * 0.5);   // chest: one-hand items sit on the holding hand's side
+      // auto-repair: hands need room. Slide the object down/forward until every grip is >= 62 % of arm length from its shoulder
+      for (let it = 0; it < 20 && o.hands; it++) { let tight = false;
+        for (const [h, gname] of Object.entries(o.hands)) { const I = ITEMS[o.item], gp = I.grips[gname] || I.grips.main, gx = gname === 'L' || gname === 'R' ? gp[0] : gp[0] * f;
+          if (len(sub(add(P, rot(V(gx, gp[1]), o.ang)), Fr.sh[HI(h)])) < (B.upper + B.fore) * 0.62) tight = true; }
+        if (!tight) break; P = add(P, V(f * 6, 14)); }
+      o.P = P; }
+    for (const o of objs) if (o.tipTo) { const I = ITEMS[o.item], tgt = objs.find(x => x.item === o.tipTo.item);
+      if (!tgt) { issues.push(`${o.item}: writes on '${o.tipTo.item}' but nothing holds or supports it`); o.P = Fr.at(f * 120, B.torso * 0.5); continue; }
+      const pt = ITEMS[tgt.item].points?.[o.tipTo.point] || [0, 0], T = add(tgt.P, rot(V(pt[0] * f, pt[1]), tgt.ang));
+      o.ang = (I.angle || 0) * f; o.P = sub(T, rot(V(I.tip[0], I.tip[1]), o.ang)); o.tipAt = T; }
+    for (const o of objs) for (const [h, gname] of Object.entries(o.hands || {})) { const I = ITEMS[o.item];
+      const gp = I.grips[gname] || I.grips.main; const gx = (o.item === 'pen' ? gp[0] : (gname === 'L' || gname === 'R' ? gp[0] : gp[0] * f));
+      handT[HI(h)] = add(o.P, rot(V(gx, gp[1]), o.ang)); }
+  }
+  placeObjects(frame(lean, drop));
   const arm = B.upper + B.fore - 4;
   for (let it = 0; it < 60; it++) {
     const F = frame(lean, drop); let worst = 0, dir = 0;
@@ -246,6 +305,10 @@ export function drawStick(spec = {}) {
     if (!bad) break; drop += 5;
   }
   const F = frame(lean, drop), { hip, up, at } = F;
+  if (objs.length) { placeObjects(F);
+    const task = objs.find(o => o.tipTo) || objs.find(o => !ITEMS[o.item].tool);
+    if (task && !(s.pose && s.pose.gaze)) { const hd = add(at(0, B.torso), mul(up, B.ry * 0.6)), d = sub(task.tipAt || task.P, hd), L = len(d) || 1;
+      act.gaze = [d.x / L, -d.y / L]; if (d.y > 40) act.headDown = Math.min(0.28, d.y / 900); } }
   const neck = at(0, B.torso);
   const headDown = act.headDown ?? (act.ground ? 0.2 : 0);
   const head = add(add(neck, mul(up, B.ry * 0.6)), V(f * B.r * headDown * 0.6, B.r * headDown * 0.5));
@@ -272,10 +335,13 @@ export function drawStick(spec = {}) {
     const score = (x) => x.E.y + (act.bendArms === -1 ? 3 : low ? 0.6 : 0) * out(x);                        // elbows hang low; low hands also a bit outward
     let { E, T, reached } = score(a) > score(b) ? a : b;
     if (!reached && handT[k].y >= F.sh[k].y + 20) issues.push(`hand ${k} short of ground target`);
+    const u1 = sub(F.sh[k], E), u2 = sub(T, E), ang = Math.acos(clamp((u1.x * u2.x + u1.y * u2.y) / ((len(u1) * len(u2)) || 1), -1, 1));
+    if (ang < 0.6) issues.push(`${k ? 'L' : 'R'} arm folded into a zig-zag (elbow ${Math.round(ang * 57)}°): move the hand target away from the shoulder`);
     noodle(g, F.sh[k], E, T, B.limb); hand(g, T, sub(T, E), shape[k], B.limb); return T; };
   const back = f > 0 ? 0 : 1, front = 1 - back;
   // draw order: a passive hand behind the body; any active hand (gesture, wave, point, holding, raised) in front of it
-  const active = (k) => shape[k] !== 'fist' || hold[k] || handT[k].y < F.sh[k].y - 30;
+  const objHand = (k) => objs.some(o => Object.keys(o.hands || {}).some(h => HI(h) === k));
+  const active = (k) => shape[k] !== 'fist' || hold[k] || objHand(k) || handT[k].y < F.sh[k].y - 30;
   const behind = [0, 1].filter(k => k === back && !active(k)), inFront = [0, 1].filter(k => !behind.includes(k));
   for (const k of behind) { hands[k] = drawArm(k); if (hold[k]) PROPS[hold[k]].draw(g, hands[k], f, s.holdOpts || {}); }
   // --- torso garment
@@ -310,8 +376,20 @@ export function drawStick(spec = {}) {
   if (o.pocket) { const P = at(-s.light * f * w * 0.42, 50); g.save(); g.translate(P.x, P.y); g.rotate(lean); g.beginPath(); g.roundRect(-22, -20, 44, 38, 6); g.fillStyle = o.pocket; g.fill(); ink(g, 4); g.restore(); }
   if (o.badge) { const P = at(f * w * 0.4, T - 90); dot(g, P, 15, o.badge); ink(g, 3); }
   bodyPath(); ink(g, B.r * 0.095);
+  for (const o of objs) { g.save(); g.translate(o.P.x, o.P.y); g.rotate(o.ang); if (!ITEMS[o.item].tool && f < 0) g.scale(1, 1); ITEMS[o.item].draw(g, o); g.restore(); }
   // --- front arm + prop
   for (const k of inFront) { hands[k] = drawArm(k); if (hold[k]) PROPS[hold[k]].draw(g, hands[k], f, s.holdOpts || {}); }
+  // --- character-logic validator (geometry, verb-agnostic)
+  for (const o of objs) {
+    for (const [h, gname] of Object.entries(o.hands || {})) { const k = HI(h), d = len(sub(hands[k], handT[k]));
+      if (d > 12) issues.push(`${h} hand misses the ${gname} grip of ${o.item} by ${Math.round(d)} px`); }
+    const supported = Object.keys(o.hands || {}).length || ['table', 'ground', 'lap'].includes(o.at) || Array.isArray(o.at);
+    if (!supported) issues.push(`${o.item} floats: no hand holds it and nothing supports it`);
+  }
+  for (const k of [0, 1]) { const S = F.sh[k], T = hands[k], { E } = ik(S, handT[k], B.upper, B.fore, 1);
+    if (len(sub(T, head)) < B.rx * 0.85 && !['facepalm', 'think', 'drink'].includes(s.action)) issues.push(`hand ${k ? 'L' : 'R'} is inside the head`); }
+  const com = (hip.x + at(0, B.torso).x * 1.4 + head.x) / 3.4, fx0 = Math.min(...feet.map(p => p.x)) - 70, fx1 = Math.max(...feet.map(p => p.x)) + 70;
+  if (!act.air && !act.lie && act.sit === undefined && !['run', 'fall', 'push', 'pull'].includes(s.action) && (com < fx0 || com > fx1)) issues.push('off balance: body weight is outside the feet');
   // --- head: wide ellipse, warm crescent, brushy outline heavier at the bottom
   const tilt = lean * 0.25 + (act.headTilt || 0), { rx, ry } = B;
   // hand-drawn asymmetry (seeded per character so it stays the same every shot): lumpy outline, uneven features

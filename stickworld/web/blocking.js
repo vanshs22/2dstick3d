@@ -16,6 +16,7 @@
 //       says?: true,                      // speaking in this shot (mouth open on its words, faces the listener)
 //     } } }]
 // }
+import { ACTIONS, ITEMS, PROPS } from './char.js';
 export const TWO_HANDED = new Set(['box', 'book', 'shovel']);
 const NEEDS = { plant: ['sapling'], dig: ['shovel', 'spade'], hammer: ['hammer'], read: ['book', 'paper'], drink: ['cup'], carry: ['box', 'bag'] };
 const GROUND_WORK = new Set(['plant', 'dig', 'pickup']);
@@ -34,13 +35,19 @@ export function resolve(film, i) {
     for (const h of ['L', 'R']) {
       const role = c.hands[h]; if (!role) { err(`${name}: hand ${h} has no role`); continue; }
       const [kind, arg] = role.split(':');
-      if (!['free', 'gesture', 'wave', 'point', 'work', 'hold', 'touch', 'rest'].includes(kind)) err(`${name}: hand ${h} role '${role}' unknown`);
+      if (!['free', 'gesture', 'wave', 'point', 'work', 'hold', 'write', 'touch', 'rest'].includes(kind)) err(`${name}: hand ${h} role '${role}' unknown`);
       if (kind === 'hold') { const p = props[arg]; if (!p) err(`${name}: holds '${arg}' but the shot has no such prop`);
         else if (p.holder !== name) err(`${name}: holds '${arg}' but its holder is ${p.holder}`); hold[h] = arg; }
+      if ((kind === 'hold' || kind === 'write') && !ITEMS[arg] && !PROPS[arg]) err(`${name}: '${arg}' is not in the item library (add it to ITEMS/PROPS in char.js with grips)`);
+      if (kind === 'write') { const other = c.hands[h === 'L' ? 'R' : 'L'] || '', onSurface = (c.objects || []).some(o => o.item === arg && ['table', 'lap', 'ground'].includes(o.at));
+        if (other !== `hold:${arg}` && !onSurface) err(`${name}: writes on '${arg}' but the other hand doesn't hold it and it isn't on a table/lap`); }
       if (kind === 'touch' && !(arg in props) && !(arg in (shot.chars || {})) && arg !== 'ground') err(`${name}: hand ${h} touches unknown '${arg}'`);
     }
     for (const it of Object.values(hold)) if (TWO_HANDED.has(it) && !(hold.L === it && hold.R === it) && c.action !== 'dig' && c.action !== 'holdLow') err(`${name}: '${it}' is two-handed (or say why not)`);
     for (const [it, p] of Object.entries(props)) if (p.holder === name && !Object.values(hold).includes(it)) err(`${name}: is the holder of '${it}' but no hand holds it`);
+    // a verb the engine doesn't know must be thought through: body, tool, contact, effect (SCENE_LOGIC §1)
+    if (!ACTIONS[c.action]) { const t = c.task || {}; const miss = ['body', 'tool', 'contact', 'effect'].filter(k => !t[k]);
+      if (miss.length) err(`${name}: unknown verb '${c.action}': declare task.${miss.join(', task.')} and give pose.hands/lean/feet that do it`); }
     // action needs a tool; ground work needs the hands at the ground
     if (NEEDS[c.action] && !NEEDS[c.action].some(t => Object.values(hold).includes(t) || props[t])) err(`${name}: '${c.action}' needs one of ${NEEDS[c.action]}`);
     if (GROUND_WORK.has(c.action) && c.gaze !== 'work') err(`${name}: works at the ground, so gaze must be 'work'`);
@@ -70,7 +77,8 @@ export function resolve(film, i) {
     const handIdx = (h) => (h === 'R') === (face > 0) ? 1 : 0;                         // front hand = index 1 when facing right
     // hand roles go straight to the drawer: R = screen-left hand, L = screen-right (cards face the camera)
     const spec = Object.assign({}, who, { action: c.action, emotion: c.emotion, face, seed: name,
-      hands: Object.fromEntries(Object.entries(c.hands).map(([h, r]) => [h, r.startsWith('touch') ? 'work' : r])) });
+      hands: Object.fromEntries(Object.entries(c.hands).map(([h, r]) => [h, r.startsWith('touch') ? 'work' : r])), objects: c.objects, pose: c.pose });
+    if (!ACTIONS[c.action]) spec.action = 'stand';   // unknown verbs are built from pose + roles + objects
     if (c.gaze === 'cam') spec.pose = Object.assign({}, spec.pose, { gaze: [0, 0] });
     if (c.says && spec.emotion === 'neutral') spec.emotion = 'talk';
     cards.push({ name, spec, at: c.at, gaze: c.gaze, face, holdLR: hold });
