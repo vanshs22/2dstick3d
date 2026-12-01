@@ -61,3 +61,14 @@ Kit" 03_CAMERA_GRAMMAR: three refs checked by eye) and the "3D Animation Master 
 | saturation | 72 (kitchen 42) | 123 | biggest gap: richer wall/floor/cabinet colours, grade sat up on interiors |
 | loudness / peak | -14.9 LUFS / -1.1 dBTP | -14 LUFS | OK |
 Fix order: saturation, then brightness, then roll.
+
+## 5. Gates added in round 6 (all automatic, printed in the render log)
+- **Resolution:** render native 1080x1920 (`render.mjs` default; the page gets `w`/`h`). Never upscale. Ink widths scale with height.
+- **Gate L (look):** export `LOOK = { frame, lum: 111, sat: 123 }` from each take. The engine measures that frame like
+  `analyze_ref.py` and steers exposure + grade until within ±6-10 %. `LOOK ISSUE` = the place's colours are too pale:
+  change the palette (walls, floor, props), not the grade. The kitchen passed only after warm yellow walls + terracotta floor.
+- **Placement:** things on one surface never overlap (`PLACE ISSUE COLLISION`); a pan handle may overhang (`overhang: 0.22`).
+- **Reach slide** (hand into a counter) only for a hand in frame and at most 0.3 m, or the character visibly moves in depth.
+- **Storyboard before render:** one still per beat (start, each key, mid-move) labelled with beat + word, sent to the user.
+  Camera rules from round 6: dolly along the front of the room, never a whip across it; a reaction shot is clean (no
+  half-cut person at the edge); nothing in the foreground covers the speaker (remove the jug, don't frame around it).

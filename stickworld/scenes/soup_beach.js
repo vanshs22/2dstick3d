@@ -3,6 +3,7 @@ import { buildPlace } from '../sets/place.js';
 import { HAIR } from '../web/char.js';
 import { beat, act } from '../web/motion.js';
 import { OFFSET } from './soup_kitchen.js';
+export const LOOK = { frame: 290, lum: 111, sat: 123 };
 export async function build(ctx) {
   const { THREE, card, autoCamera, dof, ink, bloom, grade } = ctx;
   const words = (await (await fetch('/films/soup/voice.words.json')).json()).map(([w, s, e]) => ({ w, s: s + OFFSET, e: e + OFFSET }));
@@ -13,7 +14,7 @@ export async function build(ctx) {
   const mom = card({ action: 'point', yaw: Math.atan2(boat.x + 0.6, boat.z - 2.6), outfit: { garment: 'dress', color: '#c85a4a', apron: '#f4ead8' }, hair: HAIR.bun('#5a3a2a'), hairColor: '#5a3a2a', emotion: 'happy', seed: 'mom' }, -0.6, 2.6, { scale: 1.2 });
   // they watch the sea, so the camera stands behind them on the land side (3/4 back view: allowed, the story is what they see)
   ctx.take = [
-    { t: 6.4, pos: [1.0, 1.4, -1.6], look: [-0.1, 1.15, 3.2], fov: 50 },
+    { t: 6.4, pos: [0.35, 1.4, -1.9], look: [-0.2, 1.15, 3.2], fov: 50 },
     { t: beat(words, 'boats'), pos: [0.95, 1.5, -0.4], look: [-6, 3.5, 120], fov: 40, ease: 'ref' },   // push past them toward the boats on "boats"
   ];
   ctx.cast = { kid, mom, words }; ctx.mustSee([]);

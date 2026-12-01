@@ -117,9 +117,17 @@ async function placeItems(ctx, A, items) {
     else if (it.on) { const b = placed[it.on]; if (!b) throw new Error(`'${it.id || it.prop}' is placed on '${it.on}', which is not placed (yet)`);
       o.position.set(b.position.x + (it.dx || 0), topOf(b) - 0.005, b.position.z + (it.dz || 0));
       // a thing ON a surface stays ON it: keep its footprint inside the support's top (2 cm margin); a plate never hangs off a table edge
-      const sb = new THREE.Box3().setFromObject(b), m = 0.02, hx = width / 2, hz = depth / 2, x0 = o.position.x, z0 = o.position.z;
+      const sb = new THREE.Box3().setFromObject(b), m = 0.02 - (it.overhang || 0), hx = width / 2, hz = depth / 2, x0 = o.position.x, z0 = o.position.z;   // overhang: a pan handle may stick out past the edge
       o.position.x = Math.min(sb.max.x - m - hx, Math.max(sb.min.x + m + hx, o.position.x)); o.position.z = Math.min(sb.max.z - m - hz, Math.max(sb.min.z + m + hz, o.position.z));
-      if (Math.hypot(o.position.x - x0, o.position.z - z0) > 0.01) console.error(`PLACE ISSUE ${it.id || it.prop} overhung the edge of ${it.on}; moved ${(Math.hypot(o.position.x - x0, o.position.z - z0) * 100).toFixed(0)} cm inward`); }
+      if (Math.hypot(o.position.x - x0, o.position.z - z0) > 0.01) console.error(`PLACE ISSUE ${it.id || it.prop} overhung the edge of ${it.on}; moved ${(Math.hypot(o.position.x - x0, o.position.z - z0) * 100).toFixed(0)} cm inward`);
+      // things on one surface never interpenetrate: push the newcomer sideways clear of each earlier neighbour, else report
+      const mine = () => { o.updateMatrixWorld(true); return new THREE.Box3().setFromObject(o); }, others = (onSurface[it.on] = onSurface[it.on] || []);
+      for (let pass = 0; pass < 3; pass++) for (const q of others) { const A = mine(); if (A.max.x <= q.box.min.x + 0.005 || A.min.x >= q.box.max.x - 0.005 || A.max.z <= q.box.min.z + 0.005 || A.min.z >= q.box.max.z - 0.005) continue;
+        const dxp = q.box.max.x - A.min.x + 0.02, dxn = A.max.x - q.box.min.x + 0.02; o.position.x += (A.getCenter(new THREE.Vector3()).x >= q.box.getCenter(new THREE.Vector3()).x ? dxp : -dxn); }
+      { const A = mine(); const hit = others.find(q => !(A.max.x <= q.box.min.x + 0.005 || A.min.x >= q.box.max.x - 0.005 || A.max.z <= q.box.min.z + 0.005 || A.min.z >= q.box.max.z - 0.005));
+        if (hit) console.error(`PLACE ISSUE COLLISION ${it.id || it.prop} overlaps ${hit.name} on ${it.on}: no room, choose another spot or a smaller object`);
+        if (!it.overhang && (A.min.x < sb.min.x - 0.01 || A.max.x > sb.max.x + 0.01)) console.error(`PLACE ISSUE ${it.id || it.prop} pushed off the edge of ${it.on} by its neighbours`);
+        others.push({ name: it.id || it.prop, box: A }); } }
     else if (it.against && R) { const a = it.at || [0];
       if (it.against === 'back') o.position.set(a[0], 0, R.d - 0.08 - depth / 2);
       if (it.against === 'left') o.position.set(-R.w / 2 + 0.08 + width / 2, 0, a[0]);
@@ -140,7 +148,9 @@ async function placeItems(ctx, A, items) {
   return placed;
 }
 
+const onSurface = {};   // support id -> footprints already standing on it (reset per place)
 export async function buildPlace(ctx, spec) {
+  for (const k in onSurface) delete onSurface[k];
   const A = Object.assign({}, ARCHETYPES[spec.archetype] || {}, spec);
   const S = sky(ctx, spec.time || 'day', spec.weather || 'clear');
   ctx.sunPos = S.sun.position.clone();

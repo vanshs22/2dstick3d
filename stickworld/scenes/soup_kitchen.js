@@ -1,48 +1,54 @@
-// FILM "soup", take A (kitchen, 0-6.6 s): one continuous camera visits Mom -> the pot (on "soup") -> the son (on "son").
-// Narration timing: films/soup/voice.words.json (voice starts at OFFSET s).
+// FILM "soup", take A (kitchen, 0-6.6 s). STORYBOARD (camera = one dolly on the room's front side, never crossing the room):
+//  A1 0-1.2 s   MS: Mom stirring the open pot at the hob, son soft in the foreground       "Every single morning,"
+//  A2 ->3.3 s   push-in (dolly + lens) to the pot insert, steam, spoon circling            lands on "soup"
+//  A3 ->4.0 s   pull back + tilt down to the son's MCU at the breakfast table              lands on "son"
+//  A4 ->6.6 s   clean reaction MCU: he laughs, camera creeps in                           "Nobody ever ate it."
+// Staging for that: table mid-room, son on its far side FACING the camera, Mom at the stove behind and to the right.
 import { buildPlace } from '../sets/place.js';
 import { steam } from './lib.js';
 import { topOf } from '../web/models.js';
 import { HAIR } from '../web/char.js';
 import { beat, act } from '../web/motion.js';
 export const OFFSET = 0.6;
+export const LOOK = { frame: 20, lum: 111, sat: 123 };
 export async function build(ctx) {
-  const { THREE, scene, card, seat, autoCamera, dof, ink, bloom, grade } = ctx;
+  const { THREE, scene, card, seat, dof, ink, bloom, grade } = ctx;
   const words = (await (await fetch('/films/soup/voice.words.json')).json()).map(([w, s, e]) => ({ w, s: s + OFFSET, e: e + OFFSET }));
-  const P = await buildPlace(ctx, { archetype: 'kitchen', time: 'morning' });
+  const P = await buildPlace(ctx, { archetype: 'kitchen', time: 'morning',
+    remove: ['small_wooden_table_01', 'dining_chair_02', 'carved_wooden_plate', 'hamburger_buns', 'tea_set_01', 'hanging_industrial_lamp'],
+    extra: [{ id: 'small_wooden_table_01', at: [-0.35, 2.15] }, { id: 'dining_chair_02', beside: 'small_wooden_table_01', side: 'back', gap: 0.22 },
+      { id: 'carved_wooden_plate', on: 'small_wooden_table_01', dx: 0, dz: 0.1 }, { id: 'hamburger_buns', on: 'small_wooden_table_01', dx: 0.28, dz: -0.1 }, { id: 'hanging_industrial_lamp', ceiling: [-0.35, 2.15], height: 0.9 }] });
   const pot = P.placed.pot_enamel_01, potTop = new THREE.Vector3(pot.position.x, topOf(pot) - 0.07, pot.position.z);
   steam(THREE, scene, potTop.clone().add(new THREE.Vector3(0, 0.05, 0)));
   const stoveB = new THREE.Box3().setFromObject(P.placed.electric_stove);
-  const mom = card({ action: 'stand', yaw: Math.PI / 2 + 0.45, outfit: { garment: 'dress', color: '#c85a4a', apron: '#f4ead8' }, hair: HAIR.bun('#5a3a2a'), hairColor: '#5a3a2a', seed: 'mom',
+  const mom = card({ action: 'stand', yaw: Math.PI / 2 + 0.65, outfit: { garment: 'dress', color: '#c85a4a', apron: '#f4ead8' }, hair: HAIR.bun('#5a3a2a'), hairColor: '#5a3a2a', seed: 'mom',
     emotion: 'focused', hands: { L: 'rest:hip' }, reachWorld: { R: { world: potTop.toArray(), item: 'spoon' } } }, pot.position.x - 0.62, stoveB.min.z - 0.14, { scale: 1.2 });
-  const chair = P.placed.all.filter(e => e.id === 'dining_chair_02').map(e => e.o).sort((a, b) => b.position.x - a.position.x)[0];
+  const chair = P.placed.dining_chair_02;
   const kid = card({ action: 'sit', outfit: { garment: 'tee', color: '#3a7ac8' }, hair: HAIR.short('#7a4a20'), emotion: 'happy', seed: 'kid', hands: { R: 'rest:lap', L: 'rest:lap' } }, 0, 0, { scale: 0.75 });
   seat(kid, chair);
-  const bounds = { x0: -P.room.w / 2 + 0.3, x1: P.room.w / 2 - 0.3, z0: -0.4, z1: P.room.d - 0.8 };
-  // camera keys from autoCamera poses (clean views), timed ON the words that name each subject
-  const A = autoCamera([mom], { shot: 'medium', prefer: Math.PI * 0.95, height: 1.35, mustSee: [P.placed.electric_stove, pot], bounds });
-  const K = autoCamera([kid], { shot: 'medium', prefer: -Math.PI * 0.6, height: 1.2, mustSee: [P.placed.small_wooden_table_01], bounds });
-  const toPot = A.pos.clone().sub(potTop).setY(0).normalize(), potCam = potTop.clone().add(toPot.multiplyScalar(1.15)).setY(potTop.y + 0.55);
-  const v = (x) => x.toArray();
+  const head = (c) => c.localToWorld(c.userData.anchor('head').clone());
+  const kh = head(kid), mh = head(mom);
   ctx.take = [
-    { t: 0, pos: v(A.pos.clone().add(new THREE.Vector3(0, 0.1, 0)).lerp(potTop, -0.12)), look: v(A.look), fov: A.fov + 4 },            // frame 0 = hook image: Mom at the stove
-    { t: 0.9, pos: v(A.pos), look: v(A.look), fov: A.fov },                                                                               // creep in
-    { t: beat(words, 'soup'), pos: v(potCam), look: v(potTop), fov: 40, ease: 'ref' },                                                     // push-in lands on "soup"
-    { t: beat(words, 'son'), pos: v(K.pos), look: v(K.look), fov: K.fov, ease: 'ref' },   // pull-back travel to the son on "son"
-    { t: beat(words, 'it'), pos: v(K.pos.clone().lerp(K.look, 0.35)), look: v(K.look), fov: K.fov - 4, ease: 'ref' },                    // push-in on his laugh
+    { t: 0, pos: [mom.position.x + 0.05, 1.55, -0.3], look: [(mh.x + potTop.x) / 2, mh.y - 0.55, mh.z], fov: 46 },                        // A1 MS Mom (son low in the foreground)
+    { t: 1.1, pos: [mom.position.x + 0.05, 1.55, -0.1], look: [(mh.x + potTop.x) / 2, mh.y - 0.55, mh.z], fov: 44 },                      //    creep
+    { t: beat(words, 'soup'), pos: [potTop.x + 0.35, 1.75, 1.55], look: [potTop.x + 0.12, potTop.y, potTop.z], fov: 26 },             // A2 insert lands on "soup"
+    { t: beat(words, 'son'), pos: [kh.x - 0.25, 1.3, 0.75], look: [kh.x - 0.05, kh.y - 0.05, kh.z], fov: 42 },                         // A3 MCU son lands on "son"
+    { t: beat(words, 'it'), pos: [kh.x - 0.22, 1.28, 0.95], look: [kh.x - 0.05, kh.y - 0.05, kh.z], fov: 40 },                           // A4 creep in on the laugh
   ];
-  ctx.cast = { mom, kid, words, potTop }; ctx.mustSee([]);
-  dof.range.value = 1.4; dof.maxR.value = 2.5; ink.width.value = 1.6; ink.strength.value = 0.8; bloom.strength = 0.3; bloom.threshold = 1.1; grade.sat.value = 1.08;
+  ctx.cast = { mom, kid, words, potTop, mh }; ctx.mustSee([]);
+  dof.range.value = 0.9; dof.maxR.value = 3; ink.width.value = 1.6; ink.strength.value = 0.85; bloom.strength = 0.25; bloom.threshold = 1.2; grade.sat.value = 1.15;
   ctx.caption('');
   return P;
 }
 export function frame(ctx, f) {
-  const t = f / ctx.fps, { mom, kid, words, potTop } = ctx.cast, c = ctx.camAt(ctx.take, t);
+  const t = f / ctx.fps, { mom, kid, words, potTop, mh } = ctx.cast, c = ctx.camAt(ctx.take, t);
   ctx.applyCam(ctx.camera, c);
-  ctx.dof.focus.value = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]);   // focus follows the subject
-  const a = t * 2 * Math.PI * 0.7;   // stirring: spoon tip circles inside the pot
+  const dLook = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]), dMom = Math.hypot(c.pos[0] - mh.x, c.pos[1] - mh.y, c.pos[2] - mh.z);
+  ctx.dof.focus.value = dLook;   // focus follows the subject
+  const a = t * 2 * Math.PI * 0.7;
   mom.userData.spec.reachWorld.R.world = [potTop.x + 0.045 * Math.cos(a), potTop.y, potTop.z + 0.035 * Math.sin(a)];
   ctx.life(mom, t, 1); ctx.life(kid, t, 2);
-  kid.userData.spec.emotion = t >= beat(words, 'laughed') ? 'laugh' : 'happy';
-  if (t >= beat(words, 'laughed')) kid.userData.bob = (kid.userData.bob || 0) + 0.025 * Math.abs(Math.sin((t - beat(words, 'laughed')) * 14)) * act(t, beat(words, 'laughed'));   // laugh shake
+  const tl = beat(words, 'laughed');
+  kid.userData.spec.emotion = t >= tl ? 'laugh' : 'happy';
+  if (t >= tl) kid.userData.bob += 0.02 * Math.abs(Math.sin((t - tl) * 14)) * act(t, tl) * Math.max(0.3, 1 - (t - tl) / 2.5);
 }

@@ -12,7 +12,7 @@ import { life as lifeAt, camAt, applyCam } from './motion.js';
 let MUST_SEE = [];   // module-level state lives at the TOP: scenes run during import, before later declarations exist
 
 const P = new URLSearchParams(location.search);
-const W = +(P.get('w') || 720), H = +(P.get('h') || 1280);
+const W = +(P.get('w') || 1080), H = +(P.get('h') || 1920);   // native delivery size: never render small and upscale (blur)
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 renderer.setSize(W, H); renderer.setPixelRatio(1);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -177,11 +177,12 @@ function placeCast(res) {
   for (const m of res.issues) console.error('BLOCKING', m);
   return out;
 }
-const ctx = { THREE, scene, camera, renderer, card, stage, autoCamera, seat, placeCast, life, camAt, applyCam, fps: 30, mustSee: (l = []) => { MUST_SEE = l; }, ink: inkPass.uniforms, dof: dofPass.uniforms, bloom, grade: gradePass.uniforms, caption };
+const ctx = { THREE, scene, camera, renderer, card, stage, autoCamera, seat, placeCast, life, camAt, applyCam, fps: 30, mustSee: (l = []) => { MUST_SEE = l; }, autoLook, ink: inkPass.uniforms, dof: dofPass.uniforms, bloom, grade: gradePass.uniforms, caption };
 // soft studio environment light on every material unless the scene sets its own (shapes surfaces, gives edges a sheen)
 scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.35;
 const mod = await import(`../scenes/${P.get('scene')}.js`);
 await mod.build(ctx);
+inkPass.uniforms.width.value *= H / 1280;   // ink widths are authored for 1280 px tall frames: keep the same look at any resolution
 // shot-level character checks (run every frame): intersections, standing inside geometry, faces cut by the frame or covered by
 // the caption. Printed as SHOT ISSUE lines; a shot with any SHOT ISSUE is not finished.
 // MUST-SEE: the objects a shot exists to show (the cook's stove and pot, the shell being picked up). visibleFrac samples the
@@ -307,7 +308,23 @@ function autoCamera(cards, { shot = 'medium', prefer = 0, height = 1.45, fov = 5
 }
 // film life for one character at time t (s): bob + blink. Call for every visible card in frame(ctx, f).
 function life(card, t, seed = 1) { const L = lifeAt(t, seed); card.userData.bob = L.bob * card.scale.y; card.userData.spec.blink = L.blink; }
+// LOOK MATCH (gate L): measure the graded frame like tools/analyze_ref.py (grey mean, HSV S mean, 0-255) and steer
+// exposure + grade saturation until both sit within +-6 % of the reference medians (lum 111, sat 123). Call once per place
+// with the camera on a representative view. Prints LOOK before/after; LOOK ISSUE if it cannot get there.
+function measure() { renderND(); composer.render(); const c = document.createElement('canvas'); c.width = 108; c.height = 192; const g = c.getContext('2d');
+  g.drawImage(renderer.domElement, 0, 0, 108, 192); const d = g.getImageData(0, 0, 108, 192).data; let L = 0, S = 0, n = 0;
+  for (let i = 0; i < d.length; i += 4) { const r = d[i], gg = d[i + 1], b = d[i + 2], mx = Math.max(r, gg, b), mn = Math.min(r, gg, b); L += 0.299 * r + 0.587 * gg + 0.114 * b; S += mx ? (mx - mn) / mx * 255 : 0; n++; }
+  return { lum: L / n, sat: S / n }; }
+function autoLook({ lum = 111, sat = 123 } = {}) { let m = measure(); const m0 = m;
+  for (let k = 0; k < 6 && (Math.abs(m.lum / lum - 1) > 0.06 || Math.abs(m.sat / sat - 1) > 0.06); k++) {
+    renderer.toneMappingExposure = Math.min(2.2, Math.max(0.45, renderer.toneMappingExposure * Math.pow(lum / m.lum, 0.9)));
+    gradePass.uniforms.sat.value = Math.min(1.9, Math.max(0.7, gradePass.uniforms.sat.value * Math.pow(sat / Math.max(1, m.sat), 0.8))); m = measure(); }
+  const ok = Math.abs(m.lum / lum - 1) <= 0.08 && Math.abs(m.sat / sat - 1) <= 0.1;
+  console.error(`LOOK ${ok ? 'OK' : 'ISSUE'} lum ${m0.lum.toFixed(0)}->${m.lum.toFixed(0)} (target ${lum}), sat ${m0.sat.toFixed(0)}->${m.sat.toFixed(0)} (target ${sat}); exposure ${renderer.toneMappingExposure.toFixed(2)}, grade sat ${gradePass.uniforms.sat.value.toFixed(2)}${ok ? '' : ' -> the PLACE needs richer colours (walls, floor, props), the grade cannot fake it'}`);
+  return m; }
+let looked = false;
 window.renderFrame = async (f) => {
+  if (mod.LOOK && !looked) { looked = true; await window.renderFrame(mod.LOOK.frame); autoLook(mod.LOOK); }   // calibrate the look once per take on a fixed frame (same result whatever frame range is rendered)
   if (mod.frame) await mod.frame(ctx, f);
   camera.aspect = W / H; camera.updateProjectionMatrix();
   for (const u of [inkPass.uniforms, dofPass.uniforms]) { u.near.value = camera.near; u.far.value = camera.far; }
@@ -341,9 +358,9 @@ window.renderFrame = async (f) => {
   // Slide such a card toward the lens and shrink it by the same ratio: the picture is identical, the reaching hand stays in front.
   scene.traverse(o => { const pts = o.userData.reachPts; if (!o.userData.card || !pts || !pts.length) return;
     const ms = []; scene.traverse(m => { if (m.isMesh && !m.userData.card && !m.userData.noInk && m.visible) ms.push(m); });
-    let need = 0; for (const hw of pts) { const dc = hw.distanceTo(camera.position), rr = new THREE.Raycaster(camera.position, hw.clone().sub(camera.position).normalize(), 0.1, dc);
+    let need = 0; for (const hw of pts) { const sp = hw.clone().project(camera); if (sp.z > 1 || Math.abs(sp.x) > 1 || Math.abs(sp.y) > 1) continue; /* only a hand we can SEE needs saving */ const dc = hw.distanceTo(camera.position), rr = new THREE.Raycaster(camera.position, hw.clone().sub(camera.position).normalize(), 0.1, dc);
       const hit = rr.intersectObjects(ms, false)[0]; if (hit) need = Math.max(need, dc - hit.distance + 0.06); }
-    if (!need) return; const dc = o.position.distanceTo(camera.position), k = Math.max(0.6, 1 - need / dc);
+    if (!need) return; const dc = o.position.distanceTo(camera.position), k = Math.max(1 - 0.3 / dc, 1 - need / dc);   // never more than 0.3 m: a bigger slide visibly changes who stands in front
     o.position.copy(camera.position.clone().add(o.position.clone().sub(camera.position).multiplyScalar(k))); o.scale.multiplyScalar(k); o.updateMatrixWorld();
     console.error(`REACH SLIDE card moved ${(dc * (1 - k)).toFixed(2)} m toward the lens so its reaching hand stays in front of the object`); });
   checkShot();
