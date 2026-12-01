@@ -1,0 +1,73 @@
+# Places: building ANY real-world scene (not only the references)
+
+A story place is DATA, built by one generic builder: `stickworld/sets/place.js`. Never hand-code a new world from boxes.
+
+```js
+const P = await buildPlace(ctx, { archetype: 'kitchen', time: 'morning', weather: 'clear', extra: [...items], remove: ['id'] });
+// P.placed[id] = first copy, P.placed.all = every copy in order, P.room, P.sun
+```
+
+## 1. Start from an archetype (`sets/archetypes.js`)
+An archetype is what a real place of that kind contains, at real scale. Current: `kitchen` (interior), `beach` (exterior
+with sea). Add a new one when a story needs a new kind of place (office, shop, street, field, forest, desert, prison cell,
+classroom, ship deck, station…). For each, list the furniture and objects a real one has: 8-15 items, 3-6 of them small
+dressing (food, tools, papers, plants). Copy the structure of `kitchen` / `beach`.
+
+| field | meaning |
+|---|---|
+| `kind` | `interior` (room: floor, 3 walls, ceiling; the front is open to the camera) or `exterior` (terrain + sky) |
+| `room` | `w, d, h` (m), `floor {kind, base}`, `wall {kind, base}`, `wainscot` colour, `window {wall, x, w, h, sill}` |
+| `ground`, `sea`, `flat` | exterior surface kind (`grass, sand, stone, planks…`), sea `{z, color}`, flat action area `[x, z, r]` |
+| `items` | real objects, each placed by ONE rule (below) |
+
+## 2. Item placement rules (never guess coordinates for related objects)
+| rule | use for | example |
+|---|---|---|
+| `at: [x, z]` | free-standing on the floor or terrain | `{ id: 'wooden_bucket_01', at: [1.4, 2.3] }` |
+| `on: '<id>'` (+`dx, dz`) | on top of another object's top surface | `{ id: 'jug_01', on: 'small_wooden_table_01', dx: 0.25 }` |
+| `beside: '<id>', side` | next to another object's real edge, turned to face it | chairs at a table, a stool at a counter |
+| `against: 'back'|'left'|'right'` (+`at`) | backed against a wall | stove, shelves, bed |
+| `wall: 'back', at: [x, y]` | hung on a wall | clock, picture, sign |
+| `ceiling: [x, z]` | hanging from the ceiling | lamp, fan |
+| `height` | force a real height when the scan is unusual | `{ id: 'island_tree_02', height: 6.5 }` |
+
+## 3. Real objects: the model library (Poly Haven, 522 CC0 scans)
+```
+python3 tools/fetch_model.py search chair            # find ids (name, categories, tags)
+python3 tools/fetch_model.py get dining_chair_02     # download into assets/cache/models (gitignored)
+```
+- **Scans are NOT reliably scaled.** `web/models.js` checks every model against `REAL_HEIGHT` (by keyword):
+  - `MODEL SCALE`: out of range, rescaled to a real height.
+  - `MODEL REJECT`: the correction is over 2x, so the scan is probably a different object (a 2.3 m throne listed as a
+    "chair", a 32 m ship listed as a "pinnace"). Pick another model, or pass `height` if it really is that object.
+  - `no real-size entry`: add the kind to `REAL_HEIGHT` before using it.
+- A rescaled model keeps its proportions, so check the size printout. A coffee-table scan raised to dining height becomes
+  a 2.5 m slab; choose a scan of the right object instead.
+- Our own procedural props (`scenes/props3d.js`: buildings, cars, signs, coaster loop, trees, benches, lamps, fences…) can
+  be placed the same way with `prop: '<builder>'`.
+
+## 4. Time and weather (`TIMES` + `sky()` in place.js)
+One preset sets sky gradient, sun direction/colour/intensity, ambient light, fog and the suggested exposure (`P.exp`), so
+they always agree. Times: `dawn, morning, day, golden, sunset, night`. Weather: `clear, overcast, fog, rain, snow` (rain
+and snow add particles). Interiors get the sun through their window plus a warm fill.
+
+## 5. Camera: `autoCamera(cards, { shot, prefer, bounds, allowBack })`
+Never hand-place the camera for a new place. autoCamera tries angles and heights around the characters and picks the
+first view where:
+- every face is inside the frame;
+- no world geometry hides a face;
+- nothing fills the frame within 1 m of the lens;
+- the camera is not inside an object;
+- faces are seen from the front or three-quarter (a back view costs points unless `allowBack`).
+
+Interiors pass `bounds` (the room) and the lens widens up to 75° if needed. It prints `AUTOCAM … score`. A score of 10 or
+more names what failed (`face 1 out of frame`, `face 0 hidden by dining_chair_02`). The fix is staging (move people
+closer together, use another seat, split into two shots), never ignoring it.
+
+## 6. Lessons from the first non-reference places (kitchen, beach)
+1. Scale every scan (see §3): a chair, a table and a boat were all wrong out of the box.
+2. Place related objects relationally (`beside`, `on`), or a rescaled table swallows its chairs.
+3. Two characters far apart can't share a vertical wide from inside a room. Stage them within about 1.5 m, or cut between them.
+4. A seated character seen through the chair back hides the face. Shoot from the front side of the seat.
+5. A huge object close to the lens (palm canopy, ship) kills the sky. Keep big objects far, or frame them on purpose.
+6. Every new place still passes the same gates: CARD ISSUES, SHOT ISSUES, AUTOCAM score, then eyes.

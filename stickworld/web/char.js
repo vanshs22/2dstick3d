@@ -461,7 +461,7 @@ export function drawStick(spec = {}) {
     if (!supported) issues.push(`${o.item} floats: no hand holds it and nothing supports it`);
   }
   for (const k of [0, 1]) { const S = F.sh[k], T = hands[k], { E } = ik(S, handT[k], B.upper, B.fore, 1);
-    if (len(sub(T, head)) < B.rx * 0.85 && !HEADMARKS.includes(want[k])) issues.push(`hand ${k ? 'L (picture-right)' : 'R (picture-left)'} is inside the head`); }
+    if (!BACK && len(sub(T, head)) < B.rx * 0.85 && !HEADMARKS.includes(want[k]))   /* back view: the arm is legitimately behind the head */ issues.push(`hand ${k ? 'L (picture-right)' : 'R (picture-left)'} is inside the head`); }
   const com = (hip.x + at(0, B.torso).x * 1.4 + head.x) / 3.4, fx0 = Math.min(...feet.map(p => p.x)) - 70, fx1 = Math.max(...feet.map(p => p.x)) + 70;
   if (!act.air && !act.lie && act.sit === undefined && !['run', 'fall', 'push', 'pull'].includes(s.action) && (com < fx0 || com > fx1)) issues.push('off balance: body weight is outside the feet');
   // --- head: wide ellipse, warm crescent, brushy outline heavier at the bottom

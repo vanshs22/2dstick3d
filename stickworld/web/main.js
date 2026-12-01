@@ -171,7 +171,7 @@ function placeCast(res) {
   for (const m of res.issues) console.error('BLOCKING', m);
   return out;
 }
-const ctx = { THREE, scene, camera, renderer, card, stage, placeCast, ink: inkPass.uniforms, dof: dofPass.uniforms, bloom, grade: gradePass.uniforms, caption };
+const ctx = { THREE, scene, camera, renderer, card, stage, autoCamera, placeCast, ink: inkPass.uniforms, dof: dofPass.uniforms, bloom, grade: gradePass.uniforms, caption };
 // soft studio environment light on every material unless the scene sets its own (shapes surfaces, gives edges a sheen)
 scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.35;
 const mod = await import(`../scenes/${P.get('scene')}.js`);
@@ -199,7 +199,57 @@ function checkShot() {
     if (head.z < 1 && (sx < 0.03 || sx > 0.97 || sy < 0.02 || sy > 0.98) && sx > -0.2 && sx < 1.2) out.add(`a face is cut by the frame edge (screen ${sx.toFixed(2)}, ${sy.toFixed(2)})`);
     const cap = document.getElementById('cap'); if (cap && cap.style.display === 'block' && tall > 0.12 && sy > 0.6 && sy < 0.75 && Math.abs(sx - 0.5) < 0.3) out.add(`the caption covers a face (head at y=${sy.toFixed(2)}); move the camera or the character`);
   }
+  // faces hidden behind world geometry (a ray from the lens to each readable face must reach it first)
+  const rc = new THREE.Raycaster();
+  for (const c of cards) { const hw = c.localToWorld(c.userData.anchor('head').clone()), dist = hw.distanceTo(camera.position);
+    rc.set(camera.position, hw.clone().sub(camera.position).normalize()); rc.far = dist - 0.12;
+    const hit = rc.intersectObjects(solids, false)[0]; if (hit) out.add(`a face is hidden behind ${hit.object.parent?.userData?.model || hit.object.geometry.type} (${hit.distance.toFixed(1)} m from the lens)`); }
+  // something filling the frame right at the lens (more than 12 % of a 9x15 ray grid hits within 1 m)
+  let near = 0; for (let i = 0; i < 9; i++) for (let j = 0; j < 15; j++) { rc.setFromCamera(new THREE.Vector2(-0.9 + i * 0.225, -0.93 + j * 0.133), camera); rc.far = 1.0; if (rc.intersectObjects(solids, false).length) near++; }
+  if (near / 135 > 0.12) out.add(`an object fills ${Math.round(near / 1.35)} % of the frame within 1 m of the lens (move the camera or the object)`);
   for (const m of out) console.error('SHOT ISSUE', m);
+}
+// autoCamera(cards, opts): find a camera that SEES the characters. Tries angles around the group (preferred azimuth first) and
+// two heights; a candidate passes when every face is in frame (with margins), no world geometry hides a face, and nothing
+// fills the frame within 1 m of the lens. shot: 'close' (head+shoulders) | 'medium' (waist up) | 'wide' (full body + room).
+function autoCamera(cards, { shot = 'medium', prefer = 0, height = 1.45, fov = 50, look = 0, bounds = null } = {}) {   // bounds = {x0,x1,z0,z1}: interiors keep the camera inside the room
+  scene.updateMatrixWorld(true); camera.fov = fov; camera.aspect = W / H; camera.updateProjectionMatrix();
+  const solids = []; scene.traverse(o => { if (o.isMesh && !o.userData.card && !o.userData.noInk) solids.push(o); });
+  const heads = cards.map(c => c.localToWorld(c.userData.anchor('head').clone())), feet = cards.map(c => new THREE.Vector3(c.position.x, 0, c.position.z));
+  const cx = heads.reduce((a, h) => a + h.x, 0) / heads.length, cz = heads.reduce((a, h) => a + h.z, 0) / heads.length;
+  const hy = Math.max(...heads.map(h => h.y)), span = Math.max(0.8, ...heads.map(a => Math.max(...heads.map(b => Math.hypot(a.x - b.x, a.z - b.z)))));
+  const vext = { close: 0.7, medium: 1.3, wide: hy + 0.6 }[shot], vf = THREE.MathUtils.degToRad(fov), hf = 2 * Math.atan(Math.tan(vf / 2) * camera.aspect);
+  let dist = Math.max(vext / 2 / Math.tan(vf / 2) / 0.8, (span + 0.8) / 2 / Math.tan(hf / 2) / 0.85);
+  const target = new THREE.Vector3(cx, shot === 'wide' ? hy * 0.55 : hy - (shot === 'close' ? 0.15 : 0.45) + look, cz), rc = new THREE.Raycaster();
+  let best = null;
+  if (bounds) for (let tries = 0; tries < 6; tries++) {   // inside a room: widen the lens until the group fits from a point inside the walls
+    const vf2 = THREE.MathUtils.degToRad(camera.fov), hf2 = 2 * Math.atan(Math.tan(vf2 / 2) * camera.aspect);
+    const d2 = Math.max(vext / 2 / Math.tan(vf2 / 2) / 0.8, (span + 0.8) / 2 / Math.tan(hf2 / 2) / 0.85);
+    const room = Math.max(Math.abs(cz - bounds.z0), Math.abs(cx - bounds.x0), Math.abs(cx - bounds.x1));
+    if (d2 <= room || camera.fov >= 75) { dist = Math.min(d2, room); break; } camera.fov += 5; camera.updateProjectionMatrix(); }
+  for (const da of [0, 15, -15, 30, -30, 45, -45, 60, -60, 80, -80]) for (const dh of [0, 0.4, -0.25]) {
+    const az = prefer + THREE.MathUtils.degToRad(da);
+    camera.position.set(cx + Math.sin(az) * dist, height + dh, cz + Math.cos(az) * dist);
+    if (bounds) { camera.position.x = Math.min(bounds.x1, Math.max(bounds.x0, camera.position.x)); camera.position.z = Math.min(bounds.z1, Math.max(bounds.z0, camera.position.z)); }
+    camera.lookAt(target); camera.updateMatrixWorld();
+    let score = 0;
+    const why = [];
+    heads.forEach((h, i) => { const p = h.clone().project(camera); if (Math.abs(p.x) > 0.85 || p.y > 0.85 || p.y < -0.5) { score += 10; why.push(`face ${i} out of frame`); }
+      rc.set(camera.position, h.clone().sub(camera.position).normalize()); rc.far = h.distanceTo(camera.position) - 0.12; const hit = rc.intersectObjects(solids, false)[0];
+      if (hit) { score += 10; why.push(`face ${i} hidden by ${hit.object.parent?.parent?.userData?.model || hit.object.parent?.userData?.model || hit.object.geometry.type}`); } });
+    // prefer seeing faces: a character shown from behind costs 3, in profile 1 (unless the story wants it: opts.allowBack)
+    cards.forEach(c => { const y = c.userData.spec.yaw; if (y === undefined || arguments[1]?.allowBack) return;
+      const d = Math.abs(((y - Math.atan2(camera.position.x - c.position.x, camera.position.z - c.position.z) + Math.PI * 3) % (Math.PI * 2)) - Math.PI);
+      score += d > 2.1 ? 3 : d > 1.05 ? 1 : 0; });
+    rc.far = 1.0; let near = 0; for (let i = 0; i < 5; i++) for (let j = 0; j < 7; j++) { rc.setFromCamera(new THREE.Vector2(-0.8 + i * 0.4, -0.85 + j * 0.28), camera); if (rc.intersectObjects(solids, false).length) near++; }
+    score += near > 3 ? 10 : 0; score += Math.abs(da) / 30 + Math.abs(dh);
+    for (const o of solids) { const b = new THREE.Box3().setFromObject(o); if (b.containsPoint(camera.position)) { score += 20; break; } }   // camera inside furniture/walls
+    if (!best || score < best.score) best = { score, pos: camera.position.clone(), da, dh, why };
+    if (score < 1) break;
+  }
+  camera.position.copy(best.pos); camera.lookAt(target);
+  console.error(`AUTOCAM ${shot}: angle ${best.da}° height ${(best.pos.y).toFixed(2)} m dist ${dist.toFixed(1)} m score ${best.score.toFixed(1)}${best.score >= 10 ? '  <- no clean view (' + best.why.join('; ') + '): move characters/props or allow a wider shot' : ''}`);
+  return best;
 }
 window.renderFrame = async (f) => {
   if (mod.frame) await mod.frame(ctx, f);

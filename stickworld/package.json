@@ -11,5 +11,6 @@
   "license": "ISC",
   "dependencies": {
     "three": "^0.171.0"
-  }
+  },
+  "type": "module"
 }

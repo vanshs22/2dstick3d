@@ -82,7 +82,7 @@ export function signBoard(THREE, o = {}) {
 export function tree(THREE, o = {}) {
   const { h = 7, leaf = '#4f8a32', bark = '#5a4030', kind = 'oak', seed = Math.random() } = o, g = new THREE.Group();
   let s = Math.floor(seed * 1e6) || 1; const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
-  const barkM = M(THREE, bark, { roughness: 1 }), leafM = M(THREE, leaf, { roughness: 0.9, flatShading: true });
+  const barkM = M(THREE, bark, { roughness: 1 }), leafM = M(THREE, leaf, { roughness: 0.9, flatShading: true }), leafDark = M(THREE, new THREE.Color(leaf).multiplyScalar(0.62).getStyle(), { roughness: 1, flatShading: true });
   if (kind === 'pine') {
     g.add(mesh(THREE, new THREE.CylinderGeometry(0.12, 0.22, h * 0.35, 8), barkM, [0, h * 0.17, 0]));
     for (let i = 0; i < 4; i++) g.add(mesh(THREE, new THREE.ConeGeometry(h * (0.28 - i * 0.05), h * 0.32, 9), leafM, [0, h * (0.32 + i * 0.16), 0], [0, r(), 0]));
@@ -95,9 +95,11 @@ export function tree(THREE, o = {}) {
     b.position.set(Math.sin(a) * Math.sin(tilt) * L / 2, trunkH * (0.85 + r() * 0.2) + Math.cos(tilt) * L / 2, Math.cos(a) * Math.sin(tilt) * L / 2);
     b.rotation.set(Math.cos(a) * tilt, 0, -Math.sin(a) * tilt); g.add(b);
     const tip = new THREE.Vector3(Math.sin(a) * Math.sin(tilt) * L, trunkH + Math.cos(tilt) * L, Math.cos(a) * Math.sin(tilt) * L);
-    for (let k = 0; k < 3; k++) { const c = mesh(THREE, new THREE.IcosahedronGeometry(h * (0.1 + r() * 0.07), 1), leafM, [tip.x + (r() - 0.5) * h * 0.15, tip.y + (r() - 0.3) * h * 0.1, tip.z + (r() - 0.5) * h * 0.15]); c.scale.y = 0.8; g.add(c); }
+    // many small clusters per branch, light on top, dark underneath: reads as foliage, not a lollipop
+    for (let k = 0; k < 7; k++) { const up = r(); const c = mesh(THREE, new THREE.IcosahedronGeometry(h * (0.055 + r() * 0.05), 0), up > 0.45 ? leafM : leafDark,
+      [tip.x + (r() - 0.5) * h * 0.26, tip.y + (up - 0.45) * h * 0.18, tip.z + (r() - 0.5) * h * 0.26]); c.scale.y = 0.75; c.rotation.set(r() * 3, r() * 3, 0); g.add(c); }
   }
-  g.add(mesh(THREE, new THREE.IcosahedronGeometry(h * 0.16, 1), leafM, [0, trunkH + h * 0.3, 0]));
+  for (let k = 0; k < 6; k++) g.add(mesh(THREE, new THREE.IcosahedronGeometry(h * (0.08 + r() * 0.05), 0), k % 2 ? leafM : leafDark, [(r() - 0.5) * h * 0.2, trunkH + h * (0.25 + r() * 0.15), (r() - 0.5) * h * 0.2]));
   return g;
 }
 
@@ -131,3 +133,30 @@ export function wallLamp(THREE, o = {}) { const g = new THREE.Group(); g.add(mes
   g.add(mesh(THREE, new THREE.CylinderGeometry(0.1, 0.13, 0.28, 6), M(THREE, '#ffe0a0', { emissive: '#ffb050', emissiveIntensity: 1.3 }), [0, -0.12, 0.3]));
   g.add(mesh(THREE, new THREE.ConeGeometry(0.16, 0.12, 6), M(THREE, '#2a2a2a'), [0, 0.06, 0.3]));
   const L = new THREE.PointLight(0xffa850, (o.k || 1) * 4, 6, 1.6); L.position.set(0, -0.15, 0.4); g.add(L); return g; }
+
+// ---------- trees scattered on terrain, avoiding skip(x,z) zones (paths, the action area)
+export function scatterTrees(THREE, scene, n, { x0, x1, z0, z1 }, heightAt = () => 0, { scale = [0.5, 0.9], skip = null, kind = 'oak', leaf = '#4f8a32', seed = 1 } = {}) {
+  let s = seed * 9973 + 7; const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < n; i++) { const x = x0 + r() * (x1 - x0), z = z0 + r() * (z1 - z0); if (skip && skip(x, z)) continue;
+    const t = tree(THREE, { h: 7 * (scale[0] + r() * (scale[1] - scale[0])), kind, leaf, seed: r() }); t.position.set(x, heightAt(x, z), z); t.rotation.y = r() * 6.3; scene.add(t); }
+}
+
+// ---------- roller-coaster loop: 2 rail pairs, ties, zig-zag lattice between inner/outer rails, cross braces, X-braced towers.
+// shape: 'bent' = the squarish "bent loop" of the reference; 'round' = circle. Size in metres; origin at the bottom centre.
+export function coasterLoop(THREE, { w = 12, h = 14, gauge = 1, shape = 'bent', color = '#5a3a2a', brace = '#6a3a26' } = {}) {
+  const g = new THREE.Group(), pw = shape === 'bent' ? 0.45 : 1, pts = [];
+  for (let k = 0; k <= 72; k++) { const a = k / 72 * Math.PI * 2, sx = Math.sign(Math.sin(a)) * Math.abs(Math.sin(a)) ** pw, sy = Math.sign(Math.cos(a)) * Math.abs(Math.cos(a)) ** pw;
+    pts.push(new THREE.Vector3(sx * w / 2, h / 2 - sy * h / 2, Math.sin(a * 0.5) * 0.4)); }
+  const curve = new THREE.CatmullRomCurve3(pts, true), cy = h / 2;
+  const rail = (sc, dz, t) => { const p = curve.getPointAt(((t % 1) + 1) % 1); return new THREE.Vector3(p.x * sc, cy + (p.y - cy) * sc, p.z + dz); };
+  const steel = M(THREE, color, { roughness: 0.55, metalness: 0.45 }), bm = M(THREE, brace, { roughness: 0.7, metalness: 0.3 });
+  for (const sc of [1, 1.07]) for (const dz of [-gauge / 2, gauge / 2]) { const c = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(p.x * sc, cy + (p.y - cy) * sc, p.z + dz)), true); g.add(mesh(THREE, new THREE.TubeGeometry(c, 300, 0.09, 8, true), steel)); }
+  const strut = (A, B, rad = 0.035, m = bm) => { const d = new THREE.Vector3().subVectors(B, A), s = mesh(THREE, new THREE.CylinderGeometry(rad, rad, d.length(), 5), m);
+    s.position.copy(A).addScaledVector(d, 0.5); s.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize()); g.add(s); };
+  for (let k = 0; k < 120; k++) { const t = k / 120, t2 = (k + 0.5) / 120;
+    for (const dz of [-gauge / 2, gauge / 2]) strut(rail(1, dz, t), rail(1.07, dz, t2));
+    if (k % 3 === 0) strut(rail(1.07, -gauge / 2, t), rail(1.07, gauge / 2, t), 0.05, M(THREE, '#3a2a20')); }
+  for (const x of [-w / 2 - 0.6, w / 2 + 0.6]) { for (const dz of [-0.4, 0.4]) strut(new THREE.Vector3(x, 0, dz), new THREE.Vector3(x, h * 0.8, dz), 0.07, steel);
+    for (let y = 0.4; y < h * 0.8 - 1; y += 1.4) { strut(new THREE.Vector3(x, y, -0.4), new THREE.Vector3(x, y + 1.4, 0.4)); strut(new THREE.Vector3(x, y, 0.4), new THREE.Vector3(x, y + 1.4, -0.4)); } }
+  return g;
+}

@@ -31,6 +31,11 @@ export function tex(THREE, kind, o) {
     for (let x = (i % 2) * -25; x < 512; x += 50) { shade(x, y, 48, step, (r() - 0.5) * 0.3); g.fillStyle = 'rgba(0,0,0,.3)'; g.fillRect(x, y + step - 5, 48, 5); g.fillStyle = o.seam; g.fillRect(x, y, 2, step); } }
   if (kind === 'stone') for (let k = 0; k < 40; k++) { const x = r() * 512, y = r() * 512, w = 40 + r() * 60, h = 30 + r() * 40;
     g.fillStyle = o.base; g.beginPath(); g.roundRect(x, y, w, h, 10); g.fill(); shade(x, y, w, h, (r() - 0.5) * 0.3); g.lineWidth = 4; g.strokeStyle = o.seam; g.stroke(); }
+  if (kind === 'plaster') { for (let k = 0; k < 600; k++) { g.fillStyle = `rgba(${r() < 0.5 ? '255,250,240' : '60,40,30'},${0.015 + r() * 0.02})`; g.beginPath(); g.ellipse(r() * 512, r() * 512, 10 + r() * 40, 8 + r() * 30, r() * 3, 0, 7); g.fill(); } }   // mottled paint (subtle)
+  if (kind === 'sand') { for (let k = 0; k < 14000; k++) { g.fillStyle = `rgba(${r() < 0.5 ? '255,250,235' : '120,90,50'},${0.15 + r() * 0.2})`; g.fillRect(r() * 512, r() * 512, 2, 2); }
+    g.strokeStyle = 'rgba(120,90,50,.12)'; g.lineWidth = 3; for (let y = 10; y < 512; y += 22) { g.beginPath(); g.moveTo(0, y); for (let x = 0; x <= 512; x += 32) g.lineTo(x, y + Math.sin(x * 0.05 + y) * 4); g.stroke(); } }   // grains + wind ripples
+  if (kind === 'tiles') { for (let y = 0; y < 512; y += 64) for (let x = 0; x < 512; x += 64) { shade(x + 2, y + 2, 60, 60, (r() - 0.5) * 0.18); }
+    g.fillStyle = o.seam; for (let k = 0; k < 512; k += 64) { g.fillRect(k, 0, 3, 512); g.fillRect(0, k, 512, 3); } }
   if (kind === 'grass') { for (let k = 0; k < 9000; k++) { const x = r() * 512, y = r() * 512, l = 4 + r() * 8; g.strokeStyle = `hsla(${88 + r() * 24},${40 + r() * 25}%,${22 + r() * 22}%,.8)`; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - 0.5) * 3, y - l); g.stroke(); }
     for (let y = 0; y < 512; y += 128) { g.fillStyle = 'rgba(255,255,220,.05)'; g.fillRect(0, y, 512, 64); } }   // blade strokes + soft mowing stripes
   if (o.dirt) { const gr = g.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, `rgba(40,25,15,${o.dirt})`); g.fillStyle = gr; g.fillRect(0, 0, 512, 512); }
@@ -71,7 +76,7 @@ export function house(THREE, scene, x, z, col, s = 1) {
   scene.add(g); return g;
 }
 
-export function grassField(THREE, scene, n, x0, x1, z0, z1, h = 0.45) {
+export function grassField(THREE, scene, n, x0, x1, z0, z1, h = 0.45, skip = null) {   // skip(x, z) -> true leaves bare ground (paths, holes)
   const blade = new THREE.BufferGeometry();
   blade.setAttribute('position', new THREE.Float32BufferAttribute([-0.02, 0, 0, 0.02, 0, 0, 0.0, 1, 0.02], 3));
   blade.setAttribute('color', new THREE.Float32BufferAttribute([0.18, 0.35, 0.08, 0.18, 0.35, 0.08, 0.62, 0.8, 0.3], 3));
@@ -80,10 +85,38 @@ export function grassField(THREE, scene, n, x0, x1, z0, z1, h = 0.45) {
   const o = new THREE.Object3D(), c = new THREE.Color();
   for (let i = 0; i < n; i++) {
     const z = z0 + Math.pow(Math.random(), 1.8) * (z1 - z0); // denser near the lens
-    o.position.set(x0 + Math.random() * (x1 - x0), 0, z);
+    const gx = x0 + Math.random() * (x1 - x0); if (skip && skip(gx, z)) { o.position.set(0, -50, 0); o.updateMatrix(); m.setMatrixAt(i, o.matrix); continue; }
+    o.position.set(gx, 0, z);
     o.rotation.set((Math.random() - 0.5) * 0.5, Math.random() * Math.PI, (Math.random() - 0.5) * 0.5);
     o.scale.set(1 + z * 0.05, h * (0.6 + Math.random() * 0.8), 1); o.updateMatrix(); m.setMatrixAt(i, o.matrix);
     m.setColorAt(i, c.setHSL(0.24 + Math.random() * 0.05, 0.55, 0.42 + Math.random() * 0.18));
   }
   m.userData.noInk = true; m.receiveShadow = true; scene.add(m); return m;
+}
+
+// ---------- terrain: flat play area + rolling hills behind it. Returns { mesh, heightAt(x, z) } so props/trees/paths sit ON it.
+// flat = [cx, cz, radius]: no hills inside (the action area must be flat and visible from the cameras).
+export function terrain(THREE, scene, { size = 300, seg = 140, flat = [0, 10, 20], hill = 6, rise = 0.05, base = '#5a8a38', rep = 70, kind = 'grass' } = {}) {
+  const heightAt = (x, z) => { const d = Math.hypot(x - flat[0], z - flat[1]) - flat[2]; if (d <= 0) return 0;
+    return Math.max(0, Math.sin(x * 0.05) * Math.cos(z * 0.04) * hill * Math.min(1, d / 20) + d * rise); };
+  const geo = new THREE.PlaneGeometry(size, size, seg, seg); geo.rotateX(-Math.PI / 2); geo.translate(flat[0], 0, flat[1]);
+  const p = geo.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, heightAt(p.getX(i), p.getZ(i)));
+  geo.computeVertexNormals();
+  const t = tex(THREE, kind, { base }); t.repeat.set(rep, rep);
+  const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: t, roughness: 1 })); mesh.receiveShadow = true; scene.add(mesh);
+  return { mesh, heightAt };
+}
+
+// ---------- dirt path along a polyline [[x,z],...]: a ribbon lying on the terrain + skip(x,z) for grassField so grass never covers it
+export function dirtPath(THREE, scene, pts, { width = 2, color = '#a8663e', heightAt = () => 0 } = {}) {
+  const pos = [], idx = [];
+  pts.forEach(([x, z], i) => { const [nx, nz] = pts[Math.min(i + 1, pts.length - 1)], [px, pz] = pts[Math.max(i - 1, 0)];
+    let dx = nx - px, dz = nz - pz; const L = Math.hypot(dx, dz) || 1; dx /= L; dz /= L;
+    for (const s of [-1, 1]) { const X = x - dz * s * width / 2, Z = z + dx * s * width / 2; pos.push(X, heightAt(X, Z) + 0.04, Z); }
+    if (i) { const a = (i - 1) * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } });
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+  const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: tex(THREE, 'stone', { base: color, seam: new THREE.Color(color).multiplyScalar(0.85).getStyle() }), roughness: 1, side: THREE.DoubleSide }));
+  m.receiveShadow = true; m.userData.noInk = true; scene.add(m);
+  const segDist = (x, z, [ax, az], [bx, bz]) => { const vx = bx - ax, vz = bz - az, t = Math.max(0, Math.min(1, ((x - ax) * vx + (z - az) * vz) / (vx * vx + vz * vz || 1))); return Math.hypot(x - ax - vx * t, z - az - vz * t); };
+  return (x, z) => pts.slice(1).some((b, i) => segDist(x, z, pts[i], b) < width / 2 + 0.1);
 }

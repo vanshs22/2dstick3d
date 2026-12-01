@@ -1,8 +1,13 @@
 // node render.mjs <scene> <frames e.g. 0,30> [outdir]  -> out/<scene>_<f>.png (page screenshot incl. captions)
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module'; const { chromium } = createRequire(import.meta.url)('/opt/node-tools/node_modules/playwright/index.js');
 const [scene, framesArg = '0', outDir = 'out'] = process.argv.slice(2);
+// pre-flight: syntax-check every engine/scene/set module so a broken edit fails fast with file:line instead of hanging the page
+import { spawnSync } from 'node:child_process';
+for (const dir of ['web', 'scenes', 'sets']) for (const f of fs.readdirSync(path.join(path.dirname(new URL(import.meta.url).pathname), dir)).filter(f => f.endsWith('.js'))) {
+  const r = spawnSync(process.execPath, ['--check', path.join(path.dirname(new URL(import.meta.url).pathname), dir, f)], { encoding: 'utf8' });
+  if (r.status) { console.error(`SYNTAX ERROR in ${dir}/${f}\n${r.stderr.split('\n').slice(0, 5).join('\n')}`); process.exit(2); } }
 const root = path.dirname(new URL(import.meta.url).pathname);
-const types = { '.js': 'text/javascript', '.html': 'text/html', '.png': 'image/png', '.jpg': 'image/jpeg', '.hdr': 'application/octet-stream', '.glb': 'model/gltf-binary', '.json': 'application/json' };
+const types = { '.js': 'text/javascript', '.html': 'text/html', '.png': 'image/png', '.jpg': 'image/jpeg', '.hdr': 'application/octet-stream', '.glb': 'model/gltf-binary', '.json': 'application/json', '.gltf': 'model/gltf+json', '.bin': 'application/octet-stream' };
 const srv = http.createServer((q, r) => { const p = path.join(root, decodeURIComponent(q.url.split('?')[0]));
   if (!p.startsWith(root) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { r.writeHead(404); return r.end(); }
   r.writeHead(200, { 'content-type': types[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(r); }).listen(0);
