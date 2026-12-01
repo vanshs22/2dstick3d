@@ -22,9 +22,9 @@ export async function build(ctx) {
   steam(THREE, scene, potTop.clone().add(new THREE.Vector3(0, 0.05, 0)));
   const stoveB = new THREE.Box3().setFromObject(P.placed.electric_stove);
   const mom = card({ action: 'stand', yaw: Math.PI / 2 + 0.65, outfit: { garment: 'dress', color: '#c85a4a', apron: '#f4ead8' }, hair: HAIR.bun('#5a3a2a'), hairColor: '#5a3a2a', seed: 'mom',
-    emotion: 'focused', hands: { L: 'rest:hip' }, reachWorld: { R: { world: potTop.toArray(), item: 'spoon' } } }, pot.position.x - 0.62, stoveB.min.z - 0.14, { scale: 1.2 });
+    emotion: 'focused', hands: { L: 'rest:hip' }, reachWorld: { R: { world: potTop.toArray(), item: 'spoon' } } }, pot.position.x - 0.8, stoveB.min.z - 0.14, { scale: 1.2 });   /* an arm's length from the pot: the stirring arm reaches out, not up */
   const chair = P.placed.dining_chair_02;
-  const kid = card({ action: 'sit', outfit: { garment: 'tee', color: '#3a7ac8' }, hair: HAIR.kid('#7a4a20'), emotion: 'happy', seed: 'kid', hands: { R: 'rest:lap', L: 'rest:lap' } }, 0, 0, { scale: 0.75 });
+  const kid = card({ action: 'sit', outfit: { garment: 'tee', color: '#3a7ac8' }, hair: HAIR.kid('#7a4a20'), emotion: 'happy', seed: 'kid', hands: { R: 'rest:lap', L: 'rest:lap' } }, 0, 0, { scale: 0.9 });   /* a 10-year-old: chest clears a 0.76 m table */
   seat(kid, chair);
   const head = (c) => c.localToWorld(c.userData.anchor('head').clone());
   const kh = head(kid), mh = head(mom);
@@ -32,8 +32,8 @@ export async function build(ctx) {
     { t: 0, pos: [mom.position.x + 0.05, 1.55, -0.3], look: [(mh.x + potTop.x) / 2, mh.y - 0.55, mh.z], fov: 46 },                        // A1 MS Mom (son low in the foreground)
     { t: 1.1, pos: [mom.position.x + 0.05, 1.55, -0.1], look: [(mh.x + potTop.x) / 2, mh.y - 0.55, mh.z], fov: 44 },                      //    creep
     { t: beat(words, 'soup'), pos: [potTop.x + 0.35, 1.75, 1.55], look: [potTop.x + 0.12, potTop.y, potTop.z], fov: 26 },             // A2 insert lands on "soup"
-    { t: beat(words, 'son'), pos: [kh.x - 0.25, 1.3, 0.75], look: [kh.x - 0.05, kh.y - 0.05, kh.z], fov: 42 },                         // A3 MCU son lands on "son"
-    { t: beat(words, 'it'), pos: [kh.x - 0.22, 1.28, 0.95], look: [kh.x - 0.05, kh.y - 0.05, kh.z], fov: 40 },                           // A4 creep in on the laugh
+    { t: beat(words, 'son'), pos: [kh.x - 0.5, 1.5, 0.95], look: [kh.x - 0.18, kh.y - 0.2, kh.z], fov: 44 },                         // A3 MCU son lands on "son"
+    { t: beat(words, 'it'), pos: [kh.x - 0.47, 1.48, 1.12], look: [kh.x - 0.18, kh.y - 0.2, kh.z], fov: 42 },                           // A4 creep in on the laugh
   ];
   ctx.cast = { mom, kid, words, potTop, mh }; ctx.mustSee([]);
   dof.range.value = 0.9; dof.maxR.value = 3; ink.width.value = 1.6; ink.strength.value = 0.85; bloom.strength = 0.25; bloom.threshold = 1.2; grade.sat.value = 1.15;

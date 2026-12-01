@@ -402,7 +402,7 @@ export function drawStick(spec = {}) {
       o.P = P; }
     for (const o of objs) if (o.tipTo && o.tipTo.abs) { const I = ITEMS[o.item], T = V(...o.tipTo.abs); o.ang = (I.angle || 0) * (f || 1);
       if (I.tip[0] === 0 && I.tip[1] > 0) { const C = V((Fr.sh[0].x + Fr.sh[1].x) / 2, (Fr.sh[0].y + Fr.sh[1].y) / 2);   // a tool dipped into something (spoon in a pot): its handle leans back TOWARD the body, never away
-        o.ang = Math.max(-0.85, Math.min(0.85, Math.atan2(C.x - T.x, T.y - C.y))); }
+        o.ang = Math.max(-0.5, Math.min(0.5, Math.atan2(C.x - T.x, T.y - C.y))); }   // stir with the spoon fairly upright: the hand stays over the pot, never at the face
       o.P = sub(T, rot(V(I.tip[0], I.tip[1]), o.ang)); o.tipAt = T; }
     for (const o of objs) if (o.tipTo && !o.tipTo.abs) { const I = ITEMS[o.item], tgt = objs.find(x => x.item === o.tipTo.item);
       if (!tgt) { issues.push(`${o.item}: writes on '${o.tipTo.item}' but nothing holds or supports it`); o.P = Fr.at(f * 120, B.torso * 0.5); continue; }
