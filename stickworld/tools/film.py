@@ -33,7 +33,9 @@ for c in clips: args += ['-i', c]
 for i in range(1, len(clips)):
     a, b = F['takes'][i - 1], F['takes'][i]; ov = a['to'] - b['from'] + 1
     assert ov >= 2, f"takes {a['scene']} and {b['scene']} must overlap by >= 2 frames for a dissolve"
-    fc.append(f"[{prev}][{i}:v]xfade=transition=fade:duration={ov / FPS:.4f}:offset={b['from'] / FPS:.4f}[v{i}]"); prev = f'v{i}'
+    tr = b.get('transition', 'fade')   # fade (place change) | zoomin (push THROUGH into the next place) | fadewhite (time jump) | smoothleft/smoothright (screen direction)
+    assert tr in ('fade', 'zoomin', 'fadewhite', 'fadeblack', 'smoothleft', 'smoothright', 'circleopen'), f'unknown transition {tr}'
+    fc.append(f"[{prev}][{i}:v]xfade=transition={tr}:duration={ov / FPS:.4f}:offset={b['from'] / FPS:.4f}[v{i}]"); prev = f'v{i}'
 pic = f'{OUT}/picture.mp4'
 run('ffmpeg', '-y', '-v', 'error', *args, *(['-filter_complex', ';'.join(fc), '-map', f'[{prev}]'] if fc else []), '-c:v', 'libx264', '-crf', '17', '-pix_fmt', 'yuv420p', pic)
 
@@ -64,6 +66,9 @@ for bar in range(int(DUR / (4 * beat)) + 1):
         s0 = b0 + k * beat / 2; put(m, int(s0 * SR), 0.6 * tone(hz(ch[k % 3] + 12 * (k // 4)), 0.4))
 m[t >= stop] = 0; m[(t > stop - 0.08) & (t < stop)] *= np.linspace(1, 0, ((t > stop - 0.08) & (t < stop)).sum())
 fx = np.zeros_like(voice)
+for k in F['takes'][1:]:   # every transition gets a soft whoosh that peaks on the blend (sound carries the cut)
+    n = int(0.5 * SR); x = rng.standard_normal(n); x = np.convolve(x, np.ones(30) / 30, 'same') - np.convolve(x, np.ones(300) / 300, 'same'); x *= np.sin(np.linspace(0, np.pi, n)) ** 2
+    put(fx, int((k['from'] / FPS - 0.25) * SR), 0.35 * x)
 for c in F.get('sfx', []):
     if c['kind'] == 'whoosh':   # band-passed noise swell, ends on the word (camera move lands on it)
         e0 = at(c['word']); n = int(0.45 * SR); x = rng.standard_normal(n); x = np.convolve(x, np.ones(24) / 24, 'same') - np.convolve(x, np.ones(240) / 240, 'same')

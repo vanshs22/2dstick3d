@@ -130,7 +130,16 @@ gtao.setGBuffer(nd.depthTexture, nd.texture);   // our prepass: cards are cut to
 composer.addPass(inkPass);
 const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.6, 0.5, 0.9); composer.addPass(bloom);
 composer.addPass(new OutputPass());       // tone map + sRGB, then lens + grade in display space
-composer.addPass(dofPass); composer.addPass(gradePass);
+// MOTION BLUR (camera): a fast push/whip without blur strobes. Blur along the screen motion of the focus point between this
+// frame and the previous one, 180-degree shutter (half the frame-to-frame motion), only when the shift is > 0.4 % of the frame.
+const blurPass = new ShaderPass({ uniforms: { tDiffuse: { value: null }, vel: { value: new THREE.Vector2() } }, vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+  fragmentShader: 'uniform sampler2D tDiffuse; uniform vec2 vel; varying vec2 vUv; void main(){ if (length(vel) < 0.004) { gl_FragColor = texture2D(tDiffuse, vUv); return; } vec4 c = vec4(0.); for (int i = 0; i < 11; i++) { c += texture2D(tDiffuse, vUv + vel * (float(i) / 10. - 0.5)); } gl_FragColor = c / 11.; }' });
+composer.addPass(dofPass); composer.addPass(blurPass); composer.addPass(gradePass);
+let prevVP = null, prevFrame = -9;
+function cameraBlur(f) { camera.updateMatrixWorld(); const dir = new THREE.Vector3(); camera.getWorldDirection(dir);
+  const P = camera.position.clone().add(dir.multiplyScalar(Math.max(0.5, dofPass.uniforms.focus.value || 3))), VP = new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+  if (prevVP && prevFrame === f - 1) { const a = P.clone().applyMatrix4(prevVP), b = P.clone().applyMatrix4(VP); blurPass.uniforms.vel.value.set((b.x - a.x) * 0.25, (b.y - a.y) * 0.25); } else blurPass.uniforms.vel.value.set(0, 0);
+  prevVP = VP; prevFrame = f; }
 
 // ---------- captions (word captions like the refs) ----------
 function caption(text) {
@@ -387,7 +396,7 @@ window.renderFrame = async (f) => {
   motionGate(f);
   checkShot();
   const bobbed = []; scene.traverse(o => { if (o.userData.card && o.userData.bob) { o.position.y += o.userData.bob; bobbed.push(o); } });   // breathing bob (life), applied only for this render
-  renderND(); composer.render();
+  cameraBlur(f); renderND(); composer.render();
   for (const o of bobbed) o.position.y -= o.userData.bob;
 };
 window.ready = true;

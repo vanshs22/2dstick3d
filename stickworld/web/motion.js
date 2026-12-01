@@ -54,11 +54,14 @@ export function perform(track, t) {
   let i = 0; while (i + 1 < track.length && track[i + 1].t <= t) i++;
   const cur = track[i], prev = track[i - 1], next = track[i + 1], out = { action: cur.action, emotion: cur.emotion, pose: Object.assign({}, cur.pose) };
   const dur = cur.dur ?? 0.6;   // a human arm/torso change takes 0.5-0.7 s; faster only for a deliberate snap (mark spec.fast)
-  if (prev && t < cur.t + dur) {
-    const u = clamp((t - cur.t) / dur), v = clamp((u - 0.12) / 0.88);
-    const k = u < 0.12 ? -0.04 * Math.sin(u / 0.12 * Math.PI)                                   // anticipation: a small dip the other way
-      : E.ref(v) + (cur.ease === 'smooth' ? 0 : 0.05 * Math.sin(Math.PI * clamp((v - 0.55) / 0.45)));   // move (speed peak at 40 %), 5 % overshoot, settle
-    out.blend = { action: prev.action, pose: prev.pose, k };
+  // OVERLAPPING ACTION / FOLLOW-THROUGH (12 principles): parts never start and stop together. The head leads by 2 frames,
+  // the body follows, the leading hand arrives with the body and the other hand trails 3 frames behind and settles last.
+  const lag = 0.1 / dur;   // ~3 frames
+  const curve = (u) => { const v = clamp((u - 0.12) / 0.88); return u < 0.12 ? -0.04 * Math.sin(clamp(u) / 0.12 * Math.PI)   // anticipation: a small dip the other way
+      : E.ref(v) + (cur.ease === 'smooth' ? 0 : 0.05 * Math.sin(Math.PI * clamp((v - 0.55) / 0.45))); };                   // move (speed peak at 40 %), 5 % overshoot, settle
+  if (prev && t < cur.t + dur * (1 + lag)) {
+    const u = (t - cur.t) / dur, k = curve(clamp(u));
+    out.blend = { action: prev.action, pose: prev.pose, k, kHead: curve(clamp(u + lag * 0.7)), kHand: [k, curve(clamp(u - lag))] };
     if ((prev.emotion || '') !== (cur.emotion || '')) { if (u < 0.5) out.emotion = prev.emotion; if (u > 0.3 && u < 0.7) out.blink = true; } }
   out.quiet = !!out.blend || (next && next.t - t < 0.35);   // no idle blink right before / during a change: two blinks in a row read as a twitch
   const g = next && next.gaze && t >= next.t - 0.1 ? next.gaze : cur.gaze;   // head leads

@@ -315,10 +315,10 @@ export function drawStick(spec = {}) {
   const hipH = B.thigh + B.shin - 26; // slight natural knee bend
   // --- POSE BLEND (film motion): s.blend = { action, pose, k } eases FROM that pose (k=0) TO this one (k=1; >1 = overshoot,
   // <0 = anticipation). Posture numbers and default hand targets are interpolated, so a change of action never snaps.
-  const BL = s.blend && s.blend.k !== 1 ? (() => { const A = Object.assign({ feet: [-28, 66], hands: [[-150, 330], [150, 330]], lean: 0, drop: 0 }, (ACTIONS[s.blend.action] || ACTIONS.stand)(f, s.t), s.blend.pose || {});
-    const k = s.blend.k, mix = (a, b) => a + (b - a) * k, dA = A.sit !== undefined ? hipH - A.sit : A.drop + (A.bob || 0);
+  const BL = s.blend ? (() => { const A = Object.assign({ feet: [-28, 66], hands: [[-150, 330], [150, 330]], lean: 0, drop: 0 }, (ACTIONS[s.blend.action] || ACTIONS.stand)(f, s.t), s.blend.pose || {});
+    const k = s.blend.k, mix = (a, b, kk = k) => a + (b - a) * kk, dA = A.sit !== undefined ? hipH - A.sit : A.drop + (A.bob || 0);
     return { A, k, mix, dA }; })() : null;
-  if (BL) { act.feet = act.feet.map((v, i) => BL.mix(BL.A.feet[i], v)); act.headTilt = BL.mix(BL.A.headTilt || 0, act.headTilt || 0); }
+  if (BL) { act.feet = act.feet.map((v, i) => BL.mix(BL.A.feet[i], v)); act.headTilt = BL.mix(BL.A.headTilt || 0, act.headTilt || 0, s.blend.kHead ?? BL.k); }
   const feet = act.feet.map((dx, k) => V(400 + dx * f, GROUND - (act.air || 0) - ((act.footLift || [0, 0])[k])));
   let lean = act.lean, drop = act.drop + (act.bob || 0);
   if (act.sit !== undefined) drop = hipH - act.sit;
@@ -439,7 +439,7 @@ export function drawStick(spec = {}) {
   resolveTargets(F); if (objs.length) placeObjects(F);   // final targets on the final body
   if (BL) { const wA = BL.A.hands.map(h => typeof h === 'string' ? h : V(400 + h[0] * f, GROUND - h[1])); if (f < 0) wA.reverse();
     for (let j = 0; j < 2; j++) { if (roled.has(j) || objs.some(o => o.hands && Object.keys(o.hands).some(h => HI(h) === j))) continue;   // a hand holding / doing something keeps its job
-      const pA = typeof wA[j] === 'string' ? lm(wA[j], j, F) : wA[j]; handT[j] = V(BL.mix(pA.x, handT[j].x), BL.mix(pA.y, handT[j].y)); } }
+      const pA = typeof wA[j] === 'string' ? lm(wA[j], j, F) : wA[j]; const kh = s.blend.kHand ? s.blend.kHand[f > 0 ? 1 - j : j] : BL.k; handT[j] = V(BL.mix(pA.x, handT[j].x, kh), BL.mix(pA.y, handT[j].y, kh)); } }   // the far hand trails (follow-through)
   const neck = at(0, B.torso);
   const headDown = act.headDown ?? (act.ground ? 0.2 : 0);
   const head = add(add(neck, mul(up, B.ry * 0.6)), V(f * B.r * headDown * 0.6 + (BACK || SIDE_V ? 0 : f) * B.rx * 0.1, B.r * headDown * 0.5));   // 3/4: head leads toward the facing side

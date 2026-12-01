@@ -94,3 +94,23 @@ Rules it encodes (and you must follow when writing tracks):
 `SLIDE` (planted foot moves), `FROZEN` (no movement for 1.5 s).** Check new performances on the onion-skin sheet first:
 `VW=1080 VH=1000 node render.mjs motionsheet 0` shows each change from 4 frames before it starts to 4 frames after it
 settles, with the per-frame joint steps (a smooth move rises, peaks around 40-47 px and settles; spikes = pops).
+
+## 7. From iart-ai/motion-skills (motion-design, javascript-animation, beat-sync, short-form packs; round 9)
+Applied in the engine:
+- **Overlapping action / follow-through:** parts never start and stop together. `perform()` gives the head a lead
+  (~2 frames), the body the main curve, and the far hand a 3-frame trail that settles last (`blend.kHead`, `blend.kHand`).
+- **Camera motion blur:** fast pushes and whips are blurred along their screen motion with a 180° shutter (`blurPass`,
+  automatic from frame-to-frame camera motion; off below 0.4 % of the frame per frame). Without it, fast moves strobe.
+- **Transitions with a reason** (`film.json` per take `"transition"`): `fade` at a place change, `zoomin` when the camera
+  pushes INTO something that becomes the next place, `fadewhite` for a time jump, `smoothleft/right` to keep screen
+  direction. Every transition gets a soft whoosh automatically (sound carries the cut).
+Rules for the director (write them into the storyboard):
+- Every beat is CAUSED by the previous one ("doing A causes B", not "A, then B").
+- Carry something across every cut: the same object, a push into a detail that becomes the next scene, or the same
+  screen direction. A punchline gets its own shot: the reveal, then the reaction face.
+- Cut on action: place a cut about one-third into a movement and continue the same movement in the next shot.
+- J/L cuts: the next shot's sound may start 4-12 frames before its picture; ambience may trail 12-24 frames after.
+- Pace by form: comedy 1-3 s per shot, story 2-5 s, explainer 3-6 s; a long shot is fine, a dead one is not.
+- QC (director pass): contact sheet at 2 fps; every shot readable from its thumbnail; framing varies (wide/medium/
+  close); at least one push-in or pull-out; something alive in every shot; a still at each action beat matches its
+  storyboard row (actor where the blocking says, doing what the row says, the cause visible).
