@@ -32,7 +32,8 @@ export async function build(ctx) {
     { t: 0, pos: [mom.position.x + 0.05, 1.55, -0.3], look: [(mh.x + potTop.x) / 2, mh.y - 0.55, mh.z], fov: 46 },                        // A1 MS Mom (son low in the foreground)
     { t: 1.1, pos: [mom.position.x + 0.05, 1.55, -0.1], look: [(mh.x + potTop.x) / 2, mh.y - 0.55, mh.z], fov: 44 },                      //    creep
     { t: beat(words, 'soup'), pos: [potTop.x + 0.35, 1.75, 1.55], look: [potTop.x + 0.12, potTop.y, potTop.z], fov: 26 },             // A2 insert lands on "soup"
-    { t: beat(words, 'son'), pos: [kh.x - 0.5, 1.5, 0.95], look: [kh.x - 0.18, kh.y - 0.2, kh.z], fov: 44 },                         // A3 MCU son lands on "son"
+    { t: beat(words, 'soup') + 0.55, pos: [(mom.position.x + kh.x) / 2 + 0.1, 1.55, -0.25], look: [(mh.x + kh.x) / 2, 1.0, (mh.z + kh.z) / 2], fov: 50, ease: 'ref' },   // A2b pull back: Mom AND son in one wide (never swing past her body)
+    { t: beat(words, 'son') + 0.3, pos: [kh.x - 0.5, 1.5, 0.95], look: [kh.x - 0.18, kh.y - 0.2, kh.z], fov: 44 },                         // A3 MCU son lands on "son"
     { t: beat(words, 'it'), pos: [kh.x - 0.47, 1.48, 1.12], look: [kh.x - 0.18, kh.y - 0.2, kh.z], fov: 42 },                           // A4 creep in on the laugh
   ];
   ctx.cast = { mom, kid, words, potTop, mh }; ctx.mustSee([]);

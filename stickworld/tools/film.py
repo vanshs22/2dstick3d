@@ -85,6 +85,10 @@ run('ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-
 lufs = float(subprocess.run(['ffmpeg', '-hide_banner', '-i', wav, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr.rsplit('I:', 1)[1].split('LUFS')[0])
 mp4 = os.path.join(D, f'{NAME}.mp4')
 run('ffmpeg', '-y', '-v', 'error', '-i', pic, '-i', wav, '-map', '0:v', '-map', '1:a', '-af', f'volume={-14 - lufs:.2f}dB,alimiter=limit=0.8:level=false', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', mp4)
+# second loudness pass: the limiter and AAC move the level a little; correct once with a measured gain
+I0 = float(subprocess.run(['ffmpeg', '-hide_banner', '-i', mp4, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr.rsplit('I:', 1)[1].split('LUFS')[0])
+if abs(I0 + 14) > 0.4:
+    tmp = mp4.replace('.mp4', '_tmp.mp4'); run('ffmpeg', '-y', '-v', 'error', '-i', mp4, '-c:v', 'copy', '-af', f'volume={-14 - I0:.2f}dB,alimiter=limit=0.8:level=false', '-c:a', 'aac', '-b:a', '192k', tmp); os.replace(tmp, mp4)
 # ---------- QA
 d = float(run('ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', mp4).stdout)
 L = subprocess.run(['ffmpeg', '-hide_banner', '-i', mp4, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
