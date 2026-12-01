@@ -110,3 +110,17 @@ Character vs real-scale world:
   slides such a card toward the lens and shrinks it by the same ratio (`REACH SLIDE` in the log): the picture is the
   same and the hand stays in front.
 - A tool dipped into something (spoon in a pot) leans its handle back TOWARD the body (automatic in `placeObjects`).
+
+## 8. Round 4 lessons ("the utensils don't even look like utensils")
+- **Orientation rule.** Procedural props are built with their FRONT toward +z. On or against a wall they turn to face
+  into the room (back π, left π/2, right −π/2; done by `placeItems` unless `rot` is given). Round 4 found the counter run
+  facing the wall: the splashback stood at the front edge and hid the worktop and everything on it. Opts given in a
+  prop's own x (gaps, sink) are mirrored by that turn.
+- **Silhouette rule.** Every utensil must read as itself at a glance, from its outline alone. Build from real profiles
+  (`scenes/kitchenware.js`): lathe for bowls/pans/crocks, tubes along curves for handles/hooks/whisk wires, extruded
+  outlines for blades. Never a stick with a box on the end. Keep handles ≥ 1.2 cm thick so the ink draws them.
+- **Logic of state.** An object in use is in its in-use state: the pot being stirred has its lid off and soup in it
+  (`hide: ['lid'], fill: '#7a3414'`); pans hang flat by their handles; a knife lies beside the chopped food.
+- **Prop readability gate (before any story frame).** Render close-ups of the set dressing IN the set
+  (`node render.mjs props_kitchen 0..3`: stove, crock + rail, prep board, hanging pans) and name each object from the
+  picture alone. Anything you can't name gets rebuilt. Make a `props_<place>.js` sheet for every new place.

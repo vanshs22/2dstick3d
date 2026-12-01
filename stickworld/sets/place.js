@@ -97,10 +97,16 @@ async function placeItems(ctx, A, items) {
   for (const it of items) {
     let o;
     if (it.id) o = await model(THREE, it.id, { height: it.height });
-    else { const raw = P3[it.prop](THREE, it.opts || {}), b = new THREE.Box3().setFromObject(raw), c = b.getCenter(new THREE.Vector3());   // same origin rule as scans: bottom centre
+    else { if (!P3[it.prop]) throw new Error(`unknown prop '${it.prop}' (builders: scenes/props3d.js, scenes/kitchenware.js)`); const raw = P3[it.prop](THREE, it.opts || {}), b = new THREE.Box3().setFromObject(raw), c = b.getCenter(new THREE.Vector3());   // same origin rule as scans: bottom centre
       raw.position.set(-c.x, -b.min.y, -c.z); o = new THREE.Group(); o.add(raw); o.userData.size = b.getSize(new THREE.Vector3()); o.userData.top = raw.userData.top; o.userData.model = it.prop; }
+    if (it.id && it.hide) o.traverse(m => { if (it.hide.some(h => (m.name || '').includes(h))) m.visible = false; });   // e.g. a pot being stirred has its lid OFF: { hide: ['lid'] }
+    if (it.id && it.fill) { const sz = o.userData.size, d = new THREE.Mesh(new THREE.CircleGeometry(Math.min(sz.x, sz.z) * 0.4, 24), new THREE.MeshStandardMaterial({ color: it.fill, roughness: 0.6 }));
+      d.rotation.x = -Math.PI / 2; d.position.y = sz.y * 0.72; o.add(d); }   // contents: soup in a pot, water in a bucket
     const sz = o.userData.size || new THREE.Box3().setFromObject(o).getSize(new THREE.Vector3());
-    o.rotation.y = it.rot || 0;
+    // procedural props are built with their FRONT toward +z (doors, worktop lip, hooks): on/against a wall they turn to face INTO the room.
+    // (Bug found in round 4: a back-wall counter run faced the wall, its splashback stood at the front and hid the worktop.)
+    const wallSide = it.wall || it.against;
+    o.rotation.y = it.rot ?? (it.prop && wallSide ? { back: Math.PI, left: Math.PI / 2, right: -Math.PI / 2 }[wallSide] ?? 0 : 0);
     const depth = Math.abs(Math.cos(o.rotation.y)) * sz.z + Math.abs(Math.sin(o.rotation.y)) * sz.x, width = Math.abs(Math.cos(o.rotation.y)) * sz.x + Math.abs(Math.sin(o.rotation.y)) * sz.z;
     if (it.beside) { const b = placed[it.beside]; if (!b) throw new Error(`'${it.id || it.prop}' is beside '${it.beside}', which is not placed (yet)`);
       // beside: sit at the named side of the other object's real edge, turned to face it (chairs at tables, stools at counters)
@@ -116,8 +122,8 @@ async function placeItems(ctx, A, items) {
       if (it.against === 'right') o.position.set(R.w / 2 - 0.08 - width / 2, 0, a[0]); }
     else if (it.wall && R) { const y = it.at[1] - sz.y / 2;
       if (it.wall === 'back') o.position.set(it.at[0], y, R.d - 0.08 - sz.z / 2);
-      if (it.wall === 'left') { o.rotation.y = Math.PI / 2; o.position.set(-R.w / 2 + 0.08 + sz.z / 2, y, it.at[0]); }
-      if (it.wall === 'right') { o.rotation.y = -Math.PI / 2; o.position.set(R.w / 2 - 0.08 - sz.z / 2, y, it.at[0]); } }
+      if (it.wall === 'left') { if (it.rot === undefined) o.rotation.y = Math.PI / 2; o.position.set(-R.w / 2 + 0.08 + sz.z / 2, y, it.at[0]); }
+      if (it.wall === 'right') { if (it.rot === undefined) o.rotation.y = -Math.PI / 2; o.position.set(R.w / 2 - 0.08 - sz.z / 2, y, it.at[0]); } }
     else if (it.ceiling && R) o.position.set(it.ceiling[0], R.h - sz.y, it.ceiling[1]);
     else o.position.set(it.at[0], (it.y || 0) + (ctx.heightAt ? ctx.heightAt(it.at[0], it.at[1]) : 0), it.at[1]);
     // layout check: nothing mounted on the window wall may cover the window opening

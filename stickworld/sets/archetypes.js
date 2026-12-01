@@ -7,7 +7,7 @@ export const ARCHETYPES = {
   kitchen: { kind: 'interior', light: 'window', room: { w: 5.2, d: 4.2, h: 2.75, floor: { kind: 'tiles', base: '#c8b89a', seam: '#7a6a58' }, wall: { kind: 'plaster', base: '#f0e4c8' }, window: { wall: 'back', x: -0.9, w: 1.3, h: 1.0, sill: 1.15 } },
     items: [
       // fitted run along the back wall: x -2.1..2.1; sink at x -0.9 UNDER the window; stove gap at x 1.2
-      { prop: 'kitchenRun', against: 'back', at: [0], opts: { len: 4.2, gaps: [[3.3, 0.52]], sink: 1.2, lowSplash: [1.2, 1.45] } },
+      { prop: 'kitchenRun', against: 'back', at: [0], opts: { len: 4.2, gaps: [[0.9, 0.52]], sink: 3.0, lowSplash: [3.0, 1.45] } },   // opts are in the run's OWN x (0..len, seen from the room it runs right-to-left after the turn to face the room)
       { id: 'electric_stove', against: 'back', at: [1.2] },
       // wall zone: nothing over the window (x -1.55..-0.25, y 1.15..2.15) or in the stove's hood zone (x 0.9..1.5)
       { prop: 'wallCabinets', wall: 'back', at: [0.3, 1.95], opts: { len: 0.6, y: 0 } }, { prop: 'wallCabinets', wall: 'back', at: [1.95, 1.95], opts: { len: 0.6, y: 0 } },
@@ -17,10 +17,10 @@ export const ARCHETYPES = {
       { prop: 'hangingPans', wall: 'left', at: [1.6, 1.75] }, { prop: 'teaTowel', wall: 'left', at: [2.3, 1.1] },
       { prop: 'fridge', against: 'right', at: [3.2], rot: -Math.PI / 2 },
       // the working kit on the worktop / stove
-      { id: 'pot_enamel_01', on: 'electric_stove', dx: -0.11, dz: -0.12 }, { id: 'brass_pan_01', on: 'electric_stove', dx: 0.13, dz: 0.02 },   // front burner: the stove's raised back panel hides anything at the back
-      { id: 'wooden_cutting_board', on: 'kitchenRun', dx: -1.75, dz: 0.08 }, { id: 'yellow_onion', on: 'kitchenRun', dx: -1.8, dz: 0.1 }, { id: 'food_lime_01', on: 'kitchenRun', dx: -1.62, dz: 0.12 },
+      { id: 'pot_enamel_01', on: 'electric_stove', dx: -0.11, dz: -0.12, hide: ['lid'], fill: '#7a3414' }, { prop: 'fryingPan', on: 'electric_stove', dx: 0.16, dz: 0.0, rot: -0.6 },   // front burner: the stove's raised back panel hides anything at the back
+      { prop: 'prepBoard', on: 'kitchenRun', dx: -1.7, dz: 0.08 }, { id: 'yellow_onion', on: 'kitchenRun', dx: -1.95, dz: -0.1 },
       { prop: 'knifeBlock', on: 'kitchenRun', dx: -1.4, dz: -0.1 }, { prop: 'dishRack', on: 'kitchenRun', dx: -0.3, dz: 0.0 },
-      { id: 'jug_01', on: 'kitchenRun', dx: 0.3, dz: -0.05 }, { id: 'vintage_electric_kettle', on: 'kitchenRun', dx: 0.6, dz: 0.05 }, { id: 'ceramic_pot', on: 'kitchenRun', dx: 1.85, dz: -0.05 },
+      { prop: 'utensilCrock', on: 'kitchenRun', dx: 0.75, dz: -0.12 }, { prop: 'saucepan', on: 'kitchenRun', dx: 0.25, dz: 0.02 }, { id: 'vintage_electric_kettle', on: 'kitchenRun', dx: -0.05, dz: -0.05 }, { id: 'ceramic_pot', on: 'kitchenRun', dx: 1.85, dz: -0.05 },
       { id: 'wooden_bowl_01', on: 'kitchenRun', dx: 1.7, dz: 0.12 },
       { id: 'anthurium_botany_01', at: [-1.3, 4.05], y: 1.17, height: 0.3 }, { id: 'calathea_orbifolia_01', at: [-0.55, 4.05], y: 1.17, height: 0.28 },   // on the windowsill
       // breakfast table

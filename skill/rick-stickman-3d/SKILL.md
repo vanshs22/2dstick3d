@@ -92,6 +92,8 @@ solver bends the body to reach anything below the shoulders.
 - A working character is staged BESIDE the thing they work on, body turned to it, cheated to the camera (a cook at
   the hob's end, not with her back to us in front of it). `allowBack` only when the story wants a back view.
 - Realism checklists for kitchens, beaches and any new place: `references/PLACES.md` §1b and §7.
+- Prop readability gate: close-up sheet of the place's dressing (`scenes/props_kitchen.js` pattern). Every object must
+  be nameable from its silhouette and be in its in-use state (`PLACES.md` §8) before any story frame is rendered.
 
 ## Stage 7 - Frames first, compared side by side
 - Render: `cd stickworld && node render.mjs <shot> <frames>` (EXP=exposure).

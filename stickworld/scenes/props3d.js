@@ -220,16 +220,6 @@ export function curtains(THREE, { w = 1.4, h = 1.3, color = '#e8a0a0' } = {}) {
   g.add(mesh(THREE, new THREE.CylinderGeometry(0.012, 0.012, w + 0.6, 8), M(THREE, '#8a6a40'), [0, h + 0.03, 0.06], [0, 0, Math.PI / 2]));
   return g;
 }
-// utensil rail with hanging ladles/spatulas
-export function utensilRail(THREE, { len = 0.8 } = {}) {
-  const g = new THREE.Group(), steel = M(THREE, '#c0c4ca', { metalness: 0.8, roughness: 0.3 }), wood = M(THREE, '#9a6a3a');
-  g.add(mesh(THREE, new THREE.CylinderGeometry(0.01, 0.01, len, 8), steel, [0, 0, 0.04], [0, 0, Math.PI / 2]));
-  for (let i = 0; i < 5; i++) { const x = -len / 2 + 0.1 + i * (len - 0.2) / 4;
-    g.add(mesh(THREE, new THREE.CylinderGeometry(0.008, 0.008, 0.26, 6), i % 2 ? wood : steel, [x, -0.15, 0.05]));
-    g.add(mesh(THREE, i % 2 ? Box(THREE, 0.06, 0.07, 0.01) : new THREE.SphereGeometry(0.035, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), i % 2 ? wood : steel, [x, -0.3, 0.05], [Math.PI, 0, 0])); }
-  return g;
-}
-
 // wall shelf with spice/storage jars (glass + coloured contents + lids)
 export function jarShelf(THREE, { len = 0.9 } = {}) {
   const g = new THREE.Group(), wood = M(THREE, '#9a6a3a');
@@ -242,21 +232,10 @@ export function jarShelf(THREE, { len = 0.9 } = {}) {
     g.add(mesh(THREE, new THREE.CylinderGeometry(0.047, 0.047, 0.02, 14), M(THREE, i % 2 ? '#b03020' : '#d0d4da', { metalness: 0.4 }), [x, 0.025 + hgt, 0.1])); }
   return g;
 }
-// knife block with handles
-export function knifeBlock(THREE) { const g = new THREE.Group();
-  const b = mesh(THREE, Box(THREE, 0.12, 0.2, 0.15), M(THREE, '#8a5a30'), [0, 0.1, 0], [0.25, 0, 0]); g.add(b);
-  for (let i = 0; i < 4; i++) g.add(mesh(THREE, Box(THREE, 0.022, 0.1, 0.03), M(THREE, '#1a1a1a'), [-0.04 + i * 0.027, 0.24, -0.02 + (i % 2) * 0.03], [0.25, 0, 0]));
-  return g; }
 // dish rack with plates standing in it
 export function dishRack(THREE) { const g = new THREE.Group(), wire = M(THREE, '#c8ccd0', { metalness: 0.7, roughness: 0.3 });
   g.add(mesh(THREE, Box(THREE, 0.42, 0.02, 0.3), wire, [0, 0.01, 0]));
   for (let i = 0; i < 6; i++) { const x = -0.16 + i * 0.065; g.add(mesh(THREE, new THREE.CylinderGeometry(0.11, 0.11, 0.012, 24), M(THREE, i % 2 ? '#f4f0e8' : '#a8c8d8', { roughness: 0.3 }), [x, 0.12, 0], [0, 0, Math.PI / 2])); }
-  return g; }
-// two pans hanging on a wall rail
-export function hangingPans(THREE) { const g = new THREE.Group(), cu = M(THREE, '#b8703a', { metalness: 0.7, roughness: 0.35 }), iron = M(THREE, '#2a2a2a', { metalness: 0.4 });
-  g.add(mesh(THREE, new THREE.CylinderGeometry(0.01, 0.01, 0.7, 8), M(THREE, '#c0c4ca', { metalness: 0.8 }), [0, 0, 0.03], [0, 0, Math.PI / 2]));
-  for (const [x, r, m] of [[-0.18, 0.13, cu], [0.18, 0.1, iron]]) { g.add(mesh(THREE, Box(THREE, 0.025, 0.2, 0.012), m, [x, -0.1, 0.04]));
-    g.add(mesh(THREE, new THREE.CylinderGeometry(r, r * 0.9, 0.05, 24), m, [x, -0.2 - r, 0.05], [Math.PI / 2, 0, 0])); }
   return g; }
 // tea towel hanging over a bar
 export function teaTowel(THREE, { color = '#d84a4a' } = {}) { const g = new THREE.Group(), geo = new THREE.PlaneGeometry(0.28, 0.42, 6, 1), p = geo.attributes.position;
@@ -264,3 +243,5 @@ export function teaTowel(THREE, { color = '#d84a4a' } = {}) { const g = new THRE
   const c = document.createElement('canvas'); c.width = 64; c.height = 96; const x = c.getContext('2d'); x.fillStyle = '#f4f0e8'; x.fillRect(0, 0, 64, 96); x.fillStyle = color; for (let k = 6; k < 64; k += 14) x.fillRect(k, 0, 5, 96); x.fillRect(0, 10, 64, 6); x.fillRect(0, 80, 64, 6);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
   g.add(mesh(THREE, geo, new THREE.MeshStandardMaterial({ map: t, roughness: 0.95, side: 2 }), [0, -0.21, 0.03])); return g; }
+
+export * from './kitchenware.js';   // utensils, pans, crock, knife block, prep board
