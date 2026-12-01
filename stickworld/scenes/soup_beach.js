@@ -10,7 +10,7 @@ export async function build(ctx) {
   const P = await buildPlace(ctx, { archetype: 'beach', time: 'sunset', extra: [
     { id: 'ship_pinnace', at: [22, 120], rot: -0.5, y: -1, height: 26 }, { id: 'ship_pinnace', at: [-60, 210], rot: 1.1, y: -1, height: 26 } ] });
   const boat = P.placed.ship_pinnace.position;
-  const kid = card({ action: 'stand', yaw: 0.2, outfit: { garment: 'tee', color: '#3a7ac8' }, hair: HAIR.short('#7a4a20'), emotion: 'shocked', seed: 'kid' }, 0.7, 2.0, { scale: 0.75 });
+  const kid = card({ action: 'stand', yaw: 0.2, outfit: { garment: 'tee', color: '#3a7ac8' }, hair: HAIR.kid('#7a4a20'), emotion: 'shocked', seed: 'kid' }, 0.7, 2.0, { scale: 0.75 });
   const mom = card({ action: 'point', yaw: Math.atan2(boat.x + 0.6, boat.z - 2.6), outfit: { garment: 'dress', color: '#c85a4a', apron: '#f4ead8' }, hair: HAIR.bun('#5a3a2a'), hairColor: '#5a3a2a', emotion: 'happy', seed: 'mom' }, -0.6, 2.6, { scale: 1.2 });
   // they watch the sea, so the camera stands behind them on the land side (3/4 back view: allowed, the story is what they see)
   ctx.take = [

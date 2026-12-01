@@ -105,3 +105,19 @@ A shot is finished only when all CHECK lines are silent and every LOOK item is a
 | `node render.mjs views 0,1,2,3` | front / side / back / high views of one character; the lantern glows, nothing else does |
 | `node render.mjs shotbad 0` | 3 SHOT ISSUEs (inside an object, overlap, face cut) |
 | `node web/blocking.js films/test_bad.json` | 8+ ISSUEs; `films/test_porch.json` → `blocking OK` |
+
+## Hair (round 7: "fix the characters' hair")
+Reference (char atlas, 20 characters): hair is a THIN cap hugging the top and back of the skull; the hairline sits well
+above the brows (big clear forehead) with a side part + swoop, or a centre part for women, smoothed down to the ears
+with a small knot on top; kids get a few strands sprouting up; the back view covers the back of the head to the nape;
+one soft highlight streak, two faint strand lines, the same ink as the head. Never a bowl or helmet down to the brows,
+never beads/bands that read as a tiara.
+- Code: `hairCap()` in `web/char.js` draws the cap per VIEW (front/three-quarter, side, back); styles are parameter sets
+  (`line` hairline height, `part`, `drop` side length, `knot`, `sprouts`, `long`): `HAIR.side` (man), `HAIR.short`
+  (young man), `HAIR.kid`, `HAIR.bun` (woman), `HAIR.long`. Hats (`cap`, `fedora`, `beanie`, …) stay separate.
+- Checks (look at `references/hair_sheet.png` after any hair change: `VW=1080 VH=1160 node render.mjs hairsheet 0`):
+  - [ ] brows fully below the hairline in every view; forehead clear;
+  - [ ] the side view shows hair only on the top/back half, behind the ear;
+  - [ ] the back view covers the back of the head to the nape (no skin "face" band);
+  - [ ] the ink outline follows the hair edge (bug fixed: the outline once traced the last strand line);
+  - [ ] the same character keeps the same hair in every shot (hair is part of the cast identity in film.json).

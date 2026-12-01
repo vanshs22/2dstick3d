@@ -24,7 +24,7 @@ export async function build(ctx) {
   const mom = card({ action: 'stand', yaw: Math.PI / 2 + 0.65, outfit: { garment: 'dress', color: '#c85a4a', apron: '#f4ead8' }, hair: HAIR.bun('#5a3a2a'), hairColor: '#5a3a2a', seed: 'mom',
     emotion: 'focused', hands: { L: 'rest:hip' }, reachWorld: { R: { world: potTop.toArray(), item: 'spoon' } } }, pot.position.x - 0.62, stoveB.min.z - 0.14, { scale: 1.2 });
   const chair = P.placed.dining_chair_02;
-  const kid = card({ action: 'sit', outfit: { garment: 'tee', color: '#3a7ac8' }, hair: HAIR.short('#7a4a20'), emotion: 'happy', seed: 'kid', hands: { R: 'rest:lap', L: 'rest:lap' } }, 0, 0, { scale: 0.75 });
+  const kid = card({ action: 'sit', outfit: { garment: 'tee', color: '#3a7ac8' }, hair: HAIR.kid('#7a4a20'), emotion: 'happy', seed: 'kid', hands: { R: 'rest:lap', L: 'rest:lap' } }, 0, 0, { scale: 0.75 });
   seat(kid, chair);
   const head = (c) => c.localToWorld(c.userData.anchor('head').clone());
   const kh = head(kid), mh = head(mom);
