@@ -1,10 +1,11 @@
 import { drawStick, HAIR } from '../web/char.js';
 export async function build({ renderer }) {
-  renderer.domElement.style.display = 'none'; document.body.style.cssText = 'background:#9aa;margin:0';
-  const base = { outfit: { garment: 'overalls', color: '#3a5a9a', shirt: '#e8c040', apron: null }, hair: HAIR.cap(), hairColor: '#6a4028', light: -1 };
-  for (const [view, hands, action, o] of [['front', { L: 'hold:book', R: 'hold:book' }, 'stand'], ['back', { L: 'hold:book', R: 'hold:book' }, 'stand'],
-    ['front', { L: 'gesture', R: 'free' }, 'talk'], ['back', { L: 'gesture', R: 'free' }, 'talk'], ['back', { L: 'free', R: 'free' }, 'stand', { garment: 'dress', color: '#e8866a', apron: '#f2e0c8' }]]) {
-    const c = drawStick(Object.assign({}, base, { view, face: 1, hands, action }, o ? { outfit: o, hair: HAIR.bun() } : {}));
-    c.style.cssText = 'width:240px;height:300px;border:1px solid #788'; document.body.appendChild(c); console.error('DBG', view, action, c.issues.join('|') || 'OK');
-  }
+  renderer.domElement.style.display = 'none'; document.body.style.cssText = 'background:#e8d8c8;margin:0';
+  const C = [
+    { action: 'stand', face: -1, outfit: { garment: 'shirt', color: '#2a9a90' , buttons: 0, pants: '#7a5030' }, hair: HAIR.fedora('#d8c090', '#6a4a2a'), mustache: true, emotion: 'annoyed', seed: 'cowboy' },
+    { action: 'stand', face: 1, outfit: { garment: 'dress', color: '#8a2a4a', buttons: 6 }, hair: HAIR.bun('#3a2a2a', null), emotion: 'smug', seed: 'wife', hands: { R: 'hold:paper', L: 'free' } },
+    { action: 'sit', face: 1, outfit: { garment: 'tee', color: '#6a7a9a' }, hair: HAIR.short('#a0502a'), emotion: 'smug', seed: 'prisoner' },
+    { action: 'stand', face: 1, outfit: { garment: 'overalls', color: '#3a5a9a', shirt: '#e8c040' }, hair: HAIR.cap(), emotion: 'smug', seed: 'inventor' },
+  ];
+  for (const sp of C) { const c = drawStick(sp); c.style.cssText = 'width:240px;height:300px'; document.body.appendChild(c); }
 }

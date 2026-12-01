@@ -70,6 +70,16 @@ A shot is finished only when all CHECK lines are silent and every LOOK item is a
 | front-only clothing seen from behind (buttons, pocket, bib, apron panel, tie) | PREVENT: hidden in the back view; back details are drawn instead (collar band, centre seam/vent, overalls straps over the shirt, apron bow) | char.js |
 | thin, uniform ink | PREVENT: limbs 0.18 head radius; every outline (head, body, limbs) carries a second, offset stroke on the shadow side (away from the key light) | char.js SHADE |
 
+## F2. Asymmetry (the refs are never mirror-symmetric; a symmetric card reads as clip-art)
+| failure | guard | where |
+|---|---|---|
+| face centred like an emoji | PREVENT: front view is a 3/4 turn; features sit ~0.24 head-width toward the facing side, far eye 14 % smaller, 4 px higher, closer to the near eye; mouth off-centre | char.js face |
+| body like a mirrored pill | PREVENT: the torso bulges on the facing side and is straighter at the back; the button line follows the turn; the head leads toward the facing side | char.js bodyPath/head |
+| soldier stance | PREVENT: default contrapposto (weight leg under the body, free leg forward), hands hanging at different heights | char.js ACTIONS/landmarks |
+| even shoulders | PREVENT: far shoulder narrower and 8 px lower | char.js frame() |
+| chunky body | PREVENT: torso width ≈ 0.73 x head width (the head dominates, as in the refs) | char.js body() |
+| outline and face identical for everyone | PREVENT: seeded per-character asymmetry (lumpy outline, uneven eyes/brows, mouth offset) | char.js |
+
 ## G. Staging in the shot
 | failure | guard | where |
 |---|---|---|

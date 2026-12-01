@@ -19,7 +19,7 @@ export function ik(S, T, a, b, bend) {
 }
 
 // ---------------- body proportions (scale with headR) ----------------
-function body(r) { return { r, rx: r * 1.08, ry: r * 0.97, limb: r * 0.18, torso: r * 2.3, tw: r * 1.9, thigh: r * 1.28, shin: r * 1.32, upper: r * 1.15, fore: r * 1.12 }; }
+function body(r) { return { r, rx: r * 1.08, ry: r * 0.97, limb: r * 0.18, torso: r * 2.3, tw: r * 1.58, thigh: r * 1.28, shin: r * 1.32, upper: r * 1.15, fore: r * 1.12 }; }
 
 // ---------------- actions: semantic verbs -> pose goals, props, gaze, emotion, fx ----------------
 // Hand targets are in canvas px relative to the feet centre (x right, y up from the ground; f = facing).
@@ -245,7 +245,7 @@ export function drawStick(spec = {}) {
   // view: front (default) | side (profile toward f) | back (camera behind: no face, own-left hand on the picture-left)
   const view = s.view || 'front', BACK = view === 'back', SIDE_V = view === 'side';
   if (SIDE_V) B.tw *= 0.68;
-  const act = Object.assign({ feet: [-48, 48], hands: [[-150, 330], [150, 330]], lean: 0, drop: 0 }, (ACTIONS[s.action] || ACTIONS.stand)(f, s.t), s.pose || {});
+  const act = Object.assign({ feet: [-28, 66], hands: [[-150, 330], [150, 330]], lean: 0, drop: 0 }, (ACTIONS[s.action] || ACTIONS.stand)(f, s.t), s.pose || {});
   const em = Object.assign({}, EMOTIONS[s.emotion || act.emotion || 'neutral'], s.face_ || {});
   const issues = [];
   // --- lying: draw the standing figure rotated onto the ground
@@ -285,12 +285,13 @@ export function drawStick(spec = {}) {
   if (s.hands) for (const [h, k] of [['R', 0], ['L', 1]]) if (!roles[h] && act.hands) { /* undeclared hand keeps the action target */ }
   const frame = (ln, dr) => { const hip = V(400 + (act.hipX || 0) - f * (act.sit !== undefined ? B.thigh * 0.55 : 0) + Math.sin(ln) * -B.torso * 0.18, GROUND - hipH + dr - (act.air || 0));
     const up = rot(V(0, -1), ln), sd = rot(V(1, 0), ln), at = (lx, ly) => add(hip, add(mul(sd, lx), mul(up, ly)));
-    return { hip, up, sd, at, sh: [at(-B.tw * 0.36, B.torso - 58), at(B.tw * 0.36, B.torso - 58)] }; };
+    const q = (BACK || SIDE_V ? 0 : f), shw = (k) => B.tw * (q === 0 ? 0.36 : (k === (q > 0 ? 1 : 0) ? 0.4 : 0.31)), shy = (k) => B.torso - 58 - (q !== 0 && k !== (q > 0 ? 1 : 0) ? -8 : 0);
+    return { hip, up, sd, at, sh: [at(-shw(0), shy(0)), at(shw(1), shy(1))] }; };   // 3/4 turn: far shoulder narrower and lower
   // --- landmarks: named body points computed from the CURRENT skeleton (lean, crouch, head tilt), so a named target can't miss
   const headOf = (Fr) => { const hd = act.headDown ?? (act.ground ? 0.2 : 0); return add(add(Fr.at(0, B.torso), mul(Fr.up, B.ry * 0.6)), V(f * B.r * hd * 0.6, B.r * hd * 0.5)); };
   const lm = (n, k, Fr) => { const sd = k ? 1 : -1, TW = B.tw, T = B.torso, H = headOf(Fr), rx = B.rx, ry = B.ry, f = BACK ? 0 : f0;   // back view: forward = into the screen
     switch (n) {
-      case 'side': return Fr.at(sd * TW * 0.62, T * 0.02);            case 'hang': return Fr.at(sd * TW * 0.66, -T * 0.08);
+      case 'side': return Fr.at(sd * TW * 0.6 + f * 18, T * (sd === f ? -0.03 : 0.07));            case 'hang': return Fr.at(sd * TW * 0.66, -T * 0.08);
       case 'hip': return Fr.at(sd * TW * 0.5, T * 0.3);               case 'belly': return Fr.at(sd * TW * 0.1, T * 0.33);
       case 'chest': return Fr.at(sd * TW * 0.2 + f * 45, T * 0.48);  case 'cross': return Fr.at(-sd * TW * 0.34, T * 0.5);
       case 'shaft': return Fr.at(sd * TW * 0.58, T * 0.2);            case 'front': return Fr.at(f * TW * 0.72 + sd * 18, T * 0.56);
@@ -366,7 +367,7 @@ export function drawStick(spec = {}) {
   resolveTargets(F); if (objs.length) placeObjects(F);   // final targets on the final body
   const neck = at(0, B.torso);
   const headDown = act.headDown ?? (act.ground ? 0.2 : 0);
-  const head = add(add(neck, mul(up, B.ry * 0.6)), V(f * B.r * headDown * 0.6, B.r * headDown * 0.5));
+  const head = add(add(neck, mul(up, B.ry * 0.6)), V(f * B.r * headDown * 0.6 + (BACK || SIDE_V ? 0 : f) * B.rx * 0.1, B.r * headDown * 0.5));   // 3/4: head leads toward the facing side
   // --- legs (behind the torso). Knees bend toward the facing side; kneeling puts the back knee on the ground.
   const long = LONG[o.garment], knee = KNEE[o.garment] || 0;
   const legCol = o.pants;
@@ -391,7 +392,7 @@ export function drawStick(spec = {}) {
     let { E, T, reached } = score(a) > score(b) ? a : b;
     if (!reached && typeof want[k] !== 'string' && handT[k].y >= F.sh[k].y + 20) issues.push(`hand ${k} short of ground target`);
     const u1 = sub(F.sh[k], E), u2 = sub(T, E), ang = Math.acos(clamp((u1.x * u2.x + u1.y * u2.y) / ((len(u1) * len(u2)) || 1), -1, 1));
-    if (ang < (HEADMARKS.includes(want[k]) ? 0.3 : 0.6)) issues.push(`${k ? 'L (picture-right)' : 'R (picture-left)'} arm folded into a zig-zag (elbow ${Math.round(ang * 57)}°): move the hand target away from the shoulder`);
+    if (ang < (HEADMARKS.includes(want[k]) ? 0.24 : 0.6)) issues.push(`${k ? 'L (picture-right)' : 'R (picture-left)'} arm folded into a zig-zag (elbow ${Math.round(ang * 57)}°): move the hand target away from the shoulder`);
     noodle(g, F.sh[k], E, T, B.limb);
     const SL = { coat: 'long', suit: 'long', sweater: 'long', turtleneck: 'long', robe: 'long', armor: 'long', uniform: 'long', shirt: 'short', tee: 'short', dress: 'short', gown: 'short', overalls: 'short', vest: 'none', 'apron-dress': 'short' }[o.garment] || 'short';
     const slc = o.sleeve || (o.garment === 'overalls' || o.garment === 'vest' ? (o.shirt || '#f2ede4') : o.garment === 'dress' && o.top ? o.top : o.color);
@@ -416,8 +417,9 @@ export function drawStick(spec = {}) {
   const T = B.torso, w = B.tw / 2;
   const bodyPath = () => { g.save(); g.translate(hip.x, hip.y); g.rotate(lean); g.beginPath();
     const flare = long ? 1.25 : knee ? 1.1 : 1;
-    g.moveTo(-w * 0.76, -T + 34); g.bezierCurveTo(-w * 0.98, -T * 0.55, -w * 1.08 * flare, bottom * 0.4 - 30, -w * 0.92 * flare, bottom - 12);
-    g.quadraticCurveTo(0, bottom + (long ? 10 : 28), w * 0.92 * flare, bottom - 12); g.bezierCurveTo(w * 1.08 * flare, bottom * 0.4 - 30, w * 0.98, -T * 0.55, w * 0.76, -T + 34);
+    const q3 = (BACK || SIDE_V ? 0 : f), bL = q3 < 0 ? 1.07 : q3 > 0 ? 0.94 : 1, bR = q3 > 0 ? 1.07 : q3 < 0 ? 0.94 : 1;   // 3/4: belly side rounder, back side straighter
+    g.moveTo(-w * 0.76, -T + 34); g.bezierCurveTo(-w * 0.98 * bL, -T * 0.55, -w * 1.08 * flare * bL, bottom * 0.4 - 30, -w * 0.92 * flare, bottom - 12);
+    g.quadraticCurveTo(0, bottom + (long ? 10 : 28), w * 0.92 * flare, bottom - 12); g.bezierCurveTo(w * 1.08 * flare * bR, bottom * 0.4 - 30, w * 0.98 * bR, -T * 0.55, w * 0.76, -T + 34);
     g.quadraticCurveTo(0, -T - 20, -w * 0.76, -T + 34); g.closePath(); g.restore(); };
   const inBody = (fn) => { g.save(); bodyPath(); g.clip(); g.translate(hip.x, hip.y); g.rotate(lean); fn(); g.restore(); };
   bodyPath(); g.fillStyle = o.color; g.fill();
@@ -442,7 +444,7 @@ export function drawStick(spec = {}) {
       if (o.apron || G === 'apron-dress') { g.fillStyle = o.apron || '#f0e6d2'; g.fillRect(-w * 1.2, -T * 0.42, w * 2.4, 14); for (const k of [-1, 1]) { g.beginPath(); g.ellipse(k * 22, -T * 0.4, 22, 12, k * 0.4, 0, Math.PI * 2); g.fill(); ink(g, 3); } } }
     if (!BACK && G === 'shirt' && !o.collar) { g.fillStyle = o.shirtCollar || 'rgba(255,255,255,.0)'; g.beginPath(); g.moveTo(-34, -T + 4); g.lineTo(0, -T + 40); g.lineTo(34, -T + 4); ink(g, 4); }
   });
-  if (!BACK && o.buttons) for (let i = 0; i < o.buttons; i++) { const P = at(f * 5, T - 70 - i * 40); dot(g, P, 7, '#f3e6cc'); ink(g, 2.5); }
+  if (!BACK && o.buttons) for (let i = 0; i < o.buttons; i++) { const P = at((BACK || SIDE_V ? 0 : f) * w * 0.22, T - 70 - i * 40); dot(g, P, 7, '#f3e6cc'); ink(g, 2.5); }
   if (!BACK && o.pocket) { const P = at(-s.light * f * w * 0.42, 50); g.save(); g.translate(P.x, P.y); g.rotate(lean); g.beginPath(); g.roundRect(-22, -20, 44, 38, 6); g.fillStyle = o.pocket; g.fill(); ink(g, 4); g.restore(); }
   if (!BACK && o.badge) { const P = at(f * w * 0.4, T - 90); dot(g, P, 15, o.badge); ink(g, 3); }
   bodyPath(); ink(g, B.r * 0.095);
@@ -488,12 +490,13 @@ export function drawStick(spec = {}) {
   if (s.hair) s.hair(g, head.x, head.y, rx, ry, BACK ? -f : f, BACK);
   if (!BACK) {
   // --- face: features shift toward the facing side and toward the gaze
-  const gz = act.gaze || [0, 0], fx = head.x + f * rx * 0.1 + gz[0] * rx * 0.08, fy = head.y + gz[1] * -ry * 0.08;
-  const ex = rx * 0.33, ey = fy - ry * 0.02;
+  const gz = act.gaze || [0, 0], fx = head.x + (BACK || SIDE_V ? 0 : f) * rx * 0.24 + gz[0] * rx * 0.08, fy = head.y + gz[1] * -ry * 0.08;
+  const ex = rx * (BACK || SIDE_V ? 0.33 : 0.29), ey = fy - ry * 0.02;
   for (const k of [-1, 1]) {
     if (SIDE_V && k !== f) continue;
-    const x = SIDE_V ? head.x + f * rx * 0.45 : fx + k * ex, y = ey + (k > 0 ? A.eyeDy : 0), px = gz[0] * 7, py = -gz[1] * 6;
-    g.save(); g.translate(x, y); const ek = k > 0 ? A.eyeK : 1; g.scale(ek, ek); g.translate(-x, -y);
+    const far = !SIDE_V && k !== f;   // the eye on the far side of a 3/4 face
+    const x = SIDE_V ? head.x + f * rx * 0.45 : fx + k * ex * (far ? 0.85 : 1), y = ey + (k > 0 ? A.eyeDy : 0) - (far ? 4 : 0), px = gz[0] * 7, py = -gz[1] * 6;
+    g.save(); g.translate(x, y); const ek = (k > 0 ? A.eyeK : 1) * (far ? 0.86 : 1.04); g.scale(ek, ek); g.translate(-x, -y);
     if (em.eyes === 'dot') { g.beginPath(); g.ellipse(x + px, y + py, 10, 14, 0, 0, Math.PI * 2); g.fillStyle = INK; g.fill(); g.beginPath(); g.arc(x + px + 3, y + py - 5, 3, 0, 7); g.fillStyle = '#fff'; g.fill(); }
     if (em.eyes === 'wide') { g.beginPath(); g.ellipse(x, y, 20, 24, 0, 0, Math.PI * 2); g.fillStyle = '#fff'; g.fill(); ink(g, 4.5); dot(g, V(x + px, y + py), 7); }
     if (em.eyes === 'lid') { g.beginPath(); g.ellipse(x, y + 4, 26, 17, 0, 0, Math.PI * 2); g.fillStyle = '#fff'; g.fill(); g.save(); g.clip(); dot(g, V(x + px, y + 9 + py * 0.5), 9); g.fillStyle = s.skin; g.fillRect(x - 28, y - 16, 56, 18); g.restore();
