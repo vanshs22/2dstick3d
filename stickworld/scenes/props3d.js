@@ -2,6 +2,7 @@
 // finds silhouettes and creases and the key light makes form shadows. Real-world scale in metres (see SCENE_LOGIC §4).
 // All builders: (THREE, opts) -> THREE.Group (not added to the scene; caller places it).
 import { tex } from './lib.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 const M = (THREE, color, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color, roughness: 0.85 }, o));
 function mesh(THREE, geo, mat, pos = [0, 0, 0], rot = [0, 0, 0]) { const m = new THREE.Mesh(geo, mat); m.position.set(...pos); m.rotation.set(...rot); m.castShadow = m.receiveShadow = true; return m; }
@@ -158,5 +159,65 @@ export function coasterLoop(THREE, { w = 12, h = 14, gauge = 1, shape = 'bent', 
     if (k % 3 === 0) strut(rail(1.07, -gauge / 2, t), rail(1.07, gauge / 2, t), 0.05, M(THREE, '#3a2a20')); }
   for (const x of [-w / 2 - 0.6, w / 2 + 0.6]) { for (const dz of [-0.4, 0.4]) strut(new THREE.Vector3(x, 0, dz), new THREE.Vector3(x, h * 0.8, dz), 0.07, steel);
     for (let y = 0.4; y < h * 0.8 - 1; y += 1.4) { strut(new THREE.Vector3(x, y, -0.4), new THREE.Vector3(x, y + 1.4, 0.4)); strut(new THREE.Vector3(x, y, 0.4), new THREE.Vector3(x, y + 1.4, -0.4)); } }
+  return g;
+}
+
+// ================= KITCHEN FITTINGS (procedural: the scan library has no counters/sink/fridge) =================
+// kitchenRun: a run of base cabinets (doors, handles, plinth), worktop with front lip, tiled splashback; optional sink;
+// `gaps` leave room for appliances (stove) placed separately. Origin: back-left-bottom of the run at x=0..len, z=0..depth.
+export function kitchenRun(THREE, { len = 4, depth = 0.62, h = 0.9, body = '#e8e0cc', door = '#7a9a8a', top = '#d9cdb5', tile = '#eef2ee', gaps = [], sink = null, splash = 0.6 } = {}) {
+  const g = new THREE.Group(), inGap = (x) => gaps.some(([gx, gw]) => Math.abs(x - gx) < gw / 2 + 0.02);
+  const tileT = tex(THREE, 'tiles', { base: tile, seam: '#b8bcb8' }); tileT.repeat.set(len * 4, splash * 4);
+  g.add(mesh(THREE, Box(THREE, len, splash, 0.02), new THREE.MeshStandardMaterial({ map: tileT, roughness: 0.4 }), [len / 2, h + 0.04 + splash / 2, 0.01]));
+  for (let x = 0.3; x < len; x += 0.6) { if (inGap(x)) continue;                                                   // one 60 cm unit
+    g.add(mesh(THREE, Box(THREE, 0.6, h - 0.1, depth - 0.04), M(THREE, body), [x, 0.1 + (h - 0.1) / 2, depth / 2]));
+    g.add(mesh(THREE, Box(THREE, 0.56, h - 0.2, 0.025), M(THREE, door), [x, 0.1 + (h - 0.2) / 2 + 0.03, depth - 0.01]));
+    g.add(mesh(THREE, Box(THREE, 0.14, 0.022, 0.03), M(THREE, '#c8b070', { metalness: 0.6, roughness: 0.3 }), [x, h - 0.17, depth + 0.02]));    // handle
+    g.add(mesh(THREE, Box(THREE, 0.6, 0.1, depth - 0.1), M(THREE, '#3a3028'), [x, 0.05, depth / 2 - 0.04])); }       // plinth
+  for (let x0 = 0, i = 0; x0 < len; i++) {                                                                          // worktop pieces between gaps
+    const gp = gaps.filter(([gx]) => gx > x0).sort((a, b) => a[0] - b[0])[0], x1 = gp ? gp[0] - gp[1] / 2 : len;
+    if (x1 > x0 + 0.05) g.add(mesh(THREE, Box(THREE, x1 - x0, 0.04, depth + 0.03), M(THREE, top, { roughness: 0.45 }), [(x0 + x1) / 2, h + 0.02, depth / 2 + 0.015]));
+    x0 = gp ? gp[0] + gp[1] / 2 : len; if (i > 10) break; }
+  if (sink !== null) {                                                                                             // inset steel basin + tap
+    g.add(mesh(THREE, Box(THREE, 0.62, 0.05, 0.46), M(THREE, '#b8bcc4', { metalness: 0.7, roughness: 0.25 }), [sink, h + 0.025, depth / 2]));
+    g.add(mesh(THREE, Box(THREE, 0.52, 0.02, 0.38), M(THREE, '#5a6068', { metalness: 0.6, roughness: 0.3 }), [sink, h + 0.04, depth / 2]));
+    g.add(mesh(THREE, new THREE.CylinderGeometry(0.018, 0.022, 0.28, 10), M(THREE, '#d0d4da', { metalness: 0.9, roughness: 0.2 }), [sink, h + 0.18, 0.1]));
+    const spout = mesh(THREE, new THREE.TorusGeometry(0.09, 0.016, 8, 16, Math.PI), M(THREE, '#d0d4da', { metalness: 0.9, roughness: 0.2 }), [sink, h + 0.32, 0.19], [0, Math.PI / 2, 0]); g.add(spout); }
+  g.userData.top = h + 0.04; g.userData.kind = 'counter';
+  return g;
+}
+// wall cabinets above a run (leave the stove's hood zone and the window free with `skip`)
+export function wallCabinets(THREE, { len = 4, depth = 0.34, h = 0.7, y = 1.5, body = '#e8e0cc', door = '#7a9a8a', skip = [] } = {}) {
+  const g = new THREE.Group();
+  for (let x = 0.3; x < len; x += 0.6) { if (skip.some(([sx, sw]) => Math.abs(x - sx) < sw / 2 + 0.25)) continue;
+    g.add(mesh(THREE, Box(THREE, 0.6, h, depth), M(THREE, body), [x, y + h / 2, depth / 2]));
+    g.add(mesh(THREE, Box(THREE, 0.56, h - 0.06, 0.022), M(THREE, door), [x, y + h / 2, depth + 0.01]));
+    g.add(mesh(THREE, Box(THREE, 0.022, 0.14, 0.03), M(THREE, '#c8b070', { metalness: 0.6, roughness: 0.3 }), [x + 0.22, y + 0.12, depth + 0.03])); }
+  return g;
+}
+export function fridge(THREE, { color = '#e8ece8' } = {}) {   // 1950s rounded fridge, 1.7 m
+  const g = new THREE.Group(), w = 0.72, d = 0.68, h = 1.72;
+  g.add(mesh(THREE, new RoundedBoxGeometry(w, h, d, 3, 0.07), M(THREE, color, { roughness: 0.35 }), [0, h / 2, 0]));
+  g.add(mesh(THREE, Box(THREE, w - 0.04, 0.012, 0.01), M(THREE, '#9aa0a0'), [0, h * 0.62, d / 2 + 0.005]));
+  g.add(mesh(THREE, Box(THREE, 0.04, 0.32, 0.05), M(THREE, '#c8ccd0', { metalness: 0.8, roughness: 0.2 }), [w / 2 - 0.1, h * 0.78, d / 2 + 0.03]));
+  g.add(mesh(THREE, Box(THREE, 0.04, 0.22, 0.05), M(THREE, '#c8ccd0', { metalness: 0.8, roughness: 0.2 }), [w / 2 - 0.1, h * 0.48, d / 2 + 0.03]));
+  return g;
+}
+// curtains: two gathered panels + rod (for a window of width w, height h)
+export function curtains(THREE, { w = 1.4, h = 1.3, color = '#e8a0a0' } = {}) {
+  const g = new THREE.Group(), cm = M(THREE, color, { roughness: 0.95, side: 2 });
+  for (const s of [-1, 1]) { const geo = new THREE.PlaneGeometry(w * 0.3, h, 10, 1), p = geo.attributes.position;
+    for (let i = 0; i < p.count; i++) p.setZ(i, Math.sin(p.getX(i) * 40) * 0.025); geo.computeVertexNormals();
+    g.add(mesh(THREE, geo, cm, [s * (w / 2 + 0.02), h / 2, 0.05])); }
+  g.add(mesh(THREE, new THREE.CylinderGeometry(0.012, 0.012, w + 0.6, 8), M(THREE, '#8a6a40'), [0, h + 0.03, 0.06], [0, 0, Math.PI / 2]));
+  return g;
+}
+// utensil rail with hanging ladles/spatulas
+export function utensilRail(THREE, { len = 0.8 } = {}) {
+  const g = new THREE.Group(), steel = M(THREE, '#c0c4ca', { metalness: 0.8, roughness: 0.3 }), wood = M(THREE, '#9a6a3a');
+  g.add(mesh(THREE, new THREE.CylinderGeometry(0.01, 0.01, len, 8), steel, [0, 0, 0.04], [0, 0, Math.PI / 2]));
+  for (let i = 0; i < 5; i++) { const x = -len / 2 + 0.1 + i * (len - 0.2) / 4;
+    g.add(mesh(THREE, new THREE.CylinderGeometry(0.008, 0.008, 0.26, 6), i % 2 ? wood : steel, [x, -0.15, 0.05]));
+    g.add(mesh(THREE, i % 2 ? Box(THREE, 0.06, 0.07, 0.01) : new THREE.SphereGeometry(0.035, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), i % 2 ? wood : steel, [x, -0.3, 0.05], [Math.PI, 0, 0])); }
   return g;
 }

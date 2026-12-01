@@ -79,7 +79,10 @@ function outdoors(ctx, A) {
 async function placeItems(ctx, A, items) {
   const { THREE, scene } = ctx, placed = {}, R = A.room;
   for (const it of items) {
-    const o = it.id ? await model(THREE, it.id, { height: it.height }) : P3[it.prop](THREE, it.opts || {});
+    let o;
+    if (it.id) o = await model(THREE, it.id, { height: it.height });
+    else { const raw = P3[it.prop](THREE, it.opts || {}), b = new THREE.Box3().setFromObject(raw), c = b.getCenter(new THREE.Vector3());   // same origin rule as scans: bottom centre
+      raw.position.set(-c.x, -b.min.y, -c.z); o = new THREE.Group(); o.add(raw); o.userData.size = b.getSize(new THREE.Vector3()); o.userData.top = raw.userData.top; o.userData.model = it.prop; }
     const sz = o.userData.size || new THREE.Box3().setFromObject(o).getSize(new THREE.Vector3());
     o.rotation.y = it.rot || 0;
     const depth = Math.abs(Math.cos(o.rotation.y)) * sz.z + Math.abs(Math.sin(o.rotation.y)) * sz.x, width = Math.abs(Math.cos(o.rotation.y)) * sz.x + Math.abs(Math.sin(o.rotation.y)) * sz.z;
@@ -95,7 +98,10 @@ async function placeItems(ctx, A, items) {
       if (it.against === 'back') o.position.set(a[0], 0, R.d - 0.08 - depth / 2);
       if (it.against === 'left') o.position.set(-R.w / 2 + 0.08 + width / 2, 0, a[0]);
       if (it.against === 'right') o.position.set(R.w / 2 - 0.08 - width / 2, 0, a[0]); }
-    else if (it.wall && R) o.position.set(it.at[0], it.at[1] - sz.y / 2, R.d - 0.08 - sz.z / 2);
+    else if (it.wall && R) { const y = it.at[1] - sz.y / 2;
+      if (it.wall === 'back') o.position.set(it.at[0], y, R.d - 0.08 - sz.z / 2);
+      if (it.wall === 'left') { o.rotation.y = Math.PI / 2; o.position.set(-R.w / 2 + 0.08 + sz.z / 2, y, it.at[0]); }
+      if (it.wall === 'right') { o.rotation.y = -Math.PI / 2; o.position.set(R.w / 2 - 0.08 - sz.z / 2, y, it.at[0]); } }
     else if (it.ceiling && R) o.position.set(it.ceiling[0], R.h - sz.y, it.ceiling[1]);
     else o.position.set(it.at[0], (it.y || 0) + (ctx.heightAt ? ctx.heightAt(it.at[0], it.at[1]) : 0), it.at[1]);
     scene.add(o); placed[it.id || it.prop] = placed[it.id || it.prop] || o; (placed.all = placed.all || []).push({ id: it.id || it.prop, o });   // all copies, in order

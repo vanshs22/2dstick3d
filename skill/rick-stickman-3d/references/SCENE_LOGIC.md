@@ -49,6 +49,32 @@ Nothing on this list? Compose the action from the parts: `pose.hands` targets at
 arms cannot reach standing. If it reports `hand target out of reach`, the target is impossible: move the character
 closer to the work, never stretch the arm.
 
+## 1b. Activity kits: what the WORLD must contain when someone does something (not only what is in the hand)
+A character doing a task in an empty set is the most common "fake" look. For each activity, the set must hold its kit, placed
+with the place rules (`on`, `beside`, `against`). The character must touch it (`reachWorld`, `seat`) and look at it.
+
+| activity | the set must have | the character | effects |
+|---|---|---|---|
+| cooking | stove set into a counter run, pot/pan ON the stove, food being prepared on a board, utensils, kettle | stands at the stove front corner, turned toward the pot; `reachWorld: { R: { world: potTop, item: 'spoon' } }` (spoon tip IN the pot); gaze on the pot; free hand on the hip/counter | `steam()` from the pot |
+| eating / breakfast | table, chairs `beside` it, plates/bowls/cups/food ON the table | sits with `seat(card, chair)`; holds a cup or fork; looks at the food or the other person | — |
+| washing up | sink in the counter under the window, dishes beside it | stands at the sink, hands at the basin (`reachWorld`) | water/bubbles |
+| reading | book/newspaper (ITEMS) or a desk with a lamp | object-first hold or `seat` at the desk; gaze on the page | — |
+| writing / office work | desk, chair, paper/notepad, pen, lamp | `seat` at the desk, `write:<item>` | — |
+| repairing | the broken object, tools (scans: wrench, hammer, screwdriver) on a bench | hands on the part being fixed (`reachWorld`) | sparks/dust |
+| gardening / planting | soil patch, hole + mound, the plant | `plant` with a sapling, gaze `work` | dust, clods |
+| shopping / selling | counter, shelves stocked with goods, till | seller behind the counter, buyer in front; the item passes hand to hand | — |
+Rule: no verb without its kit. If the library lacks a piece, build it procedurally (`props3d.js`, e.g. `kitchenRun`, `fridge`) before staging.
+
+## 1c. Touching real objects and sitting on real seats (engine calls, never eyeballed)
+- `reachWorld: { R|L: { world: [x, y, z], item?: 'spoon'|'pen'|… } }` in a card spec: each frame the 3D point is projected
+  onto the card through the camera ray. The hand (or the tool's tip) lands exactly on the object, and the body bends to reach
+  it. Use it for stirring, turning a handle, pressing a button, touching a wall, pointing at a specific thing.
+- `seat(card, chairObject)`: reads the seat height by kind (chair 0.48 x height, stool 1.0, bench 0.98, sofa/armchair 0.5),
+  faces where the chair faces, puts the hips ON the seat at the seat's front edge (so the seat never covers the thighs), and
+  lets a child's feet dangle. Then shoot a seated person from their front half: a camera behind the chair shows a body
+  sliced by the chair back (autoCamera penalises this).
+- A tool held for stirring is tilted about 45° (ITEMS.spoon.angle). A vertical tool lifts the hand to head height.
+
 ## 2. Hands: the left/right convention and hand roles (the cause of most wrong-looking frames)
 - Hands in the film file are the character's OWN left/right (decision: keep anatomy). The checker prints the picture side
   next to every hand (`L [own left = picture-right]`), so read that before judging a frame.

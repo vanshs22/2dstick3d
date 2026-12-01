@@ -20,6 +20,18 @@ dressing (food, tools, papers, plants). Copy the structure of `kitchen` / `beach
 | `ground`, `sea`, `flat` | exterior surface kind (`grass, sand, stone, planks…`), sea `{z, color}`, flat action area `[x, z, r]` |
 | `items` | real objects, each placed by ONE rule (below) |
 
+## 1b. Realism rule: a place is defined by its WORKING fittings, not by furniture
+A kitchen with a table and a stove in an empty room is not a kitchen. Every archetype must list:
+- (a) **structural fittings:** fitted counters with worktop and splashback, sink, wall cabinets, appliances set into the run;
+- (b) **the working objects of the place:** pots on the stove, food on boards, utensils on a rail, kettle;
+- (c) **life clutter:** plates, bread, a tea set, a clock, curtains;
+- (d) **light that makes sense:** window daylight plus a ceiling lamp.
+
+Procedural fittings live in `props3d.js` (`kitchenRun` with `gaps`/`sink`, `wallCabinets`, `fridge`, `curtains`,
+`utensilRail`; add `shopCounter`, `officeDesk`, `bunkBed`… the same way when a story needs them). Real scans go ON them
+with `on: '<prop>'` (+`dx, dz`). Surfaces use their working top (`userData.top`), so items stand on the worktop, not the
+splashback.
+
 ## 2. Item placement rules (never guess coordinates for related objects)
 | rule | use for | example |
 |---|---|---|
@@ -65,6 +77,9 @@ more names what failed (`face 1 out of frame`, `face 0 hidden by dining_chair_02
 closer together, use another seat, split into two shots), never ignoring it.
 
 ## 6. Lessons from the first non-reference places (kitchen, beach)
+0. Round 2 (the user's review): "there is no kitchen". The fix was fitted counters, sink, cabinets, fridge, curtains, and cooking
+   things on the stove and worktop, with the cook stirring the actual pot (`reachWorld` + spoon) and the kid seated with
+   `seat()`. Keywords for real sizes match whole words ('car' must not match 'carved').
 1. Scale every scan (see §3): a chair, a table and a boat were all wrong out of the box.
 2. Place related objects relationally (`beside`, `on`), or a rescaled table swallows its chairs.
 3. Two characters far apart can't share a vertical wide from inside a room. Stage them within about 1.5 m, or cut between them.

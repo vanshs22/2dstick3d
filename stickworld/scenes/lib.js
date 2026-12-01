@@ -120,3 +120,12 @@ export function dirtPath(THREE, scene, pts, { width = 2, color = '#a8663e', heig
   const segDist = (x, z, [ax, az], [bx, bz]) => { const vx = bx - ax, vz = bz - az, t = Math.max(0, Math.min(1, ((x - ax) * vx + (z - az) * vz) / (vx * vx + vz * vz || 1))); return Math.hypot(x - ax - vx * t, z - az - vz * t); };
   return (x, z) => pts.slice(1).some((b, i) => segDist(x, z, pts[i], b) < width / 2 + 0.1);
 }
+
+// steam rising from a cooking pot / kettle (soft sprites in a column; world-space)
+export function steam(THREE, scene, pos, { n = 9, h = 0.6 } = {}) {
+  const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gr.addColorStop(0, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+  const t = new THREE.CanvasTexture(c);
+  for (let i = 0; i < n; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, opacity: 0.9 - i / n * 0.6 }));
+    s.position.set(pos.x + Math.sin(i * 1.7) * 0.05 * i / n * 3, pos.y + i / n * h, pos.z + Math.cos(i * 1.3) * 0.04); s.scale.setScalar(0.1 + i / n * 0.22); s.userData.noInk = true; scene.add(s); }
+}

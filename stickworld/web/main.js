@@ -43,11 +43,14 @@ export function card(spec, x, z, { y = 0, scale = 1 } = {}) {
   const g0 = (1 - GROUND / CH) * h;                       // canvas ground line sits on y
   m.position.set(x, y + h / 2 - g0, z); m.userData.card = true;
   m.castShadow = true; m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: tex, alphaTest: 0.5 });
-  m.userData.spec = spec; m.userData.vkey = `${spec.view || 'front'}${spec.face}`;
+  m.userData.spec = spec; m.userData.vkey = `${spec.view || 'front'}${spec.face}`; m.userData.scale = scale;
   scene.add(m);
   // canvas px -> card-local metres (cards are children-friendly: attach lights/fx to the mesh so they turn with it)
   const local = (P) => new THREE.Vector3((P.x / CW - 0.5) * w, (0.5 - P.y / CH) * h, 0.02);
-  m.userData.anchor = (name, k = 0) => local(Array.isArray(cv.anchors[name]) ? cv.anchors[name][k] : cv.anchors[name]);
+  m.userData.cv = cv;
+  m.userData.anchor = (name, k = 0) => { const A = m.userData.cv.anchors; return local(Array.isArray(A[name]) ? A[name][k] : A[name]); };
+  m.userData.redraw = (extra = {}) => { const c2 = drawStick(Object.assign({}, m.userData.spec, extra)); if (c2.issues.length) console.error('CARD ISSUES', m.userData.spec.action, c2.issues.join(', '));
+    m.userData.cv = c2; mat.map.image = c2; mat.map.needsUpdate = true; m.userData.glowTex.image = c2.glow; m.userData.glowTex.needsUpdate = true; m.userData.placeLights(c2.anchors.glows); return c2; };
   // contact shadow under the feet (grounds the card in 3D)
   const sh = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.55, w * 0.22), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false }));
   sh.rotation.x = -Math.PI / 2; sh.position.set(x, y + 0.01, z); sh.userData.noInk = true; scene.add(sh); m.userData.shadow = sh;
@@ -171,7 +174,7 @@ function placeCast(res) {
   for (const m of res.issues) console.error('BLOCKING', m);
   return out;
 }
-const ctx = { THREE, scene, camera, renderer, card, stage, autoCamera, placeCast, ink: inkPass.uniforms, dof: dofPass.uniforms, bloom, grade: gradePass.uniforms, caption };
+const ctx = { THREE, scene, camera, renderer, card, stage, autoCamera, seat, placeCast, ink: inkPass.uniforms, dof: dofPass.uniforms, bloom, grade: gradePass.uniforms, caption };
 // soft studio environment light on every material unless the scene sets its own (shapes surfaces, gives edges a sheen)
 scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.35;
 const mod = await import(`../scenes/${P.get('scene')}.js`);
@@ -209,6 +212,18 @@ function checkShot() {
   if (near / 135 > 0.12) out.add(`an object fills ${Math.round(near / 1.35)} % of the frame within 1 m of the lens (move the camera or the object)`);
   for (const m of out) console.error('SHOT ISSUE', m);
 }
+// seat(card, chair, opts): sit a character ON a real seat. Uses the seat's real height (by kind), faces where the chair faces,
+// and puts the card at the front edge of the seat so the seat never covers the thighs. opts.flip turns a scan that faces backwards.
+function seat(card, chair, { flip = false, front = 0.18 } = {}) {
+  const SEAT_RATIO = [['stool', 1.0], ['bench', 0.98], ['sofa', 0.5], ['armchair', 0.5], ['chair', 0.48]];   // seat height / object height
+  const id = (chair.userData.model || 'chair').toLowerCase(), ratio = (SEAT_RATIO.find(([k]) => id.includes(k)) || [0, 0.48])[1];
+  const seatH = chair.userData.size.y * chair.scale.y * ratio, yaw = chair.rotation.y + (flip ? Math.PI : 0);
+  card.position.x = chair.position.x + Math.sin(yaw) * front; card.position.z = chair.position.z + Math.cos(yaw) * front;
+  const sp = card.userData.spec; sp.yaw = yaw; sp.action = 'sit'; sp.pose = Object.assign({}, sp.pose, { sit: Math.round(seatH / (CARD_H * card.userData.scale) * CH) });
+  card.userData.vkey = ''; card.userData.redraw();   // redraw NOW so autoCamera and the shot checks see the seated body
+  console.error(`SEAT ${id}: seat ${seatH.toFixed(2)} m -> hips at ${sp.pose.sit} px, facing ${(yaw * 57.3).toFixed(0)}°`);
+  return card;
+}
 // autoCamera(cards, opts): find a camera that SEES the characters. Tries angles around the group (preferred azimuth first) and
 // two heights; a candidate passes when every face is in frame (with margins), no world geometry hides a face, and nothing
 // fills the frame within 1 m of the lens. shot: 'close' (head+shoulders) | 'medium' (waist up) | 'wide' (full body + room).
@@ -234,13 +249,16 @@ function autoCamera(cards, { shot = 'medium', prefer = 0, height = 1.45, fov = 5
     camera.lookAt(target); camera.updateMatrixWorld();
     let score = 0;
     const why = [];
-    heads.forEach((h, i) => { const p = h.clone().project(camera); if (Math.abs(p.x) > 0.85 || p.y > 0.85 || p.y < -0.5) { score += 10; why.push(`face ${i} out of frame`); }
+    heads.forEach((h, i) => { const p = h.clone().project(camera); if (Math.abs(p.x) > 0.72 || p.y > 0.85 || p.y < -0.5) { score += 10; why.push(`face ${i} out of frame`); }
       rc.set(camera.position, h.clone().sub(camera.position).normalize()); rc.far = h.distanceTo(camera.position) - 0.12; const hit = rc.intersectObjects(solids, false)[0];
       if (hit) { score += 10; why.push(`face ${i} hidden by ${hit.object.parent?.parent?.userData?.model || hit.object.parent?.userData?.model || hit.object.geometry.type}`); } });
     // prefer seeing faces: a character shown from behind costs 3, in profile 1 (unless the story wants it: opts.allowBack)
     cards.forEach(c => { const y = c.userData.spec.yaw; if (y === undefined || arguments[1]?.allowBack) return;
       const d = Math.abs(((y - Math.atan2(camera.position.x - c.position.x, camera.position.z - c.position.z) + Math.PI * 3) % (Math.PI * 2)) - Math.PI);
-      score += d > 2.1 ? 3 : d > 1.05 ? 1 : 0; });
+      const seated = c.userData.spec.action === 'sit';
+      score += d > 2.1 ? (seated ? 8 : 3) : d > 1.05 ? (seated ? 4 : 1) : 0; });   // a seated person seen from behind/side = chair back hides the body
+    // faces must stay out of the caption band (64-74 % of frame height)
+    heads.forEach(h => { const p = h.clone().project(camera), sy = -p.y * 0.5 + 0.5; if (sy > 0.6 && sy < 0.76 && Math.abs(p.x) < 0.6) score += 4; });
     rc.far = 1.0; let near = 0; for (let i = 0; i < 5; i++) for (let j = 0; j < 7; j++) { rc.setFromCamera(new THREE.Vector2(-0.8 + i * 0.4, -0.85 + j * 0.28), camera); if (rc.intersectObjects(solids, false).length) near++; }
     score += near > 3 ? 10 : 0; score += Math.abs(da) / 30 + Math.abs(dh);
     for (const o of solids) { const b = new THREE.Box3().setFromObject(o); if (b.containsPoint(camera.position)) { score += 20; break; } }   // camera inside furniture/walls
@@ -265,10 +283,19 @@ window.renderFrame = async (f) => {
     const toCam = Math.atan2(dx, dz); let d = Math.abs(((sp.yaw - toCam + Math.PI * 3) % (Math.PI * 2)) - Math.PI);
     const view = d < 1.05 ? 'front' : d < 2.1 ? 'side' : 'back';
     const a = new THREE.Vector3(o.position.x, o.position.y, o.position.z).project(camera), b = new THREE.Vector3(o.position.x + Math.sin(sp.yaw), o.position.y, o.position.z + Math.cos(sp.yaw)).project(camera);
-    const face = Math.sign(b.x - a.x) || 1, key = view + face;
-    if (key !== o.userData.vkey) { o.userData.vkey = key; const cv = drawStick(Object.assign({}, sp, { view, face }));
+    const face = Math.sign(b.x - a.x) || 1;
+    // hands that touch real 3D objects: project each world point onto the card through the camera ray -> canvas px
+    const extra = {};
+    if (sp.reachWorld) { o.updateMatrixWorld(); const n = new THREE.Vector3(0, 0, 1).applyQuaternion(o.quaternion), pl = new THREE.Plane().setFromNormalAndCoplanarPoint(n, o.position);
+      const objects = [], reach = {};
+      for (const [h, r] of Object.entries(sp.reachWorld)) { const P = new THREE.Vector3(...r.world), ray = new THREE.Ray(camera.position, P.clone().sub(camera.position).normalize()), hit = ray.intersectPlane(pl, new THREE.Vector3());
+        if (!hit) continue; const l = o.worldToLocal(hit), w = o.geometry.parameters.width, hh = o.geometry.parameters.height, xy = [Math.round((l.x / w + 0.5) * CW), Math.round((0.5 - l.y / hh) * CH)];
+        if (r.item) objects.push({ item: r.item, hands: { [h]: 'main' }, tipTo: { abs: xy } }); else reach[h] = xy; }
+      if (objects.length) extra.objects = [...(sp.objects || []), ...objects]; if (Object.keys(reach).length) extra.reach = reach; }
+    const key = view + face + JSON.stringify(extra);
+    if (key !== o.userData.vkey) { o.userData.vkey = key; const cv = drawStick(Object.assign({}, sp, { view, face }, extra));
       if (cv.issues.length) console.error('CARD ISSUES', sp.action, view, cv.issues.join(', '));
-      o.material.map.image = cv; o.material.map.needsUpdate = true; o.userData.glowTex.image = cv.glow; o.userData.glowTex.needsUpdate = true; o.userData.placeLights(cv.anchors.glows); } }); // yaw-only billboards
+      o.userData.cv = cv; o.material.map.image = cv; o.material.map.needsUpdate = true; o.userData.glowTex.image = cv.glow; o.userData.glowTex.needsUpdate = true; o.userData.placeLights(cv.anchors.glows); } }); // yaw-only billboards
   checkShot();
   renderND(); composer.render();
 };

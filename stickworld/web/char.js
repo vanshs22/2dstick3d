@@ -183,6 +183,9 @@ export const ITEMS = {
   notepad:   { carry: 'chest', grips: { R: [-55, 30], L: [-55, 30], main: [-55, 30] }, points: { page: [10, -5] },
     draw(g) { g.beginPath(); g.rect(-60, -75, 120, 150); g.fillStyle = '#f6f2e4'; g.fill(); ink(g, 4); g.strokeStyle = 'rgba(60,90,160,.4)'; g.lineWidth = 2; for (let k = -50; k < 70; k += 14) { g.beginPath(); g.moveTo(-48, k); g.lineTo(48, k); g.stroke(); }
       g.strokeStyle = '#3a3a3a'; g.lineWidth = 3; g.beginPath(); g.moveTo(-40, -30); g.bezierCurveTo(-20, -40, 0, -20, 20, -32); g.stroke(); } },
+  spoon:     { tool: true, grips: { main: [0, 0] }, tip: [0, 150], angle: 0.8,   // held tilted ~45° like a real stir
+    draw(g) { g.beginPath(); g.moveTo(0, -40); g.lineTo(0, 120); g.lineWidth = 14; g.strokeStyle = INK; g.lineCap = 'round'; g.stroke(); g.lineWidth = 8; g.strokeStyle = '#c8924a'; g.stroke();
+      g.beginPath(); g.ellipse(0, 138, 17, 24, 0, 0, Math.PI * 2); g.fillStyle = '#b8823a'; g.fill(); ink(g, 5); } },
   pen:       { tool: true, grips: { main: [0, 0] }, tip: [0, 52], angle: -0.5,
     draw(g) { g.beginPath(); g.moveTo(0, -38); g.lineTo(0, 46); g.lineWidth = 11; g.strokeStyle = INK; g.lineCap = 'round'; g.stroke(); g.lineWidth = 6; g.strokeStyle = '#d8b040'; g.stroke(); g.beginPath(); g.moveTo(-4, 44); g.lineTo(0, 54); g.lineTo(4, 44); g.fillStyle = INK; g.fill(); } },
   box:       { carry: 'chest', grips: { R: [-78, 20], L: [78, 20], main: [0, 55] },
@@ -263,6 +266,7 @@ export function drawStick(spec = {}) {
   const roles = s.hands || {}, shape = ['fist', 'fist'], hold = Object.assign({}, s.hold || {});
   // hand goals: a LANDMARK name (body-relative, see LANDMARKS) or a raw [dx, dy] (ground-relative px, facing-right authored)
   const want = act.hands.map(h => typeof h === 'string' ? h : V(400 + h[0] * f, GROUND - h[1] - (act.air || 0)));
+  if (s.reach) for (const [h, xy] of Object.entries(s.reach)) want[(h === 'R') !== BACK ? 0 : 1] = V(xy[0], xy[1]);   // world-touch targets (main.js projects them onto the card)
   const handT = want.map(w => typeof w === 'string' ? V(400, 500) : w);
   if (f < 0) { want.reverse(); handT.reverse(); if (act.shapes) act.shapes = [...act.shapes].reverse(); } // mirrored: keep index 0 on the screen-left shoulder
   (BACK ? [['R', 1, 1], ['L', 0, -1]] : [['R', 0, -1], ['L', 1, 1]]).forEach(([h, k, side]) => {
@@ -333,7 +337,8 @@ export function drawStick(spec = {}) {
           if (len(sub(add(P, rot(V(gx, gp[1]), o.ang)), Fr.sh[HI(h)])) < (B.upper + B.fore) * 0.62) tight = true; }
         if (!tight) break; P = add(P, V(f * 6, 14)); }
       o.P = P; }
-    for (const o of objs) if (o.tipTo) { const I = ITEMS[o.item], tgt = objs.find(x => x.item === o.tipTo.item);
+    for (const o of objs) if (o.tipTo && o.tipTo.abs) { const I = ITEMS[o.item], T = V(...o.tipTo.abs); o.ang = (I.angle || 0) * (f || 1); o.P = sub(T, rot(V(I.tip[0], I.tip[1]), o.ang)); o.tipAt = T; }
+    for (const o of objs) if (o.tipTo && !o.tipTo.abs) { const I = ITEMS[o.item], tgt = objs.find(x => x.item === o.tipTo.item);
       if (!tgt) { issues.push(`${o.item}: writes on '${o.tipTo.item}' but nothing holds or supports it`); o.P = Fr.at(f * 120, B.torso * 0.5); continue; }
       const pt = ITEMS[tgt.item].points?.[o.tipTo.point] || [0, 0], T = add(tgt.P, rot(V(pt[0] * f, pt[1]), tgt.ang));
       o.ang = (I.angle || 0) * f; o.P = sub(T, rot(V(I.tip[0], I.tip[1]), o.ang)); o.tipAt = T; }
@@ -377,7 +382,7 @@ export function drawStick(spec = {}) {
     if (act.sit !== undefined) foot = V(hip.x + f * (B.thigh + 20) + (k ? 14 : -14), GROUND);
     if (act.kneel && k === 0) foot = V(hip.x - f * B.shin * 0.9, GROUND);
     const { E, T, reached } = ik(H, foot, B.thigh, B.shin, -f);
-    if (!reached && !act.air && !(act.footLift || [0, 0])[k]) issues.push('foot off the ground');
+    if (!reached && !act.air && act.sit === undefined && !(act.footLift || [0, 0])[k]) issues.push('foot off the ground');   // seated: feet may dangle
     if (legCol) { noodle(g, H, E, T, B.limb * 2.3); g.save(); g.lineWidth = B.limb * 1.7; g.strokeStyle = legCol; g.lineCap = 'round'; g.beginPath(); g.moveTo(H.x, H.y); g.quadraticCurveTo(2 * E.x - (H.x + T.x) / 2, 2 * E.y - (H.y + T.y) / 2, T.x, T.y); g.stroke(); g.restore(); }
     else noodle(g, H, E, T, B.limb);
     shoe(g, T, f, B.limb * 1.55, o.shoes || INK);
