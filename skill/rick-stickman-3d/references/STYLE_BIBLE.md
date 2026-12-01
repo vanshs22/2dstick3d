@@ -86,3 +86,18 @@ to medium in a deep, detailed set. A face close-up (head ≥ 0.3 W) is punctuati
 -14 LUFS master. One male narrator at 3.7 words/s, compressed. The music bed is about 6-10 dB under the voice and never
 stops, except a drop to silence right before the twist line, followed by a sting. SFX on every on-screen event (whoosh on
 whips, bell ring, crash, coin clink), tucked under the voice.
+
+## Round 5: rules learned from the Drive kits and prompt docs (checked against our refs)
+- **Face depth from light, not modelling:** the face side toward the key light is clean white; the far side falls off
+  softly (warm grey on warm scenes, cool lavender at night), strongest toward the chin. It follows the sun every frame
+  (the camera moves), never a painted fixed crescent.
+- **Line weight:** outlines thick at the bottom-right, thin at the top-left (34 of 38 reference heads), warm brown-black ink.
+- **Brows are wedges** that taper to a point; the angle carries the expression.
+- **Light per beat:** setup bright and warm, pivot deeper/bluer, payoff golden or night. Never one colour for the whole
+  film. Each place has ONE dominant colour plus ONE accent.
+- **Premium light numbers:** reference brightness ~62/100 with ~23 % of the frame in cast shadow; only real lights glow
+  (no milky bloom); sunlit colours keep their hue (brick stays red); sunsets deep orange + dark violet, not pastel.
+- **Atmosphere in every shot:** steam, dust in light, sea spray, leaves, embers. Something moves in ~90 % of frames.
+- **Body rule (character design):** the outfit is the torso; arms, hands and legs stay ink sticks. Long garments
+  (dresses, robes, coats) stop around the knees so the stick legs and feet always read.
+- Text lives inside the world (signs, labels, a newspaper), never floating; captions are added in the edit only.

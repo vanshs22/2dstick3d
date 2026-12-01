@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""Finish a film: takes -> dissolves -> picture; synth music + SFX -> mix under the voice -> MP4 + QA.
+usage: python3 tools/film.py films/<name>      (reads films/<name>/film.json, frames in out/<name>/)
+
+film.json:
+{ "fps": 30, "frames": 300, "voice": "voice.wav", "offset": 0.6,
+  "takes": [{"scene": "soup_kitchen", "from": 0, "to": 198}, {"scene": "soup_beach", "from": 192, "to": 299}],
+  "music": {"key": "minor", "stop_at_word": "until"},          # the bed cuts dead before the twist line
+  "sfx": [{"kind": "whoosh", "word": "soup", "lead": 0.35}, {"kind": "hit", "word": "boats"}, {"kind": "waves", "from": 6.4}] }
+Takes overlap: the overlap frames become the cross-dissolve (reference: 3-6 frames at place/time changes).
+Levels (measured on reference story shorts): music bed 10-15 dB under the voice (we use -12 dB gated RMS),
+SFX peaks <= 0.7x voice peak, master -14 LUFS integrated, true peak <= -1 dBFS. The voice is never edited.
+"""
+import json, os, subprocess, sys, numpy as np
+SR = 48000
+D = sys.argv[1].rstrip('/'); NAME = os.path.basename(D); ROOT = os.path.dirname(os.path.dirname(os.path.abspath(D + '/x')))
+F = json.load(open(f'{D}/film.json')); FPS = F['fps']; N = F['frames']; DUR = N / FPS
+OUT = os.path.join(ROOT, 'out', NAME); os.makedirs(OUT, exist_ok=True)
+run = lambda *a: subprocess.run(a, check=True, capture_output=True, text=True)
+
+# ---------- picture: each take -> clip, then chained xfades over the overlaps
+clips = []
+for k in F['takes']:
+    missing = [f for f in range(k['from'], k['to'] + 1) if not os.path.exists(f"{OUT}/{k['scene']}_{f:04d}.png")]
+    if missing: sys.exit(f"FAIL take {k['scene']}: {len(missing)} frames missing (first {missing[0]}); render with RESUME=1")
+    lst = f"{OUT}/{k['scene']}.txt"
+    with open(lst, 'w') as fh: fh.writelines(f"file '{OUT}/{k['scene']}_{f:04d}.png'\nduration {1 / FPS}\n" for f in range(k['from'], k['to'] + 1))
+    clip = f"{OUT}/{k['scene']}.mp4"
+    run('ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-r', str(FPS), '-vf', 'scale=1080:1920:flags=lanczos,format=yuv420p', '-c:v', 'libx264', '-crf', '14', '-preset', 'medium', clip)
+    clips.append(clip)
+args, fc, prev = [], [], '0:v'
+for c in clips: args += ['-i', c]
+for i in range(1, len(clips)):
+    a, b = F['takes'][i - 1], F['takes'][i]; ov = a['to'] - b['from'] + 1
+    assert ov >= 2, f"takes {a['scene']} and {b['scene']} must overlap by >= 2 frames for a dissolve"
+    fc.append(f"[{prev}][{i}:v]xfade=transition=fade:duration={ov / FPS:.4f}:offset={b['from'] / FPS:.4f}[v{i}]"); prev = f'v{i}'
+pic = f'{OUT}/picture.mp4'
+run('ffmpeg', '-y', '-v', 'error', *args, *(['-filter_complex', ';'.join(fc), '-map', f'[{prev}]'] if fc else []), '-c:v', 'libx264', '-crf', '17', '-pix_fmt', 'yuv420p', pic)
+
+# ---------- sound
+def load(p):
+    pcm = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+    return np.frombuffer(pcm, np.float32).copy()
+voice = np.zeros(int(DUR * SR), np.float32); v = load(f"{D}/{F['voice']}"); o = int(F['offset'] * SR); voice[o:o + len(v)] = v[:len(voice) - o]
+words = [(w.lower().strip('.,!?'), s + F['offset'], e + F['offset']) for w, s, e in json.load(open(f"{D}/{os.path.splitext(F['voice'])[0]}.words.json"))]
+at = lambda word: next(s for w, s, e in words if w == word)
+t = np.arange(len(voice)) / SR; rng = np.random.default_rng(7)
+def env(a, d, n): e = np.ones(n); a, d = int(a * SR), int(d * SR); e[:a] = np.linspace(0, 1, a); e[-d:] *= np.linspace(1, 0, d); return e
+def tone(f, dur, kind='pluck'):
+    n = int(dur * SR); x = np.arange(n) / SR
+    if kind == 'pluck': return (np.sin(2 * np.pi * f * x) + 0.3 * np.sin(4 * np.pi * f * x)) * np.exp(-x * 5)
+    return (np.sin(2 * np.pi * f * x) + 0.5 * np.sin(2 * np.pi * f * 1.501 * x) + 0.25 * np.sin(2 * np.pi * f * 2.003 * x)) * env(0.4, 0.6, n)   # pad
+# music: light pizzicato + pad, 100 bpm, i-VI-III-VII (minor) or I-V-vi-IV (major); dead stop before the twist line
+m = np.zeros_like(voice); bpm = 100; beat = 60 / bpm
+prog = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]] if F['music'].get('key') == 'minor' else [[48, 52, 55], [55, 59, 62], [57, 60, 64], [53, 57, 60]]
+hz = lambda n: 440 * 2 ** ((n - 69) / 12)
+stop = at(F['music']['stop_at_word']) - 0.12 if F['music'].get('stop_at_word') else DUR
+for bar in range(int(DUR / (4 * beat)) + 1):
+    ch = prog[bar % 4]; b0 = bar * 4 * beat
+    seg = tone(hz(ch[0] - 12), 4 * beat, 'pad') * 0.5; i = int(b0 * SR); m[i:i + len(seg)] += seg[:len(m) - i]
+    for k in range(8):   # eighth-note pluck arpeggio
+        s0 = b0 + k * beat / 2; i = int(s0 * SR); seg = tone(hz(ch[k % 3] + 12 * (k // 4)), 0.4); m[i:i + len(seg)] += 0.6 * seg[:len(m) - i]
+m[t >= stop] = 0; m[(t > stop - 0.08) & (t < stop)] *= np.linspace(1, 0, ((t > stop - 0.08) & (t < stop)).sum())
+fx = np.zeros_like(voice)
+for c in F.get('sfx', []):
+    if c['kind'] == 'whoosh':   # band-passed noise swell, ends on the word (camera move lands on it)
+        e0 = at(c['word']); n = int(0.45 * SR); x = rng.standard_normal(n); x = np.convolve(x, np.ones(24) / 24, 'same') - np.convolve(x, np.ones(240) / 240, 'same')
+        x *= np.sin(np.linspace(0, np.pi, n)) ** 2; i = int((e0 - c.get('lead', 0.35)) * SR); fx[i:i + n] += 0.5 * x[:len(fx) - i]
+    if c['kind'] == 'hit':      # low boom + tick: the payoff sting
+        i = int(at(c['word']) * SR); n = int(1.2 * SR); x = np.arange(n) / SR
+        s = np.sin(2 * np.pi * (55 + 40 * np.exp(-x * 12)) * x) * np.exp(-x * 3) + 0.3 * rng.standard_normal(n) * np.exp(-x * 60); fx[i:i + n] += s[:len(fx) - i]
+    if c['kind'] == 'waves':    # slow surf: filtered noise with a 6 s swell
+        i = int(c['from'] * SR); n = len(fx) - i; x = rng.standard_normal(n); x = np.convolve(x, np.ones(60) / 60, 'same')
+        fx[i:] += 0.35 * x * (0.55 + 0.45 * np.sin(2 * np.pi * np.arange(n) / SR / 6)) * np.minimum(1, np.arange(n) / (0.4 * SR))
+gated = lambda x: np.sqrt(np.mean(x[np.abs(x) > 0.02 * np.abs(x).max()] ** 2) + 1e-12)
+db = lambda r: 20 * np.log10(r)
+m *= 10 ** (-12 / 20) * gated(voice) / gated(m[m != 0])
+if fx.any(): fx *= min(1, 0.7 * np.abs(voice).max() / np.abs(fx).max())
+mix = voice + m + fx
+wav = f'{OUT}/mix.wav'; (mix.astype(np.float32)).tofile(f'{OUT}/mix.f32')
+run('ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', f'{OUT}/mix.f32', wav)
+# one measured linear gain to -14 LUFS, then a -1 dBFS limiter
+lufs = float(subprocess.run(['ffmpeg', '-hide_banner', '-i', wav, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr.rsplit('I:', 1)[1].split('LUFS')[0])
+mp4 = os.path.join(D, f'{NAME}.mp4')
+run('ffmpeg', '-y', '-v', 'error', '-i', pic, '-i', wav, '-map', '0:v', '-map', '1:a', '-af', f'volume={-14 - lufs:.2f}dB,alimiter=limit=0.891:level=false', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', mp4)
+# ---------- QA
+d = float(run('ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', mp4).stdout)
+L = subprocess.run(['ffmpeg', '-hide_banner', '-i', mp4, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
+I = float(L.rsplit('I:', 1)[1].split('LUFS')[0]); TP = float(L.rsplit('Peak:', 1)[1].split('dBFS')[0])
+fr = subprocess.run(['ffmpeg', '-hide_banner', '-i', mp4, '-vf', 'freezedetect=n=0.001:d=0.4', '-map', '0:v', '-f', 'null', '-'], capture_output=True, text=True).stderr.count('freeze_start')
+rep = [f"duration {d:.2f} s (target {DUR:.2f})  {'OK' if abs(d - DUR) < 0.1 else 'FAIL'}",
+       f"loudness {I:.1f} LUFS (target -14)  {'OK' if abs(I + 14) < 1 else 'FAIL'};  true peak {TP:.1f} dBFS  {'OK' if TP <= -0.5 else 'FAIL'}",
+       f"music vs voice {db(gated(m[m != 0]) / gated(voice)):.1f} dB (target -12);  sfx peak / voice peak {np.abs(fx).max() / np.abs(voice).max():.2f} (<= 0.7)",
+       f"frozen spans >= 0.4 s: {fr}  {'OK' if fr == 0 else 'FAIL'}"]
+open(f'{OUT}/qa.txt', 'w').write('\n'.join(rep) + '\n'); print('\n'.join(rep)); print(mp4)

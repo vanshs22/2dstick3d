@@ -1,0 +1,51 @@
+# Motion, takes, timing and sound (the film layer)
+
+Sources: our own measurements (`refs/RICK_MEASURED.md`, 141 shots), the kits' measured camera study ("Premium Light
+Kit" 03_CAMERA_GRAMMAR: three refs checked by eye) and the "3D Animation Master Prompts" method. Numbers, not adjectives.
+
+## 1. The grammar (what the reference actually does)
+| measure | value | rule for us |
+|---|---|---|
+| true hard cuts | ~1 per video | cut only at a mood switch or a reaction punch |
+| edits | 3-6 frame cross-dissolves at **place or time changes** | one dissolve per location change, never inside a place |
+| take length (between edits) | 3.4-5 s (ours measured p50 2.6, p90 6.7) | one camera per place, 3-6 s |
+| camera moving | 77 % of the time > 10 %/s; drifting 97 % | never still: holds creep in |
+| move mix | push-in 53 %, pull-back 22 %, crane/tilt 13 %, arc/track 12 % | default move = push-in |
+| move length | 0.6-1.3 s, one every ~2 s | short purposeful moves |
+| ease | speed peaks at ~40 % of the move; soft start, longer settle | `E.ref` in `web/motion.js` |
+| subject changes | the SAME camera travels to the next subject (pull-back + arc, push-in) | not a cut |
+| timing | each move LANDS ON the word that names its subject | keys at `beat(words, 'soup')` |
+| roll | p50 3.6°, drama up to 5° (p90 28° on whips) | roll only for drama / impact |
+| depth of field | strong (DOF index p50 0.19) | focus follows the subject each frame |
+
+## 2. How to build a film (stickworld)
+1. **Script + voice**: `films/<name>/script.txt`. Voice: the user's recording, or Piper TTS offline
+   (`python3 -m piper -m en_US-ryan-high.onnx -f voice.wav < script.txt`, voice from huggingface rhasspy/piper-voices).
+   Word times: `python3 tools/transcribe.py voice.wav voice` -> `voice.words.json`.
+2. **One scene module per place = one TAKE** (`scenes/<film>_<place>.js`):
+   - `build(ctx)`: build the place, stage the cast, then derive camera keys from clean `autoCamera()` poses (it returns
+     `{pos, look, fov}`), timed with `beat(words, '<word>')`. Store as `ctx.take`. Call `ctx.mustSee([])` once the keys are made.
+   - `frame(ctx, f)`: `t = f / ctx.fps`; `ctx.applyCam(ctx.camera, ctx.camAt(ctx.take, t))`; focus = camera-to-look
+     distance; `ctx.life(card, t, seed)` on EVERY visible character (breathing bob + blinks); actions switch on words
+     (`emotion = t >= beat(words,'laughed') ? 'laugh' : 'happy'`, `act()` for overshoot pops); continuous work animates
+     (the stirring spoon circles inside the pot through `reachWorld`).
+   - Frame 0 is the hook image: no fade-in.
+3. **Stills first**: render the start, every key, the MIDDLE of every move and the last frame
+   (`node render.mjs <scene> 0,60,92,110,121,150 out/<film>`). Mid-move frames catch a camera that looks at the floor
+   or passes through a character. Fix, then render all frames.
+4. **Render**: `node render.mjs <scene> <from>-<to> out/<film>` per take (ranges `a-b[:step]`; `RESUME=1` skips
+   finished frames). Neighbouring takes OVERLAP by 4-7 frames: that overlap becomes the dissolve.
+5. **Finish**: `python3 tools/film.py films/<name>` (reads `film.json`):
+   - picture: per-take clips, xfade over the overlaps, 1080x1920 H.264;
+   - sound: synthesized music bed (pluck arpeggio + pad), stops dead before the twist word;
+     SFX (whoosh landing on each big camera move, low hit on the payoff word, ambience per place);
+   - levels: music -12 dB gated RMS under the voice, SFX peaks <= 0.7x voice peak, master -14 LUFS, limiter -1 dBFS;
+   - QA: duration, loudness, true peak, music level, frozen spans (>= 0.4 s). `out/<film>/qa.txt`.
+6. **Analyse the result like a reference**: `python3 tools/analyze_ref.py films/<name>/<name>.mp4` and compare shots,
+   moving %, push/pull, DOF, colour with `refs/RICK_MEASURED.md`. Fix the biggest gap first.
+
+## 3. Staging for motion
+- A place where people watch something (sea, fire, crowd) is shot from BEHIND them on the land side; push past them
+  to the thing they watch, ending over the shoulder (head in the lower third, the subject above). Back views are right here.
+- Keep a straight path clear: a travel between subjects must not pass through a character or furniture. Check mid-move stills.
+- A character must not leave the frame mid-sentence unless the move is a deliberate reveal past them.

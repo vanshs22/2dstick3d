@@ -8,6 +8,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { drawStick, HAIR } from './char.js';
+import { life as lifeAt, camAt, applyCam } from './motion.js';
 let MUST_SEE = [];   // module-level state lives at the TOP: scenes run during import, before later declarations exist
 
 const P = new URLSearchParams(location.search);
@@ -176,7 +177,7 @@ function placeCast(res) {
   for (const m of res.issues) console.error('BLOCKING', m);
   return out;
 }
-const ctx = { THREE, scene, camera, renderer, card, stage, autoCamera, seat, placeCast, ink: inkPass.uniforms, dof: dofPass.uniforms, bloom, grade: gradePass.uniforms, caption };
+const ctx = { THREE, scene, camera, renderer, card, stage, autoCamera, seat, placeCast, life, camAt, applyCam, fps: 30, mustSee: (l = []) => { MUST_SEE = l; }, ink: inkPass.uniforms, dof: dofPass.uniforms, bloom, grade: gradePass.uniforms, caption };
 // soft studio environment light on every material unless the scene sets its own (shapes surfaces, gives edges a sheen)
 scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.35;
 const mod = await import(`../scenes/${P.get('scene')}.js`);
@@ -302,8 +303,10 @@ function autoCamera(cards, { shot = 'medium', prefer = 0, height = 1.45, fov = 5
   }
   camera.position.copy(best.pos); camera.lookAt(target);
   console.error(`AUTOCAM ${shot}: angle ${best.da}° height ${(best.pos.y).toFixed(2)} m dist ${dist.toFixed(1)} m score ${best.score.toFixed(1)}${best.score >= 10 ? '  <- no clean view (' + best.why.join('; ') + '): move characters/props or allow a wider shot' : ''}`);
-  return best;
+  best.look = target.clone(); best.fov = camera.fov; return best;   // pose usable as a camera key (films)
 }
+// film life for one character at time t (s): bob + blink. Call for every visible card in frame(ctx, f).
+function life(card, t, seed = 1) { const L = lifeAt(t, seed); card.userData.bob = L.bob * card.scale.y; card.userData.spec.blink = L.blink; }
 window.renderFrame = async (f) => {
   if (mod.frame) await mod.frame(ctx, f);
   camera.aspect = W / H; camera.updateProjectionMatrix();
@@ -330,7 +333,7 @@ window.renderFrame = async (f) => {
         { const hw = o.localToWorld(l.clone()); (o.userData.reachPts = o.userData.reachPts || []).push(hw); }
         if (r.item) objects.push({ item: r.item, hands: { [h]: 'main' }, tipTo: { abs: xy } }); else reach[h] = xy; }
       if (objects.length) extra.objects = [...(sp.objects || []), ...objects]; if (Object.keys(reach).length) extra.reach = reach; }
-    const key = view + face + JSON.stringify(extra);
+    const key = view + face + JSON.stringify(extra) + JSON.stringify([sp.blink, sp.emotion, sp.action, sp.hands]);
     if (key !== o.userData.vkey) { o.userData.vkey = key; const cv = drawStick(Object.assign({}, sp, { view, face }, extra));
       if (cv.issues.length) console.error('CARD ISSUES', sp.action, view, cv.issues.join(', '));
       o.userData.cv = cv; o.material.map.image = cv; o.material.map.needsUpdate = true; o.userData.glowTex.image = cv.glow; o.userData.glowTex.needsUpdate = true; o.userData.placeLights(cv.anchors.glows); } }); // yaw-only billboards
@@ -344,6 +347,8 @@ window.renderFrame = async (f) => {
     o.position.copy(camera.position.clone().add(o.position.clone().sub(camera.position).multiplyScalar(k))); o.scale.multiplyScalar(k); o.updateMatrixWorld();
     console.error(`REACH SLIDE card moved ${(dc * (1 - k)).toFixed(2)} m toward the lens so its reaching hand stays in front of the object`); });
   checkShot();
+  const bobbed = []; scene.traverse(o => { if (o.userData.card && o.userData.bob) { o.position.y += o.userData.bob; bobbed.push(o); } });   // breathing bob (life), applied only for this render
   renderND(); composer.render();
+  for (const o of bobbed) o.position.y -= o.userData.bob;
 };
 window.ready = true;

@@ -1,0 +1,4 @@
+{ "fps": 30, "frames": 300, "voice": "voice.wav", "offset": 0.6,
+  "takes": [{"scene": "soup_kitchen", "from": 0, "to": 198}, {"scene": "soup_beach", "from": 192, "to": 299}],
+  "music": {"key": "minor", "stop_at_word": "until"},
+  "sfx": [{"kind": "whoosh", "word": "soup", "lead": 0.35}, {"kind": "whoosh", "word": "son", "lead": 0.4}, {"kind": "hit", "word": "boats"}, {"kind": "waves", "from": 6.4}] }

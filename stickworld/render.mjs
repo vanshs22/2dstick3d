@@ -18,7 +18,9 @@ pg.on('console', m => m.type() === 'error' && console.error('page:', m.text()));
 await pg.goto(`http://localhost:${port}/web/index.html?scene=${scene}&exp=${process.env.EXP||1.25}`);
 await pg.waitForFunction('window.ready === true', null, { timeout: 180000 });
 fs.mkdirSync(path.join(root, outDir), { recursive: true });
-for (const f of framesArg.split(',').map(Number)) {
+const frames = framesArg.split(',').flatMap(x => { const m = x.match(/^(\d+)-(\d+)(?::(\d+))?$/); if (!m) return [+x]; const o = []; for (let i = +m[1]; i <= +m[2]; i += +(m[3] || 1)) o.push(i); return o; });   // 0,30 or 0-299 or 0-299:10
+const skip = process.env.RESUME ? (f) => fs.existsSync(path.join(root, outDir, `${scene}_${String(f).padStart(4, '0')}.png`)) : () => false;
+for (const f of frames.filter(f => !skip(f))) {
   const t = Date.now(); await pg.evaluate(f => window.renderFrame(f), f);
   const out = path.join(root, outDir, `${scene}_${String(f).padStart(4, '0')}.png`);
   await pg.screenshot({ path: out, fullPage: true }); console.log(out, Date.now() - t, 'ms');

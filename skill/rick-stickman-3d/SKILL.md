@@ -11,7 +11,8 @@ description: Make a 55-66 s vertical story short in the Rick's Clips style - 2D 
 - `references/CHARACTER_QA.md`: every way a character can be wrong, and which code prevents or catches it. Includes the test scenes to run after any engine change.
 - `references/SCENE_LOGIC.md`: character logic. Hands, objects, gaze, contact, continuity, and the blocking sheet.
 - `references/STYLE_BIBLE.md`: the measured look (editing, camera, sizes, DOF, light, devices, sound).
-- `references/STORY_FORMULA.md`: the script formula.
+- `references/STORY_FORMULA.md`: the script formula and how to find + fact-check a true story.
+- `references/MOTION.md`: takes, camera moves on words, character life, render, dissolves, music/SFX, QA (the film layer).
 - `references/SHOT_GRAMMAR.md`: how the camera decides.
 
 The other references cover measurement data, sources and the old kit notes.
@@ -102,11 +103,20 @@ solver bends the body to reach anything below the shoulders.
 - Send every comparison sheet to the user. Video rendering starts only after frames pass by the numbers AND by the
   user's eye.
 
-## Stage 8 - Video and sound (after frames pass)
-- Render all frames, then join with ffmpeg at 30 fps.
-- Mix the sound with `python3 tools/kit_sound.py voice.wav cues.json mix.wav`: music at -6 dB under the voice, SFX
-  peaks at 0.7x the voice, music stops before the twist.
-- Mux, master to -14 LUFS, then QA with `tools/analyze_ref.py` and `tools/qa_head_ratio.py`.
+## Stage 8 - Motion, video and sound (after stills pass) - see `references/MOTION.md`
+- **One take per place**: a scene module `scenes/<film>_<place>.js` whose camera keys come from clean `autoCamera()`
+  poses and land on narration words (`beat(words, 'soup')`). Push-in by default; travel between subjects inside a place
+  (pull-back + arc, push-in); never still (holds creep); `ctx.life()` on every visible character; actions switch on words.
+- **Stills of every key AND every mid-move** before the full render. Mid-move frames catch floor-staring cameras and
+  travel through people.
+- Render each take as a frame range (`node render.mjs <scene> 0-198 out/<film>`); neighbouring takes overlap 4-7 frames
+  = the dissolve. ~5-15 s/frame on CPU: run takes in parallel in the background.
+- `python3 stickworld/tools/film.py stickworld/films/<film>`: dissolves, synth music (stops before the twist) + SFX
+  (whoosh on moves, hit on the payoff word, ambience), music -12 dB under the voice, -14 LUFS, QA report.
+- Analyse the MP4 with `tools/analyze_ref.py` like a reference and fix the biggest gap. Worked example: `films/soup/`
+  (10 s: kitchen take with 3 subjects -> dissolve -> beach reveal).
+- No voice? Piper TTS offline (`references/MOTION.md` §2). Find stories with the method in `STORY_FORMULA.md` (true,
+  two sources per claim).
 
 ## Engine map (`stickworld/`)
 | file | what |

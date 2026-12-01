@@ -39,3 +39,14 @@ The video starts on word 1 (no logo or intro) and ends 0.1-0.5 s after the last 
 
 ## Script → picture contract (used by the shot planner)
 For every sentence list: the hero noun (camera lands on it on that word), the verb (character act), the place (set), the time of day (light preset), and any number (must appear on a prop: sign, newspaper, certificate, counter).
+
+## Finding the story (from the "True Story Shorts" and "Shorts Studio Director" docs)
+Shape that wins (the channel's biggest shorts are TRUE stories told this way): 1) the odd act, drawable in ONE picture;
+2) people laugh/mock; 3) the doubters look right for a while; 4) a small clue; 5) a visible payoff that proves the hero
+right; 6) one simple true reason a 12-year-old gets. Pitch 10 candidates (who/where/when, odd act, why people laughed,
+the reason, a source), strike any that fail: one picture, a real laugh, visible payoff, simple reason, documented core,
+fresh (not already a 1M-view short), safe. Fact-check the winner: every claim with TWO independent sources, labelled
+true / disputed / myth; dramatise dialogue only, never dates, numbers or outcomes. Never retell another channel's video.
+Script: hook line first (no "So"/"But"), numbers that can be pictured ("enough steel for 40 trains"), the hero never
+explains (the narrator gives the reason near the end), last line is a complete payoff, ~3.4 words/s, a new visual every
+2-3 sentences, scenes <= 6 s. Offer two versions: natural storytelling and a punchier hook version.

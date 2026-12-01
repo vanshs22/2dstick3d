@@ -84,7 +84,7 @@ function outdoors(ctx, A) {
     const c = document.createElement('canvas'); c.width = 512; c.height = 64; const g = c.getContext('2d'); g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 6;
     for (let k = 0; k < 3; k++) { g.beginPath(); for (let x = 0; x <= 512; x += 8) g.lineTo(x, 14 + k * 16 + Math.sin(x * 0.04 + k * 2) * 5); g.stroke(); }
     const ft = new THREE.CanvasTexture(c); ft.wrapS = THREE.RepeatWrapping; ft.repeat.set(20, 1);
-    const foam = new THREE.Mesh(new THREE.PlaneGeometry(600, 2.5), new THREE.MeshBasicMaterial({ map: ft, transparent: true, depthWrite: false })); foam.rotation.x = -Math.PI / 2; foam.position.set(0, 0.07, A.sea.z + 0.4); foam.userData.noInk = true; scene.add(foam);
+    const foam = new THREE.Mesh(new THREE.PlaneGeometry(600, 1.2), new THREE.MeshBasicMaterial({ map: ft, transparent: true, opacity: 0.5, depthWrite: false, color: '#d8d0c0' })); foam.rotation.x = -Math.PI / 2; foam.position.set(0, 0.07, A.sea.z + 0.4); foam.userData.noInk = true; scene.add(foam);
     const wet = new THREE.Mesh(new THREE.PlaneGeometry(600, 3), new THREE.MeshStandardMaterial({ color: '#b8a070', roughness: 0.3, transparent: true, opacity: 0.6 })); wet.rotation.x = -Math.PI / 2; wet.position.set(0, 0.06, A.sea.z - 1.2); wet.userData.noInk = true; scene.add(wet);
   }
   if (G.kind === 'grass') grassField(THREE, scene, 60000, -14, 14, -6, 40, 0.3);
@@ -115,7 +115,11 @@ async function placeItems(ctx, A, items) {
       o.position.set(b.position.x + off[0] + (it.dx || 0), b.position.y, b.position.z + off[1] + (it.dz || 0));
       if (it.rot === undefined) o.rotation.y = { left: Math.PI / 2, right: -Math.PI / 2, front: 0, back: Math.PI }[side]; }
     else if (it.on) { const b = placed[it.on]; if (!b) throw new Error(`'${it.id || it.prop}' is placed on '${it.on}', which is not placed (yet)`);
-      o.position.set(b.position.x + (it.dx || 0), topOf(b) - 0.005, b.position.z + (it.dz || 0)); }
+      o.position.set(b.position.x + (it.dx || 0), topOf(b) - 0.005, b.position.z + (it.dz || 0));
+      // a thing ON a surface stays ON it: keep its footprint inside the support's top (2 cm margin); a plate never hangs off a table edge
+      const sb = new THREE.Box3().setFromObject(b), m = 0.02, hx = width / 2, hz = depth / 2, x0 = o.position.x, z0 = o.position.z;
+      o.position.x = Math.min(sb.max.x - m - hx, Math.max(sb.min.x + m + hx, o.position.x)); o.position.z = Math.min(sb.max.z - m - hz, Math.max(sb.min.z + m + hz, o.position.z));
+      if (Math.hypot(o.position.x - x0, o.position.z - z0) > 0.01) console.error(`PLACE ISSUE ${it.id || it.prop} overhung the edge of ${it.on}; moved ${(Math.hypot(o.position.x - x0, o.position.z - z0) * 100).toFixed(0)} cm inward`); }
     else if (it.against && R) { const a = it.at || [0];
       if (it.against === 'back') o.position.set(a[0], 0, R.d - 0.08 - depth / 2);
       if (it.against === 'left') o.position.set(-R.w / 2 + 0.08 + width / 2, 0, a[0]);

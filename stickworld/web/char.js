@@ -250,6 +250,7 @@ export function drawStick(spec = {}) {
   if (SIDE_V) B.tw *= 0.68;
   const act = Object.assign({ feet: [-28, 66], hands: [[-150, 330], [150, 330]], lean: 0, drop: 0 }, (ACTIONS[s.action] || ACTIONS.stand)(f, s.t), s.pose || {});
   const em = Object.assign({}, EMOTIONS[s.emotion || act.emotion || 'neutral'], s.face_ || {});
+  if (s.blink && em.eyes !== 'closed') em.eyes = 'closed';   // film life: blinks every 1.3-3.3 s (web/motion.js life())
   const issues = [];
   // --- lying: draw the standing figure rotated onto the ground
   if (act.lie) { const tmp = drawStick(Object.assign({}, spec, { action: 'stand', emotion: s.emotion || act.emotion, pose: null }));
