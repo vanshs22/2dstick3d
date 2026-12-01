@@ -128,6 +128,6 @@ export function crate(THREE) { const g = new THREE.Group(); g.add(mesh(THREE, Bo
 export function mailbox(THREE) { const g = new THREE.Group(); g.add(mesh(THREE, Box(THREE, 0.08, 1.1, 0.08), M(THREE, '#5a4030'), [0, 0.55, 0]));
   g.add(mesh(THREE, new THREE.CapsuleGeometry(0.14, 0.3, 4, 10), M(THREE, '#3a5a9a'), [0, 1.2, 0], [0, 0, Math.PI / 2])); return g; }
 export function wallLamp(THREE, o = {}) { const g = new THREE.Group(); g.add(mesh(THREE, Box(THREE, 0.06, 0.06, 0.3), M(THREE, '#2a2a2a'), [0, 0, 0.15]));
-  g.add(mesh(THREE, new THREE.CylinderGeometry(0.1, 0.13, 0.28, 6), M(THREE, '#ffe0a0', { emissive: '#ffb050', emissiveIntensity: 3 }), [0, -0.12, 0.3]));
+  g.add(mesh(THREE, new THREE.CylinderGeometry(0.1, 0.13, 0.28, 6), M(THREE, '#ffe0a0', { emissive: '#ffb050', emissiveIntensity: 1.3 }), [0, -0.12, 0.3]));
   g.add(mesh(THREE, new THREE.ConeGeometry(0.16, 0.12, 6), M(THREE, '#2a2a2a'), [0, 0.06, 0.3]));
   const L = new THREE.PointLight(0xffa850, (o.k || 1) * 4, 6, 1.6); L.position.set(0, -0.15, 0.4); g.add(L); return g; }

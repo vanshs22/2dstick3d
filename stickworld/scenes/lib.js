@@ -1,18 +1,39 @@
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 // shared world builders: painted procedural textures, boxes, lanterns, snow, houses
 const cache = {};
+// painted textures: per-board colour variation, grain with knots, nails, worn edges, lap shadows (clapboard), mortar (brick),
+// staggered tabs (shingle), irregular stones. Painted, not photographic: flat colour + dark seams + soft wear.
 export function tex(THREE, kind, o) {
   const key = kind + JSON.stringify(o); if (cache[key]) return cache[key];
   const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d');
+  let sd = [...key].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 9); const r = () => ((sd = (sd * 1664525 + 1013904223) >>> 0) / 4294967296);
   g.fillStyle = o.base; g.fillRect(0, 0, 512, 512);
-  const step = 512 / o.n;
-  for (let i = 0; i < o.n; i++) {
-    const y = i * step, v = (Math.sin(i * 12.9898) * 43758.5453) % 1;
-    g.fillStyle = `rgba(${v > 0 ? 255 : 0},${v > 0 ? 240 : 0},${v > 0 ? 220 : 30},${Math.abs(v) * 0.12})`; g.fillRect(0, y, 512, step);
-    if (kind === 'clap') { const gr = g.createLinearGradient(0, y, 0, y + step); gr.addColorStop(0, 'rgba(255,255,255,.12)'); gr.addColorStop(1, 'rgba(0,0,0,.25)'); g.fillStyle = gr; g.fillRect(0, y, 512, step); }
+  const shade = (x, y, w, h, a) => { g.fillStyle = a > 0 ? `rgba(255,245,225,${a})` : `rgba(20,10,30,${-a})`; g.fillRect(x, y, w, h); };
+  const n = o.n || 10, step = 512 / n;
+  if (kind === 'planks' || kind === 'clap') for (let i = 0; i < n; i++) {
+    const y = i * step;
+    for (let x0 = -((i * 137) % 300); x0 < 512; x0 += 300) {                  // boards with staggered butt joints
+      shade(x0, y, 300, step, (r() - 0.5) * 0.22);                            // per-board tone
+      g.strokeStyle = 'rgba(40,20,10,.13)'; g.lineWidth = 1.5;                // grain
+      for (let k = 0; k < 7; k++) { const yy = y + 4 + r() * (step - 8); g.beginPath(); g.moveTo(x0, yy); g.bezierCurveTo(x0 + 100, yy + (r() - 0.5) * 6, x0 + 200, yy + (r() - 0.5) * 6, x0 + 300, yy); g.stroke(); }
+      if (r() < 0.35) { const kx = x0 + 40 + r() * 220, ky = y + step / 2; g.fillStyle = 'rgba(60,30,15,.35)'; g.beginPath(); g.ellipse(kx, ky, 9, 4, 0, 0, 7); g.fill(); }   // knot
+      g.fillStyle = o.seam; g.fillRect(x0, y, 3, step);                         // butt joint
+      if (kind === 'planks') { g.fillStyle = 'rgba(30,30,30,.55)'; for (const nx of [x0 + 10, x0 + 290]) for (const ny of [y + step * 0.3, y + step * 0.7]) g.fillRect(nx, ny, 3, 3); }   // nails
+    }
+    if (kind === 'clap') { const gr = g.createLinearGradient(0, y, 0, y + step); gr.addColorStop(0, 'rgba(255,255,255,.18)'); gr.addColorStop(0.75, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,.38)'); g.fillStyle = gr; g.fillRect(0, y, 512, step); }   // lap shadow
     g.fillStyle = o.seam; g.fillRect(0, y, 512, 3);
-    if (kind === 'planks') for (let x = (i * 137) % 300; x < 512; x += 300) g.fillRect(x, y, 3, step);
-    for (let k = 0; k < 6; k++) { g.strokeStyle = 'rgba(0,0,0,.08)'; g.beginPath(); const yy = y + 6 + ((i * 7 + k * 11) % (step - 8)); g.moveTo(0, yy); g.bezierCurveTo(170, yy + 3, 340, yy - 3, 512, yy); g.stroke(); }
+    shade(0, y + 3, 512, 2, 0.12);                                              // worn highlight on the board edge
   }
+  if (kind === 'brick') for (let i = 0; i < n; i++) { const y = i * step;
+    for (let x = (i % 2) * -40; x < 512; x += 80) { shade(x + 2, y + 2, 76, step - 4, (r() - 0.5) * 0.3); g.fillStyle = 'rgba(0,0,0,.08)'; g.fillRect(x + 2, y + step - 8, 76, 6); }
+    g.fillStyle = o.seam; g.fillRect(0, y, 512, 4); for (let x = (i % 2) * -40; x < 512; x += 80) g.fillRect(x, y, 4, step); }
+  if (kind === 'shingle') for (let i = 0; i < n; i++) { const y = i * step;
+    for (let x = (i % 2) * -25; x < 512; x += 50) { shade(x, y, 48, step, (r() - 0.5) * 0.3); g.fillStyle = 'rgba(0,0,0,.3)'; g.fillRect(x, y + step - 5, 48, 5); g.fillStyle = o.seam; g.fillRect(x, y, 2, step); } }
+  if (kind === 'stone') for (let k = 0; k < 40; k++) { const x = r() * 512, y = r() * 512, w = 40 + r() * 60, h = 30 + r() * 40;
+    g.fillStyle = o.base; g.beginPath(); g.roundRect(x, y, w, h, 10); g.fill(); shade(x, y, w, h, (r() - 0.5) * 0.3); g.lineWidth = 4; g.strokeStyle = o.seam; g.stroke(); }
+  if (kind === 'grass') { for (let k = 0; k < 9000; k++) { const x = r() * 512, y = r() * 512, l = 4 + r() * 8; g.strokeStyle = `hsla(${88 + r() * 24},${40 + r() * 25}%,${22 + r() * 22}%,.8)`; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - 0.5) * 3, y - l); g.stroke(); }
+    for (let y = 0; y < 512; y += 128) { g.fillStyle = 'rgba(255,255,220,.05)'; g.fillRect(0, y, 512, 64); } }   // blade strokes + soft mowing stripes
+  if (o.dirt) { const gr = g.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, `rgba(40,25,15,${o.dirt})`); g.fillStyle = gr; g.fillRect(0, 0, 512, 512); }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8;
   return (cache[key] = t);
 }
@@ -20,7 +41,9 @@ export function box(THREE, scene, size, pos, mat, o = {}) {
   let m;
   if (typeof mat === 'string') m = new THREE.MeshStandardMaterial({ color: mat, roughness: 0.85 });
   else { const t = mat.clone(); t.needsUpdate = true; if (o.rep) t.repeat.set(...o.rep); if (o.rot) { t.rotation = Math.PI / 2; } m = new THREE.MeshStandardMaterial({ map: t, roughness: 0.9 }); }
-  const b = new THREE.Mesh(new THREE.BoxGeometry(...size), m); b.position.set(...pos);
+  // rounded edges catch the light like the references' bevelled set pieces (radius ~8 % of the smallest side, max 4 cm)
+  const rad = Math.min(0.04, Math.min(...size) * 0.08), geo = rad > 0.004 ? new RoundedBoxGeometry(...size, 2, rad) : new THREE.BoxGeometry(...size);
+  const b = new THREE.Mesh(geo, m); b.position.set(...pos);
   b.castShadow = b.receiveShadow = true; scene.add(b); return b;
 }
 export function lantern(THREE, scene, pos, k = 1, light = true) {

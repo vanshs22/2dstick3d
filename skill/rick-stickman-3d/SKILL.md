@@ -6,6 +6,7 @@ description: Make a 55-66 s vertical story short in the Rick's Clips style - 2D 
 # Rick's Clips-style stickman short (engine: `stickworld/`)
 
 **Read first, every time:**
+- `references/BACKGROUND.md`: what makes the sets read as 3D (contact shadows, environment light, bevels, painted textures, ink, practical lights) plus the set-building rules and match loop.
 - `references/CHARACTER_QA.md`: every way a character can be wrong, and which code prevents or catches it. Includes the test scenes to run after any engine change.
 - `references/SCENE_LOGIC.md`: character logic. Hands, objects, gaze, contact, continuity, and the blocking sheet.
 - `references/STYLE_BIBLE.md`: the measured look (editing, camera, sizes, DOF, light, devices, sound).

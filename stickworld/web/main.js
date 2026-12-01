@@ -5,6 +5,8 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { drawStick, HAIR } from './char.js';
 
 const P = new URLSearchParams(location.search);
@@ -70,7 +72,7 @@ const cardMats = new Map();
 function cardMask(m) { // cards: depth only, flagged with normal=(0,0,0)
   if (!cardMats.has(m)) cardMats.set(m, new THREE.ShaderMaterial({ uniforms: { map: { value: m.material.map } },
     vertexShader: 'varying vec2 vUv; void main(){vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader: 'uniform sampler2D map; varying vec2 vUv; void main(){ if(texture2D(map,vUv).a<.5) discard; gl_FragColor=vec4(0.,0.,0.,1.);}', side: THREE.DoubleSide }));
+    fragmentShader: 'uniform sampler2D map; varying vec2 vUv; void main(){ if(texture2D(map,vUv).a<.5) discard; gl_FragColor=vec4(0.5,0.5,1.0,0.5);}', side: THREE.DoubleSide }));
   return cardMats.get(m);
 }
 function renderND() {
@@ -87,9 +89,9 @@ const inkPass = new ShaderPass({
   vertexShader: 'varying vec2 vUv; void main(){vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
   fragmentShader: `uniform sampler2D tDiffuse,tN,tD; uniform vec2 res; uniform float near,far,width,strength,fadeFar; uniform vec3 color; varying vec2 vUv; ${LIN}
   void main(){ vec4 c=texture2D(tDiffuse,vUv); vec2 px=width/res; float d0=lin(texture2D(tD,vUv).r); vec3 n0=texture2D(tN,vUv).rgb;
-    float e=0.; bool card0=length(n0)<0.01 && d0<far*.99;
+    float e=0.; bool card0=texture2D(tN,vUv).a>0.25 && texture2D(tN,vUv).a<0.75;
     for(int i=0;i<4;i++){ vec2 o=i==0?vec2(px.x,0):i==1?vec2(-px.x,0):i==2?vec2(0,px.y):vec2(0,-px.y);
-      float d=lin(texture2D(tD,vUv+o).r); vec3 n=texture2D(tN,vUv+o).rgb; bool cardN=length(n)<0.01 && d<far*.99;
+      float d=lin(texture2D(tD,vUv+o).r); vec3 n=texture2D(tN,vUv+o).rgb; float an=texture2D(tN,vUv+o).a; bool cardN=an>0.25 && an<0.75;
       if(card0||cardN) continue;                       // cards carry their own ink
       if(d0 < d - max(0.04, d0*0.03)) e=1.;              // near side of a depth jump only
       if(length(n0-n)>0.55 && abs(d-d0)<d0*0.05) e=max(e,0.8); }
@@ -115,6 +117,10 @@ const gradePass = new ShaderPass({
 const composer = new EffectComposer(renderer);
 composer.setPixelRatio(1); composer.setSize(W, H);
 composer.addPass(new RenderPass(scene, camera));
+// contact/corner darkness (the references' sets are full of soft occlusion where things meet)
+const gtao = new GTAOPass(scene, camera, W, H); gtao.updateGtaoMaterial({ radius: 0.35, distanceExponent: 1.2, thickness: 1.5, scale: 1.0, samples: 12 });
+gtao.blendIntensity = 0.85; composer.addPass(gtao);
+gtao.setGBuffer(nd.depthTexture, nd.texture);   // our prepass: cards are cut to their real outline, so AO darkens the world around the silhouette, never a rectangle
 composer.addPass(inkPass);
 const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.6, 0.5, 0.9); composer.addPass(bloom);
 composer.addPass(new OutputPass());       // tone map + sRGB, then lens + grade in display space
@@ -166,6 +172,8 @@ function placeCast(res) {
   return out;
 }
 const ctx = { THREE, scene, camera, renderer, card, stage, placeCast, ink: inkPass.uniforms, dof: dofPass.uniforms, bloom, grade: gradePass.uniforms, caption };
+// soft studio environment light on every material unless the scene sets its own (shapes surfaces, gives edges a sheen)
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.35;
 const mod = await import(`../scenes/${P.get('scene')}.js`);
 await mod.build(ctx);
 // shot-level character checks (run every frame): intersections, standing inside geometry, faces cut by the frame or covered by
@@ -180,10 +188,16 @@ function checkShot() {
   for (const c of cards) {
     const torso = new THREE.Vector3(c.position.x, c.position.y, c.position.z);   // card centre ~ chest height
     for (const m of solids) { box.setFromObject(m); const sz = box.getSize(new THREE.Vector3()); if (Math.max(sz.x, sz.z) > 12 || sz.y < 0.15) continue;   // ground/floors/flat decals
-      if (box.containsPoint(torso)) { out.add(`a character stands inside an object (${m.name || m.geometry.type} at ${box.getCenter(new THREE.Vector3()).toArray().map(v => v.toFixed(1))})`); break; } }
+      if (!box.containsPoint(torso)) continue;
+      // bounding boxes lie for hollow shapes (loops, arches): inside only if rays in >=5 of 6 directions hit this object
+      const rc = new THREE.Raycaster(); let hits = 0; const side0 = m.material.side; m.material.side = THREE.DoubleSide;   // inside faces count
+      for (const d of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) { rc.set(torso, new THREE.Vector3(...d)); if (rc.intersectObject(m, false).length) hits++; }
+      m.material.side = side0;
+      if (hits >= 5) { out.add(`a character stands inside an object (${m.name || m.geometry.type} at ${box.getCenter(new THREE.Vector3()).toArray().map(v => v.toFixed(1))})`); break; } }
     const head = c.localToWorld(c.userData.anchor('head').clone()).project(camera), sx = head.x * 0.5 + 0.5, sy = -head.y * 0.5 + 0.5;
+    const tall = Math.abs(c.localToWorld(new THREE.Vector3(0, 1, 0)).project(camera).y - c.localToWorld(new THREE.Vector3(0, -1, 0)).project(camera).y) * 0.5;   // card height on screen
     if (head.z < 1 && (sx < 0.03 || sx > 0.97 || sy < 0.02 || sy > 0.98) && sx > -0.2 && sx < 1.2) out.add(`a face is cut by the frame edge (screen ${sx.toFixed(2)}, ${sy.toFixed(2)})`);
-    const cap = document.getElementById('cap'); if (cap && cap.style.display === 'block' && sy > 0.6 && sy < 0.75 && Math.abs(sx - 0.5) < 0.3) out.add(`the caption covers a face (head at y=${sy.toFixed(2)}); move the camera or the character`);
+    const cap = document.getElementById('cap'); if (cap && cap.style.display === 'block' && tall > 0.12 && sy > 0.6 && sy < 0.75 && Math.abs(sx - 0.5) < 0.3) out.add(`the caption covers a face (head at y=${sy.toFixed(2)}); move the camera or the character`);
   }
   for (const m of out) console.error('SHOT ISSUE', m);
 }
