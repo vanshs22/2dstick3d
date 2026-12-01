@@ -352,7 +352,8 @@ window.renderFrame = async (f) => {
     let view = d < 1.05 ? 'front' : d < 2.1 ? 'side' : 'back';
     const pv = o.userData.lastView; if (pv && pv !== view && (Math.abs(d - 1.05) < 0.12 || Math.abs(d - 2.1) < 0.12)) view = pv;   // hysteresis: no flicker at a threshold
     const a = new THREE.Vector3(o.position.x, o.position.y, o.position.z).project(camera), b = new THREE.Vector3(o.position.x + Math.sin(sp.yaw), o.position.y, o.position.z + Math.cos(sp.yaw)).project(camera);
-    const face = Math.sign(b.x - a.x) || 1;
+    let face = Math.sign(b.x - a.x) || 1;
+    if (o.userData.lastFace && face !== o.userData.lastFace && Math.abs(b.x - a.x) < 0.03) face = o.userData.lastFace;   // facing straight at the lens: keep the old side (no mirror flicker)
     // hands that touch real 3D objects: project each world point onto the card through the camera ray -> canvas px
     const extra = {};
     if (sp.reachWorld) {   // undo last frame's slide (see below) before projecting
@@ -367,8 +368,8 @@ window.renderFrame = async (f) => {
     const key = view + face + JSON.stringify(extra) + JSON.stringify([sp.blink, sp.emotion, sp.action, sp.hands, sp.blend && [sp.blend.action, Math.round(sp.blend.k * 50)], sp.pose]);
     if (key !== o.userData.vkey) { o.userData.vkey = key; const cv = drawStick(Object.assign({}, sp, { view, face }, extra));
       if (cv.issues.length) console.error('CARD ISSUES', sp.action, view, cv.issues.join(', '));
-      if (o.userData.cv && o.userData.lastView && o.userData.lastView !== view) o.userData.xf = { old: o.userData.cv, n: 0 };   // the drawing changes view: crossfade it over 5 frames
-      o.userData.lastView = view;
+      if (o.userData.cv && o.userData.lastView && (o.userData.lastView !== view || o.userData.lastFace !== face)) o.userData.xf = { old: o.userData.cv, n: 0 };   // view or facing changes: crossfade over 5 frames
+      o.userData.lastView = view; o.userData.lastFace = face;
       o.userData.cv = cv; o.material.map.image = cv; o.material.map.needsUpdate = true; o.userData.glowTex.image = cv.glow; o.userData.glowTex.needsUpdate = true; o.userData.placeLights(cv.anchors.glows); } }); // yaw-only billboards
   // a card is flat: a hand reaching INTO a counter/stove/table goes behind that object's front face and vanishes.
   // Slide such a card toward the lens and shrink it by the same ratio: the picture is identical, the reaching hand stays in front.
