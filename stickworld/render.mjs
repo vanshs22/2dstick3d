@@ -1,5 +1,5 @@
 // node render.mjs <scene> <frames e.g. 0,30> [outdir]  -> out/<scene>_<f>.png (page screenshot incl. captions)
-import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module'; const { chromium } = createRequire(import.meta.url)('/opt/node-tools/node_modules/playwright/index.js');
+import http from 'node:http'; import fs0 from 'node:fs'; import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module'; const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT || (fs0.existsSync('/opt/node-tools/node_modules/playwright/index.js') ? '/opt/node-tools/node_modules/playwright/index.js' : 'playwright'));   // Colab/Kaggle: npm i playwright
 const [scene, framesArg = '0', outDir = 'out'] = process.argv.slice(2);
 // pre-flight: syntax-check every engine/scene/set module so a broken edit fails fast with file:line instead of hanging the page
 import { spawnSync } from 'node:child_process';
@@ -12,11 +12,13 @@ const srv = http.createServer((q, r) => { const p = path.join(root, decodeURICom
   if (!p.startsWith(root) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { r.writeHead(404); return r.end(); }
   r.writeHead(200, { 'content-type': types[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(r); }).listen(0);
 const port = srv.address().port;
-const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+// GPU=1 tries the machine's GPU (Colab/Kaggle NVIDIA) through ANGLE; default is CPU SwiftShader. The WebGL renderer in use is printed.
+const b = await chromium.launch({ args: process.env.GPU ? ['--use-angle=' + (process.env.ANGLE || 'vulkan'), '--enable-features=Vulkan', '--ignore-gpu-blocklist', '--enable-gpu-rasterization'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const pg = await b.newPage({ viewport: { width: +(process.env.VW || 1080), height: +(process.env.VH || 1920) } });
 pg.on('console', m => m.type() === 'error' && console.error('page:', m.text())); pg.on('pageerror', e => console.error('pageerror:', e.message));
 await pg.goto(`http://localhost:${port}/web/index.html?scene=${scene}&exp=${process.env.EXP||1.25}&w=${process.env.VW || 1080}&h=${process.env.VH || 1920}`);
 await pg.waitForFunction('window.ready === true', null, { timeout: 180000 });
+console.log('WebGL renderer:', await pg.evaluate(() => { const g = document.createElement('canvas').getContext('webgl2'); const e = g && g.getExtension('WEBGL_debug_renderer_info'); return e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : 'unknown'; }));
 fs.mkdirSync(path.join(root, outDir), { recursive: true });
 const frames = framesArg.split(',').flatMap(x => { const m = x.match(/^(\d+)-(\d+)(?::(\d+))?$/); if (!m) return [+x]; const o = []; for (let i = +m[1]; i <= +m[2]; i += +(m[3] || 1)) o.push(i); return o; });   // 0,30 or 0-299 or 0-299:10
 const skip = process.env.RESUME ? (f) => fs.existsSync(path.join(root, outDir, `${scene}_${String(f).padStart(4, '0')}.png`)) : () => false;
