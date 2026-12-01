@@ -13,7 +13,7 @@ SFX peaks <= 0.7x voice peak, master -14 LUFS integrated, true peak <= -1 dBFS. 
 """
 import json, os, subprocess, sys, numpy as np
 SR = 48000
-D = sys.argv[1].rstrip('/'); NAME = os.path.basename(D); ROOT = os.path.dirname(os.path.dirname(os.path.abspath(D + '/x')))
+D = sys.argv[1].rstrip('/'); NAME = os.path.basename(D); ROOT = os.path.dirname(os.path.dirname(os.path.abspath(D)))   # films/<name> -> stickworld
 F = json.load(open(f'{D}/film.json')); FPS = F['fps']; N = F['frames']; DUR = N / FPS
 OUT = os.path.join(ROOT, 'out', NAME); os.makedirs(OUT, exist_ok=True)
 run = lambda *a: subprocess.run(a, check=True, capture_output=True, text=True)
@@ -45,6 +45,8 @@ voice = np.zeros(int(DUR * SR), np.float32); v = load(f"{D}/{F['voice']}"); o = 
 words = [(w.lower().strip('.,!?'), s + F['offset'], e + F['offset']) for w, s, e in json.load(open(f"{D}/{os.path.splitext(F['voice'])[0]}.words.json"))]
 at = lambda word: next(s for w, s, e in words if w == word)
 t = np.arange(len(voice)) / SR; rng = np.random.default_rng(7)
+def put(buf, i, seg):   # add seg into buf at sample i, clipped to the buffer
+    if 0 <= i < len(buf): n = min(len(seg), len(buf) - i); buf[i:i + n] += seg[:n]
 def env(a, d, n): e = np.ones(n); a, d = int(a * SR), int(d * SR); e[:a] = np.linspace(0, 1, a); e[-d:] *= np.linspace(1, 0, d); return e
 def tone(f, dur, kind='pluck'):
     n = int(dur * SR); x = np.arange(n) / SR
@@ -57,18 +59,18 @@ hz = lambda n: 440 * 2 ** ((n - 69) / 12)
 stop = at(F['music']['stop_at_word']) - 0.12 if F['music'].get('stop_at_word') else DUR
 for bar in range(int(DUR / (4 * beat)) + 1):
     ch = prog[bar % 4]; b0 = bar * 4 * beat
-    seg = tone(hz(ch[0] - 12), 4 * beat, 'pad') * 0.5; i = int(b0 * SR); m[i:i + len(seg)] += seg[:len(m) - i]
+    seg = tone(hz(ch[0] - 12), 4 * beat, 'pad') * 0.5; put(m, int(b0 * SR), seg)
     for k in range(8):   # eighth-note pluck arpeggio
-        s0 = b0 + k * beat / 2; i = int(s0 * SR); seg = tone(hz(ch[k % 3] + 12 * (k // 4)), 0.4); m[i:i + len(seg)] += 0.6 * seg[:len(m) - i]
+        s0 = b0 + k * beat / 2; put(m, int(s0 * SR), 0.6 * tone(hz(ch[k % 3] + 12 * (k // 4)), 0.4))
 m[t >= stop] = 0; m[(t > stop - 0.08) & (t < stop)] *= np.linspace(1, 0, ((t > stop - 0.08) & (t < stop)).sum())
 fx = np.zeros_like(voice)
 for c in F.get('sfx', []):
     if c['kind'] == 'whoosh':   # band-passed noise swell, ends on the word (camera move lands on it)
         e0 = at(c['word']); n = int(0.45 * SR); x = rng.standard_normal(n); x = np.convolve(x, np.ones(24) / 24, 'same') - np.convolve(x, np.ones(240) / 240, 'same')
-        x *= np.sin(np.linspace(0, np.pi, n)) ** 2; i = int((e0 - c.get('lead', 0.35)) * SR); fx[i:i + n] += 0.5 * x[:len(fx) - i]
+        x *= np.sin(np.linspace(0, np.pi, n)) ** 2; put(fx, int((e0 - c.get('lead', 0.35)) * SR), 0.5 * x)
     if c['kind'] == 'hit':      # low boom + tick: the payoff sting
         i = int(at(c['word']) * SR); n = int(1.2 * SR); x = np.arange(n) / SR
-        s = np.sin(2 * np.pi * (55 + 40 * np.exp(-x * 12)) * x) * np.exp(-x * 3) + 0.3 * rng.standard_normal(n) * np.exp(-x * 60); fx[i:i + n] += s[:len(fx) - i]
+        s = np.sin(2 * np.pi * (55 + 40 * np.exp(-x * 12)) * x) * np.exp(-x * 3) + 0.3 * rng.standard_normal(n) * np.exp(-x * 60); put(fx, i, s)
     if c['kind'] == 'waves':    # slow surf: filtered noise with a 6 s swell
         i = int(c['from'] * SR); n = len(fx) - i; x = rng.standard_normal(n); x = np.convolve(x, np.ones(60) / 60, 'same')
         fx[i:] += 0.35 * x * (0.55 + 0.45 * np.sin(2 * np.pi * np.arange(n) / SR / 6)) * np.minimum(1, np.arange(n) / (0.4 * SR))
@@ -82,7 +84,7 @@ run('ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-
 # one measured linear gain to -14 LUFS, then a -1 dBFS limiter
 lufs = float(subprocess.run(['ffmpeg', '-hide_banner', '-i', wav, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr.rsplit('I:', 1)[1].split('LUFS')[0])
 mp4 = os.path.join(D, f'{NAME}.mp4')
-run('ffmpeg', '-y', '-v', 'error', '-i', pic, '-i', wav, '-map', '0:v', '-map', '1:a', '-af', f'volume={-14 - lufs:.2f}dB,alimiter=limit=0.891:level=false', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', mp4)
+run('ffmpeg', '-y', '-v', 'error', '-i', pic, '-i', wav, '-map', '0:v', '-map', '1:a', '-af', f'volume={-14 - lufs:.2f}dB,alimiter=limit=0.8:level=false', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', mp4)
 # ---------- QA
 d = float(run('ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', mp4).stdout)
 L = subprocess.run(['ffmpeg', '-hide_banner', '-i', mp4, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr

@@ -49,3 +49,15 @@ Kit" 03_CAMERA_GRAMMAR: three refs checked by eye) and the "3D Animation Master 
   to the thing they watch, ending over the shoulder (head in the lower third, the subject above). Back views are right here.
 - Keep a straight path clear: a travel between subjects must not pass through a character or furniture. Check mid-move stills.
 - A character must not leave the frame mid-sentence unless the move is a deliberate reveal past them.
+
+## 4. First film measured (films/soup, 10 s) vs the reference
+| measure | ours | reference (median) | verdict |
+|---|---|---|---|
+| camera moving | 87 % | 96 % (any drift 97 %) | OK |
+| push / pull | 76 % / 11 % | 62 % / 29 % | add more pull-back reveals |
+| take length | 3.0-3.5 s | 2.6 s p50, 3.4-5 s per take | OK |
+| roll per take | 9-17° (whip travel) | 3.6° p50 | lower: keep `up` level on travels, roll only on drama |
+| brightness | 129 | 111 | too bright: lower interior exposure ~10 % |
+| saturation | 72 (kitchen 42) | 123 | biggest gap: richer wall/floor/cabinet colours, grade sat up on interiors |
+| loudness / peak | -14.9 LUFS / -1.1 dBTP | -14 LUFS | OK |
+Fix order: saturation, then brightness, then roll.
