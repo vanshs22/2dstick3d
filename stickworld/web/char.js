@@ -204,10 +204,15 @@ export const ITEMS = {
 const EP = (x, y, rx, ry, t, k = 1.04) => [x + Math.cos(t) * rx * k, y + Math.sin(t) * ry * k];
 function hairCap(g, x, y, rx, ry, f, view, o) {
   const col = o.col, dark = 'rgba(0,0,0,.22)', drop = o.drop ?? 0.1;
-  if (o.long && view !== 'back') { g.save(); g.globalCompositeOperation = 'destination-over';   // long hair hangs BEHIND the head and neck
-    g.beginPath(); g.moveTo(x - rx * 1.08, y - ry * 0.2); g.quadraticCurveTo(x - rx * 1.2, y + ry * o.long, x - rx * 0.7, y + ry * (o.long + 0.25));
-    g.lineTo(x + rx * 0.7, y + ry * (o.long + 0.25)); g.quadraticCurveTo(x + rx * 1.2, y + ry * o.long, x + rx * 1.08, y - ry * 0.2); g.closePath();
-    g.fillStyle = col; g.fill(); ink(g, rx * 0.06); g.restore(); }
+  const L = o.long, wavy = (x0, y0, x1, y1, n) => { for (let k = 1; k <= n; k++) { const u = k / n, mx = x0 + (x1 - x0) * (u - 0.5 / n), my = y0 + (y1 - y0) * (u - 0.5 / n) + ry * 0.12; g.quadraticCurveTo(mx, my, x0 + (x1 - x0) * u, y0 + (y1 - y0) * u); } };
+  const strandsIn = (pts) => { g.strokeStyle = 'rgba(0,0,0,.2)'; g.lineWidth = 3; for (const [a, b, c, d] of pts) { g.beginPath(); g.moveTo(a, b); g.quadraticCurveTo((a + c) / 2 + rx * 0.08, (b + d) / 2, c, d); g.stroke(); } };
+  if (L && view !== 'back') {   // the mass BEHIND head and neck: follows the skull, flares a little, falls to the shoulders, wavy ends
+    g.save(); g.globalCompositeOperation = 'destination-over'; g.beginPath();
+    if (view === 'side') { g.moveTo(x - f * rx * 0.2, y - ry * 0.95); g.quadraticCurveTo(x - f * rx * 1.3, y - ry * 0.6, x - f * rx * 1.15, y + ry * 0.5);
+      g.quadraticCurveTo(x - f * rx * 1.05, y + ry * L * 0.9, x - f * rx * 0.85, y + ry * L); wavy(x - f * rx * 0.85, y + ry * L, x - f * rx * 0.05, y + ry * (L - 0.15), 3); g.quadraticCurveTo(x, y + ry * 0.6, x - f * rx * 0.2, y + ry * 0.2); }
+    else { g.moveTo(x - rx * 0.5, y - ry * 0.98); g.quadraticCurveTo(x - rx * 1.28, y - ry * 0.75, x - rx * 1.2, y + ry * 0.9);   /* top follows the skull: no corners */ g.quadraticCurveTo(x - rx * 1.18, y + ry * L * 0.9, x - rx * 1.1, y + ry * L);
+      wavy(x - rx * 1.1, y + ry * L, x + rx * 1.1, y + ry * L, 5); g.quadraticCurveTo(x + rx * 1.18, y + ry * L * 0.9, x + rx * 1.2, y + ry * 0.9); g.quadraticCurveTo(x + rx * 1.28, y - ry * 0.75, x + rx * 0.5, y - ry * 0.98); }
+    g.closePath(); g.fillStyle = col; g.fill(); ink(g, rx * 0.06); g.restore(); }
   if (o.knot) { const kx = view === 'side' ? x - f * rx * 0.55 : x, ky = view === 'side' ? y - ry * 0.9 : y - ry * 1.08;   // bun: on top (front/back), back-top (side)
     g.save(); g.globalCompositeOperation = 'destination-over'; g.beginPath(); g.ellipse(kx, ky, rx * 0.3, ry * 0.24, 0, 0, Math.PI * 2); g.fillStyle = col; g.fill(); ink(g, rx * 0.06);
     g.strokeStyle = dark; g.lineWidth = 3; g.beginPath(); g.arc(kx, ky + ry * 0.05, rx * 0.17, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); g.restore(); }
@@ -215,8 +220,10 @@ function hairCap(g, x, y, rx, ry, f, view, o) {
   g.beginPath();
   if (view === 'back') {   // the whole back of the head down to the nape, slightly scalloped at the bottom
     const [ax, ay] = EP(x, y, rx, ry, 0.62), [bx, by] = EP(x, y, rx, ry, Math.PI - 0.62);
-    g.moveTo(ax, ay); g.ellipse(x, y, rx * 1.04, ry * 1.04, 0, 0.62, Math.PI - 0.62, true);
-    g.quadraticCurveTo(x - rx * 0.4, by + ry * 0.12, x, by + ry * 0.06); g.quadraticCurveTo(x + rx * 0.4, ay + ry * 0.12, ax, ay);
+    if (L) { g.moveTo(x + rx * 1.04, y); g.ellipse(x, y, rx * 1.04, ry * 1.04, 0, 0, Math.PI, true);   // long: one shape from the crown to the shoulders
+      g.quadraticCurveTo(x - rx * 1.2, y + ry * L * 0.8, x - rx * 1.08, y + ry * L); wavy(x - rx * 1.08, y + ry * L, x + rx * 1.08, y + ry * L, 5); g.quadraticCurveTo(x + rx * 1.2, y + ry * L * 0.8, x + rx * 1.04, y); }
+    else { g.moveTo(ax, ay); g.ellipse(x, y, rx * 1.04, ry * 1.04, 0, 0.62, Math.PI - 0.62, true);
+    g.quadraticCurveTo(x - rx * 0.4, by + ry * 0.12, x, by + ry * 0.06); g.quadraticCurveTo(x + rx * 0.4, ay + ry * 0.12, ax, ay); }
   } else if (view === 'side') {   // top + back half; hairline from the forehead top to just behind the ear
     const t0 = -Math.PI / 2 + f * (0.95 - (o.line ?? 0.6) * 0.6), t1 = f > 0 ? Math.PI - 0.5 : 0.5, [ax, ay] = EP(x, y, rx, ry, t0), [bx, by] = EP(x, y, rx, ry, t1);
     g.moveTo(ax, ay); g.ellipse(x, y, rx * 1.04, ry * 1.04, 0, t0, t1, f > 0);
@@ -229,10 +236,17 @@ function hairCap(g, x, y, rx, ry, f, view, o) {
     g.quadraticCurveTo(x - rx * 0.6, y - ry * (line + 0.02), lx, ly);                                // the fuller side swoops down over the temple
   }
   g.closePath(); };
+  if (L && view === 'front') for (const sd of [-1, 1]) {   // locks framing the face: from the temple down OUTSIDE the cheek to a tapered tip; far side narrower in 3/4
+    const w = sd === f ? -0.1 : 0.12, ox = x + sd * rx * 1.02;   // facing side in 3/4: the lock stays off the cheek
+    g.beginPath(); g.moveTo(x + sd * rx * 0.55, y - ry * 0.72); g.quadraticCurveTo(x + sd * rx * (0.9 - w), y + ry * 0.2, ox - sd * rx * 0.02, y + ry * (L - 0.25));
+    g.quadraticCurveTo(ox + sd * rx * 0.12, y + ry * (L - 0.1), ox + sd * rx * 0.16, y + ry * (L - 0.3)); g.quadraticCurveTo(x + sd * rx * 1.22, y + ry * 0.35, x + sd * rx * 0.74, y - ry * 0.6); g.closePath();   /* top tucked INSIDE the cap */
+    g.fillStyle = col; g.fill(); ink(g, rx * 0.05); strandsIn([[x + sd * rx * 0.88, y - ry * 0.2, x + sd * rx * 1.02, y + ry * (L - 0.45)]]); }
   capPath(); g.fillStyle = col; g.fill();
   g.save(); g.clip();   // painted sheen + a few strands following the swoop (refs: one soft highlight, no texture noise)
   g.strokeStyle = 'rgba(255,255,255,.22)'; g.lineWidth = rx * 0.07; g.beginPath(); g.arc(x - f * rx * 0.1, y + ry * 0.15, rx * 0.86, Math.PI * 1.28, Math.PI * 1.55); g.stroke();
   g.strokeStyle = dark; g.lineWidth = 3; for (const k of [0.25, 0.55]) { g.beginPath(); g.arc(x + f * rx * 0.2, y + ry * 0.4, rx * (0.95 - k * 0.3), Math.PI * 1.15, Math.PI * 1.6); g.stroke(); }
+  if (L && view === 'back') { strandsIn([[x - rx * 0.5, y + ry * 0.3, x - rx * 0.6, y + ry * (L - 0.1)], [x + rx * 0.45, y + ry * 0.3, x + rx * 0.55, y + ry * (L - 0.1)], [x, y + ry * 0.35, x + rx * 0.05, y + ry * (L - 0.05)]]);
+    g.strokeStyle = 'rgba(0,0,0,.25)'; g.lineWidth = 3; g.beginPath(); g.moveTo(x, y - ry * 1.0); g.quadraticCurveTo(x + rx * 0.04, y - ry * 0.4, x, y + ry * 0.3); g.stroke(); }
   g.restore(); capPath(); ink(g, rx * 0.065);   // outline the CAP (the strand arcs above left their own path behind)
   if (o.sprouts && view !== 'back') for (let i = 0; i < o.sprouts; i++) { const a = -Math.PI / 2 + (i - (o.sprouts - 1) / 2) * 0.32, [sx, sy] = EP(x, y, rx, ry, a, 1.02);   // kid: a few strands sticking up
     g.beginPath(); g.moveTo(sx, sy); g.quadraticCurveTo(sx + Math.cos(a) * 14 + f * 8, sy - 22, sx + Math.cos(a) * 26 + f * 14, sy - 30); ink(g, 6); }
@@ -244,7 +258,7 @@ export const HAIR = {
   short: (col = '#4a3020') => capStyle({ col, line: 0.62, part: 0.4, drop: 0.05, sprouts: 0 }),  // boy / young man: short, swept
   kid: (col = '#5a3820') => capStyle({ col, line: 0.6, part: 0.3, drop: 0.0, sprouts: 3 }),       // small kid: short with a few strands up
   bun: (col = '#5a3a2a') => capStyle({ col, line: 0.64, part: 0, drop: 0.3, knot: true }),       // woman: centre part, smoothed to the ears, knot on top
-  long: (col = '#c89040') => capStyle({ col, line: 0.62, part: 0.5, drop: 0.38, long: 1.25 }),     // long hair to the shoulders, behind the head
+  long: (col = '#c89040') => capStyle({ col, line: 0.62, part: 0, drop: 0.38, long: 1.7 }),     // long hair to the shoulders, behind the head
   beanie: (col = '#4a8a5a', stripe = '#e0c060') => (g, x, y, rx, ry) => { g.beginPath(); g.ellipse(x, y - ry * 0.22, rx * 1.01, ry * 0.92, 0, Math.PI, 0); g.closePath(); g.fillStyle = col; g.fill(); ink(g, rx * 0.07);
     g.save(); g.clip(); g.strokeStyle = 'rgba(0,0,0,.18)'; g.lineWidth = 3; for (let k = -rx; k < rx; k += 12) { g.beginPath(); g.moveTo(x + k, y - ry * 1.2); g.lineTo(x + k, y); g.stroke(); }
     g.strokeStyle = stripe; g.lineWidth = ry * 0.11; for (const k of [0.38, 0.66]) { g.beginPath(); g.moveTo(x - rx, y - ry * (0.2 + k * 0.7)); g.lineTo(x + rx, y - ry * (0.2 + k * 0.7)); g.stroke(); } g.restore();

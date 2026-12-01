@@ -8,7 +8,7 @@ export async function build({ renderer }) {
   const rep = [];
   for (const [h, col, garment, color] of STYLES) { const row = document.createElement('div'); row.style.cssText = 'display:flex';
     for (const [view, face, lab] of VIEWS) { const c = drawStick({ action: 'stand', view, face, outfit: { garment, color }, hair: HAIR[h](col), hairColor: col, emotion: 'happy', seed: h });
-      const o = document.createElement('canvas'); o.width = 270; o.height = 230; o.getContext('2d').drawImage(c, 150, 60, 500, 425, 0, 0, 270, 230);
+      const o = document.createElement('canvas'); o.width = 270; o.height = 290; o.getContext('2d').drawImage(c, 150, 60, 500, 537, 0, 0, 270, 290);
       const d = document.createElement('div'); d.style.cssText = 'position:relative;border:1px solid #9aa'; const l = document.createElement('div'); l.textContent = `${h} · ${lab}`; l.style.cssText = 'position:absolute;left:6px;top:4px';
       d.append(o, l); row.appendChild(d); if (c.issues.length) rep.push(`${h}/${lab}: ${c.issues.join(', ')}`); }
     document.body.appendChild(row); }

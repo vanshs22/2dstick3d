@@ -121,3 +121,11 @@ never beads/bands that read as a tiara.
   - [ ] the back view covers the back of the head to the nape (no skin "face" band);
   - [ ] the ink outline follows the hair edge (bug fixed: the outline once traced the last strand line);
   - [ ] the same character keeps the same hair in every shot (hair is part of the cast identity in film.json).
+- Long hair (round 7b, "the long hairs are not good"): three parts, in this draw order:
+  1. the mass BEHIND head and neck: its top follows the skull (no square corners poking out), slight flare, falls to the
+     shoulders, wavy ends;
+  2. two locks framing the face, drawn BEFORE the cap so their tops tuck under it; in 3/4 the lock on the facing side
+     stays off the cheek;
+  3. the cap. Back view: cap + fall are ONE shape from crown to shoulders (two shapes read as a helmet on a curtain),
+     with 3 strand lines and a soft parting.
+  Check the sheet crop down to the shoulders (`hairsheet` shows 290 px per cell).
