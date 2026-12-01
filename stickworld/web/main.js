@@ -8,6 +8,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { drawStick, HAIR } from './char.js';
+let MUST_SEE = [];   // module-level state lives at the TOP: scenes run during import, before later declarations exist
 
 const P = new URLSearchParams(location.search);
 const W = +(P.get('w') || 720), H = +(P.get('h') || 1280);
@@ -34,7 +35,8 @@ export function card(spec, x, z, { y = 0, scale = 1 } = {}) {
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
   const glowTex = new THREE.CanvasTexture(cv.glow); glowTex.colorSpace = THREE.SRGBColorSpace;
   const mat = new THREE.MeshStandardMaterial({ map: tex, alphaTest: 0.5, roughness: 1, metalness: 0,
-    emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: spec.selfLight ?? 0.5, side: THREE.DoubleSide });
+    emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: spec.selfLight ?? 0.5, side: THREE.DoubleSide,
+    polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -60 });   // a flat card standing against a counter/wall must not be sliced by it
   // a card can NEVER bloom: its lit colour is clamped below the bloom threshold; only the glow map (lantern glass…) adds HDR light
   mat.onBeforeCompile = (sh) => { sh.uniforms.glowMap = { value: glowTex };
     sh.fragmentShader = 'uniform sampler2D glowMap;\n' + sh.fragmentShader.replace('#include <dithering_fragment>',
@@ -181,6 +183,33 @@ const mod = await import(`../scenes/${P.get('scene')}.js`);
 await mod.build(ctx);
 // shot-level character checks (run every frame): intersections, standing inside geometry, faces cut by the frame or covered by
 // the caption. Printed as SHOT ISSUE lines; a shot with any SHOT ISSUE is not finished.
+// MUST-SEE: the objects a shot exists to show (the cook's stove and pot, the shell being picked up). visibleFrac samples the
+// object's box (centre + 8 inner corners): a sample counts if it is in frame and neither world geometry nor a character's body
+// (the middle third of the card) is in front of it.
+function nameOf(o) { return o.userData.model || o.parent?.userData?.model || o.name || o.type; }   // hoisted: scenes call autoCamera during import
+function visibleFrac(obj, solids, cards) {
+  const b = new THREE.Box3().setFromObject(obj), c = b.getCenter(new THREE.Vector3()), pts = [c, new THREE.Vector3(c.x, b.max.y - 0.01, c.z)];   // + top centre: a hob shows its top even when the counter hides its body
+  for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) pts.push(new THREE.Vector3(x, y, z).lerp(c, 0.3));
+  const own = new Set(); obj.traverse(o => own.add(o)); const others = solids.filter(m => !own.has(m)), rc = new THREE.Raycaster();
+  let vis = 0;
+  for (const p of pts) { const q = p.clone().project(camera); if (q.z > 1 || Math.abs(q.x) > 0.95 || Math.abs(q.y) > 0.95) continue;
+    const d = p.distanceTo(camera.position); rc.set(camera.position, p.clone().sub(camera.position).normalize()); rc.far = d - 0.03;
+    if (rc.intersectObjects(others, false).length) continue;
+    const hidden = cards.some(cd => { const cdist = cd.position.distanceTo(camera.position); if (cdist > d) return false;
+      const w = cd.geometry.parameters.width * 0.17, hh = cd.geometry.parameters.height, l = cd.worldToLocal(rc.ray.at(cdist, new THREE.Vector3()));
+      return Math.abs(l.x) < w && l.y > -hh / 2 && l.y < hh * 0.3; });
+    if (!hidden) vis++; }
+  return vis / pts.length;
+}
+// a flat card turned to the camera must not cut through nearby geometry (camera looking along a counter slices the cook in half)
+function cardSliced(card, solids) {
+  card.lookAt(camera.position.x, card.position.y, camera.position.z); card.updateMatrixWorld();
+  const own = new Set(); if (card.userData.seatObj) card.userData.seatObj.traverse(o => own.add(o));   // a seated card overlaps its own chair by design
+  const hits = new Set(), boxes = solids.filter(m => !own.has(m)).map(m => [m, new THREE.Box3().setFromObject(m)]);
+  for (const x of [-0.22, 0, 0.22]) for (const yw of [0.35, 0.8, 1.25]) { const p = card.localToWorld(new THREE.Vector3(x, yw * card.userData.scale - card.position.y + (card.position.y - (card.geometry.parameters.height / 2 - (1 - GROUND / CH) * card.geometry.parameters.height)) , 0));
+    for (const [m, b] of boxes) if (b.containsPoint(p)) { hits.add(nameOf(m)); break; } }
+  return [...hits];
+}
 function checkShot() {
   scene.updateMatrixWorld(true); camera.updateMatrixWorld();
   const cards = [], solids = [], out = new Set();
@@ -210,6 +239,8 @@ function checkShot() {
   // something filling the frame right at the lens (more than 12 % of a 9x15 ray grid hits within 1 m)
   let near = 0; for (let i = 0; i < 9; i++) for (let j = 0; j < 15; j++) { rc.setFromCamera(new THREE.Vector2(-0.9 + i * 0.225, -0.93 + j * 0.133), camera); rc.far = 1.0; if (rc.intersectObjects(solids, false).length) near++; }
   if (near / 135 > 0.12) out.add(`an object fills ${Math.round(near / 1.35)} % of the frame within 1 m of the lens (move the camera or the object)`);
+  for (const c of cards.filter(c => { const p = c.position.clone().project(camera); return p.z < 1 && Math.abs(p.x) < 1.1 && Math.abs(p.y) < 1.1; })) { /* only characters in this shot */ const sl = cardSliced(c, solids); if (sl.length) out.add(`a character's card cuts through ${sl.join(', ')} (camera angle too flat to it: turn the camera)`); }
+  for (const o of MUST_SEE) { const v = visibleFrac(o, solids, cards); if (v < 0.3) out.add(`MUST-SEE ${nameOf(o)} is only ${Math.round(v * 100)} % visible (the shot exists to show it)`); }
   for (const m of out) console.error('SHOT ISSUE', m);
 }
 // seat(card, chair, opts): sit a character ON a real seat. Uses the seat's real height (by kind), faces where the chair faces,
@@ -220,19 +251,21 @@ function seat(card, chair, { flip = false, front = 0.18 } = {}) {
   const seatH = chair.userData.size.y * chair.scale.y * ratio, yaw = chair.rotation.y + (flip ? Math.PI : 0);
   card.position.x = chair.position.x + Math.sin(yaw) * front; card.position.z = chair.position.z + Math.cos(yaw) * front;
   const sp = card.userData.spec; sp.yaw = yaw; sp.action = 'sit'; sp.pose = Object.assign({}, sp.pose, { sit: Math.round(seatH / (CARD_H * card.userData.scale) * CH) });
-  card.userData.vkey = ''; card.userData.redraw();   // redraw NOW so autoCamera and the shot checks see the seated body
+  card.userData.seatObj = chair; card.userData.vkey = ''; card.userData.redraw();   // redraw NOW so autoCamera and the shot checks see the seated body
   console.error(`SEAT ${id}: seat ${seatH.toFixed(2)} m -> hips at ${sp.pose.sit} px, facing ${(yaw * 57.3).toFixed(0)}°`);
   return card;
 }
 // autoCamera(cards, opts): find a camera that SEES the characters. Tries angles around the group (preferred azimuth first) and
 // two heights; a candidate passes when every face is in frame (with margins), no world geometry hides a face, and nothing
 // fills the frame within 1 m of the lens. shot: 'close' (head+shoulders) | 'medium' (waist up) | 'wide' (full body + room).
-function autoCamera(cards, { shot = 'medium', prefer = 0, height = 1.45, fov = 50, look = 0, bounds = null } = {}) {   // bounds = {x0,x1,z0,z1}: interiors keep the camera inside the room
+function autoCamera(cards, { shot = 'medium', prefer = 0, height = 1.45, fov = 50, look = 0, bounds = null, mustSee = [], allowBack = false } = {}) {   // bounds = {x0,x1,z0,z1}: interiors keep the camera inside the room
   scene.updateMatrixWorld(true); camera.fov = fov; camera.aspect = W / H; camera.updateProjectionMatrix();
   const solids = []; scene.traverse(o => { if (o.isMesh && !o.userData.card && !o.userData.noInk) solids.push(o); });
+  MUST_SEE = mustSee;
   const heads = cards.map(c => c.localToWorld(c.userData.anchor('head').clone())), feet = cards.map(c => new THREE.Vector3(c.position.x, 0, c.position.z));
-  const cx = heads.reduce((a, h) => a + h.x, 0) / heads.length, cz = heads.reduce((a, h) => a + h.z, 0) / heads.length;
-  const hy = Math.max(...heads.map(h => h.y)), span = Math.max(0.8, ...heads.map(a => Math.max(...heads.map(b => Math.hypot(a.x - b.x, a.z - b.z)))));
+  const keyPts = [...heads, ...mustSee.map(o => new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()))];   // frame people AND the kit
+  const cx = keyPts.reduce((a, h) => a + h.x, 0) / keyPts.length, cz = keyPts.reduce((a, h) => a + h.z, 0) / keyPts.length;
+  const hy = Math.max(...heads.map(h => h.y)), span = Math.max(0.8, ...keyPts.map(a => Math.max(...keyPts.map(b => Math.hypot(a.x - b.x, a.z - b.z)))));
   const vext = { close: 0.7, medium: 1.3, wide: hy + 0.6 }[shot], vf = THREE.MathUtils.degToRad(fov), hf = 2 * Math.atan(Math.tan(vf / 2) * camera.aspect);
   let dist = Math.max(vext / 2 / Math.tan(vf / 2) / 0.8, (span + 0.8) / 2 / Math.tan(hf / 2) / 0.85);
   const target = new THREE.Vector3(cx, shot === 'wide' ? hy * 0.55 : hy - (shot === 'close' ? 0.15 : 0.45) + look, cz), rc = new THREE.Raycaster();
@@ -253,12 +286,14 @@ function autoCamera(cards, { shot = 'medium', prefer = 0, height = 1.45, fov = 5
       rc.set(camera.position, h.clone().sub(camera.position).normalize()); rc.far = h.distanceTo(camera.position) - 0.12; const hit = rc.intersectObjects(solids, false)[0];
       if (hit) { score += 10; why.push(`face ${i} hidden by ${hit.object.parent?.parent?.userData?.model || hit.object.parent?.userData?.model || hit.object.geometry.type}`); } });
     // prefer seeing faces: a character shown from behind costs 3, in profile 1 (unless the story wants it: opts.allowBack)
-    cards.forEach(c => { const y = c.userData.spec.yaw; if (y === undefined || arguments[1]?.allowBack) return;
+    cards.forEach(c => { const sl = cardSliced(c, solids); if (sl.length) { score += 10; why.push(`card sliced by ${sl[0]}`); } });
+    cards.forEach(c => { const y = c.userData.spec.yaw; if (y === undefined || allowBack) return;
       const d = Math.abs(((y - Math.atan2(camera.position.x - c.position.x, camera.position.z - c.position.z) + Math.PI * 3) % (Math.PI * 2)) - Math.PI);
       const seated = c.userData.spec.action === 'sit';
       score += d > 2.1 ? (seated ? 8 : 3) : d > 1.05 ? (seated ? 4 : 1) : 0; });   // a seated person seen from behind/side = chair back hides the body
     // faces must stay out of the caption band (64-74 % of frame height)
     heads.forEach(h => { const p = h.clone().project(camera), sy = -p.y * 0.5 + 0.5; if (sy > 0.6 && sy < 0.76 && Math.abs(p.x) < 0.6) score += 4; });
+    for (const o of mustSee) { const v = visibleFrac(o, solids, cards); if (v < 0.3) { score += 10; why.push(`${nameOf(o)} only ${Math.round(v * 100)} % visible`); } }
     rc.far = 1.0; let near = 0; for (let i = 0; i < 5; i++) for (let j = 0; j < 7; j++) { rc.setFromCamera(new THREE.Vector2(-0.8 + i * 0.4, -0.85 + j * 0.28), camera); if (rc.intersectObjects(solids, false).length) near++; }
     score += near > 3 ? 10 : 0; score += Math.abs(da) / 30 + Math.abs(dh);
     for (const o of solids) { const b = new THREE.Box3().setFromObject(o); if (b.containsPoint(camera.position)) { score += 20; break; } }   // camera inside furniture/walls
@@ -286,16 +321,28 @@ window.renderFrame = async (f) => {
     const face = Math.sign(b.x - a.x) || 1;
     // hands that touch real 3D objects: project each world point onto the card through the camera ray -> canvas px
     const extra = {};
-    if (sp.reachWorld) { o.updateMatrixWorld(); const n = new THREE.Vector3(0, 0, 1).applyQuaternion(o.quaternion), pl = new THREE.Plane().setFromNormalAndCoplanarPoint(n, o.position);
+    if (sp.reachWorld) {   // undo last frame's slide (see below) before projecting
+      if (o.userData.base) { o.position.copy(o.userData.base.p); o.scale.copy(o.userData.base.s); } o.userData.base = { p: o.position.clone(), s: o.scale.clone() }; o.userData.reachPts = [];
+      o.updateMatrixWorld(); const n = new THREE.Vector3(0, 0, 1).applyQuaternion(o.quaternion), pl = new THREE.Plane().setFromNormalAndCoplanarPoint(n, o.position);
       const objects = [], reach = {};
       for (const [h, r] of Object.entries(sp.reachWorld)) { const P = new THREE.Vector3(...r.world), ray = new THREE.Ray(camera.position, P.clone().sub(camera.position).normalize()), hit = ray.intersectPlane(pl, new THREE.Vector3());
         if (!hit) continue; const l = o.worldToLocal(hit), w = o.geometry.parameters.width, hh = o.geometry.parameters.height, xy = [Math.round((l.x / w + 0.5) * CW), Math.round((0.5 - l.y / hh) * CH)];
+        { const hw = o.localToWorld(l.clone()); (o.userData.reachPts = o.userData.reachPts || []).push(hw); }
         if (r.item) objects.push({ item: r.item, hands: { [h]: 'main' }, tipTo: { abs: xy } }); else reach[h] = xy; }
       if (objects.length) extra.objects = [...(sp.objects || []), ...objects]; if (Object.keys(reach).length) extra.reach = reach; }
     const key = view + face + JSON.stringify(extra);
     if (key !== o.userData.vkey) { o.userData.vkey = key; const cv = drawStick(Object.assign({}, sp, { view, face }, extra));
       if (cv.issues.length) console.error('CARD ISSUES', sp.action, view, cv.issues.join(', '));
       o.userData.cv = cv; o.material.map.image = cv; o.material.map.needsUpdate = true; o.userData.glowTex.image = cv.glow; o.userData.glowTex.needsUpdate = true; o.userData.placeLights(cv.anchors.glows); } }); // yaw-only billboards
+  // a card is flat: a hand reaching INTO a counter/stove/table goes behind that object's front face and vanishes.
+  // Slide such a card toward the lens and shrink it by the same ratio: the picture is identical, the reaching hand stays in front.
+  scene.traverse(o => { const pts = o.userData.reachPts; if (!o.userData.card || !pts || !pts.length) return;
+    const ms = []; scene.traverse(m => { if (m.isMesh && !m.userData.card && !m.userData.noInk && m.visible) ms.push(m); });
+    let need = 0; for (const hw of pts) { const dc = hw.distanceTo(camera.position), rr = new THREE.Raycaster(camera.position, hw.clone().sub(camera.position).normalize(), 0.1, dc);
+      const hit = rr.intersectObjects(ms, false)[0]; if (hit) need = Math.max(need, dc - hit.distance + 0.06); }
+    if (!need) return; const dc = o.position.distanceTo(camera.position), k = Math.max(0.6, 1 - need / dc);
+    o.position.copy(camera.position.clone().add(o.position.clone().sub(camera.position).multiplyScalar(k))); o.scale.multiplyScalar(k); o.updateMatrixWorld();
+    console.error(`REACH SLIDE card moved ${(dc * (1 - k)).toFixed(2)} m toward the lens so its reaching hand stays in front of the object`); });
   checkShot();
   renderND(); composer.render();
 };

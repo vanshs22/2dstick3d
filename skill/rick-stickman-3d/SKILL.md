@@ -85,6 +85,14 @@ solver bends the body to reach anything below the shoulders.
 - A shot module (`stickworld/scenes/<shot>.js`) does the following: build the set, `placeCast(resolve(film, i))`, set
   the camera, then `stage(card, sx, headW)` to hit a target framing. Last come DOF, ink, bloom, grade and captions.
 
+- **Shot brief before any camera** (write it as a comment in the shot module): who is in the shot, what they DO, and
+  which objects prove it (`mustSee`). "Mom cooks" means the pot, the hob and the spoon in the pot are in frame and
+  readable. Then call `autoCamera(cards, { shot, prefer, mustSee, bounds })`. It must print score < 10 and no
+  `MUST-SEE … only N % visible`. Subjects more than ~1.5 m apart get TWO shots (one per subject + its kit), not one wide.
+- A working character is staged BESIDE the thing they work on, body turned to it, cheated to the camera (a cook at
+  the hob's end, not with her back to us in front of it). `allowBack` only when the story wants a back view.
+- Realism checklists for kitchens, beaches and any new place: `references/PLACES.md` §1b and §7.
+
 ## Stage 7 - Frames first, compared side by side
 - Render: `cd stickworld && node render.mjs <shot> <frames>` (EXP=exposure).
 - Compare: `python3 compare.py ref.png ours.png out.jpg` prints luma, contrast, saturation, warmth, DOF index, edge

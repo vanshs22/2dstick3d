@@ -8,7 +8,7 @@ const loader = new GLTFLoader(), cache = {};
 // real-world height ranges (m) by keyword in the model id. Scans are NOT reliably scaled (a 2.3 m 'chair', a 32 m 'pinnace'),
 // so anything outside its range is rescaled to the middle of it. First matching keyword wins; add kinds as stories need them.
 export const REAL_HEIGHT = [
-  ['shell', 0.05, 0.12], ['plate', 0.015, 0.05], ['bowl', 0.05, 0.15], ['kettle', 0.2, 0.3], ['buns', 0.05, 0.12], ['lime', 0.04, 0.07], ['spoon', 0.25, 0.35], ['teapot', 0.12, 0.22], ['tea_set', 0.1, 0.25], ['apple', 0.06, 0.1], ['onion', 0.06, 0.1], ['lemon', 0.05, 0.08], ['cup', 0.08, 0.12], ['jug', 0.18, 0.3], ['cutting_board', 0.015, 0.04], ['bucket', 0.25, 0.35],
+  ['shell', 0.05, 0.12], ['anthurium', 0.25, 0.6], ['calathea', 0.25, 0.6], ['plate', 0.015, 0.05], ['bowl', 0.05, 0.15], ['kettle', 0.2, 0.3], ['buns', 0.05, 0.12], ['lime', 0.04, 0.07], ['spoon', 0.25, 0.35], ['teapot', 0.12, 0.22], ['tea_set', 0.1, 0.25], ['apple', 0.06, 0.1], ['onion', 0.06, 0.1], ['lemon', 0.05, 0.08], ['cup', 0.08, 0.12], ['jug', 0.18, 0.3], ['cutting_board', 0.015, 0.04], ['bucket', 0.25, 0.35],
   ['clock', 0.25, 0.45], ['basket', 0.1, 0.45], ['pot', 0.12, 0.3], ['pan', 0.05, 0.12], ['lifebuoy', 0.6, 0.8], ['lamp', 0.35, 0.9], ['lantern', 0.25, 0.45],
   ['stool', 0.45, 0.75], ['chair', 0.85, 1.05], ['armchair', 0.8, 1.0], ['sofa', 0.75, 0.95], ['table', 0.72, 0.8], ['desk', 0.72, 0.8], ['stove', 0.85, 0.95],
   ['shelf', 1.6, 2.0], ['cabinet', 0.8, 2.0], ['bed', 0.45, 1.2], ['barrel', 0.8, 1.0], ['crate', 0.4, 0.7],

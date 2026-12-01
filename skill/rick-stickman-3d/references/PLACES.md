@@ -86,3 +86,27 @@ closer together, use another seat, split into two shots), never ignoring it.
 4. A seated character seen through the chair back hides the face. Shoot from the front side of the seat.
 5. A huge object close to the lens (palm canopy, ship) kills the sky. Keep big objects far, or frame them on purpose.
 6. Every new place still passes the same gates: CARD ISSUES, SHOT ISSUES, AUTOCAM score, then eyes.
+
+## 7. Round 3 lessons (the user's review: "no utensils, no slab, fridge is a white box, beach not real, sitting wrong")
+Kitchen checklist (any interior where work happens):
+- Fitted run with worktop ("slab"), tiled splashback, sink + tap, wall cabinets, the stove IN the run; a fridge with
+  doors, handles, hinges and a vent (`props3d.fridge`), never a white box.
+- Working objects where the work happens: pot on the FRONT burner (the stove's back panel hides the back ones),
+  utensil rail, knife block, dish rack, hanging pans, jars, kettle; food and plates on the table.
+- The window zone stays clear: a sink tap sits below the sill; `PLACE ISSUE … covers the window` means move or lower
+  the part.
+
+Beach / outdoor checklist:
+- The sea is a huge plane to a TRUE horizon; the sky is a dome (not a screen gradient), so sky and water meet at eye
+  level. Sea scenes get sea-air haze (fog 25-280 m, horizon colour): far water lightens into the sky with no hard line.
+- Water has ripple normals; a low sun gets a visible disc and a glitter path on the water.
+- The camera stands on the land side looking OUT to sea; the subject (shell, child) is a `mustSee`.
+- Crouching to pick something up is a SQUAT (`pickup`: back fairly upright, hips sink, knees forward), not sitting on air.
+
+Character vs real-scale world:
+- The big head shortens the body: at 1.64 m a figure's shoulders are ~1.07 m, so a 0.9 m worktop sits at her chest.
+  Scale an adult who works at a counter (`{ scale: 1.2 }`) until the worktop meets the waist; check by eye.
+- A hand that reaches INTO an object (`reachWorld`) can go behind the object's front face (the card is flat). The engine
+  slides such a card toward the lens and shrinks it by the same ratio (`REACH SLIDE` in the log): the picture is the
+  same and the hand stays in front.
+- A tool dipped into something (spoon in a pot) leans its handle back TOWARD the body (automatic in `placeObjects`).

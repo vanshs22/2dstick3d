@@ -50,7 +50,7 @@ export const ACTIONS = {
   dig:      (f) => ({ hands: [[120, 380], [150, 250]], lean: 0.3 * f, feet: [-90 * f, 60 * f], gaze: [f * 0.5, -0.8], emotion: 'focused', fx: ['dust'] }),
   // planting / working at the ground: hands to a spot in front of the feet. The reach solver bends the torso and knees.
   plant:    (f) => ({ hands: [[110, 60], [160, 62]], feet: [-95 * f, 50 * f], gaze: [f * 0.4, -1], emotion: 'focused', fx: ['dust'], ground: true }),
-  pickup:   (f) => ({ hands: [[120, 60], [170, 60]], feet: [-80 * f, 50 * f], gaze: [f * 0.4, -1], ground: true }),
+  pickup:   (f) => ({ hands: [[95, 30], [140, 32]], feet: [-70 * f, 70 * f], gaze: [f * 0.4, -1], ground: true, maxLean: 0.5, maxDrop: 260 }),   // real squat: back fairly upright, hips sink, knees forward
   kneel:    (f) => ({ kneel: true, hands: [[150, 160], [200, 170]], gaze: [f * 0.4, -0.8] }),
   crouch:   (f) => ({ drop: 170, hands: [[120, 210], [190, 200]], feet: [-70, 70] }),
   sit:      (f) => ({ sit: 150, hands: [[90, 215], [150, 220]] }),                  // seat height = knee height (~0.45 m)
@@ -337,7 +337,10 @@ export function drawStick(spec = {}) {
           if (len(sub(add(P, rot(V(gx, gp[1]), o.ang)), Fr.sh[HI(h)])) < (B.upper + B.fore) * 0.62) tight = true; }
         if (!tight) break; P = add(P, V(f * 6, 14)); }
       o.P = P; }
-    for (const o of objs) if (o.tipTo && o.tipTo.abs) { const I = ITEMS[o.item], T = V(...o.tipTo.abs); o.ang = (I.angle || 0) * (f || 1); o.P = sub(T, rot(V(I.tip[0], I.tip[1]), o.ang)); o.tipAt = T; }
+    for (const o of objs) if (o.tipTo && o.tipTo.abs) { const I = ITEMS[o.item], T = V(...o.tipTo.abs); o.ang = (I.angle || 0) * (f || 1);
+      if (I.tip[0] === 0 && I.tip[1] > 0) { const C = V((Fr.sh[0].x + Fr.sh[1].x) / 2, (Fr.sh[0].y + Fr.sh[1].y) / 2);   // a tool dipped into something (spoon in a pot): its handle leans back TOWARD the body, never away
+        o.ang = Math.max(-0.85, Math.min(0.85, Math.atan2(C.x - T.x, T.y - C.y))); }
+      o.P = sub(T, rot(V(I.tip[0], I.tip[1]), o.ang)); o.tipAt = T; }
     for (const o of objs) if (o.tipTo && !o.tipTo.abs) { const I = ITEMS[o.item], tgt = objs.find(x => x.item === o.tipTo.item);
       if (!tgt) { issues.push(`${o.item}: writes on '${o.tipTo.item}' but nothing holds or supports it`); o.P = Fr.at(f * 120, B.torso * 0.5); continue; }
       const pt = ITEMS[tgt.item].points?.[o.tipTo.point] || [0, 0], T = add(tgt.P, rot(V(pt[0] * f, pt[1]), tgt.ang));
@@ -354,9 +357,10 @@ export function drawStick(spec = {}) {
     for (let k = 0; k < 2; k++) { if (typeof want[k] === 'string' || handT[k].y < F.sh[k].y + 20) continue; /* landmarks move with the body: never bend for them */ const d = len(sub(handT[k], F.sh[k])) - arm; if (d > worst) { worst = d; dir = Math.sign(handT[k].x - F.sh[k].x) || f; } }
     if (worst <= 0) break;
     if (act.sit !== undefined) break;
-    if (Math.abs(lean) < 0.75) lean += dir * 0.03;                 // hinge at the hips first...
-    if (Math.abs(lean) > 0.35 && drop < B.thigh * 1.3) drop += 6;   // ...then bend the knees to get lower
-    else if (Math.abs(lean) >= 0.8 && drop >= B.thigh * 1.3) { issues.push('hand target out of reach'); break; }
+    const maxLean = act.maxLean ?? 0.75, maxDrop = act.maxDrop ?? B.thigh * 1.3;   // squat-style actions keep the back up and sink the hips instead
+    if (Math.abs(lean) < maxLean) lean += dir * 0.03;                 // hinge at the hips first...
+    if (Math.abs(lean) > Math.min(0.35, maxLean * 0.8) && drop < maxDrop) drop += 6;   // ...then bend the knees to get lower
+    else if (Math.abs(lean) >= maxLean && drop >= maxDrop) { issues.push('hand target out of reach'); break; }
   }
   // feet must stay planted: lower the hips until both feet are within leg reach (unless jumping / lifting a foot)
   for (let it = 0; it < 40 && act.sit === undefined && !act.air && !act.kneel; it++) {

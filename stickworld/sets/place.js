@@ -21,11 +21,19 @@ export function sky({ THREE, scene }, time = 'day', weather = 'clear') {
   if (weather !== 'clear') { t.I *= 0.3; t.hi *= 1.35; const grey = (c) => new THREE.Color(c).lerp(new THREE.Color('#a8adb5'), 0.65).getStyle(); t.top = grey(t.top); t.hor = grey(t.hor); }
   const c = document.createElement('canvas'); c.width = 4; c.height = 256; const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256);
   gr.addColorStop(0, t.top); gr.addColorStop(0.62, t.hor); gr.addColorStop(1, t.hor); g.fillStyle = gr; g.fillRect(0, 0, 4, 256);
-  const st = new THREE.CanvasTexture(c); st.colorSpace = THREE.SRGBColorSpace; scene.background = st;
-  scene.fog = new THREE.Fog(t.hor, weather === 'fog' ? 6 : 60, weather === 'fog' ? 45 : 320);
+  const st = new THREE.CanvasTexture(c); st.colorSpace = THREE.SRGBColorSpace; scene.background = new THREE.Color(t.hor);
+  // sky DOME (not a screen gradient): its horizon is at true eye level, so the sea/land edge meets the sky where it should
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(1800, 32, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false,
+    uniforms: { top: { value: new THREE.Color(t.top) }, hor: { value: new THREE.Color(t.hor) } },
+    vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+    fragmentShader: 'uniform vec3 top, hor; varying vec3 vP; void main(){ float e = clamp(vP.y, 0., 1.); gl_FragColor = vec4(mix(hor, top, pow(e, 0.45)), 1.); }' }));
+  dome.userData.noInk = true; dome.renderOrder = -1; scene.add(dome);
+  scene.fog = new THREE.Fog(t.hor, weather === 'fog' ? 6 : 60, weather === 'fog' ? 45 : 650);   // far haze = horizon colour: land/sea fade INTO the sky
   scene.add(new THREE.HemisphereLight(t.hs, t.hg, t.hi));
   const el = THREE.MathUtils.degToRad(t.el), az = THREE.MathUtils.degToRad(t.az);
   const sun = new THREE.DirectionalLight(t.sun, t.I); sun.position.set(Math.cos(el) * Math.sin(az) * 40, Math.sin(el) * 40, Math.cos(el) * Math.cos(az) * 40);
+  if (t.el < 15) { const sd = new THREE.Mesh(new THREE.CircleGeometry(40, 32), new THREE.MeshBasicMaterial({ color: new THREE.Color(t.sun).multiplyScalar(2.2), fog: false }));
+    sd.position.copy(sun.position).normalize().multiplyScalar(1700); sd.lookAt(0, 0, 0); sd.userData.noInk = true; scene.add(sd); }   // visible sun near the horizon (blooms)
   sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -20, right: 20, top: 20, bottom: -20, far: 150 }); sun.shadow.bias = -0.0005; scene.add(sun);
   if (weather === 'snow' || weather === 'rain') scene.add(snow(THREE, weather === 'snow' ? 700 : 1500, [-10, 10], [0, 8], [0, 30]));
   return { sun, exp: t.exp, t };
@@ -63,8 +71,16 @@ function outdoors(ctx, A) {
   const { THREE, scene } = ctx, G = A.ground || { kind: 'grass', base: '#5a8a38' };
   const T = terrain(THREE, scene, { flat: A.flat || [0, 6, 25], base: G.base, kind: G.kind, rep: 60, hill: A.sea ? 0 : 6, rise: A.sea ? 0 : 0.05 });
   if (A.sea) {
-    const sea = new THREE.Mesh(new THREE.PlaneGeometry(600, 400), new THREE.MeshStandardMaterial({ color: A.sea.color, roughness: 0.12, metalness: 0.1 }));
-    sea.rotation.x = -Math.PI / 2; sea.position.set(0, 0.05, A.sea.z + 200); sea.userData.noInk = true; scene.add(sea);
+    const nc = document.createElement('canvas'); nc.width = nc.height = 256; const ng = nc.getContext('2d'); ng.fillStyle = 'rgb(128,128,255)'; ng.fillRect(0, 0, 256, 256);
+    for (let k = 0; k < 900; k++) { const x = Math.random() * 256, y = Math.random() * 256; ng.fillStyle = `rgba(${100 + Math.random() * 56},${110 + Math.random() * 36},255,.5)`; ng.beginPath(); ng.ellipse(x, y, 6 + Math.random() * 10, 2 + Math.random() * 2, 0, 0, 7); ng.fill(); }   // wave ripple normals
+    const nt = new THREE.CanvasTexture(nc); nt.wrapS = nt.wrapT = THREE.RepeatWrapping; nt.repeat.set(400, 400);
+    const sea = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), new THREE.MeshStandardMaterial({ color: A.sea.color, roughness: 0.18, metalness: 0.15, normalMap: nt, normalScale: new THREE.Vector2(0.6, 0.6) }));
+    sea.rotation.x = -Math.PI / 2; sea.position.set(0, 0.05, A.sea.z + 2000); sea.userData.noInk = true; sea.receiveShadow = true; scene.add(sea);
+    if (ctx.sunPos && ctx.sunPos.y < 15) {   // glitter path: a bright streak on the water from the horizon toward the camera, under the sun
+      const gc = document.createElement('canvas'); gc.width = 64; gc.height = 256; const gg = gc.getContext('2d');
+      for (let k = 0; k < 500; k++) { const y = Math.random() * 256, w = (1 - y / 256) * 26 + 4; gg.fillStyle = `rgba(255,220,160,${0.25 + Math.random() * 0.5})`; gg.fillRect(32 - w + Math.random() * w * 2, y, 4 + Math.random() * 6, 1.5); }
+      const gl = new THREE.Mesh(new THREE.PlaneGeometry(60, 900), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(gc), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }));
+      gl.rotation.x = -Math.PI / 2; gl.rotation.z = -Math.atan2(ctx.sunPos.x, ctx.sunPos.z); gl.position.set(ctx.sunPos.x / 40 * 450, 0.08, A.sea.z + 450); gl.userData.noInk = true; scene.add(gl); }
     const c = document.createElement('canvas'); c.width = 512; c.height = 64; const g = c.getContext('2d'); g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 6;
     for (let k = 0; k < 3; k++) { g.beginPath(); for (let x = 0; x <= 512; x += 8) g.lineTo(x, 14 + k * 16 + Math.sin(x * 0.04 + k * 2) * 5); g.stroke(); }
     const ft = new THREE.CanvasTexture(c); ft.wrapS = THREE.RepeatWrapping; ft.repeat.set(20, 1);
@@ -104,6 +120,11 @@ async function placeItems(ctx, A, items) {
       if (it.wall === 'right') { o.rotation.y = -Math.PI / 2; o.position.set(R.w / 2 - 0.08 - sz.z / 2, y, it.at[0]); } }
     else if (it.ceiling && R) o.position.set(it.ceiling[0], R.h - sz.y, it.ceiling[1]);
     else o.position.set(it.at[0], (it.y || 0) + (ctx.heightAt ? ctx.heightAt(it.at[0], it.at[1]) : 0), it.at[1]);
+    // layout check: nothing mounted on the window wall may cover the window opening
+    if (R && R.window && it.prop !== 'curtains' && (it.wall === R.window.wall || it.against === R.window.wall)) { const W = R.window; o.updateMatrixWorld(true); let hit = false;
+      o.traverse(m => { if (!m.isMesh || hit) return; const bb = new THREE.Box3().setFromObject(m);   // per part: a counter run's tall splashback beside the window is fine
+        if (bb.max.x > W.x - W.w / 2 + 0.02 && bb.min.x < W.x + W.w / 2 - 0.02 && bb.max.y > W.sill + 0.05 && bb.min.y < W.sill + W.h - 0.02) hit = true; });
+      if (hit) console.error(`PLACE ISSUE ${it.id || it.prop} covers the window opening`); }
     scene.add(o); placed[it.id || it.prop] = placed[it.id || it.prop] || o; (placed.all = placed.all || []).push({ id: it.id || it.prop, o });   // all copies, in order
   }
   return placed;
@@ -112,8 +133,10 @@ async function placeItems(ctx, A, items) {
 export async function buildPlace(ctx, spec) {
   const A = Object.assign({}, ARCHETYPES[spec.archetype] || {}, spec);
   const S = sky(ctx, spec.time || 'day', spec.weather || 'clear');
+  ctx.sunPos = S.sun.position.clone();
   if (A.kind === 'interior') { room(ctx, A.room, S.sun); ctx.scene.fog = null; ctx.scene.background = new ctx.THREE.Color('#2a2420'); }
   else { const T = outdoors(ctx, A); ctx.heightAt = T.heightAt; }
+  if (A.sea && ctx.scene.fog) { ctx.scene.fog.near = 25; ctx.scene.fog.far = 280; }   /* sea air: the water lightens into the sky at the horizon (aerial perspective + Fresnel), never a hard dark line */
   const items = (A.items || []).filter(i => !(spec.remove || []).includes(i.id || i.prop)).concat(spec.extra || []);
   const placed = await placeItems(ctx, A, items);
   return { placed, sun: S.sun, exp: S.exp, room: A.room };
