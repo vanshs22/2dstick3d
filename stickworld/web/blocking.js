@@ -16,7 +16,7 @@
 //       says?: true,                      // speaking in this shot (mouth open on its words, faces the listener)
 //     } } }]
 // }
-import { ACTIONS, ITEMS, PROPS } from './char.js';
+import { ACTIONS, ITEMS, PROPS, EMOTIONS } from './char.js';
 // Hands are the character's OWN left/right. Cards face the viewer, so own-L shows on the picture's RIGHT.
 export const SIDE = { L: 'own left = picture-right', R: 'own right = picture-left' };
 export const TWO_HANDED = new Set(['box', 'book', 'shovel']);
@@ -64,6 +64,16 @@ export function resolve(film, i) {
     if (!['cam', 'work', 'away'].includes(c.gaze) && !Array.isArray(c.gaze) && !tgt) err(`${name}: gaze target '${c.gaze}' not in the shot`);
     if (face === undefined) face = tgt ? Math.sign(tgt[0] - c.at[0]) || 1 : 1;      // world +x; renderer flips for camera side
     if (c.says && (c.gaze === 'away')) err(`${name}: speaks but looks away from everyone`);
+    // expression vs speech: only speakers move their mouth; an open mouth on a listener must be a reaction (shock/fear)
+    const mouth = EMOTIONS[c.emotion]?.mouth;
+    if (c.emotion && !EMOTIONS[c.emotion]) err(`${name}: emotion '${c.emotion}' unknown (EMOTIONS keys: ${Object.keys(EMOTIONS).join(', ')})`);
+    if (!c.says && ['talk'].includes(c.emotion)) err(`${name}: emotion 'talk' but says is not set (who is speaking?)`);
+    if (!c.says && mouth === 'open' && !['angry'].includes(c.emotion)) err(`${name}: mouth open while not speaking`);
+    if (c.says && ['sleepy'].includes(c.emotion)) err(`${name}: speaks while asleep`);
+    // clothing vs weather / scale sanity
+    const garment = who.outfit?.garment || 'shirt', wx = shot.weather || place.weather;
+    if (['snow', 'rain'].includes(wx) && ['tee', 'vest', 'overalls'].includes(garment) && place.indoors !== true) err(`${name}: wears '${garment}' outdoors in ${wx} (give a coat/sweater or mark the place indoors)`);
+    if (who.height && (who.height < 0.5 || who.height > 1.3)) err(`${name}: height ${who.height} is outside 0.5-1.3 (1 = adult 1.75 m)`);
     // continuity with the previous shot in the same place
     if (prev && prev.place === shot.place && prev.chars?.[name] && shot.cut !== 'dissolve') {
       const p = prev.chars[name], d = Math.hypot(p.at[0] - c.at[0], p.at[1] - c.at[1]);

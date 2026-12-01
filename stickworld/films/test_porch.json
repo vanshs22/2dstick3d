@@ -81,7 +81,7 @@
      "action": "crossed",
      "hands": {
       "L": "rest:chest",
-      "R": "gesture"
+      "R": "free"
      },
      "gaze": "wife",
      "emotion": "nervous"

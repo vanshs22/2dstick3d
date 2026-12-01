@@ -6,6 +6,7 @@ description: Make a 55-66 s vertical story short in the Rick's Clips style - 2D 
 # Rick's Clips-style stickman short (engine: `stickworld/`)
 
 **Read first, every time:**
+- `references/CHARACTER_QA.md`: every way a character can be wrong, and which code prevents or catches it. Includes the test scenes to run after any engine change.
 - `references/SCENE_LOGIC.md`: character logic. Hands, objects, gaze, contact, continuity, and the blocking sheet.
 - `references/STYLE_BIBLE.md`: the measured look (editing, camera, sizes, DOF, light, devices, sound).
 - `references/STORY_FORMULA.md`: the script formula.
@@ -69,7 +70,9 @@ solver bends the body to reach anything below the shoulders.
    - a target out of reach.
 
    Zero issues are allowed.
-3. Look at the frame, check the visual checklist in `SCENE_LOGIC.md` §7, and fix what it finds.
+3. The renderer prints `SHOT ISSUE` for two characters inside each other, a character inside an object, a face cut by the frame edge, or a caption over a face. Zero issues are allowed.
+4. Look at the frame, check the visual checklist in `SCENE_LOGIC.md` §8 and the LOOK list in `CHARACTER_QA.md` §H, and fix what they find.
+5. Hands in poses use named LANDMARKS (`side, hang, hip, belly, chest, cross, shaft, front, reach, point, present, shoulderUp, lap, overhead, wave, chin, mouth, forehead, ear, cheek`), never pixel guesses, unless the target is on the ground.
 
 ## Stage 6 - Sets, world and shots
 - A place is built ONCE in `stickworld/sets/<place>.js` from `scenes/props3d.js` (real 3D buildings, cars, signs,

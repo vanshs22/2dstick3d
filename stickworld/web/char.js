@@ -24,27 +24,29 @@ function body(r) { return { r, rx: r * 1.08, ry: r * 0.97, limb: r * 0.13, torso
 // ---------------- actions: semantic verbs -> pose goals, props, gaze, emotion, fx ----------------
 // Hand targets are in canvas px relative to the feet centre (x right, y up from the ground; f = facing).
 // Use 'ground' style targets (y ~ 0..40) for anything done at the ground: the reach solver bends/crouches the body for you.
+export const LANDMARKS = ['side', 'hang', 'hip', 'belly', 'chest', 'cross', 'shaft', 'front', 'reach', 'point', 'present', 'shoulderUp', 'lap', 'overhead', 'wave', 'chin', 'mouth', 'forehead', 'ear', 'cheek'];
+const HEADMARKS = ['chin', 'mouth', 'forehead', 'ear', 'cheek'];
 export const ACTIONS = {
-  stand:    (f) => ({ hands: [[-150, 330], [150, 330]] }),
-  idle:     (f) => ({ hands: [[-145, 335], [140, 340]], lean: 0.02 * f }),
-  talk:     (f) => ({ hands: [[-140, 335], [185, 480]], emotion: 'talk', lean: 0.04 * f, headTilt: 0.06 * f, front: 'gesture' }),
-  argue:    (f) => ({ hands: [[-120, 520], [210, 560]], lean: 0.08 * f, emotion: 'angry', shapes: ['fist', 'open'] }),
-  point:    (f) => ({ hands: [[-145, 335], [360, 600]], lean: 0.05 * f, gaze: [f, 0.2], front: 'point' }),
-  wave:     (f) => ({ hands: [[-140, 335], [185, 830]], emotion: 'happy', lean: -0.03 * f, front: 'wave' }),
-  shrug:    (f) => ({ hands: [[-230, 560], [230, 560]], emotion: 'confused', shapes: ['open', 'open'] }),
-  hips:     (f) => ({ hands: [[-170, 420], [170, 420]], bendArms: -1, emotion: 'smug' }),
-  crossed:  (f) => ({ hands: [[60, 500], [-60, 500]], emotion: 'smug' }),
-  think:    (f) => ({ hands: [[-120, 400], [40, 640]], emotion: 'thinking', gaze: [0.4, 0.6] }),
-  facepalm: (f) => ({ hands: [[-145, 335], [20, 700]], emotion: 'annoyed' }),
-  hold:     (f) => ({ hands: [[-145, 335], [125, 400]] }),                            // hand forward at waist
-  holdLow:  (f) => ({ hands: [[-145, 335], [150, 300]] }),                            // hanging object (lantern, bucket)
-  holdUp:   (f) => ({ hands: [[-145, 335], [150, 640]], gaze: [f * 0.6, 0.5] }),      // show an object
-  read:     (f) => ({ hands: [[60, 520], [170, 530]], gaze: [f * 0.6, -0.4], headDown: 0.12 }),
-  drink:    (f) => ({ hands: [[-145, 335], [70, 700]], gaze: [0, 0.2] }),
-  carry:    (f) => ({ hands: [[60, 470], [170, 470]], lean: -0.06 * f }),          // box in both arms, leaning back
-  push:     (f) => ({ hands: [[230, 470], [260, 480]], lean: 0.32 * f, feet: [-110 * f, 40 * f], emotion: 'strain' }),
-  pull:     (f) => ({ hands: [[220, 430], [170, 440]], lean: -0.25 * f, feet: [-20 * f, 110 * f], emotion: 'strain' }),
-  hammer:   (f) => ({ hands: [[200, 300], [150, 620]], lean: 0.2 * f, gaze: [f * 0.6, -0.7], emotion: 'focused' }),
+  stand:    (f) => ({ hands: ['side', 'side'] }),
+  idle:     (f) => ({ hands: ['side', 'hip'], lean: 0.02 * f }),
+  talk:     (f) => ({ hands: ['side', 'front'], emotion: 'talk', lean: 0.04 * f, headTilt: 0.06 * f, front: 'gesture' }),
+  argue:    (f) => ({ hands: ['hip', 'reach'], lean: 0.08 * f, emotion: 'angry', shapes: ['fist', 'open'] }),
+  point:    (f) => ({ hands: ['side', 'point'], lean: 0.05 * f, gaze: [f, 0.2], front: 'point' }),
+  wave:     (f) => ({ hands: ['side', 'wave'], emotion: 'happy', lean: -0.03 * f, front: 'wave' }),
+  shrug:    (f) => ({ hands: ['shoulderUp', 'shoulderUp'], emotion: 'confused', shapes: ['open', 'open'] }),
+  hips:     (f) => ({ hands: ['hip', 'hip'], bendArms: -1, emotion: 'smug' }),
+  crossed:  (f) => ({ hands: ['cross', 'cross'], emotion: 'smug' }),
+  think:    (f) => ({ hands: ['belly', 'chin'], emotion: 'thinking', gaze: [0.4, 0.6] }),
+  facepalm: (f) => ({ hands: ['side', 'forehead'], emotion: 'annoyed', shapes: ['fist', 'open'] }),
+  hold:     (f) => ({ hands: ['side', 'front'] }),
+  holdLow:  (f) => ({ hands: ['side', 'hang'] }),
+  holdUp:   (f) => ({ hands: ['side', 'present'], gaze: [f * 0.6, 0.5] }),
+  read:     (f) => ({ hands: ['chest', 'chest'], gaze: [f * 0.6, -0.4], headDown: 0.12 }),
+  drink:    (f) => ({ hands: ['side', 'mouth'], gaze: [0, 0.2] }),
+  carry:    (f) => ({ hands: ['chest', 'chest'], lean: -0.06 * f }),
+  push:     (f) => ({ hands: ['reach', 'reach'], lean: 0.32 * f, feet: [-110 * f, 40 * f], emotion: 'strain', shapes: ['open', 'open'] }),
+  pull:     (f) => ({ hands: ['front', 'reach'], lean: -0.25 * f, feet: [-20 * f, 110 * f], emotion: 'strain' }),
+  hammer:   (f) => ({ hands: ['reach', 'present'], lean: 0.12 * f, gaze: [f * 0.6, -0.5], emotion: 'focused' }),
   dig:      (f) => ({ hands: [[120, 380], [150, 250]], lean: 0.3 * f, feet: [-90 * f, 60 * f], gaze: [f * 0.5, -0.8], emotion: 'focused', fx: ['dust'] }),
   // planting / working at the ground: hands to a spot in front of the feet. The reach solver bends the torso and knees.
   plant:    (f) => ({ hands: [[110, 60], [160, 62]], feet: [-95 * f, 50 * f], gaze: [f * 0.4, -1], emotion: 'focused', fx: ['dust'], ground: true }),
@@ -54,13 +56,13 @@ export const ACTIONS = {
   sit:      (f) => ({ sit: 150, hands: [[90, 215], [150, 220]] }),                  // seat height = knee height (~0.45 m)
   sitFloor: (f) => ({ sit: 40, hands: [[-150, 60], [150, 200]] }),
   walk:     (f, t = 0) => { const s = Math.sin(t * Math.PI * 2); return { feet: [s * 70 * f, -s * 70 * f], footLift: [Math.max(0, -s) * 30, Math.max(0, s) * 30], hands: [[-s * 90 * f - 30, 350], [s * 90 * f + 30, 350]], bob: Math.abs(s) * 12, lean: 0.06 * f }; },
-  run:      (f, t = 0) => { const s = Math.sin(t * Math.PI * 2); return { feet: [s * 120 * f, -s * 120 * f], footLift: [Math.max(0, -s) * 90, Math.max(0, s) * 90], hands: [[-s * 140 * f, 470], [s * 140 * f, 470]], bendArms: -1, lean: 0.25 * f, drop: 30, emotion: 'strain' }; },
-  jump:     (f) => ({ air: 160, hands: [[-200, 760], [200, 760]], emotion: 'happy' }),
+  run:      (f, t = 0) => { const s = Math.sin(t * Math.PI * 2); return { feet: [s * 120 * f, -s * 120 * f], footLift: [Math.max(0, -s) * 90, Math.max(0, s) * 90], hands: [[-s * 150 - 60, 300], [s * 150 + 60, 300]], lean: 0.25 * f, drop: 30, emotion: 'strain' }; },
+  jump:     (f) => ({ air: 160, hands: ['overhead', 'overhead'], emotion: 'happy', shapes: ['open', 'open'] }),
   fall:     (f) => ({ lean: -0.9 * f, drop: 120, hands: [[-260, 520], [260, 600]], emotion: 'shocked', fx: ['impact'] }),
   lie:      (f) => ({ lie: true, hands: [[-150, 330], [150, 330]], emotion: 'sleepy' }),
   sleep:    (f) => ({ lie: true, hands: [[-150, 330], [150, 330]], emotion: 'sleepy', fx: ['zzz'] }),
-  cheer:    (f) => ({ hands: [[-170, 780], [170, 780]], emotion: 'laugh', fx: ['sparkle'], shapes: ['open', 'open'] }),
-  scared:   (f) => ({ hands: [[-80, 620], [80, 620]], lean: -0.1 * f, drop: 30, emotion: 'scared', fx: ['sweat'] }),
+  cheer:    (f) => ({ hands: ['overhead', 'overhead'], emotion: 'laugh', fx: ['sparkle'], shapes: ['open', 'open'] }),
+  scared:   (f) => ({ hands: ['cheek', 'cheek'], lean: -0.1 * f, drop: 30, emotion: 'scared', fx: ['sweat'], shapes: ['open', 'open'] }),
 };
 
 // ---------------- emotions -> face parts (+ optional face tint / fx) ----------------
@@ -90,14 +92,29 @@ const ink = (g, w) => { g.lineWidth = w; g.strokeStyle = INK; g.lineJoin = 'roun
 function noodle(g, A, E, B, w) { g.beginPath(); g.moveTo(A.x, A.y); g.quadraticCurveTo(2 * E.x - (A.x + B.x) / 2, 2 * E.y - (A.y + B.y) / 2, B.x, B.y); ink(g, w); }
 function dot(g, P, r, col = INK) { g.beginPath(); g.ellipse(P.x, P.y, r, r * 0.92, 0, 0, Math.PI * 2); g.fillStyle = col; g.fill(); }
 // hands: fist (round), open (mitten palm + thumb, oriented along the forearm), point (fist + index finger)
-function hand(g, P, dirV, kind, limb) {
-  const a = Math.atan2(dirV.y, dirV.x), r = limb * 1.3;
-  if (kind === 'open') { g.save(); g.translate(P.x, P.y); g.rotate(a); g.beginPath(); g.ellipse(r * 0.6, 0, r * 1.25, r * 0.95, 0, 0, Math.PI * 2); g.fillStyle = INK; g.fill();
-    g.beginPath(); g.ellipse(r * 0.4, -r * 1.0, r * 0.55, r * 0.32, -0.6, 0, Math.PI * 2); g.fill(); g.restore(); return; }
-  dot(g, P, r);
-  if (kind === 'point') { g.beginPath(); g.moveTo(P.x, P.y); g.lineTo(P.x + Math.cos(a) * r * 2.6, P.y + Math.sin(a) * r * 2.6); ink(g, limb * 0.85); }
+function hand(g, P, dirV, kind, limb, side = 1) {
+  // mitten hands: a soft rounded palm along the forearm direction plus a thumb on the inner side (side = ±1)
+  const a = Math.atan2(dirV.y, dirV.x), r = limb * 1.25;
+  g.save(); g.translate(P.x, P.y); g.rotate(a); g.fillStyle = INK;
+  if (kind === 'open') {
+    g.beginPath(); g.ellipse(r * 0.9, 0, r * 1.35, r * 1.0, 0, 0, Math.PI * 2); g.fill();
+    for (const k of [-0.6, -0.2, 0.2, 0.6]) { g.beginPath(); g.ellipse(r * 2.05, k * r * 1.3, r * 0.42, r * 0.3, 0, 0, Math.PI * 2); g.fill(); }   // finger bumps
+    g.beginPath(); g.ellipse(r * 0.5, side * r * 1.15, r * 0.6, r * 0.34, side * 0.7, 0, Math.PI * 2); g.fill();
+  } else {
+    g.beginPath(); g.ellipse(r * 0.35, 0, r * 1.1, r * 0.95, 0, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.ellipse(r * 0.2, side * r * 0.85, r * 0.5, r * 0.32, side * 0.5, 0, Math.PI * 2); g.fill();          // thumb
+    if (kind === 'point') { g.beginPath(); g.moveTo(r, 0); g.lineTo(r * 3.2, 0); g.lineWidth = limb * 0.9; g.lineCap = 'round'; g.strokeStyle = INK; g.stroke(); }
+  }
+  g.restore();
 }
-function shoe(g, P, f, r, col = INK) { g.beginPath(); g.ellipse(P.x + f * r * 0.5, P.y - r * 0.4, r * 1.2, r * 0.58, 0, 0, Math.PI * 2); g.fillStyle = col; g.fill(); if (col !== INK) ink(g, 4); }
+function shoe(g, P, f, r, col = INK) {
+  // shaped shoe: heel at the ankle, rounded toe toward the facing side, a lighter sole line and a glint on the toe cap
+  const x = P.x, y = P.y; g.beginPath(); g.moveTo(x - f * r * 0.7, y); g.lineTo(x - f * r * 0.75, y - r * 0.85);
+  g.quadraticCurveTo(x + f * r * 0.2, y - r * 1.1, x + f * r * 1.35, y - r * 0.55); g.quadraticCurveTo(x + f * r * 1.85, y - r * 0.1, x + f * r * 1.5, y); g.closePath();
+  g.fillStyle = col; g.fill(); if (col !== INK) ink(g, 4);
+  g.beginPath(); g.moveTo(x - f * r * 0.7, y - 1); g.lineTo(x + f * r * 1.5, y - 1); g.lineWidth = 3; g.strokeStyle = '#6a5a50'; g.stroke();
+  g.beginPath(); g.ellipse(x + f * r * 0.95, y - r * 0.6, r * 0.28, r * 0.12, -0.3 * f, 0, Math.PI * 2); g.fillStyle = 'rgba(255,255,255,.35)'; g.fill();
+}
 // pattern + cel shading inside a closed path (box: centre, half sizes, angle)
 function paint(g, pathFn, box, o) {
   const { x, y, w, h, ang = 0 } = box;
@@ -107,6 +124,8 @@ function paint(g, pathFn, box, o) {
   if (P === 'hstripes' || P === 'ribbed') { g.strokeStyle = o.patCol || 'rgba(0,0,0,.2)'; g.lineWidth = P === 'ribbed' ? 2.5 : 14; for (let k = -h * 1.3; k < h * 1.3; k += P === 'ribbed' ? 9 : 40) { g.beginPath(); g.moveTo(-w * 1.3, k); g.lineTo(w * 1.3, k); g.stroke(); } }
   if (P === 'plaid') { g.strokeStyle = o.patCol || 'rgba(0,0,0,.22)'; g.lineWidth = 8; for (let k = -w * 1.3; k < w * 1.3; k += 34) { g.beginPath(); g.moveTo(k, -h * 1.3); g.lineTo(k, h * 1.3); g.stroke(); g.beginPath(); g.moveTo(-w * 1.3, k); g.lineTo(w * 1.3, k); g.stroke(); } }
   if (P === 'dots') { g.fillStyle = o.patCol || 'rgba(255,255,255,.6)'; for (let a = -w * 1.2; a < w * 1.2; a += 30) for (let b = -h * 1.2; b < h * 1.2; b += 30) { g.beginPath(); g.arc(a + ((b / 30) % 2) * 15, b, 5, 0, 7); g.fill(); } }
+  g.globalAlpha = 0.07; g.strokeStyle = '#000'; g.lineWidth = 1; for (let k = -h * 1.3; k < h * 1.3; k += 4) { g.beginPath(); g.moveTo(-w * 1.3, k); g.lineTo(w * 1.3, k + 6); g.stroke(); }   // fabric weave
+  g.globalAlpha = 1;
   g.filter = 'blur(10px)';
   g.fillStyle = o.shadow; g.beginPath(); g.ellipse(-o.light * w * 0.75, h * 0.1, w * 0.6, h * 1.0, 0, 0, Math.PI * 2); g.fill();   // shadow side
   g.globalAlpha = 0.6; g.beginPath(); g.ellipse(0, h * 0.85, w * 1.0, h * 0.25, 0, 0, Math.PI * 2); g.fill(); g.globalAlpha = 1;    // ground-facing bottom
@@ -186,7 +205,7 @@ export const HAIR = {
     g.beginPath(); g.ellipse(x, y - ry * 1.12, rx * 0.2, ry * 0.18, 0, 0, Math.PI * 2); g.fillStyle = stripe; g.fill(); ink(g, 4); },
   cap: (col = '#c8302a', panel = '#f2efe8', hair = '#6a4028') => (g, x, y, rx, ry, f, back) => {
     if (back) panel = col;   // seen from behind: crown only, no front panel
-    g.beginPath(); g.ellipse(x - f * rx * 0.62, y - ry * 0.12, rx * 0.46, ry * 0.5, 0, 0, Math.PI * 2); g.fillStyle = hair; g.fill(); ink(g, 5);
+    g.save(); g.globalCompositeOperation = 'destination-over'; g.beginPath(); g.ellipse(x - f * rx * 0.78, y - ry * 0.05, rx * 0.4, ry * 0.48, 0, 0, Math.PI * 2); g.fillStyle = hair; g.fill(); g.lineWidth = 9; g.strokeStyle = INK; g.stroke(); g.restore();  // hair tuft behind the head
     g.beginPath(); g.ellipse(x, y - ry * 0.34, rx * 1.03, ry * 0.86, 0, Math.PI, 0); g.closePath(); g.fillStyle = col; g.fill(); ink(g, rx * 0.07);
     g.save(); g.clip(); g.beginPath(); g.ellipse(x + f * rx * 0.25, y - ry * 0.62, rx * 0.62, ry * 0.78, 0, 0, Math.PI * 2); g.fillStyle = panel; g.fill(); ink(g, 4);
     g.strokeStyle = 'rgba(0,0,0,.18)'; g.lineWidth = 3; g.beginPath(); g.moveTo(x + f * rx * 0.25, y - ry * 1.3); g.lineTo(x + f * rx * 0.25, y - ry * 0.35); g.stroke(); g.restore();
@@ -232,18 +251,21 @@ export function drawStick(spec = {}) {
   // --- hand roles -> targets. Index 0 = the character's RIGHT hand = screen-left (cards face the camera), 1 = LEFT = screen-right.
   // A role overrides the action's default target for that hand, so posture always follows what each hand is doing.
   const roles = s.hands || {}, shape = ['fist', 'fist'], hold = Object.assign({}, s.hold || {});
-  const handT = act.hands.map(([dx, dy]) => V(400 + dx * f, GROUND - dy - (act.air || 0)));
-  if (f < 0) { handT.reverse(); if (act.shapes) act.shapes = [...act.shapes].reverse(); } // mirrored: keep index 0 on the screen-left shoulder
+  // hand goals: a LANDMARK name (body-relative, see LANDMARKS) or a raw [dx, dy] (ground-relative px, facing-right authored)
+  const want = act.hands.map(h => typeof h === 'string' ? h : V(400 + h[0] * f, GROUND - h[1] - (act.air || 0)));
+  const handT = want.map(w => typeof w === 'string' ? V(400, 500) : w);
+  if (f < 0) { want.reverse(); handT.reverse(); if (act.shapes) act.shapes = [...act.shapes].reverse(); } // mirrored: keep index 0 on the screen-left shoulder
   (BACK ? [['R', 1, 1], ['L', 0, -1]] : [['R', 0, -1], ['L', 1, 1]]).forEach(([h, k, side]) => {
     // action-authored targets are facing-relative: re-sort them so index 0 is the screen-left one
     const role = roles[h]; if (!role) return;
     const [kind, arg] = role.split(':'), X = (dx) => 400 + side * dx, Y = (dy) => GROUND - dy - (act.air || 0);
-    if (kind === 'free' || kind === 'rest') { handT[k] = V(X(140), Y(335)); }
-    if (kind === 'gesture') { handT[k] = V(X(185), Y(480)); shape[k] = 'open'; }          // open palm in front of the chest, elbow down
-    if (kind === 'wave') { handT[k] = V(X(185), Y(830)); shape[k] = 'open'; }             // arm raised beside the head
-    if (kind === 'point') { handT[k] = V(400 + f * 360, Y(600)); shape[k] = 'point'; }    // toward where the head looks
+    if (kind === 'free') want[k] = 'side';
+    if (kind === 'rest') want[k] = LANDMARKS.includes(arg) ? arg : 'side';                 // rest:chin, rest:hip, rest:chest …
+    if (kind === 'gesture') { want[k] = 'front'; shape[k] = 'open'; }                      // open palm in front of the chest, elbow down
+    if (kind === 'wave') { want[k] = 'wave'; shape[k] = 'open'; }                          // arm raised beside the head
+    if (kind === 'point') { want[k] = 'point'; shape[k] = 'point'; }                       // toward where the head looks
     if (kind === 'hold') { const grip = PROPS[arg]?.grip || 'hold'; hold[k] = arg;
-      handT[k] = grip === 'hang' ? V(X(150), Y(300)) : grip === 'shaft' ? V(X(160), Y(370)) : grip === 'two' ? V(X(70), Y(470)) : V(X(125), Y(470)); }
+      want[k] = grip === 'hang' ? 'hang' : grip === 'shaft' ? 'shaft' : grip === 'two' ? 'chest' : 'front'; }
     if (kind === 'work') { /* keep the action's own target (ground work, hammering) */ }
   });
   // action defaults are authored as [back, front] for facing right; make sure index 0 is the screen-left hand
@@ -254,6 +276,24 @@ export function drawStick(spec = {}) {
   const frame = (ln, dr) => { const hip = V(400 + (act.hipX || 0) - f * (act.sit !== undefined ? B.thigh * 0.55 : 0) + Math.sin(ln) * -B.torso * 0.18, GROUND - hipH + dr - (act.air || 0));
     const up = rot(V(0, -1), ln), sd = rot(V(1, 0), ln), at = (lx, ly) => add(hip, add(mul(sd, lx), mul(up, ly)));
     return { hip, up, sd, at, sh: [at(-B.tw * 0.36, B.torso - 58), at(B.tw * 0.36, B.torso - 58)] }; };
+  // --- landmarks: named body points computed from the CURRENT skeleton (lean, crouch, head tilt), so a named target can't miss
+  const headOf = (Fr) => { const hd = act.headDown ?? (act.ground ? 0.2 : 0); return add(add(Fr.at(0, B.torso), mul(Fr.up, B.ry * 0.6)), V(f * B.r * hd * 0.6, B.r * hd * 0.5)); };
+  const lm = (n, k, Fr) => { const sd = k ? 1 : -1, TW = B.tw, T = B.torso, H = headOf(Fr), rx = B.rx, ry = B.ry;
+    switch (n) {
+      case 'side': return Fr.at(sd * TW * 0.62, T * 0.02);            case 'hang': return Fr.at(sd * TW * 0.66, -T * 0.08);
+      case 'hip': return Fr.at(sd * TW * 0.5, T * 0.3);               case 'belly': return Fr.at(sd * TW * 0.1, T * 0.33);
+      case 'chest': return Fr.at(sd * TW * 0.2 + f * 45, T * 0.48);  case 'cross': return Fr.at(-sd * TW * 0.34, T * 0.5);
+      case 'shaft': return Fr.at(sd * TW * 0.58, T * 0.2);            case 'front': return Fr.at(f * TW * 0.72 + sd * 18, T * 0.56);
+      case 'reach': return Fr.at(f * TW * 1.35, T * 0.72);            case 'point': return Fr.at(f * TW * 2.4, T * 1.05);
+      case 'present': return Fr.at(f * TW * 1.05, T * 1.2);           case 'shoulderUp': return Fr.at(sd * TW * 1.0, T * 1.08);
+      case 'lap': return add(Fr.hip, V(f * 80 + sd * 25, -20));
+      case 'overhead': return add(H, V(sd * rx * 1.3, -ry * 1.85));   case 'wave': return add(H, V(sd * rx * 1.55, -ry * 0.9));
+      case 'chin': return add(H, V(f * rx * 0.12 + sd * rx * 0.22, ry * 0.95)); case 'mouth': return add(H, V(f * rx * 0.3, ry * 0.55));
+      case 'forehead': return add(H, V(f * rx * 0.1, -ry * 0.42));    case 'ear': return add(H, V(sd * rx * 1.02, 0));
+      case 'cheek': return add(H, V(sd * rx * 0.72, ry * 0.35));
+    } issues.push(`unknown landmark '${n}'`); return Fr.at(0, T * 0.5); };
+  const resolveTargets = (Fr) => want.forEach((w, k) => { if (typeof w === 'string') handT[k] = lm(w, k, Fr); });
+  resolveTargets(frame(lean, drop));
   // --- objects (object-first staging). Built from s.objects and from hand roles: hold:<ITEM> on both hands = two-hand
   // object at its carry place; hold:<ITEM> on one hand = held by its main grip; write:<ITEM> = pen in that hand, tip on the
   // item's page (the item itself must be held by the other hand or rest on a table/lap).
@@ -293,9 +333,9 @@ export function drawStick(spec = {}) {
   placeObjects(frame(lean, drop));
   const arm = B.upper + B.fore - 4;
   for (let it = 0; it < 60; it++) {
-    const F = frame(lean, drop); let worst = 0, dir = 0;
+    const F = frame(lean, drop); let worst = 0, dir = 0; resolveTargets(F); if (objs.length) placeObjects(F);
     // only targets BELOW the shoulders make the body bend; raised or far targets just get a straight arm toward them
-    for (let k = 0; k < 2; k++) { if (handT[k].y < F.sh[k].y + 20) continue; const d = len(sub(handT[k], F.sh[k])) - arm; if (d > worst) { worst = d; dir = Math.sign(handT[k].x - F.sh[k].x) || f; } }
+    for (let k = 0; k < 2; k++) { if (typeof want[k] === 'string' || handT[k].y < F.sh[k].y + 20) continue; /* landmarks move with the body: never bend for them */ const d = len(sub(handT[k], F.sh[k])) - arm; if (d > worst) { worst = d; dir = Math.sign(handT[k].x - F.sh[k].x) || f; } }
     if (worst <= 0) break;
     if (act.sit !== undefined) break;
     if (Math.abs(lean) < 0.75) lean += dir * 0.03;                 // hinge at the hips first...
@@ -313,6 +353,7 @@ export function drawStick(spec = {}) {
     const task = objs.find(o => o.tipTo) || objs.find(o => !ITEMS[o.item].tool);
     if (task && !(s.pose && s.pose.gaze)) { const hd = add(at(0, B.torso), mul(up, B.ry * 0.6)), d = sub(task.tipAt || task.P, hd), L = len(d) || 1;
       act.gaze = [d.x / L, -d.y / L]; if (d.y > 40) act.headDown = Math.min(0.28, d.y / 900); } }
+  resolveTargets(F); if (objs.length) placeObjects(F);   // final targets on the final body
   const neck = at(0, B.torso);
   const headDown = act.headDown ?? (act.ground ? 0.2 : 0);
   const head = add(add(neck, mul(up, B.ry * 0.6)), V(f * B.r * headDown * 0.6, B.r * headDown * 0.5));
@@ -331,23 +372,33 @@ export function drawStick(spec = {}) {
     shoe(g, T, f, B.limb * 1.55, o.shoes || INK);
   }
   // --- arms (back one first)
-  const hands = [];
+  const hands = [], glows = [];   // glows: canvas points of light-emitting props (only these may bloom)
   const drawArm = (k) => {
     // natural elbow: of the two IK solutions take the LOWER elbow (elbows hang down / out), unless the action asks otherwise
     const a = ik(F.sh[k], handT[k], B.upper, B.fore, 1), b = ik(F.sh[k], handT[k], B.upper, B.fore, -1);
     const out = (x) => Math.abs(x.E.x - F.hip.x), low = handT[k].y > F.sh[k].y - 10;   // hand below the shoulder?
-    const score = (x) => x.E.y + (act.bendArms === -1 ? 3 : low ? 0.6 : 0) * out(x);                        // elbows hang low; low hands also a bit outward
+    const score = (x) => x.E.y + (act.bendArms === -1 ? 3 : low && ['side', 'hang', 'hip', 'shaft'].includes(want[k]) ? 0.6 : 0) * out(x);   // elbows hang low; only hanging/hip hands bow outward                        // elbows hang low; low hands also a bit outward
     let { E, T, reached } = score(a) > score(b) ? a : b;
-    if (!reached && handT[k].y >= F.sh[k].y + 20) issues.push(`hand ${k} short of ground target`);
+    if (!reached && typeof want[k] !== 'string' && handT[k].y >= F.sh[k].y + 20) issues.push(`hand ${k} short of ground target`);
     const u1 = sub(F.sh[k], E), u2 = sub(T, E), ang = Math.acos(clamp((u1.x * u2.x + u1.y * u2.y) / ((len(u1) * len(u2)) || 1), -1, 1));
-    if (ang < 0.6) issues.push(`${k ? 'L (picture-right)' : 'R (picture-left)'} arm folded into a zig-zag (elbow ${Math.round(ang * 57)}°): move the hand target away from the shoulder`);
-    noodle(g, F.sh[k], E, T, B.limb); hand(g, T, sub(T, E), shape[k], B.limb); return T; };
+    if (ang < (HEADMARKS.includes(want[k]) ? 0.3 : 0.6)) issues.push(`${k ? 'L (picture-right)' : 'R (picture-left)'} arm folded into a zig-zag (elbow ${Math.round(ang * 57)}°): move the hand target away from the shoulder`);
+    noodle(g, F.sh[k], E, T, B.limb);
+    const SL = { coat: 'long', suit: 'long', sweater: 'long', turtleneck: 'long', robe: 'long', armor: 'long', uniform: 'long', shirt: 'short', tee: 'short', dress: 'short', gown: 'short', overalls: 'short', vest: 'none', 'apron-dress': 'short' }[o.garment] || 'short';
+    const slc = o.sleeve || (o.garment === 'overalls' || o.garment === 'vest' ? (o.shirt || '#f2ede4') : o.garment === 'dress' && o.top ? o.top : o.color);
+    if (SL !== 'none' && o.sleeves !== false) {            // sleeve over the arm: ink rim + cloth colour + cuff line
+      const mid = (A, B2, t) => add(A, mul(sub(B2, A), t)), end = SL === 'long' ? mid(E, T, 0.82) : mid(F.sh[k], E, 0.55);
+      const path = () => { g.beginPath(); g.moveTo(F.sh[k].x, F.sh[k].y); if (SL === 'long') { g.quadraticCurveTo(E.x, E.y, end.x, end.y); } else g.lineTo(end.x, end.y); };
+      path(); g.lineCap = 'round'; g.lineWidth = B.limb * 3.3; g.strokeStyle = INK; g.stroke(); path(); g.lineWidth = B.limb * 2.2; g.strokeStyle = slc; g.stroke();
+      const dv = sub(end, SL === 'long' ? E : F.sh[k]), L = len(dv) || 1, nx = -dv.y / L, ny = dv.x / L;
+      g.beginPath(); g.moveTo(end.x + nx * B.limb * 1.6, end.y + ny * B.limb * 1.6); g.lineTo(end.x - nx * B.limb * 1.6, end.y - ny * B.limb * 1.6); ink(g, 4);
+    }
+    hand(g, T, sub(T, E), shape[k], B.limb, (T.x < 400 ? 1 : -1)); return T; };
   const back = f > 0 ? 0 : 1, front = 1 - back;
   // draw order: a passive hand behind the body; any active hand (gesture, wave, point, holding, raised) in front of it
   const objHand = (k) => objs.some(o => Object.keys(o.hands || {}).some(h => HI(h) === k));
   const active = (k) => shape[k] !== 'fist' || hold[k] || objHand(k) || handT[k].y < F.sh[k].y - 30;
   const behind = [0, 1].filter(k => k === back && !active(k)), inFront = [0, 1].filter(k => !behind.includes(k));
-  for (const k of behind) { hands[k] = drawArm(k); if (hold[k]) PROPS[hold[k]].draw(g, hands[k], f, s.holdOpts || {}); }
+  for (const k of behind) { hands[k] = drawArm(k); if (hold[k]) { const P = PROPS[hold[k]]; P.draw(g, hands[k], f, s.holdOpts || {}); if (P.glow) glows.push(add(hands[k], V(P.glow[0], P.glow[1]))); } }
   // --- torso garment
   const groundY = GROUND - hip.y;
   const bottom = long ? groundY + 4 : knee ? Math.min(groundY * knee + 40, groundY) : 16;
@@ -380,9 +431,10 @@ export function drawStick(spec = {}) {
   if (!BACK && o.pocket) { const P = at(-s.light * f * w * 0.42, 50); g.save(); g.translate(P.x, P.y); g.rotate(lean); g.beginPath(); g.roundRect(-22, -20, 44, 38, 6); g.fillStyle = o.pocket; g.fill(); ink(g, 4); g.restore(); }
   if (!BACK && o.badge) { const P = at(f * w * 0.4, T - 90); dot(g, P, 15, o.badge); ink(g, 3); }
   bodyPath(); ink(g, B.r * 0.095);
+  g.save(); g.beginPath(); g.rect(0, hip.y - 40, CW, CH); g.clip(); bodyPath(); ink(g, B.r * 0.13); g.restore();   // heavier lower outline
   for (const o of objs) { g.save(); g.translate(o.P.x, o.P.y); g.rotate(o.ang); if (!ITEMS[o.item].tool && f < 0) g.scale(1, 1); ITEMS[o.item].draw(g, o); g.restore(); }
   // --- front arm + prop
-  for (const k of inFront) { hands[k] = drawArm(k); if (hold[k]) PROPS[hold[k]].draw(g, hands[k], f, s.holdOpts || {}); }
+  for (const k of inFront) { hands[k] = drawArm(k); if (hold[k]) { const P = PROPS[hold[k]]; P.draw(g, hands[k], f, s.holdOpts || {}); if (P.glow) glows.push(add(hands[k], V(P.glow[0], P.glow[1]))); } }
   // --- character-logic validator (geometry, verb-agnostic)
   for (const o of objs) {
     for (const [h, gname] of Object.entries(o.hands || {})) { const k = HI(h), d = len(sub(hands[k], handT[k]));
@@ -391,7 +443,7 @@ export function drawStick(spec = {}) {
     if (!supported) issues.push(`${o.item} floats: no hand holds it and nothing supports it`);
   }
   for (const k of [0, 1]) { const S = F.sh[k], T = hands[k], { E } = ik(S, handT[k], B.upper, B.fore, 1);
-    if (len(sub(T, head)) < B.rx * 0.85 && !['facepalm', 'think', 'drink'].includes(s.action)) issues.push(`hand ${k ? 'L (picture-right)' : 'R (picture-left)'} is inside the head`); }
+    if (len(sub(T, head)) < B.rx * 0.85 && !HEADMARKS.includes(want[k])) issues.push(`hand ${k ? 'L (picture-right)' : 'R (picture-left)'} is inside the head`); }
   const com = (hip.x + at(0, B.torso).x * 1.4 + head.x) / 3.4, fx0 = Math.min(...feet.map(p => p.x)) - 70, fx1 = Math.max(...feet.map(p => p.x)) + 70;
   if (!act.air && !act.lie && act.sit === undefined && !['run', 'fall', 'push', 'pull'].includes(s.action) && (com < fx0 || com > fx1)) issues.push('off balance: body weight is outside the feet');
   // --- head: wide ellipse, warm crescent, brushy outline heavier at the bottom
@@ -447,10 +499,15 @@ export function drawStick(spec = {}) {
   if (s.mustache) { g.beginPath(); g.ellipse(mx - 21, my - 20, 30, 15, -0.3, 0, Math.PI * 2); g.ellipse(mx + 21, my - 20, 30, 15, 0.3, 0, Math.PI * 2); g.fillStyle = s.mustache === true ? INK : s.mustache; g.fill(); }
   if (s.beard) { g.beginPath(); g.ellipse(mx, my + 18, rx * 0.6, ry * 0.4, 0, 0, Math.PI); g.fillStyle = s.beard; g.fill(); ink(g, 4); }
   if (s.glasses) for (const k of [-1, 1]) { g.beginPath(); g.arc(fx + k * ex, ey + 2, 24, 0, 7); ink(g, 5); }
+  if (s.blush !== false && !SIDE_V) for (const k of [-1, 1]) { g.save(); g.filter = 'blur(6px)'; g.beginPath(); g.ellipse(fx + k * ex * 1.25, ey + ry * 0.3, 20, 11, 0, 0, Math.PI * 2); g.fillStyle = 'rgba(235,110,110,.22)'; g.fill(); g.restore(); }
+  if (s.lashes) for (const k of [-1, 1]) { if (SIDE_V && k !== f) continue; const x = (SIDE_V ? head.x + f * rx * 0.45 : fx + k * ex) + k * 10, y = ey - 8; for (const d of [0, 7]) { g.beginPath(); g.moveTo(x + k * d, y + d * 0.3); g.lineTo(x + k * (d + 9), y - 9 + d * 0.5); ink(g, 3.5); } }
   if (em.sweat || s.sweat) { const x = head.x + f * rx * 0.82, y = head.y - ry * 0.55; g.beginPath(); g.moveTo(x, y - 24); g.quadraticCurveTo(x + 18, y + 8, x, y + 14); g.quadraticCurveTo(x - 18, y + 8, x, y - 24); g.fillStyle = '#86cdf3'; g.fill(); ink(g, 3.5); }
   if (em.tears) for (const k of [-1, 1]) { g.beginPath(); g.ellipse(fx + k * ex, ey + 34, 6, 12, 0, 0, Math.PI * 2); g.fillStyle = '#86cdf3'; g.fill(); }
   }
-  c.anchors = { hands, feet, head, hip, view, fx: [...(act.fx || []), ...(em.fx || [])] };
+  const gc = document.createElement('canvas'); gc.width = CW; gc.height = CH; const gg = gc.getContext('2d');
+  for (const P of glows) { const gr = gg.createRadialGradient(P.x, P.y, 0, P.x, P.y, 48); gr.addColorStop(0, 'rgba(255,240,200,1)'); gr.addColorStop(0.5, 'rgba(255,180,90,.55)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); gg.fillStyle = gr; gg.fillRect(P.x - 50, P.y - 50, 100, 100); }
+  c.glow = gc;
+  c.anchors = { hands, feet, head, hip, view, glows, fx: [...(act.fx || []), ...(em.fx || [])] };
   c.issues = issues;
   return c;
 }

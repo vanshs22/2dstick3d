@@ -30,8 +30,13 @@ export function card(spec, x, z, { y = 0, scale = 1 } = {}) {
   const cv = drawStick(spec);
   if (cv.issues.length) console.error('CARD ISSUES', spec.action, cv.issues.join(', '));
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+  const glowTex = new THREE.CanvasTexture(cv.glow); glowTex.colorSpace = THREE.SRGBColorSpace;
   const mat = new THREE.MeshStandardMaterial({ map: tex, alphaTest: 0.5, roughness: 1, metalness: 0,
     emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: spec.selfLight ?? 0.5, side: THREE.DoubleSide });
+  // a card can NEVER bloom: its lit colour is clamped below the bloom threshold; only the glow map (lantern glass…) adds HDR light
+  mat.onBeforeCompile = (sh) => { sh.uniforms.glowMap = { value: glowTex };
+    sh.fragmentShader = 'uniform sampler2D glowMap;\n' + sh.fragmentShader.replace('#include <dithering_fragment>',
+      'gl_FragColor.rgb = min(gl_FragColor.rgb, vec3(0.9)) + texture2D(glowMap, vMapUv).rgb * 1.6;\n#include <dithering_fragment>'); };
   const h = CARD_H * scale, w = h * CW / CH, m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
   const g0 = (1 - GROUND / CH) * h;                       // canvas ground line sits on y
   m.position.set(x, y + h / 2 - g0, z); m.userData.card = true;
@@ -50,9 +55,10 @@ export function card(spec, x, z, { y = 0, scale = 1 } = {}) {
       const a = local(cv.anchors.hands[1]); p.position.set(a.x + (Math.random() - 0.5) * 0.5, -h / 2 + g0 + 0.08 + Math.random() * 0.25, (Math.random() - 0.5) * 0.3);
       p.scale.setScalar(0.25 + Math.random() * 0.35); m.add(p); }
   }
-  // held glowing props get a real light
-  if (spec.hold) for (const [k, name] of Object.entries(spec.hold)) if (name === 'lantern') {
-    const a = local({ x: cv.anchors.hands[k].x, y: cv.anchors.hands[k].y + 92 }); const L = new THREE.PointLight(0xffa850, 0.8 * scale, 3, 1.6); L.position.copy(a).setZ(0.25); m.add(L); }
+  // every glow point (light-emitting prop) is a real light that moves with the card's current view
+  m.userData.glowTex = glowTex; m.userData.lights = []; m.userData.local = local;
+  const placeLights = (pts) => { for (const L of m.userData.lights) m.remove(L); m.userData.lights = pts.map(P => { const L = new THREE.PointLight(0xffa850, 0.9 * scale, 3, 1.6); L.position.copy(local(P)).setZ(0.25); m.add(L); return L; }); };
+  placeLights(cv.anchors.glows); m.userData.placeLights = placeLights;
   return m;
 }
 
@@ -151,7 +157,9 @@ function placeCast(res) {
     const toCam = Math.atan2(camera.position.x - c.at[0], camera.position.z - c.at[1]);
     let yaw = c.yaw !== undefined ? c.yaw : toCam;
     if (c.yaw === undefined && tw) { const tg = Math.atan2(tw[0] - c.at[0], tw[1] - c.at[1]); const d = ((toCam - tg + Math.PI * 3) % (Math.PI * 2)) - Math.PI; yaw = tg + d * 0.55; }
-    const spec = Object.assign({}, c.spec, { face, yaw, pose: Object.assign({}, c.spec.pose || {}, gz ? { gaze: gz } : {}) });
+    let key = null; scene.traverse(o => { if (o.isDirectionalLight && (!key || o.intensity > key.intensity)) key = o; });
+    const light = key ? (Math.sign(new THREE.Vector3().copy(key.position).project(camera).x - me.x) || -1) : -1;   // lit side = side of the key light on screen
+    const spec = Object.assign({}, c.spec, { face, yaw, light, pose: Object.assign({}, c.spec.pose || {}, gz ? { gaze: gz } : {}) });
     out[c.name] = card(spec, c.at[0], c.at[1], { scale: c.spec.height || 1 });
   }
   for (const m of res.issues) console.error('BLOCKING', m);
@@ -160,6 +168,25 @@ function placeCast(res) {
 const ctx = { THREE, scene, camera, renderer, card, stage, placeCast, ink: inkPass.uniforms, dof: dofPass.uniforms, bloom, grade: gradePass.uniforms, caption };
 const mod = await import(`../scenes/${P.get('scene')}.js`);
 await mod.build(ctx);
+// shot-level character checks (run every frame): intersections, standing inside geometry, faces cut by the frame or covered by
+// the caption. Printed as SHOT ISSUE lines; a shot with any SHOT ISSUE is not finished.
+function checkShot() {
+  scene.updateMatrixWorld(true); camera.updateMatrixWorld();
+  const cards = [], solids = [], out = new Set();
+  scene.traverse(o => { if (o.userData.card) cards.push(o); else if (o.isMesh && !o.userData.noInk && o.geometry) solids.push(o); });
+  for (let i = 0; i < cards.length; i++) for (let j = i + 1; j < cards.length; j++) {
+    const a = cards[i].position, b = cards[j].position; if (Math.hypot(a.x - b.x, a.z - b.z) < 0.4) out.add(`two characters stand inside each other (${Math.hypot(a.x - b.x, a.z - b.z).toFixed(2)} m apart)`); }
+  const box = new THREE.Box3();
+  for (const c of cards) {
+    const torso = new THREE.Vector3(c.position.x, c.position.y, c.position.z);   // card centre ~ chest height
+    for (const m of solids) { box.setFromObject(m); const sz = box.getSize(new THREE.Vector3()); if (Math.max(sz.x, sz.z) > 12 || sz.y < 0.15) continue;   // ground/floors/flat decals
+      if (box.containsPoint(torso)) { out.add(`a character stands inside an object (${m.name || m.geometry.type} at ${box.getCenter(new THREE.Vector3()).toArray().map(v => v.toFixed(1))})`); break; } }
+    const head = c.localToWorld(c.userData.anchor('head').clone()).project(camera), sx = head.x * 0.5 + 0.5, sy = -head.y * 0.5 + 0.5;
+    if (head.z < 1 && (sx < 0.03 || sx > 0.97 || sy < 0.02 || sy > 0.98) && sx > -0.2 && sx < 1.2) out.add(`a face is cut by the frame edge (screen ${sx.toFixed(2)}, ${sy.toFixed(2)})`);
+    const cap = document.getElementById('cap'); if (cap && cap.style.display === 'block' && sy > 0.6 && sy < 0.75 && Math.abs(sx - 0.5) < 0.3) out.add(`the caption covers a face (head at y=${sy.toFixed(2)}); move the camera or the character`);
+  }
+  for (const m of out) console.error('SHOT ISSUE', m);
+}
 window.renderFrame = async (f) => {
   if (mod.frame) await mod.frame(ctx, f);
   camera.aspect = W / H; camera.updateProjectionMatrix();
@@ -177,7 +204,8 @@ window.renderFrame = async (f) => {
     const face = Math.sign(b.x - a.x) || 1, key = view + face;
     if (key !== o.userData.vkey) { o.userData.vkey = key; const cv = drawStick(Object.assign({}, sp, { view, face }));
       if (cv.issues.length) console.error('CARD ISSUES', sp.action, view, cv.issues.join(', '));
-      o.material.map.image = cv; o.material.map.needsUpdate = true; } }); // yaw-only billboards
+      o.material.map.image = cv; o.material.map.needsUpdate = true; o.userData.glowTex.image = cv.glow; o.userData.glowTex.needsUpdate = true; o.userData.placeLights(cv.anchors.glows); } }); // yaw-only billboards
+  checkShot();
   renderND(); composer.render();
 };
 window.ready = true;
