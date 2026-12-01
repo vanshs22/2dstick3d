@@ -8,7 +8,7 @@ import { buildPlace } from '../sets/place.js';
 import { steam } from './lib.js';
 import { topOf } from '../web/models.js';
 import { HAIR } from '../web/char.js';
-import { beat, act } from '../web/motion.js';
+import { beat, act, perform } from '../web/motion.js';
 export const OFFSET = 0.6;
 export const LOOK = { frame: 20, lum: 111, sat: 123 };
 export async function build(ctx) {
@@ -48,7 +48,9 @@ export function frame(ctx, f) {
   const a = t * 2 * Math.PI * 0.7;
   mom.userData.spec.reachWorld.R.world = [potTop.x + 0.045 * Math.cos(a), potTop.y, potTop.z + 0.035 * Math.sin(a)];
   ctx.life(mom, t, 1); ctx.life(kid, t, 2);
-  const tl = beat(words, 'laughed');
-  kid.userData.spec.emotion = t >= tl ? 'laugh' : 'happy';
-  if (t >= tl) kid.userData.bob += 0.02 * Math.abs(Math.sin((t - tl) * 14)) * act(t, tl) * Math.max(0.3, 1 - (t - tl) / 2.5);
+  // the son's performance: happy at the table -> on "laughed" he leans back and holds his belly (0.55 s, blink through the face change),
+  // the laugh shakes his shoulders a few times, then eases off. The reaction starts 3 frames AFTER the word (he hears it first).
+  const tl = beat(words, 'laughed') + 0.1, p = perform([{ t: 0, action: 'sit', emotion: 'happy' }, { t: tl, action: 'sitLaugh', emotion: 'laugh', dur: 0.55 }], t);
+  Object.assign(kid.userData.spec, { action: p.action, emotion: p.emotion, blend: p.blend, pose: p.pose, blink: p.blink || (!p.quiet && kid.userData.spec.blink) });
+  if (t >= tl + 0.3) kid.userData.bob += 0.012 * Math.abs(Math.sin((t - tl) * 11)) * Math.max(0.25, 1 - (t - tl - 0.3) / 2);   // laugh shakes, easing off
 }

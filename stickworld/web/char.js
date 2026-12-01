@@ -53,7 +53,8 @@ export const ACTIONS = {
   pickup:   (f) => ({ hands: [[95, 30], [140, 32]], feet: [-70 * f, 70 * f], gaze: [f * 0.4, -1], ground: true, maxLean: 0.5, maxDrop: 260 }),   // real squat: back fairly upright, hips sink, knees forward
   kneel:    (f) => ({ kneel: true, hands: [[150, 160], [200, 170]], gaze: [f * 0.4, -0.8] }),
   crouch:   (f) => ({ drop: 170, hands: [[120, 210], [190, 200]], feet: [-70, 70] }),
-  sit:      (f) => ({ sit: 150, hands: [[90, 215], [150, 220]] }),                  // seat height = knee height (~0.45 m)
+  sit:      (f) => ({ sit: 150, hands: [[90, 215], [150, 220]] }),
+  sitLaugh: (f) => ({ sit: 150, hands: ['belly', 'belly'], lean: -0.08 * f, headTilt: -0.12 * f, emotion: 'laugh' }),   // laughing at the table: leans back, holds the belly                  // seat height = knee height (~0.45 m)
   sitFloor: (f) => ({ sit: 40, hands: [[-150, 60], [150, 200]] }),
   walk:     (f, t = 0) => { const s = Math.sin(t * Math.PI * 2); return { feet: [s * 70 * f, -s * 70 * f], footLift: [Math.max(0, -s) * 30, Math.max(0, s) * 30], hands: [[-s * 90 * f - 30, 350], [s * 90 * f + 30, 350]], bob: Math.abs(s) * 12, lean: 0.06 * f }; },
   run:      (f, t = 0) => { const s = Math.sin(t * Math.PI * 2); return { feet: [s * 120 * f, -s * 120 * f], footLift: [Math.max(0, -s) * 90, Math.max(0, s) * 90], hands: [[-s * 150 - 60, 300], [s * 150 + 60, 300]], lean: 0.25 * f, drop: 30, emotion: 'strain' }; },
@@ -312,13 +313,20 @@ export function drawStick(spec = {}) {
     c.anchors = tmp.anchors; c.issues = []; return c; }
   // --- reach solver: find lean/drop so both hands reach their targets (bend at the hips first, then the knees)
   const hipH = B.thigh + B.shin - 26; // slight natural knee bend
+  // --- POSE BLEND (film motion): s.blend = { action, pose, k } eases FROM that pose (k=0) TO this one (k=1; >1 = overshoot,
+  // <0 = anticipation). Posture numbers and default hand targets are interpolated, so a change of action never snaps.
+  const BL = s.blend && s.blend.k !== 1 ? (() => { const A = Object.assign({ feet: [-28, 66], hands: [[-150, 330], [150, 330]], lean: 0, drop: 0 }, (ACTIONS[s.blend.action] || ACTIONS.stand)(f, s.t), s.blend.pose || {});
+    const k = s.blend.k, mix = (a, b) => a + (b - a) * k, dA = A.sit !== undefined ? hipH - A.sit : A.drop + (A.bob || 0);
+    return { A, k, mix, dA }; })() : null;
+  if (BL) { act.feet = act.feet.map((v, i) => BL.mix(BL.A.feet[i], v)); act.headTilt = BL.mix(BL.A.headTilt || 0, act.headTilt || 0); }
   const feet = act.feet.map((dx, k) => V(400 + dx * f, GROUND - (act.air || 0) - ((act.footLift || [0, 0])[k])));
   let lean = act.lean, drop = act.drop + (act.bob || 0);
   if (act.sit !== undefined) drop = hipH - act.sit;
   if (act.kneel) drop = B.shin + 10;
+  if (BL) { lean = BL.mix(BL.A.lean, lean); drop = BL.mix(BL.dA, drop); }
   // --- hand roles -> targets. Index 0 = the character's RIGHT hand = screen-left (cards face the camera), 1 = LEFT = screen-right.
   // A role overrides the action's default target for that hand, so posture always follows what each hand is doing.
-  const roles = s.hands || {}, shape = ['fist', 'fist'], hold = Object.assign({}, s.hold || {});
+  const roles = s.hands || {}, shape = ['fist', 'fist'], hold = Object.assign({}, s.hold || {}), roled = new Set();
   // hand goals: a LANDMARK name (body-relative, see LANDMARKS) or a raw [dx, dy] (ground-relative px, facing-right authored)
   const want = act.hands.map(h => typeof h === 'string' ? h : V(400 + h[0] * f, GROUND - h[1] - (act.air || 0)));
   if (s.reach) for (const [h, xy] of Object.entries(s.reach)) want[(h === 'R') !== BACK ? 0 : 1] = V(xy[0], xy[1]);   // world-touch targets (main.js projects them onto the card)
@@ -326,7 +334,7 @@ export function drawStick(spec = {}) {
   if (f < 0) { want.reverse(); handT.reverse(); if (act.shapes) act.shapes = [...act.shapes].reverse(); } // mirrored: keep index 0 on the screen-left shoulder
   (BACK ? [['R', 1, 1], ['L', 0, -1]] : [['R', 0, -1], ['L', 1, 1]]).forEach(([h, k, side]) => {
     // action-authored targets are facing-relative: re-sort them so index 0 is the screen-left one
-    const role = roles[h]; if (!role) return;
+    const role = roles[h]; if (!role) return; roled.add(k);
     const [kind, arg] = role.split(':'), X = (dx) => 400 + side * dx, Y = (dy) => GROUND - dy - (act.air || 0);
     if (kind === 'free') want[k] = 'side';
     if (kind === 'rest') want[k] = LANDMARKS.includes(arg) ? arg : 'side';                 // rest:chin, rest:hip, rest:chest …
@@ -429,6 +437,9 @@ export function drawStick(spec = {}) {
     if (task && !(s.pose && s.pose.gaze)) { const hd = add(at(0, B.torso), mul(up, B.ry * 0.6)), d = sub(task.tipAt || task.P, hd), L = len(d) || 1;
       act.gaze = [d.x / L, -d.y / L]; if (d.y > 40) act.headDown = Math.min(0.28, d.y / 900); } }
   resolveTargets(F); if (objs.length) placeObjects(F);   // final targets on the final body
+  if (BL) { const wA = BL.A.hands.map(h => typeof h === 'string' ? h : V(400 + h[0] * f, GROUND - h[1])); if (f < 0) wA.reverse();
+    for (let j = 0; j < 2; j++) { if (roled.has(j) || objs.some(o => o.hands && Object.keys(o.hands).some(h => HI(h) === j))) continue;   // a hand holding / doing something keeps its job
+      const pA = typeof wA[j] === 'string' ? lm(wA[j], j, F) : wA[j]; handT[j] = V(BL.mix(pA.x, handT[j].x), BL.mix(pA.y, handT[j].y)); } }
   const neck = at(0, B.torso);
   const headDown = act.headDown ?? (act.ground ? 0.2 : 0);
   const head = add(add(neck, mul(up, B.ry * 0.6)), V(f * B.r * headDown * 0.6 + (BACK || SIDE_V ? 0 : f) * B.rx * 0.1, B.r * headDown * 0.5));   // 3/4: head leads toward the facing side

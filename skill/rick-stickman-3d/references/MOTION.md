@@ -72,3 +72,25 @@ Fix order: saturation, then brightness, then roll.
 - **Storyboard before render:** one still per beat (start, each key, mid-move) labelled with beat + word, sent to the user.
   Camera rules from round 6: dolly along the front of the room, never a whip across it; a reaction shot is clean (no
   half-cut person at the edge); nothing in the foreground covers the speaker (remove the jug, don't frame around it).
+
+## 6. Human motion: every frame is the in-between of its neighbours (round 8)
+Never switch a pose, an action or a face between two frames. Write a character's PERFORMANCE as key poses on the
+timeline and let `perform(track, t)` (web/motion.js) make the frames between them; `drawStick` blends the posture
+(`spec.blend = { action, pose, k }`: lean, hip drop, feet, head tilt and every free hand target).
+Rules it encodes (and you must follow when writing tracks):
+| principle | rule in numbers |
+|---|---|
+| timing | arm/torso changes 0.5-0.7 s (`dur`), small face/hand changes 0.25-0.35 s; a snap only with `spec.fast` |
+| slow in / slow out | speed peaks at 40 % of the move, never linear, never a hard stop |
+| anticipation | a 4 % dip the other way in the first 12 % of the move |
+| overshoot + settle | 5 % past the target, then settles (`ease: 'smooth'` turns it off for calm moves) |
+| arcs | hands travel on curves (blending landmark targets on the moving body gives arcs; check the onion skin) |
+| head leads | the new gaze arrives 0.1 s before the body moves |
+| face changes | behind a blink across the middle of the change; no idle blink 0.35 s before / during a change |
+| reaction lag | a listener reacts 0.1-0.25 s AFTER the word they react to; a speaker's gesture lands ON the stressed word |
+| holds | alive: `life()` breathing + blinks, laughs shake and ease off, nobody freezes for 1.5 s |
+| contact | hands holding / working (roles, objects) keep their job during a blend; planted feet do not slide |
+**Gate (automatic in every render): `MOTION ISSUE POP` (a joint moves > 55 px of the 1000 px card in one frame),
+`SLIDE` (planted foot moves), `FROZEN` (no movement for 1.5 s).** Check new performances on the onion-skin sheet first:
+`VW=1080 VH=1000 node render.mjs motionsheet 0` shows each change from 4 frames before it starts to 4 frames after it
+settles, with the per-frame joint steps (a smooth move rises, peaks around 40-47 px and settles; spikes = pops).

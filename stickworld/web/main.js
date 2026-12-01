@@ -322,6 +322,18 @@ function autoLook({ lum = 111, sat = 123 } = {}) { let m = measure(); const m0 =
   const ok = Math.abs(m.lum / lum - 1) <= 0.08 && Math.abs(m.sat / sat - 1) <= 0.1;
   console.error(`LOOK ${ok ? 'OK' : 'ISSUE'} lum ${m0.lum.toFixed(0)}->${m.lum.toFixed(0)} (target ${lum}), sat ${m0.sat.toFixed(0)}->${m.sat.toFixed(0)} (target ${sat}); exposure ${renderer.toneMappingExposure.toFixed(2)}, grade sat ${gradePass.uniforms.sat.value.toFixed(2)}${ok ? '' : ' -> the PLACE needs richer colours (walls, floor, props), the grade cannot fake it'}`);
   return m; }
+// MOTION GATE: compare every character's joints with the previous frame (canvas px, 1000 = card height ~2.1 m).
+// POP = a joint jumps > 55 px in one frame (> ~3.5 m/s: no human hand moves like that outside a whip/fall: mark spec.fast);
+// SLIDE = a planted foot moves while the body is not walking; FROZEN = nothing moved for 1.5 s (refs: something moves in ~90 %).
+function motionGate(f) { scene.traverse(o => { const cv = o.userData.cv; if (!o.userData.card || !cv || !cv.anchors) return; const A = cv.anchors, sp = o.userData.spec, name = sp.seed || sp.action;
+  const J = { 'R hand': A.hands?.[0], 'L hand': A.hands?.[1], head: A.head, hip: A.hip, 'foot 0': A.feet?.[0], 'foot 1': A.feet?.[1] }, P = o.userData.prevJ;
+  if (P && o.userData.prevF === f - 1) { let moved = 0;
+    for (const [k, v] of Object.entries(J)) { if (!v || !P[k]) continue; const d = Math.hypot(v.x - P[k].x, v.y - P[k].y); moved = Math.max(moved, d);
+      if (d > 55 && !sp.fast) console.error(`MOTION ISSUE POP ${name} ${k} jumped ${d.toFixed(0)} px between frames ${f - 1} and ${f}: blend the pose change (perform() track) instead of switching`);
+      if (k.startsWith('foot') && d > 8 && !/walk|run|jump|fall/.test(sp.action) && !(sp.blend && sp.blend.k < 1)) console.error(`MOTION ISSUE SLIDE ${name} ${k} slid ${d.toFixed(0)} px while planted (frame ${f})`); }
+    o.userData.still = moved < 0.5 && !o.userData.bob ? (o.userData.still || 0) + 1 : 0;
+    if (o.userData.still === 45) console.error(`MOTION ISSUE FROZEN ${name} has not moved for 1.5 s (frame ${f}): add life(), a gesture or a gaze change`); }
+  o.userData.prevJ = Object.fromEntries(Object.entries(J).filter(([, v]) => v).map(([k, v]) => [k, { x: v.x, y: v.y }])); o.userData.prevF = f; }); }
 let looked = false;
 window.renderFrame = async (f) => {
   if (mod.LOOK && !looked) { looked = true; await window.renderFrame(mod.LOOK.frame); autoLook(mod.LOOK); }   // calibrate the look once per take on a fixed frame (same result whatever frame range is rendered)
@@ -350,7 +362,7 @@ window.renderFrame = async (f) => {
         { const hw = o.localToWorld(l.clone()); (o.userData.reachPts = o.userData.reachPts || []).push(hw); }
         if (r.item) objects.push({ item: r.item, hands: { [h]: 'main' }, tipTo: { abs: xy } }); else reach[h] = xy; }
       if (objects.length) extra.objects = [...(sp.objects || []), ...objects]; if (Object.keys(reach).length) extra.reach = reach; }
-    const key = view + face + JSON.stringify(extra) + JSON.stringify([sp.blink, sp.emotion, sp.action, sp.hands]);
+    const key = view + face + JSON.stringify(extra) + JSON.stringify([sp.blink, sp.emotion, sp.action, sp.hands, sp.blend && [sp.blend.action, Math.round(sp.blend.k * 50)], sp.pose]);
     if (key !== o.userData.vkey) { o.userData.vkey = key; const cv = drawStick(Object.assign({}, sp, { view, face }, extra));
       if (cv.issues.length) console.error('CARD ISSUES', sp.action, view, cv.issues.join(', '));
       o.userData.cv = cv; o.material.map.image = cv; o.material.map.needsUpdate = true; o.userData.glowTex.image = cv.glow; o.userData.glowTex.needsUpdate = true; o.userData.placeLights(cv.anchors.glows); } }); // yaw-only billboards
@@ -363,6 +375,7 @@ window.renderFrame = async (f) => {
     if (!need) return; const dc = o.position.distanceTo(camera.position), k = Math.max(1 - 0.3 / dc, 1 - need / dc);   // never more than 0.3 m: a bigger slide visibly changes who stands in front
     o.position.copy(camera.position.clone().add(o.position.clone().sub(camera.position).multiplyScalar(k))); o.scale.multiplyScalar(k); o.updateMatrixWorld();
     console.error(`REACH SLIDE card moved ${(dc * (1 - k)).toFixed(2)} m toward the lens so its reaching hand stays in front of the object`); });
+  motionGate(f);
   checkShot();
   const bobbed = []; scene.traverse(o => { if (o.userData.card && o.userData.bob) { o.position.y += o.userData.bob; bobbed.push(o); } });   // breathing bob (life), applied only for this render
   renderND(); composer.render();

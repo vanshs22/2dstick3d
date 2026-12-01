@@ -42,3 +42,26 @@ export const beat = (words, word, nth = 1) => { const k = word.toLowerCase(); le
 export const life = (t, seed = 1) => ({ bob: 0.008 * Math.sin(t * 2.6 + seed * 1.7), sway: 0.012 * Math.sin(t * 1.1 + seed), blink: ((t + seed * 0.37) % (1.3 + (seed * 0.61) % 2)) < 0.12 });
 // Pop an action in with anticipation -> overshoot -> settle: returns 0..~1.1..1 over `dur` seconds after t0.
 export const act = (t, t0, dur = 0.35) => t < t0 ? 0 : E.back((t - t0) / dur);
+
+// PERFORMANCE: a character's key poses on the timeline -> the spec patch for time t. How a human moves between poses:
+//  - anticipation: a small counter-move first (k dips below 0), then the move, an overshoot (k > 1) and a settle;
+//  - timing from the size of the change: small changes 0.25 s, big body changes (sit<->stand, reach) 0.5-0.7 s;
+//  - the eyes/head lead: the new gaze arrives ~0.1 s BEFORE the body starts;
+//  - an emotion change happens behind a blink (eyes shut across the middle of the change), never a pop;
+//  - between keys the pose is held but alive (life(): breathing, blinks).
+// track: [{ t, action, emotion, pose, gaze, dur, ease: 'pop'|'smooth' }] (t in s, sorted). Returns { action, blend, emotion, pose, blink }.
+export function perform(track, t) {
+  let i = 0; while (i + 1 < track.length && track[i + 1].t <= t) i++;
+  const cur = track[i], prev = track[i - 1], next = track[i + 1], out = { action: cur.action, emotion: cur.emotion, pose: Object.assign({}, cur.pose) };
+  const dur = cur.dur ?? 0.6;   // a human arm/torso change takes 0.5-0.7 s; faster only for a deliberate snap (mark spec.fast)
+  if (prev && t < cur.t + dur) {
+    const u = clamp((t - cur.t) / dur), v = clamp((u - 0.12) / 0.88);
+    const k = u < 0.12 ? -0.04 * Math.sin(u / 0.12 * Math.PI)                                   // anticipation: a small dip the other way
+      : E.ref(v) + (cur.ease === 'smooth' ? 0 : 0.05 * Math.sin(Math.PI * clamp((v - 0.55) / 0.45)));   // move (speed peak at 40 %), 5 % overshoot, settle
+    out.blend = { action: prev.action, pose: prev.pose, k };
+    if ((prev.emotion || '') !== (cur.emotion || '')) { if (u < 0.5) out.emotion = prev.emotion; if (u > 0.3 && u < 0.7) out.blink = true; } }
+  out.quiet = !!out.blend || (next && next.t - t < 0.35);   // no idle blink right before / during a change: two blinks in a row read as a twitch
+  const g = next && next.gaze && t >= next.t - 0.1 ? next.gaze : cur.gaze;   // head leads
+  if (g) out.pose.gaze = g;
+  return out;
+}
