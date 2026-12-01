@@ -65,7 +65,10 @@ A shot is finished only when all CHECK lines are silent and every LOOK item is a
 | face changing between shots | PREVENT: face asymmetry is seeded by the character's name | char.js |
 | summer clothes in snow or rain outdoors | CHECK | blocking.js |
 | impossible height | CHECK: height must be 0.5-1.3 | blocking.js |
-| hat/hair wrong from behind (front panel, face) | PREVENT: the back view hides the face and front details; the hat back is drawn with its crown only | char.js |
+| hat/hair wrong from behind (front panel, face) | PREVENT: the back view hides the face and front details; the cap shows its crown + strap opening, and hair covers the head down to the nape | char.js |
+| hands/props showing in the back view | PREVENT: in the back view every arm and object is drawn BEHIND the body (they are in front of the character); forward offsets go to 0; own-left grips mirror to the picture-left | char.js |
+| front-only clothing seen from behind (buttons, pocket, bib, apron panel, tie) | PREVENT: hidden in the back view; back details are drawn instead (collar band, centre seam/vent, overalls straps over the shirt, apron bow) | char.js |
+| thin, uniform ink | PREVENT: limbs 0.18 head radius; every outline (head, body, limbs) carries a second, offset stroke on the shadow side (away from the key light) | char.js SHADE |
 
 ## G. Staging in the shot
 | failure | guard | where |

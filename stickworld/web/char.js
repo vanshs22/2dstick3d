@@ -19,7 +19,7 @@ export function ik(S, T, a, b, bend) {
 }
 
 // ---------------- body proportions (scale with headR) ----------------
-function body(r) { return { r, rx: r * 1.08, ry: r * 0.97, limb: r * 0.13, torso: r * 2.3, tw: r * 1.9, thigh: r * 1.28, shin: r * 1.32, upper: r * 1.15, fore: r * 1.12 }; }
+function body(r) { return { r, rx: r * 1.08, ry: r * 0.97, limb: r * 0.18, torso: r * 2.3, tw: r * 1.9, thigh: r * 1.28, shin: r * 1.32, upper: r * 1.15, fore: r * 1.12 }; }
 
 // ---------------- actions: semantic verbs -> pose goals, props, gaze, emotion, fx ----------------
 // Hand targets are in canvas px relative to the feet centre (x right, y up from the ground; f = facing).
@@ -89,7 +89,11 @@ export const EMOTIONS = {
 
 // ---------------- painting helpers ----------------
 const ink = (g, w) => { g.lineWidth = w; g.strokeStyle = INK; g.lineJoin = 'round'; g.lineCap = 'round'; g.stroke(); };
-function noodle(g, A, E, B, w) { g.beginPath(); g.moveTo(A.x, A.y); g.quadraticCurveTo(2 * E.x - (A.x + B.x) / 2, 2 * E.y - (A.y + B.y) / 2, B.x, B.y); ink(g, w); }
+let SHADE = { x: 2.5, y: 2.5 };   // shadow-side offset for the heavy half of every ink line (set per character from its light side)
+function noodle(g, A, E, B, w) {
+  const path = () => { g.beginPath(); g.moveTo(A.x, A.y); g.quadraticCurveTo(2 * E.x - (A.x + B.x) / 2, 2 * E.y - (A.y + B.y) / 2, B.x, B.y); };
+  path(); ink(g, w); g.save(); g.translate(SHADE.x, SHADE.y); path(); ink(g, w * 0.85); g.restore();   // ink thicker on the shadow side
+}
 function dot(g, P, r, col = INK) { g.beginPath(); g.ellipse(P.x, P.y, r, r * 0.92, 0, 0, Math.PI * 2); g.fillStyle = col; g.fill(); }
 // hands: fist (round), open (mitten palm + thumb, oriented along the forearm), point (fist + index finger)
 function hand(g, P, dirV, kind, limb, side = 1) {
@@ -204,7 +208,12 @@ export const HAIR = {
     g.beginPath(); g.roundRect(x - rx * 1.04, y - ry * 0.32, rx * 2.08, ry * 0.2, 8); g.fillStyle = col; g.fill(); ink(g, 5);
     g.beginPath(); g.ellipse(x, y - ry * 1.12, rx * 0.2, ry * 0.18, 0, 0, Math.PI * 2); g.fillStyle = stripe; g.fill(); ink(g, 4); },
   cap: (col = '#c8302a', panel = '#f2efe8', hair = '#6a4028') => (g, x, y, rx, ry, f, back) => {
-    if (back) panel = col;   // seen from behind: crown only, no front panel
+    if (back) {   // seen from behind: crown, back strap opening with the snap band, hair at the nape; the brim is hidden by the head
+      g.save(); g.globalCompositeOperation = 'destination-over'; g.beginPath(); g.ellipse(x, y + ry * 0.05, rx * 0.95, ry * 0.55, 0, 0, Math.PI); g.fillStyle = hair; g.fill(); g.restore();
+      g.beginPath(); g.ellipse(x, y - ry * 0.34, rx * 1.03, ry * 0.86, 0, Math.PI, 0); g.closePath(); g.fillStyle = col; g.fill(); ink(g, rx * 0.07);
+      g.beginPath(); g.moveTo(x - rx * 0.3, y - ry * 0.36); g.quadraticCurveTo(x, y - ry * 0.78, x + rx * 0.3, y - ry * 0.36); g.closePath(); g.fillStyle = hair; g.fill(); ink(g, 4);
+      g.fillStyle = col; g.fillRect(x - rx * 0.3, y - ry * 0.42, rx * 0.6, ry * 0.08); g.strokeStyle = 'rgba(0,0,0,.25)'; g.lineWidth = 3; for (const k of [-0.6, 0.6]) { g.beginPath(); g.moveTo(x + k * rx, y - ry * 1.05); g.quadraticCurveTo(x + k * rx * 0.5, y - ry * 0.7, x + k * rx * 0.9, y - ry * 0.36); g.stroke(); }
+      g.beginPath(); g.ellipse(x, y - ry * 1.18, rx * 0.12, ry * 0.07, 0, 0, Math.PI * 2); g.fill(); ink(g, 3); return; }
     g.save(); g.globalCompositeOperation = 'destination-over'; g.beginPath(); g.ellipse(x - f * rx * 0.78, y - ry * 0.05, rx * 0.4, ry * 0.48, 0, 0, Math.PI * 2); g.fillStyle = hair; g.fill(); g.lineWidth = 9; g.strokeStyle = INK; g.stroke(); g.restore();  // hair tuft behind the head
     g.beginPath(); g.ellipse(x, y - ry * 0.34, rx * 1.03, ry * 0.86, 0, Math.PI, 0); g.closePath(); g.fillStyle = col; g.fill(); ink(g, rx * 0.07);
     g.save(); g.clip(); g.beginPath(); g.ellipse(x + f * rx * 0.25, y - ry * 0.62, rx * 0.62, ry * 0.78, 0, 0, Math.PI * 2); g.fillStyle = panel; g.fill(); ink(g, 4);
@@ -231,7 +240,8 @@ export function drawStick(spec = {}) {
   const c = document.createElement('canvas'); c.width = CW; c.height = CH; const g = c.getContext('2d');
   const s = Object.assign({ skin: '#f7e4d2', skinShade: '#e2aa90', headR: 116, face: 1, light: -1, action: 'stand', t: 0, outfit: {} }, spec);
   const o = Object.assign({ garment: 'shirt', color: '#c8402f', shade: 'rgba(55,10,55,.45)' }, s.outfit);
-  const B = body(s.headR), f = s.face;
+  const B = body(s.headR), f = s.face, f0 = s.face;
+  SHADE = { x: -(s.light || -1) * 3, y: 3 };   // light from the left -> heavier line on the right and bottom
   // view: front (default) | side (profile toward f) | back (camera behind: no face, own-left hand on the picture-left)
   const view = s.view || 'front', BACK = view === 'back', SIDE_V = view === 'side';
   if (SIDE_V) B.tw *= 0.68;
@@ -278,7 +288,7 @@ export function drawStick(spec = {}) {
     return { hip, up, sd, at, sh: [at(-B.tw * 0.36, B.torso - 58), at(B.tw * 0.36, B.torso - 58)] }; };
   // --- landmarks: named body points computed from the CURRENT skeleton (lean, crouch, head tilt), so a named target can't miss
   const headOf = (Fr) => { const hd = act.headDown ?? (act.ground ? 0.2 : 0); return add(add(Fr.at(0, B.torso), mul(Fr.up, B.ry * 0.6)), V(f * B.r * hd * 0.6, B.r * hd * 0.5)); };
-  const lm = (n, k, Fr) => { const sd = k ? 1 : -1, TW = B.tw, T = B.torso, H = headOf(Fr), rx = B.rx, ry = B.ry;
+  const lm = (n, k, Fr) => { const sd = k ? 1 : -1, TW = B.tw, T = B.torso, H = headOf(Fr), rx = B.rx, ry = B.ry, f = BACK ? 0 : f0;   // back view: forward = into the screen
     switch (n) {
       case 'side': return Fr.at(sd * TW * 0.62, T * 0.02);            case 'hang': return Fr.at(sd * TW * 0.66, -T * 0.08);
       case 'hip': return Fr.at(sd * TW * 0.5, T * 0.3);               case 'belly': return Fr.at(sd * TW * 0.1, T * 0.33);
@@ -315,7 +325,7 @@ export function drawStick(spec = {}) {
       else if (o.at === 'lap') P = add(Fr.hip, V(f * 90, -30));
       else if (o.at === 'table') P = V(400 + f * 170, GROUND - (o.height ?? 0.75) * PXM - 6);
       else if (o.at === 'ground') P = V(400 + f * 170, GROUND - 8);
-      else P = one(o) !== null ? Fr.at(side * 70, B.torso * 0.5) : Fr.at(f * 55, B.torso * 0.5);   // chest: one-hand items sit on the holding hand's side
+      else P = one(o) !== null ? Fr.at(side * 70, B.torso * 0.5) : Fr.at((BACK ? 0 : f) * 55, B.torso * 0.5);   // chest: one-hand items sit on the holding hand's side
       // auto-repair: hands need room. Slide the object down/forward until every grip is >= 62 % of arm length from its shoulder
       for (let it = 0; it < 20 && o.hands; it++) { let tight = false;
         for (const [h, gname] of Object.entries(o.hands)) { const I = ITEMS[o.item], gp = I.grips[gname] || I.grips.main, gx = gname === 'L' || gname === 'R' ? gp[0] : gp[0] * f;
@@ -327,7 +337,7 @@ export function drawStick(spec = {}) {
       const pt = ITEMS[tgt.item].points?.[o.tipTo.point] || [0, 0], T = add(tgt.P, rot(V(pt[0] * f, pt[1]), tgt.ang));
       o.ang = (I.angle || 0) * f; o.P = sub(T, rot(V(I.tip[0], I.tip[1]), o.ang)); o.tipAt = T; }
     for (const o of objs) for (const [h, gname] of Object.entries(o.hands || {})) { const I = ITEMS[o.item];
-      const gp = I.grips[gname] || I.grips.main; const gx = (o.item === 'pen' ? gp[0] : (gname === 'L' || gname === 'R' ? gp[0] : gp[0] * f));
+      const gp = I.grips[gname] || I.grips.main; const gx = (o.item === 'pen' ? gp[0] : (gname === 'L' || gname === 'R' ? (BACK ? -gp[0] : gp[0]) : gp[0] * f));   // back view: own-left grip is on the picture-left
       handT[HI(h)] = add(o.P, rot(V(gx, gp[1]), o.ang)); }
   }
   placeObjects(frame(lean, drop));
@@ -397,7 +407,8 @@ export function drawStick(spec = {}) {
   // draw order: a passive hand behind the body; any active hand (gesture, wave, point, holding, raised) in front of it
   const objHand = (k) => objs.some(o => Object.keys(o.hands || {}).some(h => HI(h) === k));
   const active = (k) => shape[k] !== 'fist' || hold[k] || objHand(k) || handT[k].y < F.sh[k].y - 30;
-  const behind = [0, 1].filter(k => k === back && !active(k)), inFront = [0, 1].filter(k => !behind.includes(k));
+  const behind = BACK ? [0, 1] : [0, 1].filter(k => k === back && !active(k)), inFront = [0, 1].filter(k => !behind.includes(k));   // back view: arms/props are in FRONT of the character = behind the card
+  if (BACK) for (const o of objs) { g.save(); g.translate(o.P.x, o.P.y); g.rotate(o.ang); ITEMS[o.item].draw(g, o); g.restore(); }   // behind the body when seen from the back
   for (const k of behind) { hands[k] = drawArm(k); if (hold[k]) { const P = PROPS[hold[k]]; P.draw(g, hands[k], f, s.holdOpts || {}); if (P.glow) glows.push(add(hands[k], V(P.glow[0], P.glow[1]))); } }
   // --- torso garment
   const groundY = GROUND - hip.y;
@@ -415,8 +426,8 @@ export function drawStick(spec = {}) {
     if (o.top) { g.fillStyle = o.top; g.fillRect(-w * 2, -T - 40, w * 4, T * 0.48); }
     if (!BACK && (G === 'suit' || G === 'coat')) { g.fillStyle = o.shirt || '#f2ede4'; g.beginPath(); g.moveTo(-w * 0.32, -T - 20); g.lineTo(0, -T * 0.35); g.lineTo(w * 0.32, -T - 20); g.fill(); if (o.tie !== false) { g.fillStyle = o.tie || '#a02020'; g.beginPath(); g.moveTo(-10, -T + 8); g.lineTo(10, -T + 8); g.lineTo(14, -T * 0.42); g.lineTo(0, -T * 0.34); g.lineTo(-14, -T * 0.42); g.closePath(); g.fill(); } g.beginPath(); g.moveTo(-w * 0.32, -T - 20); g.lineTo(0, -T * 0.35); g.lineTo(w * 0.32, -T - 20); ink(g, 4); }
     if (G === 'vest') { g.fillStyle = o.shirt || '#f2ede4'; g.fillRect(-w * 2, -T - 40, w * 4, T * 0.2); g.beginPath(); g.moveTo(-w * 0.4, -T - 20); g.lineTo(0, -T * 0.4); g.lineTo(w * 0.4, -T - 20); g.fill(); }
-    if (G === 'overalls') { g.fillStyle = o.shirt || '#e8c040'; g.fillRect(-w * 2, -T - 40, w * 4, T * 0.5); g.fillStyle = o.color; g.fillRect(-w * 0.5, -T * 0.62, w, T); for (const k of [-1, 1]) { g.fillRect(k * w * 0.4 - 8, -T - 30, 16, T * 0.4); } g.beginPath(); g.rect(-w * 0.5, -T * 0.62, w, T * 0.4); ink(g, 4); }
-    if (G === 'apron-dress' || o.apron) { g.fillStyle = o.apron || '#f0e6d2'; g.beginPath(); g.roundRect(-w * 0.58, -T * 0.5, w * 1.16, T * 0.6 + groundY, 30); g.fill(); ink(g, 4); }
+    if (!BACK && G === 'overalls') { g.fillStyle = o.shirt || '#e8c040'; g.fillRect(-w * 2, -T - 40, w * 4, T * 0.5); g.fillStyle = o.color; g.fillRect(-w * 0.5, -T * 0.62, w, T); for (const k of [-1, 1]) { g.fillRect(k * w * 0.4 - 8, -T - 30, 16, T * 0.4); } g.beginPath(); g.rect(-w * 0.5, -T * 0.62, w, T * 0.4); ink(g, 4); }
+    if (!BACK && (G === 'apron-dress' || o.apron)) { g.fillStyle = o.apron || '#f0e6d2'; g.beginPath(); g.roundRect(-w * 0.58, -T * 0.5, w * 1.16, T * 0.6 + groundY, 30); g.fill(); ink(g, 4); }
     if (G === 'robe' || o.sash) { g.fillStyle = o.sash || '#e0b040'; g.save(); g.rotate(-0.12); g.fillRect(-w * 1.5, -T * 0.32, w * 3, 26); g.restore(); }
     if (G === 'uniform' || o.belt) { g.fillStyle = o.belt || '#2a2020'; g.fillRect(-w * 1.5, -T * 0.16, w * 3, 22); g.fillStyle = '#d8b040'; g.fillRect(-14, -T * 0.16, 28, 22); }
     if (G === 'armor') { const gr = g.createLinearGradient(-w, 0, w, 0); gr.addColorStop(0, '#e0e4e8'); gr.addColorStop(1, '#6a7078'); g.fillStyle = gr; g.fillRect(-w * 2, -T - 40, w * 4, T + 80); g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = 4; for (let k = -T * 0.7; k < 0; k += T * 0.22) { g.beginPath(); g.moveTo(-w * 1.2, k); g.quadraticCurveTo(0, k + 18, w * 1.2, k); g.stroke(); } }
@@ -425,14 +436,19 @@ export function drawStick(spec = {}) {
     { light: s.light * f, shadow: o.shade, pattern: o.pattern, patCol: o.patCol, neck: true });
   inBody(() => {
     if (o.collar || G === 'turtleneck' || G === 'sweater') { g.fillStyle = o.collar || o.color; g.fillRect(-w * 2, -T - 40, w * 4, 72); g.strokeStyle = 'rgba(0,0,0,.25)'; g.lineWidth = 3; for (let k = -w; k < w; k += 10) { g.beginPath(); g.moveTo(k, -T - 30); g.lineTo(k, -T + 30); g.stroke(); } g.beginPath(); g.moveTo(-w, -T + 32); g.lineTo(w, -T + 32); ink(g, 3); }
-    if (G === 'shirt' && !o.collar) { g.fillStyle = o.shirtCollar || 'rgba(255,255,255,.0)'; g.beginPath(); g.moveTo(-34, -T + 4); g.lineTo(0, -T + 40); g.lineTo(34, -T + 4); ink(g, 4); }
+    if (BACK) { g.fillStyle = 'rgba(0,0,0,.22)'; g.beginPath(); g.ellipse(0, -T + 6, w * 0.45, 22, 0, 0, Math.PI); g.fill();   // back of the collar
+      if (['coat', 'suit', 'uniform', 'robe'].includes(G)) { g.beginPath(); g.moveTo(0, -T + 30); g.lineTo(0, 40); ink(g, 3); }      // centre back seam / vent
+      if (G === 'overalls') { g.fillStyle = o.shirt || '#e8c040'; g.fillRect(-w * 2, -T - 40, w * 4, T * 0.62); g.fillStyle = o.color; g.fillRect(-w * 0.55, -T * 0.42, w * 1.1, 30); g.strokeStyle = o.color; g.lineWidth = 16; for (const k of [-1, 1]) { g.beginPath(); g.moveTo(k * w * 0.45, -T); g.lineTo(-k * w * 0.2, -T * 0.4); g.stroke(); } }
+      if (o.apron || G === 'apron-dress') { g.fillStyle = o.apron || '#f0e6d2'; g.fillRect(-w * 1.2, -T * 0.42, w * 2.4, 14); for (const k of [-1, 1]) { g.beginPath(); g.ellipse(k * 22, -T * 0.4, 22, 12, k * 0.4, 0, Math.PI * 2); g.fill(); ink(g, 3); } } }
+    if (!BACK && G === 'shirt' && !o.collar) { g.fillStyle = o.shirtCollar || 'rgba(255,255,255,.0)'; g.beginPath(); g.moveTo(-34, -T + 4); g.lineTo(0, -T + 40); g.lineTo(34, -T + 4); ink(g, 4); }
   });
   if (!BACK && o.buttons) for (let i = 0; i < o.buttons; i++) { const P = at(f * 5, T - 70 - i * 40); dot(g, P, 7, '#f3e6cc'); ink(g, 2.5); }
   if (!BACK && o.pocket) { const P = at(-s.light * f * w * 0.42, 50); g.save(); g.translate(P.x, P.y); g.rotate(lean); g.beginPath(); g.roundRect(-22, -20, 44, 38, 6); g.fillStyle = o.pocket; g.fill(); ink(g, 4); g.restore(); }
   if (!BACK && o.badge) { const P = at(f * w * 0.4, T - 90); dot(g, P, 15, o.badge); ink(g, 3); }
   bodyPath(); ink(g, B.r * 0.095);
+  g.save(); g.translate(SHADE.x * 1.4, SHADE.y * 1.4); bodyPath(); ink(g, B.r * 0.08); g.restore();   // shadow-side weight
   g.save(); g.beginPath(); g.rect(0, hip.y - 40, CW, CH); g.clip(); bodyPath(); ink(g, B.r * 0.13); g.restore();   // heavier lower outline
-  for (const o of objs) { g.save(); g.translate(o.P.x, o.P.y); g.rotate(o.ang); if (!ITEMS[o.item].tool && f < 0) g.scale(1, 1); ITEMS[o.item].draw(g, o); g.restore(); }
+  if (!BACK) for (const o of objs) { g.save(); g.translate(o.P.x, o.P.y); g.rotate(o.ang); if (!ITEMS[o.item].tool && f < 0) g.scale(1, 1); ITEMS[o.item].draw(g, o); g.restore(); }
   // --- front arm + prop
   for (const k of inFront) { hands[k] = drawArm(k); if (hold[k]) { const P = PROPS[hold[k]]; P.draw(g, hands[k], f, s.holdOpts || {}); if (P.glow) glows.push(add(hands[k], V(P.glow[0], P.glow[1]))); } }
   // --- character-logic validator (geometry, verb-agnostic)
@@ -466,8 +482,9 @@ export function drawStick(spec = {}) {
   g.globalAlpha = 1; g.fillStyle = 'rgba(255,255,255,.5)'; g.beginPath(); g.ellipse(head.x + s.light * f * rx * 0.35, head.y - ry * 0.45, rx * 0.35, ry * 0.24, 0, 0, Math.PI * 2); g.fill();
   g.filter = 'none'; g.restore();
   headPath(); ink(g, B.r * 0.09);
+  g.save(); g.translate(SHADE.x * 1.4, SHADE.y * 1.2); headPath(); ink(g, B.r * 0.07); g.restore();   // shadow-side weight
   g.save(); headPath(); g.clip(); g.translate(0, 3); headPath(); g.restore(); g.save(); g.beginPath(); g.rect(0, head.y + ry * 0.2, CW, CH); g.clip(); headPath(); ink(g, B.r * 0.13); g.restore(); // heavier lower outline
-  if (BACK) { g.save(); headPath(); g.clip(); g.fillStyle = s.hairColor || '#4a3020'; g.fillRect(head.x - rx * 1.2, head.y - ry * 1.2, rx * 2.4, ry * (s.bald ? 0 : 1.45)); g.restore(); headPath(); ink(g, B.r * 0.09); }
+  if (BACK) { g.save(); headPath(); g.clip(); g.fillStyle = s.hairColor || '#4a3020'; g.fillRect(head.x - rx * 1.2, head.y - ry * 1.2, rx * 2.4, ry * (s.bald ? 0 : 1.85)); g.restore(); headPath(); ink(g, B.r * 0.09); }
   if (s.hair) s.hair(g, head.x, head.y, rx, ry, BACK ? -f : f, BACK);
   if (!BACK) {
   // --- face: features shift toward the facing side and toward the gaze
