@@ -114,3 +114,9 @@ Rules for the director (write them into the storyboard):
 - QC (director pass): contact sheet at 2 fps; every shot readable from its thumbnail; framing varies (wide/medium/
   close); at least one push-in or pull-out; something alive in every shot; a still at each action beat matches its
   storyboard row (actor where the blocking says, doing what the row says, the cause visible).
+
+## 8. Camera moves: read `refs/GRAMMAR_DECODED.md` (round 10)
+Moves, not shots: one move every ~2 s, two classes (BURST x2.5 in 0.3 s about once per 11 s mostly in the hook; DRIFT x1.43 push /
+x0.70 pull over ~1.4 s everything else), holds creep ~0.25 s. Use `camMoves(start, moves, t)` and `lintMoves()`; `CAMERA ISSUE`
+means the move list breaks the measured limits. Correction: moves do NOT land on a word's centre (not provable); they finish by the
+first stressed word of the line that explains them. Animatic mode: `FAST=1 node render.mjs <scene> <range>` (360x640, no AO/DOF/bloom/blur).

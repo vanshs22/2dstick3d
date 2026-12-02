@@ -68,3 +68,34 @@ export function perform(track, t) {
   if (g) out.pose.gaze = g;
   return out;
 }
+
+// CAMERA MOVES (decoded from the reference, refs/GRAMMAR_DECODED.md): the camera HOLDS with a slow creep, then makes a
+// short move that ENDS at `at`. Two kinds only:
+//   drift: 1.0-1.6 s (pan up to 2.2 s), push to x1.2-1.45 or pull to x0.7-0.85, E.ref (speed peak at 40 %)
+//   burst: 0.3-0.5 s, push to x2-3 or pull to x0.4-0.6, E.out, with motion blur; ~1 per 11 s, mostly in the first 16 % (the hook)
+// start = { pos, look, fov }; moves = [{ at, dur, to: { pos, look, fov }, burst, why }] sorted by `at`. Moves never overlap and
+// never run for the whole gap between two landings (that is the drifting that made zooms feel random).
+const sizeOf = (c) => Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]) * Math.tan(c.fov * Math.PI / 360);   // apparent size of the subject is 1 / this
+export function camMoves(start, moves, t, { creep = 0.012 } = {}) {
+  let from = start, t0 = -1e9, cur = start;
+  for (const m of moves) { const s0 = m.at - m.dur; if (t >= m.at) { from = m.to; t0 = m.at; cur = m.to; continue; }
+    if (t >= s0) { const u = (t - s0) / m.dur, e = (m.burst ? E.out : E.ref)(u);
+      const pts = [from.pos, ...(m.via || []), m.to.pos], n = pts.length - 1, x = e * n, k = Math.min(n - 1, Math.floor(x));
+      return { pos: catmull(pts[Math.max(0, k - 1)], pts[k], pts[k + 1], pts[Math.min(n, k + 2)], x - k), look: lerp3(from.look, m.to.look, e), fov: lerp(from.fov, m.to.fov, e), roll: lerp(from.roll || 0, m.to.roll || 0, e), moving: true }; }
+    break; }
+  const hold = Math.max(0, t - Math.max(t0, 0));   // creep: ~1.2 %/s of fov and a 4 mm/s drift, never perfectly still
+  return { pos: cur.pos.map((v, k) => v + 0.004 * Math.sin(t * (0.7 + k * 0.23) + k)), look: cur.look, fov: cur.fov * (1 - creep * Math.min(hold, 4)), roll: cur.roll || 0, moving: false };
+}
+// Lint a move list. Returns issue strings (empty = fine). Limits are the reference's measured sizes.
+export function lintMoves(start, moves, total) {
+  const bad = []; let prev = start, prevAt = 0, bursts = 0;
+  moves.forEach((m, i) => { const sc = sizeOf(prev) / sizeOf(m.to), s0 = m.at - m.dur;
+    if (s0 < prevAt - 1e-6) bad.push(`move ${i} (lands ${m.at.toFixed(2)} s) overlaps the previous move: moves need their own time, with a hold between`);
+    if (m.burst) { bursts++; if (m.dur > 0.55) bad.push(`move ${i}: a burst lasts 0.3-0.5 s, not ${m.dur}`); if (sc > 3.8 || sc < 0.2) bad.push(`move ${i}: burst scale x${sc.toFixed(2)} is outside the reference's x0.25-3.7`); }
+    else { if (m.dur < 0.6 || m.dur > 2.4) bad.push(`move ${i}: a drift lasts 0.6-2.4 s, not ${m.dur}`); if (sc > 1.6 || sc < 0.55) bad.push(`move ${i} (${m.why || ''}): drift scale x${sc.toFixed(2)} is outside x0.55-1.6 (median push x1.43, pull x0.70): make it a burst on purpose or shrink it`); }
+    if (Math.abs((m.to.roll || 0) - (prev.roll || 0)) > 5 && !m.drama) bad.push(`move ${i}: roll ${(m.to.roll || 0)} deg without drama:true (reference median 1.9 deg)`);
+    prev = m.to; prevAt = m.at; });
+  if (total && bursts > Math.ceil(total / 8)) bad.push(`${bursts} bursts in ${total} s: the reference uses about one per 11 s`);
+  const gaps = moves.map((m, i) => (m.at - m.dur) - (i ? moves[i - 1].at : 0)); if (gaps.some(g => g > 4.5)) bad.push('a hold longer than 4.5 s with no move: the reference moves every ~2.5 s');
+  return bad;
+}

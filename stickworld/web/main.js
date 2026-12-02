@@ -8,7 +8,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { drawStick, HAIR } from './char.js';
-import { life as lifeAt, camAt, applyCam } from './motion.js';
+import { life as lifeAt, camAt, applyCam, camMoves, lintMoves } from './motion.js';
 let MUST_SEE = [];   // module-level state lives at the TOP: scenes run during import, before later declarations exist
 
 const P = new URLSearchParams(location.search);
@@ -135,6 +135,7 @@ composer.addPass(new OutputPass());       // tone map + sRGB, then lens + grade 
 const blurPass = new ShaderPass({ uniforms: { tDiffuse: { value: null }, vel: { value: new THREE.Vector2() } }, vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
   fragmentShader: 'uniform sampler2D tDiffuse; uniform vec2 vel; varying vec2 vUv; void main(){ if (length(vel) < 0.004) { gl_FragColor = texture2D(tDiffuse, vUv); return; } vec4 c = vec4(0.); for (int i = 0; i < 11; i++) { c += texture2D(tDiffuse, vUv + vel * (float(i) / 10. - 0.5)); } gl_FragColor = c / 11.; }' });
 composer.addPass(dofPass); composer.addPass(blurPass); composer.addPass(gradePass);
+if (P.get('fast')) { gtao.enabled = false; bloom.enabled = false; dofPass.enabled = false; blurPass.enabled = false; }   // ANIMATIC mode: timing and framing only, ~5-10x faster
 let prevVP = null, prevFrame = -9;
 function cameraBlur(f) { camera.updateMatrixWorld(); const dir = new THREE.Vector3(); camera.getWorldDirection(dir);
   const P = camera.position.clone().add(dir.multiplyScalar(Math.max(0.5, dofPass.uniforms.focus.value || 3))), VP = new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
@@ -186,7 +187,7 @@ function placeCast(res) {
   for (const m of res.issues) console.error('BLOCKING', m);
   return out;
 }
-const ctx = { THREE, scene, camera, renderer, card, stage, autoCamera, seat, placeCast, life, camAt, applyCam, fps: 30, mustSee: (l = []) => { MUST_SEE = l; }, autoLook, ink: inkPass.uniforms, dof: dofPass.uniforms, bloom, grade: gradePass.uniforms, caption };
+const ctx = { THREE, scene, camera, renderer, card, stage, autoCamera, seat, placeCast, life, camAt, camMoves, lintMoves, applyCam, fps: 30, mustSee: (l = []) => { MUST_SEE = l; }, autoLook, ink: inkPass.uniforms, dof: dofPass.uniforms, bloom, grade: gradePass.uniforms, caption };
 // soft studio environment light on every material unless the scene sets its own (shapes surfaces, gives edges a sheen)
 scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.35;
 const mod = await import(`../scenes/${P.get('scene')}.js`);
