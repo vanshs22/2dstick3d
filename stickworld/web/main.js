@@ -335,7 +335,7 @@ function autoLook({ lum = 111, sat = 123 } = {}) { let m = measure(); const m0 =
 // MOTION GATE: compare every character's joints with the previous frame (canvas px, 1000 = card height ~2.1 m).
 // POP = a joint jumps > 55 px in one frame (> ~3.5 m/s: no human hand moves like that outside a whip/fall: mark spec.fast);
 // SLIDE = a planted foot moves while the body is not walking; FROZEN = nothing moved for 1.5 s (refs: something moves in ~90 %).
-function motionGate(f) { scene.traverse(o => { const cv = o.userData.cv; if (!o.userData.card || !cv || !cv.anchors) return; const A = cv.anchors, sp = o.userData.spec, name = sp.seed || sp.action;
+function motionGate(f) { if (blurPass.uniforms.vel.value.length() > 0.012) { scene.traverse(o => { if (o.userData.card) o.userData.prevJ = null; }); return; }   /* fast camera move: motion blur hides a view switch, do not flag it */ scene.traverse(o => { const cv = o.userData.cv; if (!o.userData.card || !cv || !cv.anchors) return; const A = cv.anchors, sp = o.userData.spec, name = sp.seed || sp.action;
   const J = { 'R hand': A.hands?.[0], 'L hand': A.hands?.[1], head: A.head, hip: A.hip, 'foot 0': A.feet?.[0], 'foot 1': A.feet?.[1] }, P = o.userData.prevJ;
   if (o.userData.xf && o.userData.xf.n === 1) { console.error(`MOTION view change ${name} -> ${cv.anchors.view}: crossfaded over 5 frames (frame ${f})`); o.userData.prevJ = null; }
   if (P && o.userData.prevF === f - 1 && o.userData.prevJ) { let moved = 0;
@@ -378,7 +378,7 @@ window.renderFrame = async (f) => {
     const key = view + face + JSON.stringify(extra) + JSON.stringify([sp.blink, sp.emotion, sp.action, sp.hands, sp.blend && [sp.blend.action, Math.round(sp.blend.k * 50)], sp.pose]);
     if (key !== o.userData.vkey) { o.userData.vkey = key; const cv = drawStick(Object.assign({}, sp, { view, face }, extra));
       if (cv.issues.length) console.error('CARD ISSUES', sp.action, view, cv.issues.join(', '));
-      if (o.userData.cv && o.userData.lastView && (o.userData.lastView !== view || o.userData.lastFace !== face)) o.userData.xf = { old: o.userData.cv, n: 0 };   // view or facing changes: crossfade over 5 frames
+      if (o.userData.cv && o.userData.lastView && (o.userData.lastView !== view || o.userData.lastFace !== face) && blurPass.uniforms.vel.value.length() < 0.012) o.userData.xf = { old: o.userData.cv, n: 0 };   /* crossfade only when the camera is slow; during a fast move the motion blur hides a hard switch (the 4.1 s double image) */   // view or facing changes: crossfade over 5 frames
       o.userData.lastView = view; o.userData.lastFace = face;
       o.userData.cv = cv; o.material.map.image = cv; o.material.map.needsUpdate = true; o.userData.glowTex.image = cv.glow; o.userData.glowTex.needsUpdate = true; o.userData.placeLights(cv.anchors.glows); } }); // yaw-only billboards
   // a card is flat: a hand reaching INTO a counter/stove/table goes behind that object's front face and vanishes.

@@ -84,8 +84,10 @@ function outdoors(ctx, A) {
     const c = document.createElement('canvas'); c.width = 512; c.height = 64; const g = c.getContext('2d'); g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 6;
     for (let k = 0; k < 3; k++) { g.beginPath(); for (let x = 0; x <= 512; x += 8) g.lineTo(x, 14 + k * 16 + Math.sin(x * 0.04 + k * 2) * 5); g.stroke(); }
     const ft = new THREE.CanvasTexture(c); ft.wrapS = THREE.RepeatWrapping; ft.repeat.set(20, 1);
+    if (A.noShore) { /* quay: a hard stone/ice edge, not a sandy beach */ } else {
     const foam = new THREE.Mesh(new THREE.PlaneGeometry(600, 1.2), new THREE.MeshBasicMaterial({ map: ft, transparent: true, opacity: 0.5, depthWrite: false, color: '#d8d0c0' })); foam.rotation.x = -Math.PI / 2; foam.position.set(0, 0.07, A.sea.z + 0.4); foam.userData.noInk = true; scene.add(foam);
     const wet = new THREE.Mesh(new THREE.PlaneGeometry(600, 3), new THREE.MeshStandardMaterial({ color: '#b8a070', roughness: 0.3, transparent: true, opacity: 0.6 })); wet.rotation.x = -Math.PI / 2; wet.position.set(0, 0.06, A.sea.z - 1.2); wet.userData.noInk = true; scene.add(wet);
+    }
   }
   if (G.kind === 'grass') grassField(THREE, scene, 60000, -14, 14, -6, 40, 0.3);
   return T;

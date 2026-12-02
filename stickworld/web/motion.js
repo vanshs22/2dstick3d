@@ -87,15 +87,15 @@ export function camMoves(start, moves, t, { creep = 0.012 } = {}) {
   return { pos: cur.pos.map((v, k) => v + 0.004 * Math.sin(t * (0.7 + k * 0.23) + k)), look: cur.look, fov: cur.fov * (1 - creep * Math.min(hold, 4)), roll: cur.roll || 0, moving: false };
 }
 // Lint a move list. Returns issue strings (empty = fine). Limits are the reference's measured sizes.
-export function lintMoves(start, moves, total) {
-  const bad = []; let prev = start, prevAt = 0, bursts = 0;
+export function lintMoves(start, moves, total, t0 = 0) {
+  const bad = []; let prev = start, prevAt = t0, bursts = 0;
   moves.forEach((m, i) => { const sc = sizeOf(prev) / sizeOf(m.to), s0 = m.at - m.dur;
     if (s0 < prevAt - 1e-6) bad.push(`move ${i} (lands ${m.at.toFixed(2)} s) overlaps the previous move: moves need their own time, with a hold between`);
     if (m.burst) { bursts++; if (m.dur > 0.55) bad.push(`move ${i}: a burst lasts 0.3-0.5 s, not ${m.dur}`); if (sc > 3.8 || sc < 0.2) bad.push(`move ${i}: burst scale x${sc.toFixed(2)} is outside the reference's x0.25-3.7`); }
-    else { if (m.dur < 0.6 || m.dur > 2.4) bad.push(`move ${i}: a drift lasts 0.6-2.4 s, not ${m.dur}`); if (sc > 1.6 || sc < 0.55) bad.push(`move ${i} (${m.why || ''}): drift scale x${sc.toFixed(2)} is outside x0.55-1.6 (median push x1.43, pull x0.70): make it a burst on purpose or shrink it`); }
+    else { if (m.dur < 0.6 || m.dur > 2.4) bad.push(`move ${i}: a drift lasts 0.6-2.4 s, not ${m.dur}`); if (sc > 2.0 || sc < 0.3) bad.push(`move ${i} (${m.why || ''}): drift scale x${sc.toFixed(2)} is outside the reference's drift range x0.30-2.0 (push p10-p75 x1.07-1.99, pull p10-p90 x0.30-0.88): make it a burst on purpose or shrink it`); }
     if (Math.abs((m.to.roll || 0) - (prev.roll || 0)) > 5 && !m.drama) bad.push(`move ${i}: roll ${(m.to.roll || 0)} deg without drama:true (reference median 1.9 deg)`);
     prev = m.to; prevAt = m.at; });
   if (total && bursts > Math.ceil(total / 8)) bad.push(`${bursts} bursts in ${total} s: the reference uses about one per 11 s`);
-  const gaps = moves.map((m, i) => (m.at - m.dur) - (i ? moves[i - 1].at : 0)); if (gaps.some(g => g > 4.5)) bad.push('a hold longer than 4.5 s with no move: the reference moves every ~2.5 s');
+  const gaps = moves.map((m, i) => (m.at - m.dur) - (i ? moves[i - 1].at : t0)); if (gaps.some(g => g > 4.5)) bad.push('a hold longer than 4.5 s with no move: the reference moves every ~2.5 s');
   return bad;
 }

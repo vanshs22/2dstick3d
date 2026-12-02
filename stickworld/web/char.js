@@ -260,6 +260,10 @@ export const HAIR = {
   kid: (col = '#5a3820') => capStyle({ col, line: 0.6, part: 0.3, drop: 0.0, sprouts: 3 }),       // small kid: short with a few strands up
   bun: (col = '#5a3a2a') => capStyle({ col, line: 0.64, part: 0, drop: 0.3, knot: true }),       // woman: centre part, smoothed to the ears, knot on top
   long: (col = '#c89040') => capStyle({ col, line: 0.62, part: 0, drop: 0.38, long: 1.7 }),     // long hair to the shoulders, behind the head
+  turban: (col = '#f0e8d8', fold = 'rgba(0,0,0,.2)') => (g, x, y, rx, ry, f, back) => {   // wrapped cloth: a tall dome, three diagonal folds, a tail at the back
+    g.beginPath(); g.ellipse(x, y - ry * 0.3, rx * 1.1, ry * 1.0, 0, Math.PI, 0); g.lineTo(x + rx * 1.06, y - ry * 0.22); g.quadraticCurveTo(x, y - ry * 0.5, x - rx * 1.06, y - ry * 0.22); g.closePath(); g.fillStyle = col; g.fill();
+    g.save(); g.clip(); g.strokeStyle = fold; g.lineWidth = 4; for (const k of [-0.5, 0, 0.5]) { g.beginPath(); g.moveTo(x - rx * 1.1, y - ry * (0.35 + k * 0.5)); g.quadraticCurveTo(x, y - ry * (0.95 + k * 0.5), x + rx * 1.1, y - ry * (0.2 + k * 0.5)); g.stroke(); } g.restore();
+    g.beginPath(); g.ellipse(x, y - ry * 0.3, rx * 1.1, ry * 1.0, 0, Math.PI, 0); g.quadraticCurveTo(x, y - ry * 0.5, x - rx * 1.1, y - ry * 0.3); ink(g, rx * 0.065); },
   beanie: (col = '#4a8a5a', stripe = '#e0c060') => (g, x, y, rx, ry) => { g.beginPath(); g.ellipse(x, y - ry * 0.22, rx * 1.01, ry * 0.92, 0, Math.PI, 0); g.closePath(); g.fillStyle = col; g.fill(); ink(g, rx * 0.07);
     g.save(); g.clip(); g.strokeStyle = 'rgba(0,0,0,.18)'; g.lineWidth = 3; for (let k = -rx; k < rx; k += 12) { g.beginPath(); g.moveTo(x + k, y - ry * 1.2); g.lineTo(x + k, y); g.stroke(); }
     g.strokeStyle = stripe; g.lineWidth = ry * 0.11; for (const k of [0.38, 0.66]) { g.beginPath(); g.moveTo(x - rx, y - ry * (0.2 + k * 0.7)); g.lineTo(x + rx, y - ry * (0.2 + k * 0.7)); g.stroke(); } g.restore();
@@ -444,7 +448,7 @@ export function drawStick(spec = {}) {
   const headDown = act.headDown ?? (act.ground ? 0.2 : 0);
   const head = add(add(neck, mul(up, B.ry * 0.6)), V(f * B.r * headDown * 0.6 + (BACK || SIDE_V ? 0 : f) * B.rx * 0.1, B.r * headDown * 0.5));   // 3/4: head leads toward the facing side
   // --- legs (behind the torso). Knees bend toward the facing side; kneeling puts the back knee on the ground.
-  const long = LONG[o.garment], knee = KNEE[o.garment] || 0;
+  const long = LONG[o.garment] && o.hem !== 'knee', knee = o.hem === 'knee' ? 0.6 : (KNEE[o.garment] || 0);   // outfit.hem: 'knee' shows the stick legs (the refs have both: floor-length dresses and knee-length coats)
   const legCol = o.pants;
   for (let k = 0; k < 2; k++) {
     const H = at((k ? 1 : -1) * B.tw * 0.17 * (f > 0 ? 1 : -1), 16);

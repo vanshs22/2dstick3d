@@ -245,3 +245,4 @@ export function teaTowel(THREE, { color = '#d84a4a' } = {}) { const g = new THRE
   g.add(mesh(THREE, geo, new THREE.MeshStandardMaterial({ map: t, roughness: 0.95, side: 2 }), [0, -0.21, 0.03])); return g; }
 
 export * from './kitchenware.js';   // utensils, pans, crock, knife block, prep board
+export * from './tudor_props.js';   // ice, sawdust, pier, dock dressing

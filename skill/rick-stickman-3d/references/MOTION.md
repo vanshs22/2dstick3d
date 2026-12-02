@@ -120,3 +120,19 @@ Moves, not shots: one move every ~2 s, two classes (BURST x2.5 in 0.3 s about on
 x0.70 pull over ~1.4 s everything else), holds creep ~0.25 s. Use `camMoves(start, moves, t)` and `lintMoves()`; `CAMERA ISSUE`
 means the move list breaks the measured limits. Correction: moves do NOT land on a word's centre (not provable); they finish by the
 first stressed word of the line that explains them. Animatic mode: `FAST=1 node render.mjs <scene> <range>` (360x640, no AO/DOF/bloom/blur).
+
+## 9. First story film measured against the reference (films/tudor, round 10) - what matched, what did not
+Animatic (FAST, 24.5 s, voice 3.3 words/s) vs the three decoded references:
+| measure | ours | reference | verdict |
+|---|---|---|---|
+| camera moves | 13 = one per 1.9 s | one per 1.9-2.6 s | match |
+| median move length | 1.20 s | 0.8-1.7 s | match |
+| velocity peak position | 0.33 | 0.36-0.45 | slightly early |
+| bursts | 3 (peak >= 400 %/s) | ~1 per 11 s (2.2 per 24 s) | match |
+| push / pull / pan share | 46 / 23 / 23 + tilt | 45 / 24 / 25 / 6 | match |
+| hold between moves (< 10 %/s) | median 0.77 s | 0.23 s | ours stays still longer: add a creep drift |
+| shot length | median 3.6 s, max 9.1 s | 2.6-4.2 s | one shot too long (Calcutta 9 s): cut or dissolve inside it |
+| brightness / saturation (full-quality stills) | Calcutta 107-116 / 119-134, hold 111-112 / 119-127, wharf 123-135 / 110-115 | 111 / 123 | interiors + Calcutta match; the sunset wharf is +10-20 % bright, -8 % saturated |
+Lessons: a winter scene is the hardest palette (white snow, grey light): use the SUNSET preset, a darker blue ground and a
+saturated sky; remove beach foam on a quay (`noShore`); stage people in DEPTH so a portrait frame holds two groups; compute
+size ratios with `lintMoves` before shooting (it printed every illogical zoom of this film before a frame was rendered).

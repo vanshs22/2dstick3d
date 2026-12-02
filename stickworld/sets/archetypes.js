@@ -35,4 +35,27 @@ export const ARCHETYPES = {
       { id: 'coast_rocks_03', at: [6.5, 12] }, { id: 'sand_rocks_small_01', at: [-2.5, 5] }, { id: 'lambis_shell', at: [0.6, 1.6] },
       { id: 'lifebuoy', at: [-3.4, 3.2], rot: 0.4 }, { id: 'wooden_bucket_01', at: [1.4, 2.3] }, { id: 'ship_pinnace', at: [-30, 150], rot: 0.6, y: -1, height: 30 },   // a tall ship far out at sea, true size
     ] },
+  // Boston wharf in winter: snow-covered quay, a pier into dark water, a tall ship alongside, stacked ice, barrels and crates, brick warehouses behind.
+  wharf: { kind: 'exterior', noShore: true, ground: { kind: 'plaster', base: '#8296b4' }, sea: { z: 6, color: '#2a4a62' }, flat: [0, 3, 30],
+    items: [
+      { prop: 'pier', at: [0, 10.1], opts: { len: 10.2, wid: 3.2 } }, { id: 'ship_pinnace', at: [-5.5, 12], rot: Math.PI / 2, y: -0.5, height: 11 },
+      { prop: 'iceStack', at: [1.0, 8.2], opts: { cols: 2, rows: 2, layers: 3 }, y: 0.41 }, { prop: 'iceStack', at: [-1.0, 10.2], opts: { cols: 2, rows: 1, layers: 2 }, y: 0.41 },
+      { prop: 'barrel', at: [-1.1, 7.0], y: 0.41 }, { prop: 'crate', at: [1.1, 11.0], y: 0.41 }, { prop: 'lampPost', at: [-2.6, 4.5] },
+      { prop: 'building', at: [-8, -9], opts: { w: 7, h: 7.5, d: 5, color: '#b0503a' } }, { prop: 'building', at: [5, -10], opts: { w: 8, h: 6.5, d: 5, color: '#8a5a48' } },
+      { prop: 'barrel', at: [-3.2, 2.0] }, { prop: 'crate', at: [3.4, 1.4] }, { prop: 'barrel', at: [3.8, 2.6] },
+    ] },
+  // inside the ship's hold: dark planks, ice blocks bedded in sawdust, a hanging lantern, barrels and ribs.
+  shiphold: { kind: 'interior', light: 'lantern', room: { w: 5.0, d: 4.4, h: 2.5, floor: { kind: 'planks', base: '#6a4a2a' }, wall: { kind: 'planks', base: '#8a5a32' } },
+    items: [
+      { prop: 'sawdustPile', at: [-1.2, 3.2], opts: { r: 1.0, h: 0.55 } }, { prop: 'iceStack', against: 'back', at: [0.4], opts: { cols: 3, rows: 1, layers: 4 } }, { prop: 'iceStack', against: 'right', at: [2.4], opts: { cols: 1, rows: 3, layers: 3 } },
+      { prop: 'barrel', against: 'left', at: [1.4] }, { prop: 'barrel', against: 'left', at: [2.3] }, { prop: 'crate', at: [-1.9, 1.4] },
+    ] },
+  // Calcutta dock in blazing sun: planks, palms, a ship alongside, crates and sacks, parasols.
+  calcutta: { kind: 'exterior', ground: { kind: 'sand', base: '#c49a58' }, sea: { z: 7, color: '#2f8aa8' }, flat: [0, 3, 30],
+    items: [
+      { prop: 'pier', at: [0, 9.6], opts: { len: 10.2, wid: 4 } }, { id: 'ship_pinnace', at: [-6, 12], rot: Math.PI / 2, y: -0.5, height: 11 },
+      { id: 'island_tree_01', at: [-7, 3.5] }, { id: 'island_tree_02', at: [7, 5], rot: 1, height: 6.5 }, { id: 'island_tree_01', at: [9, 1.5], rot: 2.2 },
+      { prop: 'crate', at: [2.3, 8.0], y: 0.41 }, { prop: 'sack', at: [2.9, 7.2], y: 0.41 }, { prop: 'sack', at: [-1.9, 7.6], y: 0.41, opts: { color: '#c89050' } }, { prop: 'barrel', at: [-1.7, 9.0], y: 0.41 },
+      { prop: 'parasol', at: [-2.4, 4.4] }, { prop: 'building', at: [-8, -9], opts: { w: 7, h: 6.5, d: 5, color: '#e8c070' } }, { prop: 'building', at: [5, -10], opts: { w: 8, h: 7, d: 5, color: '#c8704a' } },
+    ] },
 };

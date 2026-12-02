@@ -20,12 +20,12 @@ run = lambda *a: subprocess.run(a, check=True, capture_output=True, text=True)
 
 # ---------- picture: each take -> clip, then chained xfades over the overlaps
 clips = []
-for k in F['takes']:
+for ti, k in enumerate(F['takes']):   # one clip per TAKE (a scene module can appear in several takes)
     missing = [f for f in range(k['from'], k['to'] + 1) if not os.path.exists(f"{OUT}/{k['scene']}_{f:04d}.png")]
     if missing: sys.exit(f"FAIL take {k['scene']}: {len(missing)} frames missing (first {missing[0]}); render with RESUME=1")
-    lst = f"{OUT}/{k['scene']}.txt"
+    lst = f"{OUT}/take{ti}_{k['scene']}.txt"
     with open(lst, 'w') as fh: fh.writelines(f"file '{OUT}/{k['scene']}_{f:04d}.png'\nduration {1 / FPS}\n" for f in range(k['from'], k['to'] + 1))
-    clip = f"{OUT}/{k['scene']}.mp4"
+    clip = f"{OUT}/take{ti}_{k['scene']}.mp4"
     run('ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-r', str(FPS), '-vf', 'scale=1080:1920:flags=lanczos,format=yuv420p', '-c:v', 'libx264', '-crf', '14', '-preset', 'medium', clip)
     clips.append(clip)
 args, fc, prev = [], [], '0:v'
@@ -45,7 +45,7 @@ def load(p):
     return np.frombuffer(pcm, np.float32).copy()
 voice = np.zeros(int(DUR * SR), np.float32); v = load(f"{D}/{F['voice']}"); o = int(F['offset'] * SR); voice[o:o + len(v)] = v[:len(voice) - o]
 words = [(w.lower().strip('.,!?'), s + F['offset'], e + F['offset']) for w, s, e in json.load(open(f"{D}/{os.path.splitext(F['voice'])[0]}.words.json"))]
-at = lambda word: next(s for w, s, e in words if w == word)
+at = lambda word: word if isinstance(word, (int, float)) else next(s for w, s, e in words if w == word)   # a word, or seconds
 t = np.arange(len(voice)) / SR; rng = np.random.default_rng(7)
 def put(buf, i, seg):   # add seg into buf at sample i, clipped to the buffer
     if 0 <= i < len(buf): n = min(len(seg), len(buf) - i); buf[i:i + n] += seg[:n]
@@ -58,7 +58,7 @@ def tone(f, dur, kind='pluck'):
 m = np.zeros_like(voice); bpm = 100; beat = 60 / bpm
 prog = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]] if F['music'].get('key') == 'minor' else [[48, 52, 55], [55, 59, 62], [57, 60, 64], [53, 57, 60]]
 hz = lambda n: 440 * 2 ** ((n - 69) / 12)
-stop = at(F['music']['stop_at_word']) - 0.12 if F['music'].get('stop_at_word') else DUR
+stop = at(F['music'].get('stop_at') or F['music']['stop_at_word']) - 0.12 if (F['music'].get('stop_at') or F['music'].get('stop_at_word')) else DUR
 for bar in range(int(DUR / (4 * beat)) + 1):
     ch = prog[bar % 4]; b0 = bar * 4 * beat
     seg = tone(hz(ch[0] - 12), 4 * beat, 'pad') * 0.5; put(m, int(b0 * SR), seg)
@@ -71,10 +71,10 @@ for k in F['takes'][1:]:   # every transition gets a soft whoosh that peaks on t
     put(fx, int((k['from'] / FPS - 0.25) * SR), 0.35 * x)
 for c in F.get('sfx', []):
     if c['kind'] == 'whoosh':   # band-passed noise swell, ends on the word (camera move lands on it)
-        e0 = at(c['word']); n = int(0.45 * SR); x = rng.standard_normal(n); x = np.convolve(x, np.ones(24) / 24, 'same') - np.convolve(x, np.ones(240) / 240, 'same')
+        e0 = at(c.get('at', c.get('word'))); n = int(0.45 * SR); x = rng.standard_normal(n); x = np.convolve(x, np.ones(24) / 24, 'same') - np.convolve(x, np.ones(240) / 240, 'same')
         x *= np.sin(np.linspace(0, np.pi, n)) ** 2; put(fx, int((e0 - c.get('lead', 0.35)) * SR), 0.5 * x)
     if c['kind'] == 'hit':      # low boom + tick: the payoff sting
-        i = int(at(c['word']) * SR); n = int(1.2 * SR); x = np.arange(n) / SR
+        i = int(at(c.get('at', c.get('word'))) * SR); n = int(1.2 * SR); x = np.arange(n) / SR
         s = np.sin(2 * np.pi * (55 + 40 * np.exp(-x * 12)) * x) * np.exp(-x * 3) + 0.3 * rng.standard_normal(n) * np.exp(-x * 60); put(fx, i, s)
     if c['kind'] == 'waves':    # slow surf: filtered noise with a 6 s swell
         i = int(c['from'] * SR); n = len(fx) - i; x = rng.standard_normal(n); x = np.convolve(x, np.ones(60) / 60, 'same')

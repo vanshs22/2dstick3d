@@ -21,7 +21,7 @@ export async function build(ctx) {
   const pot = P.placed.pot_enamel_01, potTop = new THREE.Vector3(pot.position.x, topOf(pot) - 0.07, pot.position.z);
   steam(THREE, scene, potTop.clone().add(new THREE.Vector3(0, 0.05, 0)));
   const stoveB = new THREE.Box3().setFromObject(P.placed.electric_stove);
-  const mom = card({ action: 'stand', yaw: Math.PI / 2 + 0.65, outfit: { garment: 'dress', color: '#c85a4a', apron: '#f4ead8' }, hair: HAIR.bun('#5a3a2a'), hairColor: '#5a3a2a', seed: 'mom',
+  const mom = card({ action: 'stand', yaw: Math.PI / 2 + 0.65, outfit: { garment: 'dress', color: '#c85a4a', apron: '#f4ead8', hem: 'knee' }, hair: HAIR.bun('#5a3a2a'), hairColor: '#5a3a2a', seed: 'mom',
     emotion: 'focused', hands: { L: 'rest:hip' }, reachWorld: { R: { world: potTop.toArray(), item: 'spoon' } } }, pot.position.x - 0.8, stoveB.min.z - 0.14, { scale: 1.2 });   /* an arm's length from the pot: the stirring arm reaches out, not up */
   const chair = P.placed.dining_chair_02;
   const kid = card({ action: 'sit', outfit: { garment: 'tee', color: '#3a7ac8' }, hair: HAIR.kid('#7a4a20'), emotion: 'happy', seed: 'kid', hands: { R: 'rest:lap', L: 'rest:lap' } }, 0, 0, { scale: 0.9 });   /* a 10-year-old: chest clears a 0.76 m table */
