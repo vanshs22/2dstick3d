@@ -10,7 +10,7 @@ export async function build(ctx) {
   const { THREE, card, dof, ink, bloom, grade } = ctx;
   const W = ctx.words = await words();
   const P = await buildPlace(ctx, { archetype: 'wharf', time: 'sunset', weather: 'clear' }); ctx.P = P;
-  ctx.scene.add(snow(THREE, 900, [-8, 8], [0, 7], [-2, 14]));   // flakes by hand: weather:'snow' would grey the whole palette
+  ctx.activity.fall([-8, 8, 0, 7, -2, 14], { n: 900, speed: 0.6 });   // flakes by hand: weather:'snow' would grey the whole palette
   const L = (k, x, z, yaw, extra = {}, sc = 1) => card(Object.assign({ action: 'stand', yaw, emotion: 'neutral' }, CAST[k], extra), x, z, { scale: sc });
   const A = Math.PI / 2 + 0.65, B = -Math.PI / 2 - 0.65;   // facing screen-left / screen-right, turned toward the camera
   ctx.cast = {

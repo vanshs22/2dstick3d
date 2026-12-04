@@ -9,6 +9,9 @@ import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { drawStick, HAIR } from './char.js';
 import { life as lifeAt, camAt, applyCam, camMoves, lintMoves } from './motion.js';
+import { makeActivity } from './activity.js';
+import { makeRig, lintShotRig, heightClass } from './cinema.js';
+import { walker } from './walker.js';
 let MUST_SEE = [];   // module-level state lives at the TOP: scenes run during import, before later declarations exist
 
 const P = new URLSearchParams(location.search);
@@ -187,10 +190,11 @@ function placeCast(res) {
   for (const m of res.issues) console.error('BLOCKING', m);
   return out;
 }
-const ctx = { THREE, scene, camera, renderer, card, stage, autoCamera, seat, placeCast, life, camAt, camMoves, lintMoves, applyCam, fps: 30, mustSee: (l = []) => { MUST_SEE = l; }, autoLook, ink: inkPass.uniforms, dof: dofPass.uniforms, bloom, grade: gradePass.uniforms, caption };
+const ctx = { THREE, scene, camera, renderer, card, stage, autoCamera, seat, placeCast, life, camAt, camMoves, lintMoves, applyCam, makeRig, lintShotRig, heightClass, walker, fps: 30, mustSee: (l = []) => { MUST_SEE = l; }, autoLook, ink: inkPass.uniforms, dof: dofPass.uniforms, bloom, grade: gradePass.uniforms, caption };
 // soft studio environment light on every material unless the scene sets its own (shapes surfaces, gives edges a sheen)
 scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.35;
 const mod = await import(`../scenes/${P.get('scene')}.js`);
+ctx.activity = makeActivity(ctx);
 await mod.build(ctx);
 inkPass.uniforms.width.value *= H / 1280;   // ink widths are authored for 1280 px tall frames: keep the same look at any resolution
 // shot-level character checks (run every frame): intersections, standing inside geometry, faces cut by the frame or covered by
@@ -375,7 +379,7 @@ window.renderFrame = async (f) => {
         { const hw = o.localToWorld(l.clone()); (o.userData.reachPts = o.userData.reachPts || []).push(hw); }
         if (r.item) objects.push({ item: r.item, hands: { [h]: 'main' }, tipTo: { abs: xy } }); else reach[h] = xy; }
       if (objects.length) extra.objects = [...(sp.objects || []), ...objects]; if (Object.keys(reach).length) extra.reach = reach; }
-    const key = view + face + JSON.stringify(extra) + JSON.stringify([sp.blink, sp.emotion, sp.action, sp.hands, sp.blend && [sp.blend.action, Math.round(sp.blend.k * 50)], sp.pose]);
+    const key = view + face + JSON.stringify(extra) + JSON.stringify([sp.blink, sp.emotion, sp.action, sp.hands, sp.blend && [sp.blend.action, Math.round(sp.blend.k * 50)], sp.pose, Math.round((sp.t || 0) * 60)]);
     if (key !== o.userData.vkey) { o.userData.vkey = key; const cv = drawStick(Object.assign({}, sp, { view, face }, extra));
       if (cv.issues.length) console.error('CARD ISSUES', sp.action, view, cv.issues.join(', '));
       if (o.userData.cv && o.userData.lastView && (o.userData.lastView !== view || o.userData.lastFace !== face) && blurPass.uniforms.vel.value.length() < 0.012) o.userData.xf = { old: o.userData.cv, n: 0 };   /* crossfade only when the camera is slow; during a fast move the motion blur hides a hard switch (the 4.1 s double image) */   // view or facing changes: crossfade over 5 frames
@@ -394,6 +398,7 @@ window.renderFrame = async (f) => {
     if (a >= 1) { o.material.map.image = o.userData.cv; o.material.map.needsUpdate = true; delete o.userData.xf; return; }
     const c = X.c || (X.c = document.createElement('canvas')); c.width = CW; c.height = CH; const g = c.getContext('2d');
     g.globalAlpha = 1 - a; g.drawImage(X.old, 0, 0); g.globalAlpha = a; g.drawImage(o.userData.cv, 0, 0); o.material.map.image = c; o.material.map.needsUpdate = true; o.userData.viewFade = true; });
+  if (ctx.activity) ctx.activity.run(f / ctx.fps);   /* world activity: boats rock, water travels, smoke rises, snow falls */
   motionGate(f);
   checkShot();
   const bobbed = []; scene.traverse(o => { if (o.userData.card && o.userData.bob) { o.position.y += o.userData.bob; bobbed.push(o); } });   // breathing bob (life), applied only for this render

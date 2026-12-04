@@ -32,9 +32,9 @@ args, fc, prev = [], [], '0:v'
 for c in clips: args += ['-i', c]
 for i in range(1, len(clips)):
     a, b = F['takes'][i - 1], F['takes'][i]; ov = a['to'] - b['from'] + 1
-    assert ov >= 2, f"takes {a['scene']} and {b['scene']} must overlap by >= 2 frames for a dissolve"
-    tr = b.get('transition', 'fade')   # fade (place change) | zoomin (push THROUGH into the next place) | fadewhite (time jump) | smoothleft/smoothright (screen direction)
-    assert tr in ('fade', 'zoomin', 'fadewhite', 'fadeblack', 'smoothleft', 'smoothright', 'circleopen'), f'unknown transition {tr}'
+    tr0 = b.get('transition', 'fade'); assert ov >= (1 if tr0 == 'cut' else 2), f"takes {a['scene']} and {b['scene']} must overlap by >= 2 frames for a dissolve (1 for a cut)"
+    tr = 'fade' if b.get('transition') == 'cut' else b.get('transition', 'fade')   # fade (place change) | zoomin (push THROUGH into the next place) | fadewhite (time jump) | smoothleft/smoothright (screen direction)
+    assert tr in ('fade', 'cut', 'zoomin', 'fadewhite', 'fadeblack', 'smoothleft', 'smoothright', 'circleopen'), f'unknown transition {tr}'
     fc.append(f"[{prev}][{i}:v]xfade=transition={tr}:duration={ov / FPS:.4f}:offset={b['from'] / FPS:.4f}[v{i}]"); prev = f'v{i}'
 pic = f'{OUT}/picture.mp4'
 run('ffmpeg', '-y', '-v', 'error', *args, *(['-filter_complex', ';'.join(fc), '-map', f'[{prev}]'] if fc else []), '-c:v', 'libx264', '-crf', '17', '-pix_fmt', 'yuv420p', pic)
@@ -64,6 +64,9 @@ for bar in range(int(DUR / (4 * beat)) + 1):
     seg = tone(hz(ch[0] - 12), 4 * beat, 'pad') * 0.5; put(m, int(b0 * SR), seg)
     for k in range(8):   # eighth-note pluck arpeggio
         s0 = b0 + k * beat / 2; put(m, int(s0 * SR), 0.6 * tone(hz(ch[k % 3] + 12 * (k // 4)), 0.4))
+for g0, g1 in F['music'].get('gaps', []):   # silence before a reveal: fade out over 0.15 s, back in over 0.4 s
+    k = (t >= g0 - 0.15) & (t < g1 + 0.4); env_ = np.clip(np.minimum((t - (g0 - 0.15)) / 0.15, 1), 0, 1) if False else None
+    gate = np.where(t < g0, np.clip(1 - (t - (g0 - 0.15)) / 0.15, 0, 1), np.where(t < g1, 0, np.clip((t - g1) / 0.4, 0, 1))); m *= np.where(k, gate, 1)
 m[t >= stop] = 0; m[(t > stop - 0.08) & (t < stop)] *= np.linspace(1, 0, ((t > stop - 0.08) & (t < stop)).sum())
 fx = np.zeros_like(voice)
 for k in F['takes'][1:]:   # every transition gets a soft whoosh that peaks on the blend (sound carries the cut)
@@ -76,6 +79,22 @@ for c in F.get('sfx', []):
     if c['kind'] == 'hit':      # low boom + tick: the payoff sting
         i = int(at(c.get('at', c.get('word'))) * SR); n = int(1.2 * SR); x = np.arange(n) / SR
         s = np.sin(2 * np.pi * (55 + 40 * np.exp(-x * 12)) * x) * np.exp(-x * 3) + 0.3 * rng.standard_normal(n) * np.exp(-x * 60); put(fx, i, s)
+    if c['kind'] in ('crack', 'scrape', 'gasp', 'laugh', 'murmur', 'wind', 'tick', 'coin', 'drip', 'boom', 'glitter', 'splash'):
+        i0 = int(at(c.get('at', c.get('word'))) * SR); d = c.get('dur', 0.5); n = int(d * SR); x = rng.standard_normal(n); tt = np.arange(n) / SR; k = c['kind']
+        hp = lambda y, w: y - np.convolve(y, np.ones(w) / w, 'same'); lp = lambda y, w: np.convolve(y, np.ones(w) / w, 'same')
+        if k == 'crack': y = hp(x, 40) * np.exp(-tt * 30) + np.sin(2 * np.pi * 900 * tt) * np.exp(-tt * 60) * 0.3
+        elif k == 'scrape': y = lp(x, 6) * (0.5 + 0.5 * np.sin(2 * np.pi * 7 * tt)) * np.sin(np.pi * tt / d)
+        elif k == 'gasp': y = hp(lp(x, 5), 80) * np.sin(np.pi * np.clip(tt / d, 0, 1)) ** 2 * 1.5
+        elif k == 'laugh': y = sum(lp(rng.standard_normal(n), 8) * (np.sin(2 * np.pi * (4.5 + 0.7 * j) * tt) > 0.3) * 0.5 for j in range(3)) * np.sin(np.pi * tt / d)
+        elif k == 'murmur': y = lp(x, 40) * 1.6 * np.minimum(1, tt / 0.5) * np.minimum(1, (d - tt) / 0.5)
+        elif k == 'wind': y = lp(x, 80) * 1.4 * (0.6 + 0.4 * np.sin(2 * np.pi * 0.3 * tt)) * np.minimum(1, tt / 0.8)
+        elif k == 'tick': y = np.sin(2 * np.pi * 1800 * tt) * np.exp(-tt * 140)
+        elif k == 'coin': y = (np.sin(2 * np.pi * 2400 * tt) + np.sin(2 * np.pi * 3200 * np.clip(tt - 0.06, 0, None))) * np.exp(-tt * 14)
+        elif k == 'drip': y = np.sin(2 * np.pi * (900 - 500 * tt) * tt) * np.exp(-tt * 25)
+        elif k == 'boom': y = np.sin(2 * np.pi * (70 + 40 * np.exp(-tt * 10)) * tt) * np.exp(-tt * 6) + hp(x, 30) * np.exp(-tt * 40) * 0.3
+        elif k == 'glitter': y = sum(np.sin(2 * np.pi * f * np.clip(tt - o, 0, None)) * np.exp(-np.clip(tt - o, 0, None) * 18) * (tt > o) for f, o in [(3500, 0), (4200, 0.07), (5200, 0.13), (3900, 0.22), (4800, 0.3)])
+        else: y = hp(x, 20) * np.exp(-tt * 9) * 1.2   # splash
+        put(fx, i0, c.get('gain', 0.6) * y)
     if c['kind'] == 'waves':    # slow surf: filtered noise with a 6 s swell
         i = int(c['from'] * SR); n = len(fx) - i; x = rng.standard_normal(n); x = np.convolve(x, np.ones(60) / 60, 'same')
         fx[i:] += 0.35 * x * (0.55 + 0.45 * np.sin(2 * np.pi * np.arange(n) / SR / 6)) * np.minimum(1, np.arange(n) / (0.4 * SR))

@@ -58,4 +58,18 @@ export const ARCHETYPES = {
       { prop: 'crate', at: [2.3, 8.0], y: 0.41 }, { prop: 'sack', at: [2.9, 7.2], y: 0.41 }, { prop: 'sack', at: [-1.9, 7.6], y: 0.41, opts: { color: '#c89050' } }, { prop: 'barrel', at: [-1.7, 9.0], y: 0.41 },
       { prop: 'parasol', at: [-2.4, 4.4] }, { prop: 'building', at: [-8, -9], opts: { w: 7, h: 6.5, d: 5, color: '#e8c070' } }, { prop: 'building', at: [5, -10], opts: { w: 8, h: 7, d: 5, color: '#c8704a' } },
     ] },
+  // frozen pond at dawn: shore with snow, spruces, a hut with a chimney, ice stacked on the bank
+  pond: { kind: 'exterior', ground: { kind: 'plaster', base: '#9fb4d0' }, flat: [0, 4, 40], items: [
+    { prop: 'spruce', at: [-5.5, 1.5], opts: { h: 7 } }, { prop: 'spruce', at: [4.8, 0.5], opts: { h: 6 } }, { prop: 'spruce', at: [-8.5, 6], opts: { h: 8 } }, { prop: 'spruce', at: [8.5, 5], opts: { h: 7.5 } }, { prop: 'spruce', at: [-3.2, 17], opts: { h: 9 } }, { prop: 'spruce', at: [3.8, 19], opts: { h: 8 } }, { prop: 'spruce', at: [11, 13], opts: { h: 8 } },
+    { prop: 'building', at: [-9.5, 11], opts: { w: 4, d: 3.5, floors: 1, color: '#7a4a32', snow: true } }, { prop: 'iceStack', at: [3.6, 2.6], opts: { cols: 3, rows: 2, layers: 3 } }, { prop: 'barrel', at: [-3.5, 2.8] }, { prop: 'crate', at: [-4.2, 3.4] } ] },
+  // open ocean under a noon sun: nothing but water
+  sea: { kind: 'exterior', noShore: true, ground: { kind: 'plaster', base: '#1a4a7a' }, sea: { z: -2000, color: '#1c6fb0' }, flat: [0, 4, 30], items: [ { id: 'ship_pinnace', at: [0, 9], rot: 0.5, y: -0.4, height: 11 } ] },
+  // Calcutta harbour and dock under a blazing sun: domed colonial buildings, palms, a ship alongside, a derrick
+  calcutta2: { kind: 'exterior', ground: { kind: 'sand', base: '#d8b070' }, sea: { z: 11, color: '#2f9ab8' }, noShore: true, flat: [0, 4, 30], items: [
+    { prop: 'domeBuilding', at: [-9, -4], opts: { w: 9, d: 6, h: 7 } }, { prop: 'domeBuilding', at: [9, -5], opts: { w: 8, d: 6, h: 6, color: '#f0c898', dome: '#e8e0d0' } }, { prop: 'domeBuilding', at: [0, -12], opts: { w: 12, d: 7, h: 9, color: '#f6ecd0' } },
+    { id: 'island_tree_01', at: [-8.5, 5.5] }, { id: 'island_tree_02', at: [7.5, 4.5], rot: 1, height: 6.5 }, { id: 'island_tree_01', at: [12, 3], rot: 2.2 }, { id: 'ship_pinnace', at: [-3, 15.5], rot: Math.PI / 2 + 0.15, y: -0.5, height: 12 },
+    { prop: 'derrick', at: [2.2, 8.2], opts: { h: 6, boom: 3.6 }, y: 0.0 }, { prop: 'crate', at: [-2.2, 6.8] }, { prop: 'barrel', at: [-2.9, 7.4] }, { prop: 'sack', at: [3.6, 6.4] }, { prop: 'parasol', at: [-3.4, 4.0] }, { prop: 'parasol', at: [3.6, 3.4], opts: { color: '#2a7ac8' } } ] },
+  // counting house: dark panelling, a long desk, ledgers, a window with a harbour view, shelves
+  counting: { kind: 'interior', light: 'window', room: { w: 5.2, d: 4.4, h: 3.0, floor: { kind: 'planks', base: '#5a3a22' }, wall: { kind: 'plaster', base: '#7a5a3a' }, wainscot: '#3a2418', window: { wall: 'back', x: 1.4, w: 1.2, h: 1.5, sill: 0.9 } }, items: [
+    { id: 'small_wooden_table_01', at: [-0.4, 2.2] }, { id: 'hanging_industrial_lamp', ceiling: [-0.4, 2.2], height: 0.8 }, { id: 'wall_clock', wall: 'left', at: [2.2, 2.3] }, { id: 'Shelf_01', against: 'back', at: [-1.6] }, { id: 'dining_chair_02', at: [-1.6, 1.0], rot: 0.9 } ] },
 };

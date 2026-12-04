@@ -14,9 +14,12 @@ export const TIMES = {
   day:     { el: 55, az: 160, sun: '#fff8ec', I: 3.0, top: '#2a62d0', hor: '#a8cef2', hs: '#bcd8ff', hg: '#5a7a3a', hi: 1.4, exp: 0.85 },
   golden:  { el: 10, az: 250, sun: '#ffb060', I: 2.6, top: '#5a7ad0', hor: '#ffc880', hs: '#c0b8e0', hg: '#7a5a40', hi: 1.0, exp: 0.95 },
   sunset:  { el: 3,  az: 260, sun: '#ff7a50', I: 2.0, top: '#3a3a8a', hor: '#ff9a6a', hs: '#8a80c0', hg: '#5a4050', hi: 0.85, exp: 1.0 },
+  noon:    { el: 82, az: 160, sun: '#fffaf0', I: 3.4, top: '#1a5ad0', hor: '#9ccaf8', hs: '#c8e0ff', hg: '#6a8a5a', hi: 1.5, exp: 0.8 },
+  dawn2:   { el: 7, az: 100, sun: '#ffb08a', I: 2.2, top: '#4a5aa8', hor: '#ffc0a0', hs: '#a8b8e8', hg: '#8a96b8', hi: 1.1, exp: 1.0 },
   night:   { el: 35, az: 200, sun: '#9db4ff', I: 0.8, top: '#0a1430', hor: '#2a3d78', hs: '#6a80c0', hg: '#2a2440', hi: 0.8, exp: 1.05 },
 };
-export function sky({ THREE, scene }, time = 'day', weather = 'clear') {
+export function sky(ctx0, time = 'day', weather = 'clear') {
+  const { THREE, scene } = ctx0;
   const t = Object.assign({}, TIMES[time] || TIMES.day);
   if (weather !== 'clear') { t.I *= 0.3; t.hi *= 1.35; const grey = (c) => new THREE.Color(c).lerp(new THREE.Color('#a8adb5'), 0.65).getStyle(); t.top = grey(t.top); t.hor = grey(t.hor); }
   const c = document.createElement('canvas'); c.width = 4; c.height = 256; const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256);
@@ -35,7 +38,7 @@ export function sky({ THREE, scene }, time = 'day', weather = 'clear') {
   if (t.el < 15) { const sd = new THREE.Mesh(new THREE.CircleGeometry(40, 32), new THREE.MeshBasicMaterial({ color: new THREE.Color(t.sun).multiplyScalar(2.2), fog: false }));
     sd.position.copy(sun.position).normalize().multiplyScalar(1700); sd.lookAt(0, 0, 0); sd.userData.noInk = true; scene.add(sd); }   // visible sun near the horizon (blooms)
   sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -20, right: 20, top: 20, bottom: -20, far: 150 }); sun.shadow.bias = -0.0005; scene.add(sun);
-  if (weather === 'snow' || weather === 'rain') scene.add(snow(THREE, weather === 'snow' ? 700 : 1500, [-10, 10], [0, 8], [0, 30]));
+  if (weather === 'snow' || weather === 'rain') { if (ctx0.activity) ctx0.activity.fall([-10, 10, 0, 8, -2, 30], weather === 'snow' ? { n: 900, speed: 0.7, size: 0.06 } : { n: 1800, speed: 9, size: 0.03, color: 0xaac4e8, sway: 0.02 }); else scene.add(snow(THREE, weather === 'snow' ? 700 : 1500, [-10, 10], [0, 8], [0, 30])); }
   return { sun, exp: t.exp, t };
 }
 
@@ -75,7 +78,7 @@ function outdoors(ctx, A) {
     for (let k = 0; k < 900; k++) { const x = Math.random() * 256, y = Math.random() * 256; ng.fillStyle = `rgba(${100 + Math.random() * 56},${110 + Math.random() * 36},255,.5)`; ng.beginPath(); ng.ellipse(x, y, 6 + Math.random() * 10, 2 + Math.random() * 2, 0, 0, 7); ng.fill(); }   // wave ripple normals
     const nt = new THREE.CanvasTexture(nc); nt.wrapS = nt.wrapT = THREE.RepeatWrapping; nt.repeat.set(400, 400);
     const sea = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), new THREE.MeshStandardMaterial({ color: A.sea.color, roughness: 0.18, metalness: 0.15, normalMap: nt, normalScale: new THREE.Vector2(0.6, 0.6) }));
-    sea.rotation.x = -Math.PI / 2; sea.position.set(0, 0.05, A.sea.z + 2000); sea.userData.noInk = true; sea.receiveShadow = true; scene.add(sea);
+    ctx.sea = sea; sea.rotation.x = -Math.PI / 2; sea.position.set(0, 0.05, A.sea.z + 2000); sea.userData.noInk = true; sea.receiveShadow = true; scene.add(sea);
     if (ctx.sunPos && ctx.sunPos.y < 15) {   // glitter path: a bright streak on the water from the horizon toward the camera, under the sun
       const gc = document.createElement('canvas'); gc.width = 64; gc.height = 256; const gg = gc.getContext('2d');
       for (let k = 0; k < 500; k++) { const y = Math.random() * 256, w = (1 - y / 256) * 26 + 4; gg.fillStyle = `rgba(255,220,160,${0.25 + Math.random() * 0.5})`; gg.fillRect(32 - w + Math.random() * w * 2, y, 4 + Math.random() * 6, 1.5); }
@@ -161,5 +164,6 @@ export async function buildPlace(ctx, spec) {
   if (A.sea && ctx.scene.fog) { ctx.scene.fog.near = 25; ctx.scene.fog.far = 280; }   /* sea air: the water lightens into the sky at the horizon (aerial perspective + Fresnel), never a hard dark line */
   const items = (A.items || []).filter(i => !(spec.remove || []).includes(i.id || i.prop)).concat(spec.extra || []);
   const placed = await placeItems(ctx, A, items);
+  if (ctx.activity) { if (ctx.sea) ctx.activity.water(ctx.sea); (placed.all || []).forEach((e, i) => { if (/ship|boat|pinnace|barge/.test(e.id || '')) ctx.activity.rock(e.o, { phase: i * 1.7, amp: 0.05, period: 5 + i }); }); }   // water travels, ships rock
   return { placed, sun: S.sun, exp: S.exp, room: A.room };
 }

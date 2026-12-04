@@ -1,0 +1,583 @@
+{
+ "film": "tudor2",
+ "fps": 30,
+ "shots": [
+  {
+   "id": "S01",
+   "t0": 0.0,
+   "t1": 1.6,
+   "dur": 1.6,
+   "narration": "He shipped ice from Boston",
+   "purpose": "establish",
+   "visual_action": "Men saw blocks of ice on a frozen pond at dawn; a sledge loaded with blocks is hauled to the shore; Tudor watches",
+   "location": "pond",
+   "characters": [
+    "tudor",
+    "w1",
+    "w2",
+    "w3"
+   ],
+   "character_actions": [
+    "tudor: stands, points at the next block",
+    "w1+w2: saw the ice, step back as a block cracks free",
+    "w3: pulls the sledge (walks)"
+   ],
+   "environment_activity": [
+    "snow falling",
+    "breath steam",
+    "smoke from the shore hut"
+   ],
+   "composition": {
+    "fg": "spruce branches and a sawhorse",
+    "mg": "cutters and the sledge",
+    "bg": "frozen pond, spruce shore, pink dawn sky"
+   },
+   "camera": {
+    "scale": "wide",
+    "rig": "crane",
+    "height": 9.0,
+    "angle": "high down 30deg",
+    "fov": 50,
+    "move": "rises-then-lowers: aerial to eye height onto Tudor"
+   },
+   "lighting": "dawn: low pink sun, long blue shadows",
+   "transition": "hook: burst crane-down",
+   "sfx": "saw rasp, ice crack, sled runners, wind",
+   "assets": [
+    "pond set",
+    "sledge",
+    "spruce",
+    "saw prop"
+   ]
+  },
+  {
+   "id": "S02",
+   "t0": 1.6,
+   "t1": 3.0,
+   "dur": 1.4,
+   "narration": "to India.",
+   "purpose": "action",
+   "visual_action": "A derrick lifts a block of ice from the sledge toward a tall ship; workers carry blocks up the gangway",
+   "location": "wharf",
+   "characters": [
+    "tudor",
+    "w1",
+    "w2"
+   ],
+   "character_actions": [
+    "w1: walks up the gangway carrying a block",
+    "w2: guides the derrick rope",
+    "tudor: checks the load, nods"
+   ],
+   "environment_activity": [
+    "derrick swings the block",
+    "ship rocks",
+    "snow falling",
+    "gulls"
+   ],
+   "composition": {
+    "fg": "derrick rope and barrels",
+    "mg": "workers on the gangway",
+    "bg": "tall ship and brick warehouses"
+   },
+   "camera": {
+    "scale": "medium",
+    "rig": "track",
+    "height": 1.5,
+    "angle": "eye level, side",
+    "fov": 48,
+    "move": "tracks beside the walking worker"
+   },
+   "lighting": "golden hour, warm key from the left, snow-lit fill",
+   "transition": "cut on the block lift",
+   "sfx": "derrick creak, gangway boards, rope",
+   "assets": [
+    "wharf set",
+    "derrick",
+    "gangway"
+   ]
+  },
+  {
+   "id": "S03",
+   "t0": 3.0,
+   "t1": 4.9,
+   "dur": 1.9,
+   "narration": "In 1833, the merchants laughed.",
+   "purpose": "reaction",
+   "visual_action": "Three merchants in top hats turn from the ship toward Tudor, point at the ice and laugh; one wipes a tear, another slaps his knee; Tudor stands calm",
+   "location": "wharf",
+   "characters": [
+    "m1",
+    "m2",
+    "m3",
+    "tudor"
+   ],
+   "character_actions": [
+    "m1: turns, points, doubles over",
+    "m2: laughs 0.25 s later, slaps knee",
+    "m3: nudges m2, shakes head grinning",
+    "tudor: unmoved, adjusts his hat"
+   ],
+   "environment_activity": [
+    "ship rocks",
+    "snow falling",
+    "flag on the mast"
+   ],
+   "composition": {
+    "fg": "bollard and a crate",
+    "mg": "the three merchants",
+    "bg": "ship, derrick, warehouses"
+   },
+   "camera": {
+    "scale": "close",
+    "rig": "orbit",
+    "height": 1.4,
+    "angle": "eye, 70deg arc",
+    "fov": 50,
+    "move": "orbits the group"
+   },
+   "lighting": "golden hour, rim light on the hats",
+   "transition": "burst orbit on the laugh",
+   "sfx": "crowd laugh, wind",
+   "assets": [
+    "wharf set",
+    "merchant cards"
+   ]
+  },
+  {
+   "id": "S04",
+   "t0": 4.9,
+   "t1": 6.0,
+   "dur": 1.1,
+   "narration": "Ice, on a ship, across the equator?",
+   "purpose": "establish",
+   "visual_action": "The ship sails alone on a blazing blue ocean, the sun directly overhead, heat shimmer; gulls circle",
+   "location": "sea",
+   "characters": [
+    "none"
+   ],
+   "character_actions": [],
+   "environment_activity": [
+    "ship rocks and pitches",
+    "waves travel",
+    "gulls circle",
+    "glitter on water"
+   ],
+   "composition": {
+    "fg": "water spray / a rope in the foreground",
+    "mg": "the ship under full sail",
+    "bg": "horizon, white sun"
+   },
+   "camera": {
+    "scale": "wide",
+    "rig": "orbit",
+    "height": 1.6,
+    "angle": "low, 120deg arc",
+    "fov": 50,
+    "move": "low orbit around the ship"
+   },
+   "lighting": "noon: hard white sun overhead, saturated blue",
+   "transition": "dissolve (place change)",
+   "sfx": "waves, wind, creak",
+   "assets": [
+    "sea set",
+    "ship"
+   ]
+  },
+  {
+   "id": "S05",
+   "t0": 6.0,
+   "t1": 8.2,
+   "dur": 2.2,
+   "narration": "It would melt, flood the hold, and sink the ship.",
+   "purpose": "explain",
+   "visual_action": "THEIR PREDICTION as a cutaway: ice blocks in a hull shrink, water rises in the hold, the hull sinks below a line",
+   "location": "diagram",
+   "characters": [
+    "none"
+   ],
+   "character_actions": [],
+   "environment_activity": [
+    "ice blocks shrink",
+    "water level rises",
+    "drips fall",
+    "hull tilts and sinks"
+   ],
+   "composition": {
+    "fg": "a drifting label strip",
+    "mg": "the hull cross-section",
+    "bg": "dark blue grid"
+   },
+   "camera": {
+    "scale": "diagram",
+    "rig": "dolly",
+    "height": 1.4,
+    "angle": "straight on cutaway",
+    "fov": 45,
+    "move": "dolly in to the water line"
+   },
+   "lighting": "flat even light with cool rim",
+   "transition": "cut on the splash",
+   "sfx": "drip, water rising, groan",
+   "assets": [
+    "hull section",
+    "labels"
+   ]
+  },
+  {
+   "id": "S06",
+   "t0": 8.2,
+   "t1": 10.5,
+   "dur": 2.3,
+   "narration": "Frederic Tudor packed it in sawdust anyway.",
+   "purpose": "action",
+   "visual_action": "In the hold, Tudor and workers shovel sawdust between the ice blocks and pack walls and floor with it",
+   "location": "hold",
+   "characters": [
+    "tudor",
+    "w1",
+    "w2"
+   ],
+   "character_actions": [
+    "tudor: shovels sawdust",
+    "w1: pours sawdust from a sack",
+    "w2: tamps it down with a board"
+   ],
+   "environment_activity": [
+    "sawdust motes in the lantern light",
+    "lantern sways",
+    "ship creaks"
+   ],
+   "composition": {
+    "fg": "sawdust pile in the corner",
+    "mg": "the workers and the blocks",
+    "bg": "hull ribs and lantern"
+   },
+   "camera": {
+    "scale": "close",
+    "rig": "dolly",
+    "height": 1.2,
+    "angle": "low",
+    "fov": 50,
+    "move": "dolly in on the shovel"
+   },
+   "lighting": "single warm lantern, deep shadows",
+   "transition": "match cut on the shovel",
+   "sfx": "shovel scrape, thud, creak",
+   "assets": [
+    "hold set",
+    "shovel",
+    "sawdust"
+   ]
+  },
+  {
+   "id": "S07",
+   "t0": 10.5,
+   "t1": 12.0,
+   "dur": 1.5,
+   "narration": "One hundred and eighty tons.",
+   "purpose": "reveal",
+   "visual_action": "The camera rises over the hold: stack after stack of ice fills the whole ship, tiny men between them",
+   "location": "hold",
+   "characters": [
+    "tudor"
+   ],
+   "character_actions": [
+    "tudor: looks up at the stacks"
+   ],
+   "environment_activity": [
+    "motes",
+    "lantern sways"
+   ],
+   "composition": {
+    "fg": "a beam",
+    "mg": "stacks of ice",
+    "bg": "the far end of the hold"
+   },
+   "camera": {
+    "scale": "wide",
+    "rig": "crane",
+    "height": 4.0,
+    "angle": "rising",
+    "fov": 55,
+    "move": "crane up and back to show the whole hold"
+   },
+   "lighting": "lantern plus shafts from the hatch",
+   "transition": "dissolve",
+   "sfx": "creak, a low swell",
+   "assets": [
+    "hold set",
+    "ice stacks"
+   ]
+  },
+  {
+   "id": "S08",
+   "t0": 12.0,
+   "t1": 14.0,
+   "dur": 2.0,
+   "narration": "Four months later, the brig reached Calcutta.",
+   "purpose": "establish",
+   "visual_action": "Aerial: the ship glides into a hot harbour of white domed buildings; palms, boats, gulls",
+   "location": "calcutta",
+   "characters": [
+    "none"
+   ],
+   "character_actions": [],
+   "environment_activity": [
+    "ship rocks",
+    "boats cross",
+    "gulls circle",
+    "smoke from a chimney"
+   ],
+   "composition": {
+    "fg": "a palm frond",
+    "mg": "the ship entering the harbour",
+    "bg": "white domes and minarets"
+   },
+   "camera": {
+    "scale": "wide",
+    "rig": "crane",
+    "height": 8.0,
+    "angle": "high looking down",
+    "fov": 50,
+    "move": "descends toward the ship"
+   },
+   "lighting": "blazing noon sun, warm pale walls, deep blue water",
+   "transition": "white flash (time jump)",
+   "sfx": "harbour bustle, gulls, bells",
+   "assets": [
+    "calcutta set"
+   ]
+  },
+  {
+   "id": "S09",
+   "t0": 14.0,
+   "t1": 15.6,
+   "dur": 1.6,
+   "narration": "The crowd on the dock stared.",
+   "purpose": "reaction",
+   "visual_action": "A crowd on the dock leans in: heads turn together, mouths open, a child climbs a crate; a parasol dips",
+   "location": "calcutta",
+   "characters": [
+    "c1",
+    "c2",
+    "c3",
+    "c4",
+    "c5"
+   ],
+   "character_actions": [
+    "c1: gasps, hands to cheeks",
+    "c2: leans forward, 0.2 s later",
+    "c3: points at the hatch",
+    "c4: lifts a child",
+    "c5: steps back"
+   ],
+   "environment_activity": [
+    "palms sway",
+    "heat shimmer",
+    "boats"
+   ],
+   "composition": {
+    "fg": "a parasol and a crate",
+    "mg": "the crowd",
+    "bg": "the ship and the domes"
+   },
+   "camera": {
+    "scale": "medium",
+    "rig": "track",
+    "height": 1.5,
+    "angle": "eye, along the crowd",
+    "fov": 50,
+    "move": "tracks along the line of faces"
+   },
+   "lighting": "hard noon sun with parasol shade",
+   "transition": "cut on the gasp",
+   "sfx": "crowd gasp, murmur",
+   "assets": [
+    "calcutta set",
+    "crowd cards"
+   ]
+  },
+  {
+   "id": "S10",
+   "t0": 15.6,
+   "t1": 17.4,
+   "dur": 1.8,
+   "narration": "About a hundred tons of ice had survived.",
+   "purpose": "payoff",
+   "visual_action": "The hatch opens; the derrick lifts a glittering blue block into the sun; light sparkles; the crowd reacts",
+   "location": "calcutta",
+   "characters": [
+    "c1",
+    "c3",
+    "tudor"
+   ],
+   "character_actions": [
+    "tudor: steps forward smiling",
+    "c1: claps",
+    "c3: stunned"
+   ],
+   "environment_activity": [
+    "block glitters",
+    "derrick swings",
+    "sparkles",
+    "boats"
+   ],
+   "composition": {
+    "fg": "the dangling hook and rope",
+    "mg": "the block rising",
+    "bg": "the crowd and the domes"
+   },
+   "camera": {
+    "scale": "insert",
+    "rig": "orbit",
+    "height": 0.8,
+    "angle": "low hero",
+    "fov": 45,
+    "move": "burst push then low orbit of the block"
+   },
+   "lighting": "sunlight through the translucent ice",
+   "transition": "cut on the sparkle",
+   "sfx": "hatch bang, creak, glitter chime",
+   "assets": [
+    "calcutta set",
+    "ice block",
+    "derrick"
+   ]
+  },
+  {
+   "id": "S11",
+   "t0": 17.4,
+   "t1": 21.2,
+   "dur": 3.8,
+   "narration": "You see, sawdust holds the cold in, and huge blocks melt very slowly.",
+   "purpose": "explain",
+   "visual_action": "THE MECHANISM: orange heat arrows from the sun hit the sawdust wall and stop; the blue core stays; a gauge reads cold; a few drips only",
+   "location": "diagram",
+   "characters": [
+    "none"
+   ],
+   "character_actions": [],
+   "environment_activity": [
+    "heat arrows pulse and stop at the sawdust",
+    "ice core glows blue",
+    "a slow drip",
+    "labels fade in"
+   ],
+   "composition": {
+    "fg": "the first heat arrows",
+    "mg": "the hull cross-section",
+    "bg": "dark grid with a sun disc"
+   },
+   "camera": {
+    "scale": "diagram",
+    "rig": "dolly",
+    "height": 1.4,
+    "angle": "straight on",
+    "fov": 45,
+    "move": "slow dolly in on the sawdust layer"
+   },
+   "lighting": "flat light, glowing arrows",
+   "transition": "dissolve",
+   "sfx": "soft hum, drip",
+   "assets": [
+    "hull section",
+    "heat arrows",
+    "labels"
+   ]
+  },
+  {
+   "id": "S12",
+   "t0": 21.2,
+   "t1": 22.9,
+   "dur": 1.7,
+   "narration": "The merchants stopped laughing.",
+   "purpose": "reaction",
+   "visual_action": "The same three merchants in a counting house stare at the ledger; smiles fade into long faces; one loosens his collar",
+   "location": "counting house",
+   "characters": [
+    "m1",
+    "m2",
+    "m3"
+   ],
+   "character_actions": [
+    "m1: leans over the ledger, face falls",
+    "m2: stops mid laugh, mouth closes",
+    "m3: takes off his hat slowly"
+   ],
+   "environment_activity": [
+    "lamp flicker",
+    "dust motes",
+    "a clock ticks"
+   ],
+   "composition": {
+    "fg": "the ledger edge",
+    "mg": "the three merchants",
+    "bg": "shelves and window"
+   },
+   "camera": {
+    "scale": "close",
+    "rig": "dolly",
+    "height": 1.4,
+    "angle": "over the ledger toward faces",
+    "fov": 50,
+    "move": "dolly in on the faces"
+   },
+   "lighting": "warm lamp, cool window light",
+   "transition": "cut on the closing mouth",
+   "sfx": "silence then a clock tick",
+   "assets": [
+    "counting house set",
+    "ledger"
+   ]
+  },
+  {
+   "id": "S13",
+   "t0": 22.9,
+   "t1": 24.4,
+   "dur": 1.5,
+   "narration": "Calcutta became his best market.",
+   "purpose": "button",
+   "visual_action": "A bazaar street: stalls, parasols, a stall selling ice; customers; Tudor smiling; the camera rises to show the busy street",
+   "location": "market",
+   "characters": [
+    "tudor",
+    "c2",
+    "c3",
+    "c4"
+   ],
+   "character_actions": [
+    "tudor: tips his hat, smiling",
+    "c2: hands over coins, takes ice",
+    "c4: walks past with a basket"
+   ],
+   "environment_activity": [
+    "parasols sway",
+    "crowd walks",
+    "flags",
+    "smoke"
+   ],
+   "composition": {
+    "fg": "a stall awning",
+    "mg": "Tudor and the ice stall",
+    "bg": "the long street and domes"
+   },
+   "camera": {
+    "scale": "wide",
+    "rig": "crane",
+    "height": 3.2,
+    "angle": "rising back",
+    "fov": 50,
+    "move": "crane up and back"
+   },
+   "lighting": "late sun, warm gold",
+   "transition": "fade out",
+   "sfx": "market chatter, coins",
+   "assets": [
+    "market set",
+    "stall",
+    "crowd"
+   ]
+  }
+ ]
+}

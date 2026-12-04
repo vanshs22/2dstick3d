@@ -1,0 +1,237 @@
+{
+ "fps": 30,
+ "frames": 733,
+ "voice": "voice.wav",
+ "offset": 0.0,
+ "takes": [
+  {
+   "scene": "tudor2_pond",
+   "from": 0,
+   "to": 48,
+   "transition": "fade"
+  },
+  {
+   "scene": "tudor2_wharf",
+   "from": 47,
+   "to": 90,
+   "transition": "cut"
+  },
+  {
+   "scene": "tudor2_wharf",
+   "from": 89,
+   "to": 149,
+   "transition": "cut"
+  },
+  {
+   "scene": "tudor2_sea",
+   "from": 144,
+   "to": 180,
+   "transition": "fade"
+  },
+  {
+   "scene": "tudor2_diagram",
+   "from": 179,
+   "to": 246,
+   "transition": "cut"
+  },
+  {
+   "scene": "tudor2_hold",
+   "from": 245,
+   "to": 317,
+   "transition": "cut"
+  },
+  {
+   "scene": "tudor2_hold",
+   "from": 312,
+   "to": 362,
+   "transition": "fade"
+  },
+  {
+   "scene": "tudor2_calcutta",
+   "from": 357,
+   "to": 420,
+   "transition": "fadewhite"
+  },
+  {
+   "scene": "tudor2_calcutta",
+   "from": 419,
+   "to": 468,
+   "transition": "cut"
+  },
+  {
+   "scene": "tudor2_calcutta",
+   "from": 467,
+   "to": 524,
+   "transition": "cut"
+  },
+  {
+   "scene": "tudor2_diagram",
+   "from": 519,
+   "to": 636,
+   "transition": "fade"
+  },
+  {
+   "scene": "tudor2_counting",
+   "from": 635,
+   "to": 689,
+   "transition": "cut"
+  },
+  {
+   "scene": "tudor2_market",
+   "from": 684,
+   "to": 732,
+   "transition": "fade"
+  }
+ ],
+ "music": {
+  "key": "minor",
+  "gaps": [
+   [
+    15.2,
+    16.9
+   ]
+  ],
+  "stop_at": 21.1
+ },
+ "sfx": [
+  {
+   "kind": "wind",
+   "at": 0.0,
+   "dur": 2.0,
+   "gain": 0.5
+  },
+  {
+   "kind": "crack",
+   "at": 0.7,
+   "gain": 0.7
+  },
+  {
+   "kind": "scrape",
+   "at": 0.2,
+   "dur": 1.2,
+   "gain": 0.5
+  },
+  {
+   "kind": "whoosh",
+   "at": 0.8,
+   "lead": 0.4
+  },
+  {
+   "kind": "murmur",
+   "at": 1.7,
+   "dur": 1.4,
+   "gain": 0.5
+  },
+  {
+   "kind": "laugh",
+   "at": 3.2,
+   "dur": 1.8,
+   "gain": 0.7
+  },
+  {
+   "kind": "whoosh",
+   "at": 3.0,
+   "lead": 0.3
+  },
+  {
+   "kind": "waves",
+   "from": 4.9
+  },
+  {
+   "kind": "wind",
+   "at": 4.9,
+   "dur": 1.1,
+   "gain": 0.5
+  },
+  {
+   "kind": "drip",
+   "at": 6.4,
+   "gain": 0.5
+  },
+  {
+   "kind": "splash",
+   "at": 7.3,
+   "dur": 0.6,
+   "gain": 0.6
+  },
+  {
+   "kind": "boom",
+   "at": 7.9,
+   "gain": 0.5
+  },
+  {
+   "kind": "scrape",
+   "at": 8.4,
+   "dur": 2.0,
+   "gain": 0.6
+  },
+  {
+   "kind": "whoosh",
+   "at": 10.4,
+   "lead": 0.4
+  },
+  {
+   "kind": "murmur",
+   "at": 12.0,
+   "dur": 3.5,
+   "gain": 0.5
+  },
+  {
+   "kind": "whoosh",
+   "at": 12.0,
+   "lead": 0.3
+  },
+  {
+   "kind": "gasp",
+   "at": 14.2,
+   "dur": 0.7,
+   "gain": 0.8
+  },
+  {
+   "kind": "boom",
+   "at": 15.9,
+   "gain": 0.7
+  },
+  {
+   "kind": "glitter",
+   "at": 16.6,
+   "dur": 1.0,
+   "gain": 0.7
+  },
+  {
+   "kind": "hit",
+   "at": 16.6
+  },
+  {
+   "kind": "drip",
+   "at": 19.0,
+   "gain": 0.4
+  },
+  {
+   "kind": "drip",
+   "at": 20.2,
+   "gain": 0.4
+  },
+  {
+   "kind": "tick",
+   "at": 21.5,
+   "gain": 0.7
+  },
+  {
+   "kind": "tick",
+   "at": 22.2,
+   "gain": 0.7
+  },
+  {
+   "kind": "murmur",
+   "at": 22.9,
+   "dur": 1.5,
+   "gain": 0.7
+  },
+  {
+   "kind": "coin",
+   "at": 23.4,
+   "gain": 0.6
+  }
+ ]
+}

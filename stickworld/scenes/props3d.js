@@ -246,3 +246,4 @@ export function teaTowel(THREE, { color = '#d84a4a' } = {}) { const g = new THRE
 
 export * from './kitchenware.js';   // utensils, pans, crock, knife block, prep board
 export * from './tudor_props.js';   // ice, sawdust, pier, dock dressing
+export * from './props_harbour.js';   // winter/harbour/Calcutta/diagram props

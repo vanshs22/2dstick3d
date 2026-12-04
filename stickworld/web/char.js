@@ -56,8 +56,13 @@ export const ACTIONS = {
   sit:      (f) => ({ sit: 150, hands: [[90, 215], [150, 220]] }),
   sitLaugh: (f) => ({ sit: 150, hands: ['belly', 'belly'], lean: -0.08 * f, headTilt: -0.12 * f, emotion: 'laugh' }),   // laughing at the table: leans back, holds the belly                  // seat height = knee height (~0.45 m)
   sitFloor: (f) => ({ sit: 40, hands: [[-150, 60], [150, 200]] }),
-  walk:     (f, t = 0) => { const s = Math.sin(t * Math.PI * 2); return { feet: [s * 70 * f, -s * 70 * f], footLift: [Math.max(0, -s) * 30, Math.max(0, s) * 30], hands: [[-s * 90 * f - 30, 350], [s * 90 * f + 30, 350]], bob: Math.abs(s) * 12, lean: 0.06 * f }; },
-  run:      (f, t = 0) => { const s = Math.sin(t * Math.PI * 2); return { feet: [s * 120 * f, -s * 120 * f], footLift: [Math.max(0, -s) * 90, Math.max(0, s) * 90], hands: [[-s * 150 - 60, 300], [s * 150 + 60, 300]], lean: 0.25 * f, drop: 30, emotion: 'strain' }; },
+  // WALK: t = cycles walked (distance / stride, stride = 0.588 m x card scale). The STANCE foot moves backward at a CONSTANT speed equal to the
+  // body's speed (linear sweep), so planted feet do not slide on the ground; the swing foot lifts and moves forward with an ease. Arms counter-swing.
+  walk:     (f, t = 0) => {
+    const foot = (x) => { x = ((x % 1) + 1) % 1; if (x < 0.5) return [70 - 280 * x, 0]; const u = (x - 0.5) * 2, e = 0.5 - 0.5 * Math.cos(Math.PI * u); return [-70 + 140 * e, Math.sin(Math.PI * u) * 34]; };
+    const [a, la] = foot(t), [b, lb] = foot(t + 0.5), s = Math.sin(t * Math.PI * 2);
+    return { feet: [a, b], footLift: [la, lb], hands: [[-s * 90 - 30, 350], [s * 90 + 30, 350]],   /* authored facing right: drawStick mirrors by f (multiplying here too flipped the sweep for left-facing walkers) */ bob: Math.abs(Math.cos(t * Math.PI * 2)) * 10, lean: 0.06 * f }; },
+  run:      (f, t = 0) => { const s = Math.sin(t * Math.PI * 2); return { feet: [s * 120, -s * 120], footLift: [Math.max(0, -s) * 90, Math.max(0, s) * 90], hands: [[-s * 150 - 60, 300], [s * 150 + 60, 300]], lean: 0.25 * f, drop: 30, emotion: 'strain' }; },
   jump:     (f) => ({ air: 160, hands: ['overhead', 'overhead'], emotion: 'happy', shapes: ['open', 'open'] }),
   fall:     (f) => ({ lean: -0.9 * f, drop: 120, hands: [[-260, 520], [260, 600]], emotion: 'shocked', fx: ['impact'] }),
   lie:      (f) => ({ lie: true, hands: [[-150, 330], [150, 330]], emotion: 'sleepy' }),

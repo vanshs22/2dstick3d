@@ -1,0 +1,18 @@
+// Shared helpers for the Tudor remake: shot document access, directed cameras (cinema rigs), character making, staggered reactions.
+import { LOOK as CAST, words } from './tudor_lib.js';
+import { makeRig, lintShotRig } from '../web/cinema.js';
+export { CAST, words };
+export const mk = (ctx, key, x, z, yaw, extra = {}, scale = 1, y = 0) => ctx.card(Object.assign({ action: 'stand', yaw, emotion: 'neutral' }, CAST[key], extra), x, z, { scale, y });
+export async function shotDoc() { return (await (await fetch('/films/tudor2/shots.json')).json()).shots; }
+// rigs: { S01: { rig:'crane', from, to, look, look1, fov, move, fg:[objects] }, ... } -> registers cameras for those shots + lints them
+export async function directed(ctx, rigs) {
+  const doc = await shotDoc(); ctx.directed = [];
+  for (const [id, r] of Object.entries(rigs)) { const sd = doc.find(x => x.id === id); if (!sd) throw new Error('no such shot ' + id); const shot = Object.assign({ id, t0: sd.t0, t1: sd.t1 }, r), fg = r.fg;
+    for (const m of lintShotRig(ctx, shot, fg === undefined ? {} : { fg })) console.error('CAMERA ISSUE ' + m);
+    ctx.directed.push({ shot, run: makeRig(ctx, shot) }); }
+}
+export function runDirected(ctx, t) { const d = ctx.directed.find(x => t >= x.shot.t0 - 1e-6 && t < x.shot.t1 + 1e-6) || ctx.directed[ctx.directed.length - 1], c = d.run(t);
+  ctx.applyCam(ctx.camera, c); ctx.dof.focus.value = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]); return d.shot; }
+// staggered group reaction: person i starts `delay * i` after t0
+export function react(card, t, t0, dur, emotion, base = 'neutral', shake = 0.012) { const sp = card.userData.spec, on = t >= t0 && t < t0 + dur; sp.emotion = on ? emotion : base; if (on && emotion === 'laugh') card.userData.bob = (card.userData.bob || 0) + shake * Math.abs(Math.sin((t - t0) * 12 + card.position.x * 3)); }
+export const look = (ctx, o = {}) => { const { dof, ink, bloom, grade } = ctx; dof.range.value = o.dofRange ?? 1.4; dof.maxR.value = o.dofMax ?? 2.6; ink.width.value = 1.5; ink.strength.value = 0.85; bloom.strength = o.bloom ?? 0.3; bloom.threshold = 1.05; grade.sat.value = o.sat ?? 1.1; ctx.caption(''); };

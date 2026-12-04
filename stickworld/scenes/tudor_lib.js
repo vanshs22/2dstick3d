@@ -9,6 +9,7 @@ export const LOOK = {
   m3: { outfit: { garment: 'suit', color: '#3a4a3a', tie: '#2a2a2a' }, hair: HAIR.side('#8a8a90'), hairColor: '#8a8a90', seed: 'm3', mustache: true },
   w1: { outfit: { garment: 'sweater', color: '#6a5a3a' }, hair: HAIR.cap('#3a5a7a', '#d8d0c0', '#4a3020'), hairColor: '#4a3020', seed: 'w1' },
   w2: { outfit: { garment: 'sweater', color: '#4a5a6a' }, hair: HAIR.beanie('#7a3a3a', '#d8c080'), hairColor: '#3a2a20', seed: 'w2' },
+  w3: { outfit: { garment: 'sweater', color: '#7a3a2a' }, hair: HAIR.cap('#2a2a2a', '#d8d0c0', '#3a2a20'), hairColor: '#3a2a20', seed: 'w3' },
   c1: { outfit: { garment: 'shirt', color: '#f4efe0' }, hair: HAIR.turban('#f0e8d8'), hairColor: '#2a1a14', seed: 'c1' },
   c2: { outfit: { garment: 'tunic', color: '#e8902a' }, hair: HAIR.turban('#c8402a'), hairColor: '#2a1a14', seed: 'c2' },
   c3: { outfit: { garment: 'shirt', color: '#3a9a90' }, hair: HAIR.short('#1a1210'), hairColor: '#1a1210', seed: 'c3' },
