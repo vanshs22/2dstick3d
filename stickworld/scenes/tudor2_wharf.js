@@ -2,6 +2,7 @@
 import { buildPlace } from '../sets/place.js';
 import { mk, directed, runDirected, look, react } from './tudor2_lib.js';
 import { iceBlock } from './tudor_props.js';
+import * as P3 from './props3d.js';
 export const LOOK = { frame: 50, lum: 111, sat: 123 };
 export async function build(ctx) {
   const { THREE, scene } = ctx;
@@ -16,7 +17,7 @@ export async function build(ctx) {
   ctx.walk = ctx.walker(ctx, ctx.cast.w1, { path: [[-0.7, 4.8], [-0.7, 13.2]], speed: 1.45, t0: 0.6 });
   await directed(ctx, {
     S02: { rig: 'track', subject: 'w1', offset: [-2.7, 0.2, -0.2], height: 1.3, lead: 0.4, lookDy: 0.0, fov: 50, move: { at: 0, dur: 1.4 }, fg: P.placed.all.filter(e => (e.o.position.x < -1.2 && e.o.position.z > 6)).map(e => e.o) },
-    S03: { rig: 'orbit', center: [2.2, 1.4, 3.4], radius: 2.7, height: 1.4, a0: -42, a1: 18, fov: 50, move: { at: 0.15, dur: 1.5, ease: 'out' }, fg: P.placed.all.filter(e => (e.id === 'barrel' || e.id === 'crate' || e.o.userData.model === 'crate') && e.o.position.z > 4.5 && e.o.position.x > 1).map(e => e.o) } });
+    S03: { rig: 'orbit', center: [2.2, 1.4, 3.4], radius: 2.7, height: 1.4, a0: -42, a1: 18, fov: 50, move: { at: 0.15, dur: 1.5, ease: 'out' }, autoFg: [{ make: (T) => P3.barrel(T), q: 0.1, along: 2.2, lateral: 0.6, y: 0 }], fg: P.placed.all.filter(e => (e.id === 'barrel' || e.id === 'crate' || e.o.userData.model === 'crate') && e.o.position.z > 4.5 && e.o.position.x > 1).map(e => e.o) } });
   ctx.mustSee([]); look(ctx); return P;
 }
 export function frame(ctx, f) { const t = f / ctx.fps, C = ctx.cast; ctx.walk(t); runDirected(ctx, t); Object.values(C).forEach((c, i) => ctx.life(c, t, i + 3));

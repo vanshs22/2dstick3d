@@ -39,6 +39,20 @@ for i in range(1, len(clips)):
 pic = f'{OUT}/picture.mp4'
 run('ffmpeg', '-y', '-v', 'error', *args, *(['-filter_complex', ';'.join(fc), '-map', f'[{prev}]'] if fc else []), '-c:v', 'libx264', '-crf', '17', '-pix_fmt', 'yuv420p', pic)
 
+# ---------- captions (the references burn word captions in: 1-3 words at a time, bold white, dark outline, lower third)
+if F.get('captions', True):
+    W = json.load(open(f"{D}/{os.path.splitext(F['voice'])[0]}.words.json")); groups = []; cur = []
+    for w, a0, b0 in W:
+        cur.append((w, a0 + F['offset'], b0 + F['offset']))
+        if len(cur) >= 3 or w.endswith(('.', ',', '?', '!')) or (cur and len(cur) >= 2 and len(w) > 6): groups.append(cur); cur = []
+    if cur: groups.append(cur)
+    esc = lambda x: ''.join(ch for ch in x if ch.isalnum() or ch in " '-").replace("'", '\\\\\\\'')
+    flt = []
+    for i, g in enumerate(groups):
+        t0 = g[0][1]; t1 = (groups[i + 1][0][1] if i + 1 < len(groups) else g[-1][2] + 0.4); txt = esc(' '.join(x[0] for x in g)).upper()
+        flt.append(f"drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='{txt}':enable='between(t,{t0:.2f},{t1:.2f})':x=(w-text_w)/2:y=h*0.72:fontsize=h*0.036:fontcolor=white:borderw=7:bordercolor=black@0.9")
+    capped = f'{OUT}/picture_cap.mp4'; run('ffmpeg', '-y', '-v', 'error', '-i', pic, '-vf', ','.join(flt), '-c:v', 'libx264', '-crf', '17', '-pix_fmt', 'yuv420p', capped); pic = capped
+
 # ---------- sound
 def load(p):
     pcm = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout

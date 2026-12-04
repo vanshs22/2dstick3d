@@ -2,6 +2,7 @@
 import { buildPlace } from '../sets/place.js';
 import { mk, directed, runDirected, look, react } from './tudor2_lib.js';
 import { iceBlock } from './tudor_props.js';
+import * as P3 from './props3d.js';
 export const LOOK = { frame: 380, lum: 111, sat: 123 };
 export async function build(ctx) {
   const { THREE, scene } = ctx;
@@ -15,9 +16,9 @@ export async function build(ctx) {
   ctx.cast = { c1: C('c1', -1.6, 6.0, Math.PI, { hands: { L: 'rest:chin' } }), c2: C('c2', -0.8, 6.5, Math.PI * 1.1), c3: C('c3', 0.0, 6.1, Math.PI * 0.95, { hands: { R: 'point' } }), c4: C('c4', 0.9, 6.6, Math.PI * 1.05), c5: C('c5', 1.7, 6.2, Math.PI * 0.9, { hands: { L: 'rest:hip' } }), tudor: C('tudor', 3.6, 5.2, Math.PI * 1.1, { emotion: 'focused', hands: { L: 'rest:hip' } }) };
   const par = P.placed.parasol;
   await directed(ctx, {
-    S08: { rig: 'crane', from: [-8, 9.0, -3], to: [-2.2, 2.4, -0.8], look: [-3, 1, 15], look1: [-3, 2.5, 15.5], fov: 50, move: { at: 0.1, dur: 1.7 }, fg: [P.placed.island_tree_01, P.placed.parasol] },
-    S09: { rig: 'dolly', from: [-3.4, 1.45, 3.4], to: [2.6, 1.5, 3.6], look: [-0.6, 1.4, 6.2], look1: [0.8, 1.4, 6.2], fov: 50, move: { at: 0, dur: 1.6 }, fg: [P.placed.parasol] },
-    S10: { rig: 'orbit', center: [-0.2, 2.1, 8.6], radius: 3.2, height: 1.1, a0: -50, a1: 20, fov: 46, move: { at: 0.1, dur: 1.5, ease: 'out' }, fg: [P.placed.crate, P.placed.barrel] } });
+    S08: { rig: 'crane', from: [-8, 9.0, -3], to: [-2.2, 2.4, -0.8], look: [-3, 1, 15], look1: [-3, 2.5, 15.5], fov: 50, move: { at: 0.1, dur: 1.7 }, autoFg: [{ make: (T) => P3.parasol(T), q: 0.35, along: 3.0, lateral: 0.9 }], fg: [P.placed.island_tree_01, P.placed.parasol] },
+    S09: { rig: 'dolly', from: [-3.4, 1.45, 3.4], to: [2.6, 1.5, 3.6], look: [-0.6, 1.4, 6.2], look1: [0.8, 1.4, 6.2], fov: 50, move: { at: 0, dur: 1.6 }, autoFg: [{ make: (T) => P3.parasol(T, { color: '#2a7ac8' }), q: 0.25, along: 1.2, lateral: 0.3 }, { make: (T) => P3.crate(T), q: 0.6, along: 1.0, lateral: -0.3 }], fg: [P.placed.parasol] },
+    S10: { rig: 'orbit', center: [-0.2, 2.1, 8.6], radius: 3.2, height: 1.1, a0: -50, a1: 20, fov: 46, move: { at: 0.1, dur: 1.5, ease: 'out' }, autoFg: [{ make: (T) => P3.crate(T), q: 0.1, along: 2.2, lateral: 0.55, y: 0.85 }, { make: (T) => P3.barrel(T), q: 0.1, along: 2.2, lateral: 0.55 }, { make: (T) => P3.barrel(T), q: 0.6, along: 2.0, lateral: -0.55, y: 0.5 }]   /* stacked cargo, tall enough to sit in a low-angle frame */, fg: [P.placed.crate, P.placed.barrel] } });
   ctx.mustSee([]); look(ctx, { sat: 1.12 }); return P;
 }
 export function frame(ctx, f) { const t = f / ctx.fps, C = ctx.cast; runDirected(ctx, t); Object.values(C).forEach((c, i) => ctx.life(c, t, i + 1));

@@ -8,7 +8,11 @@ export async function shotDoc() { return (await (await fetch('/films/tudor2/shot
 export async function directed(ctx, rigs) {
   const doc = await shotDoc(); ctx.directed = [];
   for (const [id, r] of Object.entries(rigs)) { const sd = doc.find(x => x.id === id); if (!sd) throw new Error('no such shot ' + id); const shot = Object.assign({ id, t0: sd.t0, t1: sd.t1 }, r), fg = r.fg;
-    for (const m of lintShotRig(ctx, shot, fg === undefined ? {} : { fg })) console.error('CAMERA ISSUE ' + m);
+    // autoFg: place real objects between the camera path and the subject so the move has parallax BY CONSTRUCTION (not by luck)
+    const fgl = [...(fg || [])]; if (r.autoFg) { ctx.scene.updateMatrixWorld(true); const cam = makeRig(ctx, shot);
+      for (const o of r.autoFg) { const t = shot.t0 + (shot.t1 - shot.t0) * (o.q ?? 0.2), c = cam(t), pos = new ctx.THREE.Vector3(...c.pos), look = new ctx.THREE.Vector3(...c.look), dir = look.clone().sub(pos).setY(0).normalize(), right = new ctx.THREE.Vector3(-dir.z, 0, dir.x);
+        const obj = o.make(ctx.THREE); const p = pos.clone().addScaledVector(dir, o.along ?? 1.4).addScaledVector(right, o.lateral ?? 0.5); obj.position.set(p.x, o.y ?? 0, p.z); obj.rotation.y = o.rot ?? 0; ctx.scene.add(obj); obj.updateMatrixWorld(true); fgl.push(obj); } }
+    for (const m of lintShotRig(ctx, shot, fgl.length ? { fg: fgl } : {})) console.error('CAMERA ISSUE ' + m);
     ctx.directed.push({ shot, run: makeRig(ctx, shot) }); }
 }
 export function runDirected(ctx, t) { const d = ctx.directed.find(x => t >= x.shot.t0 - 1e-6 && t < x.shot.t1 + 1e-6) || ctx.directed[ctx.directed.length - 1], c = d.run(t);

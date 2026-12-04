@@ -17,6 +17,20 @@ description: Make a 55-66 s vertical story short in the Rick's Clips style - 2D 
 
 The other references cover measurement data, sources and the old kit notes.
 
+## PRODUCTION SYSTEM v3 (read before anything else; supersedes the older stage order where they differ)
+The system is a small animation studio, not an image generator. Order: script -> story structure (a physical event that PROVES each beat) ->
+visual direction -> **shots.json** (15 fields per shot; `node stickworld/web/shotlint.js films/<f>/shots.json` must print `shot lint OK`) ->
+assets -> sets (one DISTINCT set per location) -> character animation -> cinematography -> animatic (`FAST=1`) -> final render -> edit -> sound -> QC.
+- Benchmark: `references/REFERENCE_FILM_ANALYSIS.md` (13 distinct reference videos). Diagnosis of our past failures: `references/SYSTEM_AUDIT.md`.
+  Full method, rig table, standards: `references/FILM_PRODUCTION_SYSTEM.md`.
+- Camera: **never zoom**. Use `web/cinema.js` rigs (dolly, track, orbit, crane, over, pov, static) at a fixed lens; `CAMERA ISSUE` = lens change > 5 %,
+  no foreground parallax, dolly < 0.6 m. Measured proof: lens zoom indep. motion 0.015, dolly with foreground 0.20, orbit 0.61, track of a walker 0.43
+  (references 0.17-0.45). Measure any clip with `tools/ref_study.py`.
+- Characters walk (`web/walker.js`: path, planted feet 0.5 mm/frame, turns to a target), react in staggered groups (`react`), perform with `perform()`.
+- Worlds move (`web/activity.js`): water scroll, rocking ships, rising smoke, falling snow/rain, flags, gulls, motes, custom time functions.
+- Scenes per set live in `scenes/tudor2_*.js`; copy the pattern (build set + cast + `directed(ctx, {S01: rig...})`, `frame()` = `runDirected` + life + reactions).
+- Captions are burned in by `tools/film.py` (on by default); sound events come from `film.json` (`crack scrape gasp laugh murmur wind tick coin drip boom glitter splash whoosh hit waves`) with music gaps before reveals.
+
 ## Rules
 - Original stories, characters and sets. Use the reference videos only for measurement and side-by-side checks.
 - The voice is never edited. The picture is timed to it, and every visual lands 0-3 frames before its word.
