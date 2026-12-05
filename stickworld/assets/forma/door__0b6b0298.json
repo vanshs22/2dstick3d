@@ -1,0 +1,195 @@
+{
+ "name": "door",
+ "key": "door|[[\"arched\",false],[\"h\",2.1],[\"planks\",5],[\"seed\",2],[\"w\",1]]|dayClean",
+ "params": {
+  "w": 1,
+  "h": 2.1,
+  "planks": 5,
+  "arched": false,
+  "seed": 2
+ },
+ "style": "dayClean",
+ "hash": "0b6b0298",
+ "files": {
+  "0": "door__0b6b0298_lod0.glb",
+  "1": "door__0b6b0298_lod1.glb",
+  "2": "door__0b6b0298_lod2.glb"
+ },
+ "lods": {
+  "0": {
+   "file": "door__0b6b0298_lod0.glb",
+   "parts": 3,
+   "verts": 136,
+   "faces": 210,
+   "bytes": 12824,
+   "genMs": 182.3,
+   "bboxForma": {
+    "min": [
+     -0.68,
+     -0.08,
+     0
+    ],
+    "max": [
+     0.68,
+     0.08,
+     2.24
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -0.68,
+     0,
+     -0.08
+    ],
+    "max": [
+     0.68,
+     2.24,
+     0.08
+    ]
+   }
+  },
+  "1": {
+   "file": "door__0b6b0298_lod1.glb",
+   "parts": 3,
+   "verts": 112,
+   "faces": 162,
+   "bytes": 11380,
+   "genMs": 196.4,
+   "bboxForma": {
+    "min": [
+     -0.68,
+     -0.08,
+     0
+    ],
+    "max": [
+     0.68,
+     0.08,
+     2.24
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -0.68,
+     0,
+     -0.08
+    ],
+    "max": [
+     0.68,
+     2.24,
+     0.08
+    ]
+   }
+  },
+  "2": {
+   "file": "door__0b6b0298_lod2.glb",
+   "parts": 3,
+   "verts": 104,
+   "faces": 146,
+   "bytes": 11284,
+   "genMs": 194,
+   "bboxForma": {
+    "min": [
+     -0.68,
+     -0.08,
+     0
+    ],
+    "max": [
+     0.68,
+     0.08,
+     2.24
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -0.68,
+     0,
+     -0.08
+    ],
+    "max": [
+     0.68,
+     2.24,
+     0.08
+    ]
+   }
+  }
+ },
+ "formaVersion": "forma 0.4.5",
+ "dims": {
+  "w": 1.36,
+  "l": 0.16,
+  "h": 2.24
+ },
+ "bboxScene": {
+  "min": [
+   -0.68,
+   0,
+   -0.08
+  ],
+  "max": [
+   0.68,
+   2.24,
+   0.08
+  ]
+ },
+ "bboxForma": {
+  "min": [
+   -0.68,
+   -0.08,
+   0
+  ],
+  "max": [
+   0.68,
+   0.08,
+   2.24
+  ]
+ },
+ "pivot": "plan centre (x=0,y=0), z=0 at ground contact",
+ "groundContact": {
+  "y": 0,
+  "kind": "base"
+ },
+ "topY": 2.24,
+ "collision": [
+  {
+   "box": [
+    [
+     -0.62,
+     -0.1,
+     0
+    ],
+    [
+     0.62,
+     0.1,
+     2.24
+    ]
+   ],
+   "kind": "solid"
+  }
+ ],
+ "collisionScene": [
+  {
+   "box": [
+    [
+     -0.62,
+     0,
+     -0.1
+    ],
+    [
+     0.62,
+     2.24,
+     0.1
+    ]
+   ],
+   "kind": "solid"
+  }
+ ],
+ "materials": [
+  "wood_a",
+  "wood_dark",
+  "iron"
+ ],
+ "lights": [],
+ "tags": [
+  "door"
+ ]
+}

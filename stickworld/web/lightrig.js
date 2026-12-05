@@ -8,7 +8,7 @@ export function shaft(ctx, from, to, { radius = 0.9, color = '#ffe8b0', opacity 
 const R = {
   coldDawn: { fogC: '#d8a8c8', fogN: 30, fogF: 220, exp: 1.0, rim: ['#9ad0ff', 1.4, [-6, 4, 8]], fill: ['#7aa0e8', 0.55, [6, 3, -4]], grade: { sat: 1.18 }, bloom: [0.45, 0.9] },
   goldenHarbour: { fogC: '#f0b890', fogN: 25, fogF: 200, exp: 1.0, rim: ['#ffd8a0', 1.8, [-5, 3, 9]], fill: ['#6a8ad8', 0.5, [6, 2, -3]], grade: { sat: 1.2 }, bloom: [0.5, 0.85] },
-  lanternHold: { fogC: '#1a1210', fogN: 6, fogF: 26, exp: 1.15, rim: ['#ffb060', 1.2, [-3, 2.5, 5]], fill: ['#2a3a78', 0.35, [3, 2, -2]], grade: { sat: 1.1 }, bloom: [0.7, 0.8], practicals: [['#ffb25a', 26, [0, 3.2, 3.8], 12]] },
+  lanternHold: { fogC: '#2b438a', fogN: 8, fogF: 60, exp: 1.15, rim: ['#ffb060', 1.2, [-3, 2.5, 5]], fill: ['#2a3a78', 0.35, [3, 2, -2]], grade: { sat: 1.1 }, bloom: [0.7, 0.8], practicals: [['#ffb25a', 26, [0, 3.2, 3.8], 12]] },
   tropicalNoon: { fogC: '#bfe0ff', fogN: 40, fogF: 260, exp: 0.82, rim: ['#fff4d8', 1.0, [-4, 6, 6]], fill: ['#2a6ad8', 0.7, [4, 1, -2]], bounce: ['#ffe0a0', 0.5], grade: { sat: 1.22 }, bloom: [0.35, 1.0] },
   countingHouse: { fogC: '#3a2418', fogN: 8, fogF: 30, exp: 1.1, rim: ['#a8c8ff', 0.9, [2, 2.5, 6]], fill: ['#ffb870', 0.5, [-2, 1.5, 3]], grade: { sat: 1.1 }, bloom: [0.4, 1.0], practicals: [['#ffc477', 10, [-0.4, 2.4, 2.2], 8]] },
   interiorSoft: { fogC: '#d8c8b0', fogN: 10, fogF: 50, exp: 1.0, rim: ['#ffffff', 0.5, [0, 3, 6]], fill: ['#ffd8b0', 0.4, [2, 2, 2]], grade: { sat: 1.1 }, bloom: [0.3, 1.1] },

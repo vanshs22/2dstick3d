@@ -3,7 +3,7 @@
 import { buildPlace } from '../sets/place.js';
 import { mk } from './tudor2_lib.js';
 import { makeWorld } from '../web/world.js';
-import { formaAsset, placeForma, registerForma } from '../web/formaAssets.js';
+import { harbourDressing } from './forma_sets.js';
 export const LOOK = { frame: 3, lum: 90, sat: 118, fixed: { exposure: 2.2, sat: 0.8 } };   // fixed grade: both variants are graded identically (no per-scene auto-calibration)
 export const CAMS = [
   { id: 'establish', pos: [0.4, 2.3, 1.2], look: [-0.8, 2.0, 12], fov: 52 },
@@ -23,20 +23,7 @@ export async function setup(ctx, variant) {
   lightRig(ctx, 'lanternHold', { subject: [0, 1.3, 10] });
   ctx.stats = { assets: 0, missing: [] };
   if (variant === 'new') {
-    const put = async (name, params, x, z, o = {}) => { const g = await formaAsset(THREE, name, params, { style: 'nightHarbour', lights: o.lights, ...o.asset }); if (!g) { ctx.stats.missing.push(name); return null; } placeForma(g, W, x, z, { y: o.y, yaw: o.yaw || 0, scale: o.scale || 1 }); g.traverse(m => { if (m.isMesh) m.castShadow = m.receiveShadow = true; }); scene.add(g); ctx.stats.assets++; return g; };
-    ctx.formaPut = put;
-    const pier = await put('pier', { len: 10.2, wid: 6.0, deckTop: 0.91 }, 0, 5.0, { y: 0 }); if (pier) registerForma(W, pier);
-    const ship = await put('ship', {}, -8.6, 15.5, { y: 0, yaw: 0, lights: true, lightScale: 1 });   // bow toward +z, hull alongside the pier
-    const bl = [['building', { w: 7, d: 5, floors: 3, wall: 'brick', seed: 5 }, -9, -9, 0], ['building', { w: 8, d: 5, floors: 2, wall: 'brick', roof: 'gable', bays: 4, seed: 9 }, 5, -10, 0], ['building', { w: 9, d: 5, floors: 4, wall: 'plaster', bays: 4, seed: 11 }, -1, -16, 0]];
-    for (const [n, p, x, z, yaw] of bl) await put(n, p, x, z, { yaw: Math.PI });   // fronts face the harbour (+z)
-    await put('lamp', { h: 3.4 }, -1.5, 3.5, { lights: true });
-    // dock dressing on the pier: crates, barrels, bollards come with the pier
-    const D = 0.91; for (const [s, x, z, yaw] of [[1, 1.3, 6.6, 0.3], [2, -1.2, 6.3, -0.2], [3, 1.9, 5.8, 0.1]]) { const c = await put('crate', { w: 0.9, d: 0.7, h: 0.7, seed: s }, x, z, { y: D, yaw }); if (c) registerForma(W, c, { cover: true }); }
-    for (const [x, z, s] of [[1.15, 11.0, 2], [-1.3, 7.1, 1], [-1.9, 7.2, 3]]) { const b = await put('barrel', { seed: s }, x, z, { y: D }); if (b) registerForma(W, b, { cover: true }); }
-    const cs = [[0, 9.6, 0.0, 1.5], [0.9, 9.7, 0.25, 1.5], [0.35, 9.65, 0.5, 1.2]]; let k = 0; for (const [x, z, , sc] of cs) { const c = await put('crate', { w: 1.2, d: 0.9, h: 0.9, seed: 20 + k }, x - 0.6, z, { y: D + (k === 2 ? 0.9 : 0), yaw: 0.05 * k }); if (c) registerForma(W, c, { cover: true }); k++; }
-    await put('rope', { kind: 'coil', coils: 4 }, 2.0, 12.3, { y: D });
-    await put('rope', { kind: 'span', dx: 2.6, dy: 0, dz: 2.1, sag: 0.4 }, -2.7, 14.6, { y: D });   // pier-head to the ship (rope spans the gap)
-    await put('post', { kind: 'piling', h: 1.4, below: 1.8 }, 2.9, 15.1, { y: D - 0.2 });
+    await harbourDressing(ctx, W, { ship: true });   // shared Forma dressing (scenes/forma_sets.js), includes the Forma ship for this A/B
   }
   const guard = mk(ctx, 'm1', 0.9, 9.0, Math.PI, { action: 'stand', emotion: 'focused', outfit: { garment: 'coat', color: '#1f2a3a', pants: '#1a1a22' } }, 1.12, 0); ctx.cast = { guard };
   ctx.dof.range.value = 1.0; ctx.dof.maxR.value = 2.0; ctx.caption('');

@@ -8,7 +8,10 @@ for (const dir of ['web', 'scenes', 'sets']) for (const f of fs.readdirSync(path
   if (r.status) { console.error(`SYNTAX ERROR in ${dir}/${f}\n${r.stderr.split('\n').slice(0, 5).join('\n')}`); process.exit(2); } }
 const root = path.dirname(new URL(import.meta.url).pathname);
 const types = { '.js': 'text/javascript', '.html': 'text/html', '.png': 'image/png', '.jpg': 'image/jpeg', '.hdr': 'application/octet-stream', '.glb': 'model/gltf-binary', '.json': 'application/json', '.gltf': 'model/gltf+json', '.bin': 'application/octet-stream' };
-const srv = http.createServer((q, r) => { const p = path.join(root, decodeURIComponent(q.url.split('?')[0]));
+let formaMod = null;   // on-demand Forma generation (optional): the page asks for a missing asset, we generate it with the external Forma process and rewrite index.json
+const srv = http.createServer(async (q, r) => {
+  if (q.url.startsWith('/__forma_gen')) { try { const u = new URL(q.url, 'http://x'); formaMod = formaMod || await import('./forma/index.mjs'); const mf = formaMod.generate(u.searchParams.get('name'), JSON.parse(u.searchParams.get('params') || '{}'), { style: u.searchParams.get('style') || 'nightHarbour' }); if (mf) formaMod.writeIndex(); r.writeHead(mf ? 200 : 501); return r.end(mf ? 'ok' : 'forma not installed'); } catch (e) { console.error('forma gen failed:', String(e.message).slice(0, 400)); r.writeHead(500); return r.end('fail'); } }
+  const p = path.join(root, decodeURIComponent(q.url.split('?')[0]));
   if (!p.startsWith(root) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { r.writeHead(404); return r.end(); }
   r.writeHead(200, { 'content-type': types[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(r); }).listen(0);
 const port = srv.address().port;

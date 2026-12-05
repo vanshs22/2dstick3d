@@ -1,0 +1,199 @@
+{
+ "name": "boat",
+ "key": "boat|[[\"beam\",1.45],[\"depth\",0.55],[\"len\",3.8],[\"oars\",true],[\"seed\",5]]|dayClean",
+ "params": {
+  "len": 3.8,
+  "beam": 1.45,
+  "depth": 0.55,
+  "oars": true,
+  "seed": 5
+ },
+ "style": "dayClean",
+ "hash": "a475f6e6",
+ "files": {
+  "0": "boat__a475f6e6_lod0.glb",
+  "1": "boat__a475f6e6_lod1.glb",
+  "2": "boat__a475f6e6_lod2.glb"
+ },
+ "lods": {
+  "0": {
+   "file": "boat__a475f6e6_lod0.glb",
+   "parts": 9,
+   "verts": 576,
+   "faces": 926,
+   "bytes": 40736,
+   "genMs": 238.4,
+   "bboxForma": {
+    "min": [
+     -1.53,
+     -1.9,
+     0
+    ],
+    "max": [
+     1.53,
+     2.2,
+     0.57
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -1.53,
+     0,
+     -1.9
+    ],
+    "max": [
+     1.53,
+     0.57,
+     2.2
+    ]
+   }
+  },
+  "1": {
+   "file": "boat__a475f6e6_lod1.glb",
+   "parts": 9,
+   "verts": 398,
+   "faces": 566,
+   "bytes": 30892,
+   "genMs": 194.3,
+   "bboxForma": {
+    "min": [
+     -1.53,
+     -1.9,
+     0
+    ],
+    "max": [
+     1.53,
+     2.19,
+     0.57
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -1.53,
+     0,
+     -1.9
+    ],
+    "max": [
+     1.53,
+     0.57,
+     2.19
+    ]
+   }
+  },
+  "2": {
+   "file": "boat__a475f6e6_lod2.glb",
+   "parts": 6,
+   "verts": 333,
+   "faces": 524,
+   "bytes": 25708,
+   "genMs": 215,
+   "bboxForma": {
+    "min": [
+     -0.71,
+     -1.9,
+     0
+    ],
+    "max": [
+     0.74,
+     2.19,
+     0.57
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -0.74,
+     0,
+     -1.9
+    ],
+    "max": [
+     0.71,
+     0.57,
+     2.19
+    ]
+   }
+  }
+ },
+ "formaVersion": "forma 0.4.5",
+ "dims": {
+  "w": 3.06,
+  "l": 4.1,
+  "h": 0.57
+ },
+ "bboxScene": {
+  "min": [
+   -1.53,
+   0,
+   -1.9
+  ],
+  "max": [
+   1.53,
+   0.57,
+   2.2
+  ]
+ },
+ "bboxForma": {
+  "min": [
+   -1.53,
+   -1.9,
+   0
+  ],
+  "max": [
+   1.53,
+   2.2,
+   0.57
+  ]
+ },
+ "pivot": "plan centre; z=0 keel (beached)",
+ "groundContact": {
+  "y": 0,
+  "kind": "keel"
+ },
+ "topY": 0.6000000000000001,
+ "collision": [
+  {
+   "box": [
+    [
+     -0.725,
+     -1.9,
+     0
+    ],
+    [
+     0.725,
+     2.1999999999999997,
+     0.55
+    ]
+   ],
+   "kind": "solid"
+  }
+ ],
+ "collisionScene": [
+  {
+   "box": [
+    [
+     -0.725,
+     0,
+     -1.9
+    ],
+    [
+     0.725,
+     0.55,
+     2.1999999999999997
+    ]
+   ],
+   "kind": "solid"
+  }
+ ],
+ "materials": [
+  "wood_c",
+  "wood_dark",
+  "wood_a",
+  "wood_b",
+  "iron"
+ ],
+ "lights": [],
+ "tags": [
+  "boat",
+  "beach",
+  "harbour"
+ ]
+}

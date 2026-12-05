@@ -41,7 +41,7 @@ export function card(spec, x, z, { y = 0, scale = 1 } = {}) {
   if (Array.isArray(spec.hair)) spec = Object.assign({}, spec, { hair: HAIR[spec.hair[0]](...spec.hair.slice(1)) }); // film JSON form // film JSON form
   const cv = drawStick(spec);
   if (cv.issues.length) console.error('CARD ISSUES', spec.action, cv.issues.join(', '));
-  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
   const glowTex = new THREE.CanvasTexture(cv.glow); glowTex.colorSpace = THREE.SRGBColorSpace;
   const mat = new THREE.MeshStandardMaterial({ map: tex, alphaTest: 0.5, roughness: 1, metalness: 0,
     emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: spec.selfLight ?? 0.5, side: THREE.DoubleSide,
@@ -123,10 +123,10 @@ const dofPass = new ShaderPass({
       acc+=texture2D(tDiffuse,uv).rgb*w; wsum+=w; } }
     gl_FragColor=vec4(acc/wsum,1.); }` });
 const gradePass = new ShaderPass({
-  uniforms: { tDiffuse: { value: null }, sat: { value: 1.1 }, lift: { value: new THREE.Vector3(0, 0, 0) }, gain: { value: new THREE.Vector3(1, 1, 1) }, vig: { value: 0.25 } },
+  uniforms: { tDiffuse: { value: null }, px: { value: new THREE.Vector2(1 / W, 1 / H) }, sharp: { value: 0.45 }, sat: { value: 1.1 }, lift: { value: new THREE.Vector3(0, 0, 0) }, gain: { value: new THREE.Vector3(1, 1, 1) }, vig: { value: 0.25 } },
   vertexShader: 'varying vec2 vUv; void main(){vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader: `uniform sampler2D tDiffuse; uniform float sat,vig; uniform vec3 lift,gain; varying vec2 vUv;
-  void main(){ vec3 c=texture2D(tDiffuse,vUv).rgb; float l=dot(c,vec3(.2126,.7152,.0722)); c=mix(vec3(l),c,sat); c=c*gain+lift*(1.-c);
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float sat,vig,sharp; uniform vec2 px; uniform vec3 lift,gain; varying vec2 vUv;
+  void main(){ vec3 c=texture2D(tDiffuse,vUv).rgb; vec3 bl=(texture2D(tDiffuse,vUv+vec2(px.x,0.)).rgb+texture2D(tDiffuse,vUv-vec2(px.x,0.)).rgb+texture2D(tDiffuse,vUv+vec2(0.,px.y)).rgb+texture2D(tDiffuse,vUv-vec2(0.,px.y)).rgb)*.25; c=clamp(c+(c-bl)*sharp,0.,1.5); float l=dot(c,vec3(.2126,.7152,.0722)); c=mix(vec3(l),c,sat); c=c*gain+lift*(1.-c);
     float v=1.-vig*smoothstep(.45,.95,length((vUv-.5)*vec2(1.,1.4))); gl_FragColor=vec4(c*v,1.); }` });
 const composer = new EffectComposer(renderer);
 composer.setPixelRatio(1); composer.setSize(W, H);

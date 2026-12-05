@@ -100,10 +100,11 @@ function outdoors(ctx, A) {
 // ---------- items: real models placed by rules
 async function placeItems(ctx, A, items) {
   const { THREE, scene } = ctx, placed = {}, R = A.room;
-  for (const it of items) {
+  for (let it of items) {
     let o;
+    if (ctx.useForma && !it.forma && !it.id && FORMA_AUTO[it.prop] && !it.noForma) { const [fn, fp] = FORMA_AUTO[it.prop](it.opts || {}); it = { ...it, forma: fn, fp: { ...fp, ...(it.fp || {}) } }; }
     // optional Forma asset (`forma: 'crate', fp: {params}, fstyle`): used when generated GLBs exist, else falls back to it.id / it.prop below
-    if (it.forma) { const g = await formaAsset(THREE, it.forma, it.fp || {}, { style: it.fstyle }); if (g) { o = new THREE.Group(); o.add(g); const b = new THREE.Box3().setFromObject(g); o.userData.size = b.getSize(new THREE.Vector3()); o.userData.top = b.max.y; o.userData.model = it.forma; } }
+    if (it.forma) { const g = await formaAsset(THREE, it.forma, it.fp || {}, { style: it.fstyle || ctx.formaStyle }); if (g) { o = new THREE.Group(); o.add(g); const b = new THREE.Box3().setFromObject(g); o.userData.size = b.getSize(new THREE.Vector3()); o.userData.top = b.max.y; o.userData.model = it.forma; o.userData.forma = true; } }
     if (o) { /* forma */ } else if (it.id) o = await model(THREE, it.id, { height: it.height });
     else { if (!P3[it.prop]) throw new Error(`unknown prop '${it.prop}' (builders: scenes/props3d.js, scenes/kitchenware.js)`); const raw = P3[it.prop](THREE, it.opts || {}), b = new THREE.Box3().setFromObject(raw), c = b.getCenter(new THREE.Vector3());   // same origin rule as scans: bottom centre
       raw.position.set(-c.x, -b.min.y, -c.z); o = new THREE.Group(); o.add(raw); o.userData.size = b.getSize(new THREE.Vector3()); o.userData.top = raw.userData.top; o.userData.model = it.prop; }
@@ -114,7 +115,7 @@ async function placeItems(ctx, A, items) {
     // procedural props are built with their FRONT toward +z (doors, worktop lip, hooks): on/against a wall they turn to face INTO the room.
     // (Bug found in round 4: a back-wall counter run faced the wall, its splashback stood at the front and hid the worktop.)
     const wallSide = it.wall || it.against;
-    o.rotation.y = it.rot ?? (it.prop && wallSide ? { back: Math.PI, left: Math.PI / 2, right: -Math.PI / 2 }[wallSide] ?? 0 : 0);
+    o.rotation.y = it.rot ?? ((it.prop || it.forma) && wallSide ? { back: Math.PI, left: Math.PI / 2, right: -Math.PI / 2 }[wallSide] ?? 0 : 0);
     const depth = Math.abs(Math.cos(o.rotation.y)) * sz.z + Math.abs(Math.sin(o.rotation.y)) * sz.x, width = Math.abs(Math.cos(o.rotation.y)) * sz.x + Math.abs(Math.sin(o.rotation.y)) * sz.z;
     if (it.beside) { const b = placed[it.beside]; if (!b) throw new Error(`'${it.id || it.prop}' is beside '${it.beside}', which is not placed (yet)`);
       // beside: sit at the named side of the other object's real edge, turned to face it (chairs at tables, stools at counters)
@@ -147,7 +148,7 @@ async function placeItems(ctx, A, items) {
     else if (it.ceiling && R) o.position.set(it.ceiling[0], R.h - sz.y, it.ceiling[1]);
     else o.position.set(it.at[0], (it.y || 0) + (ctx.heightAt ? ctx.heightAt(it.at[0], it.at[1]) : 0), it.at[1]);
     // layout check: nothing mounted on the window wall may cover the window opening
-    if (R && R.window && it.prop !== 'curtains' && (it.wall === R.window.wall || it.against === R.window.wall)) { const W = R.window; o.updateMatrixWorld(true); let hit = false;
+    if (R && R.window && it.prop !== 'curtains' && it.forma !== 'window' && (it.wall === R.window.wall || it.against === R.window.wall)) { const W = R.window; o.updateMatrixWorld(true); let hit = false;
       o.traverse(m => { if (!m.isMesh || hit) return; const bb = new THREE.Box3().setFromObject(m);   // per part: a counter run's tall splashback beside the window is fine
         if (bb.max.x > W.x - W.w / 2 + 0.02 && bb.min.x < W.x + W.w / 2 - 0.02 && bb.max.y > W.sill + 0.05 && bb.min.y < W.sill + W.h - 0.02) hit = true; });
       if (hit) console.error(`PLACE ISSUE ${it.id || it.prop} covers the window opening`); }
@@ -157,7 +158,13 @@ async function placeItems(ctx, A, items) {
 }
 
 const onSurface = {};   // support id -> footprints already standing on it (reset per place)
+// Forma is the default source for procedural props that have a parameterised Forma equivalent (spec.forma === false turns it off; no Forma / generation failure -> the old builder runs)
+const FORMA_AUTO = {
+  crate: (o) => ['crate', { w: o.w || 0.9, d: o.d || 0.7, h: o.h || 0.7 }], barrel: () => ['barrel', {}], bench: () => ['furniture', { kind: 'bench' }], lampPost: (o) => ['lamp', { h: o.h || 3.4 }],
+  building: (o) => ['building', { w: o.w || 7, d: o.d || 5, floors: o.floors || 2, wall: o.wall === 'brick' ? 'brick' : 'plaster', ...(o.roof ? { roof: o.roof } : {}), seed: Math.round(((o.w || 7) * 7 + (o.floors || 2) * 3) % 20) }],
+  pier: (o) => ['pier', { len: o.len || 10.2, wid: o.wid || 6.0, deckTop: 0.91 }] };
 export async function buildPlace(ctx, spec) {
+  ctx.useForma = spec.forma !== false; ctx.formaStyle = spec.formaStyle || (spec.time === 'night' ? 'nightHarbour' : spec.archetype === 'tudor' ? 'tudorWarm' : 'dayClean');
   for (const k in onSurface) delete onSurface[k];
   const A = Object.assign({}, ARCHETYPES[spec.archetype] || {}, spec);
   const S = sky(ctx, spec.time || 'day', spec.weather || 'clear');

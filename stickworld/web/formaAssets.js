@@ -4,7 +4,7 @@
 // Never throws when assets are missing: returns null so callers keep their existing props (Forma is optional).
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 const loader = new GLTFLoader(), cache = {}; let index = null;
-const getIndex = async () => index || (index = fetch('/assets/forma/index.json').then(r => r.ok ? r.json() : null).catch(() => null));
+const getIndex = async () => index || (index = fetch('/assets/forma/index.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null));
 export const formaKey = (idx, name, params = {}, style = 'nightHarbour', tint = 1) => { const p = { ...(idx._defaults[name] || {}), ...params }; return `${name}|${JSON.stringify(Object.keys(p).sort().map(k => [k, p[k]]))}|${style}` + (tint !== 1 ? `|tint${tint}` : ''); };
 // ---- procedural surface detail (Forma exports flat PBR colours; the look of wood/brick/rope comes from here, driven by the material ROLE name)
 const tcache = {}, rnd = (s => () => ((s = (s * 16807) % 2147483647) / 2147483647))(12345);
@@ -31,7 +31,9 @@ function styleMesh(m, o) { m.castShadow = o.cast !== false; m.receiveShadow = tr
   if (m.material.emissiveIntensity !== undefined && m.material.emissive && m.material.emissive.getHex() > 0) m.userData.emissive = true; }
 // formaAsset(THREE, name, params, {style, lod: 'auto'|0|1|2, lights, detail, wear}) -> Group (wrapper) | null.   group.userData: manifest, size, top, collision (scene frame), key
 export async function formaAsset(T, name, params = {}, o = {}) { THREE = T; const idx = await getIndex(); if (!idx) return null;
-  const key = formaKey(idx, name, params, o.style, o.tint), file = idx[key]; if (!file) { console.error(`FORMA MISSING ${key}: run  node forma/cli.mjs build <spec>  (asset skipped, caller keeps its fallback)`); return null; }
+  let key = formaKey(idx, name, params, o.style, o.tint), file = idx[key];
+  if (!file && !o.noGen) { try { const r = await fetch('/__forma_gen?name=' + encodeURIComponent(name) + '&params=' + encodeURIComponent(JSON.stringify(params)) + '&style=' + encodeURIComponent(o.style || 'nightHarbour')); if (r.ok) { index = null; const i2 = await getIndex(); file = i2 && i2[key]; } } catch (e) { /* no generator (static hosting): fall through */ } }
+  if (!file) { console.error(`FORMA MISSING ${key}: run  node forma/cli.mjs build <spec>  (asset skipped, caller keeps its fallback)`); return null; }
   const mf = await (cache[file] = cache[file] || fetch('/assets/forma/' + file).then(r => r.json())), lods = Object.keys(mf.files).map(Number).sort();
   const load = (l) => (cache[mf.files[l]] = cache[mf.files[l]] || loader.loadAsync('/assets/forma/' + mf.files[l]).then(g => g.scene));
   const mk = async (l) => { const s = (await load(l)).clone(true); s.traverse(m => m.isMesh && styleMesh(m, o)); const w = new THREE.Group(); w.add(s); return w; };

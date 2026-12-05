@@ -7,4 +7,6 @@ export const FORMA = [
   ['crate', { w: 1.2, d: 0.9, h: 0.9, seed: 20 }], ['crate', { w: 1.2, d: 0.9, h: 0.9, seed: 21 }], ['crate', { w: 1.2, d: 0.9, h: 0.9, seed: 22 }],
   ['barrel', { seed: 1 }], ['barrel', { seed: 2 }], ['barrel', { seed: 3 }],
   ['rope', { kind: 'coil', coils: 4 }], ['rope', { kind: 'span', dx: 2.6, dy: 0, dz: 2.1, sag: 0.4 }], ['post', { kind: 'piling', h: 1.4, below: 1.8 }],
+  ['building', { w: 6, d: 5, floors: 2, wall: 'brick', roof: 'gable', bays: 3, seed: 14 }], ['building', { w: 7, d: 5, floors: 3, wall: 'plaster', bays: 3, seed: 17 }],
+  ['crate', { w: 0.7, d: 0.55, h: 0.5, seed: 23 }],
 ];

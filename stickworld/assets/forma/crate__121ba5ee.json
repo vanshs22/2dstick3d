@@ -1,0 +1,201 @@
+{
+ "name": "crate",
+ "key": "crate|[[\"boards\",5],[\"brace\",true],[\"d\",0.7],[\"h\",0.7],[\"seed\",31],[\"w\",0.9]]|dayClean",
+ "params": {
+  "w": 0.9,
+  "d": 0.7,
+  "h": 0.7,
+  "boards": 5,
+  "brace": true,
+  "seed": 31
+ },
+ "style": "dayClean",
+ "hash": "121ba5ee",
+ "files": {
+  "0": "crate__121ba5ee_lod0.glb",
+  "1": "crate__121ba5ee_lod1.glb",
+  "2": "crate__121ba5ee_lod2.glb"
+ },
+ "lods": {
+  "0": {
+   "file": "crate__121ba5ee_lod0.glb",
+   "parts": 5,
+   "verts": 500,
+   "faces": 828,
+   "bytes": 45636,
+   "genMs": 214.6,
+   "bboxForma": {
+    "min": [
+     -0.47,
+     -0.37,
+     0
+    ],
+    "max": [
+     0.47,
+     0.37,
+     0.7
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -0.47,
+     0,
+     -0.37
+    ],
+    "max": [
+     0.47,
+     0.7,
+     0.37
+    ]
+   }
+  },
+  "1": {
+   "file": "crate__121ba5ee_lod1.glb",
+   "parts": 4,
+   "verts": 332,
+   "faces": 504,
+   "bytes": 31040,
+   "genMs": 208.9,
+   "bboxForma": {
+    "min": [
+     -0.47,
+     -0.37,
+     0
+    ],
+    "max": [
+     0.47,
+     0.37,
+     0.7
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -0.47,
+     0,
+     -0.37
+    ],
+    "max": [
+     0.47,
+     0.7,
+     0.37
+    ]
+   }
+  },
+  "2": {
+   "file": "crate__121ba5ee_lod2.glb",
+   "parts": 4,
+   "verts": 268,
+   "faces": 426,
+   "bytes": 25848,
+   "genMs": 242,
+   "bboxForma": {
+    "min": [
+     -0.47,
+     -0.37,
+     0
+    ],
+    "max": [
+     0.47,
+     0.37,
+     0.7
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -0.47,
+     0,
+     -0.37
+    ],
+    "max": [
+     0.47,
+     0.7,
+     0.37
+    ]
+   }
+  }
+ },
+ "formaVersion": "forma 0.4.5",
+ "dims": {
+  "w": 0.94,
+  "l": 0.74,
+  "h": 0.7
+ },
+ "bboxScene": {
+  "min": [
+   -0.47,
+   0,
+   -0.37
+  ],
+  "max": [
+   0.47,
+   0.7,
+   0.37
+  ]
+ },
+ "bboxForma": {
+  "min": [
+   -0.47,
+   -0.37,
+   0
+  ],
+  "max": [
+   0.47,
+   0.37,
+   0.7
+  ]
+ },
+ "pivot": "plan centre (x=0,y=0), z=0 at ground contact",
+ "groundContact": {
+  "y": 0,
+  "kind": "base"
+ },
+ "topY": 0.7,
+ "collision": [
+  {
+   "box": [
+    [
+     -0.45,
+     -0.35,
+     0
+    ],
+    [
+     0.45,
+     0.35,
+     0.7
+    ]
+   ],
+   "kind": "solid",
+   "cover": true
+  }
+ ],
+ "collisionScene": [
+  {
+   "box": [
+    [
+     -0.45,
+     0,
+     -0.35
+    ],
+    [
+     0.45,
+     0.7,
+     0.35
+    ]
+   ],
+   "kind": "solid",
+   "cover": true
+  }
+ ],
+ "materials": [
+  "wood_a",
+  "wood_b",
+  "wood_c",
+  "wood_dark",
+  "iron"
+ ],
+ "lights": [],
+ "tags": [
+  "stackable",
+  "cover"
+ ]
+}

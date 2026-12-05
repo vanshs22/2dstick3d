@@ -33,7 +33,10 @@ export const ARCHETYPES = {
     items: [
       { id: 'island_tree_01', at: [-5.5, 6] }, { id: 'island_tree_02', at: [4.8, 10.5], rot: 1, height: 6.5 }, { id: 'island_tree_01', at: [9, 7], rot: 2.2 },
       { id: 'coast_rocks_03', at: [6.5, 12] }, { id: 'sand_rocks_small_01', at: [-2.5, 5] }, { id: 'lambis_shell', at: [0.6, 1.6] },
-      { id: 'lifebuoy', at: [-3.4, 3.2], rot: 0.4 }, { id: 'wooden_bucket_01', at: [1.4, 2.3] }, { id: 'ship_pinnace', at: [-30, 150], rot: 0.6, y: -1, height: 30 },   // a tall ship far out at sea, true size
+      { id: 'lifebuoy', at: [-3.4, 3.2], rot: 0.4 }, { id: 'wooden_bucket_01', at: [1.4, 2.3] }, { id: 'ship_pinnace', at: [-30, 150], rot: 0.6, y: -1, height: 30 },
+      // Forma dressing: a beached rowing boat, driftwood pilings, a barrel and crate, a coil of rope
+      { forma: 'boat', fp: {}, at: [4.3, 6.2], rot: 0.5 }, { forma: 'post', fp: { kind: 'piling', h: 1.1, below: 0.3 }, at: [-4.0, 7.4] }, { forma: 'post', fp: { kind: 'piling', h: 0.8, below: 0.3 }, at: [-4.7, 7.9] },
+      { forma: 'barrel', fp: {}, at: [-4.6, 3.6], rot: 0.3 }, { forma: 'crate', fp: { w: 0.7, d: 0.55, h: 0.55 }, at: [-5.2, 4.3], rot: 0.5 }, { forma: 'rope', fp: { kind: 'coil', coils: 4 }, at: [3.0, 4.3] },   // a tall ship far out at sea, true size
     ] },
   // Boston wharf in winter: snow-covered quay, a pier into dark water, a tall ship alongside, stacked ice, barrels and crates, brick warehouses behind.
   wharf: { kind: 'exterior', noShore: true, ground: { kind: 'plaster', base: '#8296b4' }, sea: { z: 6, color: '#2a4a62' }, flat: [0, 3, 30],
@@ -71,7 +74,10 @@ export const ARCHETYPES = {
     { prop: 'derrick', at: [2.2, 8.2], opts: { h: 6, boom: 3.6 }, y: 0.0 }, { prop: 'crate', at: [-2.2, 6.8] }, { prop: 'barrel', at: [-2.9, 7.4] }, { prop: 'sack', at: [3.6, 6.4] }, { prop: 'parasol', at: [-3.4, 4.0] }, { prop: 'parasol', at: [3.6, 3.4], opts: { color: '#2a7ac8' } } ] },
   // counting house: dark panelling, a long desk, ledgers, a window with a harbour view, shelves
   counting: { kind: 'interior', light: 'window', room: { w: 5.2, d: 4.4, h: 3.0, floor: { kind: 'planks', base: '#5a3a22' }, wall: { kind: 'plaster', base: '#7a5a3a' }, wainscot: '#3a2418', window: { wall: 'back', x: 1.4, w: 1.2, h: 1.5, sill: 0.9 } }, items: [
-    { id: 'small_wooden_table_01', at: [-0.4, 2.2] }, { id: 'hanging_industrial_lamp', ceiling: [-0.4, 2.2], height: 0.8 }, { id: 'wall_clock', wall: 'left', at: [2.2, 2.3] }, { id: 'Shelf_01', against: 'back', at: [-1.6] }, { id: 'dining_chair_02', at: [-1.6, 1.0], rot: 0.9 } ] },
+    { id: 'small_wooden_table_01', at: [-0.4, 2.2] }, { id: 'hanging_industrial_lamp', ceiling: [-0.4, 2.2], height: 0.8 }, { id: 'wall_clock', wall: 'left', at: [2.2, 2.3] }, { id: 'Shelf_01', forma: 'furniture', fp: { kind: 'shelf', w: 1.3, d: 0.4, h: 2.0 }, against: 'back', at: [-1.6] }, { id: 'dining_chair_02', at: [-1.6, 1.0], rot: 0.9 },
+    // Forma dressing: door in the left wall, window frame in the opening, chest, crates, barrel (all optional: skipped when Forma is unavailable)
+    { forma: 'door', fp: { w: 1.0, h: 2.1 }, wall: 'left', at: [1.0, 1.05] }, { forma: 'window', fp: { w: 1.2, h: 1.5 }, wall: 'back', at: [1.4, 1.65] },
+    { forma: 'furniture', fp: { kind: 'chest', w: 1.0, d: 0.55, h: 0.6 }, against: 'right', at: [3.3] }, { forma: 'crate', fp: { w: 0.8, d: 0.6, h: 0.6 }, at: [2.0, 3.9], rot: 0.2 }, { forma: 'barrel', fp: {}, at: [-2.1, 3.8] } ] },
   // Boston wharf, richer: brick warehouses, a pier with scanned barrels/crates, a Dutch-built ship alongside, derrick over the water
   bostonWharf: { kind: 'exterior', noShore: true, ground: { kind: 'plaster', base: '#8296b4' }, sea: { z: 6, color: '#1f4468' }, flat: [0, 3, 30], items: [
     { prop: 'pier', at: [0, 10.1], opts: { len: 10.2, wid: 6.0 } }, { id: 'dutch_ship_large_01', at: [-9.5, 13.5], rot: Math.PI / 2, y: -1.5 },

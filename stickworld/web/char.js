@@ -6,6 +6,7 @@
 // Authoring: drawStick({ outfit, hair, emotion, action, ... }). Everything is optional; see SPEC at the bottom.
 export const INK = '#21171b';
 export const CW = 800, CH = 1000, GROUND = 976;
+const SS = new URLSearchParams(location.search).get('fast') ? 1 : 2;   // card supersampling: drawn in 800x1000 logical px onto a 2x canvas (sharp at close-ups)
 
 const V = (x, y) => ({ x, y }), add = (a, b) => V(a.x + b.x, a.y + b.y), sub = (a, b) => V(a.x - b.x, a.y - b.y), mul = (a, k) => V(a.x * k, a.y * k);
 const rot = (v, a) => V(v.x * Math.cos(a) - v.y * Math.sin(a), v.x * Math.sin(a) + v.y * Math.cos(a));
@@ -323,7 +324,7 @@ const LONG = { dress: 1, gown: 1, robe: 1, 'apron-dress': 1 }, KNEE = { coat: 1,
 
 // ---------------- the character ----------------
 export function drawStick(spec = {}) {
-  const c = document.createElement('canvas'); c.width = CW; c.height = CH; const g = c.getContext('2d');
+  const c = document.createElement('canvas'); c.width = CW * SS; c.height = CH * SS; const g = c.getContext('2d'); g.scale(SS, SS);
   const s = Object.assign({ skin: '#f7e4d2', skinShade: '#e2aa90', headR: 116, face: 1, light: -1, action: 'stand', t: 0, outfit: {} }, spec);
   const o = Object.assign({ garment: 'shirt', color: '#c8402f', shade: 'rgba(55,10,55,.45)' }, s.outfit);
   const B = body(s.headR), f = s.face, f0 = s.face;
