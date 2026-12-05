@@ -16,10 +16,10 @@ export const PANELS = [
   { cap: '2  MEDIUM. Past the bakery, chatting. The awning, the trees: a real street behind them.', cam: { pos: [-4, 1.4, 10.5], look: [-6.5, 1.3, 5.5], fov: 44 }, a: { milo: [-7.4, 5.9, 1.2, 'walk', 'happy'], zara: [-6.3, 6.35, 1.2, 'walk', 'laugh'] } },
   { cap: '3  CLOSE. Mr. Baker waves from his doorway with a warm loaf.', cam: { pos: [-3.6, 1.35, 8.2], look: [-5.9, 1.3, 3.9], fov: 38 }, a: { baker: [-6.0, 3.8, 0.35, 'wave', 'happy'] } },
   { cap: '4  TWO SHOT. Zara spots the yellow bus pulling in and points.', cam: { pos: [1.2, 1.3, 9.0], look: [-3.4, 1.3, 6.1], fov: 40 }, a: { milo: [-4.2, 6.5, 0.7, 'talk', 'neutral'], zara: [-3.0, 6.0, 1.1, 'point', 'shocked'] } },
-  { cap: '5  LOW WIDE. They sprint for the stop. The bus waits at the kerb.', cam: { pos: [-3, 0.6, 11.8], look: [3, 1.2, 6.4], fov: 52 }, a: { milo: [2.0, 6.2, 1.35, 'walk', 'excited'], zara: [3.3, 6.7, 1.35, 'walk', 'excited'] } },
-  { cap: '6  CLOSE. At the kerb Milo pats his pockets: no lunch box. Zara is not impressed.', cam: { pos: [4.4, 1.25, 4.0], look: [4.5, 1.25, 6.3], fov: 36 }, a: { milo: [4.9, 6.1, 2.85, 'shrug', 'worried'], zara: [3.9, 6.5, 3.5, 'crossed', 'angry'] } },
-  { cap: '7  MEDIUM. Mr. Baker hurries up behind them holding the forgotten lunch box.', cam: { pos: [6.6, 1.35, 4.6], look: [3.4, 1.3, 6.2], fov: 42 }, a: { milo: [4.6, 6.0, -2.2, 'shrug', 'worried'], zara: [5.6, 6.5, -2.0, 'stand', 'neutral'], baker: [2.2, 5.6, 1.4, 'hold', 'happy'] } },
-  { cap: '8  WIDE. Lunch box saved. Kids wave from the bus stop, the baker waves back.', cam: { pos: [0.5, 1.5, 4.8], look: [8, 1.6, 7], fov: 48 }, a: { milo: [7.6, 6.8, -2.3, 'wave', 'happy'], zara: [8.7, 6.9, -2.3, 'wave', 'laugh'], baker: [2.8, 6.2, 1.4, 'wave', 'happy'] } },
+  { cap: '5  LOW WIDE. They sprint for the stop. The bus waits at the kerb.', cam: { pos: [-6, 0.7, 11.6], look: [2, 1.2, 6.4], fov: 50 }, a: { milo: [-1.0, 6.2, 1.35, 'walk', 'excited'], zara: [0.3, 6.7, 1.35, 'walk', 'excited'] } },
+  { cap: '6  CLOSE. At the kerb Milo pats his pockets: no lunch box. Zara is not impressed.', cam: { pos: [3.4, 1.3, 11.2], look: [4.7, 1.3, 6.2], fov: 32 }, a: { milo: [4.9, 6.1, 0.25, 'shrug', 'worried'], zara: [3.9, 6.5, -0.3, 'crossed', 'angry'] } },
+  { cap: '7  MEDIUM. Mr. Baker hurries up behind them holding the forgotten lunch box.', cam: { pos: [7.5, 1.35, 10.5], look: [3.8, 1.3, 6.0], fov: 44 }, a: { milo: [4.8, 6.0, -1.3, 'shrug', 'worried'], zara: [5.8, 6.5, -1.4, 'stand', 'neutral'], baker: [2.0, 5.8, 1.5, 'hold', 'happy'] } },
+  { cap: '8  WIDE. Lunch box saved. Kids wave from the bus stop, the baker waves back.', cam: { pos: [1.5, 1.5, 4.6], look: [11, 1.6, 7], fov: 48 }, a: { milo: [10.6, 6.8, -2.3, 'wave', 'happy'], zara: [11.7, 6.9, -2.3, 'wave', 'laugh'], baker: [6.0, 6.0, 1.4, 'wave', 'happy'] } },
 ];
 export async function build(ctx) {
   const { THREE, lightRig } = ctx;

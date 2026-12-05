@@ -15,7 +15,7 @@ export async function townDressing(ctx, W, { style = 'dayClean' } = {}) {
   for (const [x, k, sd] of [[-24, 'pine', 7], [26, 'pine', 8], [-30, 'oak', 9], [31, 'oak', 10]]) await put('tree', { kind: k, h: 7, crown: 2.6, seed: sd }, x, 18, { y: S });
   for (const x of [-14, -1.5, 16]) { const l = await put('lamp', { h: 3.6 }, x, 8.5, { y: S }); if (l) registerForma(W, l, { cover: false }); }
   const bs = await put('busstop', {}, 12.0, 5.2, { y: S, yaw: 0 }); if (bs) registerForma(W, bs, { cover: false });
-  for (const [k, c, x, z, yaw] of [['sedan', 'red', -17, 10.6, Math.PI / 2], ['van', 'blue', -26, 10.5, -Math.PI / 2], ['bus', 'yellow', 9, 10.9, Math.PI / 2], ['sedan', 'white', 21, 10.6, -Math.PI / 2], ['sedan', 'green', -4, 13.7, -Math.PI / 2], ['van', 'blue', 26, 13.8, Math.PI / 2]]) { const car = await put('car', { kind: k, color: c, seed: Math.round(x) + 50 }, x, z, { y: 0, yaw }); if (car) registerForma(W, car, { cover: false }); }
+  for (const [k, c, x, z, yaw] of [['sedan', 'red', -17, 10.6, Math.PI / 2], ['van', 'blue', -26, 10.5, -Math.PI / 2], ['bus', 'yellow', 14, 10.9, Math.PI / 2], ['sedan', 'white', 25, 10.6, -Math.PI / 2], ['sedan', 'green', -4, 13.7, -Math.PI / 2], ['van', 'blue', 32, 13.8, Math.PI / 2]]) { const car = await put('car', { kind: k, color: c, seed: Math.round(x) + 50 }, x, z, { y: 0, yaw }); if (car) registerForma(W, car, { cover: false }); }
   for (const [x, z, sc, y] of [[-30, -90, 4, 60], [10, -140, 5, 75], [60, -110, 4, 55], [-80, -60, 3.5, 50], [25, 130, 4, 62], [-45, 120, 4.5, 70], [90, 40, 4, 58]]) await put('cloud', { w: 14, puffs: 8, seed: Math.round(Math.abs(x)) + 1 }, x, z, { y, scale: sc, asset: { cast: false, lod: 2 } });   // sky: real cloud geometry, lit by the scene sun
   return put;
 }
