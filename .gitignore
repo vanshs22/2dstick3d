@@ -3,3 +3,4 @@ refs/videos/**/*.mov
 node_modules/
 *.pyc
 stickworld/forma/.tool/
+stickworld/assets/real/

@@ -26,6 +26,12 @@ function tex(THREE, kind, size = 512) { if (tcache[kind]) return tcache[kind]; c
   else { speck(3000, 90, 255, 0.08, 0.2, 2, 6); }
   g.globalAlpha = 1; const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.NoColorSpace; t.anisotropy = 8; return (tcache[kind] = t); }
 const ROLE_TEX = [[/^(stucco|plaster)/, 'stucco', 2.6], [/^(asphalt)/, 'asphalt', 2.2], [/^(concrete)/, 'paving', 1.6], [/^bark/, 'bark', 1.0], [/^leaf/, 'leaf', 0.9], [/^grass/, 'grass', 1.2], [/^roof/, 'tile', 1.5], [/^wood/, 'wood', 0.9], [/^brick/, 'brick', 1.4], [/^rope/, 'rope', 0.25], [/^roof/, 'slate', 2.0], [/^hull/, 'wood', 1.2], [/^(plaster|stone|canvas|iron|stucco|concrete|asphalt|leaf|grass|cloud)/, 'noise', 1.0], [/^brick/, 'brick', 1.4], [/^bark/, 'wood', 0.5]];
+// REAL photo-PBR (Poly Haven CC0, fetched by tools/fetch_real.py into assets/real): role regexp -> texture set, metres per tile, tint = multiply by the role colour (plaster/wood) or use the photo colour as is (brick/asphalt/roof)
+const REAL = [[/^brick_b/, 'brown_brick_02', 1.8, false], [/^brick/, 'red_brick', 1.6, false], [/^(stucco|plaster)/, 'white_plaster_02', 2.2, true], [/^asphalt/, 'asphalt_02', 3.0, false], [/^concrete/, 'concrete_pavement', 2.4, false], [/^roof/, 'clay_roof_tiles_03', 2.0, false], [/^bark/, 'bark_brown_02', 1.5, false], [/^grass/, 'leafy_grass', 2.0, false], [/^wood/, 'raw_plank_wall', 1.4, false]];
+const rcache = {};
+async function realTex(T, n) { if (rcache[n]) return rcache[n]; const L = new T.TextureLoader(), base = '/assets/real/tex/' + n + '/', ld = async (f, srgb) => { try { const t = await L.loadAsync(base + f + '.jpg'); t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; t.colorSpace = srgb ? T.SRGBColorSpace : T.NoColorSpace; return t; } catch (e) { return null; } };
+  return (rcache[n] = (async () => ({ map: await ld('diff', true), normalMap: await ld('nor'), roughnessMap: await ld('rough') }))()); }
+const realFor = (role) => REAL.find(([re]) => re.test(role));
 // box-projected UVs (the GLB has none): each vertex projects along its dominant normal axis, in metres / scale
 // box-project UVs per TRIANGLE (axis from the face normal): per-vertex axis picks gave sliver/zero-area UV tris whose bump derivatives went NaN and blacked out the bloom pass
 function boxUV(geo, scale) { if (geo.attributes.uv) return geo; const g = geo.index ? geo.toNonIndexed() : geo, p = g.attributes.position, uv = new Float32Array(p.count * 2);
@@ -35,7 +41,11 @@ function boxUV(geo, scale) { if (geo.attributes.uv) return geo; const g = geo.in
   g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); return g; }
 let THREE;
 function styleMesh(m, o) { m.castShadow = o.cast !== false; m.receiveShadow = true; const role = m.material.name || m.name, hit = ROLE_TEX.find(([re]) => re.test(role)); m.material = m.material.clone();
-  if (hit && o.detail !== false) { m.geometry = boxUV(m.geometry, hit[2]); const t = tex(THREE, hit[1]); m.material.map = t; m.material.bumpMap = m.geometry.userData.sliver ? null : t; m.material.bumpScale = hit[1] === 'brick' ? 1.6 : 0.9; m.material.needsUpdate = true; }
+  /* real facades are muted: plaster/stucco colour is pulled toward warm white below */ const rl = o.real !== false && realFor(role), rt = rl && rcache[rl[1]] && rcache[rl[1]].done;
+  if (rl && rt) { m.geometry = boxUV(m.geometry, rl[2]); const x = rt, M = m.material; M.map = x.map; M.roughnessMap = x.roughnessMap; M.roughness = 1; M.metalness = 0; if (!m.geometry.userData.sliver && x.normalMap) { M.normalMap = x.normalMap; M.normalScale = new THREE.Vector2(1.2, 1.2); } if (!rl[3]) M.color.setRGB(1, 1, 1); else if (/^(stucco|plaster)/.test(role)) M.color.lerp(new THREE.Color(0xf2ece0), 0.62); else if (/^wood/.test(role)) M.color.lerp(new THREE.Color(0xb98a5a), 0.55); M.needsUpdate = true; }
+  else if (/^paint_/.test(role)) { const c = m.material.color; m.material = new THREE.MeshPhysicalMaterial({ color: c, metalness: 0.35, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 1.2 }); }
+  else if (/^glass/.test(role) && !m.material.emissive?.getHex()) { m.material.metalness = 0.6; m.material.roughness = 0.06; m.material.envMapIntensity = 1.5; }
+  else if (hit && o.detail !== false) { m.geometry = boxUV(m.geometry, hit[2]); const t = tex(THREE, hit[1]); m.material.map = t; m.material.bumpMap = m.geometry.userData.sliver ? null : t; m.material.bumpScale = hit[1] === 'brick' ? 1.6 : 0.9; m.material.needsUpdate = true; }
   if (o.wear !== undefined && /^wood|^hull|^rope/.test(role)) m.material.roughness = Math.min(1, m.material.roughness + o.wear * 0.1);
   if (m.material.emissiveIntensity !== undefined && m.material.emissive && m.material.emissive.getHex() > 0) m.userData.emissive = true; }
 // formaAsset(THREE, name, params, {style, lod: 'auto'|0|1|2, lights, detail, wear}) -> Group (wrapper) | null.   group.userData: manifest, size, top, collision (scene frame), key
@@ -45,7 +55,7 @@ export async function formaAsset(T, name, params = {}, o = {}) { THREE = T; cons
   if (!file) { console.error(`FORMA MISSING ${key}: run  node forma/cli.mjs build <spec>  (asset skipped, caller keeps its fallback)`); return null; }
   const mf = await (cache[file] = cache[file] || fetch('/assets/forma/' + file).then(r => r.json())), lods = Object.keys(mf.files).map(Number).sort();
   const load = (l) => (cache[mf.files[l]] = cache[mf.files[l]] || loader.loadAsync('/assets/forma/' + mf.files[l]).then(g => g.scene));
-  const mk = async (l) => { const s = (await load(l)).clone(true); s.traverse(m => m.isMesh && styleMesh(m, o)); const w = new THREE.Group(); w.add(s); return w; };
+  const mk = async (l) => { const s = (await load(l)).clone(true), need = new Set(); s.traverse(m => { const r = o.real !== false && m.isMesh && realFor(m.material.name || m.name); if (r) need.add(r[1]); }); for (const n of need) { const t = await realTex(THREE, n); rcache[n].done = t; } s.traverse(m => m.isMesh && styleMesh(m, o)); const w = new THREE.Group(); w.add(s); return w; };
   const g = new THREE.Group(); g.name = name; let inner;
   if (o.lod === undefined || o.lod === 'auto') { const L = new THREE.LOD(); const dist = o.lodDist || [0, 14, 40]; for (const l of lods) L.addLevel(await mk(l), dist[l] ?? dist[dist.length - 1]); inner = L; } else inner = await mk(lods.includes(o.lod) ? o.lod : lods[0]);
   inner.rotation.y = Math.PI; g.add(inner);   // front (+y Forma) -> +z

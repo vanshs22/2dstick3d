@@ -4,7 +4,8 @@ import { buildPlace } from '../sets/place.js';
 import { makeWorld } from '../web/world.js';
 import { HAIR } from '../web/char.js';
 import { townDressing } from './forma_town.js';
-export const LOOK = { frame: 0, lum: 100, sat: 118 };
+import { realSky } from '../web/realEnv.js';
+export const LOOK = { fixed: { exposure: 0.62, sat: 1.0 } };   // fixed grade: the auto-look pushed saturation to 1.9x on the photo textures
 const CASTS = {
   milo: { outfit: { garment: 'sweater', color: '#d8452f', pattern: 'stripe', patCol: '#f0d8b0', collar: '#d8452f', pants: '#2a3a5a' }, hair: HAIR.beanie('#2a6ab0', '#f0e0b0'), hairColor: '#3a2a20', seed: 'milo' },
   zara: { outfit: { garment: 'coat', color: '#f0b82a', pants: '#3a3a52', buttons: 4, pocket: '#d89a1a' }, hair: HAIR.bun('#3a2218'), hairColor: '#3a2218', seed: 'zara' },
@@ -26,6 +27,8 @@ export async function build(ctx) {
   const P = await buildPlace(ctx, { archetype: 'townStreet', time: 'day', weather: 'clear', forma: true, formaStyle: 'dayClean' }); ctx.P = P;
   const W = ctx.W = makeWorld(ctx, { water: () => false });
   lightRig(ctx, 'tropicalNoon', { subject: [0, 1.3, 6] });
+  ctx.useReal = new URLSearchParams(location.search).get('real') !== '0';
+  if (ctx.useReal) { await realSky(ctx, new URLSearchParams(location.search).get('sky') || 'kloofendal_38d_partly_cloudy_puresky'); window.__PASSES.inkPass.uniforms.strength.value = 0; }   // photo sky + IBL + HDRI sun; no cartoon outline on the world (cards keep their own ink)
   await townDressing(ctx, W);
   const mk = (k, x, z) => ctx.card(Object.assign({ action: 'stand', yaw: 0, emotion: 'neutral' }, CASTS[k]), x, z, { scale: k === 'baker' ? 1.12 : k === 'zara' ? 0.9 : 0.8, y: W.height(x, z) });
   ctx.cast = { milo: mk('milo', 0, 6), zara: mk('zara', 1, 6), baker: mk('baker', 2, 6) };
