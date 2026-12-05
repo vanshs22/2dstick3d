@@ -62,7 +62,7 @@ export function perform(track, t) {
   if (prev && t < cur.t + dur * (1 + lag)) {
     const u = (t - cur.t) / dur, k = curve(clamp(u));
     out.blend = { action: prev.action, pose: prev.pose, k, kHead: curve(clamp(u + lag * 0.7)), kHand: [k, curve(clamp(u - lag))] };
-    if ((prev.emotion || '') !== (cur.emotion || '')) { if (u < 0.5) out.emotion = prev.emotion; if (u > 0.3 && u < 0.7) out.blink = true; } }
+    if ((prev.emotion || '') !== (cur.emotion || '')) { out.emoMix = { from: prev.emotion || 'neutral', to: cur.emotion || 'neutral', k: clamp((u - 0.1) / 0.6) }; if (u < 0.5) out.emotion = prev.emotion; if (u > 0.35 && u < 0.6) out.blink = true; } }
   out.quiet = !!out.blend || (next && next.t - t < 0.35);   // no idle blink right before / during a change: two blinks in a row read as a twitch
   const g = next && next.gaze && t >= next.t - 0.1 ? next.gaze : cur.gaze;   // head leads
   if (g) out.pose.gaze = g;

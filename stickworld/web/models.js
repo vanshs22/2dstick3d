@@ -13,7 +13,7 @@ export const REAL_HEIGHT = [
   ['stool', 0.45, 0.75], ['chair', 0.85, 1.05], ['armchair', 0.8, 1.0], ['sofa', 0.75, 0.95], ['table', 0.72, 0.8], ['desk', 0.72, 0.8], ['stove', 0.85, 0.95],
   ['shelf', 1.6, 2.0], ['cabinet', 0.8, 2.0], ['bed', 0.45, 1.2], ['barrel', 0.8, 1.0], ['crate', 0.4, 0.7],
   ['sapling', 0.4, 1.2], ['shrub', 0.5, 1.5], ['bush', 0.5, 1.5], ['island_tree', 6, 9], ['palm', 6, 9], ['tree', 5, 12],
-  ['rocks_small', 0.3, 0.8], ['rock', 0.8, 2.5], ['boulder', 0.8, 2.5], ['pinnace', 1.2, 2.5], ['ship', 12, 35], ['car', 1.4, 1.7],
+  ['cannon', 0.7, 1.3], ['ladder', 2, 4], ['chest', 0.4, 0.7], ['truck', 1.0, 1.3], ['rocks_small', 0.3, 0.8], ['rock', 0.8, 2.5], ['boulder', 0.8, 2.5], ['pinnace', 1.2, 2.5], ['ship', 12, 35], ['car', 1.4, 1.7],
 ];
 export function realHeight(id) { const k = id.toLowerCase(); const r = REAL_HEIGHT.find(([w]) => new RegExp(`(^|_)${w}(e?s)?(_|\\d|$)`).test(k)); return r ? [r[1], r[2]] : null; }   // whole words: 'car' must not match 'carved'
 export async function model(THREE, id, { height, scale = 1, sat = 1.15 } = {}) {

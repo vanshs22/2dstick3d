@@ -67,6 +67,19 @@ export const ACTIONS = {
   fall:     (f) => ({ lean: -0.9 * f, drop: 120, hands: [[-260, 520], [260, 600]], emotion: 'shocked', fx: ['impact'] }),
   lie:      (f) => ({ lie: true, hands: [[-150, 330], [150, 330]], emotion: 'sleepy' }),
   sleep:    (f) => ({ lie: true, hands: [[-150, 330], [150, 330]], emotion: 'sleepy', fx: ['zzz'] }),
+  // --- acting library (authored facing right; hands in px above ground or landmarks) ---
+  laughBend: (f) => ({ lean: 0.42 * f, drop: 36, hands: [[90, 270], [135, 255]], emotion: 'laugh' }),                      // doubled over, hands on knees
+  tearWipe:  (f) => ({ hands: ['side', 'cheek'], emotion: 'laugh', lean: 0.1 * f, headTilt: 0.1 * f, shapes: ['fist', 'open'] }),   // wiping a tear
+  slapKnee:  (f) => ({ lean: 0.22 * f, drop: 18, hands: [[75, 285], 'side'], emotion: 'laugh' }),
+  doubleTake:(f) => ({ lean: -0.16 * f, drop: 10, hands: ['cheek', 'cheek'], emotion: 'shocked', shapes: ['open', 'open'] }),
+  gasp:      (f) => ({ lean: -0.1 * f, hands: ['chest', 'side'], emotion: 'awe', shapes: ['open', 'fist'] }),
+  doubt:     (f) => ({ hands: ['cross', 'cross'], emotion: 'suspicious', lean: -0.03 * f, headTilt: -0.08 * f }),
+  grab:      (f) => ({ lean: 0.3 * f, drop: 24, hands: ['reach', 'reach'], emotion: 'focused', shapes: ['fist', 'fist'] }),
+  lift:      (f) => ({ lean: -0.08 * f, drop: 34, hands: ['chest', 'chest'], emotion: 'strain', shapes: ['open', 'open'] }),
+  windUp:    (f) => ({ lean: -0.25 * f, drop: 14, hands: ['overhead', 'side'], emotion: 'focused' }),
+  throwFwd:  (f) => ({ lean: 0.32 * f, drop: 10, hands: ['point', 'side'], emotion: 'strain', front: 'point' }),
+  handOver:  (f) => ({ lean: 0.08 * f, hands: ['present', 'side'], emotion: 'happy', shapes: ['open', 'fist'] }),
+  touch:     (f) => ({ lean: 0.18 * f, drop: 12, hands: ['reach', 'side'], emotion: 'awe', shapes: ['open', 'fist'] }),
   cheer:    (f) => ({ hands: ['overhead', 'overhead'], emotion: 'laugh', fx: ['sparkle'], shapes: ['open', 'open'] }),
   scared:   (f) => ({ hands: ['cheek', 'cheek'], lean: -0.1 * f, drop: 30, emotion: 'scared', fx: ['sweat'], shapes: ['open', 'open'] }),
 };
@@ -89,6 +102,12 @@ export const EMOTIONS = {
   sleepy: { eyes: 'closed', brows: [0, 0], mouth: 'flat' },
   sick: { eyes: 'lid', brows: [-0.3, 0.3], mouth: 'wavy', tint: 'rgba(90,170,60,.45)' },
   confused: { eyes: 'dot', brows: [0.6, 0.3], mouth: 'wavy' },
+  suspicious: { eyes: 'lid', brows: [0.55, 0.05], mouth: 'smirk' },               // one brow down, one raised, sly mouth
+  worried: { eyes: 'dot', brows: [-0.55, 0.65], mouth: 'wavy', sweat: true },
+  excited: { eyes: 'wide', brows: [-0.5, 0.5], mouth: 'grin' },
+  delighted: { eyes: 'closed', brows: [-0.5, 0.5], mouth: 'smile' },
+  smugger: { eyes: 'lid', brows: [-0.5, 0.55], mouth: 'smirk' },
+  awe: { eyes: 'wide', brows: [-0.7, 0.7], mouth: 'open' },
   strain: { eyes: 'closed', brows: [0.6, -0.6], mouth: 'teeth', sweat: true },
   nervous: { eyes: 'lid', brows: [-0.4, 0.4], mouth: 'wavy', sweat: true },
 };
@@ -314,6 +333,8 @@ export function drawStick(spec = {}) {
   if (SIDE_V) B.tw *= 0.68;
   const act = Object.assign({ feet: [-28, 66], hands: [[-150, 330], [150, 330]], lean: 0, drop: 0 }, (ACTIONS[s.action] || ACTIONS.stand)(f, s.t), s.pose || {});
   const em = Object.assign({}, EMOTIONS[s.emotion || act.emotion || 'neutral'], s.face_ || {});
+  if (s.emoMix) { const A = EMOTIONS[s.emoMix.from || 'neutral'], B = EMOTIONS[s.emoMix.to || 'neutral'], k = Math.max(0, Math.min(1, s.emoMix.k));   // expression TRANSITION: brows glide, eyes/mouth swap at the midpoint
+    Object.assign(em, { eyes: k < 0.5 ? A.eyes : B.eyes, mouth: k < 0.5 ? A.mouth : B.mouth, brows: [A.brows[0] + (B.brows[0] - A.brows[0]) * k, A.brows[1] + (B.brows[1] - A.brows[1]) * k], tint: k < 0.5 ? A.tint : B.tint, sweat: k < 0.5 ? A.sweat : B.sweat }); }
   if (s.blink && em.eyes !== 'closed') em.eyes = 'closed';   // film life: blinks every 1.3-3.3 s (web/motion.js life())
   const issues = [];
   // --- lying: draw the standing figure rotated onto the ground

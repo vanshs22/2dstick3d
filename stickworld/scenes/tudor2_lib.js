@@ -5,9 +5,9 @@ export { CAST, words };
 export const mk = (ctx, key, x, z, yaw, extra = {}, scale = 1, y = 0) => ctx.card(Object.assign({ action: 'stand', yaw, emotion: 'neutral' }, CAST[key], extra), x, z, { scale, y });
 export async function shotDoc() { return (await (await fetch('/films/tudor2/shots.json')).json()).shots; }
 // rigs: { S01: { rig:'crane', from, to, look, look1, fov, move, fg:[objects] }, ... } -> registers cameras for those shots + lints them
-export async function directed(ctx, rigs) {
-  const doc = await shotDoc(); ctx.directed = [];
-  for (const [id, r] of Object.entries(rigs)) { const sd = doc.find(x => x.id === id); if (!sd) throw new Error('no such shot ' + id); const shot = Object.assign({ id, t0: sd.t0, t1: sd.t1 }, r), fg = r.fg;
+export async function directed(ctx, rigs, doc0) {
+  const doc = doc0 === 'inline' ? null : await shotDoc(); ctx.directed = [];
+  for (const [id, r] of Object.entries(rigs)) { const sd = doc ? doc.find(x => x.id === id) : { t0: r.t0, t1: r.t1 }; if (!sd) throw new Error('no such shot ' + id); const shot = Object.assign({ id, t0: sd.t0, t1: sd.t1 }, r), fg = r.fg;
     // autoFg: place real objects between the camera path and the subject so the move has parallax BY CONSTRUCTION (not by luck)
     const fgl = [...(fg || [])]; if (r.autoFg) { ctx.scene.updateMatrixWorld(true); const cam = makeRig(ctx, shot);
       for (const o of r.autoFg) { const t = shot.t0 + (shot.t1 - shot.t0) * (o.q ?? 0.2), c = cam(t), pos = new ctx.THREE.Vector3(...c.pos), look = new ctx.THREE.Vector3(...c.look), dir = look.clone().sub(pos).setY(0).normalize(), right = new ctx.THREE.Vector3(-dir.z, 0, dir.x);

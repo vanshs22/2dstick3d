@@ -12,6 +12,10 @@ import { life as lifeAt, camAt, applyCam, camMoves, lintMoves } from './motion.j
 import { makeActivity } from './activity.js';
 import { makeRig, lintShotRig, heightClass } from './cinema.js';
 import { walker } from './walker.js';
+import * as STAGING from './staging.js';
+import { preset, chain } from './choreo.js';
+import { directCrowd } from './crowd.js';
+import { lightRig, shaft } from './lightrig.js';
 let MUST_SEE = [];   // module-level state lives at the TOP: scenes run during import, before later declarations exist
 
 const P = new URLSearchParams(location.search);
@@ -190,7 +194,7 @@ function placeCast(res) {
   for (const m of res.issues) console.error('BLOCKING', m);
   return out;
 }
-const ctx = { THREE, scene, camera, renderer, card, stage, autoCamera, seat, placeCast, life, camAt, camMoves, lintMoves, applyCam, makeRig, lintShotRig, heightClass, walker, fps: 30, mustSee: (l = []) => { MUST_SEE = l; }, autoLook, ink: inkPass.uniforms, dof: dofPass.uniforms, bloom, grade: gradePass.uniforms, caption };
+const ctx = { THREE, scene, camera, renderer, card, stage, autoCamera, seat, placeCast, life, camAt, camMoves, lintMoves, applyCam, makeRig, lintShotRig, heightClass, walker, STAGING, preset, chain, directCrowd, lightRig, shaft, fps: 30, mustSee: (l = []) => { MUST_SEE = l; }, autoLook, ink: inkPass.uniforms, dof: dofPass.uniforms, bloom, grade: gradePass.uniforms, caption };
 // soft studio environment light on every material unless the scene sets its own (shapes surfaces, gives edges a sheen)
 scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.35;
 const mod = await import(`../scenes/${P.get('scene')}.js`);
@@ -350,7 +354,10 @@ function motionGate(f) { if (blurPass.uniforms.vel.value.length() > 0.012) { sce
     if (o.userData.still === 45) console.error(`MOTION ISSUE FROZEN ${name} has not moved for 1.5 s (frame ${f}): add life(), a gesture or a gaze change`); }
   o.userData.prevJ = Object.fromEntries(Object.entries(J).filter(([, v]) => v).map(([k, v]) => [k, { x: v.x, y: v.y }])); o.userData.prevF = f; }); }
 let looked = false;
+function lookTarget(t, time) { if (!t) return null; if (t.isVector3) return t.clone(); if (Array.isArray(t)) return new THREE.Vector3(...t); if (typeof t === 'function') return new THREE.Vector3(...t(time));
+  const o = ctx.cast && ctx.cast[t]; if (o) return o.userData.card ? o.localToWorld(o.userData.anchor('head').clone()) : new THREE.Vector3().setFromMatrixPosition(o.matrixWorld); const n = ctx.named && ctx.named[t]; return n ? new THREE.Vector3().setFromMatrixPosition(n.matrixWorld) : null; }
 window.renderFrame = async (f) => {
+  ctx.time = f / ctx.fps;
   if (mod.LOOK && !looked) { looked = true; await window.renderFrame(mod.LOOK.frame); autoLook(mod.LOOK); }   // calibrate the look once per take on a fixed frame (same result whatever frame range is rendered)
   if (mod.frame) await mod.frame(ctx, f);
   camera.aspect = W / H; camera.updateProjectionMatrix();
@@ -361,6 +368,12 @@ window.renderFrame = async (f) => {
     // high camera: tilt the card toward the lens so it never goes edge-on; otherwise yaw-only billboard
     if (Math.atan2(dy, Math.hypot(dx, dz)) > 0.6) o.lookAt(cp); else o.lookAt(cp.x, o.position.y, cp.z);
     const sp = o.userData.spec; if (sp.yaw === undefined) return;
+    // EYELINES: spec.lookAt = card name | [x,y,z] | (t)=>[x,y,z]. The body turns toward the point (cheated spec.lookCheat of the way toward the lens so the face stays readable)
+    // and the pupils aim at it as seen from the camera. Characters look at the story, not at the lens (unless lookAt is absent / address:true).
+    if (sp.lookAt && !sp.address) { const T = lookTarget(sp.lookAt, ctx.time || 0);
+      if (T) { const want = Math.atan2(T.x - o.position.x, T.z - o.position.z), toC = Math.atan2(dx, dz), da = Math.atan2(Math.sin(toC - want), Math.cos(toC - want)); sp.yaw = want + da * (sp.lookCheat ?? 0.3);
+        const hd = o.localToWorld(o.userData.anchor('head').clone()), a2 = hd.clone().project(camera), b2 = T.clone().project(camera), gx = (b2.x - a2.x) * camera.aspect, gy = (b2.y - a2.y), gl = Math.hypot(gx, gy) || 1, gk = Math.min(1, gl / 0.25);
+        sp.pose = Object.assign({}, sp.pose, { gaze: [Math.round(gx / gl * gk * 5) / 5, Math.round(gy / gl * gk * 5) / 5] }); } }
     // view from the angle between the character's world facing (yaw) and the direction to the camera
     const toCam = Math.atan2(dx, dz); let d = Math.abs(((sp.yaw - toCam + Math.PI * 3) % (Math.PI * 2)) - Math.PI);
     let view = d < 1.05 ? 'front' : d < 2.1 ? 'side' : 'back';
