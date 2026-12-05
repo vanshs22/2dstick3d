@@ -15,7 +15,8 @@ export async function directed(ctx, rigs, doc0) {
     for (const m of lintShotRig(ctx, shot, fgl.length ? { fg: fgl } : {})) console.error('CAMERA ISSUE ' + m);
     ctx.directed.push({ shot, run: makeRig(ctx, shot) }); }
 }
-export function runDirected(ctx, t) { const d = ctx.directed.find(x => t >= x.shot.t0 - 1e-6 && t < x.shot.t1 + 1e-6) || ctx.directed[ctx.directed.length - 1], c = d.run(t);
+export function runDirected(ctx, t) { const shotAt = (x) => ctx.directed.find(q => x >= q.shot.t0 - 1e-6 && x < q.shot.t1 + 1e-6); ctx.isCut = !!shotAt(t) && shotAt(t - 1 / ctx.fps) !== shotAt(t);   // a hard cut is not camera motion: main.js zeroes the motion blur on it
+  const d = ctx.directed.find(x => t >= x.shot.t0 - 1e-6 && t < x.shot.t1 + 1e-6) || ctx.directed[ctx.directed.length - 1], c = d.run(t);
   ctx.applyCam(ctx.camera, c); ctx.dof.focus.value = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]); return d.shot; }
 // staggered group reaction: person i starts `delay * i` after t0
 export function react(card, t, t0, dur, emotion, base = 'neutral', shake = 0.012) { const sp = card.userData.spec, on = t >= t0 && t < t0 + dur; sp.emotion = on ? emotion : base; if (on && emotion === 'laugh') card.userData.bob = (card.userData.bob || 0) + shake * Math.abs(Math.sin((t - t0) * 12 + card.position.x * 3)); }

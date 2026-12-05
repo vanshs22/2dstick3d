@@ -146,7 +146,7 @@ if (P.get('fast')) { gtao.enabled = false; bloom.enabled = false; dofPass.enable
 let prevVP = null, prevFrame = -9;
 function cameraBlur(f) { camera.updateMatrixWorld(); const dir = new THREE.Vector3(); camera.getWorldDirection(dir);
   const P = camera.position.clone().add(dir.multiplyScalar(Math.max(0.5, dofPass.uniforms.focus.value || 3))), VP = new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
-  if (prevVP && prevFrame === f - 1) { const a = P.clone().applyMatrix4(prevVP), b = P.clone().applyMatrix4(VP); blurPass.uniforms.vel.value.set((b.x - a.x) * 0.25, (b.y - a.y) * 0.25); } else blurPass.uniforms.vel.value.set(0, 0);
+  if (prevVP && prevFrame === f - 1 && !(window.ctx && window.ctx.isCut)) { const a = P.clone().applyMatrix4(prevVP), b = P.clone().applyMatrix4(VP); blurPass.uniforms.vel.value.set((b.x - a.x) * 0.25, (b.y - a.y) * 0.25); } else blurPass.uniforms.vel.value.set(0, 0);
   prevVP = VP; prevFrame = f; }
 
 // ---------- captions (word captions like the refs) ----------
@@ -419,5 +419,5 @@ window.renderFrame = async (f) => {
   cameraBlur(f); renderND(); composer.render();
   for (const o of bobbed) o.position.y -= o.userData.bob;
 };
-import('./qc.js').then(m => { window.qc = () => m.compositionQC(ctx); window.qcOverlay = () => m.drawOverlay(ctx); });
+import('./qc.js').then(m => { window.qc = () => m.compositionQC(ctx); window.qcOverlay = () => m.drawOverlay(ctx); window.animState = () => m.animState(ctx); });
 window.ready = true;

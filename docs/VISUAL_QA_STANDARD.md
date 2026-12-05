@@ -8,3 +8,8 @@ Composition quality, emotional readability, story clarity, pacing, whether a mov
 ## Review workflow
 1. FAST animatic sweep with `QC=1` every 4-6 frames -> contact sheet (`/tmp/sheet.py` pattern: frames in a grid) 2. read the sheet at full size, record defects 3. fix 4. final-quality render in 3 parallel ranges 5. contact sheet + mp4 (`ffmpeg -framerate 30 -i ...`) 6. write per-shot verdicts.
 Known blind spots: the overlap metric counts empty bbox corners; "face behind mesh" fires on glass-like ice/transparent props; the QC cannot see ghosting or transparency (found only by eye).
+
+
+## Added: animation QC (`node tools/animlint.mjs <scene> <a-b:step>`)
+Per-frame character state (no screenshots): root sliding while not walking (uses the card base position, the engine slides cards toward the lens to keep reaching hands in front), frozen active actions > 1.2 s, abrupt pose jumps, yaw flips, all visible characters doing the same active action. Blind spots: it cannot see broken elbows, hands through objects, or whether a pose looks right; those still need eyes on dense frames. Lint at step 6 is coarse.
+Process used: FAST sequence -> contact sheet of every 3rd frame -> look -> fix -> HQ render -> sheet of every 12th frame -> look.

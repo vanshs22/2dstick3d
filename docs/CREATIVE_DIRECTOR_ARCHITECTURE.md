@@ -18,3 +18,14 @@ Existing modules are reused, not rewritten. Each entry: input -> output, constra
 
 ## Using it for a new sequence
 1. place cast with `mk(...)` in *screen terms* (remember +x is screen-left when the camera looks along +z); 2. give each person a `perform` track with staggered times and a `lookAt` that retargets; 3. write shots as dolly/crane rigs; when the camera starts where the last shot ended, the cut is a bridge; 4. run `QC=1 FAST=1 node render.mjs <scene> 0-N:6 out/x`, read the overlay sheet, fix, then render final quality.
+
+
+## Added: web/director.js (narration -> film)
+| function | job |
+|---|---|
+| `parseBeats(text, world)` | sentences -> `{kind, actors, object, emotion, dur}` via lexicon (`LEX`), groups and aliases from the world |
+| `planShots(beats, opts)` | progression per kind (`STAGES`), first shot always establishes, neighbours never repeat size/bearing, reactions rotate through the cast |
+| `resolveShots(plan, world)` | camera from subject + cause: scored search, `makeClear` (rays, clearance, body-in-front), fallback chain, dropped shots hold the previous one |
+| `buildTracks(plan, roles)` | per-actor key tracks for `motion.perform`: staggered onsets, different peak actions per rank, instigator first |
+| `crewCycle` | phase-offset pulling cycles |
+A scene only supplies its WORLD (`head`, `centre`, `size`, `clamp`, `clear`, cast, props). Test A2 (harbour hoist), B2 (merchants) and C (Calcutta) use the same director with different worlds.

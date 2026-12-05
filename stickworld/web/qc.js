@@ -34,3 +34,9 @@ export function drawOverlay(ctx) {
   g.strokeStyle = '#fff'; g.setLineDash([8, 8]); for (const f of [1 / 3, 2 / 3]) { g.beginPath(); g.moveTo(cv.width * f, 0); g.lineTo(cv.width * f, cv.height); g.moveTo(0, cv.height * f); g.lineTo(cv.width, cv.height * f); g.stroke(); } g.setLineDash([]);
   g.fillStyle = '#f66'; q.issues.forEach((s, i) => g.fillText(s, 8, cv.height - 10 - i * 26)); return q;
 }
+// ANIMATION SAMPLER: per-character state for one frame (browser side). tools/animlint.mjs collects it over a range and runs the checks.
+export function animState(ctx) {
+  const out = []; for (const [name, c] of Object.entries(ctx.cast || {})) { const sp = c.userData.spec || {}, p = sp.pose || {}, h = c.localToWorld(c.userData.anchor('head').clone()), v = h.clone().project(ctx.camera);
+    out.push({ name, x: (c.userData.base ? c.userData.base.p : c.position).x, z: (c.userData.base ? c.userData.base.p : c.position).z, y: c.position.y, yaw: sp.yaw || 0, action: sp.action, emotion: sp.emotion, lean: p.lean || 0, drop: p.drop || 0, feet: p.feet || null, bob: c.userData.bob || 0, k: sp.blend ? +sp.blend.k.toFixed(3) : 1, onscreen: v.z < 1 && Math.abs(v.x) < 1.05 && Math.abs(v.y) < 1.05, hx: +h.x.toFixed(3), hy: +h.y.toFixed(3) }); }
+  return out;
+}
