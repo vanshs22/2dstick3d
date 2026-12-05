@@ -58,7 +58,7 @@ export function card(spec, x, z, { y = 0, scale = 1 } = {}) {
   const h = CARD_H * scale, w = h * CW / CH, m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
   const g0 = (1 - GROUND / CH) * h;                       // canvas ground line sits on y
   m.position.set(x, y + h / 2 - g0, z); m.userData.card = true;
-  m.castShadow = true; m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: tex, alphaTest: 0.5 });
+  m.castShadow = true; m.receiveShadow = spec.receive ?? true; m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: tex, alphaTest: 0.5 });
   m.userData.spec = spec; m.userData.vkey = `${spec.view || 'front'}${spec.face}`; m.userData.scale = scale;
   scene.add(m);
   // canvas px -> card-local metres (cards are children-friendly: attach lights/fx to the mesh so they turn with it)

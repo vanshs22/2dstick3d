@@ -8,7 +8,7 @@ import { realSky } from '../web/realEnv.js';
 export const LOOK = { fixed: { exposure: 0.62, sat: 1.0 } };   // fixed grade: the auto-look pushed saturation to 1.9x on the photo textures
 const CASTS = {
   milo: { outfit: { garment: 'sweater', color: '#d8452f', pattern: 'stripe', patCol: '#f0d8b0', collar: '#d8452f', pants: '#2a3a5a' }, hair: HAIR.beanie('#2a6ab0', '#f0e0b0'), hairColor: '#3a2a20', seed: 'milo' },
-  zara: { outfit: { garment: 'coat', color: '#f0b82a', pants: '#3a3a52', buttons: 4, pocket: '#d89a1a' }, hair: HAIR.bun('#3a2218'), hairColor: '#3a2218', seed: 'zara' },
+  zara: { outfit: { garment: 'coat', hem: 'knee', color: '#f0b82a', pants: '#3a3a52', buttons: 4, pocket: '#d89a1a' }, hair: HAIR.bun('#3a2218'), hairColor: '#3a2218', seed: 'zara' },
   baker: { outfit: { garment: 'apron-dress', color: '#f4efe6', apron: '#fbf7ee', pants: '#3a3a42', hem: 'knee' }, hair: HAIR.chef(), hairColor: '#4a3020', mustache: true, seed: 'baker' },
 };
 const C = { milo: 'milo', zara: 'zara', baker: 'baker' };
@@ -30,7 +30,7 @@ export async function build(ctx) {
   ctx.useReal = new URLSearchParams(location.search).get('real') !== '0';
   if (ctx.useReal) { await realSky(ctx, new URLSearchParams(location.search).get('sky') || 'kloofendal_38d_partly_cloudy_puresky'); window.__PASSES.inkPass.uniforms.strength.value = 0; }   // photo sky + IBL + HDRI sun; no cartoon outline on the world (cards keep their own ink)
   await townDressing(ctx, W);
-  const mk = (k, x, z) => ctx.card(Object.assign({ action: 'stand', yaw: 0, emotion: 'neutral' }, CASTS[k]), x, z, { scale: k === 'baker' ? 1.12 : k === 'zara' ? 0.9 : 0.8, y: W.height(x, z) });
+  const mk = (k, x, z) => ctx.card(Object.assign({ action: 'stand', yaw: 0, emotion: 'neutral', selfLight: 0.12 }, CASTS[k]), x, z, { scale: k === 'baker' ? 1.12 : k === 'zara' ? 0.9 : 0.8, y: W.height(x, z) });
   ctx.cast = { milo: mk('milo', 0, 6), zara: mk('zara', 1, 6), baker: mk('baker', 2, 6) };
   ctx.dof.range.value = 1.2; ctx.dof.maxR.value = 2.2; ctx.caption('');
   return P;
