@@ -15,8 +15,8 @@ export async function townDressing(ctx, W, { style = 'dayClean' } = {}) {
   if (ctx.useReal) {   // scanned CC0 trees / lamps / hydrant instead of the Forma stand-ins
     for (const [x, z, h, yaw] of [[-17, 8.3, 7.2, 0.4], [-10.5, 8.3, 6.4, 2.1], [14.5, 8.3, 6.8, 5.2], [-30, 18, 8, 1], [31, 18, 7.5, 3]]) { const t = await realModel('island_tree_02', { h, yaw, x, z, y: S, scene: ctx.scene }); W.obstacles.push({ obj: t, box: new ctx.THREE.Box3().setFromCenterAndSize(new ctx.THREE.Vector3(x, 1.5, z), new ctx.THREE.Vector3(0.7, 3, 0.7)), name: 'tree', top: 3, cover: false, blocks: true }); }
     ctx.scene.add(await realGround(ctx));
-    for (const x of [-14, -1.5, 16]) await realModel('street_lamp_01', { h: 5.2, yaw: Math.PI / 2, x, z: 8.5, y: S, scene: ctx.scene });
-    await realModel('fire_hydrant', { h: 0.85, x: -4, z: 8.4, y: S, scene: ctx.scene }); await realModel('painted_wooden_bench', { w: 1.8, yaw: Math.PI, x: 19, z: 8.4, y: S, scene: ctx.scene });
+    for (const x of [-14, -1.5, 16]) await realModel('street_lamp_01', { h: 5.2, yaw: Math.PI / 2, x, z: 15.4, y: S, scene: ctx.scene });
+    await realModel('fire_hydrant', { h: 0.85, x: -4, z: 3.7, y: S, scene: ctx.scene }); await realModel('painted_wooden_bench', { w: 1.8, yaw: Math.PI, x: 19, z: 8.4, y: S, scene: ctx.scene });
   } else {
   for (const [x, k, sd] of [[-17, 'oak', 1], [-10.5, 'oak', 2], [2.5, 'oak', 3], [14.5, 'oak', 5], [-8, 'poplar', 6]]) { const t = await put('tree', { kind: k, h: k === 'oak' ? 6.6 : 9, crown: k === 'oak' ? 2.0 : 1.5, seed: sd }, x, k === 'oak' ? 8.3 : 16.6, { y: S }); if (t) registerForma(W, t, { cover: false }); }
   for (const [x, k, sd] of [[-24, 'pine', 7], [26, 'pine', 8], [-30, 'oak', 9], [31, 'oak', 10]]) await put('tree', { kind: k, h: 7, crown: 2.6, seed: sd }, x, 18, { y: S });
