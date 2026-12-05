@@ -68,9 +68,9 @@ export const ACTIONS = {
   lie:      (f) => ({ lie: true, hands: [[-150, 330], [150, 330]], emotion: 'sleepy' }),
   sleep:    (f) => ({ lie: true, hands: [[-150, 330], [150, 330]], emotion: 'sleepy', fx: ['zzz'] }),
   // --- acting library (authored facing right; hands in px above ground or landmarks) ---
-  laughBend: (f) => ({ lean: 0.42 * f, drop: 36, hands: [[90, 270], [135, 255]], emotion: 'laugh' }),                      // doubled over, hands on knees
+  laughBend: (f) => ({ lean: 0.42 * f, drop: 36, hands: ['belly', 'belly'], emotion: 'laugh' }),                      // doubled over, hands on knees
   tearWipe:  (f) => ({ hands: ['side', 'cheek'], emotion: 'laugh', lean: 0.1 * f, headTilt: 0.1 * f, shapes: ['fist', 'open'] }),   // wiping a tear
-  slapKnee:  (f) => ({ lean: 0.22 * f, drop: 18, hands: [[75, 285], 'side'], emotion: 'laugh' }),
+  slapKnee:  (f) => ({ lean: 0.22 * f, drop: 18, hands: ['hang', 'belly'], emotion: 'laugh' }),
   doubleTake:(f) => ({ lean: -0.16 * f, drop: 10, hands: ['cheek', 'cheek'], emotion: 'shocked', shapes: ['open', 'open'] }),
   gasp:      (f) => ({ lean: -0.1 * f, hands: ['chest', 'side'], emotion: 'awe', shapes: ['open', 'fist'] }),
   doubt:     (f) => ({ hands: ['cross', 'cross'], emotion: 'suspicious', lean: -0.03 * f, headTilt: -0.08 * f }),

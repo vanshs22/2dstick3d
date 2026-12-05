@@ -1,20 +1,27 @@
-# Proof A and B: review after the fix round (final-quality renders, every 4th/6th frame inspected)
+# Proof A / B — shot-by-shot review (latest HQ render, eyeballed from contact sheets + frames)
 
-## Ghosting root cause (instrumented, not guessed)
-Reproduced by rendering frames 0,15,30,45 in sequence and dumping the scene: 5 cards, alphaTest 0.5 (opaque), no duplicates, polygonOffset not the cause (frame identical with it off).
-The ghost was `main.js` view crossfade: when a card's view (front/side/back) or facing changed, a 5-frame canvas crossfade blended two different poses at partial alpha into ONE texture. Removed (hard switch). Cards are opaque again.
-Also: `window.ctx` is exposed and render.mjs `DBG=<js>` evaluates an expression per frame for instrumentation. `QC=1` renders a composition overlay (bboxes, head circles, eyelines, thirds) and prints QC issues (web/qc.js).
+Verdict: A and B are improved, NOT final. Gates not passed => Test C not started, no full remake.
 
-## Test A (3.4 s, proof/proofA.mp4, proofA_sheet.jpg)
-Shots: A1 crane dive from above the derrick onto the hanging block; A2 lateral dolly from the hauling crew (mast, haul line, ship behind) to Tudor beside the block; A3 push to Tudor, block edge behind him.
-New: `liftRig` (block-and-tackle with three falls, sling legs, strapping, haul line to the crew, pendulum sway lagging the hook, pulse from the crew). The load is lowered to just above the deck so Tudor's touch is physically possible.
-Works: continuous space (ice -> tackle -> crew -> ship -> Tudor), block visibly supported, A1 reads as a hook, Tudor's face reads and the ice stays in frame to the end.
-Defects left: A1->A2 cut jumps from block close-up to crew (needs a bridging move); a black bollard dominates the foreground at A2 start; Tudor shows his back for ~6 frames while the camera passes him (A2 frames 48-52) and his face is partly cropped at the right edge there; ice looks like a glass panel with white refraction streaks and ghost images of the cards behind it; the crew's pull is a held pose, not a rhythm; barrel/crate scans still removed, so the pier is bare.
+## Fixed and verified in rendered frames
+- Ghosting: two root causes (5-frame view crossfade in main.js; three.js `transmission` re-rendering cards into the ice). Both removed. No ghost imagery in any A/B sheet frame.
+- Ice: no transmission, reads as solid blue block with fracture/bubbles. Not glass, no white streaks, except the glare noted below.
+- A load is physically connected: tip sheave, 3-fall tackle, hook block, 4 sling legs, strapping, haul line to crew; sway + lag.
+- A crew pull is staggered (phase offset per worker), Tudor never shows his back.
+- B staging: staggered performance (m1 notices, m2 disbelief, m3 laughs, Tudor calm), ice stays the anchor, pier widened to 6 m.
 
-## Test B (5.0 s, proof/proofB.mp4, proofB_sheet.jpg)
-Blocking redone (ice centre; m1 beside it in profile, m2 opposite, m3 and Tudor behind; nobody on the camera side of the ice). Hand-staggered performance: m1 thinks -> touches ice -> double-take -> bends over laughing -> slaps knee -> wipes tear; m2 notices m1 (double-take) -> laughs -> slaps knee; m3 points laughing -> bends; Tudor calm, then a small smile. Eyelines retarget (ice -> m1 -> m2).
-Works: the story reads muted (touch, recoil, laugh spreading, calm Tudor flanked by laughing merchants); close-up of m1 is the best performance frame so far; the Tudor shot through the group frames him on the centre with laughing heads either side.
-Defects left: B1 establishing is small (heads 6-9 % of frame height; a four-person row is inherently small in 9:16); B4 crane end is low-information; m1's elbows in 'laughBend'/'touch' still trigger zig-zag lint (visible as folded arms in some frames); the touch contact in B1 is tiny in the wide shot; m2 loses the right edge in B2b; characters are still flat cards seen at nearly the same angle.
+## Shot review
+A1 (0-14): rig + ice + Tudor understood in one frame. Defect: sun glare/bloom on ice top frames 8-16 (whitish blown top face).
+A2 (16-56): relationship readable but dull and long; ice dominates, Tudor small at right. Needs tighter pacing/framing.
+A3 (60-80): crew pulling, rope tension visible, mast foreground ok. Crew small; load not visible in this shot (cut relies on A1/A2 for continuity).
+A4 (84-104): Tudor medium/close, ice at frame left, good payoff. Hat close to top edge.
+B1 (0-36): wide establishing, ice anchor visible, m1/m2/m3/Tudor separated. Subjects small; sky-heavy.
+B2 (42-66): m1 close-up; ice only an edge sliver (anchor weak); elbows fold oddly in some frames (`touch`, `laughBend`).
+B2b (72-96): ship hull intrudes at start; m3 head near frame edge (QC flag).
+B3 (102-126): group + ice, laughter staggered, readable.
+B4 (132-149): crane pull-back to Tudor/ice, meaningful but small subjects; ice top still frosty.
 
-## Verdict
-A: passes the 'compelling continuous hook' test partially (first 1.5 s good, A2 transition weak). B: first convincing multi-character interaction, but the wide shot is weak. Neither is final. Test C not started, as instructed.
+## Open defects (to fix next)
+1. A2 pacing/framing. 2. B m1 close-up loses ice. 3. Elbow folds in a few frames. 4. Head crops at edges B2b. 5. Ship hull at B2b start. 6. Ice top glare A1/B4.
+
+## Not built
+Narration-to-visual concept director code, scene transition director, audio/assembly re-check.
