@@ -39,9 +39,9 @@ export function parseBeats(text, world, { wps = 3.2 } = {}) {   // world.groups:
 export const SIZES = {
   establish: { size: 'wide', headFrac: 0.12, pitch: 10, move: 'pullReveal', len: [1.2, 1.8] },
   insert: { size: 'macro', headFrac: 0.3, pitch: 0, move: 'pushTo', len: [0.7, 1.1] },
-  action: { size: 'medium', headFrac: 0.17, pitch: 3, move: 'pushTo', len: [1.0, 1.6] },
-  reaction: { size: 'close', headFrac: 0.25, pitch: 0, move: 'pushTo', len: [0.8, 1.4] },
-  twoShot: { size: 'medium', headFrac: 0.16, pitch: 4, move: 'travel', len: [1.0, 1.6] },
+  action: { size: 'medium', headFrac: 0.12, pitch: 3, move: 'pushTo', len: [1.0, 1.6] },
+  reaction: { size: 'close', headFrac: 0.2, pitch: 0, move: 'pushTo', len: [0.8, 1.4] },
+  twoShot: { size: 'medium', headFrac: 0.12, pitch: 4, move: 'travel', len: [1.0, 1.6] },
   reveal: { size: 'wide', headFrac: 0.14, pitch: 8, move: 'pullReveal', len: [1.2, 2.0] },
 };
 // beats -> plan [{ id, kind, subject, object, bearing, t0, t1, emotion, beat }]. Variety rules: no two neighbours with the same size/bearing (<30 deg apart); a reaction is never the first shot of a beat group
@@ -86,8 +86,8 @@ export function resolveShots(plan, world, { fov = 46 } = {}) {
   const solveOne = (s) => {
     if (world.at) world.at((s.t0 + s.t1) / 2);   // time-aware world: solve against where everyone WILL be during this shot
     const G = SIZES[s.kind], obj = s.object ? world.centre(s.object) : null, subj = s.subject ? world.head(s.subject) : obj;
-    let primary = s.kind === 'insert' ? obj : subj, headM = s.kind === 'insert' || !s.subject ? world.size(s.object) : 0.36, hf0 = G.headFrac;
-    const req = [primary]; if (s.kind === 'reaction' && obj) req.push(obj);
+    let primary = s.kind === 'insert' ? obj : subj, headM = s.kind === 'insert' || !s.subject ? world.size(s.object) : (world.headM ? world.headM(s.subject) : 0.5), hf0 = G.headFrac;
+    const req = [primary]; if ((s.kind === 'reaction' || s.needObj) && obj) req.push(obj);   // needObj: an action shot that must also show its object/cause (hide behind cover, lift the box)
     if (s.kind === 'establish' || s.kind === 'reveal') { const pool = (s.beat.actors.length ? s.beat.actors : world.actors).map(world.head), near = obj ? pool.slice().sort((a, b) => a.distanceTo(obj) - b.distanceTo(obj)).slice(0, 2) : pool, pts = near.concat(obj ? [obj] : []); primary = pts.reduce((a, p) => a.add(p), new Vector3()).multiplyScalar(1 / pts.length); headM = Math.max(...pts.flatMap(a => pts.map(b => a.distanceTo(b)))) + 1.2; hf0 = 0.5; req.length = 0; req.push(...pts); } if (s.kind === 'twoShot') req.push(...s.beat.actors.map(world.head), obj);
     const screen = s.kind === 'reaction' && obj ? [subj.x <= obj.x ? 0.28 : -0.28, 0.1] : [0, s.kind === 'action' ? 0.05 : 0];
     // scored search over bearing x pitch x size: every candidate must keep all required points in the safe area, with clear line of sight and free space ahead of the lens.
@@ -105,13 +105,16 @@ export function resolveShots(plan, world, { fov = 46 } = {}) {
   for (const s of plan) {
     let R = null; for (const kind of (CHAIN[s.kind] || [s.kind]).filter(k => k !== 'insert' || s.object)) { const probe = Object.assign({}, s, { kind }); R = solveOne(probe); if (R.bestScore >= 1.3 || kind === (CHAIN[s.kind] || [s.kind]).filter(k => k !== 'insert' || s.object).slice(-1)[0]) { s.kind = kind; s.bearing = probe.bearing; break; } }
     if (R.bestScore < -1e8) { if (out.length) out[out.length - 1].t1 = s.t1; else pendingT0 = s.t0; out.dropped = (out.dropped || []).concat(s.id); continue; }   // nothing frames it: drop the shot, the previous one holds (a weak frame is worse than no frame)
-    const { G, end } = R;
+    const { G, end } = R; let trackEnd = null;
+    if (world.moving && s.subject && (s.kind === 'action' || s.kind === 'reaction' || s.kind === 'twoShot') && world.moving(s.beat.actors, s.t0, s.t1)) {   // TRACK: the subject travels during the shot, so the camera travels with it (same bearing/pitch/size at both ends)
+      const at = (t) => { world.at && world.at(t); const subj = world.head(s.subject), hf = end.headFrac ?? G.headFrac; return solveFraming({ primary: subj, require: [subj], headFrac: hf, headM: world.headM ? world.headM(s.subject) : 0.5, bearing: s.bearing, pitch: end.pitch ?? G.pitch, screen: [0, 0.05], fov, clamp: world.clamp, clear: world.clear, noShrink: false }); };
+      const A = at(s.t0 + 0.05), B = at(s.t1 - 0.05); world.at && world.at((s.t0 + s.t1) / 2); trackEnd = A.fit && B.fit ? { A, B } : null; }
     // start framing = the same composition pulled back along the lens axis (push) / the end of a pull: a plain geometric move, never re-solved (re-solving ran away to 80 m)
     const ep = new Vector3(...end.pos), el = new Vector3(...end.look), ax = ep.clone().sub(el), back = Math.max(0.7, ax.length() * (G.move === 'pullReveal' ? 0.55 : 0.4)), sp = ep.clone().addScaledVector(ax.normalize(), back);
     const wide = { pos: sp.toArray(), look: end.look, fov }; if (world.clamp) world.clamp(wide.pos);
-    const [a, b] = G.move === 'pullReveal' ? [end, wide] : [wide, end];
+    const [a, b] = trackEnd ? [trackEnd.A, trackEnd.B] : G.move === 'pullReveal' ? [end, wide] : [wide, end];
     const len = s.t1 - s.t0;
-    out.push({ id: s.id, t0: pendingT0 ?? s.t0, t1: s.t1, rig: 'dolly', from: a.pos, to: b.pos, look: a.look, look1: b.look, fov, move: { at: 0, dur: Math.min(len, Math.max(0.7, len * 0.8)) }, parallaxBy: 'subject-framed', kind: s.kind, subject: s.subject, fit: end.fit, emotion: s.emotion });
+    out.push({ id: s.id, t0: pendingT0 ?? s.t0, t1: s.t1, rig: 'dolly', from: a.pos, to: b.pos, look: a.look, look1: b.look, fov, move: { at: 0, dur: trackEnd ? len : Math.min(len, Math.max(0.7, len * 0.8)) }, parallaxBy: 'subject-framed', kind: s.kind, subject: s.subject, fit: end.fit, emotion: s.emotion });
     prevEnd = b; pendingT0 = null;
   }
   return out;
@@ -146,8 +149,10 @@ export function crewCycle(cards, t, active, { period = 1.3, offset = 0.15 } = {}
 // line-of-sight + clearance test for the framing solver: the camera must not sit inside/near solid geometry (>= 0.6 m free ahead) and every required point must be visible
 // (rays blocked only by hits within `tol` metres of the target). solids: meshes to test (skip cards, transparent, tiny props).
 export function makeClear(THREE, solids, { tol = 0.5, ahead = 0.7, bodies = () => [], fov = 44, aspect = 9 / 16 } = {}) {   // bodies(): world centres of characters that must not stand between lens and subject
-  const rc = new THREE.Raycaster();
+  const rc = new THREE.Raycaster(); let boxes = null;
   return (cam, look, pts, lenient) => {
+    if (!boxes) boxes = solids.map(m => new THREE.Box3().setFromObject(m)).filter(b => b.max.y - b.min.y > 0.4 && b.max.x - b.min.x < 40);   // props/buildings only: the camera must never sit INSIDE one (even for wide/lenient shots)
+    for (const b of boxes) if (b.distanceToPoint(cam) < 0.5) return false;   // inside or within 0.5 m of a prop: never
     rc.set(cam, look.clone().sub(cam).normalize()); rc.near = 0.02; rc.far = ahead; if (!lenient && rc.intersectObjects(solids, false).length) return false;
     if (!lenient) for (const p of pts) { const d = p.clone().sub(cam), L = d.length(); rc.set(cam, d.normalize()); rc.far = Math.max(0.1, L - tol); if (rc.intersectObjects(solids, false).length) return false; }
     // character bodies: project each other character's box to the screen; reject if it covers the subject point (primary = pts[0]) or swallows > 35 % of the frame

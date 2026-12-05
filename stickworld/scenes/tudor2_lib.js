@@ -2,7 +2,7 @@
 import { LOOK as CAST, words } from './tudor_lib.js';
 import { makeRig, lintShotRig } from '../web/cinema.js';
 export { CAST, words };
-export const mk = (ctx, key, x, z, yaw, extra = {}, scale = 1, y = 0) => ctx.card(Object.assign({ action: 'stand', yaw, emotion: 'neutral' }, CAST[key], extra), x, z, { scale, y });
+export const mk = (ctx, key, x, z, yaw, extra = {}, scale = 1, y = 0) => ctx.card(Object.assign({ action: 'stand', yaw, emotion: 'neutral' }, CAST[key], extra), x, z, { scale, y: ctx.W ? ctx.W.height(x, z) : y });   // ctx.W (web/world.js) = the measured surface; the y argument is only a fallback for scenes without a World
 export async function shotDoc() { return (await (await fetch('/films/tudor2/shots.json')).json()).shots; }
 // rigs: { S01: { rig:'crane', from, to, look, look1, fov, move, fg:[objects] }, ... } -> registers cameras for those shots + lints them
 export async function directed(ctx, rigs, doc0) {

@@ -414,6 +414,7 @@ window.renderFrame = async (f) => {
     const c = X.c || (X.c = document.createElement('canvas')); c.width = CW; c.height = CH; const g = c.getContext('2d');
     g.globalAlpha = 1 - a; g.drawImage(X.old, 0, 0); g.globalAlpha = a; g.drawImage(o.userData.cv, 0, 0); o.material.map.image = c; o.material.map.needsUpdate = true; o.userData.viewFade = true; });
   if (ctx.activity) ctx.activity.run(f / ctx.fps);   /* world activity: boats rock, water travels, smoke rises, snow falls */
+  if (ctx.post) for (const h of ctx.post) h(f / ctx.fps, f);   // after redraw: hand/foot anchors of THIS frame are valid (grips, contact QC)
   motionGate(f);
   checkShot();
   const bobbed = []; scene.traverse(o => { if (o.userData.card && o.userData.bob) { o.position.y += o.userData.bob; bobbed.push(o); } });   // breathing bob (life), applied only for this render
@@ -421,4 +422,5 @@ window.renderFrame = async (f) => {
   for (const o of bobbed) o.position.y -= o.userData.bob;
 };
 import('./qc.js').then(m => { window.qc = () => m.compositionQC(ctx); window.qcOverlay = () => m.drawOverlay(ctx); window.animState = () => m.animState(ctx); });
+import('./qcx.js').then(m => { window.qcx = () => m.qcx(ctx); });
 window.ready = true;

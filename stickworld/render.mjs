@@ -26,6 +26,7 @@ for (const f of frames.filter(f => !skip(f))) {
   const t = Date.now(); await pg.evaluate(f => window.renderFrame(f), f);
   if (process.env.QC) { const q = await pg.evaluate(() => window.qcOverlay()); if (q.issues.length) console.log('QC', f, q.issues.join(' | ')); }
   if (process.env.DBG) console.log('DBG', JSON.stringify(await pg.evaluate(process.env.DBG)));
+  if (process.env.QCX) { console.log('QCX ' + JSON.stringify(await pg.evaluate(() => window.qcx()))); continue; }
   if (process.env.ANIM) { console.log('ANIM ' + JSON.stringify({ f, s: await pg.evaluate(() => window.animState()) })); continue; }
   const out = path.join(root, outDir, `${scene}_${String(f).padStart(4, '0')}.png`);
   await pg.screenshot({ path: out, fullPage: true }); console.log(out, Date.now() - t, 'ms');

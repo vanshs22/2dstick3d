@@ -10,6 +10,9 @@ export const FRAMES = [
   { id: 'lift', re: /lift|hoist|raise|heav/, cls: 'effort', agent: 'liftHeavy', emo: 'strain' },
   { id: 'pull', re: /pull|haul|drag|tug/, cls: 'effort', agent: 'pullHeavy', emo: 'strain' },
   { id: 'carry', re: /carr(y|ied)|haul(ed)? away|took away/, cls: 'effort', agent: 'carryWalk', emo: 'strain' },
+  { id: 'put', re: /\bput\b|\bplace[d]?\b|set (it |the \w+ )?down|\blowered\b|\bset\b.*\bdown/, cls: 'effort', agent: 'putDown', emo: 'focused' },
+  { id: 'signal', re: /signal|wave[d]?\b|beckon|motioned|gestur/, cls: 'single', agent: 'signal', emo: 'happy' },
+  { id: 'follow', re: /follow/, cls: 'move', agent: 'walk', emo: 'worried' },
   { id: 'hide', re: /hid\b|hide|hiding|duck|dropped behind|crouch|took cover/, cls: 'hide', agent: 'hide', emo: 'scared' },
   { id: 'peek', re: /peek|peer|glanced out/, cls: 'peek', agent: 'peek', emo: 'worried' },
   { id: 'cry', re: /cry|cried|weep|wept|sob/, cls: 'single', agent: 'cry', emo: 'sad' },
@@ -73,9 +76,11 @@ export function planMicro(events, world, { pace = 1, bearings = [-35, 28, -12, 4
     for (const pri of [1, 2]) while (tot > budget * 1.15 && bs.some((b) => b.pri === pri && b.shot !== 'establish')) { const k = bs.findIndex((b) => b.pri === pri && b.shot !== 'establish'); tot -= bs[k].dur; bs.splice(k, 1); }
     const sc = Math.max(0.75, Math.min(1.3, budget / tot)); bs.forEach((b) => { b.dur = b.dur * sc; beats.push(b); }); });
   const plan = []; let t = t0, bi = 0;
-  for (const b of beats) { const G = SIZES[b.shot] || SIZES.action, len = Math.min(G.len[1] * 1.15, Math.max(G.len[0], b.dur)); let bearing = bearings[bi++ % bearings.length], prev = plan[plan.length - 1];
+  // a long walk is covered by several shots of ~2 s from different angles (continuous travel, new picture every ~2 s), never one long hold or one clipped shot
+  const pieces = []; for (const b of beats) { if (b.walk && b.dur > 2.3) { const n = Math.ceil(b.dur / 2.0); for (let i = 0; i < n; i++) pieces.push(Object.assign({}, b, { dur: b.dur / n, piece: i })); } else pieces.push(b); }
+  for (const b of pieces) { const G = SIZES[b.shot] || SIZES.action, len = b.walk ? b.dur : Math.min(G.len[1] * 1.15, Math.max(G.len[0], b.dur)); let bearing = bearings[bi++ % bearings.length], prev = plan[plan.length - 1];
     if (prev && Math.abs(bearing - prev.bearing) < 30) bearing = bearings[bi++ % bearings.length];
-    let kind = b.shot; if (prev && prev.kind === kind && prev.subject === b.subject && !b.wide) kind = kind === 'action' ? 'reaction' : 'action';
+    let kind = b.shot; if (prev && prev.kind === kind && prev.subject === b.subject && !b.wide && !b.walk) kind = kind === 'action' ? 'reaction' : 'action';
     plan.push({ id: `S${plan.length + 1}`, kind, size: SIZES[kind].size, move: SIZES[kind].move, subject: kind === 'insert' ? null : b.subject, object: b.object, bearing, t0: t, t1: t + len, emotion: b.emo,
       beat: { actors: b.agents.length ? b.agents : (b.subject ? [b.subject] : cast.slice(0, 1)), micro: b, kind: b.event.frame.cls } }); t += len; }
   return plan;

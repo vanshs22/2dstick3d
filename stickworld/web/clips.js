@@ -14,6 +14,7 @@ export const PROFILES = {
 const P = (s) => Object.assign({}, PROFILES.neutral, PROFILES[(s && s.profile) || 'neutral'] || s?.profile);
 const ss = (t, a, b) => E.smooth((t - a) / (b - a)), lerp = (a, b, k) => a + (b - a) * k, TAU = Math.PI * 2;
 const tremble = (t, pr, amp = 2) => pr.tension * amp * (Math.sin(t * 31) * 0.6 + Math.sin(t * 47 + 1) * 0.4);
+const liftHeavyRef = (f, t, s) => CLIPS.liftHeavy(f, t, s);
 export const CLIPS = {
   // LIFT: squat (hips down, back hinged forward, hands to the load), brace, drive up with knees and a growing lean back; the load is heavy so the first half of the rise is slow and trembles.
   liftHeavy: (f, t, s) => { const pr = P(s); t *= pr.speed; const dn = ss(t, 0, 0.45), brace = ss(t, 0.45, 0.8), up = E.ref(clamp((t - 0.8) / 1.3)), eff = Math.sin(clamp((t - 0.7) / 1.4) * Math.PI);
@@ -21,7 +22,11 @@ export const CLIPS = {
     const hy = lerp(330, 62, dn) * (1 - up) + 410 * up + (up === 0 ? 0 : 0);
     return { drop: drop * pr.amp + tremble(t, pr, 3) * eff, lean: lean * f * pr.amp, feet: [-70 * (0.4 + dn * 0.6), 70], hands: [[110 + 20 * up, hy], [165 + 20 * up, hy + 4]], shapes: ['fist', 'fist'], emotion: eff > 0.15 ? 'strain' : 'focused', bob: -2 * eff, headDown: 0.25 * (1 - up) }; },
   // CARRY while walking: back leans away from the load, steps shorter and heavier
-  carryWalk: (f, t, s) => { const w = ACTIONS.walk(f, t * 0.8), pr = P(s); return Object.assign(w, { hands: [[115, 400], [170, 404]], lean: -0.12 * f * pr.amp, bob: w.bob * 1.4 + 14, emotion: 'strain', feet: w.feet.map(x => x * 0.75), footLift: w.footLift.map(x => x * 0.7) }); },
+  carryWalk: (f, t, s) => { const w = ACTIONS.walk(f, t * 0.8), pr = P(s), back = s.carryRole === 'back'; return Object.assign(w, { hands: back ? [[135, 400], [165, 404]] : [[-95, 395], [-125, 399]], lean: (back ? -0.1 : 0.06) * f * pr.amp, bob: w.bob * 1.4 + 14, emotion: 'strain', feet: w.feet.map(x => x * 0.75), footLift: w.footLift.map(x => x * 0.7), shapes: ['fist', 'fist'] }); },
+  // PUT DOWN: the lift played backwards (hands lead the load down, knees bend, back leans, release at the ground) over s.putDur (2.1 s by default)
+  putDown: (f, t, s) => liftHeavyRef(f, Math.max(0, (s.putDur ?? 2.1) - t), s),
+  // SIGNAL: one arm up and a beckoning wave (all clear / follow me), the other at the side
+  signal: (f, t, s) => { const w = Math.sin(t * TAU * 1.6); return { lean: 0.04 * f, hands: [[170 + 30 * w, 520 + 40 * Math.abs(w)], 'side'], shapes: ['open', 'fist'], feet: [-30, 56], emotion: 'happy', headTilt: 0.06 * f, gaze: [f * 0.6, 0.1] }; },
   // HIDE: look at the cover, then fold down behind it: knees, back round, hands to the knees, head tucked; hold with breathing. s.hideDrop = how deep the cover needs (default full crouch).
   hide: (f, t, s) => { const pr = P(s), dn = E.ref(clamp((t - 0.18) / 0.55)), D = s.hideDrop ?? 268, anticip = Math.sin(clamp(t / 0.18) * Math.PI) * -14;
     return { drop: D * dn * (0.96 + 0.04 * pr.amp) + anticip + 2.5 * Math.sin(t * 5) * dn, lean: (0.78 * dn) * f, feet: [-62, 62 + 18 * dn], hands: [[105, 150 * (1 - dn) + 130], [160, 150 * (1 - dn) + 135]], headDown: 0.3 * dn, emotion: dn > 0.4 ? 'scared' : 'worried', headTilt: 0.05 * f }; },
