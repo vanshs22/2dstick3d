@@ -1,0 +1,175 @@
+{
+ "name": "window",
+ "key": "window|[[\"cols\",2],[\"h\",1.4],[\"lit\",true],[\"rows\",3],[\"seed\",4],[\"shutters\",false],[\"w\",0.9]]|nightHarbour",
+ "params": {
+  "w": 0.9,
+  "h": 1.4,
+  "cols": 2,
+  "rows": 3,
+  "lit": true,
+  "shutters": false,
+  "seed": 4
+ },
+ "style": "nightHarbour",
+ "hash": "fa8e3f56",
+ "files": {
+  "0": "window__fa8e3f56_lod0.glb",
+  "1": "window__fa8e3f56_lod1.glb",
+  "2": "window__fa8e3f56_lod2.glb"
+ },
+ "lods": {
+  "0": {
+   "file": "window__fa8e3f56_lod0.glb",
+   "parts": 2,
+   "verts": 82,
+   "faces": 174,
+   "bytes": 9136,
+   "genMs": 245.3,
+   "bboxForma": {
+    "min": [
+     -0.55,
+     -0.14,
+     -0.06
+    ],
+    "max": [
+     0.55,
+     0.06,
+     1.47
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -0.55,
+     -0.06,
+     -0.14
+    ],
+    "max": [
+     0.55,
+     1.47,
+     0.06
+    ]
+   }
+  },
+  "1": {
+   "file": "window__fa8e3f56_lod1.glb",
+   "parts": 2,
+   "verts": 82,
+   "faces": 174,
+   "bytes": 9136,
+   "genMs": 252.2,
+   "bboxForma": {
+    "min": [
+     -0.55,
+     -0.14,
+     -0.06
+    ],
+    "max": [
+     0.55,
+     0.06,
+     1.47
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -0.55,
+     -0.06,
+     -0.14
+    ],
+    "max": [
+     0.55,
+     1.47,
+     0.06
+    ]
+   }
+  },
+  "2": {
+   "file": "window__fa8e3f56_lod2.glb",
+   "parts": 2,
+   "verts": 82,
+   "faces": 174,
+   "bytes": 9136,
+   "genMs": 237.2,
+   "bboxForma": {
+    "min": [
+     -0.55,
+     -0.14,
+     -0.06
+    ],
+    "max": [
+     0.55,
+     0.06,
+     1.47
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -0.55,
+     -0.06,
+     -0.14
+    ],
+    "max": [
+     0.55,
+     1.47,
+     0.06
+    ]
+   }
+  }
+ },
+ "formaVersion": "forma 0.4.5",
+ "dims": {
+  "w": 1.1,
+  "l": 0.2,
+  "h": 1.53
+ },
+ "bboxScene": {
+  "min": [
+   -0.55,
+   -0.06,
+   -0.14
+  ],
+  "max": [
+   0.55,
+   1.47,
+   0.06
+  ]
+ },
+ "bboxForma": {
+  "min": [
+   -0.55,
+   -0.14,
+   -0.06
+  ],
+  "max": [
+   0.55,
+   0.06,
+   1.47
+  ]
+ },
+ "pivot": "plan centre (x=0,y=0), z=0 at ground contact",
+ "groundContact": {
+  "y": -0.06,
+  "kind": "base"
+ },
+ "topY": 1.4,
+ "collision": [],
+ "collisionScene": [],
+ "materials": [
+  "wood_dark",
+  "glass_lit"
+ ],
+ "lights": [
+  {
+   "pos": [
+    0,
+    -0.6,
+    0.7
+   ],
+   "color": "#ffb560",
+   "intensity": 3,
+   "distance": 5
+  }
+ ],
+ "tags": [
+  "window"
+ ]
+}

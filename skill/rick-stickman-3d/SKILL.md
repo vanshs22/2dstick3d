@@ -145,3 +145,6 @@ solver bends the body to reach anything below the shoulders.
 ## After changing `web/char.js`
 Run both test sheets: `VW=1250 VH=620 node render.mjs logic 0` and `VW=1600 VH=1280 node render.mjs cast 0`. Every
 case must print OK except the deliberate `BROKEN` case, which must print its issue. Look at both sheets.
+
+## Optional Forma assets (procedural props)
+Parameterised crates, barrels, piers, buildings, doors, furniture, lamps, ropes via `stickworld/forma/` (README there). Optional: with no Forma install everything falls back to the existing props. In a place spec add `forma: 'crate', fp: {...}` next to the normal `prop`. Prefer the scanned ship over the Forma ship. Results and limits: `stickworld/proof/FORMA_HARBOUR.md`.

@@ -1,0 +1,194 @@
+{
+ "name": "post",
+ "key": "post|[[\"below\",0],[\"h\",1.2],[\"kind\",\"post\"],[\"r\",0.14],[\"seed\",1]]|nightHarbour",
+ "params": {
+  "kind": "post",
+  "r": 0.14,
+  "h": 1.2,
+  "below": 0,
+  "seed": 1
+ },
+ "style": "nightHarbour",
+ "hash": "aac28ddc",
+ "files": {
+  "0": "post__aac28ddc_lod0.glb",
+  "1": "post__aac28ddc_lod1.glb",
+  "2": "post__aac28ddc_lod2.glb"
+ },
+ "lods": {
+  "0": {
+   "file": "post__aac28ddc_lod0.glb",
+   "parts": 2,
+   "verts": 138,
+   "faces": 244,
+   "bytes": 10684,
+   "genMs": 124.6,
+   "bboxForma": {
+    "min": [
+     -0.2,
+     -0.2,
+     0
+    ],
+    "max": [
+     0.2,
+     0.2,
+     1.29
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -0.2,
+     0,
+     -0.2
+    ],
+    "max": [
+     0.2,
+     1.29,
+     0.2
+    ]
+   }
+  },
+  "1": {
+   "file": "post__aac28ddc_lod1.glb",
+   "parts": 2,
+   "verts": 130,
+   "faces": 228,
+   "bytes": 10396,
+   "genMs": 134.9,
+   "bboxForma": {
+    "min": [
+     -0.2,
+     -0.2,
+     0
+    ],
+    "max": [
+     0.2,
+     0.2,
+     1.29
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -0.2,
+     0,
+     -0.2
+    ],
+    "max": [
+     0.2,
+     1.29,
+     0.2
+    ]
+   }
+  },
+  "2": {
+   "file": "post__aac28ddc_lod2.glb",
+   "parts": 2,
+   "verts": 130,
+   "faces": 228,
+   "bytes": 10396,
+   "genMs": 168.8,
+   "bboxForma": {
+    "min": [
+     -0.2,
+     -0.2,
+     0
+    ],
+    "max": [
+     0.2,
+     0.2,
+     1.29
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -0.2,
+     0,
+     -0.2
+    ],
+    "max": [
+     0.2,
+     1.29,
+     0.2
+    ]
+   }
+  }
+ },
+ "formaVersion": "forma 0.4.5",
+ "dims": {
+  "w": 0.4,
+  "l": 0.4,
+  "h": 1.29
+ },
+ "bboxScene": {
+  "min": [
+   -0.2,
+   0,
+   -0.2
+  ],
+  "max": [
+   0.2,
+   1.29,
+   0.2
+  ]
+ },
+ "bboxForma": {
+  "min": [
+   -0.2,
+   -0.2,
+   0
+  ],
+  "max": [
+   0.2,
+   0.2,
+   1.29
+  ]
+ },
+ "pivot": "plan centre (x=0,y=0), z=0 at ground contact",
+ "groundContact": {
+  "y": 0,
+  "kind": "base"
+ },
+ "topY": 1.2,
+ "collision": [
+  {
+   "box": [
+    [
+     -0.196,
+     -0.196,
+     0
+    ],
+    [
+     0.196,
+     0.196,
+     1.2
+    ]
+   ],
+   "kind": "cylinder"
+  }
+ ],
+ "collisionScene": [
+  {
+   "box": [
+    [
+     -0.196,
+     0,
+     -0.196
+    ],
+    [
+     0.196,
+     1.2,
+     0.196
+    ]
+   ],
+   "kind": "cylinder"
+  }
+ ],
+ "materials": [
+  "wood_pile",
+  "iron"
+ ],
+ "lights": [],
+ "tags": [
+  "post"
+ ]
+}

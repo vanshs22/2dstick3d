@@ -1,0 +1,226 @@
+{
+ "name": "ship",
+ "key": "ship|[[\"beam\",6.4],[\"draft\",1.5],[\"freeboard\",2.4],[\"gunPorts\",5],[\"lanterns\",true],[\"len\",22],[\"masts\",3],[\"sails\",true],[\"seed\",3]]|nightHarbour",
+ "params": {
+  "len": 22,
+  "beam": 6.4,
+  "draft": 1.5,
+  "freeboard": 2.4,
+  "masts": 3,
+  "gunPorts": 5,
+  "sails": true,
+  "lanterns": true,
+  "seed": 3
+ },
+ "style": "nightHarbour",
+ "hash": "089e0968",
+ "files": {
+  "0": "ship__089e0968_lod0.glb",
+  "1": "ship__089e0968_lod1.glb",
+  "2": "ship__089e0968_lod2.glb"
+ },
+ "lods": {
+  "0": {
+   "file": "ship__089e0968_lod0.glb",
+   "parts": 14,
+   "verts": 9508,
+   "faces": 17868,
+   "bytes": 571340,
+   "genMs": 2489.9,
+   "bboxForma": {
+    "min": [
+     -4.6,
+     -11.6,
+     -1.5
+    ],
+    "max": [
+     4.6,
+     16.98,
+     21.9
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -4.6,
+     -1.5,
+     -11.6
+    ],
+    "max": [
+     4.6,
+     21.9,
+     16.98
+    ]
+   }
+  },
+  "1": {
+   "file": "ship__089e0968_lod1.glb",
+   "parts": 14,
+   "verts": 3112,
+   "faces": 4776,
+   "bytes": 190700,
+   "genMs": 348.8,
+   "bboxForma": {
+    "min": [
+     -4.6,
+     -11.6,
+     -1.5
+    ],
+    "max": [
+     4.6,
+     16.97,
+     21.9
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -4.6,
+     -1.5,
+     -11.6
+    ],
+    "max": [
+     4.6,
+     21.9,
+     16.97
+    ]
+   }
+  },
+  "2": {
+   "file": "ship__089e0968_lod2.glb",
+   "parts": 11,
+   "verts": 2196,
+   "faces": 3236,
+   "bytes": 128888,
+   "genMs": 244.8,
+   "bboxForma": {
+    "min": [
+     -4.6,
+     -11.6,
+     -1.5
+    ],
+    "max": [
+     4.6,
+     16.97,
+     21.9
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -4.6,
+     -1.5,
+     -11.6
+    ],
+    "max": [
+     4.6,
+     21.9,
+     16.97
+    ]
+   }
+  }
+ },
+ "formaVersion": "forma 0.4.5",
+ "dims": {
+  "w": 9.2,
+  "l": 28.58,
+  "h": 23.4
+ },
+ "bboxScene": {
+  "min": [
+   -4.6,
+   -1.5,
+   -11.6
+  ],
+  "max": [
+   4.6,
+   21.9,
+   16.98
+  ]
+ },
+ "bboxForma": {
+  "min": [
+   -4.6,
+   -11.6,
+   -1.5
+  ],
+  "max": [
+   4.6,
+   16.98,
+   21.9
+  ]
+ },
+ "pivot": "hull plan centre; z=0 waterline; bow = +y (Forma) -> +z in the scene after the loader yaw",
+ "groundContact": {
+  "y": -1.5,
+  "kind": "keel (floats: place waterline at sea level)"
+ },
+ "topY": 2.44,
+ "collision": [
+  {
+   "box": [
+    [
+     -3.2,
+     -11,
+     -1.5
+    ],
+    [
+     3.2,
+     13,
+     3.3499999999999996
+    ]
+   ],
+   "kind": "solid"
+  }
+ ],
+ "collisionScene": [
+  {
+   "box": [
+    [
+     -3.2,
+     -1.5,
+     -11
+    ],
+    [
+     3.2,
+     3.3499999999999996,
+     13
+    ]
+   ],
+   "kind": "solid"
+  }
+ ],
+ "materials": [
+  "hull",
+  "wood_dark",
+  "hull_trim",
+  "wood_a",
+  "glass_lit",
+  "wood_pile",
+  "canvas",
+  "rope"
+ ],
+ "lights": [
+  {
+   "pos": [
+    0,
+    -10.9,
+    5.2
+   ],
+   "color": "#ffb560",
+   "intensity": 14,
+   "distance": 14
+  },
+  {
+   "pos": [
+    0,
+    9.4,
+    3.95
+   ],
+   "color": "#ffb560",
+   "intensity": 14,
+   "distance": 14
+  }
+ ],
+ "tags": [
+  "floating",
+  "walkable-deck"
+ ]
+}

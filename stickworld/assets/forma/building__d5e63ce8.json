@@ -1,0 +1,205 @@
+{
+ "name": "building",
+ "key": "building|[[\"bays\",4],[\"chimney\",true],[\"d\",5],[\"door\",true],[\"floorH\",3],[\"floors\",4],[\"litChance\",0.55],[\"roof\",\"gable\"],[\"seed\",11],[\"w\",9],[\"wall\",\"plaster\"]]|nightHarbour",
+ "params": {
+  "w": 9,
+  "d": 5,
+  "floors": 4,
+  "floorH": 3,
+  "wall": "plaster",
+  "roof": "gable",
+  "bays": 4,
+  "door": true,
+  "litChance": 0.55,
+  "chimney": true,
+  "seed": 11
+ },
+ "style": "nightHarbour",
+ "hash": "d5e63ce8",
+ "files": {
+  "0": "building__d5e63ce8_lod0.glb",
+  "1": "building__d5e63ce8_lod1.glb",
+  "2": "building__d5e63ce8_lod2.glb"
+ },
+ "lods": {
+  "0": {
+   "file": "building__d5e63ce8_lod0.glb",
+   "parts": 7,
+   "verts": 1346,
+   "faces": 2387,
+   "bytes": 117700,
+   "genMs": 517.5,
+   "bboxForma": {
+    "min": [
+     -4.85,
+     -3.05,
+     0
+    ],
+    "max": [
+     4.85,
+     2.85,
+     16.7
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -4.85,
+     0,
+     -3.05
+    ],
+    "max": [
+     4.85,
+     16.7,
+     2.85
+    ]
+   }
+  },
+  "1": {
+   "file": "building__d5e63ce8_lod1.glb",
+   "parts": 7,
+   "verts": 1346,
+   "faces": 2387,
+   "bytes": 117700,
+   "genMs": 528.2,
+   "bboxForma": {
+    "min": [
+     -4.85,
+     -3.05,
+     0
+    ],
+    "max": [
+     4.85,
+     2.85,
+     16.7
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -4.85,
+     0,
+     -3.05
+    ],
+    "max": [
+     4.85,
+     16.7,
+     2.85
+    ]
+   }
+  },
+  "2": {
+   "file": "building__d5e63ce8_lod2.glb",
+   "parts": 7,
+   "verts": 386,
+   "faces": 647,
+   "bytes": 38132,
+   "genMs": 257.8,
+   "bboxForma": {
+    "min": [
+     -4.85,
+     -3.05,
+     0
+    ],
+    "max": [
+     4.85,
+     2.85,
+     16.7
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -4.85,
+     0,
+     -3.05
+    ],
+    "max": [
+     4.85,
+     16.7,
+     2.85
+    ]
+   }
+  }
+ },
+ "formaVersion": "forma 0.4.5",
+ "dims": {
+  "w": 9.7,
+  "l": 5.9,
+  "h": 16.7
+ },
+ "bboxScene": {
+  "min": [
+   -4.85,
+   0,
+   -3.05
+  ],
+  "max": [
+   4.85,
+   16.7,
+   2.85
+  ]
+ },
+ "bboxForma": {
+  "min": [
+   -4.85,
+   -3.05,
+   0
+  ],
+  "max": [
+   4.85,
+   2.85,
+   16.7
+  ]
+ },
+ "pivot": "plan centre (x=0,y=0), z=0 at ground contact",
+ "groundContact": {
+  "y": 0,
+  "kind": "base"
+ },
+ "topY": 15.2,
+ "collision": [
+  {
+   "box": [
+    [
+     -4.5,
+     -2.5,
+     0
+    ],
+    [
+     4.5,
+     2.5,
+     15.2
+    ]
+   ],
+   "kind": "solid"
+  }
+ ],
+ "collisionScene": [
+  {
+   "box": [
+    [
+     -4.5,
+     0,
+     -2.5
+    ],
+    [
+     4.5,
+     15.2,
+     2.5
+    ]
+   ],
+   "kind": "solid"
+  }
+ ],
+ "materials": [
+  "plaster",
+  "wood_dark",
+  "glass_lit",
+  "glass_dark",
+  "wood_a",
+  "roof",
+  "brick"
+ ],
+ "lights": [],
+ "tags": [
+  "architecture"
+ ]
+}

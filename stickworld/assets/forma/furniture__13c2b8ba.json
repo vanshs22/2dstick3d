@@ -1,0 +1,195 @@
+{
+ "name": "furniture",
+ "key": "furniture|[[\"d\",0.35],[\"h\",1.9],[\"kind\",\"shelf\"],[\"seed\",6],[\"w\",1.2]]|nightHarbour",
+ "params": {
+  "kind": "shelf",
+  "w": 1.2,
+  "d": 0.35,
+  "h": 1.9,
+  "seed": 6
+ },
+ "style": "nightHarbour",
+ "hash": "13c2b8ba",
+ "files": {
+  "0": "furniture__13c2b8ba_lod0.glb",
+  "1": "furniture__13c2b8ba_lod1.glb",
+  "2": "furniture__13c2b8ba_lod2.glb"
+ },
+ "lods": {
+  "0": {
+   "file": "furniture__13c2b8ba_lod0.glb",
+   "parts": 2,
+   "verts": 64,
+   "faces": 64,
+   "bytes": 7112,
+   "genMs": 216.1,
+   "bboxForma": {
+    "min": [
+     -0.6,
+     -0.17,
+     0
+    ],
+    "max": [
+     0.6,
+     0.17,
+     1.9
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -0.6,
+     0,
+     -0.17
+    ],
+    "max": [
+     0.6,
+     1.9,
+     0.17
+    ]
+   }
+  },
+  "1": {
+   "file": "furniture__13c2b8ba_lod1.glb",
+   "parts": 2,
+   "verts": 64,
+   "faces": 64,
+   "bytes": 7112,
+   "genMs": 249.2,
+   "bboxForma": {
+    "min": [
+     -0.6,
+     -0.17,
+     0
+    ],
+    "max": [
+     0.6,
+     0.17,
+     1.9
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -0.6,
+     0,
+     -0.17
+    ],
+    "max": [
+     0.6,
+     1.9,
+     0.17
+    ]
+   }
+  },
+  "2": {
+   "file": "furniture__13c2b8ba_lod2.glb",
+   "parts": 2,
+   "verts": 64,
+   "faces": 64,
+   "bytes": 7112,
+   "genMs": 224.4,
+   "bboxForma": {
+    "min": [
+     -0.6,
+     -0.17,
+     0
+    ],
+    "max": [
+     0.6,
+     0.17,
+     1.9
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -0.6,
+     0,
+     -0.17
+    ],
+    "max": [
+     0.6,
+     1.9,
+     0.17
+    ]
+   }
+  }
+ },
+ "formaVersion": "forma 0.4.5",
+ "dims": {
+  "w": 1.2,
+  "l": 0.34,
+  "h": 1.9
+ },
+ "bboxScene": {
+  "min": [
+   -0.6,
+   0,
+   -0.17
+  ],
+  "max": [
+   0.6,
+   1.9,
+   0.17
+  ]
+ },
+ "bboxForma": {
+  "min": [
+   -0.6,
+   -0.17,
+   0
+  ],
+  "max": [
+   0.6,
+   0.17,
+   1.9
+  ]
+ },
+ "pivot": "plan centre (x=0,y=0), z=0 at ground contact",
+ "groundContact": {
+  "y": 0,
+  "kind": "base"
+ },
+ "topY": 1.9,
+ "collision": [
+  {
+   "box": [
+    [
+     -0.6,
+     -0.175,
+     0
+    ],
+    [
+     0.6,
+     0.175,
+     1.9
+    ]
+   ],
+   "kind": "solid"
+  }
+ ],
+ "collisionScene": [
+  {
+   "box": [
+    [
+     -0.6,
+     0,
+     -0.175
+    ],
+    [
+     0.6,
+     1.9,
+     0.175
+    ]
+   ],
+   "kind": "solid"
+  }
+ ],
+ "materials": [
+  "wood_a",
+  "wood_dark"
+ ],
+ "lights": [],
+ "tags": [
+  "shelf",
+  "furniture"
+ ]
+}

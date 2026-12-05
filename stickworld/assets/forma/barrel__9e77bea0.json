@@ -1,0 +1,195 @@
+{
+ "name": "barrel",
+ "key": "barrel|[[\"bulge\",0.07],[\"h\",0.9],[\"hoops\",4],[\"r\",0.3],[\"seed\",2]]|nightHarbour",
+ "params": {
+  "r": 0.3,
+  "h": 0.9,
+  "bulge": 0.07,
+  "hoops": 4,
+  "seed": 2
+ },
+ "style": "nightHarbour",
+ "hash": "9e77bea0",
+ "files": {
+  "0": "barrel__9e77bea0_lod0.glb",
+  "1": "barrel__9e77bea0_lod1.glb",
+  "2": "barrel__9e77bea0_lod2.glb"
+ },
+ "lods": {
+  "0": {
+   "file": "barrel__9e77bea0_lod0.glb",
+   "parts": 2,
+   "verts": 590,
+   "faces": 680,
+   "bytes": 28812,
+   "genMs": 231.3,
+   "bboxForma": {
+    "min": [
+     -0.37,
+     -0.37,
+     0
+    ],
+    "max": [
+     0.37,
+     0.37,
+     0.9
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -0.37,
+     0,
+     -0.37
+    ],
+    "max": [
+     0.37,
+     0.9,
+     0.37
+    ]
+   }
+  },
+  "1": {
+   "file": "barrel__9e77bea0_lod1.glb",
+   "parts": 2,
+   "verts": 388,
+   "faces": 448,
+   "bytes": 19808,
+   "genMs": 269.2,
+   "bboxForma": {
+    "min": [
+     -0.37,
+     -0.36,
+     0
+    ],
+    "max": [
+     0.37,
+     0.36,
+     0.9
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -0.37,
+     0,
+     -0.36
+    ],
+    "max": [
+     0.37,
+     0.9,
+     0.36
+    ]
+   }
+  },
+  "2": {
+   "file": "barrel__9e77bea0_lod2.glb",
+   "parts": 2,
+   "verts": 280,
+   "faces": 320,
+   "bytes": 18608,
+   "genMs": 241.1,
+   "bboxForma": {
+    "min": [
+     -0.37,
+     -0.35,
+     0
+    ],
+    "max": [
+     0.37,
+     0.35,
+     0.9
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -0.37,
+     0,
+     -0.35
+    ],
+    "max": [
+     0.37,
+     0.9,
+     0.35
+    ]
+   }
+  }
+ },
+ "formaVersion": "forma 0.4.5",
+ "dims": {
+  "w": 0.74,
+  "l": 0.74,
+  "h": 0.9
+ },
+ "bboxScene": {
+  "min": [
+   -0.37,
+   0,
+   -0.37
+  ],
+  "max": [
+   0.37,
+   0.9,
+   0.37
+  ]
+ },
+ "bboxForma": {
+  "min": [
+   -0.37,
+   -0.37,
+   0
+  ],
+  "max": [
+   0.37,
+   0.37,
+   0.9
+  ]
+ },
+ "pivot": "plan centre (x=0,y=0), z=0 at ground contact",
+ "groundContact": {
+  "y": 0,
+  "kind": "base"
+ },
+ "topY": 0.9,
+ "collision": [
+  {
+   "box": [
+    [
+     -0.37,
+     -0.37,
+     0
+    ],
+    [
+     0.37,
+     0.37,
+     0.9
+    ]
+   ],
+   "kind": "cylinder"
+  }
+ ],
+ "collisionScene": [
+  {
+   "box": [
+    [
+     -0.37,
+     0,
+     -0.37
+    ],
+    [
+     0.37,
+     0.9,
+     0.37
+    ]
+   ],
+   "kind": "cylinder"
+  }
+ ],
+ "materials": [
+  "wood_a",
+  "iron"
+ ],
+ "lights": [],
+ "tags": [
+  "rolls",
+  "cover"
+ ]
+}

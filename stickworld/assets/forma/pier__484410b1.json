@@ -1,0 +1,205 @@
+{
+ "name": "pier",
+ "key": "pier|[[\"below\",1.8],[\"bollards\",4],[\"deckTop\",0.91],[\"kerb\",true],[\"len\",10.2],[\"plankW\",0.2],[\"rows\",3],[\"seed\",7],[\"wid\",6]]|nightHarbour",
+ "params": {
+  "len": 10.2,
+  "wid": 6,
+  "deckTop": 0.91,
+  "plankW": 0.2,
+  "below": 1.8,
+  "rows": 3,
+  "kerb": true,
+  "bollards": 4,
+  "seed": 7
+ },
+ "style": "nightHarbour",
+ "hash": "484410b1",
+ "files": {
+  "0": "pier__484410b1_lod0.glb",
+  "1": "pier__484410b1_lod1.glb",
+  "2": "pier__484410b1_lod2.glb"
+ },
+ "lods": {
+  "0": {
+   "file": "pier__484410b1_lod0.glb",
+   "parts": 6,
+   "verts": 8712,
+   "faces": 14772,
+   "bytes": 652816,
+   "genMs": 11820.2,
+   "bboxForma": {
+    "min": [
+     -3.05,
+     0,
+     -1.8
+    ],
+    "max": [
+     3.05,
+     10.2,
+     1.51
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -3.05,
+     -1.8,
+     0
+    ],
+    "max": [
+     3.05,
+     1.51,
+     10.2
+    ]
+   }
+  },
+  "1": {
+   "file": "pier__484410b1_lod1.glb",
+   "parts": 6,
+   "verts": 2766,
+   "faces": 4844,
+   "bytes": 170956,
+   "genMs": 416.6,
+   "bboxForma": {
+    "min": [
+     -3.05,
+     0,
+     -1.8
+    ],
+    "max": [
+     3.05,
+     10.2,
+     1.51
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -3.05,
+     -1.8,
+     0
+    ],
+    "max": [
+     3.05,
+     1.51,
+     10.2
+    ]
+   }
+  },
+  "2": {
+   "file": "pier__484410b1_lod2.glb",
+   "parts": 6,
+   "verts": 2422,
+   "faces": 4386,
+   "bytes": 142752,
+   "genMs": 307,
+   "bboxForma": {
+    "min": [
+     -3.05,
+     0,
+     -1.8
+    ],
+    "max": [
+     3.05,
+     10.2,
+     1.51
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -3.05,
+     -1.8,
+     0
+    ],
+    "max": [
+     3.05,
+     1.51,
+     10.2
+    ]
+   }
+  }
+ },
+ "formaVersion": "forma 0.4.5",
+ "dims": {
+  "w": 6.1,
+  "l": 10.2,
+  "h": 3.31
+ },
+ "bboxScene": {
+  "min": [
+   -3.05,
+   -1.8,
+   0
+  ],
+  "max": [
+   3.05,
+   1.51,
+   10.2
+  ]
+ },
+ "bboxForma": {
+  "min": [
+   -3.05,
+   0,
+   -1.8
+  ],
+  "max": [
+   3.05,
+   10.2,
+   1.51
+  ]
+ },
+ "pivot": "x centred; y=0 shore end; z=0 waterline",
+ "groundContact": {
+  "y": -1.8,
+  "kind": "waterline"
+ },
+ "topY": 0.91,
+ "collision": [
+  {
+   "box": [
+    [
+     -3,
+     0,
+     0.51
+    ],
+    [
+     3,
+     10.2,
+     0.91
+    ]
+   ],
+   "kind": "walkable",
+   "top": 0.91
+  }
+ ],
+ "collisionScene": [
+  {
+   "box": [
+    [
+     -3,
+     0.51,
+     0
+    ],
+    [
+     3,
+     0.91,
+     10.2
+    ]
+   ],
+   "kind": "walkable",
+   "top": 0.91
+  }
+ ],
+ "materials": [
+  "wood_a",
+  "wood_b",
+  "wood_c",
+  "wood_dark",
+  "wood_pile",
+  "iron"
+ ],
+ "lights": [],
+ "tags": [
+  "walkable",
+  "deck"
+ ]
+}

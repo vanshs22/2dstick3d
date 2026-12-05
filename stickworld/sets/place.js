@@ -2,6 +2,7 @@
 // exterior terrain (+ sea), real models placed by rules (on top of, against a wall, on a wall, hanging from the ceiling).
 //   const P = await buildPlace(ctx, { archetype: 'kitchen', time: 'morning', weather: 'clear', items: [...extra], remove: ['id'] })
 //   P.placed[id] -> object, P.seats, P.camHint
+import { formaAsset } from '../web/formaAssets.js';
 import { tex, box, grassField, terrain, snow } from '../scenes/lib.js';
 import { model, topOf } from '../web/models.js';
 import * as P3 from '../scenes/props3d.js';
@@ -101,7 +102,9 @@ async function placeItems(ctx, A, items) {
   const { THREE, scene } = ctx, placed = {}, R = A.room;
   for (const it of items) {
     let o;
-    if (it.id) o = await model(THREE, it.id, { height: it.height });
+    // optional Forma asset (`forma: 'crate', fp: {params}, fstyle`): used when generated GLBs exist, else falls back to it.id / it.prop below
+    if (it.forma) { const g = await formaAsset(THREE, it.forma, it.fp || {}, { style: it.fstyle }); if (g) { o = new THREE.Group(); o.add(g); const b = new THREE.Box3().setFromObject(g); o.userData.size = b.getSize(new THREE.Vector3()); o.userData.top = b.max.y; o.userData.model = it.forma; } }
+    if (o) { /* forma */ } else if (it.id) o = await model(THREE, it.id, { height: it.height });
     else { if (!P3[it.prop]) throw new Error(`unknown prop '${it.prop}' (builders: scenes/props3d.js, scenes/kitchenware.js)`); const raw = P3[it.prop](THREE, it.opts || {}), b = new THREE.Box3().setFromObject(raw), c = b.getCenter(new THREE.Vector3());   // same origin rule as scans: bottom centre
       raw.position.set(-c.x, -b.min.y, -c.z); o = new THREE.Group(); o.add(raw); o.userData.size = b.getSize(new THREE.Vector3()); o.userData.top = raw.userData.top; o.userData.model = it.prop; }
     if (it.id && it.hide) o.traverse(m => { if (it.hide.some(h => (m.name || '').includes(h))) m.visible = false; });   // e.g. a pot being stirred has its lid OFF: { hide: ['lid'] }

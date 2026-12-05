@@ -1,0 +1,195 @@
+{
+ "name": "furniture",
+ "key": "furniture|[[\"d\",0.8],[\"h\",0.76],[\"kind\",\"bench\"],[\"seed\",6],[\"w\",1.4]]|nightHarbour",
+ "params": {
+  "kind": "bench",
+  "w": 1.4,
+  "d": 0.8,
+  "h": 0.76,
+  "seed": 6
+ },
+ "style": "nightHarbour",
+ "hash": "67c5486d",
+ "files": {
+  "0": "furniture__67c5486d_lod0.glb",
+  "1": "furniture__67c5486d_lod1.glb",
+  "2": "furniture__67c5486d_lod2.glb"
+ },
+ "lods": {
+  "0": {
+   "file": "furniture__67c5486d_lod0.glb",
+   "parts": 2,
+   "verts": 32,
+   "faces": 50,
+   "bytes": 4528,
+   "genMs": 81.1,
+   "bboxForma": {
+    "min": [
+     -0.7,
+     -0.4,
+     0
+    ],
+    "max": [
+     0.7,
+     0.4,
+     0.76
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -0.7,
+     0,
+     -0.4
+    ],
+    "max": [
+     0.7,
+     0.76,
+     0.4
+    ]
+   }
+  },
+  "1": {
+   "file": "furniture__67c5486d_lod1.glb",
+   "parts": 2,
+   "verts": 32,
+   "faces": 50,
+   "bytes": 4528,
+   "genMs": 88.1,
+   "bboxForma": {
+    "min": [
+     -0.7,
+     -0.4,
+     0
+    ],
+    "max": [
+     0.7,
+     0.4,
+     0.76
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -0.7,
+     0,
+     -0.4
+    ],
+    "max": [
+     0.7,
+     0.76,
+     0.4
+    ]
+   }
+  },
+  "2": {
+   "file": "furniture__67c5486d_lod2.glb",
+   "parts": 2,
+   "verts": 32,
+   "faces": 50,
+   "bytes": 4528,
+   "genMs": 113.8,
+   "bboxForma": {
+    "min": [
+     -0.7,
+     -0.4,
+     0
+    ],
+    "max": [
+     0.7,
+     0.4,
+     0.76
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -0.7,
+     0,
+     -0.4
+    ],
+    "max": [
+     0.7,
+     0.76,
+     0.4
+    ]
+   }
+  }
+ },
+ "formaVersion": "forma 0.4.5",
+ "dims": {
+  "w": 1.4,
+  "l": 0.8,
+  "h": 0.76
+ },
+ "bboxScene": {
+  "min": [
+   -0.7,
+   0,
+   -0.4
+  ],
+  "max": [
+   0.7,
+   0.76,
+   0.4
+  ]
+ },
+ "bboxForma": {
+  "min": [
+   -0.7,
+   -0.4,
+   0
+  ],
+  "max": [
+   0.7,
+   0.4,
+   0.76
+  ]
+ },
+ "pivot": "plan centre (x=0,y=0), z=0 at ground contact",
+ "groundContact": {
+  "y": 0,
+  "kind": "base"
+ },
+ "topY": 0.76,
+ "collision": [
+  {
+   "box": [
+    [
+     -0.7,
+     -0.4,
+     0
+    ],
+    [
+     0.7,
+     0.4,
+     0.76
+    ]
+   ],
+   "kind": "solid"
+  }
+ ],
+ "collisionScene": [
+  {
+   "box": [
+    [
+     -0.7,
+     0,
+     -0.4
+    ],
+    [
+     0.7,
+     0.76,
+     0.4
+    ]
+   ],
+   "kind": "solid"
+  }
+ ],
+ "materials": [
+  "wood_a",
+  "wood_dark"
+ ],
+ "lights": [],
+ "tags": [
+  "bench",
+  "furniture"
+ ]
+}

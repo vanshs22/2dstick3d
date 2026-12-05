@@ -15,7 +15,7 @@ const port = srv.address().port;
 // GPU=1 tries the machine's GPU (Colab/Kaggle NVIDIA) through ANGLE; default is CPU SwiftShader. The WebGL renderer in use is printed.
 const b = await chromium.launch({ args: process.env.GPU ? ['--use-angle=' + (process.env.ANGLE || 'vulkan'), '--enable-features=Vulkan', '--ignore-gpu-blocklist', '--enable-gpu-rasterization'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const pg = await b.newPage({ viewport: { width: +(process.env.VW || (process.env.FAST ? 360 : 1080)), height: +(process.env.VH || (process.env.FAST ? 640 : 1920)) } });
-pg.on('console', m => m.type() === 'error' && console.error('page:', m.text())); pg.on('pageerror', e => console.error('pageerror:', e.stack));
+pg.on('console', m => (m.type() === 'error' || process.env.LOGALL) && console.error('page:', m.type(), m.text())); pg.on('pageerror', e => console.error('pageerror:', e.stack));
 await pg.goto(`http://localhost:${port}/web/index.html?scene=${scene}&exp=${process.env.EXP||1.25}&w=${process.env.VW || (process.env.FAST ? 360 : 1080)}&h=${process.env.VH || (process.env.FAST ? 640 : 1920)}${process.env.FAST ? '&fast=1' : ''}`);
 await pg.waitForFunction('window.ready === true', null, { timeout: 180000 });
 console.log('WebGL renderer:', await pg.evaluate(() => { const g = document.createElement('canvas').getContext('webgl2'); const e = g && g.getExtension('WEBGL_debug_renderer_info'); return e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : 'unknown'; }));

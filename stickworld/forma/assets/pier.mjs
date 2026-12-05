@@ -1,0 +1,20 @@
+// Timber pier: staggered plank deck with gaps and nail heads, longitudinal stringers, cross beams, driven pilings, diagonal braces, kerb rails, mooring bollards.
+// Frame: x = width (centred), y = length from shore end (y=0) to the head (y=len), z=0 at the WATERLINE, deck top at z=deckTop. Pilings extend `below` under the waterline.
+import { f, v3, mat, union } from '../kit.mjs';
+export default { name: 'pier', defaults: { len: 10.2, wid: 6.0, deckTop: 0.91, plankW: 0.2, below: 1.8, rows: 3, kerb: true, bollards: 4, seed: 7 },
+  build(p, { pal, L, rand }) { const { len, wid, deckTop: T } = p, pt = 0.07, gap = 0.014, pitch = p.plankW + gap, n = Math.floor(len / pitch), A = [[], [], []], nails = [], B = [], PILE = [], IRON = [];
+    const stringerXs = [-wid / 2 + 0.25, -wid / 4, 0, wid / 4, wid / 2 - 0.25];
+    for (let i = 0; i < n; i++) { const y = pitch * (i + 0.5), k = Math.floor(rand() * 3), cut = (rand() - 0.5) * 2.2, splice = rand() < 0.55 * L.detail && L.lod < 2, ww = p.plankW - (rand() * 0.012);
+      if (splice) { const a = -wid / 2, c = cut, b = wid / 2; A[k].push(`box(${f(c - a - 0.006)}, ${f(ww)}, ${f(pt)}, at=${v3((a + c) / 2 - 0.003, y, T - pt / 2)})`); A[(k + 1) % 3].push(`box(${f(b - c - 0.006)}, ${f(ww)}, ${f(pt)}, at=${v3((c + b) / 2 + 0.003, y, T - pt / 2)})`); }
+      else A[k].push(`box(${f(wid)}, ${f(ww)}, ${f(pt)}, at=${v3(0, y, T - pt / 2 + (rand() - 0.5) * 0.004)})`);
+      if (L.nails) for (const sx of stringerXs) nails.push(`cyl(0.011, 0.008, segs=6, at=${v3(sx - 0.05, y - 0.045, T + 0.002)})`, `cyl(0.011, 0.008, segs=6, at=${v3(sx + 0.05, y + 0.045, T + 0.002)})`); }
+    for (const sx of stringerXs) B.push(`box(0.22, ${f(len)}, 0.3, at=${v3(sx, len / 2, T - pt - 0.15)})`);   // stringers
+    const cb = Math.max(2, Math.round(len / 1.7)); for (let i = 0; i <= cb; i++) B.push(`box(${f(wid + 0.1)}, 0.2, 0.26, at=${v3(0, 0.1 + (len - 0.2) * i / cb, T - pt - 0.3 - 0.13)})`);   // cross beams
+    if (p.kerb) for (const s of [-1, 1]) { B.push(`box(0.16, ${f(len)}, 0.14, at=${v3(s * (wid / 2 - 0.06), len / 2, T + 0.07)})`); B.push(`box(${f(wid)}, 0.16, 0.14, at=${v3(0, len - 0.08, T + 0.07)})`); }
+    const rowsY = Math.max(2, Math.round(len / 2.4)); const cols = [-wid / 2 + 0.2, 0, wid / 2 - 0.2].slice(0, p.rows);
+    for (let j = 0; j <= rowsY; j++) for (const cx of cols) { const y = 0.3 + (len - 0.6) * j / rowsY, r = 0.15 + rand() * 0.04, top = T - pt - 0.3 + (rand() * 0.04); PILE.push(`cyl(${f(r)}, ${f(top + p.below)}, segs=${L.lod === 0 ? 10 : 7}, at=${v3(cx + (rand() - 0.5) * 0.04, y, (top - p.below) / 2)})`); if (L.lod < 2 && j > 0 && j < rowsY) IRON.push(`cyl(0.17, 0.03, segs=8, at=${v3(cx, y, T - 0.62)})`); }
+    if (L.lod < 2) for (const cx of [-wid / 2 + 0.2, wid / 2 - 0.2]) for (let j = 0; j < rowsY; j += 1) { const y0 = 0.3 + (len - 0.6) * j / rowsY, y1 = 0.3 + (len - 0.6) * (j + 1) / rowsY, dy = y1 - y0, dz = 1.1, a = Math.atan2(dz, dy) * 180 / Math.PI; B.push(`box(${f(Math.hypot(dy, dz))}, 0.1, 0.1, at=${v3(cx + (cx > 0 ? -0.12 : 0.12), (y0 + y1) / 2, T - 1.0)}, rot=(0, ${f(-a)}, 90))`); }   // x-braces between pilings (rotated about the long axis later)
+    const bol = [], bz = len - 0.55; for (let i = 0; i < p.bollards; i++) { const sx = i % 2 ? 1 : -1, y = bz - Math.floor(i / 2) * (len * 0.45); bol.push(`cyl(0.13, 0.42, segs=${L.lod === 0 ? 14 : 8}, at=${v3(sx * (wid / 2 - 0.4), y, T + 0.21)})`, `sphere(0.155, at=${v3(sx * (wid / 2 - 0.4), y, T + 0.44)})`); }
+    const parts = ['a', 'b', 'c'].map((k, i) => `wood_${k} = ${union(A[i])}${mat(pal, 'wood_' + k)}`);
+    const out = [...parts, `wood_dark = ${union(B)}${mat(pal, 'wood_dark')}`, `wood_pile = ${union(PILE)}${mat(pal, 'wood_pile')}`, `iron = ${union([...bol, ...IRON, ...nails])}${mat(pal, 'iron')}`];
+    return { script: out.join('\n') + '\n', meta: { pivot: 'x centred; y=0 shore end; z=0 waterline', ground: 'waterline', collision: [{ box: [[-wid / 2, 0, T - 0.4], [wid / 2, len, T]], kind: 'walkable', top: T }], top: T, tags: ['walkable', 'deck'] } }; } };

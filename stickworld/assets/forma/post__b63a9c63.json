@@ -1,0 +1,194 @@
+{
+ "name": "post",
+ "key": "post|[[\"below\",1.8],[\"h\",1.4],[\"kind\",\"piling\"],[\"r\",0.14],[\"seed\",1]]|nightHarbour",
+ "params": {
+  "kind": "piling",
+  "r": 0.14,
+  "h": 1.4,
+  "below": 1.8,
+  "seed": 1
+ },
+ "style": "nightHarbour",
+ "hash": "b63a9c63",
+ "files": {
+  "0": "post__b63a9c63_lod0.glb",
+  "1": "post__b63a9c63_lod1.glb",
+  "2": "post__b63a9c63_lod2.glb"
+ },
+ "lods": {
+  "0": {
+   "file": "post__b63a9c63_lod0.glb",
+   "parts": 2,
+   "verts": 213,
+   "faces": 360,
+   "bytes": 14788,
+   "genMs": 127.9,
+   "bboxForma": {
+    "min": [
+     -0.15,
+     -0.16,
+     -1.8
+    ],
+    "max": [
+     0.16,
+     0.16,
+     1.5
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -0.16,
+     -1.8,
+     -0.16
+    ],
+    "max": [
+     0.15,
+     1.5,
+     0.16
+    ]
+   }
+  },
+  "1": {
+   "file": "post__b63a9c63_lod1.glb",
+   "parts": 2,
+   "verts": 213,
+   "faces": 360,
+   "bytes": 14788,
+   "genMs": 133.7,
+   "bboxForma": {
+    "min": [
+     -0.15,
+     -0.16,
+     -1.8
+    ],
+    "max": [
+     0.16,
+     0.16,
+     1.5
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -0.16,
+     -1.8,
+     -0.16
+    ],
+    "max": [
+     0.15,
+     1.5,
+     0.16
+    ]
+   }
+  },
+  "2": {
+   "file": "post__b63a9c63_lod2.glb",
+   "parts": 2,
+   "verts": 213,
+   "faces": 360,
+   "bytes": 14788,
+   "genMs": 156.4,
+   "bboxForma": {
+    "min": [
+     -0.15,
+     -0.16,
+     -1.8
+    ],
+    "max": [
+     0.16,
+     0.16,
+     1.5
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -0.16,
+     -1.8,
+     -0.16
+    ],
+    "max": [
+     0.15,
+     1.5,
+     0.16
+    ]
+   }
+  }
+ },
+ "formaVersion": "forma 0.4.5",
+ "dims": {
+  "w": 0.31,
+  "l": 0.32,
+  "h": 3.3
+ },
+ "bboxScene": {
+  "min": [
+   -0.16,
+   -1.8,
+   -0.16
+  ],
+  "max": [
+   0.15,
+   1.5,
+   0.16
+  ]
+ },
+ "bboxForma": {
+  "min": [
+   -0.15,
+   -0.16,
+   -1.8
+  ],
+  "max": [
+   0.16,
+   0.16,
+   1.5
+  ]
+ },
+ "pivot": "plan centre (x=0,y=0), z=0 at ground contact",
+ "groundContact": {
+  "y": -1.8,
+  "kind": "base"
+ },
+ "topY": 1.4,
+ "collision": [
+  {
+   "box": [
+    [
+     -0.196,
+     -0.196,
+     -1.8
+    ],
+    [
+     0.196,
+     0.196,
+     1.4
+    ]
+   ],
+   "kind": "cylinder"
+  }
+ ],
+ "collisionScene": [
+  {
+   "box": [
+    [
+     -0.196,
+     -1.8,
+     -0.196
+    ],
+    [
+     0.196,
+     1.4,
+     0.196
+    ]
+   ],
+   "kind": "cylinder"
+  }
+ ],
+ "materials": [
+  "wood_pile",
+  "iron"
+ ],
+ "lights": [],
+ "tags": [
+  "piling"
+ ]
+}

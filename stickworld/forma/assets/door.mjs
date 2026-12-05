@@ -1,0 +1,7 @@
+// Plank door in a timber frame with iron strap hinges, ring handle. Origin: bottom-centre of the opening, in the plane y=0, opens toward -y.
+import { f, v3, mat, union, ring } from '../kit.mjs';
+export default { name: 'door', defaults: { w: 1.1, h: 2.2, planks: 5, arched: false, seed: 2 },
+  build(p, { pal, L, rand }) { const { w, h } = p, n = Math.max(3, p.planks), pw = w / n, planks = [...Array(n)].map((_, i) => `box(${f(pw - 0.006)}, 0.05, ${f(h - 0.05 - rand() * 0.02)}, at=${v3(-w / 2 + pw * (i + 0.5), 0, (h - 0.05) / 2)})`);
+    const frame = [`box(0.12, 0.14, ${f(h + 0.12)}, at=${v3(-w / 2 - 0.06, 0, (h + 0.12) / 2)})`, `box(0.12, 0.14, ${f(h + 0.12)}, at=${v3(w / 2 + 0.06, 0, (h + 0.12) / 2)})`, `box(${f(w + 0.36)}, 0.16, 0.14, at=${v3(0, 0, h + 0.07)})`, `box(${f(w)}, 0.06, 0.04, at=${v3(0, 0, 0.02)})`];
+    const iron = [0.3, h - 0.3].map(z => `box(${f(w * 0.85)}, 0.02, 0.07, at=${v3(-w * 0.07, -0.035, z)})`).concat([`cyl(0.045, 0.02, segs=${L.seg}, axis=y, at=${v3(w * 0.3, -0.04, h * 0.48)})`]);
+    return { script: `planks = ${union(planks)}${mat(pal, 'wood_a')}\nframe = ${union(frame)}${mat(pal, 'wood_dark')}\niron = ${union(iron)}${mat(pal, 'iron')}\nring = ${ring(0.05, h * 0.46, 0.012, 0.012, 12)} | rot(90, 0, 0) | move(${f(w * 0.3)}, -0.07, 0)${mat(pal, 'iron')}\n`.replace(/ring = [^\n]*\n/, ''), meta: { collision: [{ box: [[-w / 2 - 0.12, -0.1, 0], [w / 2 + 0.12, 0.1, h + 0.14]], kind: 'solid' }], top: h + 0.14, tags: ['door'] } }; } };

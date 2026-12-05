@@ -1,0 +1,194 @@
+{
+ "name": "post",
+ "key": "post|[[\"below\",0],[\"h\",1],[\"kind\",\"bollard\"],[\"r\",0.14],[\"seed\",1]]|nightHarbour",
+ "params": {
+  "kind": "bollard",
+  "r": 0.14,
+  "h": 1,
+  "below": 0,
+  "seed": 1
+ },
+ "style": "nightHarbour",
+ "hash": "b45f74e5",
+ "files": {
+  "0": "post__b45f74e5_lod0.glb",
+  "1": "post__b45f74e5_lod1.glb",
+  "2": "post__b45f74e5_lod2.glb"
+ },
+ "lods": {
+  "0": {
+   "file": "post__b45f74e5_lod0.glb",
+   "parts": 2,
+   "verts": 521,
+   "faces": 968,
+   "bytes": 24664,
+   "genMs": 145.8,
+   "bboxForma": {
+    "min": [
+     -0.24,
+     -0.24,
+     0
+    ],
+    "max": [
+     0.24,
+     0.24,
+     1.05
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -0.24,
+     0,
+     -0.24
+    ],
+    "max": [
+     0.24,
+     1.05,
+     0.24
+    ]
+   }
+  },
+  "1": {
+   "file": "post__b45f74e5_lod1.glb",
+   "parts": 2,
+   "verts": 453,
+   "faces": 868,
+   "bytes": 20584,
+   "genMs": 154.9,
+   "bboxForma": {
+    "min": [
+     -0.24,
+     -0.24,
+     0
+    ],
+    "max": [
+     0.24,
+     0.24,
+     1.05
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -0.24,
+     0,
+     -0.24
+    ],
+    "max": [
+     0.24,
+     1.05,
+     0.24
+    ]
+   }
+  },
+  "2": {
+   "file": "post__b45f74e5_lod2.glb",
+   "parts": 2,
+   "verts": 425,
+   "faces": 824,
+   "bytes": 20052,
+   "genMs": 124.2,
+   "bboxForma": {
+    "min": [
+     -0.24,
+     -0.24,
+     0
+    ],
+    "max": [
+     0.24,
+     0.24,
+     1.05
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -0.24,
+     0,
+     -0.24
+    ],
+    "max": [
+     0.24,
+     1.05,
+     0.24
+    ]
+   }
+  }
+ },
+ "formaVersion": "forma 0.4.5",
+ "dims": {
+  "w": 0.48,
+  "l": 0.48,
+  "h": 1.05
+ },
+ "bboxScene": {
+  "min": [
+   -0.24,
+   0,
+   -0.24
+  ],
+  "max": [
+   0.24,
+   1.05,
+   0.24
+  ]
+ },
+ "bboxForma": {
+  "min": [
+   -0.24,
+   -0.24,
+   0
+  ],
+  "max": [
+   0.24,
+   0.24,
+   1.05
+  ]
+ },
+ "pivot": "plan centre (x=0,y=0), z=0 at ground contact",
+ "groundContact": {
+  "y": 0,
+  "kind": "base"
+ },
+ "topY": 1,
+ "collision": [
+  {
+   "box": [
+    [
+     -0.23800000000000002,
+     -0.23800000000000002,
+     0
+    ],
+    [
+     0.23800000000000002,
+     0.23800000000000002,
+     1
+    ]
+   ],
+   "kind": "cylinder"
+  }
+ ],
+ "collisionScene": [
+  {
+   "box": [
+    [
+     -0.23800000000000002,
+     0,
+     -0.23800000000000002
+    ],
+    [
+     0.23800000000000002,
+     1,
+     0.23800000000000002
+    ]
+   ],
+   "kind": "cylinder"
+  }
+ ],
+ "materials": [
+  "iron",
+  "wood_dark"
+ ],
+ "lights": [],
+ "tags": [
+  "bollard"
+ ]
+}

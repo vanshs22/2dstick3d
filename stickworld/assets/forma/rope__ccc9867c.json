@@ -1,0 +1,166 @@
+{
+ "name": "rope",
+ "key": "rope|[[\"coils\",3],[\"dx\",0],[\"dy\",3],[\"dz\",0],[\"kind\",\"span\"],[\"r\",0.022],[\"sag\",0.35],[\"seed\",1],[\"turns\",0]]|nightHarbour",
+ "params": {
+  "kind": "span",
+  "dx": 0,
+  "dy": 3,
+  "dz": 0,
+  "sag": 0.35,
+  "r": 0.022,
+  "turns": 0,
+  "coils": 3,
+  "seed": 1
+ },
+ "style": "nightHarbour",
+ "hash": "ccc9867c",
+ "files": {
+  "0": "rope__ccc9867c_lod0.glb",
+  "1": "rope__ccc9867c_lod1.glb",
+  "2": "rope__ccc9867c_lod2.glb"
+ },
+ "lods": {
+  "0": {
+   "file": "rope__ccc9867c_lod0.glb",
+   "parts": 3,
+   "verts": 1332,
+   "faces": 1302,
+   "bytes": 57500,
+   "genMs": 211.3,
+   "bboxForma": {
+    "min": [
+     -0.03,
+     -0.01,
+     -0.38
+    ],
+    "max": [
+     0.03,
+     3.01,
+     0.02
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -0.03,
+     -0.38,
+     -0.01
+    ],
+    "max": [
+     0.03,
+     0.02,
+     3.01
+    ]
+   }
+  },
+  "1": {
+   "file": "rope__ccc9867c_lod1.glb",
+   "parts": 3,
+   "verts": 756,
+   "faces": 726,
+   "bytes": 32012,
+   "genMs": 234.8,
+   "bboxForma": {
+    "min": [
+     -0.03,
+     -0.01,
+     -0.38
+    ],
+    "max": [
+     0.03,
+     3.01,
+     0.02
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -0.03,
+     -0.38,
+     -0.01
+    ],
+    "max": [
+     0.03,
+     0.02,
+     3.01
+    ]
+   }
+  },
+  "2": {
+   "file": "rope__ccc9867c_lod2.glb",
+   "parts": 1,
+   "verts": 132,
+   "faces": 122,
+   "bytes": 6388,
+   "genMs": 222.8,
+   "bboxForma": {
+    "min": [
+     -0.02,
+     -0.01,
+     -0.37
+    ],
+    "max": [
+     0.02,
+     3.01,
+     0.02
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -0.02,
+     -0.37,
+     -0.01
+    ],
+    "max": [
+     0.02,
+     0.02,
+     3.01
+    ]
+   }
+  }
+ },
+ "formaVersion": "forma 0.4.5",
+ "dims": {
+  "w": 0.06,
+  "l": 3.02,
+  "h": 0.4
+ },
+ "bboxScene": {
+  "min": [
+   -0.03,
+   -0.38,
+   -0.01
+  ],
+  "max": [
+   0.03,
+   0.02,
+   3.01
+  ]
+ },
+ "bboxForma": {
+  "min": [
+   -0.03,
+   -0.01,
+   -0.38
+  ],
+  "max": [
+   0.03,
+   3.01,
+   0.02
+  ]
+ },
+ "pivot": "start end of the rope at origin; end at (dx,dy,dz) in the Forma frame",
+ "groundContact": {
+  "y": -0.38,
+  "kind": "base"
+ },
+ "topY": 0.022,
+ "collision": [],
+ "collisionScene": [],
+ "materials": [
+  "rope"
+ ],
+ "lights": [],
+ "tags": [
+  "soft",
+  "span"
+ ]
+}

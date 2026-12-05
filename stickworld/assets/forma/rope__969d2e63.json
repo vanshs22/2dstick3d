@@ -1,0 +1,198 @@
+{
+ "name": "rope",
+ "key": "rope|[[\"coils\",4],[\"dx\",0],[\"dy\",3],[\"dz\",0],[\"kind\",\"coil\"],[\"r\",0.022],[\"sag\",0.35],[\"seed\",1],[\"turns\",0]]|nightHarbour",
+ "params": {
+  "kind": "coil",
+  "dx": 0,
+  "dy": 3,
+  "dz": 0,
+  "sag": 0.35,
+  "r": 0.022,
+  "turns": 0,
+  "coils": 4,
+  "seed": 1
+ },
+ "style": "nightHarbour",
+ "hash": "969d2e63",
+ "files": {
+  "0": "rope__969d2e63_lod0.glb",
+  "1": "rope__969d2e63_lod1.glb",
+  "2": "rope__969d2e63_lod2.glb"
+ },
+ "lods": {
+  "0": {
+   "file": "rope__969d2e63_lod0.glb",
+   "parts": 3,
+   "verts": 5220,
+   "faces": 5190,
+   "bytes": 314660,
+   "genMs": 260.7,
+   "bboxForma": {
+    "min": [
+     -0.39,
+     -0.41,
+     0
+    ],
+    "max": [
+     0.42,
+     0.37,
+     0.08
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -0.42,
+     0,
+     -0.41
+    ],
+    "max": [
+     0.39,
+     0.08,
+     0.37
+    ]
+   }
+  },
+  "1": {
+   "file": "rope__969d2e63_lod1.glb",
+   "parts": 3,
+   "verts": 2916,
+   "faces": 2886,
+   "bytes": 188888,
+   "genMs": 211.4,
+   "bboxForma": {
+    "min": [
+     -0.39,
+     -0.41,
+     0
+    ],
+    "max": [
+     0.42,
+     0.37,
+     0.08
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -0.42,
+     0,
+     -0.41
+    ],
+    "max": [
+     0.39,
+     0.08,
+     0.37
+    ]
+   }
+  },
+  "2": {
+   "file": "rope__969d2e63_lod2.glb",
+   "parts": 1,
+   "verts": 492,
+   "faces": 482,
+   "bytes": 40092,
+   "genMs": 185.4,
+   "bboxForma": {
+    "min": [
+     -0.39,
+     -0.39,
+     0
+    ],
+    "max": [
+     0.42,
+     0.36,
+     0.08
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -0.42,
+     0,
+     -0.39
+    ],
+    "max": [
+     0.39,
+     0.08,
+     0.36
+    ]
+   }
+  }
+ },
+ "formaVersion": "forma 0.4.5",
+ "dims": {
+  "w": 0.81,
+  "l": 0.78,
+  "h": 0.08
+ },
+ "bboxScene": {
+  "min": [
+   -0.42,
+   0,
+   -0.41
+  ],
+  "max": [
+   0.39,
+   0.08,
+   0.37
+  ]
+ },
+ "bboxForma": {
+  "min": [
+   -0.39,
+   -0.41,
+   0
+  ],
+  "max": [
+   0.42,
+   0.37,
+   0.08
+  ]
+ },
+ "pivot": "plan centre (x=0,y=0), z=0 at ground contact",
+ "groundContact": {
+  "y": 0,
+  "kind": "base"
+ },
+ "topY": 0.077,
+ "collision": [
+  {
+   "box": [
+    [
+     -0.387,
+     -0.4045,
+     0
+    ],
+    [
+     0.42200000000000004,
+     0.36950000000000005,
+     0.077
+    ]
+   ],
+   "kind": "solid"
+  }
+ ],
+ "collisionScene": [
+  {
+   "box": [
+    [
+     -0.42200000000000004,
+     0,
+     -0.4045
+    ],
+    [
+     0.387,
+     0.077,
+     0.36950000000000005
+    ]
+   ],
+   "kind": "solid"
+  }
+ ],
+ "materials": [
+  "rope"
+ ],
+ "lights": [],
+ "tags": [
+  "soft",
+  "coil"
+ ]
+}

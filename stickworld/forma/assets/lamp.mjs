@@ -1,0 +1,5 @@
+// Street / dock lamp post with a lit glass lantern (emissive, plus a point-light entry for the scene). Origin: base centre.
+import { f, v3, mat, ring } from '../kit.mjs';
+export default { name: 'lamp', defaults: { h: 3.4, glow: 1, seed: 8 },
+  build(p, { pal, L }) { const { h } = p, s = L.lod === 0 ? 14 : 8;
+    return { script: `iron = cyl(0.11, 0.3, segs=${s}, z0=0) | add(cone(0.075, 0.045, ${f(h - 0.55)}, z0=0.3)) | add(${ring(0.075, 1.4, 0.06, 0.05, s)}) | add(box(0.34, 0.34, 0.06, z0=${f(h - 0.35)})) | add(cone(0.3, 0.02, 0.28, z0=${f(h + 0.02)})) | add(box(0.03, 0.03, 0.34, at=${v3(0.15, 0.15, h - 0.17)})) | add(box(0.03, 0.03, 0.34, at=${v3(-0.15, 0.15, h - 0.17)})) | add(box(0.03, 0.03, 0.34, at=${v3(0.15, -0.15, h - 0.17)})) | add(box(0.03, 0.03, 0.34, at=${v3(-0.15, -0.15, h - 0.17)}))${mat(pal, 'iron')}\nglass_lit = box(0.26, 0.26, 0.3, at=${v3(0, 0, h - 0.17)})${mat(pal, 'glass_lit')}\n`, meta: { collision: [{ box: [[-0.15, -0.15, 0], [0.15, 0.15, h + 0.3]], kind: 'cylinder' }], top: h + 0.3, tags: ['light'], lights: [{ pos: [0, 0, h - 0.17], color: '#ffb560', intensity: 18 * p.glow, distance: 12 }] } }; } };

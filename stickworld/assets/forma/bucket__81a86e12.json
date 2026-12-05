@@ -1,0 +1,192 @@
+{
+ "name": "bucket",
+ "key": "bucket|[[\"h\",0.28],[\"r\",0.14],[\"seed\",1]]|nightHarbour",
+ "params": {
+  "r": 0.14,
+  "h": 0.28,
+  "seed": 1
+ },
+ "style": "nightHarbour",
+ "hash": "81a86e12",
+ "files": {
+  "0": "bucket__81a86e12_lod0.glb",
+  "1": "bucket__81a86e12_lod1.glb",
+  "2": "bucket__81a86e12_lod2.glb"
+ },
+ "lods": {
+  "0": {
+   "file": "bucket__81a86e12_lod0.glb",
+   "parts": 2,
+   "verts": 342,
+   "faces": 408,
+   "bytes": 18772,
+   "genMs": 268.6,
+   "bboxForma": {
+    "min": [
+     -0.17,
+     -0.17,
+     0
+    ],
+    "max": [
+     0.17,
+     0.17,
+     0.28
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -0.17,
+     0,
+     -0.17
+    ],
+    "max": [
+     0.17,
+     0.28,
+     0.17
+    ]
+   }
+  },
+  "1": {
+   "file": "bucket__81a86e12_lod1.glb",
+   "parts": 2,
+   "verts": 174,
+   "faces": 204,
+   "bytes": 10416,
+   "genMs": 227,
+   "bboxForma": {
+    "min": [
+     -0.17,
+     -0.17,
+     0
+    ],
+    "max": [
+     0.17,
+     0.17,
+     0.28
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -0.17,
+     0,
+     -0.17
+    ],
+    "max": [
+     0.17,
+     0.28,
+     0.17
+    ]
+   }
+  },
+  "2": {
+   "file": "bucket__81a86e12_lod2.glb",
+   "parts": 2,
+   "verts": 118,
+   "faces": 136,
+   "bytes": 9168,
+   "genMs": 236.8,
+   "bboxForma": {
+    "min": [
+     -0.17,
+     -0.17,
+     0
+    ],
+    "max": [
+     0.17,
+     0.17,
+     0.28
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -0.17,
+     0,
+     -0.17
+    ],
+    "max": [
+     0.17,
+     0.28,
+     0.17
+    ]
+   }
+  }
+ },
+ "formaVersion": "forma 0.4.5",
+ "dims": {
+  "w": 0.34,
+  "l": 0.34,
+  "h": 0.28
+ },
+ "bboxScene": {
+  "min": [
+   -0.17,
+   0,
+   -0.17
+  ],
+  "max": [
+   0.17,
+   0.28,
+   0.17
+  ]
+ },
+ "bboxForma": {
+  "min": [
+   -0.17,
+   -0.17,
+   0
+  ],
+  "max": [
+   0.17,
+   0.17,
+   0.28
+  ]
+ },
+ "pivot": "plan centre (x=0,y=0), z=0 at ground contact",
+ "groundContact": {
+  "y": 0,
+  "kind": "base"
+ },
+ "topY": 0.28,
+ "collision": [
+  {
+   "box": [
+    [
+     -0.168,
+     -0.168,
+     0
+    ],
+    [
+     0.168,
+     0.168,
+     0.28
+    ]
+   ],
+   "kind": "cylinder"
+  }
+ ],
+ "collisionScene": [
+  {
+   "box": [
+    [
+     -0.168,
+     0,
+     -0.168
+    ],
+    [
+     0.168,
+     0.28,
+     0.168
+    ]
+   ],
+   "kind": "cylinder"
+  }
+ ],
+ "materials": [
+  "wood_b",
+  "iron"
+ ],
+ "lights": [],
+ "tags": [
+  "prop"
+ ]
+}

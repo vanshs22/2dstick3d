@@ -143,6 +143,7 @@ composer.addPass(new OutputPass());       // tone map + sRGB, then lens + grade 
 const blurPass = new ShaderPass({ uniforms: { tDiffuse: { value: null }, vel: { value: new THREE.Vector2() } }, vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
   fragmentShader: 'uniform sampler2D tDiffuse; uniform vec2 vel; varying vec2 vUv; void main(){ if (length(vel) < 0.004) { gl_FragColor = texture2D(tDiffuse, vUv); return; } vec4 c = vec4(0.); for (int i = 0; i < 11; i++) { c += texture2D(tDiffuse, vUv + vel * (float(i) / 10. - 0.5)); } gl_FragColor = c / 11.; }' });
 composer.addPass(dofPass); composer.addPass(blurPass); composer.addPass(gradePass);
+window.__PASSES = { gtao, inkPass, bloom, dofPass, blurPass, gradePass };
 if (P.get('fast')) { gtao.enabled = false; bloom.enabled = false; dofPass.enabled = false; blurPass.enabled = false; }   // ANIMATIC mode: timing and framing only, ~5-10x faster
 let prevVP = null, prevFrame = -9;
 function cameraBlur(f) { camera.updateMatrixWorld(); const dir = new THREE.Vector3(); camera.getWorldDirection(dir);
@@ -360,7 +361,8 @@ function lookTarget(t, time) { if (!t) return null; if (t.isVector3) return t.cl
   const o = ctx.cast && ctx.cast[t]; if (o) return o.userData.card ? o.localToWorld(o.userData.anchor('head').clone()) : new THREE.Vector3().setFromMatrixPosition(o.matrixWorld); const n = ctx.named && ctx.named[t]; return n ? new THREE.Vector3().setFromMatrixPosition(n.matrixWorld) : null; }
 window.renderFrame = async (f) => {
   ctx.time = f / ctx.fps;
-  if (mod.LOOK && !looked) { looked = true; await window.renderFrame(mod.LOOK.frame); autoLook(mod.LOOK); }   // calibrate the look once per take on a fixed frame (same result whatever frame range is rendered)
+  if (mod.LOOK && mod.LOOK.fixed && !looked) { looked = true; renderer.toneMappingExposure = mod.LOOK.fixed.exposure; gradePass.uniforms.sat.value = mod.LOOK.fixed.sat; }   // A/B tests: identical grade, no per-scene calibration
+  else if (mod.LOOK && !looked) { looked = true; await window.renderFrame(mod.LOOK.frame); autoLook(mod.LOOK); }   // calibrate the look once per take on a fixed frame (same result whatever frame range is rendered)
   ctx.time = f / ctx.fps;   // the calibration frame above overwrote ctx.time: restore it (first frame of every render chunk was drawn/QC'd with t = LOOK.frame)
   if (mod.frame) await mod.frame(ctx, f);
   camera.aspect = W / H; camera.updateProjectionMatrix();
