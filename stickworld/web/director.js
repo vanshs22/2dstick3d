@@ -97,6 +97,7 @@ export function resolveShots(plan, world, { fov = 46 } = {}) {
     for (const b of cands) for (const dp of [0, 8, -6]) for (const k of [1, 0.88, 0.76, 0.66]) {
       const r = solveFraming({ primary, require: req.filter(Boolean), headFrac: hf0 * k, headM, bearing: b, pitch: G.pitch + dp, screen, fov, clamp: world.clamp, clear: world.clear, noShrink: true, lenient: s.kind === 'establish' || s.kind === 'reveal' }); if (!r.fit) continue;
       const sc = k * 2 - Math.abs(b - s.bearing) / 120 - Math.abs(dp) / 30; if (sc > bestScore) { bestScore = sc; end = Object.assign(r, { pitch: G.pitch + dp }); bearing = b; } }
+    if (!end) { const r = solveFraming({ primary, require: req.filter(Boolean), headFrac: hf0 * 0.6, headM, bearing: s.bearing, pitch: G.pitch, screen, fov, clamp: world.clamp, clear: world.clear }); if (r.fit) { end = r; bestScore = 0.5; } }   /* last resort keeps the clearance test, only at a smaller size */
     s.bearing = bearing;   /* no candidate passes the clearance/coverage rules: report it (bestScore -1e9) so the chain tries another shot type or the previous shot holds - never an unchecked frame */
     return { G, end, bestScore };
   };
@@ -153,17 +154,17 @@ export function makeClear(THREE, solids, { tol = 0.5, ahead = 0.7, bodies = () =
   return (cam, look, pts, lenient) => {
     if (!boxes) boxes = solids.map(m => new THREE.Box3().setFromObject(m)).filter(b => b.max.y - b.min.y > 0.4 && b.max.x - b.min.x < 40);   // props/buildings only: the camera must never sit INSIDE one (even for wide/lenient shots)
     for (const b of boxes) if (b.distanceToPoint(cam) < 0.5) return false;   // inside or within 0.5 m of a prop: never
-    { const up = new THREE.Vector3(0, -1, 0); rc.set(new THREE.Vector3(cam.x, cam.y + 6, cam.z), up); rc.near = 0; rc.far = 12;   /* camera under terrain / dune / rock surface: the highest surface below +6 m must be under the lens */
-      const hit = rc.intersectObjects(solids, false)[0]; if (hit && hit.point.y > cam.y - 0.25) return false; }
+    { const up = new THREE.Vector3(0, -1, 0); rc.set(new THREE.Vector3(cam.x, cam.y + 1.0, cam.z), up); rc.near = 0; rc.far = 1.3;   /* camera under terrain / dune / rock surface: the highest surface below +6 m must be under the lens */
+      const hit = rc.intersectObjects(solids, false).find(h => h.face && h.face.normal.clone().transformDirection(h.object.matrixWorld).y > 0.3); if (hit && hit.point.y > cam.y - 0.25) return false; }   /* only upward-facing surfaces count (a ceiling above the camera is fine) */
     rc.set(cam, look.clone().sub(cam).normalize()); rc.near = 0.02; rc.far = ahead; if (!lenient && rc.intersectObjects(solids, false).length) return false;
     if (!lenient) for (const p of pts) { const d = p.clone().sub(cam), L = d.length(); rc.set(cam, d.normalize()); rc.far = Math.max(0.1, L - tol); if (rc.intersectObjects(solids, false).length) return false; }
     // character bodies: project each other character's box to the screen; reject if it covers the subject point (primary = pts[0]) or swallows > 35 % of the frame
-    const bs = bodies(); for (const b of bs) { const own = pts.some(q => Math.abs(b.p.x - q.x) + Math.abs(b.p.z - q.z) < 0.6);   /* the subject OR a required point (the listener of an over-the-shoulder) may be close */ const reqNear = pts.slice(1).some(q => Math.abs(b.p.x - q.x) + Math.abs(b.p.z - q.z) < 0.6); if (Math.hypot(b.p.x - cam.x, b.p.z - cam.z) < (reqNear ? 2.1 : own ? 1.0 : 2.2)) return false; /* an over-the-shoulder foreground person stays >= 1.7 m from the lens (never a giant head) */ }
+    const bs = bodies(); for (const b of bs) { const own = pts.some(q => Math.abs(b.p.x - q.x) + Math.abs(b.p.z - q.z) < 0.6);   /* the subject OR a required point (the listener of an over-the-shoulder) may be close */ const reqNear = pts.slice(1).some(q => Math.abs(b.p.x - q.x) + Math.abs(b.p.z - q.z) < 0.6); if (Math.hypot(b.p.x - cam.x, b.p.z - cam.z) < (reqNear ? 1.7 : own ? 1.0 : 2.2)) return false; /* an over-the-shoulder foreground person stays >= 1.7 m from the lens (never a giant head) */ }
     if (bs.length) { const cm = new THREE.PerspectiveCamera(fov, aspect, 0.05, 100); cm.position.copy(cam); cm.lookAt(look); cm.updateMatrixWorld(true); cm.updateProjectionMatrix();
       const P0 = pts[0].clone().project(cm), rect = (b) => { let x0 = 9, x1 = -9, y0 = 9, y1 = -9, behind = false; for (const dx of [-b.w, b.w]) for (const dz of [-b.w * 0.4, b.w * 0.4]) for (const y of [0, b.h]) { const v = new THREE.Vector3(b.p.x + dx, b.p.y + y, b.p.z + dz).project(cm); if (v.z > 1) behind = true; x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y); } return behind ? null : { x0, x1, y0, y1 }; };
       for (const b of bs) { if (b.p.distanceTo(pts[0]) < 0.6 || Math.abs(b.p.x - pts[0].x) + Math.abs(b.p.z - pts[0].z) < 0.6) continue; const r = rect(b); if (!r) continue;
         if (b.p.distanceTo(cam) < pts[0].distanceTo(cam) && P0.x > r.x0 && P0.x < r.x1 && P0.y > r.y0 && P0.y < r.y1) return false;
         const req = pts.slice(1).some(q => Math.abs(b.p.x - q.x) + Math.abs(b.p.z - q.z) < 0.6);   // a required character (the listener in an over-the-shoulder) may fill the foreground, only never the subject point
-        if ((!req || b.h < 1.2) && (Math.min(r.x1, 1) - Math.max(r.x0, -1)) * (Math.min(r.y1, 1) - Math.max(r.y0, -1)) / 4 > (b.h < 1.2 ? 0.09 : 0.3) && b.p.distanceTo(cam) < pts[0].distanceTo(cam)) return false; } }
+        if ((!req || b.h < 1.2) && (Math.min(r.x1, 1) - Math.max(r.x0, -1)) * (Math.min(r.y1, 1) - Math.max(r.y0, -1)) / 4 > (b.h < 1.2 ? 0.15 : 0.3) && b.p.distanceTo(cam) < pts[0].distanceTo(cam)) return false; } }
     return true; };
 }

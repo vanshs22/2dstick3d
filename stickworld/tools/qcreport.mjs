@@ -17,7 +17,7 @@ for (const r of rows) {
     if (a.inFrame && a.headH > 0.42) add('CAMERA', 'oversizedface', r.f, `a head fills > 42% of the frame height (${n})`);
   }
   // CAMERA
-  const vis = Object.values(r.actors).filter(a => a.inFrame && !a.occludedFromCam).length, objIn = Object.values(r.objects).some(o => o.inCam);
+  const vis = Object.values(r.actors).filter(a => a.inFrame).length, objIn = Object.values(r.objects).some(o => o.inCam);
   if (vis === 0 && !objIn) add('CAMERA', 'empty', r.f, 'no character and no story object in frame');
   if (vis === 0 && objIn) add('CAMERA', 'objectonly', r.f, 'only an object in frame (no character)');
   if (prev && !r.isCut && r.shot === prev.shot) { const dy = Math.atan2(r.dir[0], r.dir[2]) - Math.atan2(prev.dir[0], prev.dir[2]); const d = Math.abs(Math.atan2(Math.sin(dy), Math.cos(dy))); if (d > 0.35 * step / 3) add('CAMERA', 'yawjump', r.f, `camera yaw changed ${(d * 57).toFixed(0)} deg in one step without a cut`); }

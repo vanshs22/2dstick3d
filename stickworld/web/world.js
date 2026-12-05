@@ -9,7 +9,7 @@ import { CW, CH, GROUND } from './char.js';
 export const CARD_H = 2.1;   // keep in sync with main.js CARD_H (asserted in World.check)
 
 export function makeWorld(ctx, o = {}) {
-  const { scene } = ctx, W = { surfaces: [], obstacles: [], res: o.res ?? 0.12, stepUp: o.stepUp ?? 0.45, water: o.water || (() => false), cast: o.cast || (() => ctx.cast || {}) };
+  const { scene } = ctx, W = { surfaces: [], obstacles: [], res: o.res ?? 0.12, stepUp: o.stepUp ?? 0.45, refY: o.refY ?? 1.5, water: o.water || (() => false), cast: o.cast || (() => ctx.cast || {}) };
   W.scan = () => {   // flat, wide, upward meshes = floors (deck, pier, planks, ground). Re-run after adding props.
     scene.updateMatrixWorld(true); W.surfaces = []; const b = new THREE.Box3(), s = new THREE.Vector3();
     scene.traverse(m => { if (!m.isMesh || m.userData.card || !m.visible || m.userData.noWalk) return; b.setFromObject(m); b.getSize(s);
