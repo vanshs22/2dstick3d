@@ -331,7 +331,7 @@ export function drawStick(spec = {}) {
   // view: front (default) | side (profile toward f) | back (camera behind: no face, own-left hand on the picture-left)
   const view = s.view || 'front', BACK = view === 'back', SIDE_V = view === 'side';
   if (SIDE_V) B.tw *= 0.68;
-  const act = Object.assign({ feet: [-28, 66], hands: [[-150, 330], [150, 330]], lean: 0, drop: 0 }, (ACTIONS[s.action] || ACTIONS.stand)(f, s.t), s.pose || {});
+  const act = Object.assign({ feet: [-28, 66], hands: [[-150, 330], [150, 330]], lean: 0, drop: 0 }, (ACTIONS[s.action] || ACTIONS.stand)(f, s.t, s), s.pose || {});
   const em = Object.assign({}, EMOTIONS[s.emotion || act.emotion || 'neutral'], s.face_ || {});
   if (s.emoMix) { const A = EMOTIONS[s.emoMix.from || 'neutral'], B = EMOTIONS[s.emoMix.to || 'neutral'], k = Math.max(0, Math.min(1, s.emoMix.k));   // expression TRANSITION: brows glide, eyes/mouth swap at the midpoint
     Object.assign(em, { eyes: k < 0.5 ? A.eyes : B.eyes, mouth: k < 0.5 ? A.mouth : B.mouth, brows: [A.brows[0] + (B.brows[0] - A.brows[0]) * k, A.brows[1] + (B.brows[1] - A.brows[1]) * k], tint: k < 0.5 ? A.tint : B.tint, sweat: k < 0.5 ? A.sweat : B.sweat }); }
@@ -345,7 +345,7 @@ export function drawStick(spec = {}) {
   const hipH = B.thigh + B.shin - 26; // slight natural knee bend
   // --- POSE BLEND (film motion): s.blend = { action, pose, k } eases FROM that pose (k=0) TO this one (k=1; >1 = overshoot,
   // <0 = anticipation). Posture numbers and default hand targets are interpolated, so a change of action never snaps.
-  const BL = s.blend ? (() => { const A = Object.assign({ feet: [-28, 66], hands: [[-150, 330], [150, 330]], lean: 0, drop: 0 }, (ACTIONS[s.blend.action] || ACTIONS.stand)(f, s.t), s.blend.pose || {});
+  const BL = s.blend ? (() => { const A = Object.assign({ feet: [-28, 66], hands: [[-150, 330], [150, 330]], lean: 0, drop: 0 }, (ACTIONS[s.blend.action] || ACTIONS.stand)(f, s.blend.t ?? s.t, s), s.blend.pose || {});
     const k = s.blend.k, mix = (a, b, kk = k) => a + (b - a) * kk, dA = A.sit !== undefined ? hipH - A.sit : A.drop + (A.bob || 0);
     return { A, k, mix, dA }; })() : null;
   if (BL) { act.feet = act.feet.map((v, i) => BL.mix(BL.A.feet[i], v)); act.headTilt = BL.mix(BL.A.headTilt || 0, act.headTilt || 0, s.blend.kHead ?? BL.k); }

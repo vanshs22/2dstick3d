@@ -7,6 +7,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import './clips.js';
 import { drawStick, HAIR } from './char.js';
 import { life as lifeAt, camAt, applyCam, camMoves, lintMoves } from './motion.js';
 import { makeActivity } from './activity.js';
