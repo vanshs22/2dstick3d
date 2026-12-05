@@ -27,6 +27,12 @@ export const CLIPS = {
   putDown: (f, t, s) => liftHeavyRef(f, Math.max(0, (s.putDur ?? 2.1) - t), s),
   // SIGNAL: one arm up and a beckoning wave (all clear / follow me), the other at the side
   signal: (f, t, s) => { const w = Math.sin(t * TAU * 1.6); return { lean: 0.04 * f, hands: [[170 + 30 * w, 520 + 40 * Math.abs(w)], 'side'], shapes: ['open', 'fist'], feet: [-30, 56], emotion: 'happy', headTilt: 0.06 * f, gaze: [f * 0.6, 0.1] }; },
+  // LISTEN: attentive, small nods, weight settling; hands per personality (crossed when tense, at the side when relaxed)
+  listen: (f, t, s) => { const pr = P(s), nod = Math.max(0, Math.sin(t * 2.1 * pr.speed)) * 0.5; return { lean: 0.03 * f, headTilt: 0.07 * f, headDown: 0.05 * nod, hands: [pr.tension > 0.5 ? 'cross' : 'side', 'side'], feet: [-26, 48], hipX: 6 * Math.sin(t * 0.7) * f, emotion: 'focused', gaze: [f * 0.8, 0.1] }; },
+  // DRAG on a rope behind: leaning away from the load, short hauling steps (hands behind the hips); PUSH WALK: leaning into the load, arms out in front
+  dragWalk: (f, t, s) => { const w = ACTIONS.walk(f, t * 0.7), pr = P(s); return Object.assign(w, { hands: [[-95, 360], [-125, 364]], lean: -0.2 * f * pr.amp, drop: 22, bob: w.bob * 1.3 + 10, emotion: 'strain', feet: w.feet.map(x => x * 0.7), footLift: w.footLift.map(x => x * 0.7), shapes: ['fist', 'fist'] }); },
+  pushWalk: (f, t, s) => { const w = ACTIONS.walk(f, t * 0.7), pr = P(s); return Object.assign(w, { hands: [[175, 330], [200, 326]], lean: 0.3 * f * pr.amp, drop: 18, emotion: 'strain', feet: w.feet.map(x => x * 0.7), footLift: w.footLift.map(x => x * 0.7), shapes: ['open', 'open'] }); },
+  pushHeavy: (f, t, s) => CLIPS.pushWalk(f, 0, s),
   // HIDE: look at the cover, then fold down behind it: knees, back round, hands to the knees, head tucked; hold with breathing. s.hideDrop = how deep the cover needs (default full crouch).
   hide: (f, t, s) => { const pr = P(s), dn = E.ref(clamp((t - 0.18) / 0.55)), D = s.hideDrop ?? 268, anticip = Math.sin(clamp(t / 0.18) * Math.PI) * -14;
     return { drop: D * dn * (0.96 + 0.04 * pr.amp) + anticip + 2.5 * Math.sin(t * 5) * dn, lean: (0.78 * dn) * f, feet: [-62, 62 + 18 * dn], hands: [[105, 150 * (1 - dn) + 130], [160, 150 * (1 - dn) + 135]], headDown: 0.3 * dn, emotion: dn > 0.4 ? 'scared' : 'worried', headTilt: 0.05 * f }; },

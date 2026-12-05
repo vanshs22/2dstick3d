@@ -3,12 +3,15 @@
 import { SIZES } from './director.js';
 // verb frames: stem -> what it means visually. cls decides the expansion; agent = body clip for the doer; emo = face; contagious = spreads through a group
 export const FRAMES = [
+  { id: 'speak', re: /\bsaid\b|\basked\b|\breplied\b|\banswered\b|\btold\b|whisper|explained|\bspoke\b|talked|greeted|\bsays\b|\basks\b|\btells\b|argued|offered|warned|\bsaid\b/, cls: 'dialogue', agent: 'talk', emo: 'talk' },
+  { id: 'point', re: /point(ed|s)?\b|indicat/, cls: 'single', agent: 'point', emo: 'focused' },
   { id: 'laugh', re: /laugh|giggl|chuckl|snicker|mock|scoff|jeer/, cls: 'react', agent: 'laughBody', emo: 'laugh', contagious: true },
   { id: 'gasp', re: /gasp|stunn|amaz|astonish|marvel|stared in awe/, cls: 'react', agent: 'startle', emo: 'awe', contagious: true },
   { id: 'cheer', re: /cheer|applaud|celebrat/, cls: 'react', agent: 'cheer', emo: 'excited', contagious: true },
   { id: 'notice', re: /\bsaw\b|\bsee\b|\bseeing\b|notic|spott|discover|\bfound\b|stared|watch|\blooked\b/, cls: 'notice', agent: 'doubleTake', emo: 'shocked' },
-  { id: 'lift', re: /lift|hoist|raise|heav/, cls: 'effort', agent: 'liftHeavy', emo: 'strain' },
+  { id: 'lift', re: /\blift|hoist|\braise|\bheave|\bheaved/, cls: 'effort', agent: 'liftHeavy', emo: 'strain' },
   { id: 'pull', re: /pull|haul|drag|tug/, cls: 'effort', agent: 'pullHeavy', emo: 'strain' },
+  { id: 'push', re: /\bpush|shov|\brolled\b/, cls: 'effort', agent: 'pushHeavy', emo: 'strain' },
   { id: 'carry', re: /carr(y|ied)|haul(ed)? away|took away/, cls: 'effort', agent: 'carryWalk', emo: 'strain' },
   { id: 'put', re: /\bput\b|\bplace[d]?\b|set (it |the \w+ )?down|\blowered\b|\bset\b.*\bdown/, cls: 'effort', agent: 'putDown', emo: 'focused' },
   { id: 'signal', re: /signal|wave[d]?\b|beckon|motioned|gestur/, cls: 'single', agent: 'signal', emo: 'happy' },
@@ -63,6 +66,7 @@ export function expandEvent(e, world, first) {
       M('reveal', null, f.agent, f.emo, 1.4, 3, { agents: a, stagger: 0.28 }));
   } else if (f.cls === 'react') out.push(M('reaction', inst, f.agent, f.emo, 1.1, 3, { agents: a, stagger: 0.2 }), M('action', inst, f.agent, f.emo, 0.9, 2, { agents: a, stagger: 0.2 }));
   else if (f.cls === 'effort') out.push(M('insert', null, f.agent, f.emo, 0.9, 2, { agents: a, stagger: 0.15 }), M('action', inst, f.agent, f.emo, 1.4, 3, { agents: a, stagger: 0.15 }), M('insert', null, f.agent, f.emo, 0.9, 3, { agents: a, stagger: 0.15 }), sec ? M('reaction', sec, 'stand', 'worried', 0.8, 1, { agents: [] }) : null);
+  else if (f.cls === 'dialogue') out.push(M('action', inst, 'talk', 'talk', 1.7, 3, { agents: [inst] }), sec ? M('reaction', sec, 'listen', 'focused', 1.1, 2, { agents: [sec] }) : null, M('action', inst, 'talk', 'talk', 1.1, 1, { agents: [inst] }));
   else if (f.cls === 'hide') out.push(M('action', inst, 'lookAround', 'worried', 0.9, 2, { agents: a }), M('action', inst, f.agent, f.emo, 1.4, 3, { agents: a, stagger: 0.25, wide: true }), M('reaction', inst, 'hide', 'scared', 0.8, 1, { agents: a }));
   else if (f.cls === 'peek') out.push(M('reaction', inst, f.agent, f.emo, 1.3, 3, { agents: a }), M('insert', null, null, null, 0.8, 1, { agents: [] }));
   else if (f.cls === 'notice') out.push(M('action', inst, f.agent, f.emo, 0.9, 3, { agents: a, stagger: 0.2 }), M('reaction', inst, 'stand', f.emo, 0.9, 3, { agents: a }), obj ? M('insert', null, null, null, 0.8, 2, { agents: [] }) : null);
@@ -72,7 +76,7 @@ export function expandEvent(e, world, first) {
 }
 // fit micro-beats to the narration budget (sum of event durations, scaled by pace). Optional (low priority) beats are dropped until it fits; the rest keep their relative lengths within the shot bounds.
 export function planMicro(events, world, { pace = 1, bearings = [-35, 28, -12, 40, -50, 15], t0 = 0, cast = world.actors } = {}) {
-  const MIN = { react: 4.2, effort: 3.4, hide: 2.8, peek: 1.8, notice: 2.4, move: 1.5, single: 1.6 }, beats = []; events.forEach((e, i) => { const bs = expandEvent(e, world, i === 0), budget = (Math.max(e.dur, MIN[e.frame.cls] || 1.5) + (i === 0 ? 1.3 : 0)) * pace; let tot = bs.reduce((s, b) => s + b.dur, 0);
+  const MIN = { dialogue: 3.4, react: 4.2, effort: 3.4, hide: 2.8, peek: 1.8, notice: 2.4, move: 1.5, single: 1.6 }, beats = []; events.forEach((e, i) => { const bs = expandEvent(e, world, i === 0), budget = (Math.max(e.dur, MIN[e.frame.cls] || 1.5) + (i === 0 ? 1.3 : 0)) * pace; let tot = bs.reduce((s, b) => s + b.dur, 0);
     for (const pri of [1, 2]) while (tot > budget * 1.15 && bs.some((b) => b.pri === pri && b.shot !== 'establish')) { const k = bs.findIndex((b) => b.pri === pri && b.shot !== 'establish'); tot -= bs[k].dur; bs.splice(k, 1); }
     const sc = Math.max(0.75, Math.min(1.3, budget / tot)); bs.forEach((b) => { b.dur = b.dur * sc; beats.push(b); }); });
   const plan = []; let t = t0, bi = 0;

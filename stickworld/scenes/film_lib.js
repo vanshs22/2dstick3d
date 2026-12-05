@@ -11,8 +11,9 @@ const angDiff = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
 export async function direct(ctx, o) {
   const { THREE, scene } = ctx, w = o.world, fov = o.fov ?? 44; scene.updateMatrixWorld(true);
   const W = ctx.W || (ctx.W = makeWorld(ctx, o.ground || {})); ctx.threats = o.threats || []; ctx.grips = []; ctx.post = ctx.post || [];
+  w.sizeScale = o.sizeScale || w.sizeScale;
   const solids = []; scene.traverse(m => { if (m.isMesh && !m.userData.card && m.visible && m.material && !m.material.transparent && !m.userData.noInk && m.geometry && (m.geometry.boundingSphere || m.geometry.computeBoundingSphere(), m.geometry.boundingSphere.radius * Math.max(m.scale.x, m.scale.y, m.scale.z) > (o.minSolid ?? 0.15))) solids.push(m); });
-  w.clear = makeClear(THREE, solids, { fov, bodies: () => w.actors.map(n => { const c = ctx.cast[n]; return { p: new THREE.Vector3(c.position.x, c.position.y, c.position.z), w: 0.42 * (c.userData.scale || 1), h: 1.9 * (c.userData.scale || 1) }; }) });
+  w.clear = makeClear(THREE, solids, { fov, bodies: () => w.actors.map(n => { const c = ctx.cast[n]; return { p: new THREE.Vector3(c.position.x, c.position.y, c.position.z), w: 0.42 * (c.userData.scale || 1), h: 1.9 * (c.userData.scale || 1) }; }).concat(Object.values(ctx.named || {}).map(m => { const b = new THREE.Box3().setFromObject(m), sz = b.getSize(new THREE.Vector3()); return { p: new THREE.Vector3((b.min.x + b.max.x) / 2, b.min.y, (b.min.z + b.max.z) / 2), w: Math.max(sz.x, sz.z) / 2, h: sz.y }; })) });   /* movable props also must not fill the foreground */
   ctx.world = w; ctx.events = parseEvents(o.narration, w, { wps: o.wps ?? 3.4 });
   // TRAVEL TIME IS STORY TIME: an event that needs its actors somewhere else (hide behind cover, lift an object) gets a preceding synthetic walk beat long enough to get there at ~1.4 m/s,
   // so the walk is shown (tracking shot) and never steals the time of the neighbouring beats.
@@ -23,6 +24,8 @@ export async function direct(ctx, o) {
       let need = 0; const goal = {};
       if (id === 'hide' && covers.length) { const ob = (e.object && covers.find(x => x.name === e.object)) || covers[0], eye = ctx.threats.length ? (() => { const c = ctx.cast[ctx.threats[0]]; return [c.position.x, 1.6, c.position.z]; })() : [0, 1.6, 0]; ag.forEach((n, i) => { goal[n] = W.coverSpot(ob, eye, i - (ag.length - 1) / 2); }); }
       if (id === 'lift' && e.object && ctx.named && ctx.named[e.object]) { const m = ctx.named[e.object]; ag.forEach((n, i) => { goal[n] = [m.position.x + (i ? -1 : 1) * 0.7, m.position.z]; }); }
+      if ((id === 'pull' || id === 'push') && e.object && ctx.named && ctx.named[e.object] && w.dest && w.dest[e.object]) { const m = ctx.named[e.object], D = w.dest[e.object], dx = D[0] - m.position.x, dz = D[1] - m.position.z, L = Math.hypot(dx, dz) || 1, d = [dx / L, dz / L], k = id === 'pull' ? 1.9 : -0.9;
+        ag.forEach((n, i) => { goal[n] = [m.position.x + d[0] * k - d[1] * (i - (ag.length - 1) / 2) * 0.8, m.position.z + d[1] * k + d[0] * (i - (ag.length - 1) / 2) * 0.8]; }); }
       for (const n of Object.keys(goal)) { need = Math.max(need, Math.hypot(goal[n][0] - P0[n][0], goal[n][1] - P0[n][1]) / (o.travelSpeed ?? 1.4)); P0[n] = goal[n]; }
       if (need > 0.7) { const pre = { text: '(move)', mark: '', frame: wf, agents: ag.slice(), object: undefined, profile: e.profile, dur: need, synthetic: true }; out.push(pre); e.pre = pre; }
       out.push(e); }
@@ -33,6 +36,7 @@ export async function direct(ctx, o) {
   // ---------- 1. movement + object timeline from the EVENTS (one record per event: window = first micro-beat t0 .. last micro-beat t1)
   const win = new Map(); for (const s of ctx.plan) { const m = s.beat.micro; if (!m || !m.event) continue; const r = win.get(m.event) || { ev: m.event, t0: s.t0, t1: s.t1, micro: m }; r.t0 = Math.min(r.t0, s.t0); r.t1 = Math.max(r.t1, s.t1); win.set(m.event, r); }
   const evs = [...win.values()].sort((a, b) => a.t0 - b.t0), segs = {}, pos = {}, yaw0 = {}; for (const n of w.actors) { const c = ctx.cast[n]; pos[n] = [c.position.x, c.position.z]; segs[n] = []; yaw0[n] = c.userData.spec.yaw || 0; }
+  const faces = []; ctx.faces = faces;
   const objs = {}, objState = (name) => objs[name] || (objs[name] = { name, mesh: (ctx.named || {})[name], rest: null, held: null, H: 0.5, W: 0.5 });
   for (const [name, m] of Object.entries(ctx.named || {})) { const s = objState(name); const b = new THREE.Box3().setFromObject(m); s.H = b.max.y - b.min.y; s.W = Math.max(b.max.x - b.min.x, b.max.z - b.min.z); s.rest = [m.position.x, m.position.z]; }
   const route = (a, b) => W.obstacles.length ? W.route(a, b, { bounds: o.bounds || [-5, 3, 5, 17] }) : [a, b];
@@ -58,6 +62,12 @@ export async function direct(ctx, o) {
       ag.forEach((n, i) => { const s = (i === 0 ? 1 : -1) * gap, spot = [o0[0] + dir[0] * s, o0[1] + dir[1] * s]; obj['p' + i] = n; addSeg(n, 0, 0, [pos[n], spot], { arriveBy: r.t0 + 0.25, window: preWin(r), yawEnd: Math.atan2(-dir[0] * Math.sign(s), -dir[1] * Math.sign(s)), role: i === 0 ? 'front' : 'back' }); }); obj.carriers = ag.slice(); obj.tGrab = r.t0 + 0.7; }
     if (id === 'carry') { const ob = Object.values(objs).find(x => x.carriers && x.carriers.every(n => ag.includes(n))) || Object.values(objs).find(x => x.carriers); if (ob && ob.dest) { const [dx, dz] = [ob.dest[0] - ob.rest[0], ob.dest[1] - ob.rest[1]], gap = ob.W / 2 + 0.22; ob.carriers.forEach((n, i) => { const s = (i === 0 ? 1 : -1) * gap, end = [ob.dest[0] + ob.axis[0] * s, ob.dest[1] + ob.axis[1] * s], st = pos[n];
         addSeg(n, r.t0, r.t1, [st, end], { action: 'carryWalk', role: i === 0 ? 'front' : 'back', yawEnd: Math.atan2(dx, dz), turn: 0.7 }); }); ob.tCarry0 = r.t0; ob.tCarry1 = r.t1; ob.tRel = r.t1 + 0.0; } }
+    if ((id === 'pull' || id === 'push') && obj && w.dest && w.dest[obj.name]) { const D = w.dest[obj.name], L0 = obj.rest.slice(), dx = D[0] - L0[0], dz = D[1] - L0[1], L = Math.hypot(dx, dz) || 1, d = [dx / L, dz / L], k = id === 'pull' ? 1.9 : -0.9, ang = Math.atan2(dx, dz);
+      obj.drag = { mode: id, t0: r.t0 + 0.3, t1: r.t1, L0, D, d, k, ag: ag.slice() };
+      ag.forEach((n, i) => { const o2 = (i - (ag.length - 1) / 2) * 0.8, a = [L0[0] + d[0] * k - d[1] * o2, L0[1] + d[1] * k + d[0] * o2], b = [D[0] + d[0] * k - d[1] * o2, D[1] + d[1] * k + d[0] * o2];
+        if (Math.hypot(pos[n][0] - a[0], pos[n][1] - a[1]) > 0.4) addSeg(n, 0, 0, [pos[n], a], { arriveBy: r.t0 + 0.3, window: preWin(r), yawEnd: ang + (id === 'pull' ? Math.PI : 0) });
+        addSeg(n, r.t0 + 0.3, r.t1, [a, b], { action: id === 'pull' ? 'dragWalk' : 'pushWalk', yawEnd: ang + (id === 'pull' ? Math.PI : 0), turn: 0.4 }); }); }
+    if (id === 'speak' && ag.length) { const a = r.ev.agents[0] || ag[0], b = r.ev.agents[1] || w.actors.find(x => x !== a); if (b) { faces.push({ n: a, t0: r.t0, t1: r.t1 + 0.4, to: b }, { n: b, t0: r.t0, t1: r.t1 + 0.4, to: a }); } }
     if (id === 'put') { const ob = Object.values(objs).find(x => x.carriers); if (ob) ob.tRel = r.t1 - 0.1, ob.putEv = r; } }
   for (const ob of Object.values(objs)) if (ob.carriers && ob.tRel == null) ob.tRel = ctx.endT;
   w.moveTo = null;   // (legacy) the planner now derives every destination from the story + the World
@@ -67,12 +77,12 @@ export async function direct(ctx, o) {
   const startPos = Object.fromEntries(w.actors.map(n => [n, [ctx.cast[n].position.x, ctx.cast[n].position.z]]));
   const sample = (s, t) => { const u = clamp01((t - s.t0) / Math.max(0.01, s.t1 - s.t0)), e = 0.75 * u + 0.25 * sm(u), d = s.L * e; let i = 1; while (i < s.pts.length - 1 && s.cum[i] < d) i++; const a = s.pts[i - 1], b = s.pts[i], k = (d - s.cum[i - 1]) / Math.max(1e-6, s.cum[i] - s.cum[i - 1]); return { x: a[0] + (b[0] - a[0]) * k, z: a[1] + (b[1] - a[1]) * k, yaw: Math.atan2(b[0] - a[0], b[1] - a[1]), d, moving: t >= s.t0 && t < s.t1 }; };
   const actorAt = (n, t) => { let p = { x: startPos[n][0], z: startPos[n][1], yaw: yaw0[n], moving: false, seg: null, d: 0 }; for (const s of segs[n]) { if (t < s.t0) break; const q = sample(s, t); p = { x: q.x, z: q.z, yaw: q.yaw, moving: q.moving, seg: s, d: q.d, done: t >= s.t1 }; } return p; };
-  const objAt = (ob, t) => { const x0 = ob.rest[0], z0 = ob.rest[1]; if (!ob.carriers) return [x0, gnd(x0, z0) + ob.H / 2, z0]; let x = x0, z = z0; if (t >= ob.tGrab) { const ps = ob.carriers.map(n => actorAt(n, t)), mx = ps.reduce((a, p) => a + p.x, 0) / ps.length, mz = ps.reduce((a, p) => a + p.z, 0) / ps.length; x = mx; z = mz; }
+  const objAt = (ob, t) => { const x0 = ob.rest[0], z0 = ob.rest[1]; if (ob.drag) { const q = ob.drag, u = clamp01((t - q.t0) / Math.max(0.01, q.t1 - q.t0)); const x = q.L0[0] + (q.D[0] - q.L0[0]) * (0.75 * u + 0.25 * sm(u)), z = q.L0[1] + (q.D[1] - q.L0[1]) * (0.75 * u + 0.25 * sm(u)); return [x, gnd(x, z) + ob.H / 2, z]; } if (!ob.carriers) return [x0, gnd(x0, z0) + ob.H / 2, z0]; let x = x0, z = z0; if (t >= ob.tGrab) { const ps = ob.carriers.map(n => actorAt(n, t)), mx = ps.reduce((a, p) => a + p.x, 0) / ps.length, mz = ps.reduce((a, p) => a + p.z, 0) / ps.length; x = mx; z = mz; }
     if (t >= ob.tRel && ob.dest) { x = ob.dest[0]; z = ob.dest[1]; } const lift = 0.55 * (sm((t - ob.tGrab) / 1.1) - sm((t - (ob.tRel - 0.9)) / 0.9)); return [x, gnd(x, z) + ob.H / 2 + lift, z]; };
   w.headM = (n) => 0.49 * (ctx.cast[n].userData.scale || 1);   // bean head diameter in metres (116 px radius on a 1000 px card = 2.1 m)
   w.moving = (agents, t0, t1) => (agents || w.actors).some(n => segs[n].some(s => s.t0 < t1 && s.t1 > t0 && s.L > 0.6));
-  w.at = (t) => { for (const n of w.actors) { const p = actorAt(n, t), c = ctx.cast[n]; W.place(c, p.x, p.z); c.userData.spec.yaw = p.yaw; } for (const ob of Object.values(objs)) if (ob.mesh && ob.carriers) { const p = objAt(ob, t); ob.mesh.position.set(p[0], p[1] - ob.H / 2, p[2]); } for (const h of ctx.hooks) h(t); scene.updateMatrixWorld(true); };
-  ctx.objs = objs; ctx.segs = segs;
+  w.at = (t) => { for (const n of w.actors) { const p = actorAt(n, t), c = ctx.cast[n]; W.place(c, p.x, p.z); c.userData.spec.yaw = p.yaw; } for (const ob of Object.values(objs)) if (ob.mesh && (ob.carriers || ob.drag)) { const p = objAt(ob, t); ob.mesh.position.set(p[0], p[1] - ob.H / 2, p[2]); } for (const h of ctx.hooks) h(t); scene.updateMatrixWorld(true); };
+  ctx.objs = objs; ctx.segs = segs; for (const ob of Object.values(objs)) if (ob.drag && ob.drag.mode === 'pull') { const g = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1, 6), new THREE.MeshStandardMaterial({ color: '#8a6a3a', roughness: 1 })); g.userData.noInk = true; scene.add(g); ob.rope = g; }
 
   // ---------- 3. shot RECIPES: what the audience must see for each kind of event (the plan's generic shot kinds are re-aimed here; the solver then frames them)
   //  hide/peek -> side-on wide of the approach and drop (body + cover), then a camera BEHIND the hiders looking over them at the threat (the cover visibly hides them);
@@ -83,7 +93,9 @@ export async function direct(ctx, o) {
       const side = Math.atan2(p[0] - cx, p[1] - cz) * 180 / Math.PI;
       if (s.kind === 'insert' || s.kind === 'reaction' || m.clip === 'peek') { s.kind = 'reaction'; s.subject = who; s.object = ob.name; s.bearing = side + (m.clip === 'peek' ? -16 : 16); s.needObj = true; }   // camera on the hiders' side: their faces (they look back at the threat) with the cover they press against
       else if (s.kind === 'action') { s.object = ob.name; s.needObj = true; s.bearing = side - 80; } }   // profile of the approach + drop, cover in frame
-    if (id === 'lift' || id === 'carry' || id === 'put') { const on = m.event.object || Object.values(objs).find(x => x.carriers)?.name || Object.keys(objs)[0]; const k = (cyc[id] = (cyc[id] ?? -1) + 1) % 3; s.kind = k === 1 ? 'twoShot' : 'action'; s.subject = ag[k === 2 ? 1 : 0] || ag[0]; s.object = on; s.needObj = true; } }
+    if (id === 'speak' && s.kind !== 'establish') { const a = m.event.agents[0] || ag[0], b = m.event.agents[1] || w.actors.find(x => x !== a), who = m.subject || a, other = who === a ? b : a; if (!b) continue; const pw = ctx.cast[who].position, po = ctx.cast[other].position, ang = Math.atan2(po.x - pw.x, po.z - pw.z) * 180 / Math.PI;   // over-the-shoulder: the camera stands behind the OTHER person and sees both faces
+      s.kind = 'action'; s.subject = who; s.object = other; s.needObj = true; s.bearing = ang + ((cyc.sp = (cyc.sp || 0) + 1) % 2 ? 16 : -16); }
+    if (id === 'lift' || id === 'carry' || id === 'put' || id === 'pull' || id === 'push') { const on = m.event.object || Object.values(objs).find(x => x.carriers)?.name || Object.keys(objs)[0]; const k = (cyc[id] = (cyc[id] ?? -1) + 1) % 3; s.kind = k === 1 ? 'twoShot' : 'action'; s.subject = ag[k === 2 ? 1 : 0] || ag[0]; s.object = on; s.needObj = true; } }
   // ---------- 3b. shots: solved against the time-aware world
   for (const s of ctx.plan) if (s.kind === 'insert' && !s.object) { const a = s.beat.micro?.agents?.[0] || w.actors[0], h = w.head(a); s.object = (w.objects || []).slice().sort((p, q) => w.centre(p).distanceTo(h) - w.centre(q).distanceTo(h))[0]; }
   for (const s of ctx.plan) if (!s.subject && ['action', 'reaction', 'twoShot'].includes(s.kind)) s.subject = s.beat.micro?.agents?.[0] || w.actors[0];
@@ -102,7 +114,7 @@ export async function direct(ctx, o) {
       // IMAGE-SPACE contact (cards are billboards: depth is invisible): distance in the picture from each hand to the box's screen rectangle, in metres at the box depth
       g.err = Math.max(...pts.map(p => { const q = p.clone().project(cam), dx = Math.max(rx0 - q.x, 0, q.x - rx1) * asp, dy = Math.max(ry0 - q.y, 0, q.y - ry1); return Math.hypot(dx, dy) * th * cam.position.distanceTo(m); })); g.state = 'held'; } });
   await directed(ctx, Object.fromEntries(ctx.shots.map(s => [s.id, s])), 'inline'); ctx.mustSee([]); look(ctx, o.look || {});
-  ctx.actorAt = actorAt;
+  ctx.actorAt = actorAt; ctx.objAt = objAt;
 }
 
 export function play(ctx, f) { const t = f / ctx.fps; runDirected(ctx, t);
@@ -118,4 +130,9 @@ export function play(ctx, f) { const t = f / ctx.fps; runDirected(ctx, t);
     if (s && p.moving) { sp.action = s.action; sp.t = p.d / (STRIDE * scale); sp.blend = undefined; sp.carryRole = s.role; }
     else { if (/^(walk|carryWalk|run)$/.test(sp.action)) { sp.action = 'stand'; sp.t = 0; } if (sp.blend && /^(walk|carryWalk)$/.test(sp.blend.action)) sp.blend = undefined; if (s && s.role) sp.carryRole = s.role; } }
   if (ctx.W) ctx.W.snap();
+  for (const f2 of ctx.faces || []) { }
+  for (const [n, c] of Object.entries(ctx.cast)) { const sp = c.userData.spec, fw = (ctx.faces || []).find(q => q.n === n && t >= q.t0 && t < q.t1); if (fw) { sp.lookAt = fw.to; sp.lookCheat = 0.5; } else if (sp.lookAt && typeof sp.lookAt === 'string') delete sp.lookAt; }
+  for (const ob of Object.values(ctx.objs || {})) { if (!ob.drag || !ob.mesh) continue; const p = ctx.objAt(ob, t); ob.mesh.position.set(p[0], p[1] - ob.H / 2, p[2]);
+    if (ob.rope) { const q = ob.drag, n0 = q.ag.map(n => ctx.cast[n]), hx = n0.reduce((a, c) => a + c.position.x, 0) / n0.length, hz = n0.reduce((a, c) => a + c.position.z, 0) / n0.length, hy = ctx.W.height(hx, hz) + 0.62, ex = p[0] + q.d[0] * ob.W / 2, ez = p[2] + q.d[1] * ob.W / 2, ey = p[1];
+      const A = new ctx.THREE.Vector3(hx, hy, hz), B = new ctx.THREE.Vector3(ex, ey, ez), m = A.clone().add(B).multiplyScalar(0.5), L = A.distanceTo(B); ob.rope.position.copy(m); ob.rope.scale.set(1, L, 1); ob.rope.quaternion.setFromUnitVectors(new ctx.THREE.Vector3(0, 1, 0), B.clone().sub(A).normalize()); } }
   for (const h of ctx.hooks) h(t); }

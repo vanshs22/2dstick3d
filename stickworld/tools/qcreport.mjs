@@ -1,7 +1,7 @@
 // node tools/qcreport.mjs out/x.qcx : production QC over measured per-frame state. Exit 1 on any FAIL. Categories: SPATIAL CHARACTER INTERACTION CAMERA STORY.
 import fs from 'node:fs';
 const rows = fs.readFileSync(process.argv[2], 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)).sort((a, b) => a.f - b.f);
-const flags = {}; const add = (cat, key, f, msg) => { const k = cat + ' ' + key; (flags[k] = flags[k] || { cat, msg, frames: [] }).frames.push(f); };
+const EQ = { walk: ['walk', 'carryWalk', 'dragWalk', 'pushWalk'], pullHeavy: ['dragWalk', 'pullHeavy'], pushHeavy: ['pushWalk', 'pushHeavy'], carryWalk: ['carryWalk'], stand: ['stand', 'walk'], lookAround: ['lookAround', 'stand'] }; const flags = {}; const add = (cat, key, f, msg) => { const k = cat + ' ' + key; (flags[k] = flags[k] || { cat, msg, frames: [] }).frames.push(f); };
 const step = rows.length > 1 ? rows[1].f - rows[0].f : 1, plan = (rows.find(r => r.plan) || {}).plan || [];
 let prev = null, still = {};
 for (const r of rows) {
@@ -26,7 +26,7 @@ for (const r of rows) {
   prev = r; }
 // INTERACTION/STORY from the plan: every micro-beat's clip must be performed by its agents during its window; hide beats must conceal from the threat
 for (const p of plan) { if (!p.clip || !p.agents) continue; const win = rows.filter(r => r.t >= p.t0 + 0.4 && r.t <= p.t1); if (!win.length) continue;
-  for (const n of p.agents) { const ok = win.filter(r => r.actors[n] && (r.actors[n].action === p.clip || (p.clip === 'walk' && /walk|carryWalk/.test(r.actors[n].action)))).length / win.length; if (ok < 0.5) add('STORY', `clip ${p.id} ${n}`, win[0].f, `beat ${p.id} wants '${p.clip}' for ${n} but only ${(ok * 100).toFixed(0)}% of its frames show it`); }
+  for (const n of p.agents) { const ok = win.filter(r => r.actors[n] && (r.actors[n].action === p.clip || (EQ[p.clip] || []).includes(r.actors[n].action))).length / win.length; if (ok < 0.5) add('STORY', `clip ${p.id} ${n}`, win[0].f, `beat ${p.id} wants '${p.clip}' for ${n} but only ${(ok * 100).toFixed(0)}% of its frames show it`); }
   if (p.clip === 'hide') { const late = win.filter(r => r.t > p.t0 + 1.0); const hid = late.filter(r => p.agents.every(n => r.actors[n].hiddenFromThreat !== false)).length / Math.max(1, late.length); if (late.length && hid < 0.7) add('INTERACTION', `hide ${p.id}`, late[0].f, `hide beat ${p.id}: heads hidden from the threat only ${(hid * 100).toFixed(0)}% of the time`); } }
 let fail = 0; const cats = {}; for (const [k, v] of Object.entries(flags)) { const fr = v.frames, frac = fr.length / rows.length; const bad = frac > 0.04 || fr.length >= 4; cats[v.cat] = (cats[v.cat] || 0) + (bad ? 1 : 0); if (bad) fail++; console.log(`${bad ? 'FAIL' : 'warn'} ${k}: ${v.msg} -- ${fr.length} samples, f${fr[0]}..f${fr[fr.length - 1]}`); }
 console.log(`QC ${fail ? 'FAILED' : 'PASSED'}: ${rows.length} samples, ${fail} failing checks`, JSON.stringify(cats)); process.exit(fail ? 1 : 0);

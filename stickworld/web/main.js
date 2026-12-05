@@ -361,6 +361,7 @@ function lookTarget(t, time) { if (!t) return null; if (t.isVector3) return t.cl
 window.renderFrame = async (f) => {
   ctx.time = f / ctx.fps;
   if (mod.LOOK && !looked) { looked = true; await window.renderFrame(mod.LOOK.frame); autoLook(mod.LOOK); }   // calibrate the look once per take on a fixed frame (same result whatever frame range is rendered)
+  ctx.time = f / ctx.fps;   // the calibration frame above overwrote ctx.time: restore it (first frame of every render chunk was drawn/QC'd with t = LOOK.frame)
   if (mod.frame) await mod.frame(ctx, f);
   camera.aspect = W / H; camera.updateProjectionMatrix();
   for (const u of [inkPass.uniforms, dofPass.uniforms]) { u.near.value = camera.near; u.far.value = camera.far; }

@@ -17,7 +17,7 @@ export function makeWorld(ctx, o = {}) {
     return W; };
   W.addSurface = (box, y, extra = {}) => { W.surfaces.push(Object.assign({ box, y }, extra)); return W; };   // ramps/stairs: pass fn(x,z)->y as extra.fn
   // height of the walkable surface at (x,z): the highest surface within stepUp of `ref` (so a roof or crate top far above is ignored), else the highest overall below ref+stepUp
-  W.height = (x, z, ref = 1e9) => { let y = null; for (const s of W.surfaces) { const B = s.box; if (x < B.min.x || x > B.max.x || z < B.min.z || z > B.max.z) continue; const yy = s.fn ? s.fn(x, z) : s.y; if (yy <= ref + W.stepUp && (y === null || yy > y)) y = yy; } return y === null ? 0 : y; };
+  W.height = (x, z, ref = W.refY) => { let y = null; for (const s of W.surfaces) { const B = s.box; if (x < B.min.x || x > B.max.x || z < B.min.z || z > B.max.z) continue; const yy = s.fn ? s.fn(x, z) : s.y; if (yy <= ref + W.stepUp && (y === null || yy > y)) y = yy; } return y === null ? 0 : y; };
   W.walkable = (x, z, r = 0.2) => { if (W.water(x, z)) return false; for (const ob of W.obstacles) if (ob.blocks && x > ob.box.min.x - r && x < ob.box.max.x + r && z > ob.box.min.z - r && z < ob.box.max.z + r) return false;
     return W.surfaces.some(s => !s.plane || s.y >= 0) && W.height(x, z) >= 0; };
   // obstacle: footprint + top. cover = something a crouching character can hide behind; blocks = not walkable.
