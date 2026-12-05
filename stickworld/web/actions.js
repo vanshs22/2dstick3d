@@ -2,13 +2,19 @@
 // p: {t (s), w (0..1 blend-in), target:[x,y,z] world (reach/peek), hands:{L:Vector3,R:Vector3} world, seatH, dir}
 import * as THREE from 'three';
 const V = (x, y, z) => new THREE.Vector3(x, y, z), ease = (x) => x * x * (3 - 2 * x), clamp01 = (x) => Math.min(1, Math.max(0, x));
-export const ACTIONS = ['idle', 'squat', 'sit', 'reach', 'lift', 'carry', 'push', 'hide', 'peek', 'jump', 'fall'];
+export const ACTIONS = ['idle', 'wave', 'point', 'shrug', 'crossed', 'hold', 'talk', 'squat', 'sit', 'reach', 'lift', 'carry', 'push', 'hide', 'peek', 'jump', 'fall'];
 // stance of both feet in model space (x fwd, z right): where each foot is planted
 function stance(ch, ik, { dx = 0.04, wide = 1, sx = 0 } = {}) { const k = ik.k, y = ik.restAnkle; return { L: V(dx * k + sx, y, -0.1015 * k * wide), R: V(dx * k + sx, y, 0.1015 * k * wide) }; }
 export function pose(ch, ik, name, p = {}) {
   const k = ik.k, w = p.w ?? 1, t = p.t ?? 0, R = ch.root, toM = (v) => R.worldToLocal(v.clone()), toW = (v) => R.localToWorld(v.clone()), sw = ik.restPelvisY;
   ik.reset(); let pelY = sw, pelX = 0, lean = 0, roll = 0, headPitch = 0, headYaw = 0, st = stance(ch, ik), pole = V(1, 0, 0), feetLift = { L: 0, R: 0 }, armT = {};
   switch (name) {
+    case 'wave': { lean = 0.02; const sh = ik.h.upper_arm_R; armT = { L: V(0.04, ik.t.forearm_L.y + 0.04, -0.3 * k), R: V(0.1 * k, sh.y + 0.34 * k, 0.32 * k + Math.sin(t * 7) * 0.09) }; break; }
+    case 'point': { lean = 0.06; headYaw = 0; const sh = ik.h.upper_arm_R; armT = { L: V(0.04, ik.t.forearm_L.y + 0.04, -0.3 * k), R: V(0.5 * k, sh.y - 0.02, 0.2 * k) }; break; }
+    case 'shrug': { const sh = ik.h.upper_arm_R; armT = { L: V(0.2 * k, sh.y - 0.3 * k, -0.5 * k), R: V(0.2 * k, sh.y - 0.3 * k, 0.5 * k) }; headYaw = 0.0; roll = 0.04; break; }
+    case 'crossed': { const sh = ik.h.upper_arm_R; armT = { L: V(0.2 * k, sh.y - 0.3 * k, 0.1 * k), R: V(0.2 * k, sh.y - 0.33 * k, -0.1 * k) }; break; }
+    case 'hold': { const sh = ik.h.upper_arm_R; armT = { L: V(0.04, ik.t.forearm_L.y + 0.04, -0.3 * k), R: V(0.14 * k, sh.y - 0.42 * k, 0.26 * k) }; break; }
+    case 'talk': { const sh = ik.h.upper_arm_R, g = Math.sin(t * 3.1) * 0.5 + 0.5; armT = { L: V(0.04, ik.t.forearm_L.y + 0.04, -0.3 * k), R: V(0.3 * k, sh.y - 0.28 * k + g * 0.1, 0.3 * k) }; headYaw = 0.1 * Math.sin(t * 1.3); break; }
     case 'idle': { const b = Math.sin(t * 1.9) * 0.5 + 0.5; pelY = sw - 0.012 * k + b * 0.004 * k; lean = 0.02 * Math.sin(t * 0.9); armT = { L: V(0.04, ik.t.forearm_L.y + 0.04, -0.3 * k), R: V(0.04, ik.t.forearm_L.y + 0.04, 0.3 * k) }; break; }
     case 'squat': { const d = (p.depth ?? 0.62) * ease(clamp01(w)); pelY = sw - d * ik.len.legU * 1.6 * 0.5; pelX = -0.07 * k * d; lean = 0.55 * d; st = stance(ch, ik, { dx: 0.1, wide: 1.4 }); armT = { L: V(0.28 * k, pelY - 0.05, -0.15 * k), R: V(0.28 * k, pelY - 0.05, 0.15 * k) }; break; }
     case 'hide': { const d = ease(clamp01(w)); pelY = sw - 0.42 * k * d; pelX = -0.05 * k; lean = 0.45 * d; headPitch = 0.3; st = stance(ch, ik, { dx: 0.12, wide: 1.5 }); armT = { L: V(0.25 * k, pelY, -0.17 * k), R: V(0.25 * k, pelY, 0.17 * k) }; break; }

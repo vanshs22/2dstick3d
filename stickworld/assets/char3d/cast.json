@@ -1,6 +1,6 @@
 {
  "milo": {
-  "glb": "/assets/char3d/milo_644ff44a71.glb",
+  "glb": "/assets/char3d/milo_b8344aee7f.glb",
   "spec": {
    "name": "milo",
    "h": 1.55,
@@ -234,7 +234,7 @@
   ]
  },
  "zara": {
-  "glb": "/assets/char3d/zara_1d6d7e93ff.glb",
+  "glb": "/assets/char3d/zara_f193bc6fe6.glb",
   "spec": {
    "name": "zara",
    "h": 1.5,
@@ -261,7 +261,7 @@
    },
    "hat": null,
    "coat": true,
-   "coatLen": 0.75,
+   "coatLen": 0.55,
    "skirt": false
   },
   "bones": [
@@ -464,7 +464,7 @@
   ]
  },
  "baker": {
-  "glb": "/assets/char3d/baker_a5a4a1d0c4.glb",
+  "glb": "/assets/char3d/baker_da5b85d287.glb",
   "spec": {
    "name": "baker",
    "h": 1.78,
@@ -481,7 +481,7 @@
    "shoeH": 0.075,
    "neck": 0.05,
    "skin": "#e8b896",
-   "shirt": "#f4efe6",
+   "shirt": "#d9d0bd",
    "sleeve": null,
    "pants": "#3a3a42",
    "shoes": "#2a2420",
@@ -697,7 +697,7 @@
   ]
  },
  "tiny": {
-  "glb": "/assets/char3d/tiny_28b9e9f338.glb",
+  "glb": "/assets/char3d/tiny_0819d7417c.glb",
   "spec": {
    "name": "tiny",
    "h": 1.2,

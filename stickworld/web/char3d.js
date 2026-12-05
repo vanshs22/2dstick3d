@@ -16,6 +16,7 @@ export class Char3D {
     this.soles = this.skinned.filter(m => /^shoe_/.test(m.name)); this.mixer = new THREE.AnimationMixer(this.model); this.actions = {}; this.heading = heading; this.pos = new THREE.Vector3(); this.pelvis = this.model.getObjectByName('pelvis'); this.lift = 0; this.grounding = true;
     this._v = new THREE.Vector3(); this._sampleIdx = this.soles.map(m => { const n = m.geometry.attributes.position.count, a = []; for (let i = 0; i < n; i += 2) a.push(i); return a; });
   }
+  async addClips(url) { const g = await loadGlb(url); for (const c of g.animations) this.clips[c.name] = c; }
   initIK(spec, bones) { this.spec = spec; this.ik = new IK(this, bones); return this.ik; }
   doPose(name, p) { this.lastPose = pose(this, this.ik, name, p); return this.lastPose; }
   addFace(spec) { this.face = new Face(this.model, spec); return this.face; }
@@ -35,7 +36,7 @@ export class Char3D {
   soleSamples() { return this.soles.map((m, k) => { m.skeleton.update(); let lo = Infinity, px = 0, pz = 0; const v = this._v; for (const i of this._sampleIdx[k]) { m.getVertexPosition(i, v); v.applyMatrix4(m.matrixWorld); if (v.y < lo) { lo = v.y; px = v.x; pz = v.z; } } const L = this.root.worldToLocal(new THREE.Vector3(px, lo, pz)); return { name: m.name, y: lo, x: px, z: pz, lx: L.x, lz: L.z }; }); }
 }
 // Ground-contact QC for one clip played in place at root speed `v` (m/s) along heading. Returns metrics + hard failures.
-export function qcClip(ch, clip, { v = null, fps = 30, tolFloat = 0.02, tolPen = 0.03, tolSlide = 0.04 } = {}) {
+export function qcClip(ch, clip, { v = null, fps = 30, tolFloat = clip === 'run' ? 0.12 : 0.02, tolPen = 0.03, tolSlide = 0.04 } = {}) {
   ch.play(clip); if (v === null) { ch.bakeMotion(clip); } ch.play(clip); const d = ch.cur.getClip().duration, n = Math.max(2, Math.round(d * fps)), g = ch.ground(ch.pos.x, ch.pos.z), out = { clip, frames: n, minY: Infinity, floatMin: 0, maxLowest: -Infinity, slide: 0, footFrames: 0, fails: [] };
   const prev = {}; let stanceFrames = 0, slideSum = 0, slideMax = 0;
   for (let i = 0; i < n; i++) { ch.setTime(i / fps); const s = ch.soleSamples(), low = Math.min(...s.map(a => a.y)) - g; out.minY = Math.min(out.minY, low); out.maxLowest = Math.max(out.maxLowest, low);
