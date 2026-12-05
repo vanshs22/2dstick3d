@@ -44,15 +44,17 @@ export function formaScript(s) { s = { ...DEFAULT, ...s, hair: { ...DEFAULT.hair
   if (s.hat && s.hat.style === 'beanie') { o.push(`hat = sphere(1.0, segs=24) | scale(${f(hr * 1.12)}, ${f(hr * s.headSq * 1.12)}, ${f(hr * s.headTall * 0.8)}) | move(${f(-hr * 0.1)}, 0, ${f(hzT + hr * 0.55)})${M('hat', s.hat.color, 0.9)}`); o.push(`hat_pom = sphere(${f(hr * 0.22)}, segs=12) | move(${f(-hr * 0.06)}, 0, ${f(hzT + hr * s.headTall * 1.22)})${M('hat2', s.hat.color2 || '#f0e0b0', 0.9)}`); }
   if (s.hat && s.hat.style === 'chef') { o.push(`hat = cyl(${f(hr * 0.95)}, ${f(hr * 0.5)}, z0=${f(hzT + hr * s.headTall * 0.55)})${M('hat', '#f8f6f0', 0.9)}`); o.push(`hat_top = sphere(${f(hr * 1.05)}, segs=20) | scale(1, 1, 0.8) | move(0, 0, ${f(hzT + hr * s.headTall * 0.55 + hr * 0.62)})${M('hat', '#f8f6f0', 0.9)}`); }
   return o.join('\n') + '\n'; }
+// bone table in the glb's Y-up frame (x fwd, y up, z right): Forma/BoneDry Z-up (x,y,z) -> (x,z,-y)
+export const bonesYUp = (s) => boneTable({ ...DEFAULT, ...s }).map(b => ({ n: b.n, p: b.p, h: [b.h[0], b.h[2], -b.h[1]], t: [b.t[0], b.t[2], -b.t[1]] }));
 export function boneScript(s) { s = { ...DEFAULT, ...s }; const B = boneTable(s); const bones = B.map(b => `${b.p ? '' : ''}bone("${b.n}", ${b.p ? `parent="${b.p}", ` : ''}head=${v3(b.h)}, tail=${v3(b.t)}, tag="${b.tag}")`).join(' | ');
   return `asm = load("-")\nrig = skeleton(name="${s.name}") | ${bones} | bind_skin(mesh="asm", res=40, stiffness=0.5, mode="cor")\nclip = rig | animate(name="walk", duration=1.0, fps=30, loop=true) | walk_cycle(speed=1.3, stride=0.7, step_height=0.1, lean=0.06, bounce=0.03) | lint(foot_slide=true, skin_collapse=true, loop_closure=true)\nexport(rig, clip, out=["OUT.glb","OUT.png"])\n`; }
 export const BONEDRY = () => process.env.BONEDRY_BIN || '/home/user/wrong-nebula/bonedry/target/release/bonedry';
 // spec -> { glb, ms:{forma,bonedry}, cached }
 export function buildCharacter(spec, { force = false } = {}) { const s = { ...DEFAULT, ...spec, hair: { ...DEFAULT.hair, ...(spec.hair || {}) } }; fs.mkdirSync(OUT, { recursive: true });
-  const key = crypto.createHash('sha1').update(JSON.stringify(s) + GEN_VERSION).digest('hex').slice(0, 10), glb = path.join(OUT, `${s.name}_${key}.glb`); if (!force && fs.existsSync(glb)) { fs.writeFileSync(glb.replace('.glb', '.json'), JSON.stringify(s)); return { glb, key, spec: s, cached: true }; }
+  const key = crypto.createHash('sha1').update(JSON.stringify(s) + GEN_VERSION).digest('hex').slice(0, 10), glb = path.join(OUT, `${s.name}_${key}.glb`); if (!force && fs.existsSync(glb)) { fs.writeFileSync(glb.replace('.glb', '.json'), JSON.stringify({ spec: s, bones: bonesYUp(s) })); return { glb, key, spec: s, cached: true }; }
   const F = findForma(); if (!F) throw new Error('Forma not installed'); const tmp = path.join(OUT, `${s.name}_${key}.parts.glb`); let t = Date.now();
   const r = spawnSync(F.bin, ['eval', '--strict', '--scene', '--out', tmp], { input: formaScript(s), encoding: 'utf8', maxBuffer: 1 << 26 }); if (r.status !== 0) throw new Error('forma: ' + (r.stdout + r.stderr).slice(0, 1500)); const tf = Date.now() - t; t = Date.now();
   const b = spawnSync(BONEDRY(), ['eval', '--in', tmp, '-e', boneScript(s).replaceAll("OUT.glb", glb).replaceAll("OUT.png", glb.replace(".glb", "_walk.png"))], { encoding: 'utf8', maxBuffer: 1 << 26 }); if (!fs.existsSync(glb)) throw new Error('bonedry: ' + (b.stdout + b.stderr).slice(0, 2000));
-  fs.writeFileSync(glb.replace('.glb', '.json'), JSON.stringify(s));
+  fs.writeFileSync(glb.replace('.glb', '.json'), JSON.stringify({ spec: s, bones: bonesYUp(s) }));
   return { glb, key, spec: s, cached: false, ms: { forma: tf, bonedry: Date.now() - t }, lint: (b.stdout + b.stderr).match(/"code": "(\w+)"/g) || [] }; }
 if (process.argv[1] === fileURLToPath(import.meta.url)) { const r = buildCharacter(JSON.parse(process.argv[2] || '{}'), { force: true }); console.log(JSON.stringify(r)); }
