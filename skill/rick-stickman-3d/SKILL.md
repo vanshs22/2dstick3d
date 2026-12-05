@@ -148,3 +148,6 @@ case must print OK except the deliberate `BROKEN` case, which must print its iss
 
 ## Optional Forma assets (procedural props)
 Parameterised crates, barrels, piers, buildings, doors, furniture, lamps, ropes via `stickworld/forma/` (README there). Optional: with no Forma install everything falls back to the existing props. In a place spec add `forma: 'crate', fp: {...}` next to the normal `prop`. Prefer the scanned ship over the Forma ship. Results and limits: `stickworld/proof/FORMA_HARBOUR.md`.
+
+## Real-world rendering (v4) - read `references/REAL_WORLD.md`
+Photo PBR textures + HDRI sky/sun + scanned CC0 models on Forma geometry (`tools/fetch_real.py`, `web/realEnv.js`); fixed grade with contrast; measure the look against the refs with `tools/compare_ref.py` (contrast >= 0.16, highlights >= 0.015, motion >= 0.09) before showing anything. 30 s stories: `scenes/storyI_lunch.js` (time-function actors + 10 moving-camera shots). Known gaps are listed there: one location, no foreground dressing, flat cards.

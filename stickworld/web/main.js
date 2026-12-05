@@ -128,10 +128,10 @@ const dofPass = new ShaderPass({
       acc+=texture2D(tDiffuse,uv).rgb*w; wsum+=w; } }
     gl_FragColor=vec4(acc/wsum,1.); }` });
 const gradePass = new ShaderPass({
-  uniforms: { tDiffuse: { value: null }, px: { value: new THREE.Vector2(1 / W, 1 / H) }, sharp: { value: 0.45 }, sat: { value: 1.1 }, lift: { value: new THREE.Vector3(0, 0, 0) }, gain: { value: new THREE.Vector3(1, 1, 1) }, vig: { value: 0.25 } },
+  uniforms: { tDiffuse: { value: null }, px: { value: new THREE.Vector2(1 / W, 1 / H) }, sharp: { value: 0.45 }, sat: { value: 1.1 }, con: { value: 1.0 }, lift: { value: new THREE.Vector3(0, 0, 0) }, gain: { value: new THREE.Vector3(1, 1, 1) }, vig: { value: 0.25 } },
   vertexShader: 'varying vec2 vUv; void main(){vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader: `uniform sampler2D tDiffuse; uniform float sat,vig,sharp; uniform vec2 px; uniform vec3 lift,gain; varying vec2 vUv;
-  void main(){ vec3 c=texture2D(tDiffuse,vUv).rgb; vec3 bl=(texture2D(tDiffuse,vUv+vec2(px.x,0.)).rgb+texture2D(tDiffuse,vUv-vec2(px.x,0.)).rgb+texture2D(tDiffuse,vUv+vec2(0.,px.y)).rgb+texture2D(tDiffuse,vUv-vec2(0.,px.y)).rgb)*.25; c=clamp(c+(c-bl)*sharp,0.,1.5); float l=dot(c,vec3(.2126,.7152,.0722)); c=mix(vec3(l),c,sat); c=c*gain+lift*(1.-c);
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float sat,vig,sharp,con; uniform vec2 px; uniform vec3 lift,gain; varying vec2 vUv;
+  void main(){ vec3 c=texture2D(tDiffuse,vUv).rgb; vec3 bl=(texture2D(tDiffuse,vUv+vec2(px.x,0.)).rgb+texture2D(tDiffuse,vUv-vec2(px.x,0.)).rgb+texture2D(tDiffuse,vUv+vec2(0.,px.y)).rgb+texture2D(tDiffuse,vUv-vec2(0.,px.y)).rgb)*.25; c=clamp(c+(c-bl)*sharp,0.,1.5); float l=dot(c,vec3(.2126,.7152,.0722)); c=mix(vec3(l),c,sat); c=c*gain+lift*(1.-c); c=clamp((c-.5)*con+.5,0.,1.5);
     float v=1.-vig*smoothstep(.45,.95,length((vUv-.5)*vec2(1.,1.4))); gl_FragColor=vec4(c*v,1.); }` });
 const composer = new EffectComposer(renderer);
 composer.setPixelRatio(1); composer.setSize(W, H);
@@ -366,7 +366,7 @@ function lookTarget(t, time) { if (!t) return null; if (t.isVector3) return t.cl
   const o = ctx.cast && ctx.cast[t]; if (o) return o.userData.card ? o.localToWorld(o.userData.anchor('head').clone()) : new THREE.Vector3().setFromMatrixPosition(o.matrixWorld); const n = ctx.named && ctx.named[t]; return n ? new THREE.Vector3().setFromMatrixPosition(n.matrixWorld) : null; }
 window.renderFrame = async (f) => {
   ctx.time = f / ctx.fps;
-  if (mod.LOOK && mod.LOOK.fixed && !looked) { looked = true; renderer.toneMappingExposure = mod.LOOK.fixed.exposure; gradePass.uniforms.sat.value = mod.LOOK.fixed.sat; }   // A/B tests: identical grade, no per-scene calibration
+  if (mod.LOOK && mod.LOOK.fixed && !looked) { looked = true; renderer.toneMappingExposure = mod.LOOK.fixed.exposure; gradePass.uniforms.sat.value = mod.LOOK.fixed.sat; gradePass.uniforms.con.value = mod.LOOK.fixed.con ?? 1; }   // A/B tests: identical grade, no per-scene calibration
   else if (mod.LOOK && !looked) { looked = true; await window.renderFrame(mod.LOOK.frame); autoLook(mod.LOOK); }   // calibrate the look once per take on a fixed frame (same result whatever frame range is rendered)
   ctx.time = f / ctx.fps;   // the calibration frame above overwrote ctx.time: restore it (first frame of every render chunk was drawn/QC'd with t = LOOK.frame)
   if (mod.frame) await mod.frame(ctx, f);
