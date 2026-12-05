@@ -24,6 +24,8 @@ const frames = framesArg.split(',').flatMap(x => { const m = x.match(/^(\d+)-(\d
 const skip = process.env.RESUME ? (f) => fs.existsSync(path.join(root, outDir, `${scene}_${String(f).padStart(4, '0')}.png`)) : () => false;
 for (const f of frames.filter(f => !skip(f))) {
   const t = Date.now(); await pg.evaluate(f => window.renderFrame(f), f);
+  if (process.env.QC) { const q = await pg.evaluate(() => window.qcOverlay()); if (q.issues.length) console.log('QC', f, q.issues.join(' | ')); }
+  if (process.env.DBG) console.log('DBG', JSON.stringify(await pg.evaluate(process.env.DBG)));
   const out = path.join(root, outDir, `${scene}_${String(f).padStart(4, '0')}.png`);
   await pg.screenshot({ path: out, fullPage: true }); console.log(out, Date.now() - t, 'ms');
 }

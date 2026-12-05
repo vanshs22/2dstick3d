@@ -197,6 +197,7 @@ function placeCast(res) {
 const ctx = { THREE, scene, camera, renderer, card, stage, autoCamera, seat, placeCast, life, camAt, camMoves, lintMoves, applyCam, makeRig, lintShotRig, heightClass, walker, STAGING, preset, chain, directCrowd, lightRig, shaft, fps: 30, mustSee: (l = []) => { MUST_SEE = l; }, autoLook, ink: inkPass.uniforms, dof: dofPass.uniforms, bloom, grade: gradePass.uniforms, caption };
 // soft studio environment light on every material unless the scene sets its own (shapes surfaces, gives edges a sheen)
 scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.35;
+window.ctx = ctx;
 const mod = await import(`../scenes/${P.get('scene')}.js`);
 ctx.activity = makeActivity(ctx);
 await mod.build(ctx);
@@ -395,7 +396,7 @@ window.renderFrame = async (f) => {
     const key = view + face + JSON.stringify(extra) + JSON.stringify([sp.blink, sp.emotion, sp.action, sp.hands, sp.blend && [sp.blend.action, Math.round(sp.blend.k * 50)], sp.pose, Math.round((sp.t || 0) * 60)]);
     if (key !== o.userData.vkey) { o.userData.vkey = key; const cv = drawStick(Object.assign({}, sp, { view, face }, extra));
       if (cv.issues.length) console.error('CARD ISSUES', sp.action, view, cv.issues.join(', '));
-      if (o.userData.cv && o.userData.lastView && (o.userData.lastView !== view || o.userData.lastFace !== face) && blurPass.uniforms.vel.value.length() < 0.012) o.userData.xf = { old: o.userData.cv, n: 0 };   /* crossfade only when the camera is slow; during a fast move the motion blur hides a hard switch (the 4.1 s double image) */   // view or facing changes: crossfade over 5 frames
+      // ROOT CAUSE of ghosted/translucent characters (Phase 2 audit): a 5-frame canvas crossfade between two VIEWS (front/side) of the same card blended two different poses at partial alpha. Removed: views hard-switch.
       o.userData.lastView = view; o.userData.lastFace = face;
       o.userData.cv = cv; o.material.map.image = cv; o.material.map.needsUpdate = true; o.userData.glowTex.image = cv.glow; o.userData.glowTex.needsUpdate = true; o.userData.placeLights(cv.anchors.glows); } }); // yaw-only billboards
   // a card is flat: a hand reaching INTO a counter/stove/table goes behind that object's front face and vanishes.
@@ -418,4 +419,5 @@ window.renderFrame = async (f) => {
   cameraBlur(f); renderND(); composer.render();
   for (const o of bobbed) o.position.y -= o.userData.bob;
 };
+import('./qc.js').then(m => { window.qc = () => m.compositionQC(ctx); window.qcOverlay = () => m.drawOverlay(ctx); });
 window.ready = true;

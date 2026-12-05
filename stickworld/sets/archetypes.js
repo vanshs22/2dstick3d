@@ -74,7 +74,7 @@ export const ARCHETYPES = {
     { id: 'small_wooden_table_01', at: [-0.4, 2.2] }, { id: 'hanging_industrial_lamp', ceiling: [-0.4, 2.2], height: 0.8 }, { id: 'wall_clock', wall: 'left', at: [2.2, 2.3] }, { id: 'Shelf_01', against: 'back', at: [-1.6] }, { id: 'dining_chair_02', at: [-1.6, 1.0], rot: 0.9 } ] },
   // Boston wharf, richer: brick warehouses, a pier with scanned barrels/crates, a Dutch-built ship alongside, derrick over the water
   bostonWharf: { kind: 'exterior', noShore: true, ground: { kind: 'plaster', base: '#8296b4' }, sea: { z: 6, color: '#1f4468' }, flat: [0, 3, 30], items: [
-    { prop: 'pier', at: [0, 10.1], opts: { len: 10.2, wid: 3.4 } }, { id: 'dutch_ship_large_01', at: [-9.5, 13.5], rot: Math.PI / 2, y: -1.5 },
+    { prop: 'pier', at: [0, 10.1], opts: { len: 10.2, wid: 6.0 } }, { id: 'dutch_ship_large_01', at: [-9.5, 13.5], rot: Math.PI / 2, y: -1.5 },
     { id: 'Barrel_01', at: [-1.3, 6.2], y: 0.41 }, { id: 'Barrel_02', at: [-1.35, 7.0], y: 0.41 }, { id: 'wooden_crate_01', at: [1.2, 5.6], y: 0.41 }, { id: 'wooden_crate_02', at: [1.3, 6.5], y: 0.41, rot: 0.4 }, { id: 'wine_barrel_01', at: [1.1, 11.0], y: 0.41 },
     { prop: 'building', at: [-9, -9], opts: { w: 7, d: 5, floors: 3, color: '#b0503a', wall: 'brick', snow: true } }, { prop: 'building', at: [5, -10], opts: { w: 8, d: 5, floors: 2, color: '#8a5a48', wall: 'brick', snow: true } }, { prop: 'building', at: [-1, -16], opts: { w: 9, d: 5, floors: 4, color: '#9a4a3a', wall: 'brick', snow: true } },
     { prop: 'lampPost', at: [-1.5, 3.5] }, { prop: 'derrick', at: [1.0, 8.2], y: 0.41, rot: Math.PI, opts: { h: 7, boom: 3.4 } }, { id: 'Barrel_01', at: [-3.2, 2.2] }, { id: 'wooden_crate_01', at: [3.2, 2.6], rot: 0.5 } ] },

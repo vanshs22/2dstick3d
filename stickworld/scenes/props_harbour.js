@@ -60,3 +60,26 @@ export function heroIce(T, { w = 1.7, h = 1.3, d = 1.3, ctx = null } = {}) { con
   g.userData.shell = shell; g.userData.size = [w, h, d]; return g; }
 export function dripEmitter(ctx, pos, { n = 3, h = 0.9, color = '#bfe8ff' } = {}) { const T = ctx.THREE, ds = []; for (let i = 0; i < n; i++) { const m = new T.Mesh(new T.SphereGeometry(0.025, 8, 6), new T.MeshBasicMaterial({ color })); m.userData.noInk = true; ctx.scene.add(m); ds.push(m); }
   ctx.activity.custom((t) => ds.forEach((m, i) => { const ph = (t * 0.7 + i / n) % 1; m.position.set(pos[0] + (i - 1) * 0.35, pos[1] - ph * ph * h, pos[2] + (i % 2) * 0.2); m.scale.set(1, 1 + ph * 1.2, 1); m.visible = ph < 0.97; })); }
+// LIFT RIG: a visible block-and-tackle + sling so a load hangs from a derrick believably, a haul line down to the crew, and a pendulum sway with inertia
+// (the hook is pulled in steps by the crew, the load lags behind it, the ropes tilt with it). hook/der come from derrick(); ice is a child of hook (ice.position = (0,-L,0)).
+export function liftRig(ctx, { der: der0, hook, ice, dims, haul = [], sway = 0.07 }) {
+  const T = ctx.THREE, V = (...a) => new T.Vector3(...a), rope = M(T, '#c8b890', { roughness: 1 }), iron = M(T, '#2a2a30', { metalness: 0.6, roughness: 0.4 }), wood = M(T, '#5a3d22');
+  const der = der0.children[0].userData.hook ? der0.children[0] : der0; der.userData.rope.visible = false; const L = -ice.position.y, lines = [];
+  const seg = (a, b, r = 0.014, mat = rope) => { const m = new T.Mesh(new T.CylinderGeometry(r, r, 1, 5), mat); ctx.scene.add(m); lines.push({ m, a, b }); return m; };
+  const tipW = () => der.localToWorld(V(der.userData.boom * 0.93, der.userData.h - 0.42, 0)), ringW = () => hook.localToWorld(V(0, 0.12, 0));
+  const blk = (par) => { const g = new T.Group(); add(g, new T.Mesh(new T.BoxGeometry(0.2, 0.34, 0.16), wood)); for (const s of [-1, 1]) { const w = add(g, new T.Mesh(new T.CylinderGeometry(0.08, 0.08, 0.05, 12), iron), [0, s * 0.07, 0], [Math.PI / 2, 0, 0]); } par.add(g); return g; };
+  const tipBlk = blk(ctx.scene), hookBlk = blk(hook); hookBlk.position.set(0, 0.28, 0);
+  for (const dz of [-0.05, 0, 0.05]) seg(() => tipW().add(V(0, 0, dz)), () => ringW().add(V(0, 0.2, dz)), 0.012);   // three falls of the tackle
+  const cs = []; for (const sx of [-1, 1]) for (const sz of [-1, 1]) cs.push([sx * dims.w * 0.38, dims.h / 2 - 0.02, sz * dims.d * 0.38]);
+  for (const c of cs) seg(() => hook.localToWorld(V(0, 0.08, 0)), () => ice.localToWorld(V(...c)), 0.016);   // four sling legs from the ring to the load
+  for (const y of [0.24, -0.24]) { const o = 0.045, w = dims.w + 0.04, d = dims.d + 0.04, hy = dims.h * y;    // strapping around the block
+    for (const [sx, sz, bx, bz] of [[0, 1, w, 0.05], [0, -1, w, 0.05], [1, 0, 0.05, d], [-1, 0, 0.05, d]]) { const m = new T.Mesh(new T.BoxGeometry(bx, 0.07, bz), rope); m.position.set(sx * w / 2, hy, sz * d / 2); ice.add(m); } }
+  const foot = () => der.localToWorld(V(0.18, 1.0, 0.25)), hold = []; for (const c of haul) { seg(tipW, foot, 0.012); const hh = () => c.position.clone().add(V(0, 0.95, 0)); seg(foot, hh, 0.013); }
+  seg(() => ringW(), () => ringW().add(V(0, 0.01, 0)), 0.0001);
+  ctx.activity.custom((t) => { const w = 1.6, th = sway * Math.sin(w * t - 0.9) * (0.8 + 0.3 * Math.sin(0.5 * t)), pulse = 0.5 + 0.5 * Math.sin(2 * Math.PI * t / 1.3);
+    hook.position.x = (hook.userData.x0 ??= hook.position.x) + 0.05 * Math.sin(w * t + 0.2); hook.position.y = (hook.userData.y0 ??= hook.position.y) + 0.06 * pulse;
+    ice.position.set(L * Math.sin(th), -L * Math.cos(th), 0); ice.rotation.z = -th * 0.7; ice.rotation.y = 0.05 * Math.sin(0.9 * t);
+    ctx.scene.updateMatrixWorld(true); tipBlk.position.copy(tipW()); tipBlk.rotation.y = 0; tipBlk.updateMatrixWorld(true);
+    for (const { m, a, b } of lines) { const A = a(), B = b(), d = B.clone().sub(A), len = d.length() || 1e-3; m.position.copy(A).addScaledVector(d, 0.5); m.scale.set(1, len, 1); m.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); } });
+  return { tipBlk, hookBlk };
+}

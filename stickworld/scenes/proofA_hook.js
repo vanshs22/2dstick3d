@@ -5,32 +5,33 @@
 //  A3 2.4-3.4 s  push to Tudor's face (smug), eyes up at the block, block edge soft in the foreground
 import { buildPlace } from '../sets/place.js';
 import { mk, directed, runDirected, look } from './tudor2_lib.js';
-import { heroIce, dripEmitter } from './props_harbour.js';
+import { heroIce, dripEmitter, liftRig } from './props_harbour.js';
 import { lightRig, shaft } from '../web/lightrig.js';
 export const LOOK = { frame: 40, lum: 111, sat: 123 };
 export async function build(ctx) {
   const { THREE, scene, STAGING, chain } = ctx;
-  const P = await buildPlace(ctx, { archetype: 'bostonWharf', time: 'sunset', weather: 'clear' }); ctx.P = P;
+  const P = await buildPlace(ctx, { archetype: 'bostonWharf', time: 'sunset', weather: 'clear', remove: ['Barrel_01', 'Barrel_02', 'wooden_crate_01', 'wooden_crate_02'] }); ctx.P = P;
   ctx.activity.fall([-8, 8, 0, 8, -2, 16], { n: 700, speed: 0.5, size: 0.05 });
-  const der = P.placed.derrick, hook = der.children[0].userData.hook, ice = heroIce(THREE, { w: 1.8, h: 1.35, d: 1.35 }); ice.position.set(0, -1.15, 0); hook.add(ice); ctx.named = { ice };
-  ctx.activity.custom((t) => { hook.position.y = (hook.userData.y0 ??= hook.position.y) + Math.sin(t * 1.6) * 0.05; ice.rotation.y = Math.sin(t * 0.9) * 0.07; ice.rotation.z = Math.sin(t * 1.3 + 1) * 0.02; });   // the load trembles and turns on its rope
+  const der = P.placed.derrick, hook = der.children[0].userData.hook, ice = heroIce(THREE, { w: 1.8, h: 1.35, d: 1.35 }); ice.position.set(0, -1.15, 0); hook.position.y = 2.29; hook.add(ice); ctx.named = { ice };   // the load is being lowered onto the pier: bottom just above the deck, within reach
   scene.updateMatrixWorld(true); const iceW = new THREE.Vector3().setFromMatrixPosition(ice.matrixWorld);
   dripEmitter(ctx, [iceW.x, iceW.y - 0.7, iceW.z], { n: 3 });
   lightRig(ctx, 'goldenHarbour', { subject: [iceW.x, 1.4, iceW.z] });
   ctx.activity.gulls([iceW.x, 0, 11], { n: 3, radius: 7, height: 8 });
   // staging: Tudor beside the block, crew hauling two guide ropes from the pier, all attending to the ice
   const T0 = new THREE.Vector3(iceW.x, 1.4, iceW.z);
-  ctx.cast = { tudor: mk(ctx, 'tudor', iceW.x + 1.15, iceW.z - 1.1, 0, { action: 'touch', emotion: 'smugger', lookAt: [iceW.x, iceW.y + 0.5, iceW.z], lookCheat: 0.2, hands: { L: 'rest:hip' }, reachWorld: { R: { world: [iceW.x + 0.9, iceW.y - 0.1, iceW.z - 0.5] } } }, 1.1, 0.41),
+  ctx.cast = { tudor: mk(ctx, 'tudor', iceW.x + 1.15, iceW.z - 1.1, 0, { action: 'touch', emotion: 'smugger', lookAt: [iceW.x, iceW.y + 0.5, iceW.z], lookCheat: 0.55, hands: { L: 'rest:hip' }, reachWorld: { R: { world: [iceW.x + 0.9, iceW.y - 0.1, iceW.z - 0.5] } } }, 1.1, 0.41),
     w1: mk(ctx, 'w1', iceW.x + 2.2, iceW.z + 1.9, 0, { action: 'pull', emotion: 'strain', lookAt: [iceW.x, iceW.y + 0.6, iceW.z], lookCheat: 0.35 }, 1.0, 0.41),
     w2: mk(ctx, 'w2', iceW.x + 2.7, iceW.z + 0.5, 0, { action: 'pull', emotion: 'strain', lookAt: [iceW.x, iceW.y + 0.7, iceW.z], lookCheat: 0.25 }, 1.0, 0.41),
     w3: mk(ctx, 'w3', iceW.x + 1.9, iceW.z + 3.4, 0, { action: 'hold', emotion: 'worried', lookAt: [iceW.x, iceW.y + 0.9, iceW.z], lookCheat: 0.4 }, 1.0, 0.41) };
+  liftRig(ctx, { der, hook, ice, dims: { w: 1.8, h: 1.35, d: 1.35 }, haul: [ctx.cast.w1, ctx.cast.w2] });
   const ice2 = [iceW.x, iceW.y, iceW.z], tx = ctx.cast.tudor.position.x, tz = ctx.cast.tudor.position.z;
   const barrels = ['Barrel_01', 'Barrel_02', 'wooden_crate_01', 'wooden_crate_02'].map(k => P.placed[k]).filter(Boolean);
-  ctx.shots = chain(ctx, [
-    { id: 'A1', t0: 0, t1: 1.1, args: [{ point: [iceW.x + 1, iceW.y + 5.5, iceW.z + 0.3], headM: 1.35, headFrac: 0.1, bearing: 60, pitch: 62, fov: 46 }, { point: ice2, headM: 1.35, headFrac: 0.4, bearing: 75, pitch: -12, fov: 46, screen: [0, -0.15] }, { move: { at: 0.05, dur: 0.85, ease: 'out' }, burst: true, parallaxBy: 'diving past the derrick mast and rope into a block filling the frame' }], preset: 'craneDive' },
-    { id: 'A2', t0: 1.1, t1: 2.4, args: [null, null], spec: ctx.preset.orbitPoint(ctx, [(iceW.x * 2 + tx) / 3, 1.3, (iceW.z * 2 + tz) / 3], { a0: 70, a1: 150, radius: 4.4, height: 1.0, fov: 50, extra: { fg: barrels } }) },
-    { id: 'A3', t0: 2.4, t1: 3.4, args: [{ who: 'tudor', headM: 0.62, headFrac: 0.3, bearing: -50, pitch: 3, screen: [-0.12, -0.12] }, { who: 'tudor', headM: 0.62, headFrac: 0.44, bearing: -40, pitch: 2, screen: [-0.1, -0.18] }, { move: { at: 0, dur: 1.0 }, parallaxBy: 'the ice block edge sliding past in the foreground' }], preset: 'pushTo' },
-  ]);
+  ctx.shots = [{ id: 'A1', t0: 0, t1: 1.1, rig: 'crane', from: [iceW.x + 2.6, 8.6, iceW.z - 2.4], to: [iceW.x - 2.6, 1.5, iceW.z - 3.9], look: [iceW.x + 0.6, iceW.y + 0.3, iceW.z], fov: 54, burst: true, move: { at: 0.03, dur: 0.95, ease: 'out' }, parallaxBy: 'diving past the derrick and the hanging block' }];
+  const A = (id, t0, t1, r) => ctx.shots.push(Object.assign({ id, t0, t1 }, r));
+  const hd = (c) => () => { const v = c.localToWorld(c.userData.anchor('head').clone()); return [v.x, v.y, v.z]; };
+  A('A2', 1.1, 2.4, { rig: 'dolly', from: [3.6, 1.3, 5.0], to: [-0.9, 1.35, 4.8], look: [1.5, 1.7, 9.2], look1: [0.3, 1.7, 8.0], fov: 56, move: { at: 0, dur: 1.25 }, parallaxBy: 'ice block and hauling crew pass behind the lens-side planks' });
+  A('A3', 2.4, 3.4, { rig: 'dolly', from: [-1.0, 1.4, 5.6], to: [-0.3, 1.45, 6.1], look: [0.2, 1.65, 7.7], look1: hd(ctx.cast.tudor), fov: 42, move: { at: 0, dur: 1.0 }, parallaxBy: 'the swinging ice block sits beside Tudor' });
+
   await directed(ctx, Object.fromEntries(ctx.shots.map(s => [s.id, s])), 'inline');
   ctx.mustSee([]); look(ctx, { dofRange: 1.2, dofMax: 2.2 }); return P;
 }
