@@ -4,6 +4,7 @@ import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node
 import { findForma } from '../forma/runner.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url)), OUT = path.join(here, '../assets/char3d');
 const f = (n) => (+n).toFixed(4), v3 = (a) => `(${a.map(f).join(',')})`, col = (c) => { const h = c.replace('#', ''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16) / 255); };
+export const GEN_VERSION = 'v3';   // bump when formaScript/boneScript output changes (cache key = spec + this)
 export const DEFAULT = { name: 'kid', h: 1.55, headR: 0.2, headSq: 1.0, headTall: 1.08, chestR: 0.15, hipR: 0.14, waist: 0.11, legR: 0.055, armR: 0.042, handR: 0.055, shoeL: 0.17, shoeH: 0.075, neck: 0.05,
   skin: '#f1cfae', shirt: '#d8452f', sleeve: null, pants: '#2a3a5a', shoes: '#2a2420', hair: { style: 'short', color: '#3a2a20' }, hat: null, coat: false, coatLen: 0.55, skirt: false };
 const ell = (rx, rz, n = 12, z0 = 0) => { const p = []; for (let i = 0; i <= n; i++) { const a = -Math.PI / 2 + Math.PI * i / n; p.push([Math.max(0.0015, rx * Math.cos(a)), z0 + rz * (1 + Math.sin(a))]); } return p; };   // lathe profile of an ellipsoid, bottom z0
@@ -40,7 +41,7 @@ export function formaScript(s) { s = { ...DEFAULT, ...s, hair: { ...DEFAULT.hair
   const hr = s.headR, hzT = hz; const hc = s.hair.color;
   if (s.hair.style === 'short') o.push(`hair = sphere(1.0, segs=24) | scale(${f(hr * 1.06)}, ${f(hr * s.headSq * 1.06)}, ${f(hr * s.headTall * 1.0)}) | move(${f(-hr * 0.1)}, 0, ${f(hzT + hr * 0.14)})${M('hair', hc, 0.85)}`);
   if (s.hair.style === 'bun') { o.push(`hair = sphere(1.0, segs=24) | scale(${f(hr * 1.06)}, ${f(hr * s.headSq * 1.06)}, ${f(hr * s.headTall * 0.98)}) | move(${f(-hr * 0.14)}, 0, ${f(hzT + hr * 0.14)})${M('hair', hc, 0.85)}`); o.push(`bun = sphere(${f(hr * 0.42)}, segs=16) | move(${f(-hr * 0.55)}, 0, ${f(hzT + hr * 1.0)})${M('hair', hc, 0.85)}`); }
-  if (s.hat && s.hat.style === 'beanie') { o.push(`hat = sphere(1.0, segs=24) | scale(${f(hr * 1.12)}, ${f(hr * s.headSq * 1.12)}, ${f(hr * s.headTall * 0.85)}) | move(${f(-hr * 0.06)}, 0, ${f(hzT + hr * 0.3)})${M('hat', s.hat.color, 0.9)}`); o.push(`hat_pom = sphere(${f(hr * 0.22)}, segs=12) | move(${f(-hr * 0.06)}, 0, ${f(hzT + hr * s.headTall * 1.22)})${M('hat2', s.hat.color2 || '#f0e0b0', 0.9)}`); }
+  if (s.hat && s.hat.style === 'beanie') { o.push(`hat = sphere(1.0, segs=24) | scale(${f(hr * 1.12)}, ${f(hr * s.headSq * 1.12)}, ${f(hr * s.headTall * 0.8)}) | move(${f(-hr * 0.1)}, 0, ${f(hzT + hr * 0.55)})${M('hat', s.hat.color, 0.9)}`); o.push(`hat_pom = sphere(${f(hr * 0.22)}, segs=12) | move(${f(-hr * 0.06)}, 0, ${f(hzT + hr * s.headTall * 1.22)})${M('hat2', s.hat.color2 || '#f0e0b0', 0.9)}`); }
   if (s.hat && s.hat.style === 'chef') { o.push(`hat = cyl(${f(hr * 0.95)}, ${f(hr * 0.5)}, z0=${f(hzT + hr * s.headTall * 0.55)})${M('hat', '#f8f6f0', 0.9)}`); o.push(`hat_top = sphere(${f(hr * 1.05)}, segs=20) | scale(1, 1, 0.8) | move(0, 0, ${f(hzT + hr * s.headTall * 0.55 + hr * 0.62)})${M('hat', '#f8f6f0', 0.9)}`); }
   return o.join('\n') + '\n'; }
 export function boneScript(s) { s = { ...DEFAULT, ...s }; const B = boneTable(s); const bones = B.map(b => `${b.p ? '' : ''}bone("${b.n}", ${b.p ? `parent="${b.p}", ` : ''}head=${v3(b.h)}, tail=${v3(b.t)}, tag="${b.tag}")`).join(' | ');
@@ -48,9 +49,10 @@ export function boneScript(s) { s = { ...DEFAULT, ...s }; const B = boneTable(s)
 export const BONEDRY = () => process.env.BONEDRY_BIN || '/home/user/wrong-nebula/bonedry/target/release/bonedry';
 // spec -> { glb, ms:{forma,bonedry}, cached }
 export function buildCharacter(spec, { force = false } = {}) { const s = { ...DEFAULT, ...spec, hair: { ...DEFAULT.hair, ...(spec.hair || {}) } }; fs.mkdirSync(OUT, { recursive: true });
-  const key = crypto.createHash('sha1').update(JSON.stringify(s) + fs.readFileSync(fileURLToPath(import.meta.url))).digest('hex').slice(0, 10), glb = path.join(OUT, `${s.name}_${key}.glb`); if (!force && fs.existsSync(glb)) return { glb, key, spec: s, cached: true };
+  const key = crypto.createHash('sha1').update(JSON.stringify(s) + GEN_VERSION).digest('hex').slice(0, 10), glb = path.join(OUT, `${s.name}_${key}.glb`); if (!force && fs.existsSync(glb)) { fs.writeFileSync(glb.replace('.glb', '.json'), JSON.stringify(s)); return { glb, key, spec: s, cached: true }; }
   const F = findForma(); if (!F) throw new Error('Forma not installed'); const tmp = path.join(OUT, `${s.name}_${key}.parts.glb`); let t = Date.now();
   const r = spawnSync(F.bin, ['eval', '--strict', '--scene', '--out', tmp], { input: formaScript(s), encoding: 'utf8', maxBuffer: 1 << 26 }); if (r.status !== 0) throw new Error('forma: ' + (r.stdout + r.stderr).slice(0, 1500)); const tf = Date.now() - t; t = Date.now();
   const b = spawnSync(BONEDRY(), ['eval', '--in', tmp, '-e', boneScript(s).replaceAll("OUT.glb", glb).replaceAll("OUT.png", glb.replace(".glb", "_walk.png"))], { encoding: 'utf8', maxBuffer: 1 << 26 }); if (!fs.existsSync(glb)) throw new Error('bonedry: ' + (b.stdout + b.stderr).slice(0, 2000));
+  fs.writeFileSync(glb.replace('.glb', '.json'), JSON.stringify(s));
   return { glb, key, spec: s, cached: false, ms: { forma: tf, bonedry: Date.now() - t }, lint: (b.stdout + b.stderr).match(/"code": "(\w+)"/g) || [] }; }
 if (process.argv[1] === fileURLToPath(import.meta.url)) { const r = buildCharacter(JSON.parse(process.argv[2] || '{}'), { force: true }); console.log(JSON.stringify(r)); }

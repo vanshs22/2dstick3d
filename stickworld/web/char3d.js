@@ -1,6 +1,7 @@
 // Runtime for BoneDry-skinned characters (works in node and browser). WORLD CONVENTION: Y-up, metres, heading h => forward=(cos h,0,sin h); model forward is +X, soles at y=0.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { Face } from './face.js';
 import { clone as skClone } from 'three/addons/utils/SkeletonUtils.js';
 const cache = {};
 export async function loadGlb(url, buf) { if (buf) return new GLTFLoader().parseAsync(buf, ''); return (cache[url] = cache[url] || new GLTFLoader().loadAsync(url)); }
@@ -13,6 +14,8 @@ export class Char3D {
     this.soles = this.skinned.filter(m => /^shoe_/.test(m.name)); this.mixer = new THREE.AnimationMixer(this.model); this.actions = {}; this.heading = heading; this.pos = new THREE.Vector3(); this.pelvis = this.model.getObjectByName('pelvis'); this.lift = 0; this.grounding = true;
     this._v = new THREE.Vector3(); this._sampleIdx = this.soles.map(m => { const n = m.geometry.attributes.position.count, a = []; for (let i = 0; i < n; i += 2) a.push(i); return a; });
   }
+  addFace(spec) { this.face = new Face(this.model, spec); return this.face; }
+  expression(name, amt = 1) { this.face && this.face.setTarget(name, amt); }
   place(x, z, heading = this.heading) { this.pos.set(x, this.ground(x, z), z); this.heading = heading; this.root.position.copy(this.pos); this.root.rotation.y = -heading; }
   play(name, { speed = 1, t } = {}) { const a = this.actions[name] || (this.actions[name] = this.mixer.clipAction(this.clips[name])); a.play(); a.timeScale = 0; this.cur = a; this.speed = speed; if (t !== undefined) this.setTime(t); return a; }
   setTime(t) { this.cur.time = t % this.cur.getClip().duration; this.mixer.update(0); this.model.position.y = 0; this.model.updateMatrixWorld(true);

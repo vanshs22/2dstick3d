@@ -1,0 +1,137 @@
+{
+ "milo": {
+  "glb": "/assets/char3d/milo_644ff44a71.glb",
+  "spec": {
+   "name": "milo",
+   "h": 1.55,
+   "headR": 0.2,
+   "headSq": 1,
+   "headTall": 1.08,
+   "chestR": 0.15,
+   "hipR": 0.14,
+   "waist": 0.11,
+   "legR": 0.055,
+   "armR": 0.042,
+   "handR": 0.055,
+   "shoeL": 0.17,
+   "shoeH": 0.075,
+   "neck": 0.05,
+   "skin": "#f1cfae",
+   "shirt": "#d8452f",
+   "sleeve": null,
+   "pants": "#2a3a5a",
+   "shoes": "#2a2420",
+   "hair": {
+    "style": "short",
+    "color": "#3a2a20"
+   },
+   "hat": {
+    "style": "beanie",
+    "color": "#2a6ab0",
+    "color2": "#f0e0b0"
+   },
+   "coat": false,
+   "coatLen": 0.55,
+   "skirt": false
+  }
+ },
+ "zara": {
+  "glb": "/assets/char3d/zara_1d6d7e93ff.glb",
+  "spec": {
+   "name": "zara",
+   "h": 1.5,
+   "headR": 0.2,
+   "headSq": 0.95,
+   "headTall": 1.08,
+   "chestR": 0.15,
+   "hipR": 0.14,
+   "waist": 0.11,
+   "legR": 0.055,
+   "armR": 0.042,
+   "handR": 0.055,
+   "shoeL": 0.17,
+   "shoeH": 0.075,
+   "neck": 0.05,
+   "skin": "#c68a5e",
+   "shirt": "#f0b82a",
+   "sleeve": null,
+   "pants": "#3a3a52",
+   "shoes": "#2a2420",
+   "hair": {
+    "style": "bun",
+    "color": "#3a2218"
+   },
+   "hat": null,
+   "coat": true,
+   "coatLen": 0.75,
+   "skirt": false
+  }
+ },
+ "baker": {
+  "glb": "/assets/char3d/baker_a5a4a1d0c4.glb",
+  "spec": {
+   "name": "baker",
+   "h": 1.78,
+   "headR": 0.22,
+   "headSq": 1,
+   "headTall": 1.08,
+   "chestR": 0.19,
+   "hipR": 0.18,
+   "waist": 0.16,
+   "legR": 0.055,
+   "armR": 0.042,
+   "handR": 0.055,
+   "shoeL": 0.17,
+   "shoeH": 0.075,
+   "neck": 0.05,
+   "skin": "#e8b896",
+   "shirt": "#f4efe6",
+   "sleeve": null,
+   "pants": "#3a3a42",
+   "shoes": "#2a2420",
+   "hair": {
+    "style": "short",
+    "color": "#4a3020"
+   },
+   "hat": {
+    "style": "chef",
+    "color": "#fbf7ee"
+   },
+   "coat": false,
+   "coatLen": 0.55,
+   "skirt": false
+  }
+ },
+ "tiny": {
+  "glb": "/assets/char3d/tiny_28b9e9f338.glb",
+  "spec": {
+   "name": "tiny",
+   "h": 1.2,
+   "headR": 0.21,
+   "headSq": 1,
+   "headTall": 1,
+   "chestR": 0.15,
+   "hipR": 0.14,
+   "waist": 0.11,
+   "legR": 0.055,
+   "armR": 0.042,
+   "handR": 0.055,
+   "shoeL": 0.17,
+   "shoeH": 0.075,
+   "neck": 0.05,
+   "skin": "#8a5a3a",
+   "shirt": "#4aa86a",
+   "sleeve": null,
+   "pants": "#6a4a8a",
+   "shoes": "#2a2420",
+   "hair": {
+    "style": "bun",
+    "color": "#1a1210"
+   },
+   "hat": null,
+   "coat": false,
+   "coatLen": 0.55,
+   "skirt": true
+  }
+ }
+}
