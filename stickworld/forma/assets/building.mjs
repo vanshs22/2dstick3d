@@ -2,7 +2,7 @@
 // Frame: x = width, y = depth, FRONT FACE at y = -d/2 (faces -y in Forma -> the street side; after the loader yaw it faces three -z; rotate the instance for your street). z=0 ground floor level.
 import { f, v3, mat, union } from '../kit.mjs';
 export default { name: 'building', defaults: { w: 7, d: 5, floors: 3, floorH: 3.0, wall: 'brick', roof: 'gable', bays: 3, door: true, litChance: 0.55, chimney: true, seed: 5 },
-  build(p, { pal, L, rand }) { const { w, d, floors: nf, floorH: fh } = p, H = nf * fh, wallRole = p.wall === 'plaster' ? 'plaster' : p.wall === 'stone' ? 'stone' : 'brick', bays = Math.max(1, p.bays), bw = w / bays, wwid = Math.min(1.0, bw * 0.45), whgt = 1.4;
+  build(p, { pal, L, rand }) { const { w, d, floors: nf, floorH: fh } = p, H = nf * fh, wallRole = ['plaster', 'stone', 'stucco', 'stucco_b', 'brick_b'].includes(p.wall) ? p.wall : 'brick', bays = Math.max(1, p.bays), bw = w / bays, wwid = Math.min(1.0, bw * 0.45), whgt = 1.4;
     const cuts = [], frames = [], litG = [], darkG = [], sills = []; const winZ = (k) => k * fh + 1.05 + whgt / 2;
     for (let k = 0; k < nf; k++) for (let b = 0; b < bays; b++) { const x = -w / 2 + bw * (b + 0.5); if (p.door && k === 0 && b === Math.floor(bays / 2)) continue; const z = winZ(k);
       cuts.push(`box(${f(wwid)}, 0.6, ${f(whgt)}, at=${v3(x, -d / 2, z)})`);
@@ -14,6 +14,9 @@ export default { name: 'building', defaults: { w: 7, d: 5, floors: 3, floorH: 3.
     const out = [`walls = box(${f(w)}, ${f(d)}, ${f(H)}, z0=0)${cuts.length ? ` | cut(${cuts[0]})${cuts.slice(1).map(c => `\n  | cut(${c})`).join('')}` : ''}${mat(pal, wallRole)}`, `trim = ${union(frames.concat(courses))}${mat(pal, 'wood_dark')}`];
     if (litG.length) out.push(`glass_lit = ${union(litG)}${mat(pal, 'glass_lit')}`); if (darkG.length) out.push(`glass_dark = ${union(darkG)}${mat(pal, 'glass_dark')}`);
     if (p.door) out.push(`door = box(${f(dw - 0.04)}, 0.08, ${f(dh - 0.03)}, at=${v3(doorX, -d / 2 + 0.15, dh / 2)})${mat(pal, 'wood_a')}`);
+    if (p.shop) { const aw = [], av = [], n = Math.max(4, Math.round(w / 0.7)), sw_ = w * 0.9 / n;   // striped awning + valance + hanging sign
+      for (let i = 0; i < n; i++) { const x = -w * 0.45 + sw_ * (i + 0.5); (i % 2 ? av : aw).push(`box(${f(sw_)}, 1.0, 0.05, at=${v3(x, -d / 2 - 0.5, 2.85)})`, `box(${f(sw_)}, 0.04, 0.26, at=${v3(x, -d / 2 - 1.0, 2.72)})`); }
+      out.push(`awning_a = ${union(aw)}${mat(pal, 'awning_a')}`, `awning_b = ${union(av)}${mat(pal, 'awning_b')}`, `signboard = box(${f(Math.min(w * 0.7, 3.2))}, 0.08, 0.5, at=${v3(0, -d / 2 - 0.06, 3.35)})${mat(pal, 'wood_dark')}`); }
     const rise = Math.min(3.2, w * 0.38), ov = 0.35;
     if (p.roof === 'gable') out.push(`roof = extrude2d([(${f(-w / 2 - ov)}, 0), (${f(w / 2 + ov)}, 0), (0, ${f(rise)})], 0, ${f(d + 2 * ov)}) | rot(90, 0, 0) | align(y, center, 0) | align(z, min, ${f(H + 0.22)})${mat(pal, 'roof')}`);
     else out.push(`roof = box(${f(w + 0.3)}, ${f(d + 0.3)}, 0.2, z0=${f(H + 0.22)})${mat(pal, 'roof')}`);

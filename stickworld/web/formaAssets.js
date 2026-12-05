@@ -16,7 +16,7 @@ function tex(THREE, kind, size = 256) { if (tcache[kind]) return tcache[kind]; c
   else if (kind === 'slate') { for (let r = 0; r < 12; r++) for (let k = 0; k < 8; k++) { const sh = 170 + rnd() * 70 | 0; g.fillStyle = `rgb(${sh},${sh},${sh})`; g.fillRect(k * 32 + (r % 2) * 16, r * 21, 30, 19); } }
   else { for (let i = 0; i < 1200; i++) { g.globalAlpha = 0.12; g.fillStyle = rnd() < 0.5 ? '#888' : '#fff'; g.fillRect(rnd() * size, rnd() * size, 2 + rnd() * 4, 2 + rnd() * 4); } }
   g.globalAlpha = 1; const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.NoColorSpace; t.anisotropy = 4; return (tcache[kind] = t); }
-const ROLE_TEX = [[/^wood/, 'wood', 0.9], [/^brick/, 'brick', 1.4], [/^rope/, 'rope', 0.25], [/^roof/, 'slate', 2.0], [/^hull/, 'wood', 1.2], [/^(plaster|stone|canvas|iron)/, 'noise', 1.0]];
+const ROLE_TEX = [[/^wood/, 'wood', 0.9], [/^brick/, 'brick', 1.4], [/^rope/, 'rope', 0.25], [/^roof/, 'slate', 2.0], [/^hull/, 'wood', 1.2], [/^(plaster|stone|canvas|iron|stucco|concrete|asphalt|leaf|grass|cloud)/, 'noise', 1.0], [/^brick/, 'brick', 1.4], [/^bark/, 'wood', 0.5]];
 // box-projected UVs (the GLB has none): each vertex projects along its dominant normal axis, in metres / scale
 // box-project UVs per TRIANGLE (axis from the face normal): per-vertex axis picks gave sliver/zero-area UV tris whose bump derivatives went NaN and blacked out the bloom pass
 function boxUV(geo, scale) { if (geo.attributes.uv) return geo; const g = geo.index ? geo.toNonIndexed() : geo, p = g.attributes.position, uv = new Float32Array(p.count * 2);

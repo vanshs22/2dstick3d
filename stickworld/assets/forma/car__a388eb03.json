@@ -1,0 +1,196 @@
+{
+ "name": "car",
+ "key": "car|[[\"color\",\"white\"],[\"kind\",\"sedan\"],[\"seed\",69]]|dayClean",
+ "params": {
+  "kind": "sedan",
+  "color": "white",
+  "seed": 69
+ },
+ "style": "dayClean",
+ "hash": "a388eb03",
+ "files": {
+  "0": "car__a388eb03_lod0.glb",
+  "1": "car__a388eb03_lod1.glb",
+  "2": "car__a388eb03_lod2.glb"
+ },
+ "lods": {
+  "0": {
+   "file": "car__a388eb03_lod0.glb",
+   "parts": 13,
+   "verts": 368,
+   "faces": 236,
+   "bytes": 18196,
+   "genMs": 212.4,
+   "bboxForma": {
+    "min": [
+     -1.04,
+     -2.23,
+     0
+    ],
+    "max": [
+     1.04,
+     2.23,
+     1.55
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -1.04,
+     0,
+     -2.23
+    ],
+    "max": [
+     1.04,
+     1.55,
+     2.23
+    ]
+   }
+  },
+  "1": {
+   "file": "car__a388eb03_lod1.glb",
+   "parts": 13,
+   "verts": 240,
+   "faces": 172,
+   "bytes": 16656,
+   "genMs": 207.3,
+   "bboxForma": {
+    "min": [
+     -1.04,
+     -2.23,
+     0
+    ],
+    "max": [
+     1.04,
+     2.23,
+     1.55
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -1.04,
+     0,
+     -2.23
+    ],
+    "max": [
+     1.04,
+     1.55,
+     2.23
+    ]
+   }
+  },
+  "2": {
+   "file": "car__a388eb03_lod2.glb",
+   "parts": 9,
+   "verts": 176,
+   "faces": 132,
+   "bytes": 14452,
+   "genMs": 213.6,
+   "bboxForma": {
+    "min": [
+     -1.01,
+     -2.23,
+     0
+    ],
+    "max": [
+     1.01,
+     2.23,
+     1.55
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -1.01,
+     0,
+     -2.23
+    ],
+    "max": [
+     1.01,
+     1.55,
+     2.23
+    ]
+   }
+  }
+ },
+ "formaVersion": "forma 0.4.5",
+ "dims": {
+  "w": 2.08,
+  "l": 4.46,
+  "h": 1.55
+ },
+ "bboxScene": {
+  "min": [
+   -1.04,
+   0,
+   -2.23
+  ],
+  "max": [
+   1.04,
+   1.55,
+   2.23
+  ]
+ },
+ "bboxForma": {
+  "min": [
+   -1.04,
+   -2.23,
+   0
+  ],
+  "max": [
+   1.04,
+   2.23,
+   1.55
+  ]
+ },
+ "pivot": "plan centre (x=0,y=0), z=0 at ground contact",
+ "groundContact": {
+  "y": 0,
+  "kind": "base"
+ },
+ "topY": 1.524,
+ "collision": [
+  {
+   "box": [
+    [
+     -0.9,
+     -2.15,
+     0
+    ],
+    [
+     0.9,
+     2.15,
+     1.524
+    ]
+   ],
+   "kind": "solid"
+  }
+ ],
+ "collisionScene": [
+  {
+   "box": [
+    [
+     -0.9,
+     0,
+     -2.15
+    ],
+    [
+     0.9,
+     1.524,
+     2.15
+    ]
+   ],
+   "kind": "solid"
+  }
+ ],
+ "materials": [
+  "paint_white",
+  "glass_dark",
+  "tyre",
+  "chrome",
+  "glass_lit"
+ ],
+ "lights": [],
+ "tags": [
+  "vehicle",
+  "street"
+ ]
+}

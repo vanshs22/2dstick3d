@@ -38,6 +38,8 @@ export const ARCHETYPES = {
       { forma: 'boat', fp: {}, at: [4.3, 6.2], rot: 0.5 }, { forma: 'post', fp: { kind: 'piling', h: 1.1, below: 0.3 }, at: [-4.0, 7.4] }, { forma: 'post', fp: { kind: 'piling', h: 0.8, below: 0.3 }, at: [-4.7, 7.9] },
       { forma: 'barrel', fp: {}, at: [-4.6, 3.6], rot: 0.3 }, { forma: 'crate', fp: { w: 0.7, d: 0.55, h: 0.55 }, at: [-5.2, 4.3], rot: 0.5 }, { forma: 'rope', fp: { kind: 'coil', coils: 4 }, at: [3.0, 4.3] },   // a tall ship far out at sea, true size
     ] },
+  // plain town ground: everything standing on it (street, buildings, trees, cars, clouds) comes from Forma (scenes/forma_town.js)
+  townStreet: { kind: 'exterior', ground: { kind: 'plaster', base: '#8a8880' }, flat: [0, 6, 160], items: [] },
   // Boston wharf in winter: snow-covered quay, a pier into dark water, a tall ship alongside, stacked ice, barrels and crates, brick warehouses behind.
   wharf: { kind: 'exterior', noShore: true, ground: { kind: 'plaster', base: '#8296b4' }, sea: { z: 6, color: '#2a4a62' }, flat: [0, 3, 30],
     items: [

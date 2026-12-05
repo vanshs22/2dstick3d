@@ -37,18 +37,23 @@ function softTex(inner, outer) { const c = document.createElement('canvas'); c.w
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
 const shadowTex = softTex('rgba(10,5,15,.55)', 'rgba(10,5,15,0)');
 const dustTex = softTex('rgba(150,120,90,.75)', 'rgba(150,120,90,0)');
+const dummyN = (() => { const c = document.createElement('canvas'); c.width = c.height = 2; const g = c.getContext('2d'); g.fillStyle = '#8080ff'; g.fillRect(0, 0, 2, 2); const t = new THREE.CanvasTexture(c); return t; })();
 export function card(spec, x, z, { y = 0, scale = 1 } = {}) {
   if (Array.isArray(spec.hair)) spec = Object.assign({}, spec, { hair: HAIR[spec.hair[0]](...spec.hair.slice(1)) }); // film JSON form // film JSON form
   const cv = drawStick(spec);
   if (cv.issues.length) console.error('CARD ISSUES', spec.action, cv.issues.join(', '));
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
   const glowTex = new THREE.CanvasTexture(cv.glow); glowTex.colorSpace = THREE.SRGBColorSpace;
-  const mat = new THREE.MeshStandardMaterial({ map: tex, alphaTest: 0.5, roughness: 1, metalness: 0,
-    emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: spec.selfLight ?? 0.5, side: THREE.DoubleSide,
+  const mat = new THREE.MeshStandardMaterial({ map: tex, alphaTest: 0.5, roughness: 0.92, metalness: 0,
+    emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: spec.selfLight ?? 0.34, side: THREE.DoubleSide,
     polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -60 });   // a flat card standing against a counter/wall must not be sliced by it
   // a card can NEVER bloom: its lit colour is clamped below the bloom threshold; only the glow map (lantern glass…) adds HDR light
-  mat.onBeforeCompile = (sh) => { sh.uniforms.glowMap = { value: glowTex };
-    sh.fragmentShader = 'uniform sampler2D glowMap;\n' + sh.fragmentShader.replace('#include <dithering_fragment>',
+  // 3D form for a flat drawing: the normal bulges toward the middle of the silhouette (gradient of a blurred alpha), so key/rim/fill lights wrap the body like a rounded costume
+  mat.normalMap = dummyN; mat.normalScale.set(1, 1); const bulge = spec.bulge ?? 1.0;
+  mat.onBeforeCompile = (sh) => { sh.uniforms.glowMap = { value: glowTex }; sh.uniforms.bulge = { value: bulge };
+    sh.fragmentShader = 'uniform sampler2D glowMap; uniform float bulge;\n' + sh.fragmentShader.replace('vec3 mapN = texture2D( normalMap, vNormalMapUv ).xyz * 2.0 - 1.0;',
+      `float hx = 0., hy = 0.; for (int i = 0; i < 8; i++) { float a = float(i) * 0.785398; vec2 d = vec2(cos(a), sin(a)); float s1 = texture2D(map, vMapUv + d * 0.022).a, s2 = texture2D(map, vMapUv + d * 0.05).a; hx += d.x * (s1 + s2); hy += d.y * (s1 + s2); }
+       vec3 mapN = normalize(vec3(-hx * 0.55 * bulge, hy * 0.55 * bulge, 1.0));`).replace('#include <dithering_fragment>',
       'gl_FragColor.rgb = min(gl_FragColor.rgb, vec3(0.9)) + texture2D(glowMap, vMapUv).rgb * 1.6;\n#include <dithering_fragment>'); };
   const h = CARD_H * scale, w = h * CW / CH, m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
   const g0 = (1 - GROUND / CH) * h;                       // canvas ground line sits on y

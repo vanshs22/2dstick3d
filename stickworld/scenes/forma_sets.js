@@ -6,7 +6,7 @@ export function formaPutter(ctx, W, style = 'nightHarbour') {
   const { THREE, scene } = ctx; ctx.stats = ctx.stats || { assets: 0, missing: [] };
   return async (name, params, x, z, o = {}) => {
     const g = await formaAsset(THREE, name, params, { style, lights: o.lights, ...o.asset }); if (!g) { ctx.stats.missing.push(name); return null; }
-    placeForma(g, W, x, z, { y: o.y, yaw: o.yaw || 0, scale: o.scale || 1 }); g.traverse(m => { if (m.isMesh) m.castShadow = m.receiveShadow = true; }); scene.add(g); ctx.stats.assets++; return g;
+    placeForma(g, W, x, z, { y: o.y, yaw: o.yaw || 0, scale: o.scale || 1 }); g.traverse(m => { if (m.isMesh) { m.castShadow = o.asset?.cast !== false; m.receiveShadow = true; } }); scene.add(g); ctx.stats.assets++; return g;
   };
 }
 export async function harbourDressing(ctx, W, { ship = false, crates = true } = {}) {

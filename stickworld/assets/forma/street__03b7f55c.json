@@ -1,0 +1,256 @@
+{
+ "name": "street",
+ "key": "street|[[\"len\",90],[\"road\",6],[\"seed\",1],[\"walk\",6]]|dayClean",
+ "params": {
+  "len": 90,
+  "road": 6,
+  "walk": 6,
+  "seed": 1
+ },
+ "style": "dayClean",
+ "hash": "03b7f55c",
+ "files": {
+  "0": "street__03b7f55c_lod0.glb",
+  "1": "street__03b7f55c_lod1.glb",
+  "2": "street__03b7f55c_lod2.glb"
+ },
+ "lods": {
+  "0": {
+   "file": "street__03b7f55c_lod0.glb",
+   "parts": 7,
+   "verts": 640,
+   "faces": 488,
+   "bytes": 56480,
+   "genMs": 230.6,
+   "bboxForma": {
+    "min": [
+     -45,
+     -9,
+     -0.04
+    ],
+    "max": [
+     45,
+     9,
+     0.17
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -45,
+     -0.04,
+     -9
+    ],
+    "max": [
+     45,
+     0.17,
+     9
+    ]
+   }
+  },
+  "1": {
+   "file": "street__03b7f55c_lod1.glb",
+   "parts": 7,
+   "verts": 640,
+   "faces": 488,
+   "bytes": 56480,
+   "genMs": 225.6,
+   "bboxForma": {
+    "min": [
+     -45,
+     -9,
+     -0.04
+    ],
+    "max": [
+     45,
+     9,
+     0.17
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -45,
+     -0.04,
+     -9
+    ],
+    "max": [
+     45,
+     0.17,
+     9
+    ]
+   }
+  },
+  "2": {
+   "file": "street__03b7f55c_lod2.glb",
+   "parts": 6,
+   "verts": 288,
+   "faces": 224,
+   "bytes": 27332,
+   "genMs": 208.1,
+   "bboxForma": {
+    "min": [
+     -45,
+     -9,
+     -0.04
+    ],
+    "max": [
+     45,
+     9,
+     0.17
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -45,
+     -0.04,
+     -9
+    ],
+    "max": [
+     45,
+     0.17,
+     9
+    ]
+   }
+  }
+ },
+ "formaVersion": "forma 0.4.5",
+ "dims": {
+  "w": 90,
+  "l": 18,
+  "h": 0.21
+ },
+ "bboxScene": {
+  "min": [
+   -45,
+   -0.04,
+   -9
+  ],
+  "max": [
+   45,
+   0.17,
+   9
+  ]
+ },
+ "bboxForma": {
+  "min": [
+   -45,
+   -9,
+   -0.04
+  ],
+  "max": [
+   45,
+   9,
+   0.17
+  ]
+ },
+ "pivot": "plan centre (x=0,y=0), z=0 at ground contact",
+ "groundContact": {
+  "y": -0.04,
+  "kind": "base"
+ },
+ "topY": 0.15,
+ "collision": [
+  {
+   "box": [
+    [
+     -45,
+     -9,
+     0
+    ],
+    [
+     45,
+     -3,
+     0.15
+    ]
+   ],
+   "kind": "walkable"
+  },
+  {
+   "box": [
+    [
+     -45,
+     -3,
+     -0.04
+    ],
+    [
+     45,
+     3,
+     0.02
+    ]
+   ],
+   "kind": "walkable"
+  },
+  {
+   "box": [
+    [
+     -45,
+     3,
+     0
+    ],
+    [
+     45,
+     9,
+     0.15
+    ]
+   ],
+   "kind": "walkable"
+  }
+ ],
+ "collisionScene": [
+  {
+   "box": [
+    [
+     -45,
+     0,
+     -9
+    ],
+    [
+     45,
+     0.15,
+     -3
+    ]
+   ],
+   "kind": "walkable"
+  },
+  {
+   "box": [
+    [
+     -45,
+     -0.04,
+     -3
+    ],
+    [
+     45,
+     0.02,
+     3
+    ]
+   ],
+   "kind": "walkable"
+  },
+  {
+   "box": [
+    [
+     -45,
+     0,
+     3
+    ],
+    [
+     45,
+     0.15,
+     9
+    ]
+   ],
+   "kind": "walkable"
+  }
+ ],
+ "materials": [
+  "asphalt",
+  "concrete",
+  "stone",
+  "line_paint"
+ ],
+ "lights": [],
+ "tags": [
+  "street",
+  "ground"
+ ]
+}
