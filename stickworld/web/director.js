@@ -40,7 +40,7 @@ export const SIZES = {
   establish: { size: 'wide', headFrac: 0.12, pitch: 10, move: 'pullReveal', len: [1.2, 1.8] },
   insert: { size: 'macro', headFrac: 0.3, pitch: 0, move: 'pushTo', len: [0.7, 1.1] },
   action: { size: 'medium', headFrac: 0.17, pitch: 3, move: 'pushTo', len: [1.0, 1.6] },
-  reaction: { size: 'close', headFrac: 0.3, pitch: 0, move: 'pushTo', len: [0.8, 1.4] },
+  reaction: { size: 'close', headFrac: 0.25, pitch: 0, move: 'pushTo', len: [0.8, 1.4] },
   twoShot: { size: 'medium', headFrac: 0.16, pitch: 4, move: 'travel', len: [1.0, 1.6] },
   reveal: { size: 'wide', headFrac: 0.14, pitch: 8, move: 'pullReveal', len: [1.2, 2.0] },
 };
@@ -84,6 +84,7 @@ export function resolveShots(plan, world, { fov = 46 } = {}) {
   // fallback chain: a shot that cannot be framed near its planned size (blocked, too far) becomes a different shot type instead of a distant, weak frame
   const CHAIN = { reaction: ['reaction', 'action', 'insert'], action: ['action', 'insert'], twoShot: ['twoShot', 'action'] };
   const solveOne = (s) => {
+    if (world.at) world.at((s.t0 + s.t1) / 2);   // time-aware world: solve against where everyone WILL be during this shot
     const G = SIZES[s.kind], obj = s.object ? world.centre(s.object) : null, subj = s.subject ? world.head(s.subject) : obj;
     let primary = s.kind === 'insert' ? obj : subj, headM = s.kind === 'insert' || !s.subject ? world.size(s.object) : 0.36, hf0 = G.headFrac;
     const req = [primary]; if (s.kind === 'reaction' && obj) req.push(obj);
@@ -102,7 +103,7 @@ export function resolveShots(plan, world, { fov = 46 } = {}) {
   };
   let prevEnd = null, pendingT0 = null; const out = [];
   for (const s of plan) {
-    let R = null; for (const kind of (CHAIN[s.kind] || [s.kind])) { const probe = Object.assign({}, s, { kind }); R = solveOne(probe); if (R.bestScore >= 1.3 || kind === (CHAIN[s.kind] || [s.kind]).slice(-1)[0]) { s.kind = kind; s.bearing = probe.bearing; break; } }
+    let R = null; for (const kind of (CHAIN[s.kind] || [s.kind]).filter(k => k !== 'insert' || s.object)) { const probe = Object.assign({}, s, { kind }); R = solveOne(probe); if (R.bestScore >= 1.3 || kind === (CHAIN[s.kind] || [s.kind]).filter(k => k !== 'insert' || s.object).slice(-1)[0]) { s.kind = kind; s.bearing = probe.bearing; break; } }
     if (R.bestScore < -1e8) { if (out.length) out[out.length - 1].t1 = s.t1; else pendingT0 = s.t0; out.dropped = (out.dropped || []).concat(s.id); continue; }   // nothing frames it: drop the shot, the previous one holds (a weak frame is worse than no frame)
     const { G, end } = R;
     // start framing = the same composition pulled back along the lens axis (push) / the end of a pull: a plain geometric move, never re-solved (re-solving ran away to 80 m)
