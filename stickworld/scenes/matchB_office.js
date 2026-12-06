@@ -24,5 +24,6 @@ export const S = match({ setup, look: { ink: 1.0, sat: 1.2 }, shots: [
   { cap: 'B2 Open-plan wide, blue carpet, white desks with red fronts, wide lens down the aisle (ref "your coworkers").', w: 'your coworkers', pos: [5.4, 1.4, 8], look: [0.5, 0.9, 0.5], fov: 68, a: { a: [-1.2, 0.0, 0.3, 'stand', 'neutral'], b: [1.2, -0.2, -0.2, 'stand', 'happy'], c: [3.6, 2.8, 0.6, 'stand', 'neutral'], boss: [-3.5, 4.2, 0.4, 'stand', 'neutral'] } },
   { cap: 'B3 Two coworkers close, grinning (ref "Then").', w: 'Then', pos: [0.2, 1.1, 3.3], look: [0.2, 1.05, 1.9], fov: 46, a: { a: [-0.5, 1.95, 0.1, 'stand', 'happy'], b: [0.55, 1.95, -0.1, 'stand', 'happy'] } },
   { cap: 'B4 Boss in dark suit and red tie under a warm lamp (ref "someone").', w: 'someone', pos: [4.6, 1.3, 8.8], look: [4.6, 1.3, 5.6], fov: 44, a: { boss: [4.6, 5.6, 0.0, 'stand', 'happy'] } },
+  { cap: 'B5 Wide: two coworkers by the divider (ref t=5).', w: 'walks', pos: [-3.5, 1.5, 6.0], look: [-1.2, 1.1, 0.6], fov: 60, a: { a: [-1.2, 0.1, 0.4, 'stand', 'happy'], b: [0.0, 0.0, -0.3, 'stand', 'neutral'] } },
 ] });
 export const PANELS = S.PANELS, build = S.build, frame = S.frame;
