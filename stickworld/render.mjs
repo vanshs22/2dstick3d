@@ -26,12 +26,17 @@ fs.mkdirSync(path.join(root, outDir), { recursive: true });
 const frames = framesArg.split(',').flatMap(x => { const m = x.match(/^(\d+)-(\d+)(?::(\d+))?$/); if (!m) return [+x]; const o = []; for (let i = +m[1]; i <= +m[2]; i += +(m[3] || 1)) o.push(i); return o; });   // 0,30 or 0-299 or 0-299:10
 const skip = process.env.RESUME ? (f) => fs.existsSync(path.join(root, outDir, `${scene}_${String(f).padStart(4, '0')}.png`)) : () => false;
 for (const f of frames.filter(f => !skip(f))) {
-  const t = Date.now(); await pg.evaluate(f => window.renderFrame(f), f);
+  const t = Date.now(); await pg.evaluate(([f, nc]) => { window.ctx.hideChars = !!nc; return window.renderFrame(f); }, [f, process.env.NOCHARS]);
+  if (process.env.MASK) await pg.evaluate(() => { const c = window.ctx, T = c.THREE, ch = Object.values(c.c3 || {}).map(x => x.root).concat([c.lunch]).filter(Boolean), keep = [], white = new T.MeshBasicMaterial({ color: 0xffffff }); ch.forEach(r => r.traverse(m => { if (m.isMesh) { keep.push([m, m.material]); m.material = white; } })); const bg = c.scene.background, fog = c.scene.fog; c.scene.overrideMaterial = null; c.scene.background = new T.Color(0); c.scene.fog = null; const all = []; c.scene.traverse(m => { if (m.isMesh && !keep.find(k => k[0] === m)) { all.push([m, m.material]); m.material = new T.MeshBasicMaterial({ color: 0 }); } }); c.renderer.setRenderTarget(null); c.renderer.toneMapping = T.NoToneMapping; c.renderer.render(c.scene, c.camera); });
   if (process.env.QC) { const q = await pg.evaluate(() => window.qcOverlay()); if (q.issues.length) console.log('QC', f, q.issues.join(' | ')); }
   if (process.env.DBG) console.log('DBG', JSON.stringify(await pg.evaluate(process.env.DBG)));
   if (process.env.QCX) { console.log('QCX ' + JSON.stringify(await pg.evaluate(() => window.qcx()))); continue; }
   if (process.env.ANIM) { console.log('ANIM ' + JSON.stringify({ f, s: await pg.evaluate(() => window.animState()) })); continue; }
-  const out = path.join(root, outDir, `${scene}_${String(f).padStart(4, '0')}.png`);
+  if (process.env.EXPORT) { const b64 = await pg.evaluate(async () => { const { GLTFExporter } = await import('three/addons/exporters/GLTFExporter.js'); const c = window.ctx, hide = []; const objs = [...Object.values(c.c3 || {}).map(x => x.root), ...Object.values(c.cast || {}), c.lunch].filter(Boolean); objs.forEach(o => { hide.push([o, o.visible]); o.visible = false; });
+      c.scene.traverse(o => { if (o.isLight || (o.isMesh && o.material && o.material.isShaderMaterial)) {   /* lights + the sky dome (it would enclose the scene and block sun/env) */ hide.push([o, o.visible]); o.visible = false; } }); const bg = c.scene.background, env = c.scene.environment; c.scene.background = null; c.scene.environment = null;
+      const buf = await new GLTFExporter().parseAsync(c.scene, { binary: true, onlyVisible: true, maxTextureSize: 2048 }); hide.forEach(([o, v]) => o.visible = v); c.scene.background = bg; c.scene.environment = env; let s = ''; const u = new Uint8Array(buf); for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode.apply(null, u.subarray(i, i + 32768)); return btoa(s); });
+    fs.writeFileSync(process.env.EXPORT, Buffer.from(b64, 'base64')); console.log('exported', process.env.EXPORT, fs.statSync(process.env.EXPORT).size); continue; }
+  const out = path.join(root, outDir, `${scene}${process.env.TAG || ''}_${String(f).padStart(4, '0')}.png`);
   await pg.screenshot({ path: out, fullPage: true }); console.log(out, Date.now() - t, 'ms');
 }
 await b.close(); srv.close();

@@ -4,7 +4,7 @@ import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node
 import { findForma } from '../forma/runner.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url)), OUT = path.join(here, '../assets/char3d');
 const f = (n) => (+n).toFixed(4), v3 = (a) => `(${a.map(f).join(',')})`, col = (c) => { const h = c.replace('#', ''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16) / 255); };
-export const GEN_VERSION = 'v4';   // bump when formaScript/boneScript output changes (cache key = spec + this)
+export const GEN_VERSION = 'v7';   // bump when formaScript/boneScript output changes (cache key = spec + this)
 export const DEFAULT = { name: 'kid', h: 1.55, headR: 0.2, headSq: 1.0, headTall: 1.08, chestR: 0.15, hipR: 0.14, waist: 0.11, legR: 0.055, armR: 0.042, handR: 0.055, shoeL: 0.17, shoeH: 0.075, neck: 0.05,
   skin: '#f1cfae', shirt: '#d8452f', sleeve: null, pants: '#2a3a5a', shoes: '#2a2420', hair: { style: 'short', color: '#3a2a20' }, hat: null, coat: false, coatLen: 0.55, skirt: false };
 const ell = (rx, rz, n = 12, z0 = 0) => { const p = []; for (let i = 0; i <= n; i++) { const a = -Math.PI / 2 + Math.PI * i / n; p.push([Math.max(0.0015, rx * Math.cos(a)), z0 + rz * (1 + Math.sin(a))]); } return p; };   // lathe profile of an ellipsoid, bottom z0
@@ -28,6 +28,7 @@ export function formaScript(s) { s = { ...DEFAULT, ...s, hair: { ...DEFAULT.hair
   // hips + torso (+ optional coat skirt)
   o.push(`hips = ${prof(ell(s.hipR, 0.15 * k, 14, 0.8 * k))} | scale(1, 1.05, 1)${M('pants', pantsC)}`);
   const tz = 1.0 * k, th = 0.5 * k; o.push(`torso = ${prof([[0.001, tz], [s.hipR * 0.9, tz + 0.02], [s.waist + 0.02, tz + th * 0.3], [s.chestR * 0.95, tz + th * 0.62], [s.chestR, tz + th * 0.82], [s.chestR * 0.7, tz + th * 0.96], [0.001, tz + th]])}${M('shirt', s.shirt, 0.8)}`);
+  if (s.tie) o.push(`tie = sphere(1.0, segs=12) | scale(0.02, ${f(0.04)}, ${f(0.12 * k)}) | move(${f(s.chestR * 1.0 + 0.012)}, 0, ${f(1.2 * k)})${M('tie', s.tie, 0.6)}`);
   if (s.coat) o.push(`coat_skirt = ${prof([[0.001, (0.92 - s.coatLen) * k], [s.hipR * 1.95, (0.92 - s.coatLen) * k + 0.01], [s.hipR * 1.6, 0.8 * k], [s.waist + 0.02, 1.06 * k], [0.001, 1.06 * k]])}${M('shirt', s.shirt, 0.85)}`);
   // arms (sleeves) + hands
   for (const [sd, y] of [['L', 1], ['R', -1]]) { const sh = P(0, 0.21 * y, 1.38), el = P(0, 0.36 * y, 1.13), wr = P(0, 0.48 * y, 0.90);

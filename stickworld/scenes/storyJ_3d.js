@@ -6,14 +6,15 @@ export const LOOK = { fixed: { exposure: 0.62, sat: 1.0 } };
 export const PANELS = PG;
 const EXPR = { happy: 'happy', talk: 'happy', laugh: 'excited', shocked: 'surprise', neutral: 'neutral', worried: 'nervous', angry: 'anger', excited: 'excited' };
 export async function build(ctx) {
-  const P = await buildG(ctx); for (const c of Object.values(ctx.cast)) c.visible = false;   // cards off; kept only as a layout reference
+  const P = await buildG(ctx); window.__PASSES.inkPass.uniforms.strength.value = +(new URLSearchParams(location.search).get('ink') ?? 0.8);   // ref look: ink lines on the whole world for (const c of Object.values(ctx.cast)) c.visible = false;   // cards off; kept only as a layout reference
   const cast = await (await fetch('/assets/char3d/cast.json')).json(); ctx.c3 = {};
-  for (const [n, key] of [['milo', 'milo'], ['zara', 'zara'], ['baker', 'baker']]) { const c0 = cast[key], ch = new Char3D(await loadGlb(c0.glb), { ground: (x, z) => ctx.W.height(x, z), name: n }); await ch.addClips(c0.glb.replace('.glb', '_run.glb')); ch.initIK(c0.spec, c0.bones); ch.addFace(c0.spec); ch.spec = c0.spec; ch.bakeMotion('walk'); ch.bakeMotion('run'); ctx.scene.add(ch.root); ctx.c3[n] = ch; }
+  for (const [n, key] of [['milo', 'milo'], ['zara', 'zara'], ['baker', 'baker']]) { const c0 = cast[key], ch = new Char3D(await loadGlb(c0.glb), { ground: (x, z) => ctx.W.height(x, z), name: n }); await ch.addClips(c0.glb.replace('.glb', '_run.glb')); ch.initIK(c0.spec, c0.bones); ch.addFace(c0.spec); ch.toon(); ch.spec = c0.spec; ch.bakeMotion('walk'); ch.bakeMotion('run'); ctx.scene.add(ch.root); ctx.c3[n] = ch; }
   const lb = new ctx.THREE.Mesh(new ctx.THREE.BoxGeometry(0.26, 0.16, 0.16), new ctx.THREE.MeshStandardMaterial({ color: '#c8402a', roughness: 0.5 })); lb.castShadow = true; ctx.scene.add(lb); ctx.lunch = lb; return P;
 }
 export function frame(ctx, f) {
   const k = Math.min(PANELS.length - 1, Math.floor(f / 10)), P = PANELS[k], c = P.cam, t = f / 30, sub = f % 10;
   ctx.lunch.visible = false;
+  if (ctx.hideChars) { for (const ch of Object.values(ctx.c3)) ch.root.visible = false; ctx.W.snap(); ctx.applyCam(ctx.camera, { pos: c.pos, look: c.look, fov: c.fov, roll: 0 }); ctx.dof.focus.value = 5; return; }
   for (const [n, ch] of Object.entries(ctx.c3)) { const a = P.a[n]; ch.root.visible = !!a; if (!a) continue;
     const [x, z, yaw, act, emo] = a, heading = Math.PI / 2 - yaw; ch.place(x, z, heading);
     const run = k === 4 && n !== 'baker'; let action = act; if (act === 'walk') action = run ? 'run' : 'walk'; else if (act === 'stand') action = 'idle';

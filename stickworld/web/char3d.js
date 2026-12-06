@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { IK } from './pose.js';
 import { pose } from './actions.js';
+import { toon } from './toon.js';
 import { Face } from './face.js';
 import { clone as skClone } from 'three/addons/utils/SkeletonUtils.js';
 const cache = {};
@@ -19,6 +20,7 @@ export class Char3D {
   async addClips(url) { const g = await loadGlb(url); for (const c of g.animations) this.clips[c.name] = c; }
   initIK(spec, bones) { this.spec = spec; this.ik = new IK(this, bones); return this.ik; }
   doPose(name, p) { this.lastPose = pose(this, this.ik, name, p); return this.lastPose; }
+  toon(o) { toon(this, o); }
   addFace(spec) { this.face = new Face(this.model, spec); return this.face; }
   expression(name, amt = 1) { this.face && this.face.setTarget(name, amt); }
   place(x, z, heading = this.heading) { this.pos.set(x, this.ground(x, z), z); this.heading = heading; this.root.position.copy(this.pos); this.root.rotation.y = -heading; this.root.updateMatrixWorld(true); }
