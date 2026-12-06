@@ -20,5 +20,8 @@ Honest limit stated by the packs: the reference look is inked cartoon-3D with FL
 ## Story
 Hook contradiction within 1.7-5 s; arc: looks stupid, laughed at, worse, was right, karma. Small exact numbers, threes. 145-250 words at 3.3-3.8 words/s; end 0.1-0.5 s after the last word. Captions 1-3 words. Audio: -14 LUFS, TP -1.5, voice leads, sparse real SFX 10-16 dB under voice with sidechain duck. If you cannot hear it, say so.
 
+## Cartoon world (verified)
+`web/toonworld.js` `toonWorld(ctx,{sat,ink})` after build: every mesh -> average texture colour, saturation boost, 3-step toon ramp, constant-width back-face ink hull. Turns Forma street/kitchen/beach into the flat saturated reference look. Characters stay inked 2D cards (`web/char.js`); 3D rigged characters (BoneDry) are dropped for the reference look. Demo: `scenes/storyK_{street,kitchen,beach}.js` (shared `storyK_lib.js`), sheet `stickworld/proof/master/storyK_sheet.jpg`.
+
 ## Status
 Characters, ink pass, camera director: implemented. Jolteon: static plates only, 16 s import, `pt` engine broken. Palette/FOV/DoF/shaft tuning against the reference: not measured yet. Audio and story planner: documented, not implemented.

@@ -5,15 +5,15 @@ const MOVE_BY_KIND = { hook: 'push', talk: 'push', react: 'push', reveal: 'pull'
 const rad = (d) => d * Math.PI / 180;
 
 // distance a camera must stand from a group so it fits in a 9:16 (or any) frame. Horizontal fov = 0.5625 x vertical for 9:16.
-export function fitDistance(points, fovV, aspect = 9 / 16, margin = 1.25) {
+export function fitDistance(points, fovV, aspect = 9 / 16, margin = 1.6) {
   const c = [0, 1, 2].map(k => points.reduce((s, p) => s + p[k], 0) / points.length);
   const w = Math.max(0.6, ...points.map(p => Math.hypot(p[0] - c[0], p[2] - c[2]))) * 2, h = Math.max(...points.map(p => p[1])) - Math.min(...points.map(p => p[1])) + 0.5;
   const dV = (h * margin / 2) / Math.tan(rad(fovV) / 2), dH = (w * margin / 2) / (Math.tan(rad(fovV) / 2) * aspect);
   return { c, d: Math.max(dV, dH, 1.5) };   // never closer than 1.5 m: thin foreground gets sliced
 }
 
-export function plan(beats, { fov = 55, aspect = 9 / 16, minTake = 3.4, maxTake = 5 } = {}) {
-  const shots = []; let prevMove = null, prevAz = 0;
+export function plan(beats, { fov = 55, aspect = 9 / 16, minTake = 3.4, maxTake = 5, az0 = 0, box = null } = {}) {
+  const shots = []; let prevMove = null, prevAz = az0;
   for (const b of beats) {
     // split long beats into takes of 3.4-5 s; alternate azimuth so no two takes repeat the same setup (cut-ability)
     const n = Math.max(1, Math.round((b.t1 - b.t0) / ((minTake + maxTake) / 2))), len = (b.t1 - b.t0) / n;
@@ -23,7 +23,8 @@ export function plan(beats, { fov = 55, aspect = 9 / 16, minTake = 3.4, maxTake 
       if (b.subjects.length === 1 && move === 'arc' && len < 3.4) move = 'push';
       const az = prevAz + (b.side ?? (i % 2 ? 0.5 : -0.35)) + 0.2 * (i + 1) * (shots.length % 2 ? 1 : -1); prevAz = az;
       const h = b.kind === 'hook' || b.kind === 'payoff' ? 1.2 : 1.55;          // low = power, eye = talk
-      const at = (r) => [c[0] + Math.sin(az) * d * r, h, c[2] + Math.cos(az) * d * r];
+      const cl = (v, lo, hi) => Math.max(lo, Math.min(hi, v));   // interiors: keep the lens inside the room
+      const at = (r) => { const q = [c[0] + Math.sin(az) * d * r, h, c[2] + Math.cos(az) * d * r]; if (box) { q[0] = cl(q[0], box[0], box[1]); q[2] = cl(q[2], box[2], box[3]); } return q; };
       const look = [c[0], c[1] - 0.05, c[2]], id = `s${shots.length + 1}`;
       const s = { id, t0, t1, fov, look, kind: b.kind, move, framing: { dist: d, centre: c } };
       if (move === 'push') Object.assign(s, { rig: 'dolly', from: at(1.28), to: at(1), move: { at: 0.2, dur: Math.min(1.3, len - 0.4) } });
