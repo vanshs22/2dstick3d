@@ -14,6 +14,8 @@ description: Make a 55-66 s vertical story short in the Rick's Clips style - 2D 
 - `references/STORY_FORMULA.md`: the script formula and how to find + fact-check a true story.
 - `references/MOTION.md`: takes, camera moves on words, character life, render, dissolves, music/SFX, QA (the film layer).
 - `references/SHOT_GRAMMAR.md`: how the camera decides.
+- `references/CAMERA_DIRECTOR.md`: `web/camdir.js` auto shot planner + framing gate.
+- `references/REF_STYLE_PACKS.md`: style/story/audio rules learned from the reference packs, Blender-to-Forma map.
 
 The other references cover measurement data, sources and the old kit notes.
 

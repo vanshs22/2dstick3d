@@ -1,0 +1,24 @@
+# Style packs learned (Stick3D pack, shorts kit, history-bean kit, Blender skill guide, freshstack, cinematic-skills)
+
+Honest limit stated by the packs: the reference look is inked cartoon-3D with FLAT stickman sprites in a 3D set, not volumetric photoreal people.
+
+## Look
+- Ink outlines everywhere; thick bottom-right, warm brown-black. Saturated cohesive palette per scene (orange/violet sunsets). Wide lens (fov 55-65), DoF, light shafts, only true lights bloom.
+- Stickman: egg head about 1/3 of height, dot eyes, wedge brows, arc/teeth-grid mouth, thin black tapered limbs, wedge brown shoes, small torso with real shaded clothes. 3 asymmetric cues max. New cast per video.
+- Premium-light method: measure 20 reference vs 20 our frames (brightness, shadow area, saturation, contrast, line thickness) with `tools/compare_ref.py`; fix the biggest gap first. Shadows across the whole frame; face ball-shading follows the sun.
+
+## Blender kit -> our stack
+| Blender step | Ours |
+|---|---|
+| modelling props/sets | Forma generators (`stickworld/forma`), external process only (GPL) |
+| armature, weights, walk cycle | BoneDry (`char3d/gen.mjs`), own FK/IK in `web/pose.js` |
+| shader / toon ramp / freestyle outline | `web/toon.js` (4-step ramp + inverted hull), screen-space ink pass in `main.js` |
+| HDRI + sun, area lights | `web/lightrig.js`, Jolteon plate as optional lighting/shadow layer |
+| camera rigs, DoF | `web/cinema.js`, `web/camdir.js`, DoF pass |
+| render/encode | `render.mjs` (Playwright) + ffmpeg |
+
+## Story
+Hook contradiction within 1.7-5 s; arc: looks stupid, laughed at, worse, was right, karma. Small exact numbers, threes. 145-250 words at 3.3-3.8 words/s; end 0.1-0.5 s after the last word. Captions 1-3 words. Audio: -14 LUFS, TP -1.5, voice leads, sparse real SFX 10-16 dB under voice with sidechain duck. If you cannot hear it, say so.
+
+## Status
+Characters, ink pass, camera director: implemented. Jolteon: static plates only, 16 s import, `pt` engine broken. Palette/FOV/DoF/shaft tuning against the reference: not measured yet. Audio and story planner: documented, not implemented.
