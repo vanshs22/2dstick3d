@@ -25,3 +25,6 @@ Hook contradiction within 1.7-5 s; arc: looks stupid, laughed at, worse, was rig
 
 ## Status
 Characters, ink pass, camera director: implemented. Jolteon: static plates only, 16 s import, `pt` engine broken. Palette/FOV/DoF/shaft tuning against the reference: not measured yet. Audio and story planner: documented, not implemented.
+
+## Match rows (recreate a pack's shots, compare)
+`scenes/match_lib.js` + `matchA_heist` (Stick3D heist), `matchB_office` (competitor reference), `matchC_norunning` (gigabyte-blender), `matchD_ice` (history-bean). Sheet: `python3 stickworld/tools/match_sheet.py out.jpg` -> `stickworld/proof/master/match_sheet.jpg`. Only A and B ship rendered video; C and D ship shot specs only, so no frame comparison is possible. Best match: B (office).
