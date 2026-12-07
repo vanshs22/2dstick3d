@@ -48,7 +48,8 @@ These checks run automatically: `check_direction.ts` is the DIRECT gate, and the
 - **Not every shot moves:** s5 is the held beat, the quiet moment before the reveal. s2 and s6 only creep, so the action carries them.
 - **Geography first:** s1 shows the fire, the stump and the crate before anything happens.
 - **Screen direction:** Mira moves right to left. Her brother comes from the left toward her. Gazes follow the source.
-- **Scale reference:** a person beside the tent and trees in s1, s7 and s10.
+- **Scale reference:** a person beside the stumps and trees in s1, s7 and s10.
+- **Blending:** the cast stands in a grass carpet with tufts at their feet, casts real shadows (proxy bodies), and takes the lantern's light once it is lit. A three-row forest wall closes the horizon.
 - **Every shot changes something:** each shot moves the story on (walk, sit, wind, notice, beat, grab, reveal, arrival, line, ending).
 - **Rhythm:**
   - The shots run 3.9, 3.0, 2.7, 2.2, 2.8 and 2.35 s, getting shorter into the reveal.
@@ -65,5 +66,5 @@ These are checked by the SEAT, CONTACT and LOGIC gates.
   - The hand is within 4 cm of the handle on the grab frame (f486).
   - After that, the lantern is placed at the hand every frame, using the same `charPts` call, so it cannot drift.
 - **Collisions:**
-  - Nobody walks through the fire, the crate, a stump, the tent or a tree.
+  - Nobody walks through the fire, the crate, a stump or a tree.
   - The collision boxes come from the same placement table the set renders from.

@@ -20,7 +20,7 @@ export const ITEMS: Record<string, Item> = {
 export const LANTERN_H = 0.22;
 export const LANTERN_REST: V3 = [X - 1.42, 0.42, 8.6];
 export const TENT: V3 = [X - 4.6, 0, 6.0];
-export const TREES: [number, number, number, number][] = [[-12, 3, 0, 8], [-8, 1, 1, 10], [-3.5, 1.5, 0, 8.5], [1, 0, 1, 11], [6, 2, 0, 8], [10, 1, 1, 10], [14, 3, 0, 8.5], [-15, 5, 1, 9.5], [17, 4, 0, 9], [-7.5, 5.2, 2, 4.2], [3.6, 5.4, 2, 3.6]];
+export const TREES: [number, number, number, number][] = [[-12, 3, 0, 8], [-8, 1, 1, 10], [-3.5, 1.5, 0, 8.5], [1, 0, 1, 11], [6, 2, 0, 8], [10, 1, 1, 10], [14, 3, 0, 8.5], [-15, 5, 1, 9.5], [17, 4, 0, 9], [-7.5, 5.2, 2, 4.2], [5.2, 5.0, 2, 3.6]];
 /** SIT ON THE FRONT EDGE: a character is a flat card at its hip point. Seated at the seat CENTRE, the front half of the seat mesh
  *  is nearer the camera than the card and hides the legs (reads as a torso growing out of the stump). Hips go on the edge that
  *  faces the camera (people sit forward on a stump anyway); the legs then hang in front of the seat, feet on the floor. */

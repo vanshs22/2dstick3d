@@ -391,13 +391,39 @@ const isFace = (k: string) => /^(head|eyes|brows|mouth|acc)/.test(k);
 const tintOf = (m: THREE.MeshBasicMaterial, k: string) => { const far = k.endsWith('#far'); if (isFace(k)) m.color.copy(WHITE).lerp(TINT, FACE_LIT).multiplyScalar(far ? 0.93 : 1); else m.color.copy(TINT).multiplyScalar(far ? FAR : 1); };
 /** global light tint of all characters (mood: warm store -> blue night) */
 export function setCharTint(c: THREE.Color) { TINT.copy(c); mats.forEach((m, k) => tintOf(m, k)); }
-function mat(p: PartTex, far = false) {
-  const k = p.key + (far ? '#far' : ''); let m = mats.get(k);
-  if (!m) { m = new THREE.MeshBasicMaterial({map: p.tex, alphaTest: 0.5, alphaToCoverage: true, side: THREE.DoubleSide, toneMapped: !isFace(k)}); tintOf(m, k); mats.set(k, m); }   // FACES: toneMapped off -> no tone-map grey on white faces
+function mat(p: PartTex, far = false, add?: string) {
+  const k = p.key + (far ? '#far' : '') + (add ? '+' + add : ''); let m = mats.get(k);
+  if (!m) { m = new THREE.MeshBasicMaterial({map: p.tex, alphaTest: 0.5, alphaToCoverage: true, side: THREE.DoubleSide, toneMapped: !isFace(k)}); tintOf(m, k); if (add) m.color.add(new THREE.Color(add).multiplyScalar(isFace(k) ? FACE_LIT * 2 : 1)); mats.set(k, m); }   // FACES: toneMapped off -> no tone-map grey on white faces
   return m;
 }
-const Part: React.FC<{p: PartTex; x?: number; y?: number; z?: number; sx?: number; sy?: number; far?: boolean}> = ({p, x = 0, y = 0, z = 0, sx = 1, sy = 1, far}) =>
-  <mesh geometry={unit} material={mat(p, far)} position={[(p.w / 2 - p.ax) * sx + x, (p.ay - p.h / 2) * sy + y, z]} scale={[p.w * sx, p.h * sy, 1]} layers={NOINK} />;
+/** BLEND - LOCAL LIGHT: practical lights (a lantern, a lamp, a fire) add their colour to cards near them, so a character lit by a lamp
+ *  IS lit by it (same light space as the set; a card that ignores the lamp beside it reads as pasted on). The set registers its
+ *  practicals every frame with setLocalLights([{p, c, i, r}]) before the characters render (same pattern as setWind). */
+export type LocalLight = {p: [number, number, number]; c: string; i: number; r: number};
+let LOCAL: LocalLight[] = [];
+export const setLocalLights = (l: LocalLight[]) => { LOCAL = l; };
+export function localLightAt(q: [number, number, number]): string | undefined {
+  const acc = new THREE.Color(0, 0, 0); let any = false;
+  for (const L of LOCAL) { const d = Math.hypot(L.p[0] - q[0], L.p[1] - q[1], L.p[2] - q[2]), w = L.i * Math.pow(cl(1 - d / L.r), 2); if (w > 0.01) { acc.add(new THREE.Color(L.c).multiplyScalar(w)); any = true; } }
+  if (!any) return undefined;
+  const qz = (v: number) => Math.round(Math.min(1, v) * 24) / 24;   // quantised: a bounded material cache
+  return '#' + new THREE.Color(qz(acc.r), qz(acc.g), qz(acc.b)).getHexString();
+}
+const AddCtx = React.createContext<string | undefined>(undefined);
+const Part: React.FC<{p: PartTex; x?: number; y?: number; z?: number; sx?: number; sy?: number; far?: boolean}> = ({p, x = 0, y = 0, z = 0, sx = 1, sy = 1, far}) => {
+  const add = React.useContext(AddCtx);
+  return <mesh geometry={unit} material={mat(p, far, add)} position={[(p.w / 2 - p.ax) * sx + x, (p.ay - p.h / 2) * sy + y, z]} scale={[p.w * sx, p.h * sy, 1]} layers={NOINK} />;
+};
+/** BLEND - CAST SHADOW: cards are flat, so an invisible 3D body (legs, torso, head at the pose's real heights) casts the character's
+ *  shadow onto grass, stumps and props, like the hidden shadow casters of HD-2D games. The blob stays as the contact shadow. */
+const proxyMat = new THREE.MeshBasicMaterial({colorWrite: false, depthWrite: false});
+const capGeo = new THREE.CapsuleGeometry(1, 1, 4, 10), ballGeo = new THREE.SphereGeometry(1, 12, 8);
+const ShadowProxy: React.FC<{p: V3; hip: number; S: number; head: number; seated: boolean}> = ({p, hip, S, head, seated}) => (
+  <group position={p}>
+    <mesh geometry={capGeo} material={proxyMat} castShadow position={[0, hip / 2, seated ? 0.12 * S : 0]} scale={[0.07 * S, Math.max(0.01, hip / 2 - 0.07 * S), 0.07 * S]} />
+    <mesh geometry={capGeo} material={proxyMat} castShadow position={[0, hip + 0.24 * S, 0]} scale={[0.13 * S, 0.14 * S, 0.1 * S]} />
+    <mesh geometry={ballGeo} material={proxyMat} castShadow position={[0, head, 0]} scale={[0.24 * S, 0.24 * S, 0.2 * S]} />
+  </group>);
 const IF: React.FC<{t: InkFill; sy?: number; far?: boolean; z?: number}> = ({t, sy = 1, far, z = 0}) => <><Part p={t.ink} sy={sy} far={far} z={z} /><Part p={t.fill} sy={sy} far={far} z={z + 0.0015} /></>;
 
 const ZT: Record<View, {lL: number; lR: number; body: number; aL: number; aR: number; head: number}> = {
@@ -464,7 +490,10 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
   const hat = hatTex(c.who, view);
   const drip = (f * 0.004) % 0.09;
   const sl = cardScreenSlide(c, cam), gp = sl === 1 ? c.p : slidePoint(new THREE.Vector3(...c.p), cam, sl).toArray() as V3;
-  return (
+  const sy0 = S * p.sq, hipW = hipY * sy0, headW = (hipY + SK.NECK * p.tsy + SK.HC * hk) * sy0;
+  const add = localLightAt([c.p[0], c.p[1] + headW * 0.6, c.p[2]]);
+  return (<AddCtx.Provider value={add}>
+    {!c.bg && <ShadowProxy p={c.p} hip={hipW} S={S} head={headW} seated={!!c.sit} />}
     <group position={gp} rotation={[0, yaw, 0]} scale={sl}>
       <mesh geometry={blobGeo} material={blobMat} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.006, 0]} scale={[0.27 * S, 0.15 * S, 1]} />
       <group scale={[dir * S / Math.sqrt(p.sq), S * p.sq, S]}>
@@ -493,5 +522,5 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
         </group>
       </group>
     </group>
-  );
+  </AddCtx.Provider>);
 };

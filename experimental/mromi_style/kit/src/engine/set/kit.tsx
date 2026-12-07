@@ -4,6 +4,7 @@
 import React, {useMemo} from 'react';
 import {staticFile, delayRender, continueRender} from 'remotion';
 import * as THREE from 'three';
+import {NOINK} from '../look/ink';
 export type V3 = [number, number, number];
 export const S = 0.6;   // Forma assumes a 1.75 m person; the rig is about 1.0 m, so every prop is scaled by this
 export type FM = {p: number[]; n: number[]; i: number[]; c: string; em: string | null};
@@ -51,12 +52,18 @@ const _S = 0.6;   // Forma assumes a 1.75 m person; the rig is about 1.0 m, so e
 export const Cy = ({p, r, h, c, r2, rx = 0, rz = 0, e = 0}: {p: V3; r: number; h: number; c: string; r2?: number; rx?: number; rz?: number; e?: number}) => <mesh position={p} rotation={[rx, 0, rz]} castShadow receiveShadow><cylinderGeometry args={[r2 ?? r, r, h, 16]} /><meshStandardMaterial color={c} roughness={0.55} emissive={c} emissiveIntensity={e} /></mesh>;
 export const Ball = ({p, r, c, sq = 1}: {p: V3; r: number; c: string; sq?: number}) => <mesh position={p} scale={[1, sq, 1]} castShadow receiveShadow><sphereGeometry args={[r, 20, 14]} /><meshStandardMaterial color={c} roughness={0.5} /></mesh>;
 export const Bush = ({p, r = 0.4, c = '#3f7f3a'}: {p: V3; r?: number; c?: string}) => <group position={p}>{[[0, 0, 0, 1], [0.55, -0.1, 0.1, 0.7], [-0.5, -0.1, 0.15, 0.75], [0.1, 0.35, -0.1, 0.65]].map(([a, b, d, k], i) => <Ball key={i} p={[(a as number) * r, (b as number) * r + r * 0.7, (d as number) * r]} r={r * (k as number)} c={c} />)}</group>;
-export const Scatter = ({p, w, d, n, size, cols, kind = 'pebble', seed = 1}: {p: V3; w: number; d: number; n: number; size: number; cols: string[]; kind?: 'pebble' | 'blade'; seed?: number}) => {
+/** kind 'grass': a ground CARPET of real-size blades, size = blade height in m (0.08-0.16). Use it on every grass ground: a bare
+ *  textured plane under flat cards is what makes them look pasted on. 'blade' is the old micro-blade (1-2 cm, near invisible). */
+const grassGeo = new THREE.ConeGeometry(0.5, 1, 3); grassGeo.translate(0, 0.5, 0);
+export const Scatter = ({p, w, d, n, size, cols, kind = 'pebble', seed = 1}: {p: V3; w: number; d: number; n: number; size: number; cols: string[]; kind?: 'pebble' | 'blade' | 'grass'; seed?: number}) => {
   const ref = React.useRef<THREE.InstancedMesh>(null);
   useMemo(() => { /* positions set in layout effect below */ }, []);
   React.useLayoutEffect(() => { const m = ref.current!; let q = seed * 9301 + 49297; const r = () => { q = (q * 16807) % 2147483647; return q / 2147483647; }; const o = new THREE.Object3D(), c = new THREE.Color();
+    if (kind === 'grass') { m.layers.set(NOINK); /* inked blades read as black hairs */ for (let i = 0; i < n; i++) { const h = size * (0.45 + r() * 0.9); o.position.set((r() - 0.5) * w, 0, (r() - 0.5) * d); o.rotation.set((r() - 0.5) * 0.7, r() * 6.28, (r() - 0.5) * 0.7); o.scale.set(0.012 + r() * 0.008, h, 0.012); o.updateMatrix(); m.setMatrixAt(i, o.matrix); c.set(cols[Math.floor(r() * cols.length)]).offsetHSL(0, 0, (r() - 0.5) * 0.1); m.setColorAt(i, c); }
+      m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; return; }
     for (let i = 0; i < n; i++) { const sz = size * (0.5 + r()); o.position.set((r() - 0.5) * w, kind === 'blade' ? sz * 0.5 : sz * 0.35, (r() - 0.5) * d); o.rotation.set(kind === 'blade' ? (r() - 0.5) * 0.5 : r() * 3, r() * 6.28, kind === 'blade' ? (r() - 0.5) * 0.5 : r() * 3); o.scale.set(sz, kind === 'blade' ? sz * 14 : sz * (0.5 + r() * 0.5), sz); o.updateMatrix(); m.setMatrixAt(i, o.matrix); c.set(cols[Math.floor(r() * cols.length)]).offsetHSL(0, 0, (r() - 0.5) * 0.08); m.setColorAt(i, c); }
     m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; }, []);
+  if (kind === 'grass') return <instancedMesh ref={ref} args={[grassGeo, undefined, n]} position={p} receiveShadow><meshStandardMaterial roughness={0.9} /></instancedMesh>;
   return <instancedMesh ref={ref} args={[undefined, undefined, n]} position={p} castShadow receiveShadow>{kind === 'blade' ? <coneGeometry args={[0.016, 0.05, 4]} /> : <icosahedronGeometry args={[1, 0]} />}<meshStandardMaterial roughness={0.8} /></instancedMesh>;
 };
 // animated water: two tileable procedural normal maps drifting in opposite directions, driven by the frame number (deterministic)
@@ -143,4 +150,24 @@ export const Mdl: React.FC<{src: string; p: V3; h: number; ry?: number; tint?: s
     c.traverse((m) => { const q = m as THREE.Mesh; if (q.isMesh) { q.castShadow = q.receiveShadow = true; const ms = (Array.isArray(q.material) ? q.material : [q.material]) as THREE.MeshStandardMaterial[]; const nm = ms.map((mm) => { const w = wind ? windify(mm, h, wind, leaf) as THREE.MeshStandardMaterial : mm; w.envMapIntensity = 0.9; if (tint) w.color = new THREE.Color(tint); return w; }); q.material = Array.isArray(q.material) ? nm : nm[0]; } });
     c.position.set(-(bb.min.x + bb.max.x) / 2, -bb.min.y, -(bb.min.z + bb.max.z) / 2); w.add(c); w.scale.setScalar(k); return w; }, [src, h]);
   return g ? <primitive object={g} position={p} rotation={[0, ry, 0]} /> : null;
+};
+
+/** BLEND - FEET IN THE GROUND: a tuft of grass blades around each standing/seated character, the camera-side half in front of the
+ *  card so it covers the shoes. A card standing ON grass with clean shoes reads as pasted on; feet half hidden in blades read as
+ *  standing IN it. Deterministic (seeded by the character), sways with the wind (WIND_T). Use on any grass / weed / sand-grass ground.
+ *  people: the stage's people; cam: camera position (blades go toward it); slide: per-person card slide (rig.cardScreenSlide). */
+const footBlade = new THREE.ConeGeometry(0.006, 1, 3); footBlade.translate(0, 0.5, 0);
+const footMats = ['#3f7a34', '#58963f', '#2e6a34', '#6aa84a', '#4a8a3a'].map((c) => new THREE.MeshStandardMaterial({color: c, roughness: 0.85}));
+export const FootGrass = ({people, cam, slide, n = 70, h = 0.13, cols}: {people: {p: V3; who: string; bg?: boolean}[]; cam: THREE.Vector3; slide?: (i: number) => number; n?: number; h?: number; cols?: string[]}) => {
+  const mats = cols ? cols.map((c) => new THREE.MeshStandardMaterial({color: c, roughness: 0.85})) : footMats;
+  return (<group>{people.map((q, i) => { if (q.bg) return null;
+    const s = slide ? slide(i) : 1, base = new THREE.Vector3(...q.p), at = s === 1 ? base : cam.clone().add(base.clone().sub(cam).multiplyScalar(s)).setY(0);
+    const toCam = Math.atan2(cam.x - at.x, cam.z - at.z); let seed = q.who.length * 97 + 13;
+    const r = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    return (<group key={i} position={[at.x, 0, at.z]} ref={(g) => g?.traverse((o) => o.layers.set(NOINK))}>{Array.from({length: n}, (_, j) => {
+      const a = toCam + (r() - 0.5) * Math.PI * 1.5, d = 0.04 + r() * 0.2, hh = h * (0.55 + r() * 0.8), ph = r() * 6.28;
+      const sw = 0.12 * Math.sin(WIND_T.value * 2.3 + ph) + (r() - 0.5) * 0.5;
+      return <mesh key={j} geometry={footBlade} material={mats[j % mats.length]} position={[Math.sin(a) * d, 0, Math.cos(a) * d]} rotation={[sw * 0.6, r() * 6.28, sw]} scale={[1, hh, 1]} receiveShadow />;
+    })}</group>);
+  })}</group>);
 };

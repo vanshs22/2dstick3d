@@ -115,7 +115,49 @@ Before shipping:
 - Look at one CU/MS still at full size. The face outline must be a crisp 2–4 px ink line.
 - Whip blur (`blur` on `whip` moves) and DOF must never sit on the subject at rest. Set `dof: 0` on inserts to keep a prop sharp.
 
-## 5. Worked example
+## 5. Blending: nothing may look pasted on
+
+A flat card on a clean 3D set reads as a sticker. These rules come from the 11_lantern stills, where each one fixed a visible fault. The engine pieces live in `engine/chars/rig.tsx` and `engine/set/kit.tsx`.
+
+### Ground
+
+- **Grass is a carpet, not a texture.** On any grass ground, use `Scatter kind="grass"`: real-size blades, where `size` is the blade height in metres (0.12–0.15).
+  - Put a dense patch over the acting area and everything between it and the cameras: about 700 blades per m².
+  - Add a sparse field around it, out to the tree line.
+  - The old `kind="blade"` blades are 1–2 cm tall and invisible; don't use them for grass.
+- **Grass is not inked.** The grass meshes sit on the `NOINK` layer. Inked blades read as a field of black hairs.
+- **Feet stand in the grass.** `FootGrass` puts a tuft around each character's feet, with the camera-side half in front of the card. For a seated character it uses the slid card position (`cardScreenSlide`). Give it the same colours as the carpet.
+- **The ground reaches the haze.** The ground plane must be far larger than the set (600 m). A 70 m plane showed its edge as a hard horizon line.
+- **Pebbles are few and small** (about 200). A thousand dark pebbles on grass read as dirt specks.
+
+### Trees and horizon
+
+- **Know which way the camera looks.** `az 0` puts the camera at +z looking toward −z, so the background is at −z.
+- **Close the horizon with a forest wall.** A 9:16 frame is narrow: at 20 m it spans only about 10 m. One sparse row of trees leaves an open gap where a flat plain meets the sky.
+  - Use three staggered rows behind the set, about 3.7 m apart in x and 4.5 m apart in z.
+- **Sink models that carry their own ground plate.** The `island_tree` models have a pale root plate. Place them at y −0.2 so the plate is under the ground and the trunk comes out of the grass.
+- **Pure-sky HDRIs only** for outdoor scenes (`dusksky`). An HDRI with a city or people in it shows behind the cast.
+
+### Light and shadow
+
+- **Characters cast real shadows.** Each character has an invisible proxy body (capsule legs and torso, a sphere head; `ShadowProxy` in rig.tsx). It writes no colour or depth, but it casts a shadow on the ground, the stump and the grass. This is the technique HD-2D games use for 2D sprites.
+- **Practical lights light the cards.** Register every lit practical (a lantern, a fire) with `setLocalLights([{p, c, i, r}])` each frame. Characters within radius `r` take its colour (`localLightAt`). The lit lantern warms Mira's card as well as the ground.
+
+### Check
+
+Look at a full-size still of every shot type: a wide shot (horizon and tree line), an FS of the cast (feet in grass, cast shadows) and a lit-practical shot. Check:
+- the horizon is closed;
+- no feet show clean, flat soles on the ground;
+- no black hairs in the foreground;
+- no pale plates under trees.
+
+Research behind these rules:
+- HD-2D game write-ups (80.lv and a DX12 HD-2D breakdown): sprites get invisible 3D shadow casters and screen-space contact shadows.
+- Compositing guides on light wrap (Nuke, ProVideo Coalition): the plate's light spills onto the edges of what is placed in front of it.
+- A Princeton paper on shadows for cel animation: contact and cast shadow mattes ground flat characters.
+- three.js `customDepthMaterial` with `alphaTest`: shadows for cut-out cards.
+
+## 6. Worked example
 
 `kit/src/videos/11_lantern/` ("The Lantern", 30 s) uses all of the above:
 - `story.json`, `audio/`, `place.ts`, `stage.ts` (sit, reach, lift, a second sitter), `solids.ts` (SEATS, CONTACTS), `takes.ts` and `SHOTLIST.md`.
