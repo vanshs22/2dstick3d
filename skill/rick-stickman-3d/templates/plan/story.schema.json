@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "plan/story.schema.json",
+  "title": "story.json: the narration plan (kit_story_lint.mjs format plus nouns)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["length", "types", "nouns"],
+  "properties": {
+    "kind": { "enum": ["story", "lookbook"], "description": "lookbook = no narration; story lint is skipped. Default story." },
+    "length": { "type": "integer", "minimum": 1, "description": "Seconds. 30, 45 or 60 for a story." },
+    "true": { "type": "string", "minLength": 1, "description": "The true fact the story stands on." },
+    "invented": { "type": "string", "minLength": 1, "description": "What is invented around it." },
+    "types": {
+      "type": "object",
+      "description": "Beat id -> beat type.",
+      "additionalProperties": { "enum": ["HOOK", "SETUP", "DOUBT", "ESCALATE", "TURN", "REVEAL", "BUTTON"] }
+    },
+    "nouns": {
+      "type": "array",
+      "description": "World object ids the narration names. Each must be framed by a shot within 3 frames of its word.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["word", "object"],
+        "properties": {
+          "word": { "$ref": "#/$defs/wordRef" },
+          "object": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  },
+  "if": { "properties": { "kind": { "const": "lookbook" } }, "required": ["kind"] },
+  "then": {},
+  "else": {
+    "required": ["true", "invented"],
+    "properties": { "length": { "enum": [30, 45, 60] } }
+  },
+  "$defs": {
+    "wordRef": {
+      "description": "A word of the script (case-insensitive, word#n = n-th occurrence) or a time in seconds.",
+      "oneOf": [
+        { "type": "string", "pattern": "^[^#\\s]+(#[1-9][0-9]*)?$" },
+        { "type": "number", "minimum": 0 }
+      ]
+    }
+  }
+}
