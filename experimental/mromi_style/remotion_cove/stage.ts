@@ -11,8 +11,8 @@ const [ST, KI, BE] = X0;
 export function stage(f: number): Stage {
   const s = shotAt(f), P: PersonP[] = [], lf = s.lf;
   switch (s.name) {
-    case 's1': P.push({who: 'man', p: [X0[0] - 3.5 + lf * 0.03, 0, 9.2], dir: 1, act: 'walk', expr: 'neutral'}); break;
-    case 's2': P.push({who: 'man', p: [X0[0] + 1.2, 0, 9.0], ...seq(lf, [[0, 'idle', 'grin'], [40, 'talk', 'grin']])}); break;
+    case 's1': P.push({who: 'goldman', p: [X0[0] - 3.5 + lf * 0.03, 0, 9.2], dir: 1, act: 'walk', expr: 'neutral'}); break;
+    case 's2': P.push({who: 'goldman', p: [X0[0] + 1.2, 0, 9.0], ...seq(lf, [[0, 'idle', 'grin'], [40, 'talk', 'grin']])}); break;
   }
   autoGaze(P, []);
   return {people: P, carts: [], extra: [], cars: [], meters: [], things: {}, clock: 9, nStoryCars: 0};
