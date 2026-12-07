@@ -9,6 +9,14 @@ Use this before writing any set. Do the steps in order. Do not skip the frame ch
 - The target is the kit's grocery shopfront still (textured wall, painted details, ink, depth), not a Blender render.
 - Never use the stickworld storyK "Lemon Cart" demo as a reference, template or proof. It was rejected by the user.
 
+## Real-world look: use photos, not painted canvas
+Canvas-painted textures and flat tints read as drawn or pasted. Use real CC0 data instead (Poly Haven, fetched by `experimental/mromi_style/fetch_pbr.py`):
+- Surfaces (road, pavement, brick, plaster, wood floor, sand, cabinets): colour + normal + roughness maps on `MeshStandardMaterial`, via `Pl` / `Bx` / `FG` `pbr={[name, tileMetres]}` in `08_scenes/set.tsx`. Forma meshes have no UVs, so `FG` builds box-projected UVs. Glass panes (thin, large) stay plain. Tile size for Forma meshes is in model units, not metres.
+- Sky and light: a real HDRI per scene kind (`hdri`, `bg` in `scene.ts`). It lights and reflects on every surface, and shows as the sky when `bg` is true. Do not draw sky planes or clouds.
+- Water: `meshPhysicalMaterial` with low roughness so it reflects the HDRI.
+- Do not use ink hulls on set pieces that carry a photo texture. Keep the ink look on characters.
+- Gotcha: the Remotion three canvas does not redraw on state changes. Load assets at module level with a module-level `delayRender`, and call `advance()` from `useThree` after any state change that adds geometry.
+
 ## 1. Think: read the story beat
 Write down: place, time of day, weather, mood, what the character does, what the viewer must see behind them (the one thing that says the place: a road with cars, a kitchen counter, the sea).
 

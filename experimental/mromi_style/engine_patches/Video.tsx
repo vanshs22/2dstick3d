@@ -7,6 +7,11 @@ import {useThree} from '@react-three/fiber';
 import {EffectComposer} from '@react-three/postprocessing';
 import {BlendFunction, BloomEffect, NoiseEffect, ToneMappingEffect, ToneMappingMode} from 'postprocessing';
 import * as THREE from 'three';
+import {RGBELoader} from 'three/examples/jsm/loaders/RGBELoader.js';
+import {SCENE_KINDS} from '../look/scene';
+const HDR_RAW: Record<string, THREE.Texture> = {};
+const HDR_HOLD = delayRender('hdri');
+const HDR_READY: Promise<void> = Promise.all([...new Set(Object.values(SCENE_KINDS).map((q) => q.hdri))].map((n) => new Promise<void>((res) => new RGBELoader().load(staticFile(`pbr/hdri_${n}.hdr`), (t) => { t.mapping = THREE.EquirectangularReflectionMapping; HDR_RAW[n] = t; res(); }, undefined, () => res())))).then(() => { setTimeout(() => continueRender(HDR_HOLD), 1500); });
 import {InkPass, GradeEffect, GradeParams, LensBlur} from '../look/ink';
 import {LOOK_LIGHT, LOOK_FOG, LOOK_CHAR_TINT, LOOK_HALO, LOOK_GRADE, LOOK_BLACK, LOOK_BLOOM, LOOK_NOISE, LOOK_DOF, LOOK_BG, LOOK_PREM, LOOK_COLOUR, todAt, X, XV} from '../look/look';
 import {AOPass, PREM, ColourEffect} from '../look/premium';
@@ -63,7 +68,7 @@ const Lights: React.FC<{f: number; extra: string[]; at: THREE.Vector3}> = ({f, e
   const sd = PREM.premSunDir.value, sunP: V3 = P.shadow.dist > 0 ? [ox + sd.x * P.shadow.dist, sd.y * P.shadow.dist, oz + sd.z * P.shadow.dist] : [ox + sunD.x, sunD.y, oz + sunD.z];
   // SCENE kind (optional): overrides light colours, scales intensities; replaces the mood blend
   if (S) { L.sunI *= S.keyI; L.rimI *= S.rimI; L.hemiI *= S.hemi; L.ambI *= S.amb; L.shadowRadius *= S.shadow; L.sun = S.key; L.rim = S.rim; L.skyFill = S.sky; L.groundFill = S.ground; }
-  const {gl, scene: scn} = useThree();
+  const {gl, scene: scn, advance} = useThree();
   useEffect(() => {   // soft gradient environment, prefiltered once; intensity follows the scene kind
     if (!S) return; const c = document.createElement('canvas'); c.width = 64; c.height = 128; const g = c.getContext('2d')!;
     const gr = g.createLinearGradient(0, 0, 0, 128); gr.addColorStop(0, '#ffffff'); gr.addColorStop(0.5, '#cfd6ea'); gr.addColorStop(1, '#6e6660'); g.fillStyle = gr; g.fillRect(0, 0, 64, 128);
@@ -71,7 +76,11 @@ const Lights: React.FC<{f: number; extra: string[]; at: THREE.Vector3}> = ({f, e
     const pm = new THREE.PMREMGenerator(gl); const rt = pm.fromEquirectangular(t); scn.environment = rt.texture; pm.dispose(); t.dispose();
     return () => { scn.environment = null; rt.dispose(); };
   }, [!!S]);
-  if (S) scn.environmentIntensity = S.env;
+  const [envs, setEnvs] = useState<Record<string, THREE.Texture>>({});
+  useEffect(() => {   // real HDRIs: raw maps loaded at module level, prefiltered here once
+    if (!S) return; HDR_READY.then(() => { const pm = new THREE.PMREMGenerator(gl), out: Record<string, THREE.Texture> = {}; for (const n in HDR_RAW) out[n] = pm.fromEquirectangular(HDR_RAW[n]).texture; pm.dispose(); setEnvs(out); setTimeout(() => advance(performance.now() / 1000, true), 300); });
+  }, []);
+  if (S) { const e = envs[S.hdri]; if (e) { scn.environment = e; scn.background = S.bg ? e : null; } scn.environmentIntensity = S.env; scn.backgroundIntensity = 1; }
   const sun = mix(L.sun, '#6d86e8', k * (S ? 0 : 1)), amb = mix(L.amb, '#4a62c8', k * (S ? 0 : 1));
   const spot = extra.includes('spot') || extra.includes('spot2');
   spotT.position.set(...(extra.includes('spot2') ? [1.2, 0, 1.2] as V3 : [0, 0, 1.2] as V3));

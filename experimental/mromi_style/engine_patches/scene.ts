@@ -14,18 +14,19 @@ export type SceneKind = {
   bloom: number;                    // bloom multiplier
   depth: number;                    // lens-blur multiplier: >1 = shallower focus, <1 = deeper
   shadow: number;                   // shadow-blur radius multiplier: >1 softer shadows
+  hdri: string; bg: boolean;        // real HDRI (public/pbr/hdri_<name>.hdr): light + reflections, and the sky when bg
   room: string;                     // ambience bed used by the audio script (office, street, night, wind, interior, ...)
 };
 
 export const SCENE_KINDS: Record<string, SceneKind> = {
-  office_day:    {key: '#fff1dc', keyI: 1.0, rim: '#cfe0ff', rimI: 0.8, sky: '#bcd0f0', ground: '#d8c4a8', hemi: 0.9, amb: 0.75, env: 0.55, accent: '#ffe2b0', accentI: 0,  sat: 0.92, contrast: 1.0,  bloom: 1.0, depth: 1.0, shadow: 1.0, room: 'office'},
-  overcast:      {key: '#e4ecff', keyI: 0.55, rim: '#ffffff', rimI: 0.5, sky: '#c8d2e8', ground: '#a8a8b0', hemi: 1.3, amb: 1.1, env: 0.85, accent: '#ffffff', accentI: 0,  sat: 0.8,  contrast: 0.92, bloom: 0.8, depth: 0.8, shadow: 2.0, room: 'wind'},
-  harsh_noon:    {key: '#fff4e4', keyI: 0.5, rim: '#dfe8ff', rimI: 0.4, sky: '#a8c4f0', ground: '#a09080', hemi: 1.0, amb: 0.7, env: 0.3,  accent: '#ffffff', accentI: 0,  sat: 1.0,  contrast: 1.18, bloom: 1.0, depth: 0.9, shadow: 0.6, room: 'street'},
-  golden_hour:   {key: '#ffc890', keyI: 0.85, rim: '#ffa880', rimI: 1.0, sky: '#f0b890', ground: '#a07860', hemi: 0.8, amb: 0.6, env: 0.4,  accent: '#ffa860', accentI: 0,  sat: 0.85, contrast: 1.08, bloom: 1.0, depth: 1.1, shadow: 1.3, room: 'street'},
-  warm_interior: {key: '#ffd8a8', keyI: 0.6, rim: '#7fa0ff', rimI: 1.2, sky: '#a09080', ground: '#503830', hemi: 0.6, amb: 0.5, env: 0.35, accent: '#ffcf8a', accentI: 8, sat: 0.9, contrast: 1.08,  bloom: 0.9, depth: 1.2, shadow: 1.5, room: 'interior'},
-  dusk_window:   {key: '#9c90e0', keyI: 0.75, rim: '#ffa070', rimI: 1.0, sky: '#8a78c8', ground: '#403048', hemi: 0.8, amb: 0.6, env: 0.35, accent: '#ffcf8a', accentI: 14, sat: 1.0,  contrast: 1.12, bloom: 1.35, depth: 1.1, shadow: 1.2, room: 'interior'},
-  night_city:    {key: '#6d86e8', keyI: 0.45, rim: '#7fa0ff', rimI: 1.6, sky: '#4a62c0', ground: '#141c40', hemi: 0.9, amb: 0.6, env: 0.25, accent: '#ffb35e', accentI: 30, sat: 1.1,  contrast: 1.2,  bloom: 1.5, depth: 1.15, shadow: 1.0, room: 'night'},
-  tense_dark:    {key: '#9ab0ff', keyI: 0.4, rim: '#ff5a50', rimI: 1.2, sky: '#303860', ground: '#101018', hemi: 0.5, amb: 0.3, env: 0.18, accent: '#ff7060', accentI: 18, sat: 0.85, contrast: 1.3,  bloom: 1.1, depth: 1.3, shadow: 0.8, room: 'night'},
+  office_day:    {hdri: 'inside', bg: false, key: '#fff1dc', keyI: 1.0, rim: '#cfe0ff', rimI: 0.8, sky: '#bcd0f0', ground: '#d8c4a8', hemi: 0.9, amb: 0.75, env: 0.55, accent: '#ffe2b0', accentI: 0,  sat: 0.92, contrast: 1.0,  bloom: 1.0, depth: 1.0, shadow: 1.0, room: 'office'},
+  overcast:      {hdri: 'day', bg: true, key: '#e4ecff', keyI: 0.55, rim: '#ffffff', rimI: 0.5, sky: '#c8d2e8', ground: '#a8a8b0', hemi: 1.3, amb: 1.1, env: 0.85, accent: '#ffffff', accentI: 0,  sat: 0.8,  contrast: 0.92, bloom: 0.8, depth: 0.8, shadow: 2.0, room: 'wind'},
+  harsh_noon:    {hdri: 'day', bg: true, key: '#fff4e4', keyI: 0.5, rim: '#dfe8ff', rimI: 0.4, sky: '#a8c4f0', ground: '#a09080', hemi: 1.0, amb: 0.7, env: 0.3,  accent: '#ffffff', accentI: 0,  sat: 1.0,  contrast: 1.18, bloom: 1.0, depth: 0.9, shadow: 0.6, room: 'street'},
+  golden_hour:   {hdri: 'sunset', bg: true, key: '#ffc890', keyI: 0.85, rim: '#ffa880', rimI: 1.0, sky: '#f0b890', ground: '#a07860', hemi: 0.8, amb: 0.6, env: 0.4,  accent: '#ffa860', accentI: 0,  sat: 0.85, contrast: 1.08, bloom: 1.0, depth: 1.1, shadow: 1.3, room: 'street'},
+  warm_interior: {hdri: 'day', bg: false, key: '#fff0dc', keyI: 0.6, rim: '#7fa0ff', rimI: 1.2, sky: '#b8b0a8', ground: '#605850', hemi: 0.7, amb: 0.55, env: 0.3, accent: '#ffe0b0', accentI: 6, sat: 0.9, contrast: 1.08,  bloom: 0.9, depth: 1.2, shadow: 1.5, room: 'interior'},
+  dusk_window:   {hdri: 'sunset', bg: false, key: '#9c90e0', keyI: 0.75, rim: '#ffa070', rimI: 1.0, sky: '#8a78c8', ground: '#403048', hemi: 0.8, amb: 0.6, env: 0.35, accent: '#ffcf8a', accentI: 14, sat: 1.0,  contrast: 1.12, bloom: 1.35, depth: 1.1, shadow: 1.2, room: 'interior'},
+  night_city:    {hdri: 'night', bg: true, key: '#6d86e8', keyI: 0.45, rim: '#7fa0ff', rimI: 1.6, sky: '#4a62c0', ground: '#141c40', hemi: 0.9, amb: 0.6, env: 0.25, accent: '#ffb35e', accentI: 30, sat: 1.1,  contrast: 1.2,  bloom: 1.5, depth: 1.15, shadow: 1.0, room: 'night'},
+  tense_dark:    {hdri: 'night', bg: false, key: '#9ab0ff', keyI: 0.4, rim: '#ff5a50', rimI: 1.2, sky: '#303860', ground: '#101018', hemi: 0.5, amb: 0.3, env: 0.18, accent: '#ff7060', accentI: 18, sat: 0.85, contrast: 1.3,  bloom: 1.1, depth: 1.3, shadow: 0.8, room: 'night'},
 };
 
 const NUM: (keyof SceneKind)[] = ['keyI', 'rimI', 'hemi', 'amb', 'env', 'accentI', 'sat', 'contrast', 'bloom', 'depth', 'shadow'];
@@ -35,7 +36,7 @@ const _c = new THREE.Color();
 /** blend two kinds (t = 0..1) */
 export function mixKinds(a: SceneKind, b: SceneKind, t: number): SceneKind {
   if (t <= 0) return a; if (t >= 1) return b;
-  const o: any = {room: t < 0.5 ? a.room : b.room};
+  const o: any = {room: t < 0.5 ? a.room : b.room, hdri: t < 0.5 ? a.hdri : b.hdri, bg: t < 0.5 ? a.bg : b.bg};
   for (const n of NUM) o[n] = (a[n] as number) + ((b[n] as number) - (a[n] as number)) * t;
   for (const n of COL) o[n] = '#' + _c.set(a[n] as string).lerp(new THREE.Color(b[n] as string), t).getHexString();
   return o;
