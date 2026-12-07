@@ -1,0 +1,14 @@
+refs/
+tools/
+docs/
+stickworld/proof/
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.mp4
+*.mov
+*.webm
+*.wav
+*.mp3
+*.glb
