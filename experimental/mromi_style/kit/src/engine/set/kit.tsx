@@ -55,11 +55,15 @@ export const Bush = ({p, r = 0.4, c = '#3f7f3a'}: {p: V3; r?: number; c?: string
 /** kind 'grass': a ground CARPET of real-size blades, size = blade height in m (0.08-0.16). Use it on every grass ground: a bare
  *  textured plane under flat cards is what makes them look pasted on. 'blade' is the old micro-blade (1-2 cm, near invisible). */
 const grassGeo = new THREE.ConeGeometry(0.5, 1, 3); grassGeo.translate(0, 0.5, 0);
-export const Scatter = ({p, w, d, n, size, cols, kind = 'pebble', seed = 1}: {p: V3; w: number; d: number; n: number; size: number; cols: string[]; kind?: 'pebble' | 'blade' | 'grass'; seed?: number}) => {
+/** shade (grass only): [x, z, r][] world-space shade pools, e.g. one per tree crown. Grass under a crown is darker, so the tree
+ *  stands in its own shadow instead of on an evenly lit lawn. */
+export const Scatter = ({p, w, d, n, size, cols, kind = 'pebble', seed = 1, shade}: {p: V3; w: number; d: number; n: number; size: number; cols: string[]; kind?: 'pebble' | 'blade' | 'grass'; seed?: number; shade?: [number, number, number][]}) => {
   const ref = React.useRef<THREE.InstancedMesh>(null);
   useMemo(() => { /* positions set in layout effect below */ }, []);
   React.useLayoutEffect(() => { const m = ref.current!; let q = seed * 9301 + 49297; const r = () => { q = (q * 16807) % 2147483647; return q / 2147483647; }; const o = new THREE.Object3D(), c = new THREE.Color();
-    if (kind === 'grass') { m.layers.set(NOINK); /* inked blades read as black hairs */ for (let i = 0; i < n; i++) { const h = size * (0.45 + r() * 0.9); o.position.set((r() - 0.5) * w, 0, (r() - 0.5) * d); o.rotation.set((r() - 0.5) * 0.7, r() * 6.28, (r() - 0.5) * 0.7); o.scale.set(0.012 + r() * 0.008, h, 0.012); o.updateMatrix(); m.setMatrixAt(i, o.matrix); c.set(cols[Math.floor(r() * cols.length)]).offsetHSL(0, 0, (r() - 0.5) * 0.1); m.setColorAt(i, c); }
+    if (kind === 'grass') { m.layers.set(NOINK); /* inked blades read as black hairs */ for (let i = 0; i < n; i++) { const h = size * (0.45 + r() * 0.9); o.position.set((r() - 0.5) * w, 0, (r() - 0.5) * d); o.rotation.set((r() - 0.5) * 0.7, r() * 6.28, (r() - 0.5) * 0.7); o.scale.set(0.012 + r() * 0.008, h, 0.012); o.updateMatrix(); m.setMatrixAt(i, o.matrix); c.set(cols[Math.floor(r() * cols.length)]).offsetHSL(0, 0, (r() - 0.5) * 0.1);
+        if (shade) { let k = 1; for (const [sx, sz, sr] of shade) { const dd = Math.hypot(p[0] + o.position.x - sx, p[2] + o.position.z - sz) / sr; k = Math.min(k, 0.4 + 0.6 * Math.min(1, Math.max(0, (dd - 0.25) / 0.75))); } c.multiplyScalar(k); }
+        m.setColorAt(i, c); }
       m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; return; }
     for (let i = 0; i < n; i++) { const sz = size * (0.5 + r()); o.position.set((r() - 0.5) * w, kind === 'blade' ? sz * 0.5 : sz * 0.35, (r() - 0.5) * d); o.rotation.set(kind === 'blade' ? (r() - 0.5) * 0.5 : r() * 3, r() * 6.28, kind === 'blade' ? (r() - 0.5) * 0.5 : r() * 3); o.scale.set(sz, kind === 'blade' ? sz * 14 : sz * (0.5 + r() * 0.5), sz); o.updateMatrix(); m.setMatrixAt(i, o.matrix); c.set(cols[Math.floor(r() * cols.length)]).offsetHSL(0, 0, (r() - 0.5) * 0.08); m.setColorAt(i, c); }
     m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; }, []);
@@ -136,19 +140,30 @@ export const loadModels = (names: string[]): Promise<void> => { const h = delayR
 // wind: vertex sway grows with height^2 (trunk still, crown moves), gusts by position, fast leaf flutter; driven by WIND_T (set per frame by setWind) so every frame is deterministic
 export const WIND_T = {value: 0};
 export const setWind = (f: number) => { WIND_T.value = f / 30; };
-const windify = (mm: THREE.Material, ht: number, amp: number, leaf: number) => {
+/** BLEND - BAKED OCCLUSION (shade 0..1): a model lit only by sun + sky reads evenly bright top to bottom and looks pasted on.
+ *  Real trees are dark at the trunk base (ground occlusion), darker inside the crown than at its rim, and brightest on top.
+ *  Computed per vertex from the height above the base (uBase) and the distance from the trunk axis (uR = crown radius). */
+const windify = (mm: THREE.Material, ht: number, amp: number, leaf: number, shade = 0, base = new THREE.Vector3(), rad = 1) => {
   const m = mm.clone() as THREE.MeshStandardMaterial;
   m.onBeforeCompile = (sh) => { sh.uniforms.uWT = WIND_T; sh.uniforms.uHt = {value: ht}; sh.uniforms.uAmp = {value: amp}; sh.uniforms.uLeaf = {value: leaf};
-    sh.vertexShader = 'uniform float uWT,uHt,uAmp,uLeaf;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+    sh.uniforms.uShade = {value: shade}; sh.uniforms.uBase = {value: base}; sh.uniforms.uRad = {value: rad};
+    sh.fragmentShader = 'varying float vOcc;\n' + sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n  diffuseColor.rgb *= vOcc;');
+    sh.vertexShader = 'uniform float uWT,uHt,uAmp,uLeaf,uShade,uRad; uniform vec3 uBase; varying float vOcc;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+      { vec3 wq = (modelMatrix * vec4(transformed, 1.)).xyz; float hf = clamp((wq.y - uBase.y) / uHt, 0., 1.), rf = clamp(length(wq.xz - uBase.xz) / uRad, 0., 1.);
+        float o = mix(1. - 0.6 * uShade, 1., smoothstep(0., 0.28, hf));                                   // ground occlusion at the base
+        o *= mix(1., mix(1. - 0.5 * uShade, 1., rf * rf), smoothstep(0.3, 0.55, hf));                     // crown interior darker than its rim
+        o *= mix(1. - 0.22 * uShade, 1., smoothstep(0.55, 1., hf));                                       // top of the crown brightest
+        vOcc = o; }
       vec3 wp0 = (modelMatrix * vec4(transformed, 1.)).xyz; float hh = clamp((wp0.y - modelMatrix[3].y) / uHt, 0., 1.); hh *= hh;
       float ph = modelMatrix[3].x * 0.35 + modelMatrix[3].z * 0.21; float gust = 0.55 + 0.45 * sin(uWT * 0.7 + ph);
       vec3 dW = vec3(1., 0., 0.35) * (0.5 + 0.5 * sin(uWT * 1.9 + ph + wp0.y * 0.6) + 0.6 * gust) * uAmp * uHt * hh + vec3(0.6, 0.3, 0.6) * sin(uWT * 9. + wp0.x * 5. + wp0.y * 7.) * 0.012 * uHt * hh * uLeaf;
       transformed += inverse(mat3(modelMatrix)) * dW;`); };
-  m.customProgramCacheKey = () => 'wind'; return m; };
-export const Mdl: React.FC<{src: string; p: V3; h: number; ry?: number; tint?: string; wind?: number; leaf?: number}> = ({src, p, h, ry = 0, tint, wind = 0, leaf = 1}) => {
+  m.customProgramCacheKey = () => 'wind' + (shade > 0 ? 'o' : ''); return m; };
+/** shade: baked occlusion strength (0 = off). Use ~0.8 on trees, ~0.5 on rocks, stumps and crates (dark where they meet the ground). */
+export const Mdl: React.FC<{src: string; p: V3; h: number; ry?: number; tint?: string; wind?: number; leaf?: number; shade?: number}> = ({src, p, h, ry = 0, tint, wind = 0, leaf = 1, shade = 0}) => {
   const g = useMemo(() => { const o = GLB[src]; if (!o) return null; const c = o.clone(true), bb = new THREE.Box3().setFromObject(c), sz = bb.getSize(new THREE.Vector3()), k = h / sz.y, w = new THREE.Group();
-    c.traverse((m) => { const q = m as THREE.Mesh; if (q.isMesh) { q.castShadow = q.receiveShadow = true; const ms = (Array.isArray(q.material) ? q.material : [q.material]) as THREE.MeshStandardMaterial[]; const nm = ms.map((mm) => { const w = wind ? windify(mm, h, wind, leaf) as THREE.MeshStandardMaterial : mm; w.envMapIntensity = 0.9; if (tint) w.color = new THREE.Color(tint); return w; }); q.material = Array.isArray(q.material) ? nm : nm[0]; } });
-    c.position.set(-(bb.min.x + bb.max.x) / 2, -bb.min.y, -(bb.min.z + bb.max.z) / 2); w.add(c); w.scale.setScalar(k); return w; }, [src, h]);
+    c.traverse((m) => { const q = m as THREE.Mesh; if (q.isMesh) { q.castShadow = q.receiveShadow = true; const ms = (Array.isArray(q.material) ? q.material : [q.material]) as THREE.MeshStandardMaterial[]; const nm = ms.map((mm) => { const w = wind || shade ? windify(mm, h, wind, leaf, shade, new THREE.Vector3(...p), Math.max(sz.x, sz.z) * k / 2) as THREE.MeshStandardMaterial : mm; w.envMapIntensity = 0.9; if (tint) w.color = new THREE.Color(tint); return w; }); q.material = Array.isArray(q.material) ? nm : nm[0]; } });
+    c.position.set(-(bb.min.x + bb.max.x) / 2, -bb.min.y, -(bb.min.z + bb.max.z) / 2); w.add(c); w.scale.setScalar(k); return w; }, [src, h, shade, p[0], p[1], p[2]]);
   return g ? <primitive object={g} position={p} rotation={[0, ry, 0]} /> : null;
 };
 

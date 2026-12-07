@@ -204,7 +204,7 @@ export const Video: React.FC = () => {
 };
 const Inner: React.FC<{f: number; rt: number; width: number; height: number}> = ({f, rt, width, height}) => {
   const d = useSetData(), st = stage(f), cc = camAt(rt), cam = cc.p, k = moodAt(f), fl = flashAt(rt), vel = velocities(f, st);
-  const tod = todAt(f), FG = LOOK_FOG[tod];   // LOOK
+  const tod = todAt(f), SK = sceneAt(f, SCENES), FG = SK?.fog ? {color: SK.fog, near: SK.fogNear!, far: SK.fogFar!} : LOOK_FOG[tod];   // LOOK; a scene kind may set its own aerial-perspective fog
   setCharTint(new THREE.Color(LOOK_CHAR_TINT[tod]).lerp(new THREE.Color('#a3aedb'), k));
   { const sh = shotAt(f), sw = st.extra.includes('sunsweep') ? (sh.t - 0.5) * 2 : 0; setFaceLight(tod, k, sunOffset(LOOK_LIGHT[tod].sunOff, sw)); }   // engine v2
   const bg = new THREE.Color(LOOK_BG[tod]).lerp(new THREE.Color('#1a2350'), k), fogC = new THREE.Color(FG.color).lerp(new THREE.Color('#1a2350'), k);

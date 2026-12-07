@@ -143,13 +143,33 @@ A flat card on a clean 3D set reads as a sticker. These rules come from the 11_l
 - **Characters cast real shadows.** Each character has an invisible proxy body (capsule legs and torso, a sphere head; `ShadowProxy` in rig.tsx). It writes no colour or depth, but it casts a shadow on the ground, the stump and the grass. This is the technique HD-2D games use for 2D sprites.
 - **Practical lights light the cards.** Register every lit practical (a lantern, a fire) with `setLocalLights([{p, c, i, r}])` each frame. Characters within radius `r` take its colour (`localLightAt`). The lit lantern warms Mira's card as well as the ground.
 
+### Trees and props: shading and depth
+
+Trees that are lit evenly from top to bottom, at the same contrast in every row, look like stickers on the sky. Four fixes, all in the engine:
+
+- **Key light over fill.** Outdoor scene kinds are key-dominant. `forest_dusk` was key 0.55 with ambient 0.55 and sky fill 0.8, which flattened every form; it is now key 1.0, ambient 0.28 and fill 0.5. Ambient above about 0.35 or fill above about 0.6 erases shading.
+- **Aerial perspective.** A scene kind sets its own haze with `fog`, `fogNear` and `fogFar`.
+  - Use the sky colour at the horizon as the fog colour, starting at about 12 m and ending at 75–80 m.
+  - The look's default fog starts at 22–30 m, which is behind most tree lines, so every row stays at full contrast.
+  - The ink pass follows the scene fog by itself.
+- **Baked occlusion on models.** Use `Mdl shade` at 0.85 on trees and 0.5 on stumps, crates, rocks and shrubs. It darkens:
+  - the base, where the model meets the ground;
+  - the inside of a crown, compared with its rim;
+  - everything below the top of a crown.
+- **Shade pools on the grass.** `Scatter shade={[[x, z, r], …]}` darkens the grass under each crown, with r about 0.42 × the tree height. Each tree then stands in its own shadow instead of on an evenly lit lawn.
+- **Vary the stamps.** Mix tree models and heights (8–13 m, with some small trees) so the rows don't read as one stamped tree.
+- **Undergrowth at the forest edge.** Put shrubs and saplings between the lawn and the trunks, so the tree line grows out of the ground.
+- **Watch prop colour under a warm key.** Some models turn odd colours under it. `rock_moss_set_01` reads as orange bricks under the dusk key, so check every prop in a still.
+
 ### Check
 
 Look at a full-size still of every shot type: a wide shot (horizon and tree line), an FS of the cast (feet in grass, cast shadows) and a lit-practical shot. Check:
 - the horizon is closed;
 - no feet show clean, flat soles on the ground;
 - no black hairs in the foreground;
-- no pale plates under trees.
+- no pale plates under trees;
+- each row of trees is lighter and cooler than the row in front of it;
+- trunks are darker at the base than at mid-height.
 
 Research behind these rules:
 - HD-2D game write-ups (80.lv and a DX12 HD-2D breakdown): sprites get invisible 3D shadow casters and screen-space contact shadows.

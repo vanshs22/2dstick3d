@@ -16,6 +16,10 @@ export type SceneKind = {
   shadow: number;                   // shadow-blur radius multiplier: >1 softer shadows
   hdri: string; bg: boolean;        // real HDRI (public/pbr/hdri_<name>.hdr): light + reflections, and the sky when bg
   room: string;                     // ambience bed used by the audio script (office, street, night, wind, interior, ...)
+  /** AERIAL PERSPECTIVE (optional): scene fog colour / start / end in m. Outdoors with a tree line 15-40 m away, the default look fog
+   *  (starts at 22-30 m) leaves every row at the same contrast and the trees read as pasted cut-outs. Haze from ~12 m, colour = the
+   *  sky at the horizon, so each row back is lighter, bluer and flatter. */
+  fog?: string; fogNear?: number; fogFar?: number;
 };
 
 export const SCENE_KINDS: Record<string, SceneKind> = {
@@ -28,8 +32,8 @@ export const SCENE_KINDS: Record<string, SceneKind> = {
   night_city:    {hdri: 'night', bg: true, key: '#6d86e8', keyI: 0.45, rim: '#7fa0ff', rimI: 1.6, sky: '#4a62c0', ground: '#141c40', hemi: 0.9, amb: 0.6, env: 0.25, accent: '#ffb35e', accentI: 30, sat: 1.1,  contrast: 1.2,  bloom: 1.5, depth: 1.15, shadow: 1.0, room: 'night'},
   dusk_outdoor:  {hdri: 'sunset', bg: true, key: '#ffb070', keyI: 0.55, rim: '#6f90ff', rimI: 1.1, sky: '#7a6ab8', ground: '#2a2a20', hemi: 0.8, amb: 0.55, env: 0.45, accent: '#ff9a4a', accentI: 0, sat: 1.0, contrast: 1.12, bloom: 1.2, depth: 1.0, shadow: 1.2, room: 'wind'},
   // forest / countryside at dusk: a PURE-SKY HDRI (venice_sunset has a city in it - never behind a forest)
-  forest_dusk:   {hdri: 'dusksky', bg: true, key: '#ffb070', keyI: 0.55, rim: '#6f90ff', rimI: 1.1, sky: '#7a6ab8', ground: '#2a2a20', hemi: 0.8, amb: 0.55, env: 0.45, accent: '#ff9a4a', accentI: 0, sat: 1.0, contrast: 1.12, bloom: 1.2, depth: 1.0, shadow: 1.2, room: 'wind'},
-  forest_lantern: {hdri: 'dusksky', bg: true, key: '#ffc890', keyI: 0.85, rim: '#ffa880', rimI: 1.0, sky: '#f0b890', ground: '#a07860', hemi: 0.8, amb: 0.6, env: 0.4,  accent: '#ffa860', accentI: 8,  sat: 0.85, contrast: 1.08, bloom: 1.0, depth: 1.1, shadow: 1.3, room: 'wind'},
+  forest_dusk:   {hdri: 'dusksky', bg: true, fog: '#9c8fb8', fogNear: 12, fogFar: 75, key: '#ffb070', keyI: 1.0, rim: '#6f90ff', rimI: 1.1, sky: '#7a6ab8', ground: '#2a2a20', hemi: 0.5, amb: 0.28, env: 0.35, accent: '#ff9a4a', accentI: 0, sat: 1.0, contrast: 1.12, bloom: 1.2, depth: 1.0, shadow: 1.2, room: 'wind'},
+  forest_lantern: {hdri: 'dusksky', bg: true, fog: '#b49aa8', fogNear: 12, fogFar: 80, key: '#ffc890', keyI: 1.15, rim: '#ffa880', rimI: 1.0, sky: '#f0b890', ground: '#a07860', hemi: 0.5, amb: 0.32, env: 0.32,  accent: '#ffa860', accentI: 8,  sat: 0.85, contrast: 1.08, bloom: 1.0, depth: 1.1, shadow: 1.3, room: 'wind'},
   tense_dark:    {hdri: 'night', bg: false, key: '#9ab0ff', keyI: 0.4, rim: '#ff5a50', rimI: 1.2, sky: '#303860', ground: '#101018', hemi: 0.5, amb: 0.3, env: 0.18, accent: '#ff7060', accentI: 18, sat: 0.85, contrast: 1.3,  bloom: 1.1, depth: 1.3, shadow: 0.8, room: 'night'},
 };
 
@@ -41,6 +45,8 @@ const _c = new THREE.Color();
 export function mixKinds(a: SceneKind, b: SceneKind, t: number): SceneKind {
   if (t <= 0) return a; if (t >= 1) return b;
   const o: any = {room: t < 0.5 ? a.room : b.room, hdri: t < 0.5 ? a.hdri : b.hdri, bg: t < 0.5 ? a.bg : b.bg};
+  if (a.fog && b.fog) { o.fog = '#' + _c.set(a.fog).lerp(new THREE.Color(b.fog), t).getHexString(); o.fogNear = a.fogNear! + (b.fogNear! - a.fogNear!) * t; o.fogFar = a.fogFar! + (b.fogFar! - a.fogFar!) * t; }
+  else { const k = t < 0.5 ? a : b; o.fog = k.fog; o.fogNear = k.fogNear; o.fogFar = k.fogFar; }
   for (const n of NUM) o[n] = (a[n] as number) + ((b[n] as number) - (a[n] as number)) * t;
   for (const n of COL) o[n] = '#' + _c.set(a[n] as string).lerp(new THREE.Color(b[n] as string), t).getHexString();
   return o;
