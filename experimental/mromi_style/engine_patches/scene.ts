@@ -1,0 +1,52 @@
+// SCENE LIGHT KINDS: one preset per kind of scene (lighting colour, contrast, depth, saturation, bloom, ambience).
+// A video lists [[seconds, kind], ...] as SCENES in its look.ts; the engine blends between kinds over `blend` seconds.
+// Without SCENES the engine behaves exactly as before. Intensities are multipliers on the base rig; colours replace it.
+import * as THREE from 'three';
+
+export type SceneKind = {
+  key: string; keyI: number;        // key light colour / intensity multiplier
+  rim: string; rimI: number;        // rim (back) light
+  sky: string; ground: string; hemi: number;   // hemisphere fill colours + multiplier
+  amb: number;                      // ambient multiplier
+  env: number;                      // image-based light intensity (scene.environmentIntensity)
+  accent: string; accentI: number;  // one practical / colour-contrast light near the subject (candela, 0 = none)
+  sat: number; contrast: number;    // grade: saturation and tone-curve contrast multipliers
+  bloom: number;                    // bloom multiplier
+  depth: number;                    // lens-blur multiplier: >1 = shallower focus, <1 = deeper
+  shadow: number;                   // shadow-blur radius multiplier: >1 softer shadows
+  room: string;                     // ambience bed used by the audio script (office, street, night, wind, interior, ...)
+};
+
+export const SCENE_KINDS: Record<string, SceneKind> = {
+  office_day:    {key: '#fff1dc', keyI: 1.0, rim: '#cfe0ff', rimI: 0.8, sky: '#bcd0f0', ground: '#d8c4a8', hemi: 0.9, amb: 0.75, env: 0.55, accent: '#ffe2b0', accentI: 0,  sat: 0.92, contrast: 1.0,  bloom: 1.0, depth: 1.0, shadow: 1.0, room: 'office'},
+  overcast:      {key: '#e4ecff', keyI: 0.55, rim: '#ffffff', rimI: 0.5, sky: '#c8d2e8', ground: '#a8a8b0', hemi: 1.3, amb: 1.1, env: 0.85, accent: '#ffffff', accentI: 0,  sat: 0.8,  contrast: 0.92, bloom: 0.8, depth: 0.8, shadow: 2.0, room: 'wind'},
+  harsh_noon:    {key: '#fff8ee', keyI: 1.3, rim: '#dfe8ff', rimI: 0.4, sky: '#a8c4f0', ground: '#c8b090', hemi: 0.7, amb: 0.45, env: 0.3,  accent: '#ffffff', accentI: 0,  sat: 1.0,  contrast: 1.18, bloom: 1.0, depth: 0.9, shadow: 0.6, room: 'street'},
+  golden_hour:   {key: '#ffb870', keyI: 1.1, rim: '#ff9a70', rimI: 1.4, sky: '#f0b890', ground: '#a07860', hemi: 0.8, amb: 0.6, env: 0.4,  accent: '#ffa860', accentI: 0,  sat: 1.12, contrast: 1.1,  bloom: 1.25, depth: 1.1, shadow: 1.3, room: 'street'},
+  warm_interior: {key: '#ffc880', keyI: 0.7, rim: '#7fa0ff', rimI: 1.2, sky: '#a09080', ground: '#503830', hemi: 0.6, amb: 0.5, env: 0.35, accent: '#ffcf8a', accentI: 40, sat: 1.05, contrast: 1.1,  bloom: 1.3, depth: 1.2, shadow: 1.5, room: 'interior'},
+  dusk_window:   {key: '#9c90e0', keyI: 0.75, rim: '#ffa070', rimI: 1.0, sky: '#8a78c8', ground: '#403048', hemi: 0.8, amb: 0.6, env: 0.35, accent: '#ffcf8a', accentI: 14, sat: 1.0,  contrast: 1.12, bloom: 1.35, depth: 1.1, shadow: 1.2, room: 'interior'},
+  night_city:    {key: '#6d86e8', keyI: 0.45, rim: '#7fa0ff', rimI: 1.6, sky: '#4a62c0', ground: '#141c40', hemi: 0.9, amb: 0.6, env: 0.25, accent: '#ffb35e', accentI: 30, sat: 1.1,  contrast: 1.2,  bloom: 1.5, depth: 1.15, shadow: 1.0, room: 'night'},
+  tense_dark:    {key: '#9ab0ff', keyI: 0.4, rim: '#ff5a50', rimI: 1.2, sky: '#303860', ground: '#101018', hemi: 0.5, amb: 0.3, env: 0.18, accent: '#ff7060', accentI: 18, sat: 0.85, contrast: 1.3,  bloom: 1.1, depth: 1.3, shadow: 0.8, room: 'night'},
+};
+
+const NUM: (keyof SceneKind)[] = ['keyI', 'rimI', 'hemi', 'amb', 'env', 'accentI', 'sat', 'contrast', 'bloom', 'depth', 'shadow'];
+const COL: (keyof SceneKind)[] = ['key', 'rim', 'sky', 'ground', 'accent'];
+const _c = new THREE.Color();
+
+/** blend two kinds (t = 0..1) */
+export function mixKinds(a: SceneKind, b: SceneKind, t: number): SceneKind {
+  if (t <= 0) return a; if (t >= 1) return b;
+  const o: any = {room: t < 0.5 ? a.room : b.room};
+  for (const n of NUM) o[n] = (a[n] as number) + ((b[n] as number) - (a[n] as number)) * t;
+  for (const n of COL) o[n] = '#' + _c.set(a[n] as string).lerp(new THREE.Color(b[n] as string), t).getHexString();
+  return o;
+}
+
+/** scene light kind at frame f; `cues` = [[seconds, kind], ...] sorted by time; blends over `blend` seconds before each change */
+export function sceneAt(f: number, cues: [number, string][] | undefined, fps = 30, blend = 0.5): SceneKind | null {
+  if (!cues || !cues.length) return null;
+  const t = f / fps; let i = 0;
+  while (i + 1 < cues.length && t >= cues[i + 1][0] - blend / 2) i++;
+  const cur = SCENE_KINDS[cues[i][1]]; if (!cur) throw new Error('unknown scene kind ' + cues[i][1]);
+  if (i > 0) { const prev = SCENE_KINDS[cues[i - 1][1]], s = cues[i][0] - blend / 2; if (t < s + blend) return mixKinds(prev, cur, (t - s) / blend); }
+  return cur;
+}

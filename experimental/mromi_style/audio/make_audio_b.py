@@ -44,7 +44,22 @@ place(s, G.creak(0.8, rng(8)), 20.6, 0.3)
 for k in range(8): place(s, G.clink(rng(60 + k), 4200, 0.03), 23.1 + 0.4 * k, 0.12)             # empty-room clock
 place(s, I.timpani(55, 0.7, rng(3), 2.4), 26.1, 0.5)             # callback hit as the old man appears
 place(s, I.brush(0.5, rng(4), 0.5, True), 0.05, 0.3)
-mix = vo * 1.0 + m * 0.5 + s * 0.6
+# ---- room tone bed per scene kind (scenes.json = same list the video's SCENES uses); crossfaded, ducked under speech
+import os
+bed = np.zeros((2, N))
+if os.path.exists(f'{D}/scenes.json'):
+    SC = json.load(open(f'{D}/scenes.json')); KIND = {'office': (1.0, 900, 0.10, 120), 'interior': (1.6, 500, 0.07, 90), 'street': (1.0, 2500, 0.16, 0),
+                                                      'wind': (1.4, 1800, 0.14, 0), 'night': (1.8, 700, 0.08, 55)}   # (noise slope, lowpass Hz, level, hum Hz)
+    import re; ROOMS = dict(re.findall(r"^\s+(\w+):\s+\{key.*?room: '(\w+)'", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'engine_patches', 'scene.ts')).read(), re.M))   # one source: scene.ts
+    for i, (t0, kind) in enumerate(SC):
+        t1 = SC[i + 1][0] if i + 1 < len(SC) else 30.0; room = ROOMS[kind]; a, b = ns(max(0, t0 - 0.25)), min(N, ns(t1 + 0.25)); n = b - a
+        slope, f_lp, lev, hum = KIND[room]; r2 = rng(100 + i)
+        x = lp(colored(n, r2, slope), f_lp) * lev * 0.35
+        if hum: x = x + 0.012 * np.sin(2 * np.pi * hum * np.arange(n) / SR)
+        e = np.ones(n); fi = min(n // 2, ns(0.5)); e[:fi] = np.linspace(0, 1, fi); e[-fi:] = np.linspace(1, 0, fi)
+        bed[:, a:b] += (x * e)[None, :]
+bed *= (1 - 0.35 * np.clip(env * 3, 0, 1))[None, :]
+mix = vo * 1.0 + m * 0.5 + s * 0.6 + bed
 L = integrated(mix); mix *= dbg(-14.0 - L)
 pk = np.abs(mix).max()
 if pk > 0.89: mix *= 0.89 / pk
