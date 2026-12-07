@@ -27,6 +27,9 @@ export const SCENE_KINDS: Record<string, SceneKind> = {
   dusk_window:   {hdri: 'sunset', bg: false, key: '#9c90e0', keyI: 0.75, rim: '#ffa070', rimI: 1.0, sky: '#8a78c8', ground: '#403048', hemi: 0.8, amb: 0.6, env: 0.35, accent: '#ffcf8a', accentI: 14, sat: 1.0,  contrast: 1.12, bloom: 1.35, depth: 1.1, shadow: 1.2, room: 'interior'},
   night_city:    {hdri: 'night', bg: true, key: '#6d86e8', keyI: 0.45, rim: '#7fa0ff', rimI: 1.6, sky: '#4a62c0', ground: '#141c40', hemi: 0.9, amb: 0.6, env: 0.25, accent: '#ffb35e', accentI: 30, sat: 1.1,  contrast: 1.2,  bloom: 1.5, depth: 1.15, shadow: 1.0, room: 'night'},
   dusk_outdoor:  {hdri: 'sunset', bg: true, key: '#ffb070', keyI: 0.55, rim: '#6f90ff', rimI: 1.1, sky: '#7a6ab8', ground: '#2a2a20', hemi: 0.8, amb: 0.55, env: 0.45, accent: '#ff9a4a', accentI: 0, sat: 1.0, contrast: 1.12, bloom: 1.2, depth: 1.0, shadow: 1.2, room: 'wind'},
+  // forest / countryside at dusk: a PURE-SKY HDRI (venice_sunset has a city in it - never behind a forest)
+  forest_dusk:   {hdri: 'dusksky', bg: true, key: '#ffb070', keyI: 0.55, rim: '#6f90ff', rimI: 1.1, sky: '#7a6ab8', ground: '#2a2a20', hemi: 0.8, amb: 0.55, env: 0.45, accent: '#ff9a4a', accentI: 0, sat: 1.0, contrast: 1.12, bloom: 1.2, depth: 1.0, shadow: 1.2, room: 'wind'},
+  forest_lantern: {hdri: 'dusksky', bg: true, key: '#ffc890', keyI: 0.85, rim: '#ffa880', rimI: 1.0, sky: '#f0b890', ground: '#a07860', hemi: 0.8, amb: 0.6, env: 0.4,  accent: '#ffa860', accentI: 8,  sat: 0.85, contrast: 1.08, bloom: 1.0, depth: 1.1, shadow: 1.3, room: 'wind'},
   tense_dark:    {hdri: 'night', bg: false, key: '#9ab0ff', keyI: 0.4, rim: '#ff5a50', rimI: 1.2, sky: '#303860', ground: '#101018', hemi: 0.5, amb: 0.3, env: 0.18, accent: '#ff7060', accentI: 18, sat: 0.85, contrast: 1.3,  bloom: 1.1, depth: 1.3, shadow: 0.8, room: 'night'},
 };
 

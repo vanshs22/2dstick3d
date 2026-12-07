@@ -8,6 +8,7 @@ import {lanternHeld, lanternLit} from './stage';
 import {FD} from './formaData';
 import {registerForma, PBR_READY, Pl, Bx, Cy, Scatter, FG, Glow, Mdl, loadModels, setWind} from '../../engine/set/kit';
 import {charPts} from '../../engine/camera/camera';
+import {cardScreenSlide, slidePoint} from '../../engine/chars/rig';
 import {ITEMS, X, TREES, LANTERN_REST, LANTERN_H} from './place';
 const MODELS_READY = loadModels(['island_tree_01', 'island_tree_02', 'pine_sapling_small', 'shrub_01', 'rock_moss_set_01', 'tree_stump_01', 'stone_fire_pit', 'wooden_crate_02', 'Lantern_01']);
 registerForma(FD);
@@ -18,7 +19,7 @@ type P = {d: any; f: number; st: Stage; cam: THREE.Vector3; vel: (THREE.Vector3 
 /** the lantern: on the crate, then exactly at Mira's left hand (same charPts the REACH IK and the CONTACT gate use) */
 export const lanternPos = (f: number, st: Stage, cam: THREE.Vector3, vel: (THREE.Vector3 | null)[]): THREE.Vector3 => {
   if (!lanternHeld(f)) return new THREE.Vector3(...LANTERN_REST);
-  const i = st.people.findIndex((p) => p.who === 'woman'), h = charPts(st.people[i], f, cam, vel[i]).handL;
+  const i = st.people.findIndex((p) => p.who === 'woman'), h = slidePoint(charPts(st.people[i], f, cam, vel[i]).handL, cam, cardScreenSlide(st.people[i], cam));   // same slide as the seated card
   const toCam = cam.clone().sub(h).setY(0).normalize().multiplyScalar(0.06);           // just in front of the card plane
   return h.clone().add(toCam).add(new THREE.Vector3(0, -(LANTERN_H - 0.02), 0));
 };
@@ -27,7 +28,7 @@ const Lantern = ({f, st, cam, vel}: {f: number; st: Stage; cam: THREE.Vector3; v
   return (<group>
     <Mdl src="Lantern_01" p={[q.x, q.y, q.z]} h={LANTERN_H} />
     {lit > 0 && <mesh position={[q.x, q.y + 0.085, q.z]} scale={lit}><sphereGeometry args={[0.035, 12, 8]} /><meshBasicMaterial color={new THREE.Color('#ffd27a').multiplyScalar(4)} toneMapped={false} /></mesh>}
-    {lit > 0 && <pointLight position={[q.x, q.y + 0.1, q.z]} intensity={40 * lit * fl} distance={14} decay={1.2} color="#ffb85a" castShadow={false} />}
+    {lit > 0 && <pointLight position={[q.x, q.y + 0.1, q.z]} intensity={22 * lit * fl} distance={8} decay={1.3} color="#ffb85a" castShadow={false} />}
   </group>);
 };
 const I = (k: string, extra: Partial<{wind: number}> = {}) => { const v = ITEMS[k]; return <Mdl key={k} src={v.src} p={v.p} h={v.h} ry={v.ry ?? 0} wind={extra.wind ?? 0} />; };
@@ -39,7 +40,7 @@ const Camp = ({f}: {f: number}) => { setWind(f); const x = X; return (<group>
   {Object.keys(ITEMS).map((k) => I(k))}
   {[[-3, 6], [5, 6.5], [-8, 7.5], [8, 8]].map(([a, z], j) => <Mdl key={'sb' + j} src="shrub_01" p={[x + a, 0, z]} h={0.5} ry={j} wind={0.06} />)}
   {/* far forest wall instead of flat hill domes: a second ring of trees, hazed by fog */}
-  {Array.from({length: 16}, (_, i) => <Mdl key={'ft' + i} src={['island_tree_01', 'island_tree_02'][i % 2]} p={[x - 30 + i * 4 + (i % 3), 0, -6 - (i % 4) * 2.5]} h={9 + (i % 5)} ry={i * 2.1} wind={0.02} />)}
+  {Array.from({length: 16}, (_, i) => <Mdl key={'ft' + i} src={['island_tree_01', 'island_tree_02'][i % 2]} p={[x - 30 + i * 4 + (i % 3), 0, -1 - (i % 4) * 1.5]} h={9 + (i % 5)} ry={i * 2.1} wind={0.02} />)}
   {/* cold fire: charred logs, no flame */}
   <Cy p={[ITEMS.fire.p[0], 0.07, ITEMS.fire.p[2]]} r={0.05} h={0.6} c="#2a1e16" rz={1.2} /><Cy p={[ITEMS.fire.p[0], 0.09, ITEMS.fire.p[2]]} r={0.05} h={0.6} c="#30221a" rz={-0.5} />
   <FG src="barrel__0857c873" p={[x + 4.4, 0, 8.4]} h={0.7} />

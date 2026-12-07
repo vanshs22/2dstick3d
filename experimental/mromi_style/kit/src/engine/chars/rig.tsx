@@ -307,8 +307,10 @@ function applyReach(p: Pose, c: PersonP, view: View, dir: number, cam: THREE.Vec
   const L = (r.hand ?? 'R') === 'L', s = L && !side ? -1 : 1, shx = side ? (L ? -0.025 : 0.02) : (L ? -SK.SX : SK.SX), st = L ? p.stL : p.stR;
   // the target is the hand CENTRE: aim the wrist 0.035 short of it along the reach line
   const sh: [number, number] = [shx, SK.SY * p.tsy + p.sh], dl = Math.hypot(t[0] - sh[0], t[1] - sh[1]) || 1, wt: [number, number] = [t[0] - (t[0] - sh[0]) / dl * 0.035, t[1] - (t[1] - sh[1]) / dl * 0.035];
-  const [u, e] = ik(s * wt[0], wt[1], s * shx, sh[1], SK.UA * st, SK.FA * st, side ? -1 : 1);
-  const a: Arm = [u, e, 0]; if (L) { p.aL = blendArm(p.aL, a, k); p.hL = k > 0.6 ? (r.grip ?? 'fist') : p.hL; } else { p.aR = blendArm(p.aR, a, k); p.hR = k > 0.6 ? (r.grip ?? 'fist') : p.hR; }
+  // two IK solutions: keep the one with the LOWER elbow (an arm holding something near the body never wings up above the shoulder)
+  const sol = (b: 1 | -1) => { const [u, e] = ik(s * wt[0], wt[1], s * shx, sh[1], SK.UA * st, SK.FA * st, b); return {u, e, ey: sh[1] - SK.UA * st * Math.cos(u)}; };
+  const A1 = sol(1), A2 = sol(-1), best = side ? sol(-1) : (A1.ey <= A2.ey ? A1 : A2);
+  const a: Arm = [best.u, best.e, 0]; if (L) { p.aL = blendArm(p.aL, a, k); p.hL = k > 0.6 ? (r.grip ?? 'fist') : p.hL; } else { p.aR = blendArm(p.aR, a, k); p.hR = k > 0.6 ? (r.grip ?? 'fist') : p.hR; }
 }
 
 /** SIT on a seat of any height: feet stay on the floor, the hip lands on the seat top (+ body cushion). Front view: thighs
@@ -325,7 +327,9 @@ function applySit(p: Pose, c: PersonP, view: View, S: number) {
     if (ca >= 0.05) { const a = -Math.acos(cl(ca, 0.05, 1)); lL = [a - 0.02, -a - 0.05 + 0.02, 0, 0]; lR = [a, -a - 0.05, 0, 0]; }
     else { const a = -1.5, cb = cl((hip1 - SK.FH - SK.T * Math.cos(a)) / SK.S, -1, 1), ab = -Math.acos(cb); lL = [a - 0.02, ab - a + 0.02, 0, 0]; lR = [a, ab - a, 0, 0]; }
   } else {
-    const lift = cl(1 - (hip1 - SK.S - SK.FH) / SK.T, 0, 0.95); lL = [0.14, 0, 0, lift]; lR = [0.14, 0, 0, lift];
+    // knees apart, shins back under them: a front-view sitter must not read as a short stander
+    const ha = 0.3, kb = -0.22, lift = cl(1 - (hip1 - SK.S * Math.cos(ha + kb) - SK.FH) / (SK.T * Math.cos(ha)), 0, 0.95);
+    lL = [ha, kb, 0, lift]; lR = [ha, kb, 0, lift];
   }
   if (legacy) {   // legacy chair (kept bit-identical for older videos): fixed dangling legs, hip at 0.5
     if (view === 'side') { p.lL = [-1.45, 1.4, 0, 0]; p.lR = [-1.4, 1.35, 0, 0]; } else { p.lL = [0.16, 0, 0, 0.82]; p.lR = [0.16, 0, 0, 0.82]; }
@@ -402,6 +406,15 @@ const ZT: Record<View, {lL: number; lR: number; body: number; aL: number; aR: nu
   back: {lL: 0, lR: 0.0004, body: 0.012, aL: 0.003, aR: 0.006, head: 0.036},
 };
 
+/** SEATED CARD DEPTH: a flat card on a seat is partly behind the seat's front (roots, rim) and loses its shins. The card is slid
+ *  SEAT_FRONT m toward the camera along the camera ray and shrunk by the same ratio: identical on screen, but in front of the seat.
+ *  Props held by a seated character must use the same transform (cardScreenSlide) so they stay in the hand. */
+export const SEAT_FRONT = 0.35;
+export function cardScreenSlide(c: PersonP, cam: THREE.Vector3): number {
+  if (!c.sit || c.sit === true) return 1; const k = sm(c.sit.k ?? 1); if (k <= 0) return 1;
+  const d = Math.hypot(c.p[0] - cam.x, c.p[1] - cam.y, c.p[2] - cam.z); return Math.max(0.5, 1 - (SEAT_FRONT * k) / Math.max(0.5, d));
+}
+export const slidePoint = (q: THREE.Vector3, cam: THREE.Vector3, s: number) => cam.clone().add(q.clone().sub(cam).multiplyScalar(s));
 export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel?: THREE.Vector3 | null}> = ({c, f, cam, vel}) => {
   const L = LOOKS[c.who], S = L.scale ?? 1, hk = L.headK ?? 1, big = !!L.bigArms;
   const yaw = Math.atan2(cam.x - c.p[0], cam.z - c.p[2]);
@@ -450,8 +463,9 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
   const turn = side ? 1.15 : p.turn, rx = SK.RX * hk, ry = SK.RY * hk;
   const hat = hatTex(c.who, view);
   const drip = (f * 0.004) % 0.09;
+  const sl = cardScreenSlide(c, cam), gp = sl === 1 ? c.p : slidePoint(new THREE.Vector3(...c.p), cam, sl).toArray() as V3;
   return (
-    <group position={c.p} rotation={[0, yaw, 0]}>
+    <group position={gp} rotation={[0, yaw, 0]} scale={sl}>
       <mesh geometry={blobGeo} material={blobMat} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.006, 0]} scale={[0.27 * S, 0.15 * S, 1]} />
       <group scale={[dir * S / Math.sqrt(p.sq), S * p.sq, S]}>
         <group position={[0, hipY, 0]}>

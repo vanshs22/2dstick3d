@@ -17,7 +17,7 @@ export const B = {mArrive: 4.55, sitA: [4.95, 5.5], reach: [15.75, 16.2], lift: 
   bIn: 20.85, bArrive: 23.35, talk: [23.95, 25.35], sitB: [25.7, 26.25]};
 export const GRAB_F = Math.round(B.reach[1] * 30);                    // first frame the lantern is in the hand
 const sA = SEATS.stumpA, sB = SEATS.stumpB;
-const M_WALK0: V3 = [3.9, 0, 9.3], M_STAND: V3 = [sA.p[0], 0, 9.3], M_SEAT: V3 = [sA.p[0], 0, sA.p[2] + SEAT_EDGE];
+const M_WALK0: V3 = [1.9, 0, 9.3], M_STAND: V3 = [sA.p[0], 0, 9.3], M_SEAT: V3 = [sA.p[0], 0, sA.p[2] + SEAT_EDGE];
 const G_WALK0: V3 = [-6.2, 0, 9.95], G_STAND: V3 = [sB.p[0], 0, 9.95], G_SEAT: V3 = [sB.p[0], 0, sB.p[2] + SEAT_EDGE];
 /** handle top of the resting lantern = the grab point */
 export const HANDLE: V3 = [LANTERN_REST[0], LANTERN_REST[1] + LANTERN_H - 0.02, LANTERN_REST[2]];

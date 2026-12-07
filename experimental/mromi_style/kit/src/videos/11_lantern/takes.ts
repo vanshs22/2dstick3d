@@ -6,8 +6,8 @@ const sA = ITEMS.stumpA.p, sB = ITEMS.stumpB.p;
 export const PROPS: Props = {
   camp: [[-0.6, 0.6, 8.6], [2.6, 0.8, 1.2]],
   campL: [[-1.9, 0.55, 9.3], [1.6, 0.6, 0.8]],
-  trunk: [[1, 1.2, 3], 0.9],
-  canopy: [[1, 6.5, 3], 2.4],
+  trunk: [[-3.5, 1.2, 4.5], 0.9],
+  canopy: [[-3.5, 5.6, 4.5], 2.2],
   lantern: [[LANTERN_REST[0], LANTERN_REST[1] + 0.11, LANTERN_REST[2]], 0.16],
   seatA: [[sA[0] - 0.25, 0.5, sA[2]], [0.55, 0.45, 0.3]],
   pair: [[(sA[0] + sB[0]) / 2, 0.55, (sA[2] + sB[2]) / 2], [1.3, 0.55, 0.6]],
@@ -16,7 +16,7 @@ export const TAKES: Take[] = [
   {name: 's1', why: 'geography: the camp, the cold fire, the stump and the crate; Mira walks in from screen right. Slow push.', keys: [
     K(R.s1, 'prop:camp', 'FS', 0, 8, 50, {push: 1.0, dof: 0}), K(R.s1 + 3.4, 'prop:camp', 'FS', -4, 7, 47, {move: 'dolly', dur: 3.4, push: 1.08, dof: 0})]},
   {name: 's2', why: 'she reaches the stump and sits (sit on "sat"). Near-static creep: the action carries the shot.', keys: [
-    K(R.s2, ['woman', 'prop:seatA'], 'FS', 14, 5, 42, {push: 1.0}), K(R.s2 + 3.6, ['woman', 'prop:seatA'], 'FS', 10, 5, 40, {move: 'dolly', dur: 3.6, push: 1.05})]},
+    K(R.s2, ['woman', 'prop:seatA'], 'WS', 14, 5, 42, {push: 1.0}), K(R.s2 + 3.6, ['woman', 'prop:seatA'], 'WS', 10, 5, 40, {move: 'dolly', dur: 3.6, push: 1.05})]},
   {name: 's3', why: 'the wind: tilt up a swaying tree from trunk to canopy (pedestal, the 9:16 move).', keys: [
     K(R.s3, 'prop:trunk', 'WS', 10, 2, 50, {push: 1.0, dof: 0}), K(R.s3 + 2.8, 'prop:canopy', 'WS', 10, 2, 50, {move: 'dolly', dur: 2.8, push: 1.0, dof: 0})]},
   {name: 's4', why: 'Mira seated, eyes on the crate; push in lands on "lantern".', keys: [

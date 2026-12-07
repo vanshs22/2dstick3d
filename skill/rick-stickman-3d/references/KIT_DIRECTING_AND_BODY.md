@@ -103,18 +103,17 @@ The shot list uses the shot-director table: # | In | Beat | Size·angle·lens | 
 
 ## 4. Sharpness: why the old videos looked blurry and the fix
 
-Two causes:
+**Measured cause: the old videos were rendered at 540×960.** That is the Preview composition, run with `--scale=1`. The phone then upscales the frame 2×, which blurs every ink line.
 
-1. **They were rendered at 540×960**, the Preview composition at `--scale=1`. The final render is now the `Video` composition at 1080×1920, run by `tools/render.sh`.
-2. **The card textures were 900 px/m.**
-   - At 1080 wide, a medium-close or close-up head is magnified 1.5–2×, which gives soft faces.
-   - `charparts.ts` now draws them at `ppm × PPM_K` with `PPM_K = 1.8`, so a CU face keeps at least one texel per screen pixel.
-   - To A/B it, use `--props='{"ppmk":1}'`.
+The final render is now the `Video` composition at 1080×1920, run by `tools/render.sh`. `--draft` still renders 540×960 for quick looks; never ship it.
+
+The card textures are drawn at `ppm × PPM_K` with `PPM_K = 1.8`, up from 900 px/m. A/B it with `--props='{"ppmk":1}'`.
+- At 1080, in an MS of 11_lantern f350, the face crop measured Laplacian variance 122.8 at the old density and 123.5 at the new one. Both are crisp.
+- So texture density was **not** the cause at MS. The higher density is only a margin for ECU and CU.
 
 Before shipping:
-- Check a CU still at full size.
-- The face outline must be a crisp 2–4 px ink line, not a grey ramp.
-- Whip blur (`blur` on `whip` moves) and DOF must never sit on the subject at rest. `dof: 0` on inserts keeps a prop sharp.
+- Look at one CU/MS still at full size. The face outline must be a crisp 2–4 px ink line.
+- Whip blur (`blur` on `whip` moves) and DOF must never sit on the subject at rest. Set `dof: 0` on inserts to keep a prop sharp.
 
 ## 5. Worked example
 
