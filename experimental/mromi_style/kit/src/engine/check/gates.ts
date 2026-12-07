@@ -10,8 +10,8 @@
 //   FGBLOCK   a non-subject in the foreground covering the subject
 //   SEAT      seated with no measured seat under the hips / hips not on the seat top / feet off the floor (check_body)
 //   CONTACT   a grab where the hand misses the prop's grab point by > 4 cm (check_body)
-//   DIRECT    unsealed or multi-move takes, no geography opener, no held beat, shots outside 1-5 s (check_direction)
-// Soft warnings (printed, never block): EDGE, OFFC, SIZE, HANDS, FEET, HEADROOM, CAPT, SIGN, MISS, SCREENDIR, RHYTHM
+//   DIRECT    camera direction: MOTIVE VARIETY LANDING STILL LENGTH (check_direction)
+// Soft warnings (printed, never block): EDGE, OFFC, SIZE, HANDS, FEET, HEADROOM, CAPT, SIGN, MISS, SCREENDIR, RHYTHM, SHOTLEN, MOVING, MEDIAN
 import * as THREE from 'three';
 import {TOTAL} from '../core/clock';
 import {stage, velocities} from '../core/staging';
@@ -52,9 +52,10 @@ for (let fr = 0; fr < TOTAL; fr++) {
 for (const i of check(2, 0, TOTAL)) out.push({kind: i.kind, key: i.key, f: i.f, msg: i.msg});
 
 // ---- report ----
-const waived = (g: G) => GATE_WAIVERS.some((w) => w.key === g.key && w.kind === g.kind);
+// a waiver names a shot (or '*' for every shot), a gate kind, and optionally one rule inside it (e.g. 'LENGTH' of DIRECT)
+const waived = (g: G) => (GATE_WAIVERS as {key: string; kind: string; rule?: string}[]).some((w) => (w.key === g.key || w.key === '*') && w.kind === g.kind && (!w.rule || g.msg.includes(w.rule + ' ')));
 const groups = new Map<string, G[]>();
-for (const g of out) { const k = `${g.kind} ${g.key}`; if (!groups.has(k)) groups.set(k, []); groups.get(k)!.push(g); }
+for (const g of out) { const k = `${g.kind} ${g.key}${g.kind === 'DIRECT' ? ' ' + (g.msg.match(/([A-Z]{4,}) -/)?.[1] ?? '') : ''}${HARD.includes(g.kind) && waived(g) ? ' ' : ''}`;   /* waived items group apart (a waiver may cover one rule only) */ if (!groups.has(k)) groups.set(k, []); groups.get(k)!.push(g); }
 let hard = 0, soft = 0, wv = 0;
 const lines: string[] = [];
 for (const [k, l] of groups) {

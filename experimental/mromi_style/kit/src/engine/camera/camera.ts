@@ -7,6 +7,7 @@
 //  - The camera runs on the real clock (smooth), staging runs on the old clock via warp() exactly as before.
 //  - Handheld noise ~0 (reference measured 0.15-0.8 px rms @1080); short small kicks only on real hits.
 import * as THREE from 'three';
+import gsap from 'gsap';
 
 export const ASPECT = 9 / 16;
 const D2R = Math.PI / 180;
@@ -172,7 +173,8 @@ export const flashAt = (rt: number) => { for (const x of FLASHES) { const d = Ma
 
 // ---------------- evaluation ----------------
 const DOF: Record<Size, number> = {ECU: 30, CU: 28, MCU: 22, MS: 17, FS: 12, WS: 7, EWS: 3};
-const easeF = (k: Setup['ease'] | 'ref', u: number) => { u = cl(u); if (k === 'ref') u = Math.pow(u, 0.8); return k === 'lin' ? u : k === 'out' ? 1 - (1 - u) * (1 - u) : k === 'in' ? u * u : u * u * (3 - 2 * u); };   // 'ref': velocity peak at ~42 % of the move (reference median 40 %)
+const SNAP = gsap.parseEase('expo.out');
+const easeF = (k: Setup['ease'] | 'ref', u: number) => { u = cl(u); if (k === 'snap') return SNAP(u); if (k === 'ref') u = Math.pow(u, 0.8); return k === 'lin' ? u : k === 'out' ? 1 - (1 - u) * (1 - u) : k === 'in' ? u * u : u * u * (3 - 2 * u); };   // 'ref': velocity peak at ~42 % of the move (reference median 40 %)
 export type Cam = {p: THREE.Vector3; l: THREE.Vector3; fov: number; roll: number; yaw: number; pitch: number; blur: number; key: string; focus: number; cInf: number; setup: Setup; shot: string; anchor: THREE.Vector3};
 // ---- take timeline ----
 const t0Of = (t: Take) => (SHOT_REAL[t.name] !== undefined && Math.abs(SHOT_REAL[t.name] - t.keys[0].at) < 1e-6 ? span(t.name)[0] : t.keys[0].at);   // snap to the staging beat's first frame
@@ -250,7 +252,7 @@ function solvedAt(rt: number): Solved & {u: number; moving: boolean; move?: Move
   const {tk, j, moving, u} = takeState(rt);
   const B = heldAt(tk, j, rt);
   if (!moving) return {...B, u: 1, moving, j};
-  const A = heldAt(tk, j - 1, rt), s = tk.ks[j].s, mv = s.move ?? 'arc', e = easeF('ref', u);
+  const A = heldAt(tk, j - 1, rt), s = tk.ks[j].s, mv = s.move ?? 'arc', e = easeF(s.ease ?? 'ref', u);   // a key's own ease shapes its travel (direct() curves); unset = reference curve
   const lerpV = (a: THREE.Vector3, b: THREE.Vector3, t: number) => a.clone().lerp(b, t);
   const dA = A.p.distanceTo(A.anchor), dB = B.p.distanceTo(B.anchor);
   if (mv === 'arc' || mv === 'pullpush') {   // orbit about a travelling aim point

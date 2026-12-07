@@ -7,7 +7,7 @@ export type Setup = {
   az: number; el: number; fov: number;   // camera direction from the subject (deg; az 0 = camera on +z looking -z), vertical fov
   push?: number;         // subject scale at the end of the setup (1.1 = 10 % bigger)
   arc?: number; crane?: number; fov1?: number; roll?: number; roll1?: number;
-  ease?: 'io' | 'lin' | 'out' | 'in';
+  ease?: 'io' | 'lin' | 'out' | 'in' | 'snap';   // snap = gsap expo.out (shock / whip)
   settle?: [number, number];   // quick ease-out push at the cut: [start scale deficit, seconds] (reference: shots open on a short push)
   sx?: number; sy?: number;    // screen placement shift of the framing rect (NDC)
   pan?: boolean;         // keep the position of the setup start, only re-aim at the subject
@@ -25,7 +25,9 @@ const U = (at: number, sub: string | string[], size: Size, az: number, el: numbe
   ({at, sub: Array.isArray(sub) ? sub : [sub], size, az, el, fov, ...o});
 export const K = U;   // a key of a take (same signature as a setup)
 export {U};
-export type Take = {name: string; keys: Setup[]; why?: string};
+/** what direct() planned for a take (read by the direction gates) */
+export type Directed = {intent: string; move: string; from: Size; to: Size; angle: string; amount: number; start: number; land: number; curve?: string};
+export type Take = {name: string; keys: Setup[]; why?: string; dir?: Directed};
 export type Kick = {t: number; a: number; z: number};
 export type Whip = {t: number; s: number};
 export type Flash = {t: number; a: number};

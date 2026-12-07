@@ -6,6 +6,7 @@ import {staticFile, delayRender, continueRender} from 'remotion';
 import * as THREE from 'three';
 import {NOINK} from '../look/ink';
 import {REAL} from '../look/real';
+import {XV} from '../look/look';
 import {PH_H} from './ph_dims';
 export type V3 = [number, number, number];
 export const S = 0.6;   // Forma assumes a 1.75 m person; the rig is about 1.0 m, so every prop is scaled by this
@@ -237,7 +238,7 @@ export const Building = ({kit, p, ry = 0, ground, upper, floors, sides = 2, core
  *  REAL scenes: a clearcoat plane reads as cyan plastic. Shallow band: a sand-tinted transparent strip over the beach edge. */
 import {Water as ThreeWater} from 'three/examples/jsm/objects/Water.js';
 export const SeaReal = ({z0 = 0, f, sun = new THREE.Vector3(0.4, 0.8, 0.3), color = '#0b3f57'}: {z0?: number; f: number; sun?: THREE.Vector3; color?: string}) => {
-  const w = useMemo(() => { const n = waterNormal(0.3); const o = new ThreeWater(new THREE.PlaneGeometry(400, 300), {textureWidth: 1024, textureHeight: 1024, waterNormals: n,
+  const w = useMemo(() => { const n = waterNormal(0.3); const o = new ThreeWater(new THREE.PlaneGeometry(400, 300), {textureWidth: XV('wtex', 1024), textureHeight: XV('wtex', 1024), waterNormals: n,
     sunDirection: sun.clone().normalize(), sunColor: 0xfff4e0, waterColor: new THREE.Color(color).getHex(), distortionScale: 3.7, alpha: 1, fog: true});
     o.rotation.x = -Math.PI / 2; o.position.set(0, -0.05, z0 - 150); (o.material as THREE.ShaderMaterial).uniforms.size.value = 1.2; return o; }, []);
   (w.material as THREE.ShaderMaterial).uniforms.time.value = f / 30 * 0.6;
