@@ -65,13 +65,34 @@ export const waterNormal = (seed: number) => { const N = 256, h = new Float32Arr
   const c = document.createElement('canvas'); c.width = c.height = N; const g = c.getContext('2d')!, im = g.createImageData(N, N);
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const dx = h[y * N + (x + 1) % N] - h[y * N + (x + N - 1) % N], dy = h[((y + 1) % N) * N + x] - h[((y + N - 1) % N) * N + x], l = Math.hypot(dx * 0.8, dy * 0.8, 1), i = (y * N + x) * 4; im.data[i] = (-dx * 0.8 / l * 0.5 + 0.5) * 255; im.data[i + 1] = (-dy * 0.8 / l * 0.5 + 0.5) * 255; im.data[i + 2] = (1 / l * 0.5 + 0.5) * 255; im.data[i + 3] = 255; }
   g.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(36, 12); t.anisotropy = 8; return t; };
+// sea: subdivided plane with 4 Gerstner waves (vertex height + analytic normals), depth colour gradient shallow->deep, crest foam, fresnel sky reflection from the HDRI,
+// horizon haze, plus a drifting detail normal map. Driven by the frame number only.
+const seaMat = (nrm: THREE.Texture) => { const m = new THREE.MeshPhysicalMaterial({color: '#2a7a90', roughness: 0.16, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.25, envMapIntensity: 1.5, normalMap: nrm, normalScale: new THREE.Vector2(0.35, 0.35)});
+  m.onBeforeCompile = (sh) => { sh.uniforms.uWT = WIND_T;
+    sh.vertexShader = `uniform float uWT; varying float vWy; varying float vWz;
+      const vec4 WA = vec4(0.07, 0.045, 0.03, 0.02), WK = vec4(0.9, 1.7, 2.9, 4.6), WS = vec4(1.1, 1.5, 1.9, 2.4);
+      const vec2 D0 = vec2(0.2, -1.), D1 = vec2(-0.5, -0.85), D2 = vec2(0.8, -0.6), D3 = vec2(-0.9, -0.4);\n` + sh.vertexShader
+      .replace('#include <beginnormal_vertex>', `float wy = 0., wdx = 0., wdz = 0.;
+        for (int i = 0; i < 4; i++) { vec2 d = i == 0 ? D0 : i == 1 ? D1 : i == 2 ? D2 : D3; float k = WK[i], a = WA[i], ph = k * dot(d, position.xz) + uWT * WS[i]; wy += a * sin(ph); wdx += a * k * d.x * cos(ph); wdz += a * k * d.y * cos(ph); }
+        float aw = smoothstep(9., -2., position.z); wy *= aw; wdx *= aw; wdz *= aw;
+        vec3 objectNormal = normalize(vec3(-wdx, 1., -wdz)); vWy = wy; vWz = position.z - 8.;
+        #ifdef USE_TANGENT
+        vec3 objectTangent = vec3(tangent.xyz);
+        #endif`)
+      .replace('#include <begin_vertex>', 'vec3 transformed = vec3(position.x, position.y + wy, position.z);');
+    sh.fragmentShader = 'varying float vWy; varying float vWz;\n' + sh.fragmentShader
+      .replace('#include <color_fragment>', `#include <color_fragment>
+        float dep = smoothstep(2.0, -26.0, vWz); diffuseColor.rgb = mix(vec3(0.17, 0.46, 0.48), vec3(0.025, 0.13, 0.24), pow(dep, 0.6));
+        float crest = smoothstep(0.06, 0.11, vWy); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.92, 0.97, 0.97), crest * 0.5);`)
+      .replace('#include <opaque_fragment>', `float hz = smoothstep(40., 150., length(vViewPosition)); outgoingLight = mix(outgoingLight, vec3(0.62, 0.74, 0.86), hz * 0.7);
+        #include <opaque_fragment>`); };
+  return m; };
 export const Water = ({x, f}: {x: number; f: number}) => {
-  const [a, b] = useMemo(() => [waterNormal(0.3), waterNormal(1.7)], []);
-  a.offset.set(f * 0.0041, f * 0.0017); b.offset.set(-f * 0.0029, f * 0.0036);
+  const [a, mat, geo] = useMemo(() => { const n = waterNormal(0.3), g = new THREE.PlaneGeometry(260, 120, 360, 180); g.rotateX(-Math.PI / 2); return [n, seaMat(n), g] as const; }, []);
+  setWind(f); a.offset.set(f * 0.0041, f * 0.0017);
   const wash = 0.5 + 0.5 * Math.sin(f * 0.07), wash2 = 0.5 + 0.5 * Math.sin(f * 0.07 + 2.1);
   return (<group>
-    <mesh position={[x, -0.05, -8]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[260, 60]} /><meshPhysicalMaterial color="#1d5870" roughness={0.1} metalness={0} clearcoat={1} envMapIntensity={1.6} normalMap={a} normalScale={new THREE.Vector2(0.5, 0.5)} /></mesh>
-    <mesh position={[x, -0.04, -8]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[260, 60]} /><meshPhysicalMaterial color="#2a7088" transparent opacity={0.45} roughness={0.1} metalness={0} envMapIntensity={1.6} normalMap={b} normalScale={new THREE.Vector2(0.5, 0.5)} /></mesh>
+    <mesh position={[x, -0.12, -8]} geometry={geo} material={mat} />
     {[[wash, 0], [wash2, 0.35]].map(([w, o], i) => <mesh key={i} position={[x, 0.015 + i * 0.002, 1.1 - (w as number) * 0.7 - (o as number) * 0.2]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[120, 0.12 + (w as number) * 0.25]} /><meshBasicMaterial color="#f4f8f8" transparent opacity={0.25 + (1 - (w as number)) * 0.5} toneMapped={false} depthWrite={false} /></mesh>)}
   </group>);
 };
@@ -105,9 +126,21 @@ import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 export const GLB: Record<string, THREE.Object3D> = {};
 export const loadModels = (names: string[]): Promise<void> => { const h = delayRender('models', {timeoutInMilliseconds: 300000}), L = new GLTFLoader(); return Promise.all(names.map((n) => new Promise<void>((res) => L.load(staticFile(`models/${n}/${n}.gltf`), (g) => { GLB[n] = g.scene; res(); }, undefined, () => res())))).then(() => { setTimeout(() => continueRender(h), 1000); }); };
 // h = height in rig metres (real object height x 0.6); sits on y=0, centred on x/z
-export const Mdl: React.FC<{src: string; p: V3; h: number; ry?: number; tint?: string}> = ({src, p, h, ry = 0, tint}) => {
+// wind: vertex sway grows with height^2 (trunk still, crown moves), gusts by position, fast leaf flutter; driven by WIND_T (set per frame by setWind) so every frame is deterministic
+export const WIND_T = {value: 0};
+export const setWind = (f: number) => { WIND_T.value = f / 30; };
+const windify = (mm: THREE.Material, ht: number, amp: number, leaf: number) => {
+  const m = mm.clone() as THREE.MeshStandardMaterial;
+  m.onBeforeCompile = (sh) => { sh.uniforms.uWT = WIND_T; sh.uniforms.uHt = {value: ht}; sh.uniforms.uAmp = {value: amp}; sh.uniforms.uLeaf = {value: leaf};
+    sh.vertexShader = 'uniform float uWT,uHt,uAmp,uLeaf;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+      vec3 wp0 = (modelMatrix * vec4(transformed, 1.)).xyz; float hh = clamp((wp0.y - modelMatrix[3].y) / uHt, 0., 1.); hh *= hh;
+      float ph = modelMatrix[3].x * 0.35 + modelMatrix[3].z * 0.21; float gust = 0.55 + 0.45 * sin(uWT * 0.7 + ph);
+      vec3 dW = vec3(1., 0., 0.35) * (0.5 + 0.5 * sin(uWT * 1.9 + ph + wp0.y * 0.6) + 0.6 * gust) * uAmp * uHt * hh + vec3(0.6, 0.3, 0.6) * sin(uWT * 9. + wp0.x * 5. + wp0.y * 7.) * 0.012 * uHt * hh * uLeaf;
+      transformed += inverse(mat3(modelMatrix)) * dW;`); };
+  m.customProgramCacheKey = () => 'wind'; return m; };
+export const Mdl: React.FC<{src: string; p: V3; h: number; ry?: number; tint?: string; wind?: number; leaf?: number}> = ({src, p, h, ry = 0, tint, wind = 0, leaf = 1}) => {
   const g = useMemo(() => { const o = GLB[src]; if (!o) return null; const c = o.clone(true), bb = new THREE.Box3().setFromObject(c), sz = bb.getSize(new THREE.Vector3()), k = h / sz.y, w = new THREE.Group();
-    c.traverse((m) => { const q = m as THREE.Mesh; if (q.isMesh) { q.castShadow = q.receiveShadow = true; const ms = (Array.isArray(q.material) ? q.material : [q.material]) as THREE.MeshStandardMaterial[]; for (const mm of ms) { mm.envMapIntensity = 0.9; if (tint) mm.color = new THREE.Color(tint); } } });
+    c.traverse((m) => { const q = m as THREE.Mesh; if (q.isMesh) { q.castShadow = q.receiveShadow = true; const ms = (Array.isArray(q.material) ? q.material : [q.material]) as THREE.MeshStandardMaterial[]; const nm = ms.map((mm) => { const w = wind ? windify(mm, h, wind, leaf) as THREE.MeshStandardMaterial : mm; w.envMapIntensity = 0.9; if (tint) w.color = new THREE.Color(tint); return w; }); q.material = Array.isArray(q.material) ? nm : nm[0]; } });
     c.position.set(-(bb.min.x + bb.max.x) / 2, -bb.min.y, -(bb.min.z + bb.max.z) / 2); w.add(c); w.scale.setScalar(k); return w; }, [src, h]);
   return g ? <primitive object={g} position={p} rotation={[0, ry, 0]} /> : null;
 };
