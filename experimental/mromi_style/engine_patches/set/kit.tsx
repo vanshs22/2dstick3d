@@ -99,3 +99,15 @@ export const Books = ({p, w, n, seed = 1}: {p: V3; w: number; n: number; seed?: 
     m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; }, []);
   return <instancedMesh ref={ref} args={[undefined, undefined, n]} position={p} castShadow><boxGeometry args={[1, 1, 1]} /><meshStandardMaterial roughness={0.6} /></instancedMesh>;
 };
+
+// ---- real CC0 models (Poly Haven glTF, fetched by experimental/mromi_style/fetch_models.py into public/models)
+import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+export const GLB: Record<string, THREE.Object3D> = {};
+export const loadModels = (names: string[]): Promise<void> => { const h = delayRender('models'), L = new GLTFLoader(); return Promise.all(names.map((n) => new Promise<void>((res) => L.load(staticFile(`models/${n}/${n}.gltf`), (g) => { GLB[n] = g.scene; res(); }, undefined, () => res())))).then(() => { setTimeout(() => continueRender(h), 1000); }); };
+// h = height in rig metres (real object height x 0.6); sits on y=0, centred on x/z
+export const Mdl: React.FC<{src: string; p: V3; h: number; ry?: number; tint?: string}> = ({src, p, h, ry = 0, tint}) => {
+  const g = useMemo(() => { const o = GLB[src]; if (!o) return null; const c = o.clone(true), bb = new THREE.Box3().setFromObject(c), sz = bb.getSize(new THREE.Vector3()), k = h / sz.y, w = new THREE.Group();
+    c.traverse((m) => { const q = m as THREE.Mesh; if (q.isMesh) { q.castShadow = q.receiveShadow = true; const ms = (Array.isArray(q.material) ? q.material : [q.material]) as THREE.MeshStandardMaterial[]; for (const mm of ms) { mm.envMapIntensity = 0.9; if (tint) mm.color = new THREE.Color(tint); } } });
+    c.position.set(-(bb.min.x + bb.max.x) / 2, -bb.min.y, -(bb.min.z + bb.max.z) / 2); w.add(c); w.scale.setScalar(k); return w; }, [src, h]);
+  return g ? <primitive object={g} position={p} rotation={[0, ry, 0]} /> : null;
+};
