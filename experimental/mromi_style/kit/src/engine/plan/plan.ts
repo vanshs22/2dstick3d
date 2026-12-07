@@ -2,7 +2,8 @@
 // wrappers around these functions (tools/plan_build.mjs writes them), so the plan is the only place a story is written down.
 // Units: positions in kit units (the rig is about 1 m), place-local (the place's origin is added here); seat and h in REAL metres.
 // Times: a word ref ("lantern", "key#2") or seconds, resolved against the voice's words (camera/direct timeOf).
-import {timeOf, type Shot} from '../camera/direct';
+import {timeOf, cutsOf, type Shot} from '../camera/direct';
+export {cutsOf};
 import {type PersonP, type ActName, seq} from '../chars/rig';
 import {RS} from '../set/kit';
 import {PH_H} from '../set/ph_dims';
@@ -23,9 +24,6 @@ export const STAND_OFF = 0.45;
 /** a seated person's feet are this far in front of the seat centre (the SEAT gate needs the front edge: legs stay visible) */
 export const SEAT_EDGE = 0.16;
 
-/** cut time (s) of each shot: its cut_word, else its start */
-export const cutsOf = (shots: Shot[], words: Words): Record<string, number> =>
-  Object.fromEntries((shots as any[]).map((s, i) => [s.name, i === 0 ? 0 : timeOf(s.cut_word ?? s.start, words)]));
 
 /** the scene (plan/scenes.json row) on screen at time t */
 export function sceneAtT(t: number, shots: Shot[], cuts: Record<string, number>, scenes: SceneRow[]): SceneRow {

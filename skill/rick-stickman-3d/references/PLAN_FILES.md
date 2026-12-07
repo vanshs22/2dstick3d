@@ -189,18 +189,20 @@ The lint does not run `kit_story_lint.mjs`. Run that on story.json separately wh
 `takes.ts`, `solids.ts`, `look.ts` and `set.tsx` (plus `ENGINE`, `VERSION`, `tsconfig.json`). The files are thin: each reads the plan at
 run time through the kit's `engine/plan/plan.ts`, `engine/camera/direct.ts` and `engine/set/world.tsx`. Never edit a generated file
 (its first line says so): change the plan and build again. A hand-written file that would be overwritten is kept as `<name>.hand`.
-`--check` runs the type check and the gates and prints `PLAN BUILD: PASS` or `FAIL`.
+`--check` runs the type check (only errors in the video's own files count: the shared engine has known JSX typing noise) and the gates and prints `PLAN BUILD: PASS` or `FAIL`.
 
 Inputs: the five plan files, an optional `plan/cards.json` (graphic cards, `t0`/`t1` may be word refs), and `words.gen.ts`
 (`GEN_WORDS`, `SENT_LEN`, from transcribe.py). Gate waivers go in story.json `waivers` (each with a why).
 
-How the plan becomes staging (`planPeople`):
+How the plan becomes staging (`planPeople`, self-test: `npx tsx --tsconfig src/videos/<any>/tsconfig.json tools/plan_test.ts`):
 - Blocking keys say where a person is at a time. A vec2 is in the place's own coordinates (the place origin is added); a string is a
   world object of the place on screen at that time: the person stands 0.45 kit units in front of it (+z), or, for an object with a
   `seat`, on its front edge (0.16) so the SEAT gate sees the legs.
 - Between two keys at different spots the person moves for the whole gap, with the gait the pose track has there (run, carry,
   else walk). The pace comes from the distance and the time, using each gait's measured ground speed (walk 0.229, run 0.484,
   carry 0.149 kit units per second at pace 1), so the feet do not slide. A pace outside 0.8-2.2 stops the build: move the keys.
+  The cast has short legs, so plan short walks: a walk covers at most about 0.5 kit units per second (pace 2.2), a run about
+  1.06, carry 0.33. Crossing 2 kit units takes 4 s or more on foot; for longer distances cut, or run.
   Moving mostly along x films in side view, mostly along z in front view.
 - The pose track gives the act (its frame count starts at its own key, so gestures pop in once); faces change only the expression.
 - `sit_chair` with a blocking key on a seat object sits on that seat (seat height from world.json, the rig's entry curve).

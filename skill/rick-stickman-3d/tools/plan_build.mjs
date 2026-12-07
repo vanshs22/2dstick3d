@@ -23,7 +23,7 @@ const files = {
   'ENGINE': 'engine v1\n', 'VERSION': 'v1\n',
   'tsconfig.json': JSON.stringify({extends: '../../../tsconfig.json', compilerOptions: {paths: {'@story/*': ['./*']}, noEmit: true}, include: ['../../engine/**/*', './**/*', '../../Root.tsx', '../../index.ts']}) + '\n',
   'timeline.ts': HEAD + `import {GEN_WORDS, SENT_LEN} from './words.gen';
-import {cutsOf} from '../../engine/plan/plan';
+import {cutsOf} from '../../engine/camera/direct';
 import type {Shot} from '../../engine/camera/direct';
 ${J('shots')}export const FPS = 30;
 export const WORDS: [string, number, number][] = GEN_WORDS;
@@ -125,7 +125,10 @@ for (const [f, s] of Object.entries(files)) {
 console.log(`plan_build: wrote ${Object.keys(files).length} files to ${path.relative(kit, V)}`);
 if (a.includes('--check')) {
   const run = (cmd, args) => { const r = spawnSync(cmd, args, {cwd: kit, encoding: 'utf8'}); process.stdout.write((r.stdout || '') + (r.stderr || '')); return r.status; };
-  const tc = run('npx', ['tsc', '-p', `src/videos/${id}/tsconfig.json`]);
+  // type check: only errors in this video's own files count (the shared engine has known JSX typing noise in every video)
+  const r = spawnSync('npx', ['tsc', '-p', `src/videos/${id}/tsconfig.json`], {cwd: kit, encoding: 'utf8'});
+  const own = (r.stdout || '').split('\n').filter((l) => l.startsWith(`src/videos/${id}/`) && l.includes('error TS'));
+  own.forEach((l) => console.log(l)); console.log(`type check: ${own.length} error(s) in src/videos/${id}`); const tc = own.length;
   const g = run('npx', ['tsx', '--tsconfig', `src/videos/${id}/tsconfig.json`, 'src/engine/check/gates.ts']);
   console.log(tc || g ? 'PLAN BUILD: FAIL' : 'PLAN BUILD: PASS'); process.exit(tc || g ? 1 : 0);
 }

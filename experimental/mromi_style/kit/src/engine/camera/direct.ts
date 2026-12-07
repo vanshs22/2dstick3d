@@ -47,6 +47,10 @@ export function timeOf(w: When, words: [string, number, number][]): number {
   return hits[n - 1][1];
 }
 
+/** cut time (s) of each shot: its cut_word, else its start (the first shot cuts at 0) */
+export const cutsOf = (shots: Shot[], words: [string, number, number][]): Record<string, number> =>
+  Object.fromEntries(shots.map((s, i) => [s.name, i === 0 ? 0 : timeOf(s.cut_word ?? s.start, words)]));
+
 /** shots -> takes. cuts = the story's SHOT_REAL (cut time of each shot); without it a take starts at its `start`. */
 export function direct(shots: Shot[], words: [string, number, number][], cuts: Record<string, number> = {}): Take[] {
   return shots.map((sh, i) => {
