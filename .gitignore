@@ -4,3 +4,4 @@ node_modules/
 *.pyc
 stickworld/forma/.tool/
 stickworld/assets/real/
+graphify-out/
