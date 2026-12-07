@@ -1,23 +1,27 @@
-# Voice for the 30 s story: piper per sentence, fitted into its window (tempo only), words.json by character share. No speech-to-text.
+# Voice for a story: piper per sentence at its NATURAL tempo, laid end to end with pauses. The picture is timed to this voice,
+# never the other way round: no atempo, no stretch, no trimming inside a sentence.
+# usage: make_voice.py story.json outdir [lead=0.35] [gap=0.32]
+#   story.json: [[t0_ignored, "sentence"], ...]; a sentence that starts with "|" gets a long beat pause (0.7 s) before it.
+#   writes outdir/voice.wav (48 kHz mono) and outdir/sentences.json [[start_s, text], ...] for align_words.py.
 import json, subprocess, wave, sys, numpy as np, os
-OUT = sys.argv[1]; SR = 48000; MODEL = '/tmp/claude-0/voices/en_US-ryan-high.onnx'
-S = json.load(open(os.path.join(os.path.dirname(__file__), '..', 'story.json')))
-buf = np.zeros(int(30.2 * SR)); words = []
+story, OUT = sys.argv[1], sys.argv[2]; LEAD = float(sys.argv[3]) if len(sys.argv) > 3 else 0.35; GAP = float(sys.argv[4]) if len(sys.argv) > 4 else 0.32
+SR = 48000; MODEL = os.environ.get('PIPER_MODEL', '/tmp/claude-0/voices/en_US-ryan-high.onnx')
+S = json.load(open(story)); os.makedirs(OUT, exist_ok=True)
 def rd(p):
     w = wave.open(p); x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(float) / 32768; return x, w.getframerate()
-for i, (t0, txt) in enumerate(S):
-    win = (S[i + 1][0] if i + 1 < len(S) else 29.8) - t0 - 0.12
-    raw = f'{OUT}/s{i}.wav'; fit = f'{OUT}/s{i}_48.wav'
-    subprocess.run(['piper', '-m', MODEL, '-f', raw, '--length-scale', '1.05'], input=txt.encode(), check=True, capture_output=True)
-    x, sr = rd(raw); nz = np.where(np.abs(x) > 0.01)[0]; dur = (nz[-1] - nz[0]) / sr
-    tempo = min(1.5, max(1.0, dur / win))
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', raw, '-af', f'atempo={tempo:.4f}', '-ar', str(SR), '-ac', '1', fit], check=True)
-    y, _ = rd(fit); nz = np.where(np.abs(y) > 0.01)[0]; a, b = nz[0], nz[-1]; y = y[a:b]
-    n0 = int(t0 * SR); buf[n0:n0 + len(y)] += y[:len(buf) - n0]
-    d = len(y) / SR; ws = txt.split(' '); tot = sum(len(w) + 1 for w in ws); c = 0
-    for w in ws:
-        s0 = t0 + d * c / tot; c += len(w) + 1; words.append([w, round(s0, 3), round(t0 + d * c / tot - 0.04, 3)])
-    print(i, f'{dur:.2f}s win {win:.2f} tempo {tempo:.2f}', 'OVER' if len(y) / SR > win else '')
+parts, t, sent = [], LEAD, []
+for i, (_, txt) in enumerate(S):
+    beat = txt.startswith('|'); txt = txt.lstrip('|').strip()
+    if i: t += 0.7 if beat else GAP
+    raw = f'{OUT}/s{i}.wav'; r48 = f'{OUT}/s{i}_48.wav'
+    subprocess.run(['piper', '-m', MODEL, '-f', raw, '--length-scale', '1.0'], input=txt.encode(), check=True, capture_output=True)
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', raw, '-ar', str(SR), '-ac', '1', r48], check=True)   # resample only
+    y, _ = rd(r48); nz = np.where(np.abs(y) > 0.01)[0]; y = y[max(0, nz[0] - 240): nz[-1] + 480]   # trim silence at the ends only
+    parts.append((t, y)); sent.append([round(t, 3), txt]); t += len(y) / SR
+    print(i, f'{t - len(y) / SR:6.2f}-{t:6.2f}s', txt)
+buf = np.zeros(int((t + 0.6) * SR))
+for t0, y in parts: n0 = int(t0 * SR); buf[n0:n0 + len(y)] += y
 buf = buf / max(1e-9, np.abs(buf).max()) * 0.9
 with wave.open(f'{OUT}/voice.wav', 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((buf * 32767).astype(np.int16).tobytes())
-json.dump(words, open(f'{OUT}/words.json', 'w'))
+json.dump(sent, open(f'{OUT}/sentences.json', 'w'))
+print(f'voice end {t:.2f}s (file {len(buf) / SR:.2f}s)')

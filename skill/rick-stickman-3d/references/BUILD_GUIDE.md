@@ -1,5 +1,7 @@
 # Build guide: from shot plan to frames on engine A (animated-shorts-kit v2)
 
+> Current rules (seats, grabs, directing gates, sharpness, setup from the repo copy): `KIT_DIRECTING_AND_BODY.md`. They win over anything older below.
+
 Engine = Remotion + three.js (@react-three/fiber) + postprocessing. `tools/setup.sh` installs it and patches it.
 Kit docs land in `<project>/kit_references/` (WORKFLOW, CAMERA, SHAPES, CHECKS, LIGHT). `measured/KIT-ENGINE.md` explains internals.
 
