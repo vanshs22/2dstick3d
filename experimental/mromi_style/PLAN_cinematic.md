@@ -107,7 +107,7 @@ In `src/engine/chars/rig.tsx` add acts: `run`, `kneel`, `crouch`, `carry` (two h
 
 ## Task 8: motion graphics, captions, transitions (GSAP)
 
-- Add `gsap` to the kit. A `useGsap(build)` hook builds a paused timeline once and calls `tl.seek(frame / fps)` every frame (deterministic).
+- Add `@remotion/gsap` (`npx remotion add @remotion/gsap`) and `gsap` (`npm i --save-exact gsap`) to the kit; use its `useGsapTimeline()` (paused timeline seeked to the current frame). Remotion rule: every frame is a pure function of `useCurrentFrame()`.
 - Look up GitHub motion-graphics components for Remotion (e.g. remotion-dev templates, remotion-animated) and reuse what fits; record what was used in the kit README.
 - Graphic cards: full-frame `Card` (calendar "MONTH 6", document, map, number counter) with GSAP entry and exit.
 - Captions: chunker = 1-2 words per caption; a function word (a, the, of, to, in, on, and, his, her ...) rides with the next word; lowercase; ~70 % of frame height.
@@ -129,6 +129,8 @@ Write a 30 s true story that needs: walk, run, sit on a chair, carry, two places
 540 animatic, then 1080 final with sound at -14 LUFS; contact sheets; side by side with the reference sheets; `measure.py` numbers vs references.
 
 ## Task 12: skill consolidation
+
+Also fold in the relevant rules of the official Remotion skills (https://github.com/remotion-dev/skills, remotion-best-practices) and CloudAI-X/threejs-skills (MIT: threejs-animation, -lighting, -performance, -postprocessing) where they apply to the kit; cite them.
 
 Rewrite `SKILL.md` as one ordered recipe on the kit engine: plan files -> lint -> build -> gates -> stills -> animatic -> final. Move old references to `references/archive/`
 (not referenced by SKILL.md). New references: PLAN_FILES.md, CAMERA_DIRECTION.md (the intent table), WORLD_BIBLE.md, PERFORMANCE.md, LOOK.md, RENDER.md.
