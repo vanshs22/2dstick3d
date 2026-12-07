@@ -34,3 +34,20 @@ Caveat: that skill says half-size stills read falsely soft, so the sharpness num
 ## Not taken
 - The skill's characters (FlatChar) are its own design; we keep ours.
 - Its look is for story Shorts. The long-form (16:9) rules (calm holds, no captions) do not apply to our Shorts.
+
+## Camera and movement check on story30b.mp4 (rick-clips-shorts QA scripts)
+| measure | story30b | their target |
+|---|---|---|
+| hard cuts | 11 | about 0 (113 of 154 joins are dissolves of about 6 frames) |
+| cuts per second | 0.33 | transitions 0.2-0.3 |
+| place changes per second | 0.47 | at most 0.2 |
+| median hold | 1.63 s | at least 2 s |
+| first 6 s | 3 events | at most 3 |
+| busy (activity.py) | 4.58 | at least 7.5 |
+| action mean | 11.81 | at least 10.5 |
+| still frames / fast frames | 2.7 % / 35 % | at most 15 % / at most 40 % |
+| flicker spikes (flicker.py) | 22, worst at 23.7 s, 14.8 s, 14.3 s | none |
+Fixes: replace hard cuts with 6-frame dissolves or glides, hold shots to 2 s or more, fewer place changes, more things moving in each shot (extras, props, effects), and look at frames 711, 443 and 428 for the flicker.
+
+## Before and after (scenes plate): `before_after_scenes.jpg`
+Measured with look_metrics at 540x960: edges street 2.2 to 2.9 %, brightness street L* 30 to 37, vivid pixels 10 to 15 %, grain 0.56 to 0.44. Not yet fixed: kitchen warm share 94 %, pebbles too large and sparse, rug too loud.

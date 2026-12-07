@@ -1,0 +1,2 @@
+story30b.mp4            30.0s cuts/s 0.33 moves/s 0.20 events/s 0.53 places/s 0.47 | first 6 s: 3 ev, 2 cuts, 2 places | hold med 1.63 mean 1.56 | fast 13.1%
+MEDIAN {'cuts_per_s': 0.33, 'moves_per_s': 0.2, 'events_per_s': 0.53, 'place_changes_per_s': 0.47, 'first6_events': 3.0, 'first6_cuts': 2.0, 'first6_places': 2.0, 'median_hold_s': 1.63, 'mean_hold_s': 1.56, 'fast_frame_pct': 13.1}
