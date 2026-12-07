@@ -10,7 +10,7 @@ import {X0, shotAt} from './stage';
 import {SHOT_START} from './timeline';
 import {FD} from './formaData';
 import {S, V3, registerForma, PBR_READY, Pl, Bx, Cy, Ball, Bush, Scatter, Rain, Flame, Books, FG, Glow, Tex, cv, signT, Mdl, loadModels} from '../../engine/set/kit';
-const MODELS_READY = loadModels(['fir_tree_01','pine_tree_01','stone_fire_pit','tree_stump_01','shrub_01','rock_moss_set_01','grass_medium_01','fire_hydrant','street_lamp_01','painted_wooden_bench','metal_trash_can','planter_box_01','modular_chainlink_fence','trashbag','wooden_bookshelf_worn','WoodenChair_01','vintage_oil_lamp','potted_plant_01','Rockingchair_01']);
+const MODELS_READY = loadModels(['island_tree_01','island_tree_02','pine_sapling_small','stone_fire_pit','tree_stump_01','shrub_01','rock_moss_set_01','grass_medium_01','fire_hydrant','street_lamp_01','painted_wooden_bench','metal_trash_can','planter_box_01','modular_chainlink_fence','trashbag','wooden_bookshelf_worn','WoodenChair_01','vintage_oil_lamp','potted_plant_01','Rockingchair_01']);
 registerForma(FD);
 export const AUDIO: {voice: string | null; bed: string | null} = {voice: null, bed: null};
 export const useSetData = () => null as any;
@@ -42,7 +42,7 @@ const Camp = ({x, f}: {x: number; f: number}) => (<group>
   <Pl p={[x, -0.01, 8]} rx={-Math.PI / 2} s={[70, 40]} c="#34502c" />
   <Scatter p={[x, 0, 9]} w={26} d={18} n={26000} size={0.02} cols={['#3f7a34', '#58963f', '#2e6a34', '#6aa84a', '#4a8a3a']} kind="blade" seed={21} />
   <Scatter p={[x, 0, 9]} w={20} d={12} n={1200} size={0.03} cols={['#6a665f', '#7a766f', '#5a564f']} seed={23} />
-  {[[-12, 0, 0, 8], [-8, -2, 1, 10], [-4, -1, 0, 8.5], [1, -3, 1, 11], [6, -1, 0, 8], [10, -2, 1, 10], [14, 0, 0, 8.5], [-15, 2, 1, 9.5], [17, 1, 0, 9], [-6.5, 5.5, 1, 6.5]].map(([a, z, k, h], i) => <Mdl key={i} src={k ? 'pine_tree_01' : 'fir_tree_01'} p={[x + (a as number), 0, 3 + (z as number)]} h={h as number} ry={i * 1.3} />)}
+  {[[-12, 0, 0, 8], [-8, -2, 1, 10], [-4, -1, 0, 8.5], [1, -3, 1, 11], [6, -1, 0, 8], [10, -2, 1, 10], [14, 0, 0, 8.5], [-15, 2, 1, 9.5], [17, 1, 0, 9], [-6.5, 5.5, 1, 6.5]].map(([a, z, k, h], i) => <Mdl key={i} src={['island_tree_01', 'island_tree_02', 'pine_sapling_small'][i % 3]} p={[x + (a as number), 0, 3 + (z as number)]} h={h as number} ry={i * 1.3} />)}
   <Mdl src="stone_fire_pit" p={[x + 1.2, 0, 8.2]} h={0.24} /><Mdl src="tree_stump_01" p={[x - 0.7, 0, 9.3]} h={0.3} /><Mdl src="tree_stump_01" p={[x + 3.0, 0, 9.0]} h={0.28} ry={2} /><Mdl src="rock_moss_set_01" p={[x - 6, 0, 6]} h={0.8} /><Mdl src="rock_moss_set_01" p={[x + 7, 0, 5]} h={0.6} ry={2} />{[[-3, 6], [5, 6.5], [-8, 7.5], [8, 8]].map(([a, z], j) => <Mdl key={'sb' + j} src="shrub_01" p={[x + a, 0, z]} h={0.5} ry={j} />)}
   {[[-30, 1.2, 4, 7], [-14, 1.6, 6, 9], [4, 1.4, 5, 8], [24, 1.8, 7, 10]].map(([a, k, sx, sz], i) => <mesh key={'h' + i} position={[x + (a as number), 0, -8]} scale={[sx as number * 3, (k as number) * 3, 4]}><sphereGeometry args={[1, 18, 10]} /><meshStandardMaterial color={['#2a3a4a', '#303f52', '#26364a', '#2c3c50'][i]} roughness={1} /></mesh>)}
   {/* fire ring, logs, tent, seats, pack, lantern */}
@@ -56,11 +56,11 @@ const Camp = ({x, f}: {x: number; f: number}) => (<group>
 
 // ---- 3. library: shelves full of books, reading table and lamp, globe, ladder, rug, window light
 const Library = ({x}: {x: number}) => (<group>
-  <Pl p={[x, 0, 7]} rx={-Math.PI / 2} s={[10, 8]} pbr={['wood', 0.9, '#b89a78']} />
+  <Pl p={[x, 0, 7]} rx={-Math.PI / 2} s={[10, 8]} pbr={['wood', 0.9, '#cfc4b4']} />
   <Pl p={[x, 1.3, 3.2]} s={[10, 2.6]} pbr={['plaster', 1.2, '#5d7fa6']} />
   <Pl p={[x - 5, 1.3, 7.2]} ry={Math.PI / 2} s={[8, 2.6]} pbr={['plaster', 1.2, '#5d7fa6']} /><Pl p={[x + 5, 1.3, 7.2]} ry={-Math.PI / 2} s={[8, 2.6]} pbr={['plaster', 1.2, '#5d7fa6']} />
   <mesh position={[x, 2.6, 7.2]} rotation={[Math.PI / 2, 0, 0]}><planeGeometry args={[10, 8]} /><meshStandardMaterial color="#e8e0d0" roughness={0.95} /></mesh>
-  {[-4.2, -3.2, -2.2, -1.2, -0.2, 0.8, 1.8].map((a, i) => <Mdl key={'sh' + i} src="wooden_bookshelf_worn" p={[x + a, 0, 3.5]} h={1.24} />)}
+  {[-4.2, -3.2, -2.2, -1.2, -0.2, 0.8, 1.8].map((a, i) => <group key={'sh' + i}><Mdl src="wooden_bookshelf_worn" p={[x + a, 0, 3.5]} h={1.24} />{[0.2, 0.47, 0.74, 1.01].map((y, j) => <Books key={j} p={[x + a, y, 3.5]} w={0.7} n={14 + ((i + j) % 3) * 2} />)}</group>)}
   <FG src="window__44797720" p={[x + 3.6, 0.9, 3.25]} w={1.5} /><Glow p={[x + 3.6, 1.6, 4.6]} c="#cfe0ff" i={5} d={7} />
   <FG src="furniture__b2ba5d8d" p={[x - 0.4, 0, 6.6]} w={2.0} /><Mdl src="WoodenChair_01" p={[x - 1.3, 0, 7.4]} h={0.55} ry={0.3} /><Mdl src="Rockingchair_01" p={[x + 0.9, 0, 7.5]} h={0.6} ry={-0.6} /><Mdl src="potted_plant_01" p={[x - 4.2, 0, 3.9]} h={0.75} />
   <Cy p={[x - 0.9, 0.76, 6.6]} r={0.015} h={0.5} c="#c8a050" /><Cy p={[x - 0.9, 1.05, 6.6]} r={0.17} h={0.16} c="#2f8a58" r2={0.08} e={0.9} /><Glow p={[x - 0.9, 1.0, 6.6]} c="#ffe0a0" i={4} d={6} />

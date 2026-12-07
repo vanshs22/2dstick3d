@@ -103,7 +103,7 @@ export const Books = ({p, w, n, seed = 1}: {p: V3; w: number; n: number; seed?: 
 // ---- real CC0 models (Poly Haven glTF, fetched by experimental/mromi_style/fetch_models.py into public/models)
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 export const GLB: Record<string, THREE.Object3D> = {};
-export const loadModels = (names: string[]): Promise<void> => { const h = delayRender('models'), L = new GLTFLoader(); return Promise.all(names.map((n) => new Promise<void>((res) => L.load(staticFile(`models/${n}/${n}.gltf`), (g) => { GLB[n] = g.scene; res(); }, undefined, () => res())))).then(() => { setTimeout(() => continueRender(h), 1000); }); };
+export const loadModels = (names: string[]): Promise<void> => { const h = delayRender('models', {timeoutInMilliseconds: 300000}), L = new GLTFLoader(); return Promise.all(names.map((n) => new Promise<void>((res) => L.load(staticFile(`models/${n}/${n}.gltf`), (g) => { GLB[n] = g.scene; res(); }, undefined, () => res())))).then(() => { setTimeout(() => continueRender(h), 1000); }); };
 // h = height in rig metres (real object height x 0.6); sits on y=0, centred on x/z
 export const Mdl: React.FC<{src: string; p: V3; h: number; ry?: number; tint?: string}> = ({src, p, h, ry = 0, tint}) => {
   const g = useMemo(() => { const o = GLB[src]; if (!o) return null; const c = o.clone(true), bb = new THREE.Box3().setFromObject(c), sz = bb.getSize(new THREE.Vector3()), k = h / sz.y, w = new THREE.Group();
