@@ -262,7 +262,14 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
     const {pre, e} = entry(c.lf, 12), p = idle(c), hip = SK.S + SK.FH;   // the front thigh is level: hips at knee height
     p.y += 0.012 * pre;
     const legs: [Leg, Leg] = c.view === 'side' ? [[-1.5, 1.5, 0, 0], [0.05, 1.5, -0.6, 0]] : [[0.25, -0.2, 0, 0.5], [0.12, 0, 0, 0.85]];
-    lowerTo(p, c.view, hip, e, legs);
+    if (c.view === 'side') {   // the front foot stays planted (2-bone IK each frame); the back leg swings back and down, lifted clear of the floor
+      const kk = cl(e), hip0 = Math.max(drop(p.lL), drop(p.lR)) + p.y, h = lerp(hip0, hip, e), fx = footX(p.lL, 'side');
+      const hx = lerp(0, fx - footX(legs[0], 'side'), kk), [a, b] = ik(fx - hx, -(h - SK.FH), 0, 0, SK.T, SK.S, -1);
+      p.lL = [a, b, 0, 0];
+      const r = p.lR.map((v, i) => lerp(v, legs[1][i], sm((kk - 0.12) / 0.88))) as Leg;   // the back foot lifts first, then travels
+      r[3] = cl(1 - (h - SK.S * Math.cos(r[0] + r[1]) - SK.FH - 0.03 * Math.sin(Math.PI * kk)) / (SK.T * Math.cos(r[0])), 0, 0.9);   // foreshorten the thigh so the foot clears
+      p.lR = r; p.x += hx; p.y = h - Math.max(drop(p.lL), drop(p.lR));
+    } else lowerTo(p, c.view, hip, e, legs);
     p.lean = (c.view === 'side' ? 0.08 : 0) * cl(e); p.hd = 0.04;
     p.aL = blendArm(p.aL, c.view === 'side' ? armIK(0.2, 0.02, -1, 'side') : armIK(0.16, 0.06, 1), cl(e)); p.hL = 'open';
     return p;
@@ -294,7 +301,7 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
     const {pre, e} = entry(c.lf, 10), p = idle(c), k = cl(e), d = c.dir;
     p.tilt = lerp(0.03 * d * pre, -0.14 * d, e); p.x = 0.05 * d * k;
     if (c.view === 'side') { p.lean = -0.16 * e; p.lL = [0.12, -0.05, 0, 0]; p.lR = [0.2, -0.02, 0, 0]; p.aR = armIK(0.05, 0.12, -1, 'side'); }
-    else { p.lL = [-0.06 * k + 0.035 * (1 - k), 0, 0, 0]; p.lR = [0.1 * k + 0.035 * (1 - k), 0, 0, 0.05]; p.aR = blendArm(p.aR, armIK(-0.06, 0.2, 1), k); }
+    else { p.lL = [0.035 - 0.04 * k, 0, 0, 0]; p.lR = [0.1 * k + 0.035 * (1 - k), 0, 0, 0.05 + 0.25 * Math.sin(Math.PI * k)]; /* the crossing foot lifts as it moves */ p.aR = blendArm(p.aR, armIK(-0.06, 0.2, 1), k); }
     p.hd = 0.08 * d * k; return p;
   },
   step_up: (c) => {   // one foot onto a 0.10 m step, then the body rises over it (side view reads best)
@@ -396,13 +403,23 @@ function legsFor(hip1: number, view: View): [Leg, Leg] {
 }
 const AN = 4;   // anticipation frames: a small move the other way before every pose change (3-6 frames)
 /** entry of a pose: pre = the wind-up (0..1..0 over AN frames), e = progress with overshoot (backOut, settles over `dur` frames) */
-const entry = (lf: number, dur = 10) => ({pre: lf < AN ? Math.sin((Math.PI * lf) / AN) : 0, e: lf < AN ? 0 : backOut((lf - AN) / dur)});
+const entry = (lf: number, dur = 10) => { const t = lf < AN ? 0 : (lf - AN) / dur;   // ease in (no jump), ~6 % overshoot near the end, settled at 1
+  return {pre: lf < AN ? Math.sin((Math.PI * lf) / AN) : 0, e: sm(t / 0.8) * (1 + 0.06 * Math.sin(Math.PI * cl((t - 0.5) / 0.5)))}; };
+/** horizontal foot position of a leg (body units; side view: + forward, front view: outward of its hip) */
+const footX = (l: Leg, view: View) => SK.T * Math.sin(l[0]) + SK.S * Math.sin(l[0] + l[1]);
+/** front-view legs for hips at `hip` with each foot straight under its hip (knees out, shins back in): nothing slides sideways */
+function legsUnder(hip: number): [Leg, Leg] { const ha = 0.3, kb = -0.6, lift = cl(1 - (hip - SK.S * Math.cos(ha + kb) - SK.FH) / (SK.T * Math.cos(ha)), 0, 0.95); return [[ha, kb, 0, lift], [ha, kb, 0, lift]]; }
 /** lower (or raise) the hips to `hip` (body units) with the feet planted, by weight k (k > 1 = overshoot) */
-function lowerTo(p: Pose, view: View, hip: number, k: number, legs?: [Leg, Leg]) {
-  const hip0 = Math.max(drop(p.lL), drop(p.lR)) + p.y, [lL, lR] = legs ?? legsFor(hip, view), kk = cl(k, 0, 1);
-  const la = (x: Leg, y: Leg) => x.map((v, i) => lerp(v, y[i], kk)) as Leg;
-  p.lL = la(p.lL, lL); p.lR = la(p.lR, lR);
+function lowerTo(p: Pose, view: View, hip: number, k: number, legs?: [Leg, Leg], pin?: 'L' | 'R') {
+  const hip0 = Math.max(drop(p.lL), drop(p.lR)) + p.y, [lL, lR] = legs ?? (view === 'side' ? legsFor(hip, view) : legsUnder(hip)), kk = cl(k, 0, 1);
+  pinFeet(p, view, () => { const la = (x: Leg, y: Leg) => x.map((v, i) => lerp(v, y[i], kk)) as Leg; p.lL = la(p.lL, lL); p.lR = la(p.lR, lR); }, pin);
   p.y = lerp(hip0, hip, k) - Math.max(drop(p.lL), drop(p.lR));
+}
+/** change the legs with `fn` and move the hips (p.x) so the feet stay where they stood (side view: the hips go back as the knees go forward) */
+function pinFeet(p: Pose, view: View, fn: () => void, pin?: 'L' | 'R') {
+  const at = () => pin === 'L' ? footX(p.lL, view) : pin === 'R' ? footX(p.lR, view) : (footX(p.lL, view) + footX(p.lR, view)) / 2;   // pin: the foot that stays (the other steps)
+  const before = at(); fn();
+  if (view === 'side') p.x -= at() - before;
 }
 function applySit(p: Pose, c: PersonP, view: View, S: number) {
   const st = c.sit!, legacy = st === true, k = legacy ? 1 : sm((st as any).k ?? 1); if (k <= 0) return;
@@ -412,8 +429,8 @@ function applySit(p: Pose, c: PersonP, view: View, S: number) {
   if (legacy) {   // legacy chair (kept bit-identical for older videos): fixed dangling legs, hip at 0.5
     if (view === 'side') { p.lL = [-1.45, 1.4, 0, 0]; p.lR = [-1.4, 1.35, 0, 0]; } else { p.lL = [0.16, 0, 0, 0.82]; p.lR = [0.16, 0, 0, 0.82]; }
     p.y += SEAT_HIP - Math.max(drop(p.lL), drop(p.lR)); return; }
-  const la = (x: Leg, y: Leg) => x.map((v, i) => lerp(v, y[i], k)) as Leg;
-  p.lL = la(p.lL, lL); p.lR = la(p.lR, lR);
+  const la = (x: Leg, y: Leg) => x.map((v, i) => lerp(v, y[i], k)) as Leg, set = () => { p.lL = la(p.lL, lL); p.lR = la(p.lR, lR); };
+  if (c.act === 'sit_chair') pinFeet(p, view, set); else set();   // the sit_chair act keeps its feet planted; older sits stay as they were
   p.y = lerp(hip0, hip1, k) - Math.max(drop(p.lL), drop(p.lR));
   p.lean += 0.16 * Math.sin(Math.PI * cl(k)) * (view === 'side' ? 1 : 0);   // lean forward as the hips go down
   p.tsy *= 1 - 0.03 * Math.sin(Math.PI * cl(k));                                   // weight shifts onto the seat
