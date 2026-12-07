@@ -14,6 +14,9 @@ Canvas-painted textures and flat tints read as drawn or pasted. Use real CC0 dat
 - Surfaces (road, pavement, brick, plaster, wood floor, sand, cabinets): colour + normal + roughness maps on `MeshStandardMaterial`, via `Pl` / `Bx` / `FG` `pbr={[name, tileMetres]}` in `08_scenes/set.tsx`. Forma meshes have no UVs, so `FG` builds box-projected UVs. Glass panes (thin, large) stay plain. Tile size for Forma meshes is in model units, not metres.
 - Sky and light: a real HDRI per scene kind (`hdri`, `bg` in `scene.ts`). It lights and reflects on every surface, and shows as the sky when `bg` is true. Do not draw sky planes or clouds.
 - Water: `meshPhysicalMaterial` with low roughness so it reflects the HDRI.
+- Scale: the rig is 0.6 of real size, so tile sizes are real size x 0.6 (pavers about 0.25 m, planks about 0.9 m tile). Real-size tiles look giant and read as pasted. Use the AO map too.
+- Materials: car paint is `MeshPhysicalMaterial` with clearcoat, glass is dark, glossy and metallic. Matte plastic reads as a toy.
+- Sky: use the 2k HDRI raw as `scene.background`, not the blurred prefiltered copy.
 - Do not use ink hulls on set pieces that carry a photo texture. Keep the ink look on characters.
 - Gotcha: the Remotion three canvas does not redraw on state changes. Load assets at module level with a module-level `delayRender`, and call `advance()` from `useThree` after any state change that adds geometry.
 

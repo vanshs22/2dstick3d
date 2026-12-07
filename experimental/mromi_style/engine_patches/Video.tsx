@@ -80,7 +80,7 @@ const Lights: React.FC<{f: number; extra: string[]; at: THREE.Vector3}> = ({f, e
   useEffect(() => {   // real HDRIs: raw maps loaded at module level, prefiltered here once
     if (!S) return; HDR_READY.then(() => { const pm = new THREE.PMREMGenerator(gl), out: Record<string, THREE.Texture> = {}; for (const n in HDR_RAW) out[n] = pm.fromEquirectangular(HDR_RAW[n]).texture; pm.dispose(); setEnvs(out); setTimeout(() => advance(performance.now() / 1000, true), 300); });
   }, []);
-  if (S) { const e = envs[S.hdri]; if (e) { scn.environment = e; scn.background = S.bg ? e : null; } scn.environmentIntensity = S.env; scn.backgroundIntensity = 1; }
+  if (S) { const e = envs[S.hdri]; if (e) { scn.environment = e; scn.background = S.bg ? (HDR_RAW[S.hdri] || e) : null; } scn.environmentIntensity = S.env; scn.backgroundIntensity = 1; }
   const sun = mix(L.sun, '#6d86e8', k * (S ? 0 : 1)), amb = mix(L.amb, '#4a62c8', k * (S ? 0 : 1));
   const spot = extra.includes('spot') || extra.includes('spot2');
   spotT.position.set(...(extra.includes('spot2') ? [1.2, 0, 1.2] as V3 : [0, 0, 1.2] as V3));

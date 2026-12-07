@@ -6,6 +6,6 @@ TEX = {'road': 'asphalt_02', 'walk': 'concrete_pavement', 'brick': 'red_brick_03
 HDR = {'day': 'kloofendal_48d_partly_cloudy_puresky', 'sunset': 'venice_sunset', 'inside': 'brown_photostudio_02', 'night': 'moonless_golf'}
 for k, a in TEX.items():
     f = json.loads(curl('https://api.polyhaven.com/files/' + a))
-    for m in ['Diffuse', 'nor_gl', 'Rough']: curl(f[m]['1k']['jpg']['url'], f'{out}/{k}_{m}.jpg')
+    for m in ['Diffuse', 'nor_gl', 'Rough', 'AO']: curl(f[m]['1k']['jpg']['url'], f'{out}/{k}_{m}.jpg')
 for k, a in HDR.items():
-    f = json.loads(curl('https://api.polyhaven.com/files/' + a)); curl(f['hdri']['1k']['hdr']['url'], f'{out}/hdri_{k}.hdr')
+    f = json.loads(curl('https://api.polyhaven.com/files/' + a)); curl(f['hdri']['2k']['hdr']['url'], f'{out}/hdri_{k}.hdr')
