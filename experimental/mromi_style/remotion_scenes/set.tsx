@@ -85,13 +85,29 @@ const Kitchen = ({x}: {x: number}) => (<group>
   <Bx p={[x + 0.4, 2.0, 6.0]} s={[0.04, 0.8, 0.04]} c="#2a2a2a" /><Bx p={[x + 0.4, 1.55, 6.0]} s={[0.5, 0.22, 0.5]} c="#f6e8c0" e={0.9} />
   <Glow p={[x + 0.4, 1.9, 6.0]} c="#ffd9a0" i={4} d={8} />
 </group>);
-const Beach = ({x}: {x: number}) => (<group>
+
+// animated water: two tileable procedural normal maps drifting in opposite directions, driven by the frame number (deterministic)
+const waterNormal = (seed: number) => { const N = 256, h = new Float32Array(N * N), W = [[3, 2, 1.0], [5, 7, 0.6], [11, 4, 0.35], [2, 9, 0.5], [13, 12, 0.2], [7, 3, 0.45]];
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { let v = 0; for (const [a, b, k] of W) v += k * Math.sin(2 * Math.PI * (a * x / N + b * y / N) + seed * (a + b)); h[y * N + x] = v; }
+  const c = document.createElement('canvas'); c.width = c.height = N; const g = c.getContext('2d')!, im = g.createImageData(N, N);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const dx = h[y * N + (x + 1) % N] - h[y * N + (x + N - 1) % N], dy = h[((y + 1) % N) * N + x] - h[((y + N - 1) % N) * N + x], l = Math.hypot(dx * 0.8, dy * 0.8, 1), i = (y * N + x) * 4; im.data[i] = (-dx * 0.8 / l * 0.5 + 0.5) * 255; im.data[i + 1] = (-dy * 0.8 / l * 0.5 + 0.5) * 255; im.data[i + 2] = (1 / l * 0.5 + 0.5) * 255; im.data[i + 3] = 255; }
+  g.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(36, 12); t.anisotropy = 8; return t; };
+const Water = ({x, f}: {x: number; f: number}) => {
+  const [a, b] = useMemo(() => [waterNormal(0.3), waterNormal(1.7)], []);
+  a.offset.set(f * 0.0041, f * 0.0017); b.offset.set(-f * 0.0029, f * 0.0036);
+  const wash = 0.5 + 0.5 * Math.sin(f * 0.07), wash2 = 0.5 + 0.5 * Math.sin(f * 0.07 + 2.1);
+  return (<group>
+    <mesh position={[x, -0.05, -8]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[260, 60]} /><meshPhysicalMaterial color="#1d5870" roughness={0.1} metalness={0} clearcoat={1} envMapIntensity={1.6} normalMap={a} normalScale={new THREE.Vector2(0.5, 0.5)} /></mesh>
+    <mesh position={[x, -0.04, -8]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[260, 60]} /><meshPhysicalMaterial color="#2a7088" transparent opacity={0.45} roughness={0.1} metalness={0} envMapIntensity={1.6} normalMap={b} normalScale={new THREE.Vector2(0.5, 0.5)} /></mesh>
+    {[[wash, 0], [wash2, 0.35]].map(([w, o], i) => <mesh key={i} position={[x, 0.015 + i * 0.002, 1.1 - (w as number) * 0.7 - (o as number) * 0.2]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[120, 0.12 + (w as number) * 0.25]} /><meshBasicMaterial color="#f4f8f8" transparent opacity={0.25 + (1 - (w as number)) * 0.5} toneMapped={false} depthWrite={false} /></mesh>)}
+  </group>);
+};
+const Beach = ({x, f}: {x: number; f: number}) => (<group>
     <Pl p={[x, 0.0, 12]} rx={-Math.PI / 2} s={[60, 26]} pbr={['sand', 1.6]} />
-  <mesh position={[x, -0.05, -8]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[260, 60]} /><meshPhysicalMaterial color="#1d5870" roughness={0.06} metalness={0.0} clearcoat={1} envMapIntensity={1.6} /></mesh>
-  <Bx p={[x, 0.02, 1.3]} s={[160, 0.05, 0.5]} c="#fff6e8" e={0.1} />
-  <FG src="pier__dbef14ed" p={[x + 6, 0, 3.0]} ry={Math.PI / 2} w={2.4} /><FG src="boat__4654713d" p={[x - 5, 0, 7.5]} ry={0.7} w={2.0} />
+  <Water x={x} f={f} />
+    <FG src="pier__dbef14ed" p={[x + 6, 0, 3.0]} ry={Math.PI / 2} w={2.4} /><FG src="boat__4654713d" p={[x - 5, 0, 7.5]} ry={0.7} w={2.0} />
   <FG src="tree__6a1f3b9c" p={[x - 8.5, 0, 6.0]} h={3.4} tint="#46783a" /><FG src="tree__6a1f3b9c" p={[x + 10, 0, 8.2]} h={3.0} tint="#55803f" />
     <Glow p={[x + 3, 3, 8]} c="#ffb878" i={22} d={14} />
 </group>);
-export const SetBefore: React.FC<P> = ({f, st}) => { const [ok, setOk] = useState(false); const {advance} = useThree(); useEffect(() => { PBR_READY.then(() => { setOk(true); setTimeout(() => advance(performance.now() / 1000, true), 300); }); }, []); if (!ok) return null; return (<group><Street x={X0[0]} /><Kitchen x={X0[1]} /><Beach x={X0[2]} /></group>); };
+export const SetBefore: React.FC<P> = ({f, st}) => { const [ok, setOk] = useState(false); const {advance} = useThree(); useEffect(() => { PBR_READY.then(() => { setOk(true); setTimeout(() => advance(performance.now() / 1000, true), 300); }); }, []); if (!ok) return null; return (<group><Street x={X0[0]} /><Kitchen x={X0[1]} /><Beach x={X0[2]} f={f} /></group>); };
 export const SetAfter: React.FC<P> = () => null;
