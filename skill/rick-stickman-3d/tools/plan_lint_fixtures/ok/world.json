@@ -1,7 +1,7 @@
 {"places": {
  "harbour": {"origin": [0, 0], "kind": "harbour", "landmark": "lamp1", "objects": [
   {"id": "quay", "kind": "ground", "pbr": "planks", "p": [0, 0, 0], "s": [12, 8]},
-  {"id": "lamp1", "kind": "model", "model": "street_lamp_01", "p": [2, 0, 1]},
+  {"id": "lamp1", "kind": "model", "model": "street_lamp_01", "p": [2, 0, 1], "h": 5.5, "why": "the harbour light is taller than a street lamp"},
   {"id": "bench", "kind": "model", "model": "painted_wooden_bench", "p": [1, 0, 2], "ry": 1.57, "seat": 0.45}]},
  "lane": {"origin": [40, 0], "kind": "street", "landmark": "wall", "objects": [
   {"id": "road", "kind": "ground", "pbr": "road", "p": [0, 0, 0], "s": [6, 20]},

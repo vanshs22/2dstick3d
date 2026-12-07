@@ -141,7 +141,7 @@
         "h": {
           "type": "number",
           "exclusiveMinimum": 0,
-          "description": "Omitted = real size from PH_H."
+          "description": "Real height in metres (the kit scales it by RS). Omitted = the model's real size (PH_H, measured from its mesh). A value more than 10 % off PH_H needs a why (SCALE)."
         },
         "tint": {
           "type": "string"
@@ -153,6 +153,27 @@
           "type": "number",
           "exclusiveMinimum": 0,
           "description": "Seat-top height m; required when a seat contact uses this object."
+        },
+        "rep": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "ground: texture repeats per metre."
+        },
+        "shade": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "model: shadow-side darkness (Mdl shade, default 0.5)."
+        },
+        "wind": {
+          "type": "number",
+          "minimum": 0,
+          "description": "model: wind sway amount (Mdl wind, default 0)."
+        },
+        "why": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The reason for an h that is not the real size."
         }
       },
       "allOf": [

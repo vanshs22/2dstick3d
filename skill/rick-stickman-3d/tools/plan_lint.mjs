@@ -15,7 +15,7 @@ if (!planDir) { console.error('usage: plan_lint.mjs <planDir> [--kit <kitDir>] [
 const schemaDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '../templates/plan');
 const NAMES = ['story', 'world', 'scenes', 'acting', 'shots'];
 // a <videoDir> works too: its plan/ is used
-if (planDir && !fs.existsSync(path.join(planDir, 'story.json')) && fs.existsSync(path.join(planDir, 'plan/story.json'))) planDir = path.join(planDir, 'plan');
+if (planDir && fs.existsSync(path.join(planDir, 'plan/story.json'))) planDir = path.join(planDir, 'plan');
 
 const fails = [];
 const fail = (rule, file, msg) => fails.push(`LINT FAIL ${rule} ${file}: ${msg}`);
@@ -38,7 +38,8 @@ const phFile = path.join(kitDir, 'src/engine/set/ph_dims.ts');
 if (!fs.existsSync(phFile)) { console.error(`plan_lint: no ${phFile} (pass --kit <kitDir>)`); process.exit(2); }
 const phSrc = fs.readFileSync(phFile, 'utf8');
 const phBlock = phSrc.slice(phSrc.indexOf('PH_H'), phSrc.indexOf('};', phSrc.indexOf('PH_H')));
-const PH_H = new Set([...phBlock.matchAll(/^\s*['"]?([\w.-]+)['"]?\s*:/gm)].map(m => m[1]));
+const PH_V = Object.fromEntries([...phBlock.matchAll(/^\s*['"]?([\w.-]+)['"]?\s*:\s*([\d.]+)/gm)].map(m => [m[1], +m[2]]));
+const PH_H = new Set(Object.keys(PH_V));
 
 // ---- 1. schema (jsonschema via python3). Errors owned by a named rule below are dropped here.
 const SCH = Object.fromEntries(NAMES.map(n => [n, JSON.parse(fs.readFileSync(path.join(schemaDir, `${n}.schema.json`), 'utf8'))]));
@@ -84,6 +85,35 @@ for (const [pid, pl] of Object.entries(world)) for (const o of arr(pl.objects)) 
   if (o.kind === 'model' && o.model && !PH_H.has(o.model)) fail('model', 'world.json', `places.${pid} object "${o.id}": model "${o.model}" not in PH_H`);
 }
 
+// ---- 2b. scale: a model is drawn at its real size. An h more than 10 % off PH_H needs a why; PH_H must match the model's own mesh
+// (tools/glb_dims.py in the kit) within 10 %, and the model's files must be complete.
+const used = new Set();
+for (const [pid, pl] of Object.entries(world)) for (const o of arr(pl.objects)) {
+  if (o.kind !== 'model' || !o.model || !PH_H.has(o.model)) continue;
+  used.add(o.model);
+  if (o.h !== undefined && Math.abs(o.h / PH_V[o.model] - 1) > 0.10 && !(o.why && String(o.why).trim()))
+    fail('scale', 'world.json', `places.${pid} object "${o.id}": h ${o.h} m is ${(100 * (o.h / PH_V[o.model] - 1)).toFixed(0)} % off the real ${PH_V[o.model]} m of ${o.model}, with no why`);
+}
+const glbTool = path.join(kitDir, 'tools/glb_dims.py');
+if (used.size && fs.existsSync(glbTool)) {
+  let mesh = {};
+  try { mesh = JSON.parse(execFileSync('python3', [glbTool, path.join(kitDir, 'public/models'), ...used], {encoding: 'utf8'})); }
+  catch (e) { fail('scale', 'world.json', `cannot measure the models: ${String(e.message).split('\n')[0]}`); }
+  for (const m of used) if (m in mesh) {
+    if (mesh[m] == null) fail('scale', 'world.json', `model "${m}": its files in public/models are missing or incomplete`);
+    else if (Math.abs(PH_V[m] / mesh[m] - 1) > 0.10) fail('scale', 'world.json', `model "${m}": PH_H ${PH_V[m]} m but its mesh is ${mesh[m]} m (re-run tools/ph_dims.py in the kit)`);
+  }
+}
+
+// ---- 2c. continuity: the set is drawn from world.json only and never reads the shot or the camera, so a place cannot change
+// between shots. The video's set.tsx (next to plan/, or in the plan dir itself) must not import the camera, the takes or the cuts.
+for (const f of [path.join(planDir, '..', 'set.tsx'), path.join(planDir, 'set.tsx')]) {
+  if (!fs.existsSync(f)) continue;
+  const src = fs.readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
+  const hit = src.match(/from\s+['"][^'"]*(?:\/camera\/|\/takes|\/timeline)[^'"]*['"]|\b(?:shotAt|camAt|SHOT_REAL|SHOT_START|TAKES)\b/);
+  if (hit) fail('continuity', 'set.tsx', `${path.relative(planDir, f)} reads the shot or the camera (${hit[0].trim()}): draw the set from world.json only`);
+}
+
 // ---- 3. intent / act / expr (enums read from the schemas)
 const INTENT = SCH.shots.$defs.shot.properties.intent.enum;
 const EXPR = SCH.acting.items.properties.faces.items.prefixItems[1].enum;
@@ -120,8 +150,8 @@ const spans = shots.map((s, i) => ({ s, a: cuts[i], b: i + 1 < shots.length ? cu
 const subIds = s => String(s.sub ?? '').split('+').filter(p => !p.startsWith('pos:')).map(p => p.replace(/^(who|arms|prop|hand):/, ''));
 const EPS = 1e-6;
 
-// ---- 5. face gap
-const whos = SCH.acting.items.properties.who.enum; // every character, so one on screen with no acting entry still fails
+// ---- 5. face gap (a lookbook is a look test with no performance: skipped, like the story lint)
+const whos = P.story.kind === 'lookbook' ? [] : SCH.acting.items.properties.who.enum; // every character, so one on screen with no acting entry still fails
 for (const who of whos) {
   const vis = spans.filter(x => subIds(x.s).includes(who) && x.b > x.a).map(x => [x.a, x.b]).sort((p, q) => p[0] - q[0]);
   if (!vis.length) continue;

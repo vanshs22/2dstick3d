@@ -20,7 +20,7 @@ A word reference (`wordRef`) is either a word of the script or a time in seconds
 
 The `kit_story_lint.mjs` format plus `nouns` and an optional `kind`.
 
-- `kind`: `story` (default) or `lookbook`. A lookbook has no narration, so the story lint is skipped. `true` and `invented` are then optional, and `length` may be any positive integer.
+- `kind`: `story` (default) or `lookbook`. A lookbook has no narration and no performance, so the story lint and the `face_gap` rule are skipped. `true` and `invented` are then optional, and `length` may be any positive integer.
 - `length`: integer seconds. For a story it must be 30, 45 or 60.
 - `true`: string. The true fact the story stands on. Required for a story.
 - `invented`: string. What is invented around the fact. Required for a story.
@@ -42,12 +42,13 @@ The `kit_story_lint.mjs` format plus `nouns` and an optional `kind`.
 - `objects`: array of objects, at least one.
 - `landmark`: object id. The thing that tells the viewer where they are.
 
-An object has `id`, `kind` and `p: [x, y, z]`. These fields are optional: `ry` (radians), `h` (height in m), `tint`, `text` and `seat`. The `kind` decides the rest:
+An object has `id`, `kind` and `p: [x, y, z]` (kit units: the rig is about 1 m tall). These fields are optional: `ry` (radians), `h` (real height in m; the kit scales it by RS), `why` (the reason for an `h` that is not the real size), `tint`, `text`, `seat`, `shade` (0-1, shadow-side darkness of a model) and `wind` (sway amount of a model). The `kind` decides the rest:
 
-- `model`: requires `model`, a Poly Haven name that must exist in `PH_H`. If `h` is omitted, the real size from `PH_H` is used.
+- `model`: requires `model`, a Poly Haven name that must exist in `PH_H`. If `h` is omitted, the real size from `PH_H` is used. `PH_H` is measured from each model's own mesh (`tools/ph_dims.py` in the kit).
 - `model` must not carry `kit` or `props`, and `kit` must not carry `model`.
 - `kit`: requires `kit` (Building, SeaReal, Bx, Pl or Scatter) and `props`. `props` holds that component's own props, for example `{s, c, pbr}` for a Bx.
-- `ground`: requires `pbr` and `s: [w, d]`, exactly two numbers. `pbr` is one of road, walk, brick, plaster, wood, sand, cab, forest, karoo, beach, planks, curb or meadow.
+- `kit`: the object's `p` is passed as the component's `p` (SeaReal gets the frame `f` instead).
+- `ground`: requires `pbr` and `s: [w, d]`, exactly two numbers. `rep` sets the texture repeat and `tint` the colour. `pbr` is one of road, walk, brick, plaster, wood, sand, cab, forest, karoo, beach, planks, curb or meadow.
 
 `seat` is the seat-top height in m; the target is 0.40 to 0.50 (lint rule 6). It is required on any object a `seat` contact uses. `h` is the full height, not the seat height.
 
@@ -175,6 +176,8 @@ Rules:
 - `face_gap`: any character of the `who` enum, with or without an acting entry. A character is on screen when its id is in the `sub` of the shot on screen, after prefix stripping. The on-screen stretches of shots next to each other are merged. Within each stretch, the gaps between the start, every `faces` time inside the stretch, and the end must each be 1.0 s or less. The faces entries of all beats for that character count. An on-screen character with no `faces` entry fails.
 - `seat`: a `hand: "seat"` contact on an object with no `seat` value, or a `seat` outside 0.40 to 0.50 m. The object is looked up by id across all places.
 - `noun`: a story `nouns` entry with no framing shot on screen at any time within 0.1 s of the word's start. A framing shot has the object in its `sub` (after prefix stripping) or as its `fg`. The object must be in the place of the shot's scene.
+- `scale`: a model object whose `h` is more than 10 % off `PH_H` with no `why`. With the kit, also a used model whose `PH_H` is more than 10 % off the height of its own mesh (`tools/glb_dims.py`), or whose files in `public/models` are missing or incomplete.
+- `continuity`: the video's `set.tsx` (next to `plan/`) reads the shot or the camera: it imports from `camera/`, `takes` or `timeline`, or names `shotAt`, `camAt`, `SHOT_REAL`, `SHOT_START` or `TAKES`. The set comes from world.json only, so a place cannot change between shots.
 - `why`: a shot whose `why` is missing or blank.
 - `ref`: a dangling reference. This is a scene `place` missing from world.json, a shot `scene` missing from scenes.json, or an acting `beat` missing from story `types`. It is also a word reference that is not in the script, checked in shots `start`, `land` and `cut_word`, acting cues and contacts, and story `nouns`. Finally, it is a seat-contact or noun object that is not in world.json.
 
