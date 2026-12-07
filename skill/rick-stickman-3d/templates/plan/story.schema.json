@@ -4,16 +4,48 @@
   "title": "story.json: the narration plan (kit_story_lint.mjs format plus nouns)",
   "type": "object",
   "additionalProperties": false,
-  "required": ["length", "types", "nouns"],
+  "required": [
+    "length",
+    "types",
+    "nouns"
+  ],
   "properties": {
-    "kind": { "enum": ["story", "lookbook"], "description": "lookbook = no narration; story lint is skipped. Default story." },
-    "length": { "type": "integer", "minimum": 1, "description": "Seconds. 30, 45 or 60 for a story." },
-    "true": { "type": "string", "minLength": 1, "description": "The true fact the story stands on." },
-    "invented": { "type": "string", "minLength": 1, "description": "What is invented around it." },
+    "kind": {
+      "enum": [
+        "story",
+        "lookbook"
+      ],
+      "description": "lookbook = no narration; story lint is skipped. Default story."
+    },
+    "length": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Seconds. 30, 45 or 60 for a story."
+    },
+    "true": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The true fact the story stands on."
+    },
+    "invented": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What is invented around it."
+    },
     "types": {
       "type": "object",
       "description": "Beat id -> beat type.",
-      "additionalProperties": { "enum": ["HOOK", "SETUP", "DOUBT", "ESCALATE", "TURN", "REVEAL", "BUTTON"] }
+      "additionalProperties": {
+        "enum": [
+          "HOOK",
+          "SETUP",
+          "DOUBT",
+          "ESCALATE",
+          "TURN",
+          "REVEAL",
+          "BUTTON"
+        ]
+      }
     },
     "nouns": {
       "type": "array",
@@ -21,26 +53,89 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["word", "object"],
+        "required": [
+          "word",
+          "object"
+        ],
         "properties": {
-          "word": { "$ref": "#/$defs/wordRef" },
-          "object": { "type": "string", "minLength": 1 }
+          "word": {
+            "$ref": "#/$defs/wordRef"
+          },
+          "object": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "waivers": {
+      "type": "array",
+      "description": "Gate waivers copied into the generated solids.ts GATE_WAIVERS. Each needs a why.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "key",
+          "kind",
+          "why"
+        ],
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "rule": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
         }
       }
     }
   },
-  "if": { "properties": { "kind": { "const": "lookbook" } }, "required": ["kind"] },
+  "if": {
+    "properties": {
+      "kind": {
+        "const": "lookbook"
+      }
+    },
+    "required": [
+      "kind"
+    ]
+  },
   "then": {},
   "else": {
-    "required": ["true", "invented"],
-    "properties": { "length": { "enum": [30, 45, 60] } }
+    "required": [
+      "true",
+      "invented"
+    ],
+    "properties": {
+      "length": {
+        "enum": [
+          30,
+          45,
+          60
+        ]
+      }
+    }
   },
   "$defs": {
     "wordRef": {
       "description": "A word of the script (case-insensitive, word#n = n-th occurrence) or a time in seconds.",
       "oneOf": [
-        { "type": "string", "pattern": "^[^#\\s]+(#[1-9][0-9]*)?$" },
-        { "type": "number", "minimum": 0 }
+        {
+          "type": "string",
+          "pattern": "^[^#\\s]+(#[1-9][0-9]*)?$"
+        },
+        {
+          "type": "number",
+          "minimum": 0
+        }
       ]
     }
   }

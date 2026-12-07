@@ -34,7 +34,8 @@
           "day",
           "golden",
           "workshop",
-          "indoor"
+          "indoor",
+          "night"
         ]
       },
       "weather": {

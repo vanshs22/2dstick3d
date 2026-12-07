@@ -1,0 +1,6 @@
+[
+ {"id": "camp", "place": "camp", "time": "day", "weather": "clear", "why": "the look of a real camp", "layers": {"fg": "tree_stump_01_2", "action": "camp_floor", "landmark": "stone_fire_pit_1"}, "key_dir": [-4, 6, 3], "warm": "#ffd9a8", "cool": "#6f8fb8", "life": ["grass"], "hero_prop": "stone_fire_pit_1"},
+ {"id": "desert", "place": "desert", "time": "day", "weather": "clear", "why": "the look of a real desert", "layers": {"fg": "namaqualand_boulder_04_9", "action": "ground", "landmark": "quiver_tree_01_4"}, "key_dir": [-4, 6, 3], "warm": "#ffd9a8", "cool": "#6f8fb8", "life": ["dry_grass"], "hero_prop": "quiver_tree_01_4"},
+ {"id": "harbour", "place": "harbour", "time": "day", "weather": "clear", "why": "the look of a real harbour", "layers": {"fg": "wooden_barrels_01_6", "action": "beach", "landmark": "ship_pinnace_2"}, "key_dir": [-4, 6, 3], "warm": "#ffd9a8", "cool": "#6f8fb8", "life": ["sea"], "hero_prop": "ship_pinnace_2"},
+ {"id": "street", "place": "street", "time": "day", "weather": "clear", "why": "the look of a real street", "layers": {"fg": "fire_hydrant_3", "action": "pavement", "landmark": "modular_urban_apartments_facade"}, "key_dir": [-4, 6, 3], "warm": "#ffd9a8", "cool": "#6f8fb8", "life": ["kerb"], "hero_prop": "modular_urban_apartments_facade"}
+]

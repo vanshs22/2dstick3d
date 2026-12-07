@@ -1,0 +1,10 @@
+[
+ {"name":"campw","scene":"camp","intent":"establish","sub":"woman+goldman","from":"WS","side":-6,"start":0,"land":0.9,"why":"open on the camp: the place first, the pair small in it"},
+ {"name":"campm","scene":"camp","intent":"relation","sub":"woman+goldman","from":"MS","side":-6,"amount":0.15,"start":1,"land":1.8,"why":"the pair against the camp, on the wide's axis so the place reads the same"},
+ {"name":"desertw","scene":"desert","intent":"establish","sub":"woman+goldman","from":"WS","side":8,"start":2,"land":2.9,"why":"open on the desert: the place first, the pair small in it","move":"track","angle":"eye"},
+ {"name":"desertm","scene":"desert","intent":"tension","sub":"woman+goldman","from":"MS","side":8,"amount":0.15,"start":3,"land":3.8,"why":"the pair close: the heat on them","to":"MCU"},
+ {"name":"harbourw","scene":"harbour","intent":"awe","sub":"woman+goldman","from":"WS","side":-10,"start":4,"land":4.9,"why":"the ship and the cliffs over the pair"},
+ {"name":"harbourm","scene":"harbour","intent":"relation","sub":"woman+goldman","from":"MS","side":-10,"amount":0.3,"start":5,"land":5.8,"why":"the pair against the harbour, on the wide's axis so the place reads the same"},
+ {"name":"streetw","scene":"street","intent":"reveal","sub":"woman+goldman","from":"WS","side":6,"start":6,"land":6.9,"why":"the street opens up behind the pair","to":"EWS"},
+ {"name":"streetm","scene":"street","intent":"calm","sub":"woman+goldman","from":"MS","side":6,"amount":0.15,"start":7,"land":7.8,"why":"a quiet moment on the street"}
+]

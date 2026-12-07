@@ -453,6 +453,7 @@ export function computePose(c: PersonP, f: number, view: View, dir: number, cam?
   if (c.hold && cam) applyGrip(p, c, view, dir, cam, L.scale ?? 1);
   if (c.basket && !c.hold) applyCarry(p, c, view, L.scale ?? 1);
   if (c.act === 'sit_chair' && !c.sit) c = {...c, sit: {y: c.p[1] + 0.45 * 0.6, k: cl(entry(c.lf ?? f, 12).e)}};   // a real 0.45 m chair (x RS)
+  else if (c.act === 'sit_chair' && typeof c.sit === 'object' && c.sit.k === undefined) c = {...c, sit: {...c.sit, k: cl(entry(c.lf ?? f, 12).e)}};   // a planned seat: same entry curve
   if (c.sit) applySit(p, c, view, L.scale ?? 1);
   if (c.reach && cam) applyReach(p, c, view, dir, cam, L.scale ?? 1);
   // FACES: gaze -> pupils + 3/4 turn + head roll (RC: 7/10 faces look off-lens toward the partner/object, heads tilt 5-15 deg)

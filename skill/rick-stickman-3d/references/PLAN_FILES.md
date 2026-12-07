@@ -182,3 +182,31 @@ Rules:
 - `ref`: a dangling reference. This is a scene `place` missing from world.json, a shot `scene` missing from scenes.json, or an acting `beat` missing from story `types`. It is also a word reference that is not in the script, checked in shots `start`, `land` and `cut_word`, acting cues and contacts, and story `nouns`. Finally, it is a seat-contact or noun object that is not in world.json.
 
 The lint does not run `kit_story_lint.mjs`. Run that on story.json separately when `kind` is `story`.
+
+## From plan to video code: plan_build
+
+`node tools/plan_build.mjs <kitDir> <videoId> --check` writes the video's code files from `plan/`: `timeline.ts`, `stage.ts`,
+`takes.ts`, `solids.ts`, `look.ts` and `set.tsx` (plus `ENGINE`, `VERSION`, `tsconfig.json`). The files are thin: each reads the plan at
+run time through the kit's `engine/plan/plan.ts`, `engine/camera/direct.ts` and `engine/set/world.tsx`. Never edit a generated file
+(its first line says so): change the plan and build again. A hand-written file that would be overwritten is kept as `<name>.hand`.
+`--check` runs the type check and the gates and prints `PLAN BUILD: PASS` or `FAIL`.
+
+Inputs: the five plan files, an optional `plan/cards.json` (graphic cards, `t0`/`t1` may be word refs), and `words.gen.ts`
+(`GEN_WORDS`, `SENT_LEN`, from transcribe.py). Gate waivers go in story.json `waivers` (each with a why).
+
+How the plan becomes staging (`planPeople`):
+- Blocking keys say where a person is at a time. A vec2 is in the place's own coordinates (the place origin is added); a string is a
+  world object of the place on screen at that time: the person stands 0.45 kit units in front of it (+z), or, for an object with a
+  `seat`, on its front edge (0.16) so the SEAT gate sees the legs.
+- Between two keys at different spots the person moves for the whole gap, with the gait the pose track has there (run, carry,
+  else walk). The pace comes from the distance and the time, using each gait's measured ground speed (walk 0.229, run 0.484,
+  carry 0.149 kit units per second at pace 1), so the feet do not slide. A pace outside 0.8-2.2 stops the build: move the keys.
+  Moving mostly along x films in side view, mostly along z in front view.
+- The pose track gives the act (its frame count starts at its own key, so gestures pop in once); faces change only the expression.
+- `sit_chair` with a blocking key on a seat object sits on that seat (seat height from world.json, the rig's entry curve).
+- Gaze: another person (follows them), `cam`, or an object of the place.
+- Hand contacts reach for the object's top over 0.2 s at `from` and let go over 0.2 s at `to`. `both` reaches with the right hand
+  only (a shortcut: two-handed holds are not built yet).
+- Light: each scene's `time` picks the time of day and the scene light kind (day: sunny_day, golden: golden_hour, indoor:
+  warm_interior, workshop: office_day, night: night_city), switching at the cut into a scene of another time.
+- The set shows only the place of the scene on screen; camera PROPS for `prop:<id>` subjects come from each model's height.
