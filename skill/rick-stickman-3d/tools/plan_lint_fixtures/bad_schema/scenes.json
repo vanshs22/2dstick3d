@@ -1,0 +1,48 @@
+[
+ {
+  "id": "dusk",
+  "place": "harbour",
+  "time": "golden",
+  "why": "the lamp is still dark",
+  "layers": {
+   "fg": "bench",
+   "action": "quay",
+   "landmark": "lamp1"
+  },
+  "key_dir": [
+   -4,
+   3,
+   -2
+  ],
+  "warm": "#ffb070",
+  "cool": "#5070a0",
+  "life": [
+   "gulls",
+   "water"
+  ],
+  "hero_prop": "lamp1"
+ },
+ {
+  "id": "run",
+  "place": "lane",
+  "time": "golden",
+  "weather": "clear",
+  "why": "help is coming",
+  "layers": {
+   "fg": "crate",
+   "action": "road",
+   "landmark": "wall"
+  },
+  "key_dir": [
+   3,
+   3,
+   -2
+  ],
+  "warm": "#ffb070",
+  "cool": "#5070a0",
+  "life": [
+   "dust"
+  ],
+  "hero_prop": "crate"
+ }
+]

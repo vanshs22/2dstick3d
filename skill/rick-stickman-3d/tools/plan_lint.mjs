@@ -1,0 +1,158 @@
+#!/usr/bin/env node
+// plan_lint.mjs <planDir> [--kit <kitDir>] [--words <words.json>]
+// Lints the five plan files (story, world, scenes, acting, shots). Rules: references/PLAN_FILES.md "Lint".
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const args = process.argv.slice(2);
+const opt = (k, d) => { const i = args.indexOf(k); return i < 0 ? d : args.splice(i, 2)[1]; };
+const kitDir = opt('--kit', '/tmp/rk/animated-shorts-kit/code');
+const wordsArg = opt('--words');
+let planDir = args[0];
+if (!planDir) { console.error('usage: plan_lint.mjs <planDir> [--kit <kitDir>] [--words <words.json>]'); process.exit(2); }
+const schemaDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '../templates/plan');
+const NAMES = ['story', 'world', 'scenes', 'acting', 'shots'];
+// a <videoDir> works too: its plan/ is used
+if (planDir && !fs.existsSync(path.join(planDir, 'story.json')) && fs.existsSync(path.join(planDir, 'plan/story.json'))) planDir = path.join(planDir, 'plan');
+
+const fails = [];
+const fail = (rule, file, msg) => fails.push(`LINT FAIL ${rule} ${file}: ${msg}`);
+const finish = () => {
+  for (const l of fails) console.log(l);
+  console.log(fails.length ? `PLAN LINT: FAIL (${fails.length})` : 'PLAN LINT: PASS');
+  process.exit(fails.length ? 1 : 0);
+};
+
+// ---- load
+const P = {};
+for (const n of NAMES) {
+  try { P[n] = JSON.parse(fs.readFileSync(path.join(planDir, `${n}.json`), 'utf8')); }
+  catch (e) { fail('schema', `${n}.json`, `cannot read: ${e.message.split('\n')[0]}`); }
+}
+if (fails.length) finish();
+const wordsFile = wordsArg ?? path.join(planDir, 'words.json');
+const words = fs.existsSync(wordsFile) ? JSON.parse(fs.readFileSync(wordsFile, 'utf8')) : [];
+const phFile = path.join(kitDir, 'src/engine/set/ph_dims.ts');
+if (!fs.existsSync(phFile)) { console.error(`plan_lint: no ${phFile} (pass --kit <kitDir>)`); process.exit(2); }
+const phSrc = fs.readFileSync(phFile, 'utf8');
+const phBlock = phSrc.slice(phSrc.indexOf('PH_H'), phSrc.indexOf('};', phSrc.indexOf('PH_H')));
+const PH_H = new Set([...phBlock.matchAll(/^\s*['"]?([\w.-]+)['"]?\s*:/gm)].map(m => m[1]));
+
+// ---- 1. schema (jsonschema via python3). Errors owned by a named rule below are dropped here.
+const SCH = Object.fromEntries(NAMES.map(n => [n, JSON.parse(fs.readFileSync(path.join(schemaDir, `${n}.schema.json`), 'utf8'))]));
+const py = `
+import json, sys
+from jsonschema import Draft202012Validator as V
+d, plan = sys.argv[1], sys.argv[2]
+out = []
+for n in ${JSON.stringify(NAMES)}:
+    v = V(json.load(open(f"{d}/{n}.schema.json")))
+    for e in v.iter_errors(json.load(open(f"{plan}/{n}.json"))):
+        out.append([n + ".json", ".".join(map(str, e.absolute_path)), e.message])
+print(json.dumps(out))`;
+const owned = (file, p, msg) =>
+  (file === 'shots.json' && (/^\d+\.(why|intent)$/.test(p) || (/^\d+$/.test(p) && /^'why' is a required/.test(msg)))) ||
+  (file === 'acting.json' && /^\d+\.(faces|pose)\.\d+\.1$/.test(p)) ||
+  (file === 'scenes.json' && (/^\d+\.layers(\.\w+)?$/.test(p) || (/^\d+$/.test(p) && /^'layers' is a required/.test(msg))));
+for (const [file, p, msg] of JSON.parse(execFileSync('python3', ['-c', py, schemaDir, planDir], { encoding: 'utf8' })))
+  if (!owned(file, p, msg)) fail('schema', file, `${p || '(root)'}: ${msg.slice(0, 200)}`);
+
+const arr = x => (Array.isArray(x) ? x : []);
+const story = P.story, world = P.world?.places ?? {}, scenes = arr(P.scenes), acting = arr(P.acting), shots = arr(P.shots);
+
+// ---- word refs: number = seconds; string = word (case-insensitive, punctuation ignored), word#n = n-th occurrence
+const norm = s => String(s).toLowerCase().replace(/[^\p{L}\p{N}']/gu, '');
+const resolve = ref => {
+  if (typeof ref === 'number') return ref;
+  const [w, n] = String(ref).split('#');
+  return words.filter(x => norm(x[0]) === norm(w))[(Number(n) || 1) - 1]?.[1] ?? null;
+};
+const checkRef = (ref, file, where) => { if (ref != null && resolve(ref) == null) fail('ref', file, `${where}: word "${ref}" not in the script`); };
+shots.forEach((s, i) => ['start', 'land', 'cut_word'].forEach(k => checkRef(s[k], 'shots.json', `[${i}] "${s.name}".${k}`)));
+acting.forEach((a, i) => {
+  for (const k of ['faces', 'gaze', 'pose', 'blocking']) arr(a[k]).forEach((c, j) => checkRef(c[0], 'acting.json', `[${i}].${k}[${j}] ${a.who}`));
+  arr(a.contacts).forEach((c, j) => ['from', 'to'].forEach(k => checkRef(c[k], 'acting.json', `[${i}].contacts[${j}].${k} ${a.who}`)));
+});
+arr(story.nouns).forEach((n, i) => checkRef(n.word, 'story.json', `nouns[${i}]`));
+
+// ---- 2. model
+const objs = {}; // id -> object, across places (first wins)
+for (const [pid, pl] of Object.entries(world)) for (const o of arr(pl.objects)) {
+  objs[o.id] ??= o;
+  if (o.kind === 'model' && o.model && !PH_H.has(o.model)) fail('model', 'world.json', `places.${pid} object "${o.id}": model "${o.model}" not in PH_H`);
+}
+
+// ---- 3. intent / act / expr (enums read from the schemas)
+const INTENT = SCH.shots.$defs.shot.properties.intent.enum;
+const EXPR = SCH.acting.items.properties.faces.items.prefixItems[1].enum;
+const ACT = SCH.acting.items.properties.pose.items.prefixItems[1].enum;
+shots.forEach((s, i) => { if (!INTENT.includes(s.intent)) fail('intent', 'shots.json', `[${i}] "${s.name}": unknown intent "${s.intent}"`); });
+acting.forEach((a, i) => {
+  arr(a.faces).forEach((f, j) => { if (!EXPR.includes(f[1])) fail('expr', 'acting.json', `[${i}].faces[${j}] ${a.who}: unknown expression "${f[1]}"`); });
+  arr(a.pose).forEach((f, j) => { if (!ACT.includes(f[1])) fail('act', 'acting.json', `[${i}].pose[${j}] ${a.who}: unknown act "${f[1]}"`); });
+});
+
+// ---- 4. layers + dangling scene/place/beat refs
+const sceneById = Object.fromEntries(scenes.map(s => [s.id, s]));
+for (const [pid, pl] of Object.entries(world))
+  if (!arr(pl.objects).some(o => o.id === pl.landmark)) fail('layers', 'world.json', `places.${pid}: landmark "${pl.landmark}" not in its objects`);
+scenes.forEach((s, i) => {
+  const pl = world[s.place];
+  if (!pl) { fail('ref', 'scenes.json', `[${i}] "${s.id}": place "${s.place}" not in world.json`); return; }
+  for (const k of ['fg', 'action', 'landmark']) {
+    const id = s.layers?.[k];
+    if (!id) fail('layers', 'scenes.json', `[${i}] "${s.id}": layers.${k} missing`);
+    else if (!arr(pl.objects).some(o => o.id === id)) fail('layers', 'scenes.json', `[${i}] "${s.id}": layers.${k} "${id}" not in place "${s.place}"`);
+  }
+});
+shots.forEach((s, i) => { if (!sceneById[s.scene]) fail('ref', 'shots.json', `[${i}] "${s.name}": scene "${s.scene}" not in scenes.json`); });
+acting.forEach((a, i) => { if (!(a.beat in (story.types ?? {}))) fail('ref', 'acting.json', `[${i}] ${a.who}: beat "${a.beat}" not in story.json types`); });
+
+// ---- 8. why
+shots.forEach((s, i) => { if (typeof s.why !== 'string' || !/\S/.test(s.why)) fail('why', 'shots.json', `[${i}] "${s.name}": no why`); });
+
+// ---- timeline: a shot is on screen from its cut (cut_word ?? start) to the next shot's cut; the last runs to story.length
+const cuts = shots.map((s, i) => resolve(s.cut_word ?? s.start));
+const spans = shots.map((s, i) => ({ s, a: cuts[i], b: i + 1 < shots.length ? cuts[i + 1] : story.length }))
+  .filter(x => x.a != null && x.b != null);
+const subIds = s => String(s.sub ?? '').split('+').filter(p => !p.startsWith('pos:')).map(p => p.replace(/^(who|arms|prop|hand):/, ''));
+const EPS = 1e-6;
+
+// ---- 5. face gap
+const whos = SCH.acting.items.properties.who.enum; // every character, so one on screen with no acting entry still fails
+for (const who of whos) {
+  const vis = spans.filter(x => subIds(x.s).includes(who) && x.b > x.a).map(x => [x.a, x.b]).sort((p, q) => p[0] - q[0]);
+  if (!vis.length) continue;
+  const merged = [];
+  for (const v of vis) { const m = merged.at(-1); if (m && v[0] <= m[1] + EPS) m[1] = Math.max(m[1], v[1]); else merged.push([...v]); }
+  const faces = acting.filter(a => a.who === who).flatMap(a => arr(a.faces).map(f => resolve(f[0]))).filter(t => t != null);
+  if (!faces.length) { fail('face_gap', 'acting.json', `${who} is on screen with no faces entry`); continue; }
+  for (const [a, b] of merged) {
+    const pts = [a, ...faces.filter(t => t > a && t < b).sort((p, q) => p - q), b];
+    for (let k = 1; k < pts.length; k++)
+      if (pts[k] - pts[k - 1] > 1.0 + EPS) fail('face_gap', 'acting.json', `${who}: no face change ${pts[k - 1].toFixed(2)}-${pts[k].toFixed(2)} s (${(pts[k] - pts[k - 1]).toFixed(2)} s > 1.0) while on screen`);
+  }
+}
+
+// ---- 6. seat
+acting.forEach((a, i) => arr(a.contacts).forEach((c, j) => {
+  if (c.hand !== 'seat') return;
+  const o = objs[c.object];
+  if (!o) fail('ref', 'acting.json', `[${i}].contacts[${j}] ${a.who}: object "${c.object}" not in world.json`);
+  else if (typeof o.seat !== 'number' || o.seat < 0.40 - EPS || o.seat > 0.50 + EPS)
+    fail('seat', 'world.json', `object "${c.object}" (seat contact of ${a.who}, acting [${i}]): seat ${o.seat ?? 'missing'}, need 0.40-0.50 m`);
+}));
+
+// ---- 7. nouns: a shot framing the object (sub or fg) must be on screen within 0.1 s (3 frames at 30 fps) of the word start
+const inPlace = (shot, id) => arr(world[sceneById[shot.scene]?.place]?.objects).some(o => o.id === id); // ids resolve against the shot's place
+arr(story.nouns).forEach((n, i) => {
+  if (!objs[n.object]) { fail('ref', 'story.json', `nouns[${i}]: object "${n.object}" not in world.json`); return; }
+  const t = resolve(n.word);
+  if (t == null) return;
+  const framed = spans.some(x => (subIds(x.s).includes(n.object) || x.s.fg === n.object) && inPlace(x.s, n.object) && x.a <= t + 0.1 + EPS && x.b >= t - 0.1 - EPS);
+  if (!framed) fail('noun', 'story.json', `nouns[${i}] "${n.word}" (${t} s): no shot frames "${n.object}" within 0.1 s`);
+});
+
+finish();

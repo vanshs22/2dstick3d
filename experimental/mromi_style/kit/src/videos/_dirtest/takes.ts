@@ -7,10 +7,10 @@ const S = (name: string, o: Partial<Shot>): Shot => ({name, scene: 'camp', inten
 const T = direct([
   S('a', {from: 'WS', intent: 'establish'}),          // MOTIVE: its intent is stripped below
   S('b', {intent: 'tension', move: 'push'}),          // LANDING: its land time is faked early below
-  S('c', {move: 'drift', side: 12}),                  // VARIETY: drift three times in a row (c, d, e)
-  S('d', {move: 'drift', side: 14}),
+  S('c', {move: 'drift', side: 12, amount: 0.3}),     // VARIETY: drift three times in a row (c, d, e), all different amounts
+  S('d', {move: 'drift', side: 14, amount: 0.5}),
   S('e', {intent: 'tension', move: 'drift', from: 'FS', amount: 0.9}),   // STILL: keys made identical below (1.5 s still)
-  S('f', {intent: 'relation', land: R.f + 0.4}),      // LENGTH: a 0.5 s shot
+  S('f', {intent: 'tension', move: 'push', land: R.f + 0.4}),   // LENGTH: a 0.5 s shot; VARIETY: same move as b (push MS->MCU eye 0.5)
 ], WORDS_REAL, R);
 T[0] = {...T[0], dir: undefined};
 T[1] = {...T[1], dir: {...T[1].dir!, land: T[1].dir!.start + 0.3}};

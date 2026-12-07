@@ -1,0 +1,96 @@
+[
+ {
+  "beat": "2",
+  "who": "grandma",
+  "emotion": "doubt",
+  "energy": 0.3,
+  "faces": [],
+  "gaze": [
+   [
+    0,
+    "lamp1"
+   ]
+  ],
+  "pose": [
+   [
+    0,
+    "sit_chair"
+   ]
+  ],
+  "blocking": [
+   [
+    0,
+    "bench"
+   ]
+  ],
+  "contacts": [
+   {
+    "hand": "seat",
+    "object": "bench",
+    "from": 0,
+    "to": "the#3"
+   }
+  ]
+ },
+ {
+  "beat": "3",
+  "who": "kid",
+  "emotion": "hurry",
+  "energy": 0.9,
+  "faces": [
+   [
+    "kid",
+    "happy"
+   ],
+   [
+    "up",
+    "grin"
+   ],
+   [
+    "match",
+    "proud"
+   ],
+   [
+    8.5,
+    "smug"
+   ]
+  ],
+  "gaze": [
+   [
+    0,
+    "cam"
+   ]
+  ],
+  "pose": [
+   [
+    0,
+    "run"
+   ],
+   [
+    "match",
+    "present"
+   ]
+  ],
+  "blocking": [
+   [
+    0,
+    [
+     0,
+     5
+    ]
+   ],
+   [
+    "match",
+    "crate"
+   ]
+  ],
+  "contacts": [
+   {
+    "hand": "right",
+    "object": "crate",
+    "from": "match",
+    "to": 9
+   }
+  ]
+ }
+]

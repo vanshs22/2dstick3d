@@ -85,7 +85,9 @@ export function direct(shots: Shot[], words: [string, number, number][], cuts: R
     if (km === 'arc' && swing > 40) throw new Error(`direct: shot ${sh.name}: swing ${swing.toFixed(0)} deg > 40 within one shot (cut instead)`);
     const base = {arc: 0, push: 1} as const;
     const k1 = K(cut, sh.sub.split('+'), sA, azA, elA, fovA, {...base, sy: syA || undefined, why: sh.why});
-    const settle = curve === 'snap' ? 1 : 1.012;   // after landing: a slow creep until the next cut (never a dead frame), none after a snap
+    // after landing: a slow creep until the next cut (never a dead frame; none after a snap). Sized for ~0.25 % of the subject distance
+    // per frame over the key's span (start .. next cut), above the STILL gate's 0.15 %; engine push creep = (push - 1) * 2.5 over the span.
+    const span = ((next ?? land + 1.5) - start) * 30, settle = curve === 'snap' ? 1 : 1 + Math.min(0.08, 0.0025 * span / 2.5);
     if (curve === 'snap') o.smooth = 0;   // operator smoothing would smear a 4-8 frame snap past its word
     const k2 = K(start, sh.sub.split('+'), sB, azB, elB, fovB, {...base, push: settle, move: km, lead: 0, dur: land - start, ease: curve, ...o});
     const dir = {intent: sh.intent, move: mv, from: sA, to: sB, angle: sh.angle ?? def.angle, amount: a, start, land, curve};

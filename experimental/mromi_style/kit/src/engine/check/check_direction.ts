@@ -2,10 +2,11 @@
 // Hard gate DIRECT:
 //   MOTIVE   every take was written with direct(): it has an intent and a non-empty why
 //   VARIETY  no move type 3 times in a row; no two shots with the same (move, from, to, angle, amount)
-//   LANDING  the move lands on its word: camera speed falls below 20 % of its peak within 3 frames of `land`
+//   LANDING  the move lands on its word: camera speed falls below 20 % of its peak (or to creep speed) within 3 frames of `land`
 //            (snap moves: 95 % of the travel done by then)
 //   STILL    a near-still camera for > 1 s, unless the intent is calm / shock
-//   LENGTH   shots 1.2-3.0 s (reference median 1.4-2.5 s); the first shot establishes geography (EWS / WS / FS)
+//   LENGTH   shots 1.2-3.0 s (reference median 1.4-2.5 s)
+//   OPENER   the first shot establishes geography (EWS / WS / FS)
 // Warnings: SHOTLEN outside 1.5-2.5 s; MOVING camera moving < 85 % of frames; MEDIAN median shot outside 1.4-2.5 s;
 //   SCREENDIR a walker whose screen direction flips across a cut; RHYTHM shots do not get shorter toward the climax.
 import * as THREE from 'three';
@@ -41,14 +42,14 @@ export function direction(): DirIssue[] {
   const cutsT = starts.map((x) => x[1]), crosses = (t: number) => cutsT.some((c) => c > t + 1e-6 && c <= t + 1 / 30 + 1e-6);   // a cut is a jump, not a move
   for (const t of dirs) { const d = t.dir!, n = Math.max(2, Math.round((d.land - d.start) * 30));
     const sp = Array.from({length: n + 6}, (_, j) => { const rt = d.start + (j - 1) / 30; return crosses(rt) ? 0 : speedAt(rt); }), peak = Math.max(...sp.slice(1, n + 1));
-    if (peak < 1e-4) continue;
+    if (peak < 1e-4 || d.curve === 'lin') continue;   // a constant-speed move (calm drift) does not land by design
     if (d.curve === 'snap') { const tot = sp.slice(1).reduce((a, b) => a + b, 0), done = sp.slice(1, n + 4).reduce((a, b) => a + b, 0);
       if (done / tot < 0.95) D(t.name, d.land, `${t.name}: LANDING - snap only ${(100 * done / tot).toFixed(0)} % done 3 frames after its word`); continue; }
-    const j0 = n + 1, ok = [0, 1, 2, 3].some((k) => sp[j0 + k - 1] < 0.2 * peak);
+    const j0 = n + 1, ok = [0, 1, 2, 3].some((k) => sp[j0 + k - 1] < Math.max(0.2 * peak, 0.0035));   // 0.0035: the post-landing creep (direct() aims 0.0025) is not the move
     if (!ok) D(t.name, d.land, `${t.name}: LANDING - the move is still at ${(100 * sp[j0 + 2] / peak).toFixed(0)} % of its peak speed 3 frames after its land word`); }
   // LENGTH, STILL, film-level warnings
   const first = TAKES.find((t) => t.name === starts[0][0]);
-  if (first && !['EWS', 'WS', 'FS'].includes(first.keys[0].size)) D(first.name, 0, `LENGTH - first shot is ${first.keys[0].size}: open on geography (EWS/WS/FS)`);
+  if (first && !['EWS', 'WS', 'FS'].includes(first.keys[0].size)) D(first.name, 0, `${first.name}: OPENER - first shot is ${first.keys[0].size}: open on geography (EWS/WS/FS)`);
   const L: number[] = []; let moving = 0, frames = 0;
   starts.forEach(([name, t0], i) => {
     const d = len(i); L.push(d); const tk = TAKES.find((t) => t.name === name), calm = !!tk?.dir && ['calm', 'shock'].includes(tk.dir.intent);

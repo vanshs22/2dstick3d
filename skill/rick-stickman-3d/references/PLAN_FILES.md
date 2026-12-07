@@ -135,7 +135,7 @@ Unknown fields are rejected.
   "transition": "cut", "cut_word": "harbour", "fg": "bench"}]
 ```
 
-## Lint rules (`tools/plan_lint.mjs <videoDir>`)
+## Lint rules (`tools/plan_lint.mjs <videoDir or planDir>`)
 
 The lint fails, and names the rule, on any of these:
 
@@ -149,3 +149,33 @@ The lint fails, and names the rule, on any of these:
 8. A shot without `why`.
 
 Dangling references also fail: a scene `place` missing from world, a shot `scene` missing from scenes, an acting `beat` missing from story `types`, or a word reference that is not in the script. A `kind: "lookbook"` story skips `kit_story_lint.mjs`.
+
+## Lint
+
+```sh
+node tools/plan_lint.mjs <planDir> [--kit <kitDir>] [--words <words.json>]
+bash tools/plan_lint_test.sh   # fixtures in tools/plan_lint_fixtures; prints PLAN LINT TEST PASS
+```
+
+- `<planDir>` holds the five plan files. A `<videoDir>` also works: its `plan/` is used.
+- `--kit` is the kit root. `PH_H` is read from `<kit>/src/engine/set/ph_dims.ts`. Default: `/tmp/rk/animated-shorts-kit/code`.
+- `--words` is a JSON array of `[word, start, end]`. Default: `<planDir>/words.json`. Without a words file, every string word reference fails.
+- The lint prints one line per issue, `LINT FAIL <rule> <file>: <message>`. It then prints `PLAN LINT: PASS` or `PLAN LINT: FAIL (n)`, and exits with 1 on a fail.
+
+Timeline: a shot's cut is its `cut_word`, or its `start` if `cut_word` is missing. A shot is on screen from its cut to the next shot's cut. The last shot runs to story.json `length`.
+
+Rules:
+
+- `schema`: the file is missing, is not valid JSON, or fails its `templates/plan/*.schema.json`. This covers required fields, types and the other enums. The message gives the path of the field. Checked with Python `jsonschema`.
+- `model`: a world object of kind `model` whose `model` is not a key of `PH_H`. The match is case-sensitive.
+- `intent`: a shot `intent` not in the shots schema enum.
+- `act`: a `pose` act not in the acting schema enum.
+- `expr`: a `faces` expression not in the acting schema enum.
+- `layers`: a scene that lacks `fg`, `action` or `landmark`, or a layer id that is not an object of the scene's place. Also a place whose `landmark` is not one of its objects.
+- `face_gap`: any character of the `who` enum, with or without an acting entry. A character is on screen when its id is in the `sub` of the shot on screen, after prefix stripping. The on-screen stretches of shots next to each other are merged. Within each stretch, the gaps between the start, every `faces` time inside the stretch, and the end must each be 1.0 s or less. The faces entries of all beats for that character count. An on-screen character with no `faces` entry fails.
+- `seat`: a `hand: "seat"` contact on an object with no `seat` value, or a `seat` outside 0.40 to 0.50 m. The object is looked up by id across all places.
+- `noun`: a story `nouns` entry with no framing shot on screen at any time within 0.1 s of the word's start. A framing shot has the object in its `sub` (after prefix stripping) or as its `fg`. The object must be in the place of the shot's scene.
+- `why`: a shot whose `why` is missing or blank.
+- `ref`: a dangling reference. This is a scene `place` missing from world.json, a shot `scene` missing from scenes.json, or an acting `beat` missing from story `types`. It is also a word reference that is not in the script, checked in shots `start`, `land` and `cut_word`, acting cues and contacts, and story `nouns`. Finally, it is a seat-contact or noun object that is not in world.json.
+
+The lint does not run `kit_story_lint.mjs`. Run that on story.json separately when `kind` is `story`.

@@ -1,0 +1,49 @@
+[
+ {
+  "name": "s1",
+  "scene": "dusk",
+  "intent": "epic",
+  "sub": "prop:lamp1",
+  "from": "WS",
+  "to": "MS",
+  "start": 0,
+  "land": "lamp",
+  "why": "show the dark lamp first"
+ },
+ {
+  "name": "s2",
+  "scene": "dusk",
+  "intent": "relation",
+  "sub": "grandma+bench",
+  "from": "MS",
+  "move": "drift",
+  "start": "grandma",
+  "land": "bench",
+  "why": "who waits for the light",
+  "transition": "dissolve4"
+ },
+ {
+  "name": "s3",
+  "scene": "run",
+  "intent": "follow",
+  "sub": "who:kid",
+  "from": "FS",
+  "fg": "crate",
+  "start": "the#3",
+  "land": "match",
+  "why": "help runs in"
+ },
+ {
+  "name": "s4",
+  "scene": "dusk",
+  "intent": "reveal",
+  "sub": "prop:lamp1",
+  "from": "MS",
+  "to": "WS",
+  "start": "the#4",
+  "land": "lit",
+  "why": "the lamp burns",
+  "transition": "cut",
+  "cut_word": "the#4"
+ }
+]
