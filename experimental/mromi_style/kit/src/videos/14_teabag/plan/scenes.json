@@ -1,0 +1,48 @@
+[
+ {
+  "id": "harbour_day",
+  "place": "harbour",
+  "time": "day",
+  "weather": "clear",
+  "why": "the tea arrives by ship",
+  "layers": {
+   "fg": "wooden_barrels_01_6",
+   "action": "beach",
+   "landmark": "ship_pinnace_2"
+  },
+  "key_dir": [
+   -4,
+   6,
+   3
+  ],
+  "warm": "#ffd9a8",
+  "cool": "#6f8fb8",
+  "life": [
+   "sea"
+  ],
+  "hero_prop": "crate_carried"
+ },
+ {
+  "id": "street_night",
+  "place": "street",
+  "time": "night",
+  "weather": "clear",
+  "why": "the shop at night, where the bag is first brewed",
+  "layers": {
+   "fg": "street_lamp_01_1",
+   "action": "pavement",
+   "landmark": "modular_urban_apartments_facade"
+  },
+  "key_dir": [
+   3,
+   5,
+   4
+  ],
+  "warm": "#ffc27a",
+  "cool": "#4f6fb0",
+  "life": [
+   "lamps"
+  ],
+  "hero_prop": "cup"
+ }
+]

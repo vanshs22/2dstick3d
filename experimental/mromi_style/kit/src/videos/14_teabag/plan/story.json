@@ -1,0 +1,30 @@
+{
+ "kind": "story",
+ "length": 30,
+ "true": "In 1908 New York tea merchant Thomas Sullivan sent samples in small silk bags instead of tins; customers brewed them whole and asked for more bags.",
+ "invented": "The night customer, her run to the shop, and the shop table.",
+ "types": {
+  "hook": "HOOK",
+  "ship": "SETUP",
+  "bags": "SETUP",
+  "night": "ESCALATE",
+  "cup": "TURN",
+  "worked": "REVEAL",
+  "button": "BUTTON"
+ },
+ "nouns": [
+  {
+   "word": "silk",
+   "object": "silk_bag_h"
+  },
+  {
+   "word": "water",
+   "object": "cup"
+  },
+  {
+   "word": "bag#2",
+   "object": "cup"
+  }
+ ],
+ "waivers": []
+}

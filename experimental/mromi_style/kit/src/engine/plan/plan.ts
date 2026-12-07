@@ -4,7 +4,7 @@
 // Times: a word ref ("lantern", "key#2") or seconds, resolved against the voice's words (camera/direct timeOf).
 import {timeOf, cutsOf, type Shot} from '../camera/direct';
 export {cutsOf};
-import {type PersonP, type ActName, seq} from '../chars/rig';
+import {type PersonP, type ActName, seq, sitK} from '../chars/rig';
 import {RS} from '../set/kit';
 import {PH_H} from '../set/ph_dims';
 import type {WorldPlan, WObj} from '../set/world';
@@ -22,7 +22,7 @@ export const PACE: [number, number] = [0.8, 2.2];
 /** a person standing at an object stands this far in front of it (+z, the side the camera films from) */
 export const STAND_OFF = 0.45;
 /** a seated person's feet are this far in front of the seat centre (the SEAT gate needs the front edge: legs stay visible) */
-export const SEAT_EDGE = 0.16;
+export const SEAT_EDGE = 0.18;
 
 
 /** the scene (plan/scenes.json row) on screen at time t */
@@ -45,14 +45,17 @@ const hOf = (o: WObj) => (o.h ?? (o.model ? PH_H[o.model] : undefined) ?? 0.5) *
 /** seats of every place, for the SEAT gate: objects with a seat height */
 export function seatsOf(w: WorldPlan): Record<string, {p: V3; top: number; r: number}> {
   const out: Record<string, {p: V3; top: number; r: number}> = {};
-  for (const [pid, pl] of Object.entries(w.places)) for (const o of pl.objects) if (o.seat) out[o.id] = {p: objectAt(w, pid, o.id)!.p, top: o.seat * RS, r: 0.18};
+  for (const [pid, pl] of Object.entries(w.places)) for (const o of pl.objects) if (o.seat) out[o.id] = {p: objectAt(w, pid, o.id)!.p, top: o.seat * RS, r: 0.2};
   return out;
 }
 /** camera PROPS (centre, size) for prop:<id> shot subjects: every model object, from its height */
 export function propsOf(w: WorldPlan): Record<string, [V3, V3]> {
   const out: Record<string, [V3, V3]> = {};
-  for (const [pid, pl] of Object.entries(w.places)) for (const o of pl.objects) if (o.kind === 'model') {
-    const {p} = objectAt(w, pid, o.id)!, h = hOf(o); out[o.id] = [[p[0], p[1] + h / 2, p[2]], [h * 0.8, h, h * 0.8]];
+  for (const [pid, pl] of Object.entries(w.places)) for (const o of pl.objects) {
+    const {p} = objectAt(w, pid, o.id)!, P = o.props ?? {};
+    if (o.kind === 'model') { const h = hOf(o); out[o.id] = [[p[0], p[1] + h / 2, p[2]], [h * 0.8, h, h * 0.8]]; }
+    else if (o.kit === 'Bx' && P.s) out[o.id] = [p, P.s];                                  // a box is centred on p
+    else if (o.kit === 'Cyl') out[o.id] = [[p[0], p[1] + P.h / 2, p[2]], [2 * P.r, P.h, 2 * P.r]];
   }
   return out;
 }
@@ -71,7 +74,7 @@ export function planPeople(acting: ActRow[], words: Words, w: WorldPlan, shots: 
     const rows = acting.filter((a) => a.who === who), all = <K extends 'faces' | 'gaze' | 'pose' | 'blocking'>(k: K) =>
       rows.flatMap((r) => (r[k] as [Ref, any][]).map(([ref, v]) => ({t: T(ref), v}))).sort((a, b) => a.t - b.t);
     const pose = all('pose') as Track<ActName>, faces = all('faces') as Track<string>, gaze = all('gaze') as Track<string>;
-    // blocking: each key = where the person is at that time; a move fills the whole gap to the next key
+    // blocking: each key = where the person is at that time; a move fills the whole gap to the next key (keys in two places: a jump at the cut)
     const block = (all('blocking') as Track<string | [number, number]>).map((k) => {
       const place = placeAtT(k.t);
       if (Array.isArray(k.v)) { const o = w.places[place].origin; return {t: k.t, p: [o[0] + k.v[0], 0, o[1] + k.v[1]] as V3, seat: undefined as string | undefined}; }
@@ -81,7 +84,7 @@ export function planPeople(acting: ActRow[], words: Words, w: WorldPlan, shots: 
     });
     if (!block.length) throw new Error(`plan: ${who} has no blocking`);
     const moves = block.slice(1).map((b, j) => {
-      const a = block[j], d = Math.hypot(b.p[0] - a.p[0], b.p[2] - a.p[2]), gait = (at(pose, (a.t + b.t) / 2) ?? 'walk');
+      const a = block[j], d = placeAtT(a.t) !== placeAtT(b.t) ? 0 : Math.hypot(b.p[0] - a.p[0], b.p[2] - a.p[2]), gait = (at(pose, (a.t + b.t) / 2) ?? 'walk');
       const g: ActName = gait === 'run' || gait === 'carry' ? gait : 'walk', pace = d / Math.max(1e-6, (b.t - a.t) * GAIT_V[g]!);
       if (d > 0.05 && (pace < PACE[0] || pace > PACE[1]))
         throw new Error(`plan: ${who} ${g}s ${d.toFixed(2)} kit units in ${(b.t - a.t).toFixed(2)} s (pace ${pace.toFixed(2)}, limits ${PACE}): move the blocking keys`);
@@ -94,7 +97,7 @@ export function planPeople(acting: ActRow[], words: Words, w: WorldPlan, shots: 
     for (const m of tr.moves) if (t >= m.a.t && t < m.b.t && m.d > 0.05) { const k = (t - m.a.t) / (m.b.t - m.a.t); return [m.a.p[0] + (m.b.p[0] - m.a.p[0]) * k, 0, m.a.p[2] + (m.b.p[2] - m.a.p[2]) * k]; }
     return (at(tr.block.map((b) => ({t: b.t, v: b.p})), t) ?? tr.block[0].p);
   };
-  return (f: number): PersonP[] => {
+  const people = (f: number): PersonP[] => {
     const t = f / 30, P: PersonP[] = [];
     for (const tr of tracks) {
       if (t < tr.block[0].t - 1e-6) continue;   // not on stage yet
@@ -102,6 +105,7 @@ export function planPeople(acting: ActRow[], words: Words, w: WorldPlan, shots: 
       // act: the pose track (frames since its key, so gestures pop in once); a move forces its gait
       const keys: [number, ActName][] = tr.pose.map((k) => [Math.round(k.t * 30), k.v]);
       if (!keys.length || keys[0][0] > 0) keys.unshift([0, 'idle']);
+      for (let i = keys.length - 1; i > 0; i--) if (keys[i][1] === keys[i - 1][1]) keys.splice(i, 1);   // the same act again is not a new start (a sit would stand up and sit again)
       const c: PersonP = {who: tr.who as any, p, seed: tr.seed, ...seq(f, keys.map(([a, b]) => [a, b] as [number, ActName]))};
       c.expr = (at(tr.faces, t) ?? 'neutral') as any;
       if (mv) {
@@ -112,7 +116,7 @@ export function planPeople(acting: ActRow[], words: Words, w: WorldPlan, shots: 
       c.talk = c.act === 'talk';
       // seated: on the seat the blocking named; k comes from the rig's sit_chair entry curve
       const sitKey = at(tr.block.map((b) => ({t: b.t, v: b.seat})), t);
-      if (c.act === 'sit_chair' && sitKey) c.sit = {y: seats[sitKey].top, id: sitKey};
+      if (c.act === 'sit_chair' && sitKey) c.sit = {y: seats[sitKey].top, k: sitK(c.lf ?? 0), id: sitKey};
       // gaze: another person, 'cam', or an object of the current place
       const g = at(tr.gaze, t);
       if (g === 'cam') c.gaze = 'cam';
@@ -131,4 +135,22 @@ export function planPeople(acting: ActRow[], words: Words, w: WorldPlan, shots: 
     }
     return P;
   };
+  /** carried objects (a 'both' contact): place-local positions of the objects that are lifted, carried or set down at frame f.
+   *  The object rises from its rest spot to the carrier's chest over 0.2 s at `from`, rides there, and is set down on the floor in
+   *  front of the carrier over 0.2 s at `to`. */
+  const held = (f: number): Record<string, V3> => {
+    const t = f / 30, out: Record<string, V3> = {};
+    for (const tr of tracks) for (const k of tr.contacts) if (k.hand === 'both' && t >= k.t0) {
+      const place = placeAtT(k.t0), o = w.places[place].origin, rest = objectAt(w, place, k.object);
+      if (!rest) throw new Error(`plan: ${tr.who} carries "${k.object}": not an object of ${place}`);
+      const chest = (tt: number): V3 => { const q = posAt(tr, tt); return [q[0] - o[0], CARRY_Y, q[2] - o[1] + CARRY_Z]; };
+      const R: V3 = [rest.p[0] - o[0], rest.p[1], rest.p[2] - o[1]], end = chest(k.t1), down: V3 = [end[0], 0, end[2]];
+      const L = (a: V3, b: V3, u: number): V3 => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u];
+      out[k.object] = t < k.t1 ? L(R, chest(t), sm((t - k.t0) / 0.2)) : L(end, down, sm((t - k.t1) / 0.2));
+    }
+    return out;
+  };
+  return Object.assign(people, {held});
 }
+/** a carried object rides at this height (base, kit units) and this far in front of the carrier */
+export const CARRY_Y = 0.3, CARRY_Z = 0.18;

@@ -391,6 +391,8 @@ export const SEAT_CUSHION = 0.04;   // hip joint above the seat surface (the bod
 /** hip height above the feet of a leg pose (body units) */
 const drop = (l: Leg) => SK.T * (1 - l[3]) * Math.cos(l[0]) + SK.S * Math.cos(l[0] + l[1]) + SK.FH;
 /** both legs for hips at height hip1 with the feet flat on the floor (knees forward in side view, apart in front view) */
+/** the sit-down blend 0..1 of sit_chair, lf frames after the act starts (same curve the rig uses): for the stage and the SEAT gate */
+export const sitK = (lf: number) => cl(entry(lf, 12).e);
 function legsFor(hip1: number, view: View): [Leg, Leg] {
   if (view === 'side') {
     const ca = (hip1 - SK.S * Math.cos(0.05) - SK.FH) / SK.T;

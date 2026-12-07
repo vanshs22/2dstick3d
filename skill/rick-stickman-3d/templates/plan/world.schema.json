@@ -104,7 +104,8 @@
             "SeaReal",
             "Bx",
             "Pl",
-            "Scatter"
+            "Scatter",
+            "Cyl"
           ]
         },
         "props": {

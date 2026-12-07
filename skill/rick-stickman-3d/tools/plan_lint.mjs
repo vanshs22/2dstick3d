@@ -32,7 +32,7 @@ for (const n of NAMES) {
   catch (e) { fail('schema', `${n}.json`, `cannot read: ${e.message.split('\n')[0]}`); }
 }
 if (fails.length) finish();
-const wordsFile = wordsArg ?? path.join(planDir, 'words.json');
+const wordsFile = wordsArg ?? [path.join(planDir, 'words.json'), path.join(planDir, '..', 'audio', 'words.json')].find((p) => fs.existsSync(p)) ?? path.join(planDir, 'words.json');   // a video's voice words live in audio/
 const words = fs.existsSync(wordsFile) ? JSON.parse(fs.readFileSync(wordsFile, 'utf8')) : [];
 const phFile = path.join(kitDir, 'src/engine/set/ph_dims.ts');
 if (!fs.existsSync(phFile)) { console.error(`plan_lint: no ${phFile} (pass --kit <kitDir>)`); process.exit(2); }
@@ -143,12 +143,18 @@ acting.forEach((a, i) => { if (!(a.beat in (story.types ?? {}))) fail('ref', 'ac
 // ---- 8. why
 shots.forEach((s, i) => { if (typeof s.why !== 'string' || !/\S/.test(s.why)) fail('why', 'shots.json', `[${i}] "${s.name}": no why`); });
 
+const EPS = 1e-6;
 // ---- timeline: a shot is on screen from its cut (cut_word ?? start) to the next shot's cut; the last runs to story.length
 const cuts = shots.map((s, i) => resolve(s.cut_word ?? s.start));
 const spans = shots.map((s, i) => ({ s, a: cuts[i], b: i + 1 < shots.length ? cuts[i + 1] : story.length }))
   .filter(x => x.a != null && x.b != null);
+// cuts must run forward in time (a word ref takes the FIRST time the word is spoken: "bag" in "tea bag" is not the later "bag"; use bag#2)
+cuts.forEach((c, i) => { if (i && c != null && cuts[i - 1] != null && c <= cuts[i - 1]) fail('cut_order', 'shots.json', `shot ${shots[i].name} cuts at ${c} s, not after ${shots[i - 1].name} (${cuts[i - 1]} s): a word ref hit an earlier use of the word? add #n`); });
+// the move must land at least 3 frames before the next cut, or the landing is never seen (engine/camera/direct.ts throws the same)
+shots.forEach((sh, i) => { const l = resolve(sh.land), st = resolve(sh.start), n = cuts[i + 1];
+  if (l != null && st != null && !(l > st)) fail('land', 'shots.json', `shot ${sh.name} lands at ${l} s, not after its start (${st} s): a word ref hit an earlier use of the word? add #n`);
+  else if (l != null && n != null && cuts[i] != null && n > cuts[i] && l > n - 0.1 + EPS) fail('land', 'shots.json', `shot ${sh.name} lands at ${l} s, less than 3 frames before the next cut (${n} s): land on an earlier word`); });
 const subIds = s => String(s.sub ?? '').split('+').filter(p => !p.startsWith('pos:')).map(p => p.replace(/^(who|arms|prop|hand):/, ''));
-const EPS = 1e-6;
 
 // ---- 5. face gap (a lookbook is a look test with no performance: skipped, like the story lint)
 const whos = P.story.kind === 'lookbook' ? [] : SCH.acting.items.properties.who.enum; // every character, so one on screen with no acting entry still fails

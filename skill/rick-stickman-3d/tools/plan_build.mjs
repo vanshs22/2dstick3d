@@ -40,7 +40,7 @@ export const WARP: [number, number][] = [[0, 0], [END_REAL, END_REAL]];
 export const warp = (t: number) => t;
 `,
   'stage.ts': HEAD + `import {TOTAL, shotAt} from '../../engine/core/clock';
-import {planPeople, type ActRow, type SceneRow} from '../../engine/plan/plan';
+import {planPeople, sceneAtT, cutsOf, type ActRow, type SceneRow} from '../../engine/plan/plan';
 import type {Shot} from '../../engine/camera/direct';
 import type {WorldPlan} from '../../engine/set/world';
 import type {PersonP} from '../../engine/chars/rig';
@@ -52,6 +52,11 @@ export type V3 = [number, number, number];
 export type Stage = {people: PersonP[]; carts: CartP[]; extra: string[]; cars: CarP[]; meters: MeterP[]; things: Things; clock: number; nStoryCars: number};
 export const X0 = [0];
 const PEOPLE = planPeople(ACTING_J as unknown as ActRow[], WORDS, WORLD_J as unknown as WorldPlan, SHOTS_J as unknown as Shot[], SCENES_J as unknown as SceneRow[]);
+/** the place on screen at frame f (the scene of the shot on screen): set.tsx draws only this place */
+const CUTS = cutsOf(SHOTS_J as unknown as Shot[], WORDS);
+export const PLACE_AT = (f: number) => sceneAtT(f / 30, SHOTS_J as unknown as Shot[], CUTS, SCENES_J as unknown as SceneRow[]).place;
+/** carried objects this frame (place-local positions), drawn by set.tsx */
+export const HELD = (f: number) => PEOPLE.held(f);
 export function stage(f: number): Stage { return {people: PEOPLE(f), carts: [], extra: [], cars: [], meters: [], things: {}, clock: 12, nStoryCars: 0}; }
 export const ITEMS = {};
 `,
@@ -96,13 +101,10 @@ export const MOOD = (f: number) => 0;
 import * as THREE from 'three';
 import {useThree} from '@react-three/fiber';
 import type {Tod} from '../../engine/look/look';
-import type {Shot} from '../../engine/camera/direct';
 import {PBR_READY, loadModels, setWind} from '../../engine/set/kit';
 import {World, worldModels, type WorldPlan} from '../../engine/set/world';
-import {sceneAtT, type SceneRow} from '../../engine/plan/plan';
-import {SHOT_REAL} from './timeline';
-import type {Stage} from './stage';
-${J('world')}${J('shots')}${J('scenes')}const W = WORLD_J as unknown as WorldPlan;
+import {type Stage, HELD, PLACE_AT} from './stage';
+${J('world')}const W = WORLD_J as unknown as WorldPlan;
 const MODELS_READY = loadModels(worldModels(W));
 export const AUDIO: {voice: string | null; bed: string | null} = {voice: null, bed: null};
 export const useSetData = () => null as any;
@@ -111,8 +113,7 @@ type P = {d: any; f: number; st: Stage; cam: THREE.Vector3; vel: (THREE.Vector3 
 export const SetBefore: React.FC<P> = ({f}) => { const [ok, setOk] = useState(false); const {advance} = useThree();
   useEffect(() => { Promise.all([PBR_READY, MODELS_READY]).then(() => { setOk(true); setTimeout(() => advance(performance.now() / 1000, true), 300); }); }, []);
   if (!ok) return null; setWind(f);
-  const place = sceneAtT(f / 30, SHOTS_J as unknown as Shot[], SHOT_REAL, SCENES_J as unknown as SceneRow[]).place;
-  return <World plan={W} place={place} f={f} />; };
+  return <World plan={W} place={PLACE_AT(f)} f={f} moved={HELD(f)} />; };
 export const SetAfter: React.FC<P> = () => null;
 `,
 };
