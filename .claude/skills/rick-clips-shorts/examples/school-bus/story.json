@@ -1,0 +1,142 @@
+{
+ "_about": "The story plan of the example Short. Every 'at' is [turn, word, occurrence] of the voice-over. plan/plan_src.py turns it + the timings into src/plan.gen.ts.",
+ "tail": 1.0,
+ "shots": [
+  {
+   "id": "S01",
+   "at": [
+    1,
+    "In",
+    1
+   ],
+   "mood": "day",
+   "note": "hook: medium on the professor, the 1939 placard on the bus behind him"
+  },
+  {
+   "id": "S02",
+   "at": [
+    1,
+    "school",
+    1
+   ],
+   "mood": "day",
+   "note": "low angle past the professor up at the red bus he points at"
+  },
+  {
+   "id": "S03",
+   "at": [
+    1,
+    "Back",
+    1
+   ],
+   "mood": "day",
+   "note": "wide down the street: the row of buses flips colors on painted / any / color / all"
+  },
+  {
+   "id": "S04",
+   "at": [
+    1,
+    "You",
+    1
+   ],
+   "mood": "day",
+   "note": "'You see,' close-up: he shows the yellow card"
+  },
+  {
+   "id": "S05",
+   "at": [
+    1,
+    "even",
+    1
+   ],
+   "mood": "day",
+   "note": "a kid in the foreground, eyes to the side on 'corner', the bus behind"
+  },
+  {
+   "id": "S06",
+   "at": [
+    1,
+    "So",
+    1
+   ],
+   "mood": "day",
+   "note": "payoff: low wide past the kids, every bus turns yellow, everyone cheers"
+  }
+ ],
+ "beats": [
+  {
+   "at": [
+    1,
+    "professor",
+    1
+   ],
+   "move": "PUSH"
+  },
+  {
+   "at": [
+    1,
+    "same",
+    1
+   ],
+   "move": "PUNCH"
+  },
+  {
+   "at": [
+    1,
+    "painted",
+    1
+   ],
+   "move": "DOLLY_R"
+  },
+  {
+   "at": [
+    1,
+    "all",
+    1
+   ],
+   "move": "PUSH"
+  },
+  {
+   "at": [
+    1,
+    "yellow",
+    1
+   ],
+   "move": "PUSH"
+  },
+  {
+   "at": [
+    1,
+    "corner",
+    1
+   ],
+   "move": "ORBIT_L"
+  },
+  {
+   "at": [
+    1,
+    "turned",
+    1
+   ],
+   "move": "CRANE_UP"
+  }
+ ],
+ "accent": [
+  [
+   1,
+   "yellow",
+   2
+  ]
+ ],
+ "tags": [
+  {
+   "at": [
+    1,
+    "1939,",
+    1
+   ],
+   "text": "1939",
+   "note": "a red placard in the front window of the bus behind the professor"
+  }
+ ]
+}
