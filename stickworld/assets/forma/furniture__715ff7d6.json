@@ -1,0 +1,196 @@
+{
+ "name": "furniture",
+ "key": "furniture|[[\"d\",0.5],[\"h\",0.9],[\"kind\",\"chair\"],[\"seed\",6],[\"style\",\"dayClean\"],[\"w\",0.5]]|nightHarbour",
+ "params": {
+  "kind": "chair",
+  "w": 0.5,
+  "d": 0.5,
+  "h": 0.9,
+  "seed": 6,
+  "style": "dayClean"
+ },
+ "style": "nightHarbour",
+ "hash": "715ff7d6",
+ "files": {
+  "0": "furniture__715ff7d6_lod0.glb",
+  "1": "furniture__715ff7d6_lod1.glb",
+  "2": "furniture__715ff7d6_lod2.glb"
+ },
+ "lods": {
+  "0": {
+   "file": "furniture__715ff7d6_lod0.glb",
+   "parts": 2,
+   "verts": 116,
+   "faces": 210,
+   "bytes": 11652,
+   "genMs": 209.4,
+   "bboxForma": {
+    "min": [
+     -0.23,
+     -0.23,
+     0
+    ],
+    "max": [
+     0.23,
+     0.23,
+     0.96
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -0.23,
+     0,
+     -0.23
+    ],
+    "max": [
+     0.23,
+     0.96,
+     0.23
+    ]
+   }
+  },
+  "1": {
+   "file": "furniture__715ff7d6_lod1.glb",
+   "parts": 2,
+   "verts": 116,
+   "faces": 210,
+   "bytes": 11652,
+   "genMs": 246.6,
+   "bboxForma": {
+    "min": [
+     -0.23,
+     -0.23,
+     0
+    ],
+    "max": [
+     0.23,
+     0.23,
+     0.96
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -0.23,
+     0,
+     -0.23
+    ],
+    "max": [
+     0.23,
+     0.96,
+     0.23
+    ]
+   }
+  },
+  "2": {
+   "file": "furniture__715ff7d6_lod2.glb",
+   "parts": 2,
+   "verts": 116,
+   "faces": 210,
+   "bytes": 11652,
+   "genMs": 241.7,
+   "bboxForma": {
+    "min": [
+     -0.23,
+     -0.23,
+     0
+    ],
+    "max": [
+     0.23,
+     0.23,
+     0.96
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -0.23,
+     0,
+     -0.23
+    ],
+    "max": [
+     0.23,
+     0.96,
+     0.23
+    ]
+   }
+  }
+ },
+ "formaVersion": "forma 0.4.5",
+ "dims": {
+  "w": 0.46,
+  "l": 0.46,
+  "h": 0.96
+ },
+ "bboxScene": {
+  "min": [
+   -0.23,
+   0,
+   -0.23
+  ],
+  "max": [
+   0.23,
+   0.96,
+   0.23
+  ]
+ },
+ "bboxForma": {
+  "min": [
+   -0.23,
+   -0.23,
+   0
+  ],
+  "max": [
+   0.23,
+   0.23,
+   0.96
+  ]
+ },
+ "pivot": "plan centre (x=0,y=0), z=0 at ground contact",
+ "groundContact": {
+  "y": 0,
+  "kind": "base"
+ },
+ "topY": 0.96,
+ "collision": [
+  {
+   "box": [
+    [
+     -0.23,
+     -0.23,
+     0
+    ],
+    [
+     0.23,
+     0.23,
+     0.96
+    ]
+   ],
+   "kind": "solid"
+  }
+ ],
+ "collisionScene": [
+  {
+   "box": [
+    [
+     -0.23,
+     0,
+     -0.23
+    ],
+    [
+     0.23,
+     0.96,
+     0.23
+    ]
+   ],
+   "kind": "solid"
+  }
+ ],
+ "materials": [
+  "wood_b",
+  "wood_dark"
+ ],
+ "lights": [],
+ "tags": [
+  "chair",
+  "furniture"
+ ]
+}

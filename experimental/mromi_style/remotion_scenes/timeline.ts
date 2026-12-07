@@ -1,0 +1,11 @@
+export const FPS = 30;
+export const WORDS: [string, number, number][] = [['street', 0.3, 0.9], ['kitchen', 3.3, 3.9], ['beach', 6.3, 6.9]];
+export const CAPS: [number, number][] = [[0, 0], [1, 1], [2, 2]];
+export const OLD_TOTAL = 270;
+export const SHOT_REAL: Record<string, number> = {s1: 0, s2: 3, s3: 6};
+export const SHOT_START: Record<string, number> = Object.fromEntries(Object.entries(SHOT_REAL).map(([k, v]) => [k, Math.round(v * 30)]));
+export const WORDS_REAL = WORDS;
+export const END_REAL = 9;
+export const VOICE_END = 9;
+export const WARP: [number, number][] = [[0, 0], [9, 9]];
+export const warp = (t: number) => t;

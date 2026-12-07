@@ -1,0 +1,160 @@
+{
+ "name": "cloud",
+ "key": "cloud|[[\"puffs\",7],[\"seed\",2],[\"style\",\"dayClean\"],[\"w\",14]]|nightHarbour",
+ "params": {
+  "w": 14,
+  "puffs": 7,
+  "seed": 2,
+  "style": "dayClean"
+ },
+ "style": "nightHarbour",
+ "hash": "9cf6bec9",
+ "files": {
+  "0": "cloud__9cf6bec9_lod0.glb",
+  "1": "cloud__9cf6bec9_lod1.glb",
+  "2": "cloud__9cf6bec9_lod2.glb"
+ },
+ "lods": {
+  "0": {
+   "file": "cloud__9cf6bec9_lod0.glb",
+   "parts": 7,
+   "verts": 1862,
+   "faces": 2016,
+   "bytes": 11628,
+   "genMs": 231.9,
+   "bboxForma": {
+    "min": [
+     -8.89,
+     -3.59,
+     -1.41
+    ],
+    "max": [
+     9.18,
+     3.11,
+     4.86
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -9.18,
+     -1.41,
+     -3.59
+    ],
+    "max": [
+     8.89,
+     4.86,
+     3.11
+    ]
+   }
+  },
+  "1": {
+   "file": "cloud__9cf6bec9_lod1.glb",
+   "parts": 5,
+   "verts": 670,
+   "faces": 720,
+   "bytes": 6528,
+   "genMs": 228,
+   "bboxForma": {
+    "min": [
+     -8.89,
+     -4.01,
+     -1.6
+    ],
+    "max": [
+     9.14,
+     3.09,
+     5.5
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -9.14,
+     -1.6,
+     -4.01
+    ],
+    "max": [
+     8.89,
+     5.5,
+     3.09
+    ]
+   }
+  },
+  "2": {
+   "file": "cloud__9cf6bec9_lod2.glb",
+   "parts": 5,
+   "verts": 560,
+   "faces": 600,
+   "bytes": 7416,
+   "genMs": 217.2,
+   "bboxForma": {
+    "min": [
+     -8.89,
+     -3.83,
+     -1.6
+    ],
+    "max": [
+     9.14,
+     2.91,
+     5.5
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -9.14,
+     -1.6,
+     -3.83
+    ],
+    "max": [
+     8.89,
+     5.5,
+     2.91
+    ]
+   }
+  }
+ },
+ "formaVersion": "forma 0.4.5",
+ "dims": {
+  "w": 18.07,
+  "l": 6.7,
+  "h": 6.27
+ },
+ "bboxScene": {
+  "min": [
+   -9.18,
+   -1.41,
+   -3.59
+  ],
+  "max": [
+   8.89,
+   4.86,
+   3.11
+  ]
+ },
+ "bboxForma": {
+  "min": [
+   -8.89,
+   -3.59,
+   -1.41
+  ],
+  "max": [
+   9.18,
+   3.11,
+   4.86
+  ]
+ },
+ "pivot": "plan centre (x=0,y=0), z=0 at ground contact",
+ "groundContact": {
+  "y": -1.41,
+  "kind": "base"
+ },
+ "topY": 4,
+ "collision": [],
+ "collisionScene": [],
+ "materials": [
+  "cloud"
+ ],
+ "lights": [],
+ "tags": [
+  "sky"
+ ]
+}

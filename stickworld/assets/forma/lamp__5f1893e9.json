@@ -1,0 +1,204 @@
+{
+ "name": "lamp",
+ "key": "lamp|[[\"glow\",1],[\"h\",3.4],[\"seed\",8],[\"style\",\"dayClean\"]]|nightHarbour",
+ "params": {
+  "h": 3.4,
+  "glow": 1,
+  "seed": 8,
+  "style": "dayClean"
+ },
+ "style": "nightHarbour",
+ "hash": "5f1893e9",
+ "files": {
+  "0": "lamp__5f1893e9_lod0.glb",
+  "1": "lamp__5f1893e9_lod1.glb",
+  "2": "lamp__5f1893e9_lod2.glb"
+ },
+ "lods": {
+  "0": {
+   "file": "lamp__5f1893e9_lod0.glb",
+   "parts": 2,
+   "verts": 360,
+   "faces": 702,
+   "bytes": 24792,
+   "genMs": 213.4,
+   "bboxForma": {
+    "min": [
+     -0.3,
+     -0.3,
+     0
+    ],
+    "max": [
+     0.3,
+     0.3,
+     3.7
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -0.3,
+     0,
+     -0.3
+    ],
+    "max": [
+     0.3,
+     3.7,
+     0.3
+    ]
+   }
+  },
+  "1": {
+   "file": "lamp__5f1893e9_lod1.glb",
+   "parts": 2,
+   "verts": 336,
+   "faces": 654,
+   "bytes": 24120,
+   "genMs": 238.8,
+   "bboxForma": {
+    "min": [
+     -0.3,
+     -0.3,
+     0
+    ],
+    "max": [
+     0.3,
+     0.3,
+     3.7
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -0.3,
+     0,
+     -0.3
+    ],
+    "max": [
+     0.3,
+     3.7,
+     0.3
+    ]
+   }
+  },
+  "2": {
+   "file": "lamp__5f1893e9_lod2.glb",
+   "parts": 2,
+   "verts": 336,
+   "faces": 654,
+   "bytes": 24120,
+   "genMs": 239.6,
+   "bboxForma": {
+    "min": [
+     -0.3,
+     -0.3,
+     0
+    ],
+    "max": [
+     0.3,
+     0.3,
+     3.7
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -0.3,
+     0,
+     -0.3
+    ],
+    "max": [
+     0.3,
+     3.7,
+     0.3
+    ]
+   }
+  }
+ },
+ "formaVersion": "forma 0.4.5",
+ "dims": {
+  "w": 0.6,
+  "l": 0.6,
+  "h": 3.7
+ },
+ "bboxScene": {
+  "min": [
+   -0.3,
+   0,
+   -0.3
+  ],
+  "max": [
+   0.3,
+   3.7,
+   0.3
+  ]
+ },
+ "bboxForma": {
+  "min": [
+   -0.3,
+   -0.3,
+   0
+  ],
+  "max": [
+   0.3,
+   0.3,
+   3.7
+  ]
+ },
+ "pivot": "plan centre (x=0,y=0), z=0 at ground contact",
+ "groundContact": {
+  "y": 0,
+  "kind": "base"
+ },
+ "topY": 3.6999999999999997,
+ "collision": [
+  {
+   "box": [
+    [
+     -0.15,
+     -0.15,
+     0
+    ],
+    [
+     0.15,
+     0.15,
+     3.6999999999999997
+    ]
+   ],
+   "kind": "cylinder"
+  }
+ ],
+ "collisionScene": [
+  {
+   "box": [
+    [
+     -0.15,
+     0,
+     -0.15
+    ],
+    [
+     0.15,
+     3.6999999999999997,
+     0.15
+    ]
+   ],
+   "kind": "cylinder"
+  }
+ ],
+ "materials": [
+  "iron",
+  "glass_lit"
+ ],
+ "lights": [
+  {
+   "pos": [
+    0,
+    0,
+    3.23
+   ],
+   "color": "#ffb560",
+   "intensity": 18,
+   "distance": 12
+  }
+ ],
+ "tags": [
+  "light"
+ ]
+}

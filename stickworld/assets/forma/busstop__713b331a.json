@@ -1,0 +1,197 @@
+{
+ "name": "busstop",
+ "key": "busstop|[[\"d\",1.4],[\"h\",2.5],[\"seed\",6],[\"style\",\"dayClean\"],[\"w\",3.2]]|nightHarbour",
+ "params": {
+  "w": 3.2,
+  "d": 1.4,
+  "h": 2.5,
+  "seed": 6,
+  "style": "dayClean"
+ },
+ "style": "nightHarbour",
+ "hash": "713b331a",
+ "files": {
+  "0": "busstop__713b331a_lod0.glb",
+  "1": "busstop__713b331a_lod1.glb",
+  "2": "busstop__713b331a_lod2.glb"
+ },
+ "lods": {
+  "0": {
+   "file": "busstop__713b331a_lod0.glb",
+   "parts": 11,
+   "verts": 176,
+   "faces": 126,
+   "bytes": 17696,
+   "genMs": 215.8,
+   "bboxForma": {
+    "min": [
+     -1.75,
+     -0.85,
+     0
+    ],
+    "max": [
+     2.56,
+     0.85,
+     3.11
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -2.56,
+     0,
+     -0.85
+    ],
+    "max": [
+     1.75,
+     3.11,
+     0.85
+    ]
+   }
+  },
+  "1": {
+   "file": "busstop__713b331a_lod1.glb",
+   "parts": 11,
+   "verts": 144,
+   "faces": 110,
+   "bytes": 16152,
+   "genMs": 206,
+   "bboxForma": {
+    "min": [
+     -1.75,
+     -0.85,
+     0
+    ],
+    "max": [
+     2.56,
+     0.85,
+     3.11
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -2.56,
+     0,
+     -0.85
+    ],
+    "max": [
+     1.75,
+     3.11,
+     0.85
+    ]
+   }
+  },
+  "2": {
+   "file": "busstop__713b331a_lod2.glb",
+   "parts": 11,
+   "verts": 140,
+   "faces": 108,
+   "bytes": 16396,
+   "genMs": 207,
+   "bboxForma": {
+    "min": [
+     -1.75,
+     -0.85,
+     0
+    ],
+    "max": [
+     2.56,
+     0.85,
+     3.1
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -2.56,
+     0,
+     -0.85
+    ],
+    "max": [
+     1.75,
+     3.1,
+     0.85
+    ]
+   }
+  }
+ },
+ "formaVersion": "forma 0.4.5",
+ "dims": {
+  "w": 4.31,
+  "l": 1.7,
+  "h": 3.11
+ },
+ "bboxScene": {
+  "min": [
+   -2.56,
+   0,
+   -0.85
+  ],
+  "max": [
+   1.75,
+   3.11,
+   0.85
+  ]
+ },
+ "bboxForma": {
+  "min": [
+   -1.75,
+   -0.85,
+   0
+  ],
+  "max": [
+   2.56,
+   0.85,
+   3.11
+  ]
+ },
+ "pivot": "plan centre (x=0,y=0), z=0 at ground contact",
+ "groundContact": {
+  "y": 0,
+  "kind": "base"
+ },
+ "topY": 2.5,
+ "collision": [
+  {
+   "box": [
+    [
+     -1.6,
+     -0.7,
+     0
+    ],
+    [
+     1.6,
+     -0.19999999999999996,
+     0.55
+    ]
+   ],
+   "kind": "solid"
+  }
+ ],
+ "collisionScene": [
+  {
+   "box": [
+    [
+     -1.6,
+     0,
+     -0.7
+    ],
+    [
+     1.6,
+     0.55,
+     -0.19999999999999996
+    ]
+   ],
+   "kind": "solid"
+  }
+ ],
+ "materials": [
+  "paint_green",
+  "paint_yellow",
+  "wood_a",
+  "iron"
+ ],
+ "lights": [],
+ "tags": [
+  "street",
+  "prop"
+ ]
+}
