@@ -24,6 +24,7 @@ import {WORDS, CAPS} from '@story/timeline';
 import {INTERIOR} from '@story/look';
 import * as SLOOK from '@story/look';
 import {sceneAt} from '../look/scene';
+import {REAL} from '../look/real';
 const SCENES: [number, string][] | undefined = (SLOOK as any).SCENES;   // per-scene light kinds (optional)
 import {AUDIO, SetBefore, SetAfter, useSetData} from '@story/set';
 import {moodAt} from '../kits/grocery/store';
@@ -141,6 +142,8 @@ const GRADE = GRADE_DAY;
 // DOF (v3): LensBlur from src/v3 after the ink pass; focus = view distance to the current camera subject, blur at
 // infinity by shot size (CU 28 px .. WS 7 px @1080), so subjects are sharp and background signs go soft.
 const _sv = new THREE.Vector3();
+/** REAL: the lens-blur strength every shot uses (the MS value: background soft, not smeared) */
+const REAL_CINF = 7;
 const Post: React.FC<{k: number; focus: number; cInf: number; tod: ReturnType<typeof todAt>; anchor: THREE.Vector3; sc?: ReturnType<typeof sceneAt>}> = ({k, focus, cInf, tod, anchor, sc}) => {
   const {camera, scene} = useThree();
   const fx = useMemo(() => {
@@ -148,20 +151,21 @@ const Post: React.FC<{k: number; focus: number; cInf: number; tod: ReturnType<ty
     const g = new GradeEffect(LOOK_GRADE.day, 1); g.black = LOOK_BLACK;
     const n = new NoiseEffect({blendFunction: BlendFunction.OVERLAY, premultiply: true}); n.blendMode.opacity.value = LOOK_NOISE;
     const tm = X('agx') ? ToneMappingMode.AGX : X('aces') ? ToneMappingMode.ACES_FILMIC : X('reinhard') ? ToneMappingMode.REINHARD2 : ToneMappingMode.NEUTRAL;
-    const A = LOOK_PREM.ao, ao = new AOPass(camera as THREE.PerspectiveCamera, {radius: XV('aor', A.radius), strength: XV('ao', A.strength), bias: 0.004, color: A.color, scale: A.scale, gain: XV('aog', A.gain)});
+    const A = LOOK_PREM.ao, ao = new AOPass(camera as THREE.PerspectiveCamera, {radius: XV('aor', A.radius), strength: XV('ao', A.strength), bias: 0.004, color: REAL ? '#14120f' : A.color, scale: A.scale, gain: XV('aog', A.gain)});
     const cv = LOOK_COLOUR ? new ColourEffect(LOOK_COLOUR.day) : null;   // COLOUR v2 hue-aware vibrance (null = v5)
     return {ao, ink: new InkPass(scene, camera as THREE.PerspectiveCamera), bloom: b, tone: new ToneMappingEffect({mode: tm}), grade: g, noise: n, lens: new LensBlur({maxCoC: 18, nearScale: 1.1}), cv};
   }, [camera, scene]);
-  fx.lens.focus = Math.max(0.3, focus); fx.lens.cInf = cInf * LOOK_DOF.cInfScale * (sc ? sc.depth : 1); fx.lens.farDim = 0.08;
+  fx.lens.focus = Math.max(0.3, focus); fx.lens.cInf = (REAL ? REAL_CINF : cInf) * LOOK_DOF.cInfScale * (sc ? sc.depth : 1);   // REAL: one lens for the whole scene fx.lens.farDim = 0.08;
   { const G0 = LOOK_GRADE[tod], sv = sc ? sc.sat : 1, cn = sc ? sc.contrast : 1;
     const G = sc ? {...G0, ky: G0.ky.map((y) => Math.min(1, Math.max(0, 0.5 + (y - 0.5) * cn))), sat: G0.sat.map((x) => x * sv) as [number, number, number]} : G0;
     fx.grade.set({...G, sat: [G.sat[0], G.sat[1], XV('hsat', G.sat[2])]}, GRADE_NIGHT, sc ? 0 : k); } fx.bloom.intensity = (LOOK_BLOOM.intensity + 0.25 * k) * (sc ? sc.bloom : 1);   // LOOK
   // PREMIUM experiments (values move to look.ts once chosen)
   const P = LOOK_PREM;
   PREM.premCookie.value.x = XV('cookie', P.cookie.strength); PREM.premCookie.value.y = XV('ck', P.cookie.tile); PREM.premMacro.value.x = XV('macro', P.macro); PREM.premMacro.value.w = XV('macroh', P.macroGround); PREM.premGround.value.x = XV('ground', P.ground);
+  if (REAL) { PREM.premCookie.value.x = 0; PREM.premMacro.value.x = 0; }   // REAL: no painted sun blobs or albedo wobble on photo textures
   fx.ao.enabledAO = XV('ao', P.ao.strength) > 0; fx.ao.debug = XV('aodbg', 0);
   { camera.updateMatrixWorld(); _sv.copy(anchor).project(camera); }   // subject light pool follows the camera subject on screen
-  fx.ao.set({subj: new THREE.Vector2(_sv.x * 0.5 + 0.5, _sv.y * 0.5 + 0.5), pool: [XV('pool', P.pool.gain), XV('edge', P.pool.edge), XV('poolr', P.pool.radius)], fg: [XV('fg', 0), 0.35, 0.85], focus});
+  fx.ao.set({subj: new THREE.Vector2(_sv.x * 0.5 + 0.5, _sv.y * 0.5 + 0.5), pool: [REAL ? 0 : XV('pool', P.pool.gain), REAL ? 0 : XV('edge', P.pool.edge), XV('poolr', P.pool.radius)], fg: [XV('fg', 0), 0.35, 0.85], focus});
   fx.bloom.luminanceMaterial.threshold = XV('bt', LOOK_BLOOM.threshold); fx.bloom.intensity *= XV('bi', 1);
   fx.ink.set(P.ink);
   if (fx.cv && LOOK_COLOUR) fx.cv.set(LOOK_COLOUR[tod]);
@@ -169,7 +173,7 @@ const Post: React.FC<{k: number; focus: number; cInf: number; tod: ReturnType<ty
   useEffect(() => () => { fx.ink.dispose(); fx.lens.dispose(); fx.ao.dispose(); }, [fx]);
   return useMemo(() => (
     <EffectComposer multisampling={XV("msaa", 4)}>
-      <primitive object={fx.ao} dispose={null} /><primitive object={fx.bloom} dispose={null} />{!X('noink') && <primitive object={fx.ink} dispose={null} />}
+      <primitive object={fx.ao} dispose={null} /><primitive object={fx.bloom} dispose={null} />{!X('noink') && !REAL && <primitive object={fx.ink} dispose={null} />}
       <primitive object={fx.lens.pre} dispose={null} /><primitive object={fx.lens.main} dispose={null} />
       {!X('notone') && <primitive object={fx.tone} dispose={null} />}{fx.cv && !X('nocolour') && <primitive object={fx.cv} dispose={null} />}<primitive object={fx.grade} dispose={null} /><primitive object={fx.noise} dispose={null} />
     </EffectComposer>), [fx]);

@@ -8,9 +8,10 @@ import {lanternHeld, lanternLit} from './stage';
 import {FD} from './formaData';
 import {registerForma, PBR_READY, Pl, Bx, Cy, Scatter, FG, Glow, Mdl, loadModels, setWind, FootGrass} from '../../engine/set/kit';
 import {charPts} from '../../engine/camera/camera';
+import {getInputProps} from 'remotion';
 import {cardScreenSlide, slidePoint, setLocalLights} from '../../engine/chars/rig';
 import {ITEMS, X, TREES, LANTERN_REST, LANTERN_H} from './place';
-const MODELS_READY = loadModels(['island_tree_01', 'island_tree_02', 'tree_small_02', 'pine_sapling_small', 'shrub_01', 'rock_moss_set_01', 'tree_stump_01', 'stone_fire_pit', 'wooden_crate_02', 'Lantern_01']);
+export const MODELS_READY = loadModels(['island_tree_01', 'island_tree_02', 'tree_small_02', 'pine_sapling_small', 'shrub_01', 'rock_moss_set_01', 'tree_stump_01', 'stone_fire_pit', 'wooden_crate_02', 'Lantern_01']);
 registerForma(FD);
 export const AUDIO: {voice: string | null; bed: string | null} = {voice: null, bed: null};
 export const useSetData = () => null as any;
@@ -36,13 +37,15 @@ const Lantern = ({f, st, cam, vel}: {f: number; st: Stage; cam: THREE.Vector3; v
 const FAR: [number, number, number, number][] = Array.from({length: 36}, (_, i) => [X - 22 + (i % 12) * 3.7 + Math.floor(i / 12) * 1.2, -6 - Math.floor(i / 12) * 4.5 - (i % 3) * 0.7, i % 7 === 3 ? 2 : (i * 5) % 2, i % 7 === 3 ? 5 + (i % 3) : 8 + ((i * 7) % 6)]);
 /** one shade pool per tree crown (grass darkens under it) */
 const POOLS: [number, number, number][] = [...TREES.filter((t) => t[2] < 2).map(([a, z, , h]) => [X + a, 3 + z, h * 0.42] as [number, number, number]), ...FAR.map(([fx, fz, , fh]) => [fx, fz, fh * 0.42] as [number, number, number])];
+/** grass density multiplier (A/B render cost with --props='{"grass":0.4}') */
+const GK = (() => { try { const v = (getInputProps() as any)?.grass; return v === undefined ? 1 : +v; } catch { return 1; } })();
 const I = (k: string, extra: Partial<{wind: number}> = {}) => { const v = ITEMS[k]; return <Mdl key={k} src={v.src} p={v.p} h={v.h} ry={v.ry ?? 0} wind={extra.wind ?? 0} shade={0.5} />; };
-const Camp = ({f}: {f: number}) => { setWind(f); const x = X; return (<group>
+export const Camp = ({f}: {f: number}) => { setWind(f); const x = X; return (<group>
   {/* ground reaches the haze: a 70 m plane showed its edge as a hard horizon line */}
   <Pl p={[x, -0.01, 8]} rx={-Math.PI / 2} s={[600, 600]} c="#46682f" />
   {/* grass carpet: dense near the action, sparse further out; feet, stumps and tree bases stand IN it */}
-  <Scatter p={[x - 0.5, 0, 10]} w={14} d={16} n={160000} size={0.12} cols={['#4e7a36', '#5f8a3c', '#3f6a30', '#6f9444', '#55803a']} kind="grass" seed={21} shade={POOLS} />
-  <Scatter p={[x, 0, 12]} w={40} d={30} n={110000} size={0.15} cols={['#4e7a36', '#5f8a3c', '#3f6a30', '#6f9444', '#55803a']} kind="grass" seed={22} shade={POOLS} />
+  <Scatter p={[x - 0.5, 0, 10]} w={14} d={16} n={Math.round(160000 * GK)} size={0.12} cols={['#4e7a36', '#5f8a3c', '#3f6a30', '#6f9444', '#55803a']} kind="grass" seed={21} shade={POOLS} />
+  <Scatter p={[x, 0, 12]} w={40} d={30} n={Math.round(110000 * GK)} size={0.15} cols={['#4e7a36', '#5f8a3c', '#3f6a30', '#6f9444', '#55803a']} kind="grass" seed={22} shade={POOLS} />
   <Scatter p={[x, 0, 9]} w={16} d={10} n={220} size={0.03} cols={['#6a665f', '#7a766f', '#5a564f']} seed={23} />
   {TREES.map(([a, z, k, h], i) => <Mdl key={'t' + i} src={['island_tree_01', 'island_tree_02', 'pine_sapling_small'][k]} p={[x + a, k < 2 ? -0.2 : 0, 3 + z]} h={h} ry={i * 1.3} wind={0.03} shade={0.85} />   /* island trees: sink the pale root plate */)}
   {Object.keys(ITEMS).map((k) => I(k))}

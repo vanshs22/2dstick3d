@@ -20,12 +20,17 @@ export type SceneKind = {
    *  (starts at 22-30 m) leaves every row at the same contrast and the trees read as pasted cut-outs. Haze from ~12 m, colour = the
    *  sky at the horizon, so each row back is lighter, bluer and flatter. */
   fog?: string; fogNear?: number; fogFar?: number;
+  /** REAL LOOK (optional): the world renders as photographed, the cards stay drawn. Turns off every toon device on the WORLD:
+   *  world ink, flattened textures, painted macro variation, sun cookies, the subject light pool; lens blur is fixed per scene,
+   *  so a wide and a medium of the same place show the same colours and shapes (engine/look/real.ts). */
+  real?: boolean;
 };
 
 export const SCENE_KINDS: Record<string, SceneKind> = {
   office_day:    {hdri: 'inside', bg: false, key: '#fff1dc', keyI: 1.0, rim: '#cfe0ff', rimI: 0.8, sky: '#bcd0f0', ground: '#d8c4a8', hemi: 0.9, amb: 0.75, env: 0.55, accent: '#ffe2b0', accentI: 0,  sat: 0.92, contrast: 1.0,  bloom: 1.0, depth: 1.0, shadow: 1.0, room: 'office'},
   overcast:      {hdri: 'day', bg: true, key: '#e4ecff', keyI: 0.55, rim: '#ffffff', rimI: 0.5, sky: '#c8d2e8', ground: '#a8a8b0', hemi: 1.3, amb: 1.1, env: 0.85, accent: '#ffffff', accentI: 0,  sat: 0.8,  contrast: 0.92, bloom: 0.8, depth: 0.8, shadow: 2.0, room: 'wind'},
   harsh_noon:    {hdri: 'day', bg: true, key: '#fff4e4', keyI: 0.85, rim: '#dfe8ff', rimI: 0.4, sky: '#a8c4f0', ground: '#a09080', hemi: 1.0, amb: 0.7, env: 0.3,  accent: '#ffffff', accentI: 0,  sat: 1.0,  contrast: 1.18, bloom: 1.0, depth: 0.9, shadow: 0.6, room: 'street'},
+  sunny_day:     {real: true, hdri: 'day', bg: true, fog: '#cfe0f2', fogNear: 30, fogFar: 220, key: '#fff1d8', keyI: 1.5, rim: '#ffffff', rimI: 0.6, sky: '#9cc4f4', ground: '#b0a080', hemi: 0.9, amb: 0.55, env: 0.6, accent: '#ffffff', accentI: 0, sat: 0.95, contrast: 1.05, bloom: 0.6, depth: 0.8, shadow: 0.7, room: 'wind'},   // bright reference look: high-key day, crisp shadows
   golden_hour:   {hdri: 'sunset', bg: true, key: '#ffc890', keyI: 0.85, rim: '#ffa880', rimI: 1.0, sky: '#f0b890', ground: '#a07860', hemi: 0.8, amb: 0.6, env: 0.4,  accent: '#ffa860', accentI: 0,  sat: 0.85, contrast: 1.08, bloom: 1.0, depth: 1.1, shadow: 1.3, room: 'street'},
   warm_interior: {hdri: 'day', bg: false, key: '#fff0dc', keyI: 0.6, rim: '#7fa0ff', rimI: 1.2, sky: '#b8b0a8', ground: '#605850', hemi: 0.7, amb: 0.55, env: 0.3, accent: '#ffe0b0', accentI: 6, sat: 0.9, contrast: 1.08,  bloom: 0.9, depth: 1.2, shadow: 1.5, room: 'interior'},
   dusk_window:   {hdri: 'sunset', bg: false, key: '#9c90e0', keyI: 0.75, rim: '#ffa070', rimI: 1.0, sky: '#8a78c8', ground: '#403048', hemi: 0.8, amb: 0.6, env: 0.35, accent: '#ffcf8a', accentI: 14, sat: 1.0,  contrast: 1.12, bloom: 1.35, depth: 1.1, shadow: 1.2, room: 'interior'},

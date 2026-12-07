@@ -157,7 +157,7 @@ Trees that are lit evenly from top to bottom, at the same contrast in every row,
   - the inside of a crown, compared with its rim;
   - everything below the top of a crown.
 - **Shade pools on the grass.** `Scatter shade={[[x, z, r], …]}` darkens the grass under each crown, with r about 0.42 × the tree height. Each tree then stands in its own shadow instead of on an evenly lit lawn.
-- **Vary the stamps.** Mix tree models and heights (8–13 m, with some small trees) so the rows don't read as one stamped tree.
+- **Vary the stamps.** Mix tree models and placements so the rows don't read as one stamped tree. In a REAL scene (§6), never vary a model's size away from its real size; vary the model instead.
 - **Undergrowth at the forest edge.** Put shrubs and saplings between the lawn and the trunks, so the tree line grows out of the ground.
 - **Watch prop colour under a warm key.** Some models turn odd colours under it. `rock_moss_set_01` reads as orange bricks under the dusk key, so check every prop in a still.
 
@@ -177,7 +177,71 @@ Research behind these rules:
 - A Princeton paper on shadows for cel animation: contact and cast shadow mattes ground flat characters.
 - three.js `customDepthMaterial` with `alphaTest`: shadows for cut-out cards.
 
-## 6. Worked example
+## 6. Real look: every object reads as the real thing
+
+The cards stay drawn. Everything else in the frame (ground, grass, buildings, water, sky, trees, rocks) must read as photographed. The first lookbook (`videos/12_lookbook`) failed this: "the building is not a building, the water is not water". These are the causes and the fixes.
+
+### Why things read fake
+
+- **Toon devices on the world.** World ink outlines, flattened textures (`STR` < 1), painted macro variation, sun-cookie blobs, a violet AO tint and a light pool that follows the subject. Each is a cartoon signal.
+- **Kit models placed as one object.** Some Poly Haven assets are KITS: every module laid out in a row.
+  - `modular_urban_apartments_facade` and `modular_factory_facade` placed whole read as loose window panels with sky between them.
+  - `modular_wooden_pier` is a set of sections.
+  - Read a model's node names before using it (a glTF node dump). A name list of `wall_*`, `window_*` and `cornice_*` means it is a kit.
+- **Wrong size.** A model stretched to a guessed height: a 0.25 m pebble set (`namaqualand_boulders_01`) blown up into a "mountain", or 5 m trees set to 13 m. A wrong scale reads as fake even when the texture is real.
+- **Surfaces nothing covers.** A bare colour plane where the grass ends, the sea plane showing as a band in front of a 26 m beach, the HDRI's own ground showing below the horizon because the ground plane ends at 200 m.
+- **A plastic sea.** A clearcoat plane with full-width white stripes.
+
+### The switch: `real: true` on the scene kind
+
+Set `real: true` on the story's first scene kind (`sunny_day` has it). `engine/look/real.ts` reads it once, so it can never change between shots. It switches the whole video:
+
+- World ink off. The cards already draw their own outlines.
+- Photo textures as shot (no `flatImg`).
+- No cookie, no macro and no subject pool. AO is neutral dark (`#14120f`), not violet.
+- One lens-blur strength for every shot (`REAL_CINF`).
+
+### Building blocks (`engine/set/kit.tsx`)
+
+- **`Mdl` with no `h`** places a Poly Haven model at its real size. `tools/ph_dims.py` writes `engine/set/ph_dims.ts` from the Poly Haven API (mm, z-up) at `RS` = 0.6 units per metre. Run it after every `fetch_models.py`.
+- **`Building`** assembles a closed block from a facade kit:
+  - bays 3 m wide, storeys 3 m, facing +z;
+  - each bay is a wall module, its window or door object and a plinth;
+  - a cornice over the ground floor, a crown on the roof line and corner piers;
+  - side walls, and a dark core box so no gap or glass shows sky.
+  - `ground` and `upper` take module suffixes per bay (`door_centered_large`, `window_centered_double`, `door_garage_door`).
+  - Place blocks edge to edge: bay count × 3 m × 0.6 is the width in units. A gap shows sky.
+- **`SeaReal`** is three's reflective `Water`: sky and scene reflection, sun glint, moving normals. Put a darker wet-sand strip at the shoreline.
+- **Ground PBR** (`fetch_pbr.py`):
+  - `meadow` (leafy_grass) under the grass blades;
+  - `forest` (forest floor) for a camp patch;
+  - `karoo` (dry_ground_rocks) for semi-desert, tinted down with the third `pbr` value: raw, it grades orange;
+  - `beach` (coast_sand_01), `road`, `curb` (pavement), `planks`.
+- **Asset size limit.** `pine_tree_01` (0.95 GB) and `fir_tree_01` (0.48 GB) are too heavy to load per still. Use the island trees, saplings and shrubs.
+
+### Rules
+
+- **Every visible pixel belongs to a real object.** Size the ground plane to 2000 m so it meets the fog, not the HDRI's ground. Size near grass, beach and shore from the camera positions of every take, not by guess.
+- **Real size always.** Drop `h` in a REAL scene. If a place needs something bigger, use a bigger real model (`namaqualand_cliff_02` is 7 m, `coastal_cliff_01` is 10 m tall and 90 m long).
+- **Know what the place contains.** Build each place from its inventory:
+  - **Street:** joined buildings with doors and windows on the ground floor, a pavement with a kerb step, road markings, a manhole, lamps, a hydrant, a bin, a bench, a parked car.
+  - **Beach or harbour:** dry sand, a wet strip, a reflective sea, a pier on piles, a ship at its real size, a headland or cliff, rocks at the shore, barrels and crates.
+  - **Semi-desert:** dry rocky ground, sparse dry grass, quiver trees at 1.5–2.7 m, boulders, a kopje or cliff behind, succulents, low bush, flowers.
+  - **Camp or grove:** meadow ground with grass blades and clumps (`grass_medium_01`), a worn earth patch at the fire, trees in three rows to the horizon, shrubs and ferns, stumps, a crate.
+- **Angles change the view, not the world.** A wide and a medium of the same place must show the same objects in the same colours:
+  - Keep the medium on the wide's axis (azimuth within about 3°), so its background is a crop of the wide.
+  - No per-shot look settings (the REAL switch removes ink fade, pool and per-size lens blur).
+  - The same grass density covers the ground in both shots.
+- **Check blocking in every shot.** In the first lookbook a sapling covered the brother's face in the camp medium.
+
+### Check (`tools/look_check.py <stills dir> wide,medium ...`)
+
+- **FLAT:** the share of smooth 16×16 blocks in the bottom 40 % of the frame. Real ground is never smooth, so over 0.05 fails.
+- **MATCH:** CIE Lab dE of the sky pixels and of the near-ground strip, wide against medium. Over 10 fails: the light, grade or material changed between angles.
+- **Results:** the first lookbook (lb1) fails all four pairs. The real-look build passes all four.
+- After the script, look at the stills at full size. The script cannot tell a building from loose panels.
+
+## 7. Worked example
 
 `kit/src/videos/11_lantern/` ("The Lantern", 30 s) uses all of the above:
 - `story.json`, `audio/`, `place.ts`, `stage.ts` (sit, reach, lift, a second sitter), `solids.ts` (SEATS, CONTACTS), `takes.ts` and `SHOTLIST.md`.
