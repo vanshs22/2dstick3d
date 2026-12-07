@@ -11,3 +11,16 @@ Both kits build HTML + GSAP pages rendered with HyperFrames. Our kit renders wit
 take their rules and GSAP recipes, not their runtime. How each rule lands in our kit: MOTION_GRAPHICS.md, "Rules taken from
 Herk Edit Kit and Bang Motion". To use either kit for a standalone motion-graphics piece (an opener, a channel bumper), install
 it as its own skill from its repository.
+
+## Looked at, not vendored (2026-12-07)
+
+From a list of animation repos the user shared. Blender tools are left for later, by the user's choice.
+
+| Repo | Verdict |
+|---|---|
+| squall01337/mixamo-llm-mocap | Needs CUDA (about 8 GB) and Blender: cannot run on this CPU machine. Taken: its jitter metric (mean joint jerk), now in the kit's `tools/foot_slide.ts`. Later, its idea of comparing segment angles with 2D keypoints of a reference clip could check acting against a filmed performance. |
+| effekseer/EffekseerForWebGL | A particle runtime for three.js, but effects are authored in the Effekseer desktop editor and played by stepping time forward, so seeking to a frame (Remotion renders frames out of order) means replaying from the start. Not used: fire, dust and sparks stay as the kit's own deterministic particles. |
+| freemocap/freemocap | Markerless capture from the user's own camera footage. Useful only if the user films reference acting; not needed now. |
+| godotengine/godot | A game engine; no use in a Remotion pipeline. |
+| mrdoob/three.js | Already the renderer. |
+| Blender ones (mcp-blender-agent, GameRig, BlenRig, Rokoko, jiggle physics, glTF-Blender-IO, VRM add-on) | Deferred: Blender is not used for now. |

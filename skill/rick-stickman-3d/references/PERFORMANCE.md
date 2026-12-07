@@ -30,7 +30,9 @@ seat the thighs slope down a little and the feet still reach the floor; that is 
 ## Checks
 
 - `npx tsx tools/foot_slide.ts` (kit): a planted foot moves less than 2 cm real per frame, in side and front view, for every
-  act (run and carry step by design and are reported, not gated). Prints `FOOT SLIDE: PASS`.
+  act (run and carry step by design and are reported, not gated). It also measures jitter: the mean jerk (third
+  difference) of the hips and feet, after mixamo-llm-mocap's `eval_fidelity.py`. A new act fails above 2x the worst older act
+  (walk), times the cube of its step rate against walk (run: 1.7). Prints `FOOT SLIDE: PASS`.
 - SEAT and CONTACT gates in `gates.ts` (hips on the seat, feet on the floor).
 - The pose sheet video `13_poses`: one act per second, three copies (front, side, 3/4), the act's name as the caption.
   View its stills (every 5th frame) after any rig change.
