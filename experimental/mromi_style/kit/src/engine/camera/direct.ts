@@ -99,3 +99,7 @@ export function direct(shots: Shot[], words: [string, number, number][], cuts: R
 /** the whip pans of the transition shots (move 'whip'): one WHIPS entry each, centred on the shot's land word (the cut to the next place) */
 export const whipsOf = (shots: Shot[], words: [string, number, number][], side = 1): Whip[] =>
   shots.filter((s) => (s.move ?? INTENTS[s.intent]?.move) === 'whip').map((s) => ({t: timeOf(s.land, words), s: side}));
+
+/** the cuts that dissolve (transition 'dissolve4' on the incoming shot): cut times in seconds, for tools/dissolve.py (DISSOLVES) */
+export const dissolvesOf = (shots: Shot[], cuts: Record<string, number>): number[] =>
+  shots.filter((s) => s.transition === 'dissolve4' && cuts[s.name] !== undefined && cuts[s.name] > 0).map((s) => cuts[s.name]);

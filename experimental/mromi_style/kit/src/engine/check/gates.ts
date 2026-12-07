@@ -20,9 +20,10 @@ import {check} from './check_framing';
 import {logic} from './check_logic';
 import {body} from './check_body';
 import {direction} from './check_direction';
+import {cards} from './check_cards';
 import {GATE_WAIVERS} from '@story/solids';
 
-const HARD = ['LOGIC', 'FLOOR', 'CAMIN', 'CAMFACE', 'CROP', 'OCCL', 'FGBLOCK', 'SEAT', 'CONTACT', 'DIRECT'];
+const HARD = ['LOGIC', 'FLOOR', 'CAMIN', 'CAMFACE', 'CROP', 'OCCL', 'FGBLOCK', 'SEAT', 'CONTACT', 'DIRECT', 'CARD'];
 type G = {kind: string; key: string; f: number; msg: string};
 const out: G[] = [];
 
@@ -31,6 +32,7 @@ for (const i of logic()) out.push({kind: 'LOGIC', key: i.shot, f: i.f, msg: i.ms
 
 for (const i of body()) out.push(i);
 for (const i of direction()) out.push(i);
+for (const i of cards()) out.push(i);
 
 // ---- FLOOR + CAMFACE (every real frame) ----
 const cam = new THREE.PerspectiveCamera(40, ASPECT, 0.05, 80);

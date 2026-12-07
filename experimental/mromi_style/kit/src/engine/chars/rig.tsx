@@ -8,7 +8,8 @@ import {CART_K, SK, LOOKS, FACE, Who, View, Expr, Vis, HandK, EXPR, PartTex, Ink
 
 type V3 = [number, number, number];
 export type ActName = 'idle' | 'walk' | 'talk' | 'push' | 'point' | 'cross' | 'flex' | 'shrug' | 'slump' | 'bounce' | 'cheer' | 'tired' | 'tiredWalk'
-  | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave';
+  | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave'
+  | 'run' | 'kneel' | 'crouch' | 'carry' | 'lean' | 'sit_chair' | 'sit_ground' | 'step_up';
 export type PersonP = {
   who: Who; p: V3; act?: ActName; expr?: Expr;
   from?: {act: ActName; expr?: Expr}; k?: number;     // cross-fade from a previous action (k: 0 = from, 1 = act)
@@ -240,6 +241,70 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
     return p;
   },
   wave: (c) => { const p = idle(c), e = backOut(c.lf / 8); p.aR = blendArm(p.aR, [2.3, 0.35 + 0.4 * Math.sin(c.f * 0.55), 0], e); p.hR = 'open'; p.hd = 0.05; return p; },
+  // ---- pose library (T7): each starts with a wind-up the other way (entry().pre) and overshoots into place (entry().e)
+  run: (c) => {
+    const {pre, e} = entry(c.lf, 8), pace = c.pace * 1.7, p = walk(c, 1.35, pace), ph = TAU * pace * c.t + c.s * 2, k = cl(e);
+    if (c.view === 'side') { p.lean = lerp(-0.06 * pre, 0.2, k); p.aR = [-0.9 * Math.sin(ph - 0.3), 1.5, 0]; p.aL = [0.9 * Math.sin(ph - 0.3), 1.5, 0]; }
+    else { p.aR = [0.25 + 0.12 * Math.sin(ph), 1.2 + 0.3 * Math.sin(ph + 0.2), 0]; p.aL = [0.25 - 0.12 * Math.sin(ph), 1.2 - 0.3 * Math.sin(ph + 0.2), 0]; }
+    p.y = 0.05 * pos(Math.cos(2 * ph)) * k - 0.02 * pre;   // flight phase; dip before the first stride
+    p.hat = 0.03 * Math.sin(2 * ph - 1.5); p.hL = p.hR = 'fist';
+    return p;
+  },
+  crouch: (c) => {
+    const {pre, e} = entry(c.lf), p = idle(c);
+    p.y += 0.015 * pre; lowerTo(p, c.view, 0.13, e);   // rises a little, then drops (overshoots) into the crouch
+    p.lean = (c.view === 'side' ? 0.3 : 0) * cl(e); p.tsy = 1 - 0.04 * cl(e); p.lookY = -0.01 * cl(e);
+    const hand = c.view === 'side' ? armIK(0.16, 0.02, -1, 'side') : armIK(0.12, 0.05, 1);
+    p.aR = blendArm(p.aR, hand, cl(e)); p.aL = blendArm(p.aL, hand, cl(e)); p.hL = p.hR = 'open';
+    return p;
+  },
+  kneel: (c) => {
+    const {pre, e} = entry(c.lf, 12), p = idle(c), hip = SK.S + SK.FH;   // the front thigh is level: hips at knee height
+    p.y += 0.012 * pre;
+    const legs: [Leg, Leg] = c.view === 'side' ? [[-1.5, 1.5, 0, 0], [0.05, 1.5, -0.6, 0]] : [[0.25, -0.2, 0, 0.5], [0.12, 0, 0, 0.85]];
+    lowerTo(p, c.view, hip, e, legs);
+    p.lean = (c.view === 'side' ? 0.08 : 0) * cl(e); p.hd = 0.04;
+    p.aL = blendArm(p.aL, c.view === 'side' ? armIK(0.2, 0.02, -1, 'side') : armIK(0.16, 0.06, 1), cl(e)); p.hL = 'open';
+    return p;
+  },
+  sit_ground: (c) => {
+    const {pre, e} = entry(c.lf, 14), p = idle(c);
+    p.y += 0.01 * pre;
+    const legs: [Leg, Leg] = c.view === 'side' ? [[-1.5, 0.35, 0, 0], [-1.45, 0.75, 0, 0]] : [[0.45, -0.3, 0, 0.9], [0.4, -0.25, 0, 0.88]];
+    lowerTo(p, c.view, SK.BOT, e, legs);
+    p.lean = (c.view === 'side' ? -0.12 : 0) * cl(e);   // leans back on the hands
+    p.aL = blendArm(p.aL, c.view === 'side' ? armIK(-0.18, -0.02, 1, 'side') : armIK(0.26, -0.03, 1), cl(e));
+    p.aR = blendArm(p.aR, c.view === 'side' ? armIK(-0.16, 0.0, 1, 'side') : armIK(0.26, -0.03, 1), cl(e)); p.hL = p.hR = 'open';
+    return p;
+  },
+  sit_chair: (c) => {   // the legs and hips come from applySit (the seat); here the upper body: hands on the thighs, back upright
+    const {e} = entry(c.lf, 12), p = idle(c);
+    const hand = c.view === 'side' ? armIK(0.2, 0.02, -1, 'side') : armIK(0.1, 0.02, 1);
+    p.aR = blendArm(p.aR, hand, cl(e)); p.aL = blendArm(p.aL, hand, cl(e)); p.hL = p.hR = 'open'; p.lean = -0.03 * cl(e);
+    return p;
+  },
+  carry: (c) => {   // two hands under a held object at chest height; the weight pulls the shoulders back
+    const {pre, e} = entry(c.lf, 8), p = walk(c, 0.8), k = cl(e);
+    const hand = c.view === 'side' ? armIK(0.24, 0.24, -1, 'side') : armIK(0.11, 0.24, 1);
+    p.aR = blendArm(p.aR, hand, e); p.aL = blendArm(p.aL, hand, e); p.hL = p.hR = 'open';
+    p.lean = (c.view === 'side' ? -0.07 : 0) * k + 0.04 * pre; p.tsy *= 1 - 0.02 * k; p.y -= 0.01 * pre;
+    return p;
+  },
+  lean: (c) => {   // shoulder on a wall/rail to one side (dir), ankles crossed, the free hand in front
+    const {pre, e} = entry(c.lf, 10), p = idle(c), k = cl(e), d = c.dir;
+    p.tilt = lerp(0.03 * d * pre, -0.14 * d, e); p.x = 0.05 * d * k;
+    if (c.view === 'side') { p.lean = -0.16 * e; p.lL = [0.12, -0.05, 0, 0]; p.lR = [0.2, -0.02, 0, 0]; p.aR = armIK(0.05, 0.12, -1, 'side'); }
+    else { p.lL = [-0.06 * k + 0.035 * (1 - k), 0, 0, 0]; p.lR = [0.1 * k + 0.035 * (1 - k), 0, 0, 0.05]; p.aR = blendArm(p.aR, armIK(-0.06, 0.2, 1), k); }
+    p.hd = 0.08 * d * k; return p;
+  },
+  step_up: (c) => {   // one foot onto a 0.10 m step, then the body rises over it (side view reads best)
+    const {pre, e} = entry(c.lf, 14), p = idle(c), k = cl(e), up = 0.1 / c.scale;
+    p.y = -0.02 * pre + up * sm((c.lf - AN - 6) / 10) + 0.012 * Math.sin(Math.PI * cl((c.lf - AN - 12) / 8));   // settle bob after the rise
+    const lift = 1 - sm((c.lf - AN - 6) / 10);   // the front leg is bent while the weight is still below
+    if (c.view === 'side') { p.lR = [-0.9 * k * lift - 0.05, 1.1 * k * lift + 0.02, 0, 0]; p.lean = 0.12 * k * lift; p.aR = [-0.5 * k * lift, 0.3, 0]; p.aL = [0.5 * k * lift, 0.3, 0]; }
+    else p.lR = [0.035, 0, 0, 0.45 * k * lift];
+    return p;
+  },
 };
 function blendArm(a: Arm, b: Arm, k: number): Arm { return [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)]; }
 
@@ -316,21 +381,34 @@ function applyReach(p: Pose, c: PersonP, view: View, dir: number, cam: THREE.Vec
 /** SIT on a seat of any height: feet stay on the floor, the hip lands on the seat top (+ body cushion). Front view: thighs
  *  foreshorten toward the camera; side view: thighs go forward, shins hang to the floor. k blends from the standing pose. */
 export const SEAT_CUSHION = 0.04;   // hip joint above the seat surface (the body card's bottom rests on the seat)
-function applySit(p: Pose, c: PersonP, view: View, S: number) {
-  const st = c.sit!, legacy = st === true, k = legacy ? 1 : sm((st as any).k ?? 1); if (k <= 0) return;
-  const drop = (l: Leg) => SK.T * (1 - l[3]) * Math.cos(l[0]) + SK.S * Math.cos(l[0] + l[1]) + SK.FH;
-  const hip0 = Math.max(drop(p.lL), drop(p.lR)) + p.y;
-  const hip1 = legacy ? SEAT_HIP : (((st as any).y + SEAT_CUSHION - c.p[1]) / (S * p.sq));
-  let lL: Leg, lR: Leg;
+/** hip height above the feet of a leg pose (body units) */
+const drop = (l: Leg) => SK.T * (1 - l[3]) * Math.cos(l[0]) + SK.S * Math.cos(l[0] + l[1]) + SK.FH;
+/** both legs for hips at height hip1 with the feet flat on the floor (knees forward in side view, apart in front view) */
+function legsFor(hip1: number, view: View): [Leg, Leg] {
   if (view === 'side') {
     const ca = (hip1 - SK.S * Math.cos(0.05) - SK.FH) / SK.T;
-    if (ca >= 0.05) { const a = -Math.acos(cl(ca, 0.05, 1)); lL = [a - 0.02, -a - 0.05 + 0.02, 0, 0]; lR = [a, -a - 0.05, 0, 0]; }
-    else { const a = -1.5, cb = cl((hip1 - SK.FH - SK.T * Math.cos(a)) / SK.S, -1, 1), ab = -Math.acos(cb); lL = [a - 0.02, ab - a + 0.02, 0, 0]; lR = [a, ab - a, 0, 0]; }
-  } else {
-    // knees apart, shins back under them: a front-view sitter must not read as a short stander
-    const ha = 0.3, kb = -0.22, lift = cl(1 - (hip1 - SK.S * Math.cos(ha + kb) - SK.FH) / (SK.T * Math.cos(ha)), 0, 0.95);
-    lL = [ha, kb, 0, lift]; lR = [ha, kb, 0, lift];
+    if (ca >= 0.05) { const a = -Math.acos(cl(ca, 0.05, 1)); return [[a - 0.02, -a - 0.05 + 0.02, 0, 0], [a, -a - 0.05, 0, 0]]; }
+    const a = -1.5, cb = cl((hip1 - SK.FH - SK.T * Math.cos(a)) / SK.S, -1, 1), ab = -Math.acos(cb); return [[a - 0.02, ab - a + 0.02, 0, 0], [a, ab - a, 0, 0]];
   }
+  // knees apart, shins back under them: a front-view sitter must not read as a short stander
+  const ha = 0.3, kb = -0.22, lift = cl(1 - (hip1 - SK.S * Math.cos(ha + kb) - SK.FH) / (SK.T * Math.cos(ha)), 0, 0.95);
+  return [[ha, kb, 0, lift], [ha, kb, 0, lift]];
+}
+const AN = 4;   // anticipation frames: a small move the other way before every pose change (3-6 frames)
+/** entry of a pose: pre = the wind-up (0..1..0 over AN frames), e = progress with overshoot (backOut, settles over `dur` frames) */
+const entry = (lf: number, dur = 10) => ({pre: lf < AN ? Math.sin((Math.PI * lf) / AN) : 0, e: lf < AN ? 0 : backOut((lf - AN) / dur)});
+/** lower (or raise) the hips to `hip` (body units) with the feet planted, by weight k (k > 1 = overshoot) */
+function lowerTo(p: Pose, view: View, hip: number, k: number, legs?: [Leg, Leg]) {
+  const hip0 = Math.max(drop(p.lL), drop(p.lR)) + p.y, [lL, lR] = legs ?? legsFor(hip, view), kk = cl(k, 0, 1);
+  const la = (x: Leg, y: Leg) => x.map((v, i) => lerp(v, y[i], kk)) as Leg;
+  p.lL = la(p.lL, lL); p.lR = la(p.lR, lR);
+  p.y = lerp(hip0, hip, k) - Math.max(drop(p.lL), drop(p.lR));
+}
+function applySit(p: Pose, c: PersonP, view: View, S: number) {
+  const st = c.sit!, legacy = st === true, k = legacy ? 1 : sm((st as any).k ?? 1); if (k <= 0) return;
+  const hip0 = Math.max(drop(p.lL), drop(p.lR)) + p.y;
+  const hip1 = legacy ? SEAT_HIP : (((st as any).y + SEAT_CUSHION - c.p[1]) / (S * p.sq));
+  const [lL, lR] = legsFor(hip1, view);
   if (legacy) {   // legacy chair (kept bit-identical for older videos): fixed dangling legs, hip at 0.5
     if (view === 'side') { p.lL = [-1.45, 1.4, 0, 0]; p.lR = [-1.4, 1.35, 0, 0]; } else { p.lL = [0.16, 0, 0, 0.82]; p.lR = [0.16, 0, 0, 0.82]; }
     p.y += SEAT_HIP - Math.max(drop(p.lL), drop(p.lR)); return; }
@@ -357,6 +435,7 @@ export function computePose(c: PersonP, f: number, view: View, dir: number, cam?
   if (c.talk) { p.vis = viseme(f, s); p.hd += 0.03 * Math.sin(f * 0.37 + s); p.hy += 0.005 * Math.abs(Math.sin(f * 0.5 + s)); p.brow += 0.012 * Math.pow(pos(Math.sin(f * 0.21 + s)), 3); }
   if (c.hold && cam) applyGrip(p, c, view, dir, cam, L.scale ?? 1);
   if (c.basket && !c.hold) applyCarry(p, c, view, L.scale ?? 1);
+  if (c.act === 'sit_chair' && !c.sit) c = {...c, sit: {y: c.p[1] + 0.45 * 0.6, k: cl(entry(c.lf ?? f, 12).e)}};   // a real 0.45 m chair (x RS)
   if (c.sit) applySit(p, c, view, L.scale ?? 1);
   if (c.reach && cam) applyReach(p, c, view, dir, cam, L.scale ?? 1);
   // FACES: gaze -> pupils + 3/4 turn + head roll (RC: 7/10 faces look off-lens toward the partner/object, heads tilt 5-15 deg)

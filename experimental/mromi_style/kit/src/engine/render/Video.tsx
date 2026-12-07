@@ -20,7 +20,12 @@ import {stage, velocities} from '../core/staging';
 import {camAt, applyCam, flashAt, Cam} from '../camera/camera';
 import {Character, setCharTint} from '../chars/rig';
 import {setFaceLight, sunOffset} from '../chars/faceLight';   // engine v2: face light (no-op in the lite tier)
-import {WORDS, CAPS} from '@story/timeline';
+import {WORDS} from '@story/timeline';
+import {chunkCaps} from '../look/captions';
+import * as TK from '@story/takes';
+import {Cards, type CardSpec} from './cards';
+const CARDS = ((TK as any).CARDS ?? []) as CardSpec[];   // optional: a story without cards exports none
+const CAPS = chunkCaps(WORDS);   // 1-2 words, a function word rides with the next (look/captions.ts)
 import {INTERIOR} from '@story/look';
 import * as SLOOK from '@story/look';
 import {sceneAt} from '../look/scene';
@@ -179,7 +184,7 @@ const Post: React.FC<{k: number; focus: number; cInf: number; tod: ReturnType<ty
     </EffectComposer>), [fx]);
 };
 
-// ---------- captions (matched to Ricks Clips: 1-3 words, lowercase, white heavy + black outline, ~74px@1080 ascender 54px, centre 70 % height, hard swap) ----------
+// ---------- captions (matched to Ricks Clips: 1-2 words (look/captions.ts), lowercase, white heavy + black outline, ~74px@1080 ascender 54px, centre 70 % height, hard swap) ----------
 const Caption: React.FC<{f: number; width: number; height: number}> = ({f, width, height}) => {
   const t = f / 30; let ci = -1;
   for (let i = 0; i < CAPS.length; i++) if (WORDS[CAPS[i][0]][1] <= t) ci = i;
@@ -231,6 +236,7 @@ const Inner: React.FC<{f: number; rt: number; width: number; height: number}> = 
       </ThreeCanvas>
       </div>
       {fl > 0 && <AbsoluteFill style={{backgroundColor: '#fff', opacity: fl}} />}
+      <Cards cards={CARDS} />
       <Caption f={f} width={width} height={height} />
     </AbsoluteFill>
   );
