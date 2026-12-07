@@ -1,0 +1,195 @@
+{
+ "name": "tree",
+ "key": "tree|[[\"crown\",1.5],[\"h\",6],[\"kind\",\"pine\"],[\"seed\",4]]|nightHarbour",
+ "params": {
+  "kind": "pine",
+  "h": 6,
+  "crown": 1.5,
+  "seed": 4
+ },
+ "style": "nightHarbour",
+ "hash": "f5be6319",
+ "files": {
+  "0": "tree__f5be6319_lod0.glb",
+  "1": "tree__f5be6319_lod1.glb",
+  "2": "tree__f5be6319_lod2.glb"
+ },
+ "lods": {
+  "0": {
+   "file": "tree__f5be6319_lod0.glb",
+   "parts": 7,
+   "verts": 350,
+   "faces": 228,
+   "bytes": 11720,
+   "genMs": 246.8,
+   "bboxForma": {
+    "min": [
+     -1.5,
+     -1.5,
+     0
+    ],
+    "max": [
+     1.5,
+     1.5,
+     5.62
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -1.5,
+     0,
+     -1.5
+    ],
+    "max": [
+     1.5,
+     5.62,
+     1.5
+    ]
+   }
+  },
+  "1": {
+   "file": "tree__f5be6319_lod1.glb",
+   "parts": 5,
+   "verts": 138,
+   "faces": 104,
+   "bytes": 8184,
+   "genMs": 201.5,
+   "bboxForma": {
+    "min": [
+     -1.5,
+     -1.5,
+     0
+    ],
+    "max": [
+     1.5,
+     1.5,
+     5.31
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -1.5,
+     0,
+     -1.5
+    ],
+    "max": [
+     1.5,
+     5.31,
+     1.5
+    ]
+   }
+  },
+  "2": {
+   "file": "tree__f5be6319_lod2.glb",
+   "parts": 5,
+   "verts": 122,
+   "faces": 96,
+   "bytes": 7752,
+   "genMs": 198.7,
+   "bboxForma": {
+    "min": [
+     -1.5,
+     -1.43,
+     0
+    ],
+    "max": [
+     1.5,
+     1.43,
+     5.31
+    ]
+   },
+   "bboxScene": {
+    "min": [
+     -1.5,
+     0,
+     -1.43
+    ],
+    "max": [
+     1.5,
+     5.31,
+     1.43
+    ]
+   }
+  }
+ },
+ "formaVersion": "forma 0.4.5",
+ "dims": {
+  "w": 3,
+  "l": 3,
+  "h": 5.62
+ },
+ "bboxScene": {
+  "min": [
+   -1.5,
+   0,
+   -1.5
+  ],
+  "max": [
+   1.5,
+   5.62,
+   1.5
+  ]
+ },
+ "bboxForma": {
+  "min": [
+   -1.5,
+   -1.5,
+   0
+  ],
+  "max": [
+   1.5,
+   1.5,
+   5.62
+  ]
+ },
+ "pivot": "plan centre (x=0,y=0), z=0 at ground contact",
+ "groundContact": {
+  "y": 0,
+  "kind": "base"
+ },
+ "topY": 7.5,
+ "collision": [
+  {
+   "box": [
+    [
+     -0.3,
+     -0.3,
+     0
+    ],
+    [
+     0.3,
+     0.3,
+     2.2
+    ]
+   ],
+   "kind": "cylinder"
+  }
+ ],
+ "collisionScene": [
+  {
+   "box": [
+    [
+     -0.3,
+     0,
+     -0.3
+    ],
+    [
+     0.3,
+     2.2,
+     0.3
+    ]
+   ],
+   "kind": "cylinder"
+  }
+ ],
+ "materials": [
+  "bark",
+  "leaf_b",
+  "leaf"
+ ],
+ "lights": [],
+ "tags": [
+  "tree",
+  "nature"
+ ]
+}
