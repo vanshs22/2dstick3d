@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "plan/world.schema.json",
+  "title": "world.json: places and their objects",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "places"
+  ],
+  "properties": {
+    "places": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "origin",
+          "kind",
+          "objects",
+          "landmark"
+        ],
+        "properties": {
+          "origin": {
+            "$ref": "#/$defs/vec2"
+          },
+          "kind": {
+            "type": "string",
+            "minLength": 1
+          },
+          "objects": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/$defs/object"
+            }
+          },
+          "landmark": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "vec2": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "items": false,
+      "minItems": 2
+    },
+    "vec3": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "items": false,
+      "minItems": 3
+    },
+    "object": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "p"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "model",
+            "kit",
+            "ground"
+          ]
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Poly Haven name; must be in PH_H."
+        },
+        "kit": {
+          "enum": [
+            "Building",
+            "SeaReal",
+            "Bx",
+            "Pl",
+            "Scatter"
+          ]
+        },
+        "props": {
+          "type": "object",
+          "description": "The kit component's own props."
+        },
+        "pbr": {
+          "enum": [
+            "road",
+            "walk",
+            "brick",
+            "plaster",
+            "wood",
+            "sand",
+            "cab",
+            "forest",
+            "karoo",
+            "beach",
+            "planks",
+            "curb",
+            "meadow"
+          ]
+        },
+        "s": {
+          "$ref": "#/$defs/vec2",
+          "description": "Ground size [w, d]."
+        },
+        "p": {
+          "$ref": "#/$defs/vec3"
+        },
+        "ry": {
+          "type": "number"
+        },
+        "h": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Omitted = real size from PH_H."
+        },
+        "tint": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "seat": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Seat-top height m; required when a seat contact uses this object."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "model"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "model"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "kit"
+                  ]
+                },
+                {
+                  "required": [
+                    "props"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "kit"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "kit",
+              "props"
+            ],
+            "not": {
+              "required": [
+                "model"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "ground"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "pbr",
+              "s"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

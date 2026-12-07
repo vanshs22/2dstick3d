@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "plan/scenes.schema.json",
+  "title": "scenes.json: one entry per scene",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "place",
+      "time",
+      "weather",
+      "why",
+      "layers",
+      "key_dir",
+      "warm",
+      "cool",
+      "life",
+      "hero_prop"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "place": {
+        "type": "string",
+        "minLength": 1
+      },
+      "time": {
+        "enum": [
+          "day",
+          "golden",
+          "workshop",
+          "indoor"
+        ]
+      },
+      "weather": {
+        "type": "string",
+        "minLength": 1
+      },
+      "why": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "layers": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "fg",
+          "action",
+          "landmark"
+        ],
+        "properties": {
+          "fg": {
+            "type": "string",
+            "minLength": 1
+          },
+          "action": {
+            "type": "string",
+            "minLength": 1
+          },
+          "landmark": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "key_dir": {
+        "$ref": "#/$defs/vec3",
+        "description": "Sun offset vector, as the kit's sunOff."
+      },
+      "warm": {
+        "type": "string",
+        "pattern": "^#[0-9a-fA-F]{6}$"
+      },
+      "cool": {
+        "type": "string",
+        "pattern": "^#[0-9a-fA-F]{6}$"
+      },
+      "life": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "hero_prop": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "$defs": {
+    "vec3": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "items": false
+    }
+  }
+}

@@ -1,0 +1,229 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "plan/acting.schema.json",
+  "title": "acting.json: one entry per character per beat",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "beat",
+      "who",
+      "emotion",
+      "energy",
+      "faces",
+      "gaze",
+      "pose",
+      "contacts",
+      "blocking"
+    ],
+    "properties": {
+      "beat": {
+        "type": "string",
+        "minLength": 1
+      },
+      "who": {
+        "enum": [
+          "goldman",
+          "woman",
+          "grandma",
+          "youngman",
+          "youngwoman",
+          "shopper",
+          "shopper2",
+          "kid",
+          "magee",
+          "preacher",
+          "rancher",
+          "cop"
+        ]
+      },
+      "emotion": {
+        "type": "string",
+        "minLength": 1
+      },
+      "energy": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "faces": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "$ref": "#/$defs/wordRef"
+            },
+            {
+              "enum": [
+                "neutral",
+                "happy",
+                "fake",
+                "sad",
+                "smirk",
+                "worried",
+                "surprised",
+                "closed",
+                "wink",
+                "angry",
+                "smug",
+                "tired",
+                "proud",
+                "rage",
+                "grin",
+                "shock"
+              ]
+            }
+          ],
+          "items": false
+        }
+      },
+      "gaze": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "$ref": "#/$defs/wordRef"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ],
+          "items": false
+        }
+      },
+      "pose": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "$ref": "#/$defs/wordRef"
+            },
+            {
+              "enum": [
+                "idle",
+                "walk",
+                "talk",
+                "push",
+                "point",
+                "cross",
+                "flex",
+                "shrug",
+                "slump",
+                "bounce",
+                "cheer",
+                "tired",
+                "tiredWalk",
+                "wink",
+                "lookSide",
+                "think",
+                "present",
+                "proud",
+                "eureka",
+                "pull",
+                "wave",
+                "run",
+                "kneel",
+                "crouch",
+                "carry",
+                "lean",
+                "sit_chair",
+                "sit_ground",
+                "step_up"
+              ]
+            }
+          ],
+          "items": false
+        }
+      },
+      "blocking": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "$ref": "#/$defs/wordRef"
+            },
+            {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/$defs/vec2"
+                }
+              ]
+            }
+          ],
+          "items": false
+        }
+      },
+      "contacts": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "hand",
+            "object",
+            "from",
+            "to"
+          ],
+          "properties": {
+            "hand": {
+              "enum": [
+                "left",
+                "right",
+                "both",
+                "seat"
+              ],
+              "description": "seat = the body sits on the object."
+            },
+            "object": {
+              "type": "string",
+              "minLength": 1
+            },
+            "from": {
+              "$ref": "#/$defs/wordRef"
+            },
+            "to": {
+              "$ref": "#/$defs/wordRef"
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "wordRef": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[^#\\s]+(#[1-9][0-9]*)?$"
+        },
+        {
+          "type": "number",
+          "minimum": 0
+        }
+      ]
+    },
+    "vec2": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "items": false
+    }
+  }
+}

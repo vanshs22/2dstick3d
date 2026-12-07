@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "plan/shots.schema.json",
+  "title": "shots.json: the Shot list (Task 2 Shot + scene, transition, cut_word)",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "$ref": "#/$defs/shot"
+  },
+  "$defs": {
+    "wordRef": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[^#\\s]+(#[1-9][0-9]*)?$"
+        },
+        {
+          "type": "number",
+          "minimum": 0
+        }
+      ]
+    },
+    "size": {
+      "enum": [
+        "ECU",
+        "CU",
+        "MCU",
+        "MS",
+        "FS",
+        "WS",
+        "EWS"
+      ]
+    },
+    "shot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "scene",
+        "intent",
+        "sub",
+        "from",
+        "start",
+        "land",
+        "why"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scene": {
+          "type": "string",
+          "minLength": 1
+        },
+        "intent": {
+          "enum": [
+            "establish",
+            "tension",
+            "reveal",
+            "relation",
+            "follow",
+            "awe",
+            "shock",
+            "detail",
+            "calm",
+            "transition"
+          ]
+        },
+        "sub": {
+          "type": "string",
+          "minLength": 1,
+          "description": "who | arms:who | prop:name | pos:x,y,z,r; object ids joined by +"
+        },
+        "from": {
+          "$ref": "#/$defs/size"
+        },
+        "to": {
+          "$ref": "#/$defs/size"
+        },
+        "angle": {
+          "enum": [
+            "low",
+            "eye",
+            "high",
+            "ots",
+            "top"
+          ]
+        },
+        "side": {
+          "type": "number"
+        },
+        "lens": {
+          "enum": [
+            "wide",
+            "normal",
+            "long",
+            "macro"
+          ]
+        },
+        "move": {
+          "enum": [
+            "push",
+            "pull",
+            "swing",
+            "track",
+            "crane_up",
+            "crane_down",
+            "tilt_up",
+            "zoom",
+            "macro_slide",
+            "drift",
+            "whip"
+          ]
+        },
+        "start": {
+          "$ref": "#/$defs/wordRef"
+        },
+        "land": {
+          "$ref": "#/$defs/wordRef"
+        },
+        "hold": {
+          "type": "number",
+          "minimum": 0
+        },
+        "curve": {
+          "enum": [
+            "io",
+            "out",
+            "in",
+            "snap",
+            "lin"
+          ]
+        },
+        "amount": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "fg": {
+          "type": "string",
+          "minLength": 1
+        },
+        "why": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "transition": {
+          "enum": [
+            "cut",
+            "dissolve4",
+            "whip"
+          ]
+        },
+        "cut_word": {
+          "$ref": "#/$defs/wordRef"
+        }
+      }
+    }
+  }
+}
