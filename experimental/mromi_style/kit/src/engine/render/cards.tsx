@@ -5,7 +5,7 @@
 // the card arrives from depth turning (rotateY -35 -> 0), leaves by flying past the lens with a directional blur (never a plain fade),
 // the background breathes (never still), every tween ends on a frame boundary, numbers use tabular digits.
 import React from 'react';
-import {Sequence, useVideoConfig} from 'remotion';
+import {Sequence, useVideoConfig, useCurrentFrame} from 'remotion';
 import {useGsapTimeline} from '@remotion/gsap';
 export type CardSpec = {t0: number; t1: number; kind: 'calendar' | 'document' | 'map' | 'counter'; title?: string; label?: string;
   text?: string[]; value?: number; from?: number; unit?: string; places?: [string, string]};
@@ -21,11 +21,12 @@ const Card: React.FC<{c: CardSpec; dur: number}> = ({c, dur}) => {
     tl.fromTo(q('.line'), {scaleX: 0}, {scaleX: 1, duration: 8 / 30, stagger: 3 / 30, ease: 'power2.out'}, F(IN * 0.6));
     tl.fromTo(q('.route'), {strokeDashoffset: 1}, {strokeDashoffset: 0, duration: body, ease: 'power1.inOut'}, IN);
     tl.fromTo(q('.pin'), {scale: 0}, {scale: 1, duration: 6 / 30, stagger: body, ease: 'back.out(3)', transformOrigin: '50% 100%'}, F(IN * 0.7));
-    const n = {v: c.from ?? 0}, el = q('.num')[0] as HTMLElement | undefined;
-    if (c.kind === 'counter' && el) tl.to(n, {v: c.value ?? 0, duration: body, ease: 'power2.out', onUpdate: () => { el.textContent = Math.round(n.v).toLocaleString('en-US'); }}, IN);
     tl.to(q('.panel'), {scale: 2.2, filter: `blur(${18 * k}px)`, opacity: 0, duration: OUT, ease: 'power2.in'}, F(dur - OUT));   // flies past the lens
     tl.to(q('.bg'), {opacity: 0, duration: 4 / 30, ease: 'none'}, F(dur - 4 / 30));
   }, {dependencies: [c, dur, width, height]});
+  // counter: the number is derived from the frame (useGsapTimeline forbids onUpdate side effects): power2.out over the card's body
+  const t = useCurrentFrame() / 30, body = F(Math.max(0.3, dur - IN - OUT - 0.2)), x = Math.min(1, Math.max(0, (t - IN) / body));
+  const num = Math.round((c.from ?? 0) + ((c.value ?? 0) - (c.from ?? 0)) * (1 - (1 - x) * (1 - x)));
   const big = {fontFamily: '"Archivo Black", Impact, sans-serif', color: INK, lineHeight: 1, fontVariantNumeric: 'tabular-nums' as const};
   const panel: React.CSSProperties = {position: 'absolute', left: '50%', top: '42%', width: 760 * k, marginLeft: -380 * k,
     background: PAPER, borderRadius: 18 * k, boxShadow: `0 ${24 * k}px ${60 * k}px rgba(0,0,0,.45)`, overflow: 'hidden', textAlign: 'center'};
@@ -49,7 +50,7 @@ const Card: React.FC<{c: CardSpec; dur: number}> = ({c, dur}) => {
           <text x={560} y={150} textAnchor="middle" fontSize={44} fontFamily="Archivo Black" fill={INK}>{c.places[1]}</text></>}
       </svg></div>}
     {c.kind === 'counter' && <div className="panel" style={{...panel, padding: `${60 * k}px 0`}}>
-      <div className="num" style={{...big, fontSize: 200 * k}}>{(c.from ?? 0).toLocaleString('en-US')}</div>
+      <div className="num" style={{...big, fontSize: 200 * k}}>{num.toLocaleString('en-US')}</div>
       <div style={{...big, fontSize: 56 * k, color: RED, marginTop: 20 * k}}>{c.unit ?? ''}</div>
       {c.title && <div style={{...big, fontSize: 44 * k, color: '#5a5350', marginTop: 24 * k}}>{c.title}</div>}</div>}
   </div>);
