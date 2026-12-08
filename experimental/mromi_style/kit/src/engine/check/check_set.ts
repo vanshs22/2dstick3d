@@ -8,10 +8,10 @@
 import * as THREE from 'three';
 import * as ST from '@story/stage';
 import {TOTAL} from '../core/clock';
-import {camAt, oldF, charPts} from '../camera/camera';
+import {camAt, oldF, charPts, applyCam, ASPECT} from '../camera/camera';
 import {propsOf} from '../plan/plan';
 import type {WorldPlan} from '../set/world';
-type I = {kind: 'SUPPORT' | 'CARRY'; key: string; f: number; msg: string};
+type I = {kind: 'SUPPORT' | 'CARRY' | 'SETBLOCK' | 'CAMROOM'; key: string; f: number; msg: string};
 export function setChecks(): I[] {
   const W = (ST as any).WORLD as WorldPlan | undefined, HELD = (ST as any).HELD as ((f: number) => Record<string, number[]>) | undefined, out: I[] = [];
   if (!W) return out;   // hand-written videos have no world plan
@@ -26,6 +26,27 @@ export function setChecks(): I[] {
     const [sc, ss] = box[on], top = sc[1] + ss[1] / 2;
     if (Math.abs(bottom - top) > 0.02) P(`bottom ${bottom.toFixed(3)} but ${on}'s top is ${top.toFixed(3)} (${bottom > top ? 'floating' : 'sunk'} ${Math.abs(bottom - top).toFixed(3)})`);
     if (Math.abs(c[0] - sc[0]) > ss[0] / 2 || Math.abs(c[2] - sc[2]) > ss[2] / 2) P(`centre is off ${on}'s footprint`);
+  }
+  // SETBLOCK: every 3rd frame, each face inside the frame must be visible past every set box of the place on screen
+  const PL = (ST as any).PLACE_AT as ((f: number) => string) | undefined, pc = new THREE.PerspectiveCamera(40, ASPECT, 0.05, 80);
+  if (PL) for (let fr = 0; fr < TOTAL; fr += 3) {
+    const rt = fr / 30, f = oldF(rt), c = camAt(rt), pid = PL(f), pl = W.places[pid];
+    applyCam(pc, c);
+    if (/interior|inside|room/i.test(pl.kind)) {   // CAMROOM: the camera stands over the room's floor
+      const fl = pl.objects.filter((o) => o.kind === 'ground').map((o) => [pl.origin[0] + o.p[0], pl.origin[1] + o.p[2], o.s![0] / 2, o.s![1] / 2]);
+      if (!fl.some(([x, z, hw, hd]) => Math.abs(c.p.x - x) <= hw && Math.abs(c.p.z - z) <= hd))
+        out.push({kind: 'CAMROOM', key: c.key, f: fr, msg: `camera at ${c.p.x.toFixed(1)},${c.p.z.toFixed(1)} is outside the ${pid} floor`});
+    }
+    for (const me of ST.stage(f).people) {
+      const h = charPts(me, f, c.p).head, n = h.clone().project(pc);
+      if (n.z > 1 || Math.abs(n.x) > 0.9 || Math.abs(n.y) > 0.9) continue;   // not on screen
+      const ray = new THREE.Ray(c.p.clone(), h.clone().sub(c.p).normalize()), d = h.distanceTo(c.p);
+      for (const o of pl.objects) { const b = box[o.id]; if (!b || o.kind === 'ground') continue;
+        const [bc, bs] = b, B = new THREE.Box3().setFromCenterAndSize(new THREE.Vector3(...bc), new THREE.Vector3(...bs));
+        if (B.containsPoint(c.p)) continue;   // the camera inside a box (a whole room or building) is the framing gates' business
+        const hit = ray.intersectBox(B, new THREE.Vector3());
+        if (hit && hit.distanceTo(c.p) < d - 0.05) { out.push({kind: 'SETBLOCK', key: c.key, f: fr, msg: `${me.who}'s face is behind ${o.id}`}); break; } }
+    }
   }
   if (!HELD) return out;
   for (let fr = 0; fr < TOTAL; fr += 2) {

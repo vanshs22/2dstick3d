@@ -12,6 +12,8 @@
 //   CONTACT   a grab where the hand misses the prop's grab point by > 4 cm (check_body)
 //   SUPPORT   an object above the floor not resting on the object it names (check_set)
 //   CARRY     a carried object not on the carrier's hands (check_set)
+//   CAMROOM   the camera of an interior shot outside the room's floor (check_set)
+//   SETBLOCK  a wall, counter or other set object between the camera and an on-screen face (check_set)
 //   DIRECT    camera direction: MOTIVE VARIETY LANDING STILL LENGTH (check_direction)
 // Soft warnings (printed, never block): EDGE, OFFC, SIZE, HANDS, FEET, HEADROOM, CAPT, SIGN, MISS, SCREENDIR, RHYTHM, SHOTLEN, MOVING, MEDIAN
 import * as THREE from 'three';
@@ -26,7 +28,7 @@ import {cards} from './check_cards';
 import {setChecks} from './check_set';
 import {GATE_WAIVERS} from '@story/solids';
 
-const HARD = ['LOGIC', 'FLOOR', 'CAMIN', 'CAMFACE', 'CROP', 'OCCL', 'FGBLOCK', 'SEAT', 'CONTACT', 'DIRECT', 'CARD', 'SUPPORT', 'CARRY'];
+const HARD = ['LOGIC', 'FLOOR', 'CAMIN', 'CAMFACE', 'CROP', 'OCCL', 'FGBLOCK', 'SEAT', 'CONTACT', 'DIRECT', 'CARD', 'SUPPORT', 'CARRY', 'SETBLOCK', 'CAMROOM'];
 type G = {kind: string; key: string; f: number; msg: string};
 const out: G[] = [];
 

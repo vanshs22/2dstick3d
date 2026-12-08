@@ -55,6 +55,8 @@ An object has `id`, `kind` and `p: [x, y, z]` (kit units: the rig is about 1 m t
 
 `on` names the object this one rests on (a cup `on` the table, a bag `on` the crate; `"wall"` for a sign or window hung on a wall). Every object whose bottom is above the floor needs it: the SUPPORT gate checks that the bottom sits on that object's top (+-2 cm) and that its centre is inside that object's footprint.
 
+An interior place (its `kind` contains interior, inside or room) is filmed from inside: every shot's camera must stand over one of the place's `ground` objects (gate CAMROOM), and no set object may hide a face on screen (gate SETBLOCK, a ray from the camera to each head against every object's box). Build back and side walls, leave the side toward the camera open, and size the floor for the widest shot: the tea shop needed 7.2 x 11.5 kit units for an FS two-shot.
+
 `seat` is the seat-top height in m; the target is 0.40 to 0.50 (lint rule 6). It is required on any object a `seat` contact uses. `h` is the full height, not the seat height.
 
 ```json world

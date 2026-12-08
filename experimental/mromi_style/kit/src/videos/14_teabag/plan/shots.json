@@ -81,7 +81,7 @@
   "scene": "street_night",
   "intent": "establish",
   "sub": "woman+prop:shopfront",
-  "from": "WS",
+  "from": "FS",
   "start": "That",
   "land": "customer",
   "cut_word": "That",
@@ -112,7 +112,8 @@
   "land": "down",
   "cut_word": "She",
   "why": "inside: she sits at the table, he watches from the counter",
-  "amount": 0.3
+  "amount": 0.3,
+  "side": 0
  },
  {
   "name": "s11",
@@ -154,7 +155,7 @@
   "scene": "shop_night",
   "intent": "calm",
   "sub": "woman+goldman",
-  "from": "WS",
+  "from": "FS",
   "start": "asking",
   "land": "bags#2",
   "cut_word": "asking",
@@ -166,7 +167,7 @@
   "scene": "shop_night",
   "intent": "awe",
   "sub": "woman+goldman",
-  "from": "WS",
+  "from": "FS",
   "start": "Today",
   "land": "all",
   "cut_word": "Today",

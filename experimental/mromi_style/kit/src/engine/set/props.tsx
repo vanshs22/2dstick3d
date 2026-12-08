@@ -9,15 +9,17 @@ import {cv, type V3} from './kit';
 
 const M = (c: string, r = 0.6, e?: string, ei = 0) => <meshStandardMaterial color={c} roughness={r} emissive={e ?? '#000000'} emissiveIntensity={ei} />;
 
-/** a small cloth tea pouch tied at the neck with a string and a paper tag. h = height (kit units, default 0.05). tag = 'left' | 'right' */
+/** a small flat silk tea sachet: a pillow body, a gathered frill at the neck tied with a string, and a small paper tag.
+ *  h = height (kit units, default 0.05). The first round's round body with a cone neck read as a garlic bulb. */
 export const Pouch: React.FC<{p: V3; h?: number; c?: string; ry?: number; tag?: boolean}> = ({p, h = 0.05, c = '#efe4cc', ry = 0, tag = true}) => (
   <group position={p} rotation={[0, ry, 0]}>
-    <mesh position={[0, h * 0.34, 0]} scale={[h * 0.62, h * 0.36, h * 0.46]} castShadow receiveShadow><sphereGeometry args={[1, 24, 16]} />{M(c, 0.85)}</mesh>
-    <mesh position={[0, h * 0.74, 0]} castShadow><coneGeometry args={[h * 0.2, h * 0.32, 16]} />{M(c, 0.85)}</mesh>
-    <mesh position={[0, h * 0.68, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[h * 0.16, h * 0.035, 8, 20]} />{M('#b0452c', 0.7)}</mesh>
+    <mesh position={[0, h * 0.38, 0]} scale={[h * 0.42, h * 0.38, h * 0.16]} castShadow receiveShadow><sphereGeometry args={[1, 24, 16]} />{M(c, 0.55)}</mesh>
+    <mesh position={[0, h * 0.84, 0]} scale={[1, 1, 0.55]} castShadow><cylinderGeometry args={[h * 0.2, h * 0.07, h * 0.2, 14, 1, true]} /><meshStandardMaterial color={c} roughness={0.55} side={THREE.DoubleSide} /></mesh>
+    <mesh position={[0, h * 0.75, 0]} rotation={[Math.PI / 2, 0, 0]} scale={[1, 0.6, 1]}><torusGeometry args={[h * 0.08, h * 0.022, 8, 20]} />{M('#b0452c', 0.7)}</mesh>
     {tag && <>
-      <mesh position={[h * 0.45, h * 0.55, 0]} rotation={[0, 0, -0.9]}><cylinderGeometry args={[h * 0.012, h * 0.012, h * 0.7, 6]} />{M('#d8cfbf', 0.9)}</mesh>
-      <mesh position={[h * 0.78, h * 0.32, 0]} castShadow><boxGeometry args={[h * 0.32, h * 0.4, h * 0.02]} />{M('#c8402e', 0.6)}</mesh></>}
+      <mesh position={[h * 0.3, h * 0.55, 0]} rotation={[0, 0, -0.7]}><cylinderGeometry args={[h * 0.008, h * 0.008, h * 0.5, 6]} />{M('#d8cfbf', 0.9)}</mesh>
+      <mesh position={[h * 0.5, h * 0.33, 0]} castShadow><boxGeometry args={[h * 0.16, h * 0.2, h * 0.01]} />{M('#f2ead8', 0.8)}</mesh>
+      <mesh position={[h * 0.5, h * 0.38, h * 0.006]}><boxGeometry args={[h * 0.16, h * 0.05, h * 0.002]} />{M('#c8402e', 0.6)}</mesh></>}
   </group>);
 
 /** a porcelain cup of dark tea on a saucer, with a handle. r = cup radius, h = cup height (kit units). bagAt = seconds from which
@@ -30,7 +32,7 @@ export const Teacup: React.FC<{p: V3; r?: number; h?: number; ry?: number; bagAt
     <mesh position={[0, h * 0.08, 0]} castShadow receiveShadow><primitive object={wall} attach="geometry" /><meshStandardMaterial color="#f7f4ee" roughness={0.25} side={THREE.DoubleSide} /></mesh>
     <mesh position={[0, h * 0.08 + h * 0.97, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[r * 1.0, r * 0.06, 6, 32]} />{M('#3e5fa8', 0.4)}</mesh>
     <mesh position={[0, h * 0.08 + h * 0.8, 0]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[r * 0.93, 32]} />{M('#5a2e14', 0.15)}</mesh>
-    <mesh position={[r * 1.05, h * 0.08 + h * 0.55, 0]} rotation={[0, 0, Math.PI / 2]}><torusGeometry args={[h * 0.22, r * 0.12, 8, 16, Math.PI]} />{M('#f7f4ee', 0.25)}</mesh>
+    <mesh position={[r * 0.98, h * 0.08 + h * 0.55, 0]} rotation={[0, 0, -Math.PI / 2]}><torusGeometry args={[h * 0.22, r * 0.12, 8, 16, Math.PI]} />{M('#f7f4ee', 0.25)}</mesh>
     {sink >= 0 && <group position={[0, h * 0.08 + h * (0.95 - 0.35 * sink), 0]}><Pouch p={[0, 0, 0]} h={h * 0.7} tag={false} />
       <mesh position={[-r * 0.5, h * 0.5, 0]} rotation={[0, 0, 0.7]}><cylinderGeometry args={[h * 0.01, h * 0.01, h * 0.8, 6]} />{M('#d8cfbf', 0.9)}</mesh>
       <mesh position={[-r * 1.25, -h * 0.05, 0]} castShadow><boxGeometry args={[h * 0.25, h * 0.3, h * 0.02]} />{M('#c8402e', 0.6)}</mesh></group>}
@@ -85,7 +87,7 @@ export const ShopFront: React.FC<{p: V3; s: [number, number]; name: string; ry?:
 
 /** bounding box [centre, size] of a built prop (kit units), for the camera's PROPS and the SUPPORT gate */
 export function boxOf(kit: string, p: V3, P: Record<string, any>): [V3, V3] | null {
-  if (kit === 'Pouch') { const h = P.h ?? 0.05; return [[p[0], p[1] + h / 2, p[2]], [h * 1.0, h, h * 0.8]]; }
+  if (kit === 'Pouch') { const h = P.h ?? 0.05; return [[p[0], p[1] + h * 0.47, p[2]], [h * 0.84, h * 0.94, h * 0.32]]; }
   if (kit === 'Teacup') { const r = P.r ?? 0.035, h = (P.h ?? 0.055) * 1.08; return [[p[0], p[1] + h / 2, p[2]], [r * 3.2, h, r * 3.2]]; }
   if (kit === 'Sign') return [p, [P.s[0], P.s[1], 0.03]];
   if (kit === 'Shelves') return [[p[0], p[1] + P.s[1] / 2, p[2]], P.s];
