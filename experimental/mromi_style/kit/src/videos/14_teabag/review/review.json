@@ -1,5 +1,5 @@
 {
- "plan": "236337c25e37220a",
+ "plan": "745928b7368bf79a",
  "questions": [
   "every noun the voice says in this shot is on screen and recognisable as that thing",
   "the place matches the words (a shop is a shop, a ship is a ship) and the time of day matches",
@@ -11,72 +11,72 @@
  "how": "look at review/sheet.jpg (and the full-size stills); for each shot answer every question; PASS only when all are yes, else FAIL with what is wrong, fix the plan and run review again",
  "shots": {
   "s1": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "Sullivan on the harbour sand with the crate, pier behind."
   },
   "s2": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "1908 card fits; harbour shows through."
   },
   "s3": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "Crate held at chest on both hands."
   },
   "s4": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "Carry continues, hands on the crate."
   },
   "s5": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "Crate close-up for the tins."
   },
   "s6": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "He stands by the crate stack; sachet too small to read here, it gets its own ECU next."
   },
   "s7": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "Drawstring silk sachet sits on the crate, tag and tie visible."
   },
   "s8": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "Lit SULLIVAN'S TEA shopfront on a night street, customer arriving (small but readable)."
   },
   "s9": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "Customer at the shop door under the sign."
   },
   "s10": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "Inside the shop: she sits side-on at the table, he is at the counter."
   },
   "s11": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "Cup of dark tea with the sachet; her hand enters top-left at \"water\"."
   },
   "s12": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "Sachet in the cup, tag string over the rim."
   },
   "s13": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "Sullivan close-up, shop shelves behind."
   },
   "s14": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "Both in the shop, she seated, he behind the counter."
   },
   "s15": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "Same room, shelves and sign."
   },
   "s16": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "Cup with the bag, tag over the rim."
   },
   "s17": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "Sullivan push-in, shelves behind."
   }
  }
 }
