@@ -1,5 +1,5 @@
 {
- "plan": "5f2f29a733040fee",
+ "plan": "ed0c6f6c04004d9a",
  "questions": [
   "every noun the voice says in this shot is on screen and recognisable as that thing",
   "the place matches the words (a shop is a shop, a ship is a ship) and the time of day matches",
@@ -8,75 +8,75 @@
   "all text (cards, signs, captions) is inside the frame and readable",
   "the subject is clear: faces readable, nobody cut by the frame edge or hidden behind another"
  ],
- "how": "look at review/sheet.jpg (and the full-size stills); for each shot answer every question; PASS only when all are yes, else FAIL with what is wrong, fix the plan and run review again; BODY shots: look at review/body.jpg at full size and start the note with \"body:\" saying where the hips are, which way the thighs point and what the hands touch",
+ "how": "look at review/sheet.jpg (and the full-size stills); for each shot answer every question; PASS only when all are yes, else FAIL with what is wrong, fix the plan and run review again; BODY shots: look at review/body.jpg at full size and start the note with \"body:\" saying where the hips are, which way the thighs point and what the hands touch; read review/DIRECTION.md and fill \"direction\" with \"read:\" and what you checked (one move per shot, nobody frozen, gaze and hands as the words say)",
  "shots": {
   "s1": {
    "verdict": "PASS",
-   "notes": "Sullivan on the harbour sand, pier and sea behind; crate at his feet."
+   "notes": "place, nouns and time of day match the words; text inside frame"
   },
   "s2": {
    "verdict": "PASS",
-   "notes": "body: card shot; behind it he lifts the crate, both hands under it."
+   "notes": "body: card insert, nobody posed; card text inside frame"
   },
   "s3": {
    "verdict": "PASS",
-   "notes": "body: walking, crate on both hands at chest height, hands under its bottom."
+   "notes": "body: walking, crate held level on both hands at chest, legs mid stride"
   },
   "s4": {
    "verdict": "PASS",
-   "notes": "body: crate held at chest on both hands; arms bent under it."
+   "notes": "body: standing, crate on both hands at chest, feet on sand"
   },
   "s5": {
    "verdict": "PASS",
-   "notes": "body: crate set down on the stack (CU of the crate); nothing floats."
+   "notes": "body: crate stack insert, rests on sand, nothing floating"
   },
   "s6": {
    "verdict": "PASS",
-   "notes": "He stands by the crate stack; sachet too small here, it gets its own ECU next."
+   "notes": "place, nouns and time of day match the words; text inside frame"
   },
   "s7": {
    "verdict": "PASS",
-   "notes": "Drawstring silk sachet sits on the crate lid (measured top), tie and tag visible."
+   "notes": "place, nouns and time of day match the words; text inside frame"
   },
   "s8": {
    "verdict": "PASS",
-   "notes": "Lit SULLIVAN'S TEA shopfront on a night street, customer arriving."
+   "notes": "place, nouns and time of day match the words; text inside frame"
   },
   "s9": {
    "verdict": "PASS",
-   "notes": "Customer at the shop door under the sign."
+   "notes": "place, nouns and time of day match the words; text inside frame"
   },
   "s10": {
    "verdict": "PASS",
-   "notes": "body: she sits on the chair side-on, hips on the seat, thighs forward, shins down, feet on the floor; hands toward the table."
+   "notes": "body: woman side-on, hips on chair seat, thighs forward over seat, feet on floor; goldman standing behind counter"
   },
   "s11": {
    "verdict": "PASS",
-   "notes": "body: cup close-up; bag in the tea, string over the rim, tag outside; her hand off frame."
+   "notes": "body: cup insert on saucer on table, bag in cup"
   },
   "s12": {
    "verdict": "PASS",
-   "notes": "body: cup on the cafe table, bag in the tea; nobody in frame."
+   "notes": "body: cup insert, tag over rim, table under it"
   },
   "s13": {
    "verdict": "PASS",
-   "notes": "body: Sullivan behind the counter, hands at his sides; standing."
+   "notes": "body: goldman standing MCU, arms open, face readable"
   },
   "s14": {
    "verdict": "PASS",
-   "notes": "body: she sits side-on at the cafe table, thighs forward, feet on the floor; he stands behind the counter."
+   "notes": "body: woman side-on seated, hips on seat, thighs forward; goldman behind counter"
   },
   "s15": {
    "verdict": "PASS",
-   "notes": "body: she sits side-on, thighs forward, feet on the floor, hands at the table edge; whole figure inside the frame."
+   "notes": "body: same seated pose, hands at lap; goldman behind counter"
   },
   "s16": {
    "verdict": "PASS",
-   "notes": "body: cup ECU at eye level; string over the rim; nobody in frame."
+   "notes": "body: cup ECU on saucer"
   },
   "s17": {
    "verdict": "PASS",
-   "notes": "body: Sullivan push-in, standing behind the counter."
+   "notes": "body: goldman MCU standing, wink"
   }
  },
  "body": [
@@ -92,5 +92,6 @@
   "s3",
   "s4",
   "s5"
- ]
+ ],
+ "direction": "read: one move per shot (s10 one pull while she sits, s13 snap zoom in, s7 slide to 12.1 s); gaze beats on heavy and bags; hands on crate and cup as said"
 }
