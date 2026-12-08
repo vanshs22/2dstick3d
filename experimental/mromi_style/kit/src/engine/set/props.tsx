@@ -5,7 +5,7 @@
 import React, {useMemo} from 'react';
 import * as THREE from 'three';
 import {useCurrentFrame} from 'remotion';
-import {cv, RS, type V3} from './kit';
+import {cv, RS, Bx, type V3} from './kit';
 
 const M = (c: string, r = 0.6, e?: string, ei = 0) => <meshStandardMaterial color={c} roughness={r} emissive={e ?? '#000000'} emissiveIntensity={ei} />;
 
@@ -26,7 +26,7 @@ export const Pouch: React.FC<{p: V3; h?: number; c?: string; ry?: number; tag?: 
 };
 
 /** a porcelain cup of dark tea on a saucer, with a handle. r = cup radius, h = cup height (kit units). bagAt = seconds from which
- *  a Pouch sits in the tea (its tag hangs over the rim), or omitted for none */
+ *  a Pouch sinks into the tea, below the rim (its string and tag hang over it), or omitted for none */
 export const Teacup: React.FC<{p: V3; r?: number; h?: number; ry?: number; bagAt?: number}> = ({p, r = 0.035, h = 0.055, ry = 0, bagAt}) => {
   const t = useCurrentFrame() / 30, sink = bagAt === undefined ? -1 : Math.min(1, Math.max(0, (t - bagAt) / 0.4));
   const wall = useMemo(() => new THREE.LatheGeometry([0.55, 0.62, 0.8, 0.95, 1.0, 1.0].map((x, i) => new THREE.Vector2(x * r, (i / 5) * h)), 32), [r, h]);
@@ -36,7 +36,7 @@ export const Teacup: React.FC<{p: V3; r?: number; h?: number; ry?: number; bagAt
     <mesh position={[0, h * 0.08 + h * 0.97, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[r * 1.0, r * 0.06, 6, 32]} />{M('#3e5fa8', 0.4)}</mesh>
     <mesh position={[0, h * 0.08 + h * 0.8, 0]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[r * 0.93, 32]} />{M('#5a2e14', 0.15)}</mesh>
     <mesh position={[r * 0.98, h * 0.08 + h * 0.55, 0]} rotation={[0, 0, -Math.PI / 2]}><torusGeometry args={[h * 0.22, r * 0.12, 8, 16, Math.PI]} />{M('#f7f4ee', 0.25)}</mesh>
-    {sink >= 0 && <group position={[0, h * 0.08 + h * (0.95 - 0.35 * sink), 0]}><Pouch p={[0, 0, 0]} h={h * 0.7} tag={false} />
+    {sink >= 0 && <group position={[0, h * 0.08 + h * (0.95 - 0.6 * sink), 0]}><Pouch p={[0, 0, 0]} h={h * 0.7} tag={false} />
       <mesh position={[-r * 0.5, h * 0.5, 0]} rotation={[0, 0, 0.7]}><cylinderGeometry args={[h * 0.01, h * 0.01, h * 0.8, 6]} />{M('#d8cfbf', 0.9)}</mesh>
       <mesh position={[-r * 1.25, -h * 0.05, 0]} castShadow><boxGeometry args={[h * 0.25, h * 0.3, h * 0.02]} />{M('#c8402e', 0.6)}</mesh></group>}
   </group>);
@@ -48,7 +48,7 @@ export const Teacup: React.FC<{p: V3; r?: number; h?: number; ry?: number; bagAt
 export const Chair: React.FC<{p: V3; ry?: number; seat?: number; back?: number; c?: string}> = ({p, ry = 0, seat = 0.45, back = 0.9, c = '#8a5a34'}) => {
   const st = seat * RS, bt = back * RS, w = 0.42 * RS, d = 0.4 * RS, th = 0.035 * RS, lg = 0.035 * RS;
   return (<group position={p} rotation={[0, ry, 0]}>
-    <mesh position={[0, st - th / 2, 0]} castShadow receiveShadow><boxGeometry args={[w, th, d]} />{M(c, 0.55)}</mesh>
+    <Bx p={[0, st - th / 2, 0]} s={[w, th, d]} c={c} pbr={['wood', 0.5]} />
     {[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b], i) => <mesh key={i} position={[a * (w / 2 - lg), (st - th) / 2, b * (d / 2 - lg)]} castShadow><boxGeometry args={[lg, st - th, lg]} />{M(c, 0.6)}</mesh>)}
     {[-1, 1].map((a, i) => <mesh key={'b' + i} position={[a * (w / 2 - lg), (st + bt) / 2, -d / 2 + lg / 2]} castShadow><boxGeometry args={[lg, bt - st, lg]} />{M(c, 0.6)}</mesh>)}
     {[0.55, 0.85].map((k, i) => <mesh key={'s' + i} position={[0, st + (bt - st) * k, -d / 2 + lg / 2]} castShadow><boxGeometry args={[w, (bt - st) * 0.14, lg * 0.8]} />{M(c, 0.55)}</mesh>)}
@@ -59,8 +59,8 @@ export const Chair: React.FC<{p: V3; ry?: number; seat?: number; back?: number; 
 export const CafeTable: React.FC<{p: V3; ry?: number; s?: [number, number]; h?: number; c?: string}> = ({p, ry = 0, s = [0.7, 0.7], h = 0.75, c = '#7a4a2c'}) => {
   const W = s[0] * RS, D = s[1] * RS, H = h * RS, th = 0.04 * RS, lg = 0.045 * RS;
   return (<group position={p} rotation={[0, ry, 0]}>
-    <mesh position={[0, H - th / 2, 0]} castShadow receiveShadow><boxGeometry args={[W, th, D]} />{M(c, 0.45)}</mesh>
-    {[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b], i) => <mesh key={i} position={[a * (W / 2 - lg), (H - th) / 2, b * (D / 2 - lg)]} castShadow><boxGeometry args={[lg, H - th, lg]} />{M(c, 0.55)}</mesh>)}
+    <Bx p={[0, H - th / 2, 0]} s={[W, th, D]} c={c} pbr={['wood', 0.5]} />   {/* wood grain: a flat colour read as an orange slab in the cup close-ups */}
+    {[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b], i) => <Bx key={i} p={[a * (W / 2 - lg), (H - th) / 2, b * (D / 2 - lg)]} s={[lg, H - th, lg]} c={c} pbr={['wood', 0.5]} />)}
   </group>);
 };
 
