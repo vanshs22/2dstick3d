@@ -7,6 +7,10 @@
 //   STILL    a near-still camera for > 1 s, unless the intent is calm / shock
 //   LENGTH   shots 1.2-3.0 s (reference median 1.4-2.5 s)
 //   OPENER   the first shot establishes geography (EWS / WS / FS)
+//   MOVETIME a move (not a snap) that lasts under 0.45 s from start to land: s10's 21 deg swing in 7 frames read as a jolt.
+//   ONEMOVE  a shot that both pushes in and pulls out (each >= 0.2 s, by the camera's own travel along its view): one shot is one
+//            decided move (the 3d-animator rule: one move = one curve, one eased progress). The tea-bag direction sheet showed
+//            s10 pulling out then pushing in within 1.6 s, an undecided camera.
 // Warnings: SHOTLEN outside 1.5-2.5 s; MOVING camera moving < 85 % of frames; MEDIAN median shot outside 1.4-2.5 s;
 //   SCREENDIR a walker whose screen direction flips across a cut; RHYTHM shots do not get shorter toward the climax.
 import * as THREE from 'three';
@@ -16,6 +20,7 @@ import {TOTAL} from '../core/clock';
 import {stage, velocities} from '../core/staging';
 import {camAt, oldF} from '../camera/camera';
 import {INTENTS} from '../camera/direct';
+import {camSegs, pushPull} from './camsegs';
 export type DirIssue = {kind: 'DIRECT' | 'SCREENDIR' | 'RHYTHM' | 'SHOTLEN' | 'MOVING' | 'MEDIAN'; key: string; f: number; msg: string};
 /** camera speed between rt and rt + 1 frame: position travel / distance to subject + view turn (rad) + relative fov change */
 const speedAt = (rt: number) => { const a = camAt(rt), b = camAt(rt + 1 / 30), d = Math.max(0.5, a.p.distanceTo(a.anchor));
@@ -72,5 +77,11 @@ export function direction(): DirIssue[] {
   }
   const h = Math.floor(L.length / 2), m1 = L.slice(0, h).reduce((a, b) => a + b, 0) / Math.max(1, h), m2 = L.slice(h, -1).reduce((a, b) => a + b, 0) / Math.max(1, L.length - h - 1);
   if (m2 > m1 * 1.1) out.push({kind: 'RHYTHM', key: 'all', f: 0, msg: `second-half shots (${m2.toFixed(2)} s) longer than first-half (${m1.toFixed(2)} s): tighten toward the climax`});
+  for (const tk of TAKES) { const d = tk.dir;   // MOVETIME
+    if (d && d.curve !== 'snap' && d.land - d.start < 0.45) D(tk.name, d.start, `${tk.name}: MOVETIME - the ${d.move} lasts ${(d.land - d.start).toFixed(2)} s (start ${d.start.toFixed(2)}, land ${d.land.toFixed(2)}): a move needs >= 0.45 s; land on a later word`); }
+  for (let i = 0; i < starts.length; i++) {   // ONEMOVE
+    const [n, a] = starts[i], b = i + 1 < starts.length ? starts[i + 1][1] : end, {push, pull} = pushPull(camSegs(Math.round(a * 30), Math.round(b * 30)));
+    if (push >= 0.2 && pull >= 0.2) D(n, a, `${n}: ONEMOVE - pushes in ${push.toFixed(1)} s and pulls out ${pull.toFixed(1)} s in one shot: decide one move (tools/direction.sh shows the segments)`);
+  }
   return out;
 }

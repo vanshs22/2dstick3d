@@ -72,9 +72,9 @@
   "sub": "prop:silk_bag_h",
   "from": "ECU",
   "start": "silk",
-  "land": "bags",
+  "land": 12.1,
   "cut_word": "silk",
-  "why": "the silk bag: the key object"
+  "why": "the silk bag: the key object; slides until 12.1 s (only two words in the shot, a slide onto \"bags\" lasted 0.24 s)"
  },
  {
   "name": "s8",
@@ -109,11 +109,13 @@
   "sub": "woman+goldman",
   "from": "MS",
   "start": "She",
-  "land": "down",
+  "land": "and",
   "cut_word": "She",
-  "why": "inside: she sits at the table, he watches from the counter",
+  "why": "inside: she sits at the table, he watches from the counter; one slow pull back as she sits (the two-shot widens with her sit, so the camera keeps going out; a swing or drift went out then crept back in)",
   "amount": 0.3,
-  "side": 0
+  "side": 0,
+  "move": "pull",
+  "to": "MS"
  },
  {
   "name": "s11",

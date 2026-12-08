@@ -88,6 +88,9 @@ elif cmd == 'sheet':
         bs.save(os.path.join(vdir(v), 'review', 'body.jpg'), quality=90)
     rv['body'] = sorted({n for n, _, _ in B})
     rv['how'] += '; BODY shots: look at review/body.jpg at full size and start the note with "body:" saying where the hips are, which way the thighs point and what the hands touch'
+    # the direction sheet (tools/direction.sh, run by review.sh) is read too: what the camera and every person do, second by second
+    rv['direction'] = ''
+    rv['how'] += '; read review/DIRECTION.md and fill "direction" with "read:" and what you checked (one move per shot, nobody frozen, gaze and hands as the words say)'
     json.dump(rv, open(os.path.join(vdir(v), 'review', 'review.json'), 'w'), indent=1)
     print(f"review: {len(R)} stills -> src/videos/{v}/review/sheet.jpg; fill src/videos/{v}/review/review.json")
 elif cmd == 'ok':
@@ -97,5 +100,6 @@ elif cmd == 'ok':
     if rv.get('plan') != plan_hash(v): print('REVIEW: stale (the plan or the words changed since the review): run tools/review.sh again'); sys.exit(1)
     bad = [f"{n}: {s['verdict']} {s.get('notes', '')}" for n, s in rv['shots'].items() if s.get('verdict') != 'PASS']
     bad += [f"{n}: BODY shot without a 'body:' note (look at review/body.jpg full size)" for n in rv.get('body', []) if not rv['shots'].get(n, {}).get('notes', '').startswith('body:')]
+    if not rv.get('direction', 'read:').startswith('read:'): bad.append("direction: review/DIRECTION.md not read (fill 'direction' with 'read: ...')")
     if bad: print('REVIEW: not passed\n  ' + '\n  '.join(bad)); sys.exit(1)
     print(f"REVIEW: PASS ({len(rv['shots'])} shots)")

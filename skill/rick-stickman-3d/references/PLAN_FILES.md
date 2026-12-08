@@ -159,6 +159,8 @@ The lint fails, and names the rule, on any of these:
 8. A shot without `why`.
 9. setting: the voice says a place word (shop, kitchen, ship, street, office, ...) while the place on screen has no id, kind or object that names it. "ran into his shop" over a bare street failed the first tea-bag animatic. Build the place (or the shop front), or move the shot. Waive one word with story `waivers` `{kind: "LINT", rule: "setting", key: "<word>", why}` only for a word that is not a place shown.
 10. bare_prop: a story noun points at a bare Bx, Cyl or Pl. Waive with `{kind: "LINT", rule: "bare_prop", key: "<object id>", why}`.
+11. direction: a person on screen with no `gaze` or no `pose` entry, or more than 3.0 s on screen with no new body key (a `pose`, `gaze` or `blocking` time, or a contact's `from` or `to`). The face alone changing while the body stands frozen is not directed.
+12. realness: a place whose `kind` names a real kind of place (cafe, restaurant, tea shop, shop, kitchen, office, classroom, bedroom, street, harbour, beach) but lacks a fitting a real one has. The groups are listed below. An interior also needs a floor, walls, a ceiling and a light. A vehicle (car, bus, van, boat, ship, cart, ...) built as a bare Bx, Cyl or Pl fails too. Waive one place or object with `{kind: "LINT", rule: "realness", key: "<place or object id>", why}`.
 
 Dangling references also fail: a scene `place` missing from world, a shot `scene` missing from scenes, an acting `beat` missing from story `types`, or a word reference that is not in the script. A `kind: "lookbook"` story skips `kit_story_lint.mjs`.
 
@@ -190,6 +192,16 @@ Rules:
 - `scale`: a model object whose `h` is more than 10 % off `PH_H` with no `why`. With the kit, also a used model whose `PH_H` is more than 10 % off the height of its own mesh (`tools/glb_dims.py`), or whose files in `public/models` are missing or incomplete.
 - `continuity`: the video's `set.tsx` (next to `plan/`) reads the shot or the camera: it imports from `camera/`, `takes` or `timeline`, or names `shotAt`, `camAt`, `SHOT_REAL`, `SHOT_START` or `TAKES`. The set comes from world.json only, so a place cannot change between shots.
 - `why`: a shot whose `why` is missing or blank.
+- `direction`: see rule 11. The 3.0 s window uses the same merged on-screen stretches as `face_gap`.
+- `realness`: the place `kind` picks the first matching list; each group must match some object id, model or kit name (underscores read as spaces):
+  - cafe, restaurant, tea shop, diner, bar, bakery: seating (chair, stool, bench), table (table, counter), sign (sign, menu, board), light (lamp, light, Practical, lantern), wares (cup, plate, shelves, jar...), opening (window, door, shop front).
+  - shop, store, market: counter, wares, sign, light.
+  - kitchen: worktop, cooker (stove, oven, kettle, pot), storage (cupboard, shelves, fridge), light.
+  - office: desk, chair, work (computer, paper, book, phone), light. Classroom: desks, chairs, board. Bedroom: bed, light.
+  - street, road, city, town: road, buildings, street furniture (lamp, bench, bin, hydrant, sign, car).
+  - harbour, pier, dock, quay: ground, water (sea, river), moorings (boat, ship, bollard, crate, barrel, lantern).
+  - beach: sand, water.
+  Look at photos of the real place before you build it, and add what those photos show beyond the list: the list is the floor, not the goal.
 - `ref`: a dangling reference. This is a scene `place` missing from world.json, a shot `scene` missing from scenes.json, or an acting `beat` missing from story `types`. It is also a word reference that is not in the script, checked in shots `start`, `land` and `cut_word`, acting cues and contacts, and story `nouns`. Finally, it is a seat-contact or noun object that is not in world.json.
 
 The lint does not run `kit_story_lint.mjs`. Run that on story.json separately when `kind` is `story`.

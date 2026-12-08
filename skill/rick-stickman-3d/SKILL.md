@@ -41,8 +41,15 @@ boxes for buildings and a sunset behind a "night" street. So:
 3. A sit reads only side-on: seated people are drawn in profile as the seat faces (gate SEAT fails a camera-facing sit), so turn
    the chair side-on to the camera (`ry` near +-pi/2). Use the built `Chair` and `CafeTable` kits: the Poly Haven chair scaled from
    a 2.27 m mesh drew as a thin dark frame.
-4. Send the user the review sheet before rendering the animatic.
-5. When your eyes see a fault that a gate passed, fix the gate first, with a fixture or check that fails on the faulty plan, then fix the plan.
+4. Direct every second, not only every shot (`references/DIRECTING.md`). `review.sh` also writes `review/DIRECTION.md`: the camera's
+   measured moves (push, pull, zoom, crane, track, hold, with seconds, distance and lens) and every person's change of act, face,
+   gaze, seat and hands at the second it happens. Read it and fill `direction` in review.json with `read:` and what you checked.
+   One decided move per shot, in one direction, lasting 0.45 s or more and landing on its word (gates ONEMOVE, MOVETIME, LANDING).
+   Everyone on screen has a gaze and a pose, and a new body key at least every 3 s (lint `direction`). Places have what a real one
+   has (lint `realness`: a cafe has seats, tables, a sign, lamps, cups and a window; an interior has a ceiling and a light; a car is a
+   model, never a box).
+5. Send the user the review sheet before rendering the animatic.
+6. When your eyes see a fault that a gate passed, fix the gate first, with a fixture or check that fails on the faulty plan, then fix the plan.
 Engine traps found this way (fixed, keep them fixed): Building facades must be loaded (`worldModels` lists their kits; a missing model
 now throws instead of drawing nothing); the night HDRI's town glow reads as a sunset, so night scenes use a plain dark sky; the place
 switches on the camera's cut FRAME, not the exact second; a character appears only in the place of their latest blocking key.

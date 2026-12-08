@@ -170,6 +170,19 @@ for (const who of whos) {
     for (let k = 1; k < pts.length; k++)
       if (pts[k] - pts[k - 1] > 1.0 + EPS) fail('face_gap', 'acting.json', `${who}: no face change ${pts[k - 1].toFixed(2)}-${pts[k].toFixed(2)} s (${(pts[k] - pts[k - 1]).toFixed(2)} s > 1.0) while on screen`);
   }
+  // ---- 10. direction: the body is directed too, not only the face. A person on screen needs a gaze and a pose entry, and a new
+  // body key (pose, gaze, blocking, a contact starting or ending) at least every 3 s while on screen: a 3 s stretch with no body key
+  // is a person standing frozen while the face alone changes. The direction sheet (tools/direction.sh in the kit) prints the result.
+  const rows = acting.filter(a => a.who === who);
+  if (!rows.some(a => arr(a.gaze).length)) fail('direction', 'acting.json', `${who} is on screen with no gaze entry (where they look is decided, never left to chance)`);
+  if (!rows.some(a => arr(a.pose).length)) fail('direction', 'acting.json', `${who} is on screen with no pose entry`);
+  const body = rows.flatMap(a => [...['pose', 'gaze', 'blocking'].flatMap(k => arr(a[k]).map(x => x[0])), ...arr(a.contacts).flatMap(c => [c.from, c.to])])
+    .map(resolve).filter(t => t != null);
+  for (const [a, b] of merged) {
+    const pts = [a, ...body.filter(t => t > a && t < b).sort((p, q) => p - q), b];
+    for (let k = 1; k < pts.length; k++)
+      if (pts[k] - pts[k - 1] > 3.0 + EPS) fail('direction', 'acting.json', `${who}: no body key (pose, gaze, blocking or contact) ${pts[k - 1].toFixed(2)}-${pts[k].toFixed(2)} s (${(pts[k] - pts[k - 1]).toFixed(2)} s > 3.0) while on screen: decide what they do next`);
+  }
 }
 
 // ---- 6. seat
@@ -218,5 +231,43 @@ const BARE = ['Bx', 'Cyl', 'Pl'];
   if (o && o.kind === 'kit' && BARE.includes(o.kit) && !lintWaived('bare_prop', id))
     fail('bare_prop', 'world.json', `object "${id}" is a story noun but a bare ${o.kit}: the viewer must recognise it; use a model or a kit prop`);
 });
+
+// ---- 11. realness: a place looks like the real one. Its kind names what it is (a tea shop, a kitchen, a harbour); each kind has
+// the fittings a viewer expects, and every group must be present among the place's object ids, models or kits. An interior also
+// needs a floor, walls, a ceiling and a light. A vehicle (car, bus, boat...) is a model, never a bare box. The first tea shop was
+// a table in a void. Waive one place or object with story.waivers {kind: "LINT", rule: "realness", key: "<place or object id>", why}.
+const FIT = [
+  [/\b(cafe|caf\u00e9|restaurant|tea ?shop|coffee|diner|bar|pub|bakery)\b/, {seating: /chair|stool|bench|seat|sofa/, table: /table|counter|bar/, sign: /sign|menu|board/, light: /lamp|light|practical|lantern|candle/, wares: /cup|mug|plate|shel|jar|bottle|tea|coffee|cake|bread/, opening: /window|door|shopfront|front/}],
+  [/\b(shop|store|market|stall)\b/, {counter: /counter|table|stall|desk/, wares: /shel|crate|jar|box|basket|rack|goods|bag/, sign: /sign|board|shopfront/, light: /lamp|light|practical|lantern/}],
+  [/\bkitchen\b/, {worktop: /counter|worktop|table|island/, cooker: /stove|oven|cooker|hob|kettle|pot|pan/, storage: /cupboard|cabinet|shel|fridge|drawer/, light: /lamp|light|practical|window/}],
+  [/\b(office|study)\b/, {desk: /desk|table/, chair: /chair|seat/, work: /computer|laptop|monitor|paper|book|file|phone/, light: /lamp|light|practical|window/}],
+  [/\b(classroom|school)\b/, {desks: /desk|table/, chairs: /chair|bench|seat/, board: /board|blackboard|whiteboard/}],
+  [/\bbedroom\b/, {bed: /bed/, light: /lamp|light|practical|window/}],
+  [/\b(street|road|lane|city|town|village)\b/, {road: /road|street|lane|pavement|walk|cobble/, buildings: /building|facade|house|apartment|shopfront|wall|factory|shop/, furniture: /lamp|bench|bin|trash|hydrant|sign|car|seating|bollard|crate/}],
+  [/\b(harbour|harbor|port|pier|dock|quay|wharf)\b/, {ground: /quay|pier|dock|deck|wharf|plank|ground|beach|sand/, water: /sea|water|river|ocean/, moorings: /boat|ship|bollard|crate|barrel|rope|net|lantern|lamp/}],
+  [/\bbeach\b/, {sand: /sand|beach/, water: /sea|water|ocean/}],
+];
+const INTERIOR = /\b(interior|inside|room|indoors?|shop|store|cafe|caf\u00e9|restaurant|kitchen|office|classroom|bedroom|bakery|diner|pub|bar)\b/;
+const VEHICLE = /\b(car|bus|truck|lorry|van|taxi|boat|ship|bike|bicycle|tram|train|cart)\b/;
+for (const [pid, pl] of Object.entries(world)) {
+  if (lintWaived('realness', pid)) continue;
+  const kind = String(pl.kind ?? '').toLowerCase(), names = arr(pl.objects).map(o => [o.id, o.model ?? '', o.kit ?? ''].join(' ').toLowerCase().replace(/_/g, ' ')).join(' | ');
+  const exterior = /\b(exterior|outside|street|front)\b/.test(kind) && !/\b(interior|inside)\b/.test(kind);
+  for (const [re, groups] of FIT) if (re.test(kind)) {
+    const miss = Object.entries(groups).filter(([, g]) => !g.test(names)).map(([k]) => k);
+    if (miss.length) fail('realness', 'world.json', `place "${pid}" (${pl.kind}) is missing what a real one has: ${miss.join(', ')}. Build them (a model or a kit prop) or waive`);
+    break;
+  }
+  if (INTERIOR.test(kind) && !exterior) {
+    const need = {floor: arr(pl.objects).some(o => o.kind === 'ground') || /floor/.test(names), walls: /wall/.test(names), ceiling: /ceiling|roof/.test(names), light: /lamp|light|practical|lantern|candle/.test(names)};
+    const miss = Object.entries(need).filter(([, v]) => !v).map(([k]) => k);
+    if (miss.length) fail('realness', 'world.json', `place "${pid}" is an interior (${pl.kind}) with no ${miss.join(', ')}: a room has a floor, walls, a ceiling and a light`);
+  }
+  for (const o of arr(pl.objects)) {
+    const n = `${o.id} ${o.model ?? ''}`.toLowerCase().replace(/_/g, ' ');
+    if (VEHICLE.test(n) && o.kind === 'kit' && BARE.includes(o.kit) && !lintWaived('realness', o.id))
+      fail('realness', 'world.json', `object "${o.id}" in "${pid}" is a vehicle built as a bare ${o.kit}: use a model (a car must look like a car)`);
+  }
+}
 
 finish();

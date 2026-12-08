@@ -77,6 +77,10 @@
    [
     "Thomas",
     "crate_stack"
+   ],
+   [
+    "heavy",
+    "crate_carried"
    ]
   ],
   "pose": [
@@ -553,6 +557,10 @@
    [
     "worked",
     "goldman"
+   ],
+   [
+    "bags",
+    "cup"
    ]
   ],
   "pose": [
