@@ -67,3 +67,33 @@ Timing rules taken from the 3d-animator skill's motion notes (ideas only, no cod
 - A vehicle is a model, never a box. A car that does not read as a car is worse than no car.
 - Light it like the real place: practical lamps that glow and light the room (`Practical`), a ceiling, a little dust in the lamp
   light (`Dust`). See `LIGHT_3D.md`.
+
+## 5. Every keyword is on screen
+
+The voice names a thing, the picture shows that thing, big enough to read, as the word is said. Rules and checks:
+
+- `story.json` `nouns` lists every concrete thing the voice names: `{word, object}`, `word#2` for the second use. Lint `keywords` fails
+  when the voice says a word that matches an object built in the world (an id or model token: bag, crate, cup, ship, lamp) and the
+  word is not a noun. Lint `noun` fails when no shot frames the object (in `sub`, as `fg`, carried by someone in `sub`, or the
+  scene's `landmark`). Waive one word with `{kind: "LINT", rule: "keywords", key: "<word>", why}`.
+- Gate NOUNVIS (engine, real camera): within 0.5 s of the word the object's box is in front of the camera, inside the frame, at
+  least 4.5 % of the frame height tall, in the place on screen, and not behind a built kit box. It caught "tea bag" (not in the hook
+  shot), "samples", "bags" and "wrapper" in the first teabag film, and the ship that was off the right edge of the carry shot.
+- A prop too small to read at the shot size is fixed in one of three ways, in this order:
+  1. cut or size the shot to it (an insert, MS instead of FS) when the story allows;
+  2. add the object to the shot's `sub` so the framing includes it;
+  3. make it a hero prop, a stylised size up (a 6 cm sample bag drawn at 3 times the real size) with a `why` on the object.
+  Never waive a noun just because the object is small.
+- An object held in the hands from the first frame uses a `both` contact with a negative `from` (for example -1): it is already
+  in the hands at frame 0, so the poster frame has no pick-up in it.
+- A far landmark (a ship) must be placed where the shot's camera looks, not where it looks plausible on a map.
+
+## 6. Render traps that made the picture wrong (fixed in the kit; keep them fixed)
+
+- Chunked renders: `render.sh` renders 100-frame chunks in separate pages. Anything a frame reads from state left by the previous
+  frame renders differently on the first frame of a chunk (the HDRI sky flashed on frames 100, 200, 300). Test: render frames 301-304
+  as one chunk and compare their sky with a single `remotion still` of frame 302; they must match.
+- Anything set on the three.js scene in a React render (`scn.background`) is overwritten by a prop that is re-attached in the commit.
+  Set it in a layout effect that runs on every commit.
+- Screen-space AO radius is in world units. A fixed radius blacks out the lower half of a small prop filmed from close (a 3 cm bag
+  at 0.5 u). The radius follows the subject distance (`0.2 x focus`, capped).

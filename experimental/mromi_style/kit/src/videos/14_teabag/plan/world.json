@@ -68,11 +68,12 @@
      "kind": "model",
      "model": "ship_pinnace",
      "p": [
-      12,
+      -18,
       -1,
       -42
      ],
-     "ry": 1.309
+     "ry": 1.309,
+     "why": "the ship the tea came on; moved left so the follow shot of him carrying the crate off the ship has the ship behind him in frame"
     },
     {
      "id": "coastal_cliff_01_3",
@@ -186,10 +187,24 @@
       8.5
      ],
      "props": {
-      "h": 0.06
+      "h": 0.18
      },
      "on": "crate_stack",
-     "why": "the silk sample bag he sews, on the crate (macro on 'silk')"
+     "why": "the silk sample bag he sews, on the crate (macro on 'silk'); 2.7 times the real size so it reads as a bag from a medium shot"
+    },
+    {
+     "id": "bag_hook",
+     "kind": "kit",
+     "kit": "Pouch",
+     "p": [
+      0.6,
+      0,
+      8.7
+     ],
+     "props": {
+      "h": 0.18
+     },
+     "why": "the tea bag he holds in the hook, 3 times the real sample bag so a wide shot reads it as a bag"
     }
    ]
   },
@@ -978,6 +993,21 @@
      },
      "on": "wall",
      "why": "the cord the hanging lamp hangs from"
+    },
+    {
+     "id": "bag_counter",
+     "kind": "kit",
+     "kit": "Pouch",
+     "p": [
+      0.15,
+      0.55,
+      6.85
+     ],
+     "props": {
+      "h": 0.12
+     },
+     "on": "counter",
+     "why": "the silk sample bag on the counter, twice its real size so it reads as a bag at two-shot and MCU size (the voice says bags and wrapper)"
     }
    ]
   }

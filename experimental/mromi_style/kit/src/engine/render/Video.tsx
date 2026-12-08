@@ -1,6 +1,6 @@
 // "The shopping cart nobody would touch" - Ricks-Clips-style short (formula C). v1: no voice, estimated word timings.
 import '@fontsource/archivo-black/400.css';
-import React, {useEffect, useMemo, useState} from 'react';
+import React, {useEffect, useLayoutEffect, useMemo, useState} from 'react';
 import {AbsoluteFill, useCurrentFrame, useVideoConfig, Audio, staticFile, delayRender, continueRender, getInputProps} from 'remotion';
 import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
@@ -87,6 +87,10 @@ const Lights: React.FC<{f: number; extra: string[]; at: THREE.Vector3}> = ({f, e
     if (!S) return; HDR_READY.then(() => { const pm = new THREE.PMREMGenerator(gl), out: Record<string, THREE.Texture> = {}; for (const n in HDR_RAW) out[n] = pm.fromEquirectangular(HDR_RAW[n]).texture; pm.dispose(); setEnvs(out); setTimeout(() => advance(performance.now() / 1000, true), 300); });
   }, []);
   if (S) { const e = envs[S.hdri]; if (e) { scn.environment = e; scn.background = S.bg ? (HDR_RAW[S.hdri] || e) : null; } scn.environmentIntensity = S.env; scn.backgroundIntensity = 1; }
+  // Video re-creates <color attach="background"> every frame (a new THREE.Color each render) and R3F re-attaches it in the commit,
+  // after this render-phase assignment: the first frame of each render chunk showed the HDRI sky and every later frame the pale colour
+  // (frames 100, 200, 300 flashed in the first teabag animatic). Layout effects run after that attach, on every commit.
+  useLayoutEffect(() => { if (S) { const e = envs[S.hdri]; if (e) scn.background = S.bg ? (HDR_RAW[S.hdri] || e) : null; } });
   const sun = mix(L.sun, '#6d86e8', k * (S ? 0 : 1)), amb = mix(L.amb, '#4a62c8', k * (S ? 0 : 1));
   const spot = extra.includes('spot') || extra.includes('spot2');
   spotT.position.set(...(extra.includes('spot2') ? [1.2, 0, 1.2] as V3 : [0, 0, 1.2] as V3));
@@ -170,7 +174,7 @@ const Post: React.FC<{k: number; focus: number; cInf: number; tod: ReturnType<ty
   if (REAL) { PREM.premCookie.value.x = 0; PREM.premMacro.value.x = 0; }   // REAL: no painted sun blobs or albedo wobble on photo textures
   fx.ao.enabledAO = XV('ao', P.ao.strength) > 0; fx.ao.debug = XV('aodbg', 0);
   { camera.updateMatrixWorld(); _sv.copy(anchor).project(camera); }   // subject light pool follows the camera subject on screen
-  fx.ao.set({subj: new THREE.Vector2(_sv.x * 0.5 + 0.5, _sv.y * 0.5 + 0.5), pool: [REAL ? 0 : XV('pool', P.pool.gain), REAL ? 0 : XV('edge', P.pool.edge), XV('poolr', P.pool.radius)], fg: [XV('fg', 0), 0.35, 0.85], focus});
+  fx.ao.set({subj: new THREE.Vector2(_sv.x * 0.5 + 0.5, _sv.y * 0.5 + 0.5), pool: [REAL ? 0 : XV('pool', P.pool.gain), REAL ? 0 : XV('edge', P.pool.edge), XV('poolr', P.pool.radius)], fg: [XV('fg', 0), 0.35, 0.85], focus, radius: Math.min(LOOK_PREM.ao.radius, 0.2 * focus)});   // AO radius follows the subject distance: a fixed 0.9 u blacked the lower half of a 3 cm bag filmed from 0.5 u
   fx.bloom.luminanceMaterial.threshold = XV('bt', LOOK_BLOOM.threshold); fx.bloom.intensity *= XV('bi', 1);
   fx.ink.set(P.ink);
   if (fx.cv && LOOK_COLOUR) fx.cv.set(LOOK_COLOUR[tod]);

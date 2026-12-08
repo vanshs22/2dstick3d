@@ -209,7 +209,8 @@
         },
         {
           "type": "number",
-          "minimum": 0
+          "minimum": -10,
+          "description": "Seconds. A negative value is before the film starts: a contact that begins negative is already in the hands at the first frame."
         }
       ]
     },

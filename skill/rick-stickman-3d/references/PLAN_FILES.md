@@ -161,6 +161,7 @@ The lint fails, and names the rule, on any of these:
 10. bare_prop: a story noun points at a bare Bx, Cyl or Pl. Waive with `{kind: "LINT", rule: "bare_prop", key: "<object id>", why}`.
 11. direction: a person on screen with no `gaze` or no `pose` entry, or more than 3.0 s on screen with no new body key (a `pose`, `gaze` or `blocking` time, or a contact's `from` or `to`). The face alone changing while the body stands frozen is not directed.
 12. realness: a place whose `kind` names a real kind of place (cafe, restaurant, tea shop, shop, kitchen, office, classroom, bedroom, street, harbour, beach) but lacks a fitting a real one has. The groups are listed below. An interior also needs a floor, walls, a ceiling and a light. A vehicle (car, bus, van, boat, ship, cart, ...) built as a bare Bx, Cyl or Pl fails too. Waive one place or object with `{kind: "LINT", rule: "realness", key: "<place or object id>", why}`.
+13. keywords: the voice says a word that names an object built in the world and that word is not in `story.nouns` (so nothing checks it is on screen). A noun counts as framed when its object is in the shot's `sub`, is its `fg`, is carried (a `both` contact) by someone in `sub`, or is the scene's `landmark`. The engine gate NOUNVIS then checks the real camera: in frame, 4.5 % of the frame height, in the right place, not behind a kit box. A contact `from` may be negative: already holding it at the first frame.
 
 Dangling references also fail: a scene `place` missing from world, a shot `scene` missing from scenes, an acting `beat` missing from story `types`, or a word reference that is not in the script. A `kind: "lookbook"` story skips `kit_story_lint.mjs`.
 
@@ -202,6 +203,7 @@ Rules:
   - harbour, pier, dock, quay: ground, water (sea, river), moorings (boat, ship, bollard, crate, barrel, lantern).
   - beach: sand, water.
   Look at photos of the real place before you build it, and add what those photos show beyond the list: the list is the floor, not the goal.
+- `keywords`: see rule 13. A world object's id or model name is split into words (structure words such as wall, floor, road, sea, window are skipped); a spoken word that equals one, singular or plural, must be in `story.nouns`.
 - `ref`: a dangling reference. This is a scene `place` missing from world.json, a shot `scene` missing from scenes.json, or an acting `beat` missing from story `types`. It is also a word reference that is not in the script, checked in shots `start`, `land` and `cut_word`, acting cues and contacts, and story `nouns`. Finally, it is a seat-contact or noun object that is not in world.json.
 
 The lint does not run `kit_story_lint.mjs`. Run that on story.json separately when `kind` is `story`.

@@ -3,11 +3,11 @@
   "name": "s1",
   "scene": "harbour_day",
   "intent": "establish",
-  "sub": "goldman",
+  "sub": "goldman+prop:bag_hook",
   "from": "WS",
   "start": 0,
   "land": "accident",
-  "why": "hook: the harbour, the man and his crates; the line says this is about an accident"
+  "why": "hook: the harbour and the man holding the tea bag (a big sample bag, readable from a wide shot); the line says this is about an accident"
  },
  {
   "name": "s2",
@@ -58,12 +58,12 @@
   "name": "s6",
   "scene": "harbour_day",
   "intent": "relation",
-  "sub": "goldman+prop:crate_stack",
-  "from": "MS",
+  "sub": "goldman+prop:silk_bag_h",
+  "from": "MCU",
   "start": "so",
   "land": "samples",
   "cut_word": "so",
-  "why": "his idea, beside the crate where he sews"
+  "why": "his idea, beside the crate where he sews; the sample bag on the crate in frame on samples"
  },
  {
   "name": "s7",
@@ -94,7 +94,7 @@
   "name": "s9",
   "scene": "street_night",
   "intent": "follow",
-  "sub": "woman",
+  "sub": "woman+prop:shopfront",
   "from": "FS",
   "start": "ran",
   "land": "shop",
@@ -156,18 +156,18 @@
   "name": "s14",
   "scene": "shop_night",
   "intent": "calm",
-  "sub": "woman+goldman",
-  "from": "FS",
+  "sub": "goldman+prop:bag_counter",
+  "from": "MS",
   "start": "asking",
   "land": "bags#2",
   "cut_word": "asking",
-  "why": "orders asking for the bags: breathe out in the shop"
+  "why": "orders asking for the bags: the bags on his counter, in frame as the word is said; she is the voice off screen"
  },
  {
   "name": "s15",
   "scene": "shop_night",
   "intent": "awe",
-  "sub": "woman+goldman",
+  "sub": "woman+goldman+prop:cup",
   "from": "FS",
   "start": "Today",
   "land": "all",
@@ -190,14 +190,14 @@
   "name": "s17",
   "scene": "shop_night",
   "intent": "tension",
-  "sub": "goldman",
+  "sub": "goldman+prop:bag_counter",
   "from": "MS",
   "to": "MCU",
   "start": "His#3",
   "land": "wrapper",
   "cut_word": "His#3",
   "transition": "whip",
-  "why": "button: push in on his smug line",
+  "why": "button: push in on his smug line; the bag (the wrapper) stays beside him",
   "angle": "eye",
   "amount": 0.8,
   "side": 8

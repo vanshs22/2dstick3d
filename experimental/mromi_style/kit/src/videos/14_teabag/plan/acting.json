@@ -35,14 +35,21 @@
   "pose": [
    [
     0,
-    "idle"
+    "carry"
    ],
    [
-    "by",
-    "shrug"
+    "New",
+    "idle"
    ]
   ],
-  "contacts": [],
+  "contacts": [
+   {
+    "hand": "both",
+    "object": "bag_hook",
+    "from": -1,
+    "to": "New"
+   }
+  ],
   "blocking": [
    [
     0,

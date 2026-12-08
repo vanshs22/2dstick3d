@@ -48,8 +48,12 @@ boxes for buildings and a sunset behind a "night" street. So:
    Everyone on screen has a gaze and a pose, and a new body key at least every 3 s (lint `direction`). Places have what a real one
    has (lint `realness`: a cafe has seats, tables, a sign, lamps, cups and a window; an interior has a ceiling and a light; a car is a
    model, never a box).
-5. Send the user the review sheet before rendering the animatic.
-6. When your eyes see a fault that a gate passed, fix the gate first, with a fixture or check that fails on the faulty plan, then fix the plan.
+5. Every keyword on screen (`references/DIRECTING.md` section 5): the nouns the voice says are listed in story.json, and each is in
+   frame, in the right place and at least 4.5 % of the frame tall as it is said (lint `keywords`, `noun`; gate NOUNVIS). A prop too small
+   to read gets an insert, a tighter shot, or a hero size with a `why`. Look at the frame with the noun in it, never at the plan.
+   Also look for a frame whose sky or lighting differs from its neighbours (chunk-start flash) and for props black on their lower half.
+6. Send the user the review sheet before rendering the animatic.
+7. When your eyes see a fault that a gate passed, fix the gate first, with a fixture or check that fails on the faulty plan, then fix the plan.
 Engine traps found this way (fixed, keep them fixed): Building facades must be loaded (`worldModels` lists their kits; a missing model
 now throws instead of drawing nothing); the night HDRI's town glow reads as a sunset, so night scenes use a plain dark sky; the place
 switches on the camera's cut FRAME, not the exact second; a character appears only in the place of their latest blocking key.

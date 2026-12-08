@@ -200,7 +200,9 @@ arr(story.nouns).forEach((n, i) => {
   if (!objs[n.object]) { fail('ref', 'story.json', `nouns[${i}]: object "${n.object}" not in world.json`); return; }
   const t = resolve(n.word);
   if (t == null) return;
-  const framed = spans.some(x => (subIds(x.s).includes(n.object) || x.s.fg === n.object) && inPlace(x.s, n.object) && x.a <= t + 0.1 + EPS && x.b >= t - 0.1 - EPS);
+  // an object carried by a person (a 'both' contact) is framed with them
+  const carriers = acting.filter(a => arr(a.contacts).some(c => c.hand === 'both' && c.object === n.object)).map(a => a.who);
+  const framed = spans.some(x => (subIds(x.s).includes(n.object) || subIds(x.s).some(p => carriers.includes(p)) || x.s.fg === n.object || sceneById[x.s.scene]?.layers?.landmark === n.object) && inPlace(x.s, n.object) && x.a <= t + 0.1 + EPS && x.b >= t - 0.1 - EPS);
   if (!framed) fail('noun', 'story.json', `nouns[${i}] "${n.word}" (${t} s): no shot frames "${n.object}" within 0.1 s`);
 });
 
@@ -269,5 +271,22 @@ for (const [pid, pl] of Object.entries(world)) {
       fail('realness', 'world.json', `object "${o.id}" in "${pid}" is a vehicle built as a bare ${o.kit}: use a model (a car must look like a car)`);
   }
 }
+
+// ---- 12. keywords: a word the voice says that names a thing built in the world (an object id or model token: bag, crate, cup, ship,
+// lamp...) must be a story noun, so the noun rule and the engine gate NOUNVIS check it is on screen, in frame and big enough as it is
+// said. The first teabag animatic listed three nouns and said "tea bag", "tins", "bags" and "wrapper" over shots with none in them.
+// Structure words (wall, floor, road, window...) are exempt. Waive a word with {kind: "LINT", rule: "keywords", key: "<word>", why}.
+const STRUCT = new Set(['wall', 'floor', 'ground', 'road', 'pavement', 'kerb', 'quay', 'sea', 'sky', 'window', 'door', 'ceiling', 'cord', 'back', 'left', 'right',
+  'main', 'side', 'east', 'west', 'far', 'north', 'south', 'lane', 'modular', 'urban', 'apartments', 'facade', 'wet', 'sand', 'beach', 'light', 'carried', 'stack',
+  'the', 'and', 'old', 'new', 'big', 'small', 'one', 'two', 'three', 'hanging', 'street', 'town', 'city', 'cliff', 'coastal', 'coast', 'land']);
+const sing = (w) => w.replace(/(ies)$/, 'y').replace(/(es|s)$/, (m, g, o) => (m === 'es' && !/(sh|ch|x|ss|oe)es$/.test(w) ? 'e' : ''));
+const tokOf = (o) => `${o.id} ${o.model ?? ''}`.toLowerCase().split(/[^a-z]+/).filter(t => t.length >= 3 && !STRUCT.has(t));
+const OBJ_TOK = new Map(); for (const [pid, pl] of Object.entries(world)) for (const o of arr(pl.objects)) if (o.kind !== 'ground') for (const t of tokOf(o)) OBJ_TOK.set(sing(t), o.id);
+const NOUN_W = new Set(arr(story.nouns).map(n => sing(norm(String(n.word).split('#')[0]))));
+const seenKW = new Set();
+words.forEach(([w, t]) => {
+  const k = sing(norm(w)); if (!OBJ_TOK.has(k) || NOUN_W.has(k) || seenKW.has(k) || lintWaived('keywords', k)) return; seenKW.add(k);
+  fail('keywords', 'story.json', `the voice says "${norm(w)}" at ${t} s and the world has ${OBJ_TOK.get(k)}, but "${norm(w)}" is not in story.nouns: add {word: "${norm(w)}", object: "${OBJ_TOK.get(k)}"} so it is checked on screen (or waive it)`);
+});
 
 finish();

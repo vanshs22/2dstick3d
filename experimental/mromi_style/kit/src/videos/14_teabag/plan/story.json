@@ -24,6 +24,50 @@
   {
    "word": "bag#2",
    "object": "cup"
+  },
+  {
+   "word": "tea",
+   "object": "bag_hook"
+  },
+  {
+   "word": "tea#2",
+   "object": "crate_carried"
+  },
+  {
+   "word": "boxes",
+   "object": "crate_carried"
+  },
+  {
+   "word": "tins",
+   "object": "crate_stack"
+  },
+  {
+   "word": "samples",
+   "object": "silk_bag_h"
+  },
+  {
+   "word": "bags",
+   "object": "silk_bag_h"
+  },
+  {
+   "word": "bags#2",
+   "object": "bag_counter"
+  },
+  {
+   "word": "tea#3",
+   "object": "cup"
+  },
+  {
+   "word": "wrapper",
+   "object": "bag_counter"
+  },
+  {
+   "word": "ship",
+   "object": "ship_pinnace_2"
+  },
+  {
+   "word": "shop",
+   "object": "shopfront"
   }
  ],
  "waivers": []

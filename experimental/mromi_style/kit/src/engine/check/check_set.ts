@@ -6,14 +6,22 @@
 //   CARRY    a carried object (a 'both' contact) whose bottom is not on the carrier's lower hand (+-4 cm) or whose centre is more than
 //            12 cm (horizontal) from the middle of the hands, as the shot camera sees them. The first animatic's crate hung at the
 //            knees beside dangling arms while CONTACT passed: CONTACT only checks grab frames.
+//   NOUNVIS  every story noun (story.json nouns: the concrete things the voice names) must be on screen as it is said: within 0.5 s of the
+//            word, the object's box is in front of the camera, inside the frame, at least 4.5 % of the frame height tall, in the place on
+//            screen and not behind another set box. The first teabag animatic said "tea bag", "tins", "bags" and "wrapper" over shots with
+//            no such thing in them.
 import * as THREE from 'three';
 import {execFileSync} from 'node:child_process';
 import * as ST from '@story/stage';
 import {TOTAL} from '../core/clock';
 import {camAt, oldF, charPts, applyCam, ASPECT} from '../camera/camera';
 import {propsOf} from '../plan/plan';
+import {WORDS_REAL} from '@story/timeline';
+import {timeOf} from '../camera/direct';
+// @ts-ignore json import
+import STORY_J from '@story/plan/story.json';
 import type {WorldPlan} from '../set/world';
-type I = {kind: 'SUPPORT' | 'CARRY' | 'SETBLOCK' | 'CAMROOM'; key: string; f: number; msg: string};
+type I = {kind: 'SUPPORT' | 'CARRY' | 'SETBLOCK' | 'CAMROOM' | 'NOUNVIS'; key: string; f: number; msg: string};
 export function setChecks(): I[] {
   const W = (ST as any).WORLD as WorldPlan | undefined, HELD = (ST as any).HELD as ((f: number) => Record<string, number[]>) | undefined, out: I[] = [];
   if (!W) return out;   // hand-written videos have no world plan
@@ -57,6 +65,28 @@ export function setChecks(): I[] {
         const hit = ray.intersectBox(B, new THREE.Vector3());
         if (hit && hit.distanceTo(c.p) < d - 0.05) { out.push({kind: 'SETBLOCK', key: c.key, f: fr, msg: `${me.who}'s face is behind ${o.id}`}); break; } }
     }
+  }
+  // NOUNVIS
+  if (PL) for (const n of ((STORY_J as any).nouns ?? []) as {word: string; object: string}[]) {
+    const t0 = timeOf(n.word, WORDS_REAL as any), pid = Object.keys(W.places).find((k) => W.places[k].objects.some((o) => o.id === n.object)), b = box[n.object];
+    if (!pid || !b) { out.push({kind: 'NOUNVIS', key: n.word, f: Math.round(t0 * 30), msg: `noun "${n.word}": object ${n.object} is not in the world`}); continue; }
+    const [bc, bs] = b, cs: THREE.Vector3[] = []; for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (const sz of [-1, 1]) cs.push(new THREE.Vector3(bc[0] + sx * bs[0] / 2, bc[1] + sy * bs[1] / 2, bc[2] + sz * bs[2] / 2));
+    let best = '', ok = false;
+    for (let fr = Math.round(t0 * 30); fr <= Math.round((t0 + 0.5) * 30) && !ok; fr++) {
+      const rt = fr / 30, f = oldF(rt), c = camAt(rt); applyCam(pc, c);
+      if (PL(f) !== pid) { best = `shot is in ${PL(f)}, ${n.object} is in ${pid}`; continue; }
+      const ps = cs.map((v) => v.clone().project(pc)), inFront = ps.every((q) => q.z < 1), cx = (Math.min(...ps.map((q) => q.x)) + Math.max(...ps.map((q) => q.x))) / 2, cy = (Math.min(...ps.map((q) => q.y)) + Math.max(...ps.map((q) => q.y))) / 2;
+      const hgt = (Math.max(...ps.map((q) => q.y)) - Math.min(...ps.map((q) => q.y))) / 2;
+      if (!inFront || Math.abs(cx) > 0.95 || Math.abs(cy) > 0.95) { best = `${n.object} is outside the frame`; continue; }
+      if (hgt < 0.045) { best = `${n.object} is only ${(hgt * 100).toFixed(1)} % of the frame height`; continue; }
+      const ctr = new THREE.Vector3(...bc), ray = new THREE.Ray(c.p.clone(), ctr.clone().sub(c.p).normalize()), d = ctr.distanceTo(c.p); let blk = '';
+      for (const o of W.places[pid].objects) { const q = box[o.id]; if (!q || o.kind !== 'kit' || o.id === n.object) continue;   // only built kit boxes block: a model's box is loose (a pier's box is mostly air)
+        const B = new THREE.Box3().setFromCenterAndSize(new THREE.Vector3(...q[0]), new THREE.Vector3(...q[1])); if (B.containsPoint(c.p) || B.containsPoint(ctr)) continue;
+        const hit = ray.intersectBox(B, new THREE.Vector3()); if (hit && hit.distanceTo(c.p) < d - bs[1] / 2 - 0.02) { blk = o.id; break; } }
+      if (blk) { best = `${n.object} is behind ${blk}`; continue; }
+      ok = true;
+    }
+    if (!ok) out.push({kind: 'NOUNVIS', key: n.word, f: Math.round(t0 * 30), msg: `"${n.word}" (${t0.toFixed(2)} s): ${best || 'not on screen'}`});
   }
   if (!HELD) return out;
   for (let fr = 0; fr < TOTAL; fr += 2) {

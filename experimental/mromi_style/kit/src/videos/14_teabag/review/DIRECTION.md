@@ -4,15 +4,16 @@
 Words: "The tea bag was invented by accident."
 
 Camera:
-- 0.00-0.07 s  PUSH IN    dist 3.10->3.07  lens 56.0->56.0 deg  height 2.65->2.62
-- 0.07-1.67 s  CRANE DOWN dist 3.07->3.07  lens 56.0->56.0 deg  height 2.62->1.78
-- 1.67-2.60 s  PUSH IN    dist 3.07->2.92  lens 56.0->56.0 deg  height 1.78->1.72
-- 2.60-2.77 s  HOLD       dist 2.92->2.91  lens 56.0->56.0 deg  height 1.72->1.72
+- 0.00-0.13 s  PUSH IN    dist 3.77->3.68  lens 56.0->56.0 deg  height 2.56->2.49
+- 0.13-1.33 s  CRANE DOWN dist 3.68->3.36  lens 56.0->56.0 deg  height 2.49->1.66
+- 1.33-1.60 s  PUSH IN    dist 3.36->3.22  lens 56.0->56.0 deg  height 1.66->1.54
+- 1.60-1.80 s  CRANE DOWN dist 3.22->3.20  lens 56.0->56.0 deg  height 1.54->1.51
+- 1.80-2.37 s  PUSH IN    dist 3.20->3.06  lens 56.0->56.0 deg  height 1.51->1.48
+- 2.37-2.77 s  PULL OUT   dist 3.06->3.10  lens 56.0->56.0 deg  height 1.48->1.49
 
 Characters:
-- 0.00 s  goldman: idle; face neutral; looks at crate_carried; standing; hands free
+- 0.00 s  goldman: carry; face neutral; looks at crate_carried; standing; hands carrying bag_hook
 - 0.87 s  goldman: face -> smirk
-- 1.33 s  goldman: act -> shrug
 - 1.80 s  goldman: gaze -> CAMERA
 
 ## s2  2.76-4.26 s (1.5 s)  place: harbour
@@ -22,7 +23,8 @@ Camera:
 - 2.77-4.27 s  PUSH IN    dist 64.50->53.93  lens 40.0->40.0 deg  height 9.03->7.72
 
 Characters:
-- 2.77 s  goldman: idle; face neutral; looks at off; standing; hands free
+- 2.77 s  goldman: idle; face neutral; looks at off; standing; hands carrying bag_hook
+- 2.97 s  goldman: hands -> free
 - 3.63 s  goldman: face -> smirk
 
 ## s3  4.26-6.54 s (2.3 s)  place: harbour
@@ -33,7 +35,7 @@ Camera:
 - 4.43-6.53 s  TRACK/ARC  dist 1.85->1.54  lens 56.0->56.0 deg  height 0.57->0.58
 
 Characters:
-- 4.27 s  goldman: carry (side, facing right); face tired; looks at crate_stack; standing; hands carrying crate_carried
+- 4.27 s  goldman: carry (side, facing right); face tired; looks at crate_stack; standing; hands carrying bag_hook
 - 5.20 s  goldman: face -> worried
 - 6.10 s  goldman: face -> smirk
 
@@ -45,7 +47,7 @@ Camera:
 - 7.10-8.07 s  TRACK/ARC  dist 2.85->2.63  lens 40.0->40.0 deg  height 0.79->0.84
 
 Characters:
-- 6.53 s  goldman: carry (side, facing right); face smirk; looks at crate_stack; standing; hands carrying crate_carried
+- 6.53 s  goldman: carry (side, facing right); face smirk; looks at crate_stack; standing; hands carrying bag_hook
 - 6.57 s  goldman: gaze -> crate_carried
 - 6.97 s  goldman: face -> smug
 - 7.80 s  goldman: face -> smirk
@@ -69,8 +71,8 @@ Characters:
 Words: "so he sewed small samples into"
 
 Camera:
-- 9.63-10.43 s  TRACK/ARC  dist 7.37->6.69  lens 40.0->40.0 deg  height 1.04->0.96
-- 10.43-11.30 s  PUSH IN    dist 6.69->6.29  lens 40.0->40.0 deg  height 0.96->0.94
+- 9.63-10.43 s  TRACK/ARC  dist 6.33->5.76  lens 40.0->40.0 deg  height 0.89->0.83
+- 10.43-11.30 s  PUSH IN    dist 5.76->5.42  lens 40.0->40.0 deg  height 0.83->0.82
 
 Characters:
 - 9.63 s  goldman: eureka; face happy; looks at CAMERA; standing; hands free
@@ -81,10 +83,10 @@ Characters:
 Words: "silk bags."
 
 Camera:
-- 11.30-11.43 s  PUSH IN    dist 0.53->0.51  lens 21.0->21.0 deg  height 0.25->0.25
-- 11.43-12.00 s  TRACK/ARC  dist 0.51->0.48  lens 21.0->21.0 deg  height 0.25->0.25
-- 12.00-12.23 s  PUSH IN    dist 0.48->0.46  lens 21.0->21.0 deg  height 0.25->0.25
-- 12.23-12.77 s  HOLD       dist 0.46->0.45  lens 21.0->21.0 deg  height 0.25->0.25
+- 11.30-11.43 s  PUSH IN    dist 1.58->1.54  lens 21.0->21.0 deg  height 0.35->0.34
+- 11.43-12.00 s  TRACK/ARC  dist 1.54->1.43  lens 21.0->21.0 deg  height 0.34->0.34
+- 12.00-12.63 s  PUSH IN    dist 1.43->1.35  lens 21.0->21.0 deg  height 0.34->0.34
+- 12.63-12.77 s  HOLD       dist 1.35->1.35  lens 21.0->21.0 deg  height 0.34->0.34
 
 Characters:
 - 11.30 s  goldman: present; face grin; looks at silk_bag_h; standing; hands free
@@ -188,9 +190,7 @@ Characters:
 Words: "asking for the bags."
 
 Camera:
-- 22.47-22.80 s  PUSH IN    dist 8.77->8.34  lens 40.0->40.0 deg  height 1.44->1.40
-- 22.80-23.10 s  TRACK/ARC  dist 8.34->8.16  lens 40.0->40.0 deg  height 1.40->1.39
-- 23.10-24.07 s  PUSH IN    dist 8.16->7.66  lens 40.0->40.0 deg  height 1.39->1.33
+- 22.47-24.07 s  PUSH IN    dist 3.86->3.31  lens 40.0->40.0 deg  height 1.10->1.07
 
 Characters:
 - 22.47 s  goldman: proud; face proud; looks at CAMERA; standing; hands free
@@ -236,7 +236,7 @@ Characters:
 Words: "His best seller was the wrapper."
 
 Camera:
-- 27.13-30.00 s  PUSH IN    dist 4.03->2.45  lens 40.0->40.0 deg  height 0.60->0.89
+- 27.13-30.00 s  PUSH IN    dist 3.88->2.57  lens 40.0->40.0 deg  height 1.09->0.96
 
 Characters:
 - 27.13 s  goldman: point; face smug; looks at CAMERA; standing; hands free
