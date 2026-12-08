@@ -191,4 +191,32 @@ arr(story.nouns).forEach((n, i) => {
   if (!framed) fail('noun', 'story.json', `nouns[${i}] "${n.word}" (${t} s): no shot frames "${n.object}" within 0.1 s`);
 });
 
+// ---- 8. setting: a place word the voice says (shop, kitchen, ship...) must be on screen as it is said. The place of the shot on
+// screen at the word must name it: its id, its kind, or the id/model of one of its objects (a tea shop front: "tea_shop_front").
+// The first tea-bag animatic said "ran into his shop" over a bare street with a table. Waive one word with story.waivers
+// {kind: "LINT", rule: "setting", key: "<word>", why} only when the word is not a place shown (a past or figurative reference).
+const SETTINGS = ['shop', 'store', 'kitchen', 'office', 'house', 'room', 'bedroom', 'cafe', 'restaurant', 'school', 'classroom', 'ship',
+  'boat', 'pier', 'harbour', 'harbor', 'beach', 'street', 'park', 'factory', 'workshop', 'garden', 'church', 'hospital', 'station',
+  'train', 'market', 'bank', 'library', 'farm', 'forest', 'castle', 'palace', 'lab', 'laboratory', 'warehouse', 'bakery', 'mine'];
+const lintWaived = (rule, key) => arr(story.waivers).some(w => w.kind === 'LINT' && w.rule === rule && norm(w.key) === norm(key));
+const placeNames = (pid) => { const pl = world[pid] ?? {}; return [pid, pl.kind ?? '', ...arr(pl.objects).flatMap(o => [o.id, o.model ?? '', o.kit ?? ''])].join(' ').toLowerCase(); };
+words.forEach(([w, t]) => {
+  const word = norm(w), base = word.replace(/(es|s)$/, ''), hit = SETTINGS.find(x => x === word || x === base);
+  if (!hit || lintWaived('setting', hit)) return;
+  const on = spans.find(x => x.a <= t + EPS && x.b > t + EPS); if (!on) return;
+  const pid = sceneById[on.s.scene]?.place, names = placeNames(pid), alt = hit === 'harbour' ? 'harbor' : hit === 'harbor' ? 'harbour' : hit;
+  if (!names.includes(hit) && !names.includes(alt))
+    fail('setting', 'world.json', `the voice says "${w}" at ${t} s over shot ${on.s.name} in place "${pid}", which has no ${hit} (no id, kind or object names it): build the ${hit}, or move the shot there`);
+});
+
+// ---- 9. bare_prop: an object a noun points at (the camera shows it as the word is said) must be a real thing, not a bare kit
+// box/cylinder/plane: a white cube read as nothing in the first tea-bag animatic. Use a model or a built kit prop (Pouch, Teacup,
+// Sign...). Waive with story.waivers {kind: "LINT", rule: "bare_prop", key: "<object id>", why}.
+const BARE = ['Bx', 'Cyl', 'Pl'];
+[...new Set(arr(story.nouns).map(n => n.object))].forEach(id => {
+  const o = objs[id];
+  if (o && o.kind === 'kit' && BARE.includes(o.kit) && !lintWaived('bare_prop', id))
+    fail('bare_prop', 'world.json', `object "${id}" is a story noun but a bare ${o.kit}: the viewer must recognise it; use a model or a kit prop`);
+});
+
 finish();

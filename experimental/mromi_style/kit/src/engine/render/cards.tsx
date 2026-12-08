@@ -9,7 +9,9 @@ import {Sequence, useVideoConfig, useCurrentFrame} from 'remotion';
 import {useGsapTimeline} from '@remotion/gsap';
 export type CardSpec = {t0: number; t1: number; kind: 'calendar' | 'document' | 'map' | 'counter'; title?: string; label?: string;
   text?: string[]; value?: number; from?: number; unit?: string; places?: [string, string]};
+import {fitPx} from './fit';
 const INK = '#1d1b22', PAPER = '#f3ead8', RED = '#c8402e';
+export {fitPx};
 const Card: React.FC<{c: CardSpec; dur: number}> = ({c, dur}) => {
   const {width, height} = useVideoConfig(), k = width / 1080, IN = 12 / 30, OUT = 9 / 30, F = (t: number) => Math.round(t * 30) / 30;
   const ref = useGsapTimeline<HTMLDivElement>(({timeline: tl, selector: q}) => {
@@ -31,12 +33,12 @@ const Card: React.FC<{c: CardSpec; dur: number}> = ({c, dur}) => {
   const panel: React.CSSProperties = {position: 'absolute', left: '50%', top: '42%', width: 760 * k, marginLeft: -380 * k,
     background: PAPER, borderRadius: 18 * k, boxShadow: `0 ${24 * k}px ${60 * k}px rgba(0,0,0,.45)`, overflow: 'hidden', textAlign: 'center'};
   return (<div ref={ref} style={{position: 'absolute', inset: 0, perspective: 1400 * k}}>
-    <div className="bg" style={{position: 'absolute', inset: 0, background: 'radial-gradient(circle at 50% 40%, #3b4a6b 0%, #141826 75%)'}}>
+    <div className="bg" style={{position: 'absolute', inset: 0, background: 'radial-gradient(circle at 50% 40%, rgba(59,74,107,.45) 0%, rgba(20,24,38,.7) 75%)'}}>
       <div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at center, transparent 35%, rgba(0,0,0,.75) 100%)'}} /></div>
     {c.kind === 'calendar' && <div className="panel" style={panel}>
       <div style={{background: RED, padding: `${26 * k}px 0`, ...big, color: '#fff', fontSize: 64 * k}}>{(c.label ?? 'MONTH').toUpperCase()}</div>
-      <div className="num" style={{...big, fontSize: 330 * k, padding: `${40 * k}px 0 ${30 * k}px`}}>{c.value ?? 1}</div>
-      {c.title && <div style={{...big, fontSize: 48 * k, paddingBottom: 46 * k, color: '#5a5350'}}>{c.title}</div>}</div>}
+      <div className="num" style={{...big, fontSize: fitPx(String(c.value ?? 1), 680 * k, 330 * k), padding: `${40 * k}px 0 ${30 * k}px`}}>{c.value ?? 1}</div>
+      {c.title && <div style={{...big, fontSize: fitPx(c.title, 680 * k, 48 * k, 0.7), paddingBottom: 46 * k, color: '#5a5350'}}>{c.title}</div>}</div>}
     {c.kind === 'document' && <div className="panel" style={{...panel, textAlign: 'left', padding: 60 * k, width: 680 * k, marginLeft: -340 * k}}>
       <div style={{...big, fontSize: 58 * k, marginBottom: 36 * k}}>{c.title}</div>
       {(c.text ?? ['', '', '', '']).map((t, i) => <div key={i} className="line" style={{transformOrigin: '0 50%', fontFamily: 'Georgia, serif', fontSize: 38 * k, color: '#3a352f',
@@ -50,7 +52,7 @@ const Card: React.FC<{c: CardSpec; dur: number}> = ({c, dur}) => {
           <text x={560} y={150} textAnchor="middle" fontSize={44} fontFamily="Archivo Black" fill={INK}>{c.places[1]}</text></>}
       </svg></div>}
     {c.kind === 'counter' && <div className="panel" style={{...panel, padding: `${60 * k}px 0`}}>
-      <div className="num" style={{...big, fontSize: 200 * k}}>{num.toLocaleString('en-US')}</div>
+      <div className="num" style={{...big, fontSize: fitPx((c.value ?? 0).toLocaleString('en-US'), 680 * k, 200 * k)}}>{num.toLocaleString('en-US')}</div>
       <div style={{...big, fontSize: 56 * k, color: RED, marginTop: 20 * k}}>{c.unit ?? ''}</div>
       {c.title && <div style={{...big, fontSize: 44 * k, color: '#5a5350', marginTop: 24 * k}}>{c.title}</div>}</div>}
   </div>);

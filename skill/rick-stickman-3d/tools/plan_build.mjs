@@ -57,6 +57,8 @@ const CUTS = cutsOf(SHOTS_J as unknown as Shot[], WORDS);
 export const PLACE_AT = (f: number) => sceneAtT(f / 30, SHOTS_J as unknown as Shot[], CUTS, SCENES_J as unknown as SceneRow[]).place;
 /** carried objects this frame (place-local positions), drawn by set.tsx */
 export const HELD = (f: number) => PEOPLE.held(f);
+/** the world plan (the SUPPORT and CARRY gates read it) */
+export const WORLD = WORLD_J as unknown as WorldPlan;
 export function stage(f: number): Stage { return {people: PEOPLE(f), carts: [], extra: [], cars: [], meters: [], things: {}, clock: 12, nStoryCars: 0}; }
 export const ITEMS = {};
 `,

@@ -150,6 +150,10 @@
         "text": {
           "type": "string"
         },
+        "on": {
+          "type": "string",
+          "description": "The id of the object this one rests on (a cup on a table, a bag on a crate). Required for every object above the floor: the SUPPORT gate checks its bottom sits on that object's top and inside its footprint. 'wall' = hung on a wall (no support check)."
+        },
         "seat": {
           "type": "number",
           "exclusiveMinimum": 0,

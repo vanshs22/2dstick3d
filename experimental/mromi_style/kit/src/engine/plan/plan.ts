@@ -40,7 +40,7 @@ export function objectAt(w: WorldPlan, place: string, id: string): {p: V3; o: WO
   return {p: [pl.origin[0] + o.p[0], o.p[1], pl.origin[1] + o.p[2]], o};
 }
 /** model height in kit units (h from the plan, else the measured mesh height) */
-const hOf = (o: WObj) => (o.h ?? (o.model ? PH_H[o.model] : undefined) ?? 0.5) * RS;
+function hOf(o: WObj) { return (o.h ?? (o.model ? PH_H[o.model] : undefined) ?? 0.5) * RS; }
 
 /** seats of every place, for the SEAT gate: objects with a seat height */
 export function seatsOf(w: WorldPlan): Record<string, {p: V3; top: number; r: number}> {
@@ -126,10 +126,10 @@ export function planPeople(acting: ActRow[], words: Words, w: WorldPlan, shots: 
         else { const ob = objectAt(w, placeAtT(t), g); if (!ob) throw new Error(`plan: ${tr.who} gaze "${g}" is neither a person nor an object of ${placeAtT(t)}`); c.gaze = [ob.p[0], ob.p[1] + hOf(ob.o) * 0.6, ob.p[2]]; }
       }
       // hand contacts: reach for the object over 6 frames from `from`, let go over 6 frames at `to`
-      for (const k of tr.contacts) if (k.hand !== 'seat' && t >= k.t0 && t < k.t1 + 0.2) {
+      for (const k of tr.contacts) if (k.hand !== 'seat' && k.hand !== 'both' && t >= k.t0 && t < k.t1 + 0.2) {   // 'both' = a carry: the carry pose holds it, held() puts it on the hands
         const ob = objectAt(w, placeAtT(t), k.object); if (!ob) throw new Error(`plan: ${tr.who} contact "${k.object}" is not an object of ${placeAtT(t)}`);
         const wgt = sm((t - k.t0) / 0.2) * (1 - sm((t - k.t1) / 0.2));
-        c.reach = {p: [ob.p[0], ob.p[1] + hOf(ob.o), ob.p[2]], k: wgt, hand: k.hand === 'left' ? 'L' : 'R', grip: 'fist' as any};   // shortcut: 'both' reaches with the right hand only
+        c.reach = {p: [ob.p[0], ob.p[1] + hOf(ob.o), ob.p[2]], k: wgt, hand: k.hand === 'left' ? 'L' : 'R', grip: 'fist' as any};
       }
       P.push(c);
     }
@@ -143,7 +143,12 @@ export function planPeople(acting: ActRow[], words: Words, w: WorldPlan, shots: 
     for (const tr of tracks) for (const k of tr.contacts) if (k.hand === 'both' && t >= k.t0) {
       const place = placeAtT(k.t0), o = w.places[place].origin, rest = objectAt(w, place, k.object);
       if (!rest) throw new Error(`plan: ${tr.who} carries "${k.object}": not an object of ${place}`);
-      const chest = (tt: number): V3 => { const q = posAt(tr, tt); return [q[0] - o[0], CARRY_Y, q[2] - o[1] + CARRY_Z]; };
+      // the object sits on the carrier's hands as drawn (charPts): centre between the hands, bottom just under the lower hand.
+      // A move forces the side view, so a camera beside the carrier gives the same hands the shot camera sees.
+      const chest = (tt: number): V3 => { const fr = Math.round(tt * 30), me = people(fr).find((q) => q.who === tr.who)!;
+        if (!HANDS) throw new Error('plan: carry needs the hands: camera.ts registers them (import the camera first)');
+        const h = HANDS(me, fr), lo = Math.min(h.handL.y, h.handR.y);
+        return [(h.handL.x + h.handR.x) / 2 - o[0], lo - CARRY_UNDER, (h.handL.z + h.handR.z) / 2 - o[1]]; };
       const R: V3 = [rest.p[0] - o[0], rest.p[1], rest.p[2] - o[1]], end = chest(k.t1), down: V3 = [end[0], 0, end[2]];
       const L = (a: V3, b: V3, u: number): V3 => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u];
       out[k.object] = t < k.t1 ? L(R, chest(t), sm((t - k.t0) / 0.2)) : L(end, down, sm((t - k.t1) / 0.2));
@@ -152,5 +157,9 @@ export function planPeople(acting: ActRow[], words: Words, w: WorldPlan, shots: 
   };
   return Object.assign(people, {held});
 }
-/** a carried object rides at this height (base, kit units) and this far in front of the carrier */
-export const CARRY_Y = 0.3, CARRY_Z = 0.18;
+/** a carried object's bottom sits this far under the carrier's lower hand (kit units) */
+export const CARRY_UNDER = 0.02;
+type XYZ = {x: number; y: number; z: number};
+let HANDS: ((p: PersonP, f: number) => {handL: XYZ; handR: XYZ}) | undefined;
+/** camera.ts hands over charPts here (plan.ts cannot import the camera: camera -> takes -> plan would be a load cycle) */
+export const setHands = (fn: typeof HANDS) => { HANDS = fn; };

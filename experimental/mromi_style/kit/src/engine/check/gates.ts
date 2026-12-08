@@ -10,6 +10,8 @@
 //   FGBLOCK   a non-subject in the foreground covering the subject
 //   SEAT      seated with no measured seat under the hips / hips not on the seat top / feet off the floor (check_body)
 //   CONTACT   a grab where the hand misses the prop's grab point by > 4 cm (check_body)
+//   SUPPORT   an object above the floor not resting on the object it names (check_set)
+//   CARRY     a carried object not on the carrier's hands (check_set)
 //   DIRECT    camera direction: MOTIVE VARIETY LANDING STILL LENGTH (check_direction)
 // Soft warnings (printed, never block): EDGE, OFFC, SIZE, HANDS, FEET, HEADROOM, CAPT, SIGN, MISS, SCREENDIR, RHYTHM, SHOTLEN, MOVING, MEDIAN
 import * as THREE from 'three';
@@ -21,9 +23,10 @@ import {logic} from './check_logic';
 import {body} from './check_body';
 import {direction} from './check_direction';
 import {cards} from './check_cards';
+import {setChecks} from './check_set';
 import {GATE_WAIVERS} from '@story/solids';
 
-const HARD = ['LOGIC', 'FLOOR', 'CAMIN', 'CAMFACE', 'CROP', 'OCCL', 'FGBLOCK', 'SEAT', 'CONTACT', 'DIRECT', 'CARD'];
+const HARD = ['LOGIC', 'FLOOR', 'CAMIN', 'CAMFACE', 'CROP', 'OCCL', 'FGBLOCK', 'SEAT', 'CONTACT', 'DIRECT', 'CARD', 'SUPPORT', 'CARRY'];
 type G = {kind: string; key: string; f: number; msg: string};
 const out: G[] = [];
 
@@ -33,6 +36,7 @@ for (const i of logic()) out.push({kind: 'LOGIC', key: i.shot, f: i.f, msg: i.ms
 for (const i of body()) out.push(i);
 for (const i of direction()) out.push(i);
 for (const i of cards()) out.push(i);
+for (const i of setChecks()) out.push(i);
 
 // ---- FLOOR + CAMFACE (every real frame) ----
 const cam = new THREE.PerspectiveCamera(40, ASPECT, 0.05, 80);

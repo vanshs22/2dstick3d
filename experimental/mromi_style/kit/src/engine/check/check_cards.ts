@@ -4,6 +4,7 @@
 import * as TK from '@story/takes';
 import {SHOT_REAL} from '@story/timeline';
 import type {CardSpec} from '../render/cards';
+import {fitPx} from '../render/fit';
 const KINDS = ['calendar', 'document', 'map', 'counter'];
 export function cards(): {kind: 'CARD'; key: string; f: number; msg: string}[] {
   const C = ((TK as any).CARDS ?? []) as CardSpec[], out: {kind: 'CARD'; key: string; f: number; msg: string}[] = [];
@@ -19,6 +20,10 @@ export function cards(): {kind: 'CARD'; key: string; f: number; msg: string}[] {
     if (c.kind === 'map' && !c.places) P(c, i, 'map with no places');
     if (cuts.some((t) => t > c.t0 + 0.2 && t < c.t1 - 0.2)) P(c, i, 'a cut falls inside the card (place the card on one shot)');
     if (i && c.t0 < C[i - 1].t1) P(c, i, `overlaps card ${i - 1}`);
+    // text must fit the card at a readable size (fitPx shrinks it to the card width): the 1908 year was clipped at a fixed 330 px
+    const big = c.kind === 'calendar' ? [String(c.value ?? 1), 330] : c.kind === 'counter' ? [(c.value ?? 0).toLocaleString('en-US'), 200] : null;
+    if (big && fitPx(big[0] as string, 680, big[1] as number) < 0.45 * (big[1] as number)) P(c, i, `"${big[0]}" only fits at ${fitPx(big[0] as string, 680, big[1] as number).toFixed(0)} px (shorten it)`);
+    if (c.title && fitPx(c.title, 680, 48, 0.7) < 34) P(c, i, `title "${c.title}" only fits at ${fitPx(c.title, 680, 48, 0.7).toFixed(0)} px (shorten it)`);
   });
   return out;
 }

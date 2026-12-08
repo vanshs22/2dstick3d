@@ -13,6 +13,7 @@ export const ASPECT = 9 / 16;
 const D2R = Math.PI / 180;
 import {shotAt, cl, type V3, TOTAL, oldF, realOf, span, shotEndReal, T, SHOT_REAL, END_REAL} from '../core/clock';
 import {stage, velocities} from '../core/staging';
+import {setHands} from '../plan/plan';
 import {computePose, PersonP} from '../chars/rig';
 import {SK, LOOKS, CART_K} from '../chars/charparts';
 import {TAKES, PROPS, KICKS, WHIPS, FLASHES} from '@story/takes';
@@ -39,6 +40,8 @@ export function viewOf(c: PersonP, cam: THREE.Vector3, vel?: THREE.Vector3 | nul
   if (view !== 'side' && c.dir === undefined) dir = 1;
   return {yaw, view, dir};
 }
+// the hands a carried object sits on: a camera beside the carrier (a move forces the side view, so the shot camera sees the same hands)
+setHands((p, f) => charPts(p, f, new THREE.Vector3(p.p[0], 0.6, p.p[2] + 5)));
 export function charPts(c: PersonP, f: number, cam: THREE.Vector3, vel?: THREE.Vector3 | null): CharPts {
   const L = LOOKS[c.who], S = L.scale ?? 1, hk = L.headK ?? 1;
   const {yaw, view, dir} = viewOf(c, cam, vel);

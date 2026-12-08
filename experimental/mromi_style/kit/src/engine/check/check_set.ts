@@ -1,0 +1,45 @@
+// SET gates (hard), from the plan's world (stage.ts WORLD) and carried objects (stage.ts HELD):
+//   SUPPORT  an object above the floor with no `on` (what it rests on), an `on` that is not an object of the same place, a bottom
+//            that is not on that object's top (+-2 cm), or a centre outside that object's footprint. A floating silk bag passed
+//            every gate in the first tea-bag animatic: objects were never checked against what holds them.
+//   CARRY    a carried object (a 'both' contact) whose bottom is not on the carrier's lower hand (+-4 cm) or whose centre is more than
+//            12 cm (horizontal) from the middle of the hands, as the shot camera sees them. The first animatic's crate hung at the
+//            knees beside dangling arms while CONTACT passed: CONTACT only checks grab frames.
+import * as THREE from 'three';
+import * as ST from '@story/stage';
+import {TOTAL} from '../core/clock';
+import {camAt, oldF, charPts} from '../camera/camera';
+import {propsOf} from '../plan/plan';
+import type {WorldPlan} from '../set/world';
+type I = {kind: 'SUPPORT' | 'CARRY'; key: string; f: number; msg: string};
+export function setChecks(): I[] {
+  const W = (ST as any).WORLD as WorldPlan | undefined, HELD = (ST as any).HELD as ((f: number) => Record<string, number[]>) | undefined, out: I[] = [];
+  if (!W) return out;   // hand-written videos have no world plan
+  const box = propsOf(W);
+  for (const [pid, pl] of Object.entries(W.places)) for (const o of pl.objects) {
+    if (o.kind === 'ground' || !box[o.id]) continue;
+    const [c, s] = box[o.id], bottom = c[1] - s[1] / 2, on = (o as any).on as string | undefined;
+    if (bottom < 0.01 || on === 'wall') continue;
+    const P = (m: string) => out.push({kind: 'SUPPORT', key: pid, f: 0, msg: `${o.id}: ${m}`});
+    if (!on) { P(`bottom ${bottom.toFixed(2)} above the floor with no "on" (name what it rests on)`); continue; }
+    if (!pl.objects.some((q) => q.id === on) || !box[on]) { P(`on "${on}": not an object of ${pid}`); continue; }
+    const [sc, ss] = box[on], top = sc[1] + ss[1] / 2;
+    if (Math.abs(bottom - top) > 0.02) P(`bottom ${bottom.toFixed(3)} but ${on}'s top is ${top.toFixed(3)} (${bottom > top ? 'floating' : 'sunk'} ${Math.abs(bottom - top).toFixed(3)})`);
+    if (Math.abs(c[0] - sc[0]) > ss[0] / 2 || Math.abs(c[2] - sc[2]) > ss[2] / 2) P(`centre is off ${on}'s footprint`);
+  }
+  if (!HELD) return out;
+  for (let fr = 0; fr < TOTAL; fr += 2) {
+    const rt = fr / 30, f = oldF(rt), held = HELD(f), cam = camAt(rt), people = ST.stage(f).people;
+    for (const [id, q] of Object.entries(held)) {
+      if (q[1] < 0.05 || !box[id]) continue;   // on the floor: set down
+      const y7 = (d: number) => HELD(oldF(Math.max(0, rt + d / 30)))[id]?.[1] ?? 0;
+      if (Math.abs(y7(-7) - q[1]) > 0.03 || Math.abs(y7(7) - q[1]) > 0.03) continue;   // the 0.2 s lift / set-down: it moves between floor and hands
+      const o = Object.values(W.places).find((pl) => pl.objects.some((x) => x.id === id))!, org = o.origin, w: number[] = [q[0] + org[0], q[1], q[2] + org[1]];
+      const me = people.reduce((a, b) => Math.hypot(b.p[0] - w[0], b.p[2] - w[2]) < Math.hypot(a.p[0] - w[0], a.p[2] - w[2]) ? b : a);
+      const h = charPts(me, f, cam.p), lo = Math.min(h.handL.y, h.handR.y), mx = (h.handL.x + h.handR.x) / 2, mz = (h.handL.z + h.handR.z) / 2;
+      if (Math.abs(lo - w[1]) > 0.04) out.push({kind: 'CARRY', key: cam.key, f: fr, msg: `${id} bottom ${w[1].toFixed(2)} but ${me.who}'s lower hand is at ${lo.toFixed(2)}`});
+      else if (Math.hypot(mx - w[0], mz - w[2]) > 0.12) out.push({kind: 'CARRY', key: cam.key, f: fr, msg: `${id} is ${Math.hypot(mx - w[0], mz - w[2]).toFixed(2)} m from ${me.who}'s hands`});
+    }
+  }
+  return out;
+}

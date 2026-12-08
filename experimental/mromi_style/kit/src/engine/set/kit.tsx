@@ -16,7 +16,7 @@ export const registerForma = (fd: Record<string, FM[]>) => Object.assign(FDREG, 
 // ---- real photo PBR (CC0, Poly Haven): colour + normal + roughness maps, loaded once from public/pbr
 export const PBR_NAMES = ['road', 'walk', 'brick', 'plaster', 'wood', 'sand', 'cab', 'forest', 'karoo', 'beach', 'planks', 'curb', 'meadow'];
 export const IMGS: Record<string, HTMLImageElement> = {};
-export const PBR_READY: Promise<void> = Promise.all(PBR_NAMES.flatMap((n) => ['Diffuse', 'nor_gl', 'Rough', 'AO'].map((m) => new Promise<void>((res) => { const im = new Image(); im.onload = () => { IMGS[n + '_' + m] = im; res(); }; im.onerror = () => res(); im.src = staticFile(`pbr/${n}_${m}.jpg`); })))).then(() => undefined);
+export const PBR_READY: Promise<void> = typeof Image === 'undefined' ? Promise.resolve() /* node (gates, tools): no textures */ : Promise.all(PBR_NAMES.flatMap((n) => ['Diffuse', 'nor_gl', 'Rough', 'AO'].map((m) => new Promise<void>((res) => { const im = new Image(); im.onload = () => { IMGS[n + '_' + m] = im; res(); }; im.onerror = () => res(); im.src = staticFile(`pbr/${n}_${m}.jpg`); })))).then(() => undefined);
 export const PBR_HOLD = delayRender('pbr textures'); PBR_READY.then(() => setTimeout(() => continueRender(PBR_HOLD), 1500));
 export const STR: Record<string, number> = {plaster: 0.25, wood: 0.35, cab: 0.3, walk: 0.5, road: 0.5, sand: 0.6, brick: 0.7};   // detail strength per material (rick-clips-shorts: flat painted surfaces stay quiet)
 export const FLAT: Record<string, HTMLCanvasElement> = {};
