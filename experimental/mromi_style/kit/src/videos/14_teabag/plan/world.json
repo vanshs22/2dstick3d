@@ -879,6 +879,105 @@
      },
      "on": "table",
      "why": "the cup of hot water; the silk bag goes in on 'bag' and stays (macro on 'water' and 'sold')"
+    },
+    {
+     "id": "ceiling",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      0,
+      2.25,
+      11.6
+     ],
+     "props": {
+      "s": [
+       7.2,
+       0.1,
+       11.5
+      ],
+      "c": "#8a6a4e",
+      "pbr": [
+       "plaster",
+       1.5
+      ]
+     },
+     "on": "wall",
+     "why": "a shop has a ceiling: the high and wide shots showed black void above the walls"
+    },
+    {
+     "id": "lamp_light",
+     "kind": "kit",
+     "kit": "Practical",
+     "p": [
+      1.5,
+      0.6988000000000001,
+      6.85
+     ],
+     "props": {
+      "i": 5,
+      "d": 2.2
+     },
+     "on": "wall",
+     "why": "the oil lamp's flame: a warm pool on the counter and the man behind it"
+    },
+    {
+     "id": "dust",
+     "kind": "kit",
+     "kit": "Dust",
+     "p": [
+      0.4,
+      1.25,
+      7.6
+     ],
+     "props": {
+      "s": [
+       2.2,
+       1.2,
+       1.6
+      ],
+      "n": 140,
+      "size": 0.008,
+      "o": 0.35
+     },
+     "on": "wall",
+     "why": "air in the lamplight"
+    },
+    {
+     "id": "hanging_lamp",
+     "kind": "kit",
+     "kit": "Practical",
+     "p": [
+      0.0,
+      1.85,
+      8.2
+     ],
+     "props": {
+      "i": 7,
+      "d": 4.5,
+      "r": 0.04
+     },
+     "on": "wall",
+     "why": "a hanging lamp over the room: a warm pool on the table, the floor and the ceiling"
+    },
+    {
+     "id": "lamp_cord",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      0.0,
+      2.05,
+      8.2
+     ],
+     "props": {
+      "s": [
+       0.01,
+       0.36,
+       0.01
+      ],
+      "c": "#222"
+     },
+     "on": "wall",
+     "why": "the cord the hanging lamp hangs from"
     }
    ]
   }

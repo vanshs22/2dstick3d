@@ -112,7 +112,9 @@
             "Shelves",
             "ShopFront",
             "Chair",
-            "CafeTable"
+            "CafeTable",
+            "Dust",
+            "Practical"
           ]
         },
         "props": {

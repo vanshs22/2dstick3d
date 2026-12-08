@@ -64,6 +64,34 @@ export const CafeTable: React.FC<{p: V3; ry?: number; s?: [number, number]; h?: 
   </group>);
 };
 
+/** deterministic 0..1 noise (no Math.random: every frame is a pure function of the frame number) */
+const hs = (n: number) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+
+/** dust in the air of a lit room: n motes in a box (p = centre, s = [w, h, d] kit units), drifting 12-40 mm/s (a third sinking),
+ *  each swaying on its own phase; additive and brighter near the light. A pure function of the frame. Idea from the 3d-animator
+ *  skill (light.md): at 2-6 mm/s motes looked frozen at phone size; keep them off the lens. */
+export const Dust: React.FC<{p: V3; s: [number, number, number]; n?: number; c?: string; size?: number; o?: number}> = ({p, s, n = 260, c = '#ffd9a0', size = 0.012, o = 0.55}) => {
+  const t = useCurrentFrame() / 30, geo = useMemo(() => new THREE.BufferGeometry(), []);
+  const pos = useMemo(() => new Float32Array(n * 3), [n]);
+  for (let i = 0; i < n; i++) {
+    const v = (0.012 + 0.028 * hs(i * 3.1)) * RS * (hs(i * 7.7) < 0.33 ? -1 : 1), ph = hs(i * 5.3) * 6.283;
+    const y = ((hs(i * 1.9) * s[1] + v * t) % s[1] + s[1]) % s[1];
+    pos[i * 3] = (hs(i * 2.3) - 0.5) * s[0] + 0.02 * Math.sin(t * 0.5 + ph);
+    pos[i * 3 + 1] = y - s[1] / 2;
+    pos[i * 3 + 2] = (hs(i * 4.1) - 0.5) * s[2] + 0.02 * Math.cos(t * 0.4 + ph);
+  }
+  geo.setAttribute('position', new THREE.BufferAttribute(pos.slice(), 3));
+  return (<points position={p} geometry={geo}><pointsMaterial color={c} size={size} sizeAttenuation transparent opacity={o} depthWrite={false} blending={THREE.AdditiveBlending} /></points>);
+};
+
+/** a practical light you can see: a small bulb or flame that blooms (colour above 1) and a real warm point light that pools on
+ *  what is near it. p = the flame or bulb position. i = light intensity, d = reach (kit units) */
+export const Practical: React.FC<{p: V3; c?: string; i?: number; d?: number; r?: number}> = ({p, c = '#ffb36b', i = 3, d = 2.4, r = 0.018}) => (
+  <group position={p}>
+    <mesh><sphereGeometry args={[r, 12, 8]} /><meshBasicMaterial color={new THREE.Color(c).multiplyScalar(3)} toneMapped={false} /></mesh>
+    <pointLight intensity={i} distance={d} decay={1.6} color={c} castShadow={false} />
+  </group>);
+
 /** a painted sign board (shop name) hung on a wall: p = centre, s = [w, h] (kit units). glow lights it from within at night */
 export const Sign: React.FC<{p: V3; s: [number, number]; text: string; ry?: number; bg?: string; fg?: string; glow?: number}> = ({p, s, text, ry = 0, bg = '#1f3b2c', fg = '#f2d58a', glow = 0}) => {
   const tex = useMemo(() => cv(1024, Math.round(1024 * s[1] / s[0]), (g) => {
@@ -115,6 +143,7 @@ export function boxOf(kit: string, p: V3, P: Record<string, any>): [V3, V3] | nu
   if (kit === 'Pouch') { const h = P.h ?? 0.05; return [[p[0], p[1] + h / 2, p[2]], [h * 0.8, h, h * 0.56]]; }
   if (kit === 'Teacup') { const r = P.r ?? 0.035, h = (P.h ?? 0.055) * 1.08; return [[p[0], p[1] + h / 2, p[2]], [r * 3.2, h, r * 3.2]]; }
   if (kit === 'Sign') return [p, [P.s[0], P.s[1], 0.03]];
+  if (kit === 'Dust' || kit === 'Practical') return null;   // air and light: nothing to frame, stand on or bump into
   if (kit === 'Chair') { const h = (P.back ?? 0.9) * RS; return [[p[0], p[1] + h / 2, p[2]], [0.42 * RS, h, 0.4 * RS]]; }
   if (kit === 'CafeTable') { const s = P.s ?? [0.7, 0.7], h = (P.h ?? 0.75) * RS; return [[p[0], p[1] + h / 2, p[2]], [s[0] * RS, h, s[1] * RS]]; }
   if (kit === 'Shelves') return [[p[0], p[1] + P.s[1] / 2, p[2]], P.s];

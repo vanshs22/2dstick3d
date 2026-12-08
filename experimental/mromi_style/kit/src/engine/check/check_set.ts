@@ -44,6 +44,8 @@ export function setChecks(): I[] {
       const fl = pl.objects.filter((o) => o.kind === 'ground').map((o) => [pl.origin[0] + o.p[0], pl.origin[1] + o.p[2], o.s![0] / 2, o.s![1] / 2]);
       if (!fl.some(([x, z, hw, hd]) => Math.abs(c.p.x - x) <= hw && Math.abs(c.p.z - z) <= hd))
         out.push({kind: 'CAMROOM', key: c.key, f: fr, msg: `camera at ${c.p.x.toFixed(1)},${c.p.z.toFixed(1)} is outside the ${pid} floor`});
+      const ceil = box['ceiling'] && pl.objects.some((o) => o.id === 'ceiling') ? box['ceiling'][0][1] - box['ceiling'][1][1] / 2 : Infinity;
+      if (c.p.y > ceil - 0.05) out.push({kind: 'CAMROOM', key: c.key, f: fr, msg: `camera at height ${c.p.y.toFixed(2)} is above the ${pid} ceiling (${ceil.toFixed(2)})`});
     }
     for (const me of ST.stage(f).people) {
       const h = charPts(me, f, c.p).head, n = h.clone().project(pc);
