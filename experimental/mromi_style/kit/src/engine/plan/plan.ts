@@ -121,7 +121,13 @@ export function planPeople(acting: ActRow[], words: Words, w: WorldPlan, shots: 
       c.talk = c.act === 'talk';
       // seated: on the seat the blocking named; k comes from the rig's sit_chair entry curve
       const sitKey = at(tr.block.map((b) => ({t: b.t, v: b.seat})), t);
-      if (c.act === 'sit_chair' && sitKey) c.sit = {y: seats[sitKey].top, k: sitK(c.lf ?? 0), id: sitKey};
+      if (c.act === 'sit_chair' && sitKey) {
+        c.sit = {y: seats[sitKey].top, k: sitK(c.lf ?? 0), id: sitKey};
+        // drawn side-on, facing the way the seat faces: a flat card seated facing the camera hides its bent legs behind the body and
+        // reads as standing (first tea-bag review, s10). A seat turned toward the camera fails SEAT (SEATVIEW).
+        const sry = objectAt(w, placeAtT(t), sitKey)?.o.ry ?? 0;
+        if (Math.abs(Math.sin(sry)) > 0.5) { c.view = 'side'; c.dir = Math.sin(sry) >= 0 ? 1 : -1; }
+      }
       // gaze: another person, 'cam', or an object of the current place
       const g = at(tr.gaze, t);
       if (g === 'cam') c.gaze = 'cam';

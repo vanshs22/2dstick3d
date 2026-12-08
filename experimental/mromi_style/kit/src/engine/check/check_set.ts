@@ -1,11 +1,13 @@
 // SET gates (hard), from the plan's world (stage.ts WORLD) and carried objects (stage.ts HELD):
 //   SUPPORT  an object above the floor with no `on` (what it rests on), an `on` that is not an object of the same place, a bottom
-//            that is not on that object's top (+-2 cm), or a centre outside that object's footprint. A floating silk bag passed
+//            that is not on that object's top (+-2 cm, or +-10 % of its own height when smaller; a model's top is measured
+//            under the object with tools/model_probe.py, not taken from its box), or a centre outside that object's footprint. A floating silk bag passed
 //            every gate in the first tea-bag animatic: objects were never checked against what holds them.
 //   CARRY    a carried object (a 'both' contact) whose bottom is not on the carrier's lower hand (+-4 cm) or whose centre is more than
 //            12 cm (horizontal) from the middle of the hands, as the shot camera sees them. The first animatic's crate hung at the
 //            knees beside dangling arms while CONTACT passed: CONTACT only checks grab frames.
 import * as THREE from 'three';
+import {execFileSync} from 'node:child_process';
 import * as ST from '@story/stage';
 import {TOTAL} from '../core/clock';
 import {camAt, oldF, charPts, applyCam, ASPECT} from '../camera/camera';
@@ -23,8 +25,14 @@ export function setChecks(): I[] {
     const P = (m: string) => out.push({kind: 'SUPPORT', key: pid, f: 0, msg: `${o.id}: ${m}`});
     if (!on) { P(`bottom ${bottom.toFixed(2)} above the floor with no "on" (name what it rests on)`); continue; }
     if (!pl.objects.some((q) => q.id === on) || !box[on]) { P(`on "${on}": not an object of ${pid}`); continue; }
-    const [sc, ss] = box[on], top = sc[1] + ss[1] / 2;
-    if (Math.abs(bottom - top) > 0.02) P(`bottom ${bottom.toFixed(3)} but ${on}'s top is ${top.toFixed(3)} (${bottom > top ? 'floating' : 'sunk'} ${Math.abs(bottom - top).toFixed(3)})`);
+    const [sc, ss] = box[on], so = pl.objects.find((q) => q.id === on)!, tol = Math.min(0.02, 0.1 * s[1]);   // a 6 cm sachet shows a 1 cm gap
+    let top = sc[1] + ss[1] / 2;
+    if (so.kind === 'model') {   // a model's real top under the object (a box top is the mesh's highest point: lids, rims and stacks are lower)
+      const dx = c[0] - sc[0], dz = c[2] - sc[2], ry = so.ry ?? 0, lx = dx * Math.cos(ry) - dz * Math.sin(ry), lz = dx * Math.sin(ry) + dz * Math.cos(ry);
+      const r = JSON.parse(execFileSync('python3', ['tools/model_probe.py', 'public/models', so.model!, String(ss[1]), String(Math.max(0.005, Math.min(s[0], s[2]) / 3)), String(lx), String(lz)]).toString());
+      top = sc[1] - ss[1] / 2 + r.seat;
+    }
+    if (Math.abs(bottom - top) > tol) P(`bottom ${bottom.toFixed(3)} but ${on}'s top is ${top.toFixed(3)} (${bottom > top ? 'floating' : 'sunk'} ${Math.abs(bottom - top).toFixed(3)})`);
     if (Math.abs(c[0] - sc[0]) > ss[0] / 2 || Math.abs(c[2] - sc[2]) > ss[2] / 2) P(`centre is off ${on}'s footprint`);
   }
   // SETBLOCK: every 3rd frame, each face inside the frame must be visible past every set box of the place on screen

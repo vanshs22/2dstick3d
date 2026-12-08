@@ -1,7 +1,8 @@
 // BODY LOGIC (seats + hand contact). Hard gates:
 //   SEAT     a person flagged seated with no seat under them, hips not on the seat top (+-3 cm), hips outside the seat's footprint,
 //            feet off the floor (floating / sunk > 3 cm) while sitting or getting up/down, or hips less than 0.15 m toward the camera
-//            from the seat centre (the seat's front half would hide the legs of a flat card). Story: SEATS in solids.ts
+//            from the seat centre (the seat's front half would hide the legs of a flat card), or drawn facing the camera at all
+//            (the body hides the bent legs: the sit reads as standing; seated people are drawn side-on, as the seat faces). Story: SEATS in solids.ts
 //            {id: {p, top, r}} measured with tools/model_probe.py (raycast seat top) - never a guessed height.
 //   CONTACT  on a grab frame the hand is more than 4 cm from the prop's grab point (on the character's card plane, as the camera sees it).
 //            Story: CONTACTS in solids.ts [{f, who, hand, p}]. Held props must be PLACED from charPts().hand (no drift by construction).
@@ -31,8 +32,10 @@ export function body(): BodyIssue[] {
       if (!s) { out.push({kind: 'SEAT', key: c.key, f: fr, msg: `${p.who} seated on unknown seat '${p.sit.id}' (add it to SEATS)`}); return; }
       if (Math.abs(p.sit.y - s.top) > 0.03) out.push({kind: 'SEAT', key: c.key, f: fr, msg: `${p.who} sit.y ${p.sit.y.toFixed(2)} but ${p.sit.id} top is ${s.top.toFixed(2)}`});
       if (Math.hypot(p.p[0] - s.p[0], p.p[2] - s.p[2]) > s.r) out.push({kind: 'SEAT', key: c.key, f: fr, msg: `${p.who} hips off ${p.sit.id} (${Math.hypot(p.p[0] - s.p[0], p.p[2] - s.p[2]).toFixed(2)} m from its centre)`});
+      // a card seated facing the camera hides its bent legs behind its body: it reads as standing (first tea-bag review)
+      if (view === 'front') out.push({kind: 'SEAT', key: c.key, f: fr, msg: `${p.who} sits facing the camera: the sit reads as standing. Turn ${p.sit.id} side-on to the camera (ry near +-pi/2) so the side view shows the bent legs`});
       // a card seated at the seat centre is hidden from the hips down by the seat's front half: sit on the camera-facing edge
-      { const dx = c.p.x - s.p[0], dz = c.p.z - s.p[2], n = Math.hypot(dx, dz) || 1, fwd = ((p.p[0] - s.p[0]) * dx + (p.p[2] - s.p[2]) * dz) / n;
+      if (view === 'front') { const dx = c.p.x - s.p[0], dz = c.p.z - s.p[2], n = Math.hypot(dx, dz) || 1, fwd = ((p.p[0] - s.p[0]) * dx + (p.p[2] - s.p[2]) * dz) / n;
         const cam = new THREE.PerspectiveCamera(40, ASPECT, 0.05, 80); applyCam(cam, c); const nd = new THREE.Vector3(p.p[0], 0.3, p.p[2]).project(cam);
         if (fwd < 0.15 && nd.z < 1 && Math.abs(nd.x) < 1 && Math.abs(nd.y) < 1) out.push({kind: 'SEAT', key: c.key, f: fr, msg: `${p.who} sits ${fwd.toFixed(2)} m toward the camera from ${p.sit.id}'s centre: the seat hides the legs (sit on the front edge, >= 0.15 m)`}); }
       const hip = charPts(p, f, c.p, vel[i]).hips.y;

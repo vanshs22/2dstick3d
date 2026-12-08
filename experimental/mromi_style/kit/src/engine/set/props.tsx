@@ -9,18 +9,21 @@ import {cv, type V3} from './kit';
 
 const M = (c: string, r = 0.6, e?: string, ei = 0) => <meshStandardMaterial color={c} roughness={r} emissive={e ?? '#000000'} emissiveIntensity={ei} />;
 
-/** a small flat silk tea sachet: a pillow body, a gathered frill at the neck tied with a string, and a small paper tag.
- *  h = height (kit units, default 0.05). The first round's round body with a cone neck read as a garlic bulb. */
-export const Pouch: React.FC<{p: V3; h?: number; c?: string; ry?: number; tag?: boolean}> = ({p, h = 0.05, c = '#efe4cc', ry = 0, tag = true}) => (
-  <group position={p} rotation={[0, ry, 0]}>
-    <mesh position={[0, h * 0.38, 0]} scale={[h * 0.42, h * 0.38, h * 0.16]} castShadow receiveShadow><sphereGeometry args={[1, 24, 16]} />{M(c, 0.55)}</mesh>
-    <mesh position={[0, h * 0.84, 0]} scale={[1, 1, 0.55]} castShadow><cylinderGeometry args={[h * 0.2, h * 0.07, h * 0.2, 14, 1, true]} /><meshStandardMaterial color={c} roughness={0.55} side={THREE.DoubleSide} /></mesh>
-    <mesh position={[0, h * 0.75, 0]} rotation={[Math.PI / 2, 0, 0]} scale={[1, 0.6, 1]}><torusGeometry args={[h * 0.08, h * 0.022, 8, 20]} />{M('#b0452c', 0.7)}</mesh>
+/** a small silk tea sachet: a drawstring-bag outline (flat bottom, round belly, narrow neck, gathered frill) with a string and a small
+ *  paper tag. h = height (kit units, default 0.05). A ball with a cone neck read as a garlic bulb, and its round bottom looked
+ *  like it floated over the crate (tea-bag reviews 1 and 2). */
+const BAG = [[0, 0], [0.26, 0.01], [0.36, 0.08], [0.4, 0.24], [0.36, 0.44], [0.24, 0.6], [0.1, 0.71], [0.085, 0.76], [0.16, 0.86], [0.24, 0.97], [0.22, 1.0]];
+export const Pouch: React.FC<{p: V3; h?: number; c?: string; ry?: number; tag?: boolean}> = ({p, h = 0.05, c = '#efe4cc', ry = 0, tag = true}) => {
+  const g = useMemo(() => new THREE.LatheGeometry(BAG.map(([x, y]) => new THREE.Vector2(x * h, y * h)), 28), [h]);
+  return (<group position={p} rotation={[0, ry, 0]}>
+    <mesh scale={[1, 1, 0.7]} castShadow receiveShadow><primitive object={g} attach="geometry" /><meshStandardMaterial color={c} roughness={0.5} side={THREE.DoubleSide} /></mesh>
+    <mesh position={[0, h * 0.735, 0]} rotation={[Math.PI / 2, 0, 0]} scale={[1, 0.7, 1]}><torusGeometry args={[h * 0.1, h * 0.022, 8, 20]} />{M('#b0452c', 0.7)}</mesh>
     {tag && <>
-      <mesh position={[h * 0.3, h * 0.55, 0]} rotation={[0, 0, -0.7]}><cylinderGeometry args={[h * 0.008, h * 0.008, h * 0.5, 6]} />{M('#d8cfbf', 0.9)}</mesh>
-      <mesh position={[h * 0.5, h * 0.33, 0]} castShadow><boxGeometry args={[h * 0.16, h * 0.2, h * 0.01]} />{M('#f2ead8', 0.8)}</mesh>
-      <mesh position={[h * 0.5, h * 0.38, h * 0.006]}><boxGeometry args={[h * 0.16, h * 0.05, h * 0.002]} />{M('#c8402e', 0.6)}</mesh></>}
+      <mesh position={[h * 0.28, h * 0.55, 0]} rotation={[0, 0, -0.7]}><cylinderGeometry args={[h * 0.008, h * 0.008, h * 0.45, 6]} />{M('#d8cfbf', 0.9)}</mesh>
+      <mesh position={[h * 0.48, h * 0.34, h * 0.02]} castShadow><boxGeometry args={[h * 0.16, h * 0.2, h * 0.01]} />{M('#f2ead8', 0.8)}</mesh>
+      <mesh position={[h * 0.48, h * 0.39, h * 0.026]}><boxGeometry args={[h * 0.16, h * 0.05, h * 0.002]} />{M('#c8402e', 0.6)}</mesh></>}
   </group>);
+};
 
 /** a porcelain cup of dark tea on a saucer, with a handle. r = cup radius, h = cup height (kit units). bagAt = seconds from which
  *  a Pouch sits in the tea (its tag hangs over the rim), or omitted for none */
@@ -87,7 +90,7 @@ export const ShopFront: React.FC<{p: V3; s: [number, number]; name: string; ry?:
 
 /** bounding box [centre, size] of a built prop (kit units), for the camera's PROPS and the SUPPORT gate */
 export function boxOf(kit: string, p: V3, P: Record<string, any>): [V3, V3] | null {
-  if (kit === 'Pouch') { const h = P.h ?? 0.05; return [[p[0], p[1] + h * 0.47, p[2]], [h * 0.84, h * 0.94, h * 0.32]]; }
+  if (kit === 'Pouch') { const h = P.h ?? 0.05; return [[p[0], p[1] + h / 2, p[2]], [h * 0.8, h, h * 0.56]]; }
   if (kit === 'Teacup') { const r = P.r ?? 0.035, h = (P.h ?? 0.055) * 1.08; return [[p[0], p[1] + h / 2, p[2]], [r * 3.2, h, r * 3.2]]; }
   if (kit === 'Sign') return [p, [P.s[0], P.s[1], 0.03]];
   if (kit === 'Shelves') return [[p[0], p[1] + P.s[1] / 2, p[2]], P.s];
