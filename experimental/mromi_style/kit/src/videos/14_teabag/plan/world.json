@@ -1004,10 +1004,10 @@
       6.85
      ],
      "props": {
-      "h": 0.12
+      "h": 0.18
      },
      "on": "counter",
-     "why": "the silk sample bag on the counter, twice its real size so it reads as a bag at two-shot and MCU size (the voice says bags and wrapper)"
+     "why": "the silk sample bag on the counter, three times its real size so it reads as a bag at two-shot and MCU size (the voice says bags and wrapper)"
     }
    ]
   }

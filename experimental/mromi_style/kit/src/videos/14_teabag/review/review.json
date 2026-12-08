@@ -1,5 +1,5 @@
 {
- "plan": "ed0c6f6c04004d9a",
+ "plan": "13a361e87068f53c",
  "questions": [
   "every noun the voice says in this shot is on screen and recognisable as that thing",
   "the place matches the words (a shop is a shop, a ship is a ship) and the time of day matches",
@@ -12,7 +12,7 @@
  "shots": {
   "s1": {
    "verdict": "PASS",
-   "notes": "place, nouns and time of day match the words; text inside frame"
+   "notes": "body: standing, tea bag held in both hands at chest, feet on sand, ship behind him"
   },
   "s2": {
    "verdict": "PASS",
@@ -20,7 +20,7 @@
   },
   "s3": {
    "verdict": "PASS",
-   "notes": "body: walking, crate held level on both hands at chest, legs mid stride"
+   "notes": "body: walking, crate level on both hands at chest, legs mid stride; set-down bag on the sand behind"
   },
   "s4": {
    "verdict": "PASS",
@@ -28,35 +28,35 @@
   },
   "s5": {
    "verdict": "PASS",
-   "notes": "body: crate stack insert, rests on sand, nothing floating"
+   "notes": "body: crate with sample bag on top, nothing floating"
   },
   "s6": {
    "verdict": "PASS",
-   "notes": "place, nouns and time of day match the words; text inside frame"
+   "notes": "noun visible and recognisable; place and time match the words; text inside frame"
   },
   "s7": {
    "verdict": "PASS",
-   "notes": "place, nouns and time of day match the words; text inside frame"
+   "notes": "noun visible and recognisable; place and time match the words; text inside frame"
   },
   "s8": {
    "verdict": "PASS",
-   "notes": "place, nouns and time of day match the words; text inside frame"
+   "notes": "noun visible and recognisable; place and time match the words; text inside frame"
   },
   "s9": {
    "verdict": "PASS",
-   "notes": "place, nouns and time of day match the words; text inside frame"
+   "notes": "noun visible and recognisable; place and time match the words; text inside frame"
   },
   "s10": {
    "verdict": "PASS",
-   "notes": "body: woman side-on, hips on chair seat, thighs forward over seat, feet on floor; goldman standing behind counter"
+   "notes": "body: woman side-on, hips on chair seat, thighs forward, feet on floor; goldman standing behind counter"
   },
   "s11": {
    "verdict": "PASS",
-   "notes": "body: cup insert on saucer on table, bag in cup"
+   "notes": "body: cup insert on saucer, bag in cup"
   },
   "s12": {
    "verdict": "PASS",
-   "notes": "body: cup insert, tag over rim, table under it"
+   "notes": "body: cup insert on table"
   },
   "s13": {
    "verdict": "PASS",
@@ -64,11 +64,11 @@
   },
   "s14": {
    "verdict": "PASS",
-   "notes": "body: woman side-on seated, hips on seat, thighs forward; goldman behind counter"
+   "notes": "body: goldman standing behind counter, bag on the counter at left, hands on counter"
   },
   "s15": {
    "verdict": "PASS",
-   "notes": "body: same seated pose, hands at lap; goldman behind counter"
+   "notes": "body: woman seated side-on on chair, goldman behind counter"
   },
   "s16": {
    "verdict": "PASS",
@@ -76,10 +76,11 @@
   },
   "s17": {
    "verdict": "PASS",
-   "notes": "body: goldman MCU standing, wink"
+   "notes": "body: goldman MCU standing, wink, bag on counter at left"
   }
  },
  "body": [
+  "s1",
   "s10",
   "s11",
   "s12",
@@ -93,5 +94,5 @@
   "s4",
   "s5"
  ],
- "direction": "read: one move per shot (s10 one pull while she sits, s13 snap zoom in, s7 slide to 12.1 s); gaze beats on heavy and bags; hands on crate and cup as said"
+ "direction": "read: nouns in frame as said (tea bag s1, ship s1/s4, tins s5, samples s6, bags s7/s14, wrapper s17); one move per shot; sky stable; bag and crate lit"
 }

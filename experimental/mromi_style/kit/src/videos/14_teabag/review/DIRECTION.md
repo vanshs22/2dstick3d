@@ -108,8 +108,9 @@ Characters:
 Words: "ran into his shop."
 
 Camera:
-- 14.03-14.97 s  TRACK/ARC  dist 1.87->1.68  lens 56.0->56.0 deg  height 0.56->0.58
-- 14.97-15.57 s  PUSH IN    dist 1.68->1.61  lens 56.0->56.0 deg  height 0.58->0.58
+- 14.03-14.30 s  PUSH IN    dist 9.42->8.75  lens 56.0->56.0 deg  height 0.36->0.40
+- 14.30-14.70 s  TRACK/ARC  dist 8.75->7.94  lens 56.0->56.0 deg  height 0.40->0.45
+- 14.70-15.57 s  PUSH IN    dist 7.94->7.33  lens 56.0->56.0 deg  height 0.45->0.49
 
 Characters:
 - 14.03 s  woman: run (side, facing right); face tired; looks at off; standing; hands free
@@ -190,7 +191,7 @@ Characters:
 Words: "asking for the bags."
 
 Camera:
-- 22.47-24.07 s  PUSH IN    dist 3.86->3.31  lens 40.0->40.0 deg  height 1.10->1.07
+- 22.47-24.07 s  PUSH IN    dist 4.03->3.44  lens 40.0->40.0 deg  height 1.11->1.08
 
 Characters:
 - 22.47 s  goldman: proud; face proud; looks at CAMERA; standing; hands free
@@ -204,9 +205,9 @@ Characters:
 Words: "Today, almost all tea is"
 
 Camera:
-- 24.07-24.13 s  PUSH IN    dist 6.03->5.97  lens 56.0->56.0 deg  height 0.36->0.41
-- 24.13-24.73 s  CRANE UP   dist 5.97->5.58  lens 56.0->56.0 deg  height 0.41->1.52
-- 24.73-25.60 s  PUSH IN    dist 5.58->5.27  lens 56.0->56.0 deg  height 1.52->1.51
+- 24.07-24.13 s  PUSH IN    dist 5.80->5.74  lens 56.0->56.0 deg  height 0.36->0.41
+- 24.13-24.73 s  CRANE UP   dist 5.74->5.39  lens 56.0->56.0 deg  height 0.41->1.53
+- 24.73-25.60 s  PUSH IN    dist 5.39->5.07  lens 56.0->56.0 deg  height 1.53->1.51
 
 Characters:
 - 24.07 s  goldman: present; face proud; looks at CAMERA; standing; hands free
@@ -236,7 +237,7 @@ Characters:
 Words: "His best seller was the wrapper."
 
 Camera:
-- 27.13-30.00 s  PUSH IN    dist 3.88->2.57  lens 40.0->40.0 deg  height 1.09->0.96
+- 27.13-30.00 s  PUSH IN    dist 4.06->2.69  lens 40.0->40.0 deg  height 1.10->0.94
 
 Characters:
 - 27.13 s  goldman: point; face smug; looks at CAMERA; standing; hands free
