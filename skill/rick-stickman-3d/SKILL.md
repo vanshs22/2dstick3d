@@ -21,6 +21,23 @@ description: Make a 55-66 s vertical story short in the Rick's Clips style - 2D 
 
 The other references cover measurement data, sources and the old kit notes.
 
+## THE EYES STEP (kit videos; read before every render)
+Gates and lint check numbers. The first tea-bag animatic passed all of them and still showed: a shop the voice named but nobody built,
+a white cube for the silk bag, a glowing cylinder for the cup, a crate at the knees beside dangling arms, a clipped "1908" card, black
+boxes for buildings and a sunset behind a "night" street. So:
+1. Build every place the words name, and every object a noun points at as a real thing (lint `setting`, `bare_prop`). Every object above
+   the floor says what it rests on (`on`; gate SUPPORT). Carried things ride on the hands (gate CARRY). Card text fits the card (gate CARD).
+2. Before ANY animatic or final: `tools/review.sh <video>` renders one still per shot plus one per story noun and a labelled sheet
+   (`src/videos/<v>/review/sheet.jpg`). Look at every still and fill `review/review.json`: PASS a shot only when every question is yes
+   (nouns visible and recognisable; place and time of day match the words; hands on held things, nothing floating; seated reads as
+   seated; all text inside the frame; faces readable, nobody cut or hidden). `render.sh` refuses to run until the review is PASS for the
+   current plan (a plan change makes it stale).
+3. Send the user the review sheet before rendering the animatic.
+4. When your eyes see a fault that a gate passed, fix the gate first, with a fixture or check that fails on the faulty plan, then fix the plan.
+Engine traps found this way (fixed, keep them fixed): Building facades must be loaded (`worldModels` lists their kits; a missing model
+now throws instead of drawing nothing); the night HDRI's town glow reads as a sunset, so night scenes use a plain dark sky; the place
+switches on the camera's cut FRAME, not the exact second; a character appears only in the place of their latest blocking key.
+
 ## PRODUCTION SYSTEM v3 (read before anything else; supersedes the older stage order where they differ)
 The system is a small animation studio, not an image generator. Order: script -> story structure (a physical event that PROVES each beat) ->
 visual direction -> **shots.json** (15 fields per shot; `node stickworld/web/shotlint.js films/<f>/shots.json` must print `shot lint OK`) ->

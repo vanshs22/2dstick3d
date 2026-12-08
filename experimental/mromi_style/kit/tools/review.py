@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+"""The eyes step (hard): every shot is looked at before any animatic or final render.
+
+  tools/review.py frames <video>              print 'frame label' lines: each shot's middle frame + the frame of each story noun
+  tools/review.py sheet <video> <stills_dir>  contact sheet (review/sheet.jpg) with each still's shot row under it, and a fresh
+                                              review.json template (every shot TODO) for the current plan
+  tools/review.py ok <video>                  exit 0 only when review.json matches the current plan (hash of plan/*.json and
+                                              audio/words.json) and every shot is PASS. render.sh calls this.
+
+Every gate passed on the first tea-bag animatic while it showed a shop that was not there, a floating white cube, a clipped card and
+dangling arms. The gates check numbers; this step makes someone LOOK, shot by shot, and answer the same questions every time.
+"""
+import hashlib, json, os, sys, subprocess
+QUESTIONS = [
+    "every noun the voice says in this shot is on screen and recognisable as that thing",
+    "the place matches the words (a shop is a shop, a ship is a ship) and the time of day matches",
+    "hands touch what they hold or carry; nothing floats or sinks",
+    "seated people read as seated (seat visible or clearly implied)",
+    "all text (cards, signs, captions) is inside the frame and readable",
+    "the subject is clear: faces readable, nobody cut by the frame edge or hidden behind another",
+]
+root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+def vdir(v): return os.path.join(root, 'src', 'videos', v)
+def plan_hash(v):
+    h = hashlib.sha256()
+    for f in sorted(os.listdir(os.path.join(vdir(v), 'plan'))):
+        if f.endswith('.json'): h.update(f.encode()); h.update(open(os.path.join(vdir(v), 'plan', f), 'rb').read())
+    w = os.path.join(vdir(v), 'audio', 'words.json')
+    if os.path.exists(w): h.update(open(w, 'rb').read())
+    return h.hexdigest()[:16]
+def rows(v):
+    """[(shot, frame, label)] from the generated timeline (cut times) and the plan."""
+    js = ("import {SHOT_REAL, WORDS_REAL, END_REAL} from '@story/timeline';\n"
+          "console.log(JSON.stringify({cuts: SHOT_REAL, words: WORDS_REAL, end: END_REAL}));\n")
+    tmp = os.path.join(root, 'src', '_review.ts'); open(tmp, 'w').write(js)
+    try: out = subprocess.run(['npx', 'tsx', '--tsconfig', f'src/videos/{v}/tsconfig.json', 'src/_review.ts'], cwd=root, capture_output=True, text=True, check=True).stdout
+    finally: os.remove(tmp)
+    T = json.loads(out.strip().splitlines()[-1]); shots = json.load(open(os.path.join(vdir(v), 'plan', 'shots.json')))
+    story = json.load(open(os.path.join(vdir(v), 'plan', 'story.json')))
+    cuts = sorted(T['cuts'].items(), key=lambda x: x[1]); R = []
+    norm = lambda s: ''.join(c for c in s.lower() if c.isalnum() or c == "'")
+    for i, (n, a) in enumerate(cuts):
+        b = cuts[i + 1][1] if i + 1 < len(cuts) else T['end']
+        said = ' '.join(w[0] for w in T['words'] if a - 0.01 <= w[1] < b - 0.01)
+        sh = next(s for s in shots if s['name'] == n)
+        R.append((n, round((a + b) / 2 * 30), f"{n} {a:.1f}-{b:.1f}s {sh['intent']} {sh['sub']} {sh.get('from', '')}{'>' + sh['to'] if sh.get('to') else ''} | {said}"))
+        for nn in story.get('nouns', []):
+            w, k = (nn['word'].split('#') + ['1'])[:2]; hits = [x for x in T['words'] if norm(x[0]) == norm(w)]
+            if len(hits) >= int(k) and a - 0.01 <= hits[int(k) - 1][1] < b - 0.01:
+                R.append((n, round(hits[int(k) - 1][1] * 30) + 3, f"{n} noun '{nn['word']}' -> {nn['object']}"))
+    return R
+cmd, v = sys.argv[1], sys.argv[2]
+if cmd == 'frames':
+    for n, f, lab in rows(v): print(f, lab)
+elif cmd == 'sheet':
+    from PIL import Image, ImageDraw, ImageFont
+    d = sys.argv[3]; R = rows(v); W, H = 270, 480; cols = 6; rws = (len(R) + cols - 1) // cols
+    sheet = Image.new('RGB', (cols * W, rws * (H + 64)), '#111'); g = ImageDraw.Draw(sheet)
+    try: font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 12)
+    except Exception: font = ImageFont.load_default()
+    for i, (n, f, lab) in enumerate(R):
+        x, y = (i % cols) * W, (i // cols) * (H + 64); p = os.path.join(d, f'f{f}.png')
+        if os.path.exists(p): sheet.paste(Image.open(p).convert('RGB').resize((W, H)), (x, y))
+        else: g.text((x + 8, y + 8), 'MISSING STILL', fill='#f44', font=font)
+        words, line, L = lab.split(), '', []
+        for w in words:
+            if len(line) + len(w) > 40: L.append(line); line = ''
+            line += w + ' '
+        L.append(line)
+        for j, t in enumerate(L[:4]): g.text((x + 4, y + H + 2 + j * 15), t, fill='#eee', font=font)
+    os.makedirs(os.path.join(vdir(v), 'review'), exist_ok=True); sheet.save(os.path.join(vdir(v), 'review', 'sheet.jpg'), quality=88)
+    rv = {"plan": plan_hash(v), "questions": QUESTIONS, "how": "look at review/sheet.jpg (and the full-size stills); for each shot answer every question; PASS only when all are yes, else FAIL with what is wrong, fix the plan and run review again",
+          "shots": {n: {"verdict": "TODO", "notes": ""} for n, _, _ in R}}
+    json.dump(rv, open(os.path.join(vdir(v), 'review', 'review.json'), 'w'), indent=1)
+    print(f"review: {len(R)} stills -> src/videos/{v}/review/sheet.jpg; fill src/videos/{v}/review/review.json")
+elif cmd == 'ok':
+    p = os.path.join(vdir(v), 'review', 'review.json')
+    if not os.path.exists(p): print('REVIEW: none (run tools/review.sh first)'); sys.exit(1)
+    rv = json.load(open(p))
+    if rv.get('plan') != plan_hash(v): print('REVIEW: stale (the plan or the words changed since the review): run tools/review.sh again'); sys.exit(1)
+    bad = [f"{n}: {s['verdict']} {s.get('notes', '')}" for n, s in rv['shots'].items() if s.get('verdict') != 'PASS']
+    if bad: print('REVIEW: not passed\n  ' + '\n  '.join(bad)); sys.exit(1)
+    print(f"REVIEW: PASS ({len(rv['shots'])} shots)")

@@ -1,671 +1,877 @@
 {
-"places": {
-"harbour": {
-"origin": [
-0,
-0
-],
-"kind": "harbour beach",
-"landmark": "ship_pinnace_2",
-"objects": [
-{
-"id": "beach",
-"kind": "ground",
-"pbr": "beach",
-"rep": 2,
-"s": [
-300,
-28
-],
-"p": [
-0,
-0,
-14
-]
-},
-{
-"id": "wet_sand",
-"kind": "ground",
-"pbr": "beach",
-"rep": 2,
-"s": [
-300,
-2.4
-],
-"p": [
-0,
-0.002,
-1.2
-],
-"tint": "#8c7e68"
-},
-{
-"id": "sea",
-"kind": "kit",
-"kit": "SeaReal",
-"p": [
-0,
-0,
-0
-],
-"props": {
-"z0": 0.05
-}
-},
-{
-"id": "modular_wooden_pier_1",
-"kind": "model",
-"model": "modular_wooden_pier",
-"p": [
--4.5,
--1.25,
--6
-],
-"ry": 0
-},
-{
-"id": "ship_pinnace_2",
-"kind": "model",
-"model": "ship_pinnace",
-"p": [
-12,
--1,
--42
-],
-"ry": 1.309
-},
-{
-"id": "coastal_cliff_01_3",
-"kind": "model",
-"model": "coastal_cliff_01",
-"p": [
--45,
--1,
--30
-],
-"ry": 0.6
-},
-{
-"id": "coast_land_rocks_02_4",
-"kind": "model",
-"model": "coast_land_rocks_02",
-"p": [
-9,
--0.2,
-1.2
-],
-"ry": 0.4
-},
-{
-"id": "coast_land_rocks_02_5",
-"kind": "model",
-"model": "coast_land_rocks_02",
-"p": [
--12,
--0.2,
-0.8
-],
-"ry": 2.6
-},
-{
-"id": "wooden_barrels_01_6",
-"kind": "model",
-"model": "wooden_barrels_01",
-"p": [
--2.4,
-0,
-7.2
-],
-"ry": 0.3
-},
-{
-"id": "wooden_crate_01_7",
-"kind": "model",
-"model": "wooden_crate_01",
-"p": [
-4.4,
-0,
-7.6
-],
-"ry": 0.2
-},
-{
-"id": "cannon_01_8",
-"kind": "model",
-"model": "cannon_01",
-"p": [
-6.4,
-0,
-6
-],
-"ry": -0.6
-},
-{
-"id": "wooden_lantern_01_9",
-"kind": "model",
-"model": "wooden_lantern_01",
-"p": [
-4.4,
-0.21,
-7.6
-],
-"ry": 0
-},
-{
-"id": "crate_carried",
-"kind": "model",
-"model": "wooden_crate_01",
-"p": [
-0.3,
-0,
-9.0
-],
-"ry": 0.1,
-"why": "the tea crate Sullivan carries off the ship"
-},
-{
-"id": "crate_stack",
-"kind": "model",
-"model": "wooden_crate_01",
-"p": [
-2.6,
-0,
-8.5
-],
-"ry": -0.2,
-"why": "where he puts the crate down and sews the samples"
-},
-{
-"id": "silk_bag_h",
-"kind": "kit",
-"kit": "Bx",
-"p": [
-2.6,
-0.235,
-8.5
-],
-"props": {
-"s": [
-0.06,
-0.05,
-0.045
-],
-"c": "#f2ece0"
-},
-"why": "a silk sample bag on the crate (macro on 'silk')"
-}
-]
-},
-"street": {
-"origin": [
-0,
-0
-],
-"kind": "city street",
-"landmark": "modular_urban_apartments_facade",
-"objects": [
-{
-"id": "road",
-"kind": "ground",
-"pbr": "road",
-"rep": 3,
-"s": [
-2000,
-2000
-],
-"p": [
-0,
--0.09,
-0
-]
-},
-{
-"id": "pavement",
-"kind": "ground",
-"pbr": "curb",
-"rep": 1.5,
-"s": [
-80,
-8
-],
-"p": [
-0,
-0,
-6.5
-]
-},
-{
-"id": "kerb",
-"kind": "kit",
-"kit": "Bx",
-"p": [
-0,
--0.045,
-10.5
-],
-"props": {
-"s": [
-80,
-0.09,
-0.16
-],
-"c": "#b8b2a8"
-}
-},
-{
-"id": "lane_0",
-"kind": "kit",
-"kit": "Pl",
-"p": [
--24,
--0.085,
-16
-],
-"props": {
-"rx": -1.5707963267948966,
-"s": [
-3,
-0.09
-],
-"c": "#e8e4d8"
-}
-},
-{
-"id": "lane_1",
-"kind": "kit",
-"kit": "Pl",
-"p": [
--17,
--0.085,
-16
-],
-"props": {
-"rx": -1.5707963267948966,
-"s": [
-3,
-0.09
-],
-"c": "#e8e4d8"
-}
-},
-{
-"id": "lane_2",
-"kind": "kit",
-"kit": "Pl",
-"p": [
--10,
--0.085,
-16
-],
-"props": {
-"rx": -1.5707963267948966,
-"s": [
-3,
-0.09
-],
-"c": "#e8e4d8"
-}
-},
-{
-"id": "lane_3",
-"kind": "kit",
-"kit": "Pl",
-"p": [
--3,
--0.085,
-16
-],
-"props": {
-"rx": -1.5707963267948966,
-"s": [
-3,
-0.09
-],
-"c": "#e8e4d8"
-}
-},
-{
-"id": "lane_4",
-"kind": "kit",
-"kit": "Pl",
-"p": [
-4,
--0.085,
-16
-],
-"props": {
-"rx": -1.5707963267948966,
-"s": [
-3,
-0.09
-],
-"c": "#e8e4d8"
-}
-},
-{
-"id": "lane_5",
-"kind": "kit",
-"kit": "Pl",
-"p": [
-11,
--0.085,
-16
-],
-"props": {
-"rx": -1.5707963267948966,
-"s": [
-3,
-0.09
-],
-"c": "#e8e4d8"
-}
-},
-{
-"id": "lane_6",
-"kind": "kit",
-"kit": "Pl",
-"p": [
-18,
--0.085,
-16
-],
-"props": {
-"rx": -1.5707963267948966,
-"s": [
-3,
-0.09
-],
-"c": "#e8e4d8"
-}
-},
-{
-"id": "lane_7",
-"kind": "kit",
-"kit": "Pl",
-"p": [
-25,
--0.085,
-16
-],
-"props": {
-"rx": -1.5707963267948966,
-"s": [
-3,
-0.09
-],
-"c": "#e8e4d8"
-}
-},
-{
-"id": "modular_urban_apartments_facade",
-"kind": "kit",
-"kit": "Building",
-"p": [
-0,
-0,
-2.5
-],
-"props": {
-"kit": "modular_urban_apartments_facade",
-"floors": 4,
-"ground": [
-"door_centered_large",
-"window_centered_large",
-"window_centered_double",
-"door_centered_small",
-"window_centered_large"
-],
-"upper": [
-"window_centered_large",
-"window_centered_double",
-"window_centered_small"
-]
-}
-},
-{
-"id": "factory_east",
-"kind": "kit",
-"kit": "Building",
-"p": [
-8.1,
-0,
-2.5
-],
-"props": {
-"kit": "modular_factory_facade",
-"floors": 3,
-"ground": [
-"door_garage_door",
-"door_recessed_large",
-"window_centered_medium"
-],
-"upper": [
-"window_tall_large",
-"window_tall_small"
-]
-}
-},
-{
-"id": "apartments_west",
-"kind": "kit",
-"kit": "Building",
-"p": [
--8.1,
-0,
-2.5
-],
-"props": {
-"kit": "modular_urban_apartments_facade",
-"floors": 5,
-"ground": [
-"window_centered_large",
-"door_centered_large",
-"window_centered_large",
-"window_centered_double"
-],
-"upper": [
-"window_centered_small",
-"window_centered_large"
-]
-}
-},
-{
-"id": "factory_far_west",
-"kind": "kit",
-"kit": "Building",
-"p": [
--15.3,
-0,
-2.5
-],
-"props": {
-"kit": "modular_factory_facade",
-"floors": 4,
-"ground": [
-"window_centered_double",
-"door_garage_door",
-"window_centered_large"
-],
-"upper": [
-"window_centered_large",
-"window_centered_medium"
-]
-}
-},
-{
-"id": "apartments_east",
-"kind": "kit",
-"kit": "Building",
-"p": [
-15.3,
-0,
-2.5
-],
-"props": {
-"kit": "modular_urban_apartments_facade",
-"floors": 4,
-"ground": [
-"door_centered_small",
-"window_centered_large",
-"window_centered_large",
-"door_centered_large"
-],
-"upper": [
-"window_centered_double",
-"window_centered_large"
-]
-}
-},
-{
-"id": "street_lamp_01_1",
-"kind": "model",
-"model": "street_lamp_01",
-"p": [
--2.2,
-0,
-10
-],
-"ry": 0
-},
-{
-"id": "street_lamp_01_2",
-"kind": "model",
-"model": "street_lamp_01",
-"p": [
-7.2,
-0,
-10
-],
-"ry": 0
-},
-{
-"id": "fire_hydrant_3",
-"kind": "model",
-"model": "fire_hydrant",
-"p": [
-4.6,
-0,
-9.9
-],
-"ry": 0
-},
-{
-"id": "metal_trash_can_4",
-"kind": "model",
-"model": "metal_trash_can",
-"p": [
--3.8,
-0,
-9.6
-],
-"ry": 0
-},
-{
-"id": "utility_box_02_5",
-"kind": "model",
-"model": "utility_box_02",
-"p": [
-8.6,
-0,
-3.4
-],
-"ry": 0
-},
-{
-"id": "modular_street_seating_6",
-"kind": "model",
-"model": "modular_street_seating",
-"p": [
-3.6,
-0,
-3.6
-],
-"ry": 0
-},
-{
-"id": "covered_car_7",
-"kind": "model",
-"model": "covered_car",
-"p": [
--5.6,
--0.09,
-13.2
-],
-"ry": 1.571
-},
-{
-"id": "water_manhole_cover_8",
-"kind": "model",
-"model": "water_manhole_cover",
-"p": [
-2,
--0.085,
-14
-],
-"ry": 0
-},
-{
-"id": "table",
-"kind": "model",
-"model": "WoodenTable_01",
-"p": [
-1.95,
-0,
-8.1
-],
-"h": 0.75,
-"why": "mesh is 0.55 m; a real table top is 0.75 m"
-},
-{
-"id": "chair",
-"kind": "model",
-"model": "WoodenChair_01",
-"p": [
-1.15,
-0,
-8.3
-],
-"ry": 0,
-"h": 0.9,
-"seat": 0.45,
-"why": "mesh is 2.27 m (wrong unit); a real chair is 0.9 m with a 0.45 m seat"
-},
-{
-"id": "cup",
-"kind": "kit",
-"kit": "Cyl",
-"p": [
-1.75,
-0.45,
-8.25
-],
-"props": {
-"r": 0.035,
-"h": 0.06,
-"c": "#efe6d6"
-},
-"why": "the hot water the bag goes into (macro)"
-},
-{
-"id": "silk_bag",
-"kind": "kit",
-"kit": "Bx",
-"p": [
-1.75,
-0.5,
-8.25
-],
-"props": {
-"s": [
-0.045,
-0.035,
-0.035
-],
-"c": "#f2ece0"
-},
-"why": "the silk bag in the cup (macro on 'silk' and 'sold')"
-}
-]
-}
-}
+ "places": {
+  "harbour": {
+   "origin": [
+    0,
+    0
+   ],
+   "kind": "harbour beach",
+   "landmark": "ship_pinnace_2",
+   "objects": [
+    {
+     "id": "beach",
+     "kind": "ground",
+     "pbr": "beach",
+     "rep": 2,
+     "s": [
+      300,
+      28
+     ],
+     "p": [
+      0,
+      0,
+      14
+     ]
+    },
+    {
+     "id": "wet_sand",
+     "kind": "ground",
+     "pbr": "beach",
+     "rep": 2,
+     "s": [
+      300,
+      2.4
+     ],
+     "p": [
+      0,
+      0.002,
+      1.2
+     ],
+     "tint": "#8c7e68"
+    },
+    {
+     "id": "sea",
+     "kind": "kit",
+     "kit": "SeaReal",
+     "p": [
+      0,
+      0,
+      0
+     ],
+     "props": {
+      "z0": 0.05
+     }
+    },
+    {
+     "id": "modular_wooden_pier_1",
+     "kind": "model",
+     "model": "modular_wooden_pier",
+     "p": [
+      -4.5,
+      -1.25,
+      -6
+     ],
+     "ry": 0
+    },
+    {
+     "id": "ship_pinnace_2",
+     "kind": "model",
+     "model": "ship_pinnace",
+     "p": [
+      12,
+      -1,
+      -42
+     ],
+     "ry": 1.309
+    },
+    {
+     "id": "coastal_cliff_01_3",
+     "kind": "model",
+     "model": "coastal_cliff_01",
+     "p": [
+      -45,
+      -1,
+      -30
+     ],
+     "ry": 0.6
+    },
+    {
+     "id": "coast_land_rocks_02_4",
+     "kind": "model",
+     "model": "coast_land_rocks_02",
+     "p": [
+      9,
+      -0.2,
+      1.2
+     ],
+     "ry": 0.4
+    },
+    {
+     "id": "coast_land_rocks_02_5",
+     "kind": "model",
+     "model": "coast_land_rocks_02",
+     "p": [
+      -12,
+      -0.2,
+      0.8
+     ],
+     "ry": 2.6
+    },
+    {
+     "id": "wooden_barrels_01_6",
+     "kind": "model",
+     "model": "wooden_barrels_01",
+     "p": [
+      -2.4,
+      0,
+      7.2
+     ],
+     "ry": 0.3
+    },
+    {
+     "id": "wooden_crate_01_7",
+     "kind": "model",
+     "model": "wooden_crate_01",
+     "p": [
+      4.4,
+      0,
+      7.6
+     ],
+     "ry": 0.2
+    },
+    {
+     "id": "cannon_01_8",
+     "kind": "model",
+     "model": "cannon_01",
+     "p": [
+      6.4,
+      0,
+      6
+     ],
+     "ry": -0.6
+    },
+    {
+     "id": "wooden_lantern_01_9",
+     "kind": "model",
+     "model": "wooden_lantern_01",
+     "p": [
+      4.4,
+      0.21,
+      7.6
+     ],
+     "ry": 0,
+     "on": "wooden_crate_01_7"
+    },
+    {
+     "id": "crate_carried",
+     "kind": "model",
+     "model": "wooden_crate_01",
+     "p": [
+      0.3,
+      0,
+      9.0
+     ],
+     "ry": 0.1,
+     "why": "the tea crate Sullivan carries off the ship"
+    },
+    {
+     "id": "crate_stack",
+     "kind": "model",
+     "model": "wooden_crate_01",
+     "p": [
+      2.6,
+      0,
+      8.5
+     ],
+     "ry": -0.2,
+     "why": "where he puts the crate down and sews the samples"
+    },
+    {
+     "id": "silk_bag_h",
+     "kind": "kit",
+     "kit": "Pouch",
+     "p": [
+      2.6,
+      0.21,
+      8.5
+     ],
+     "props": {
+      "h": 0.06
+     },
+     "on": "crate_stack",
+     "why": "the silk sample bag he sews, on the crate (macro on 'silk')"
+    }
+   ]
+  },
+  "street": {
+   "origin": [
+    0,
+    0
+   ],
+   "kind": "city street",
+   "landmark": "modular_urban_apartments_facade",
+   "objects": [
+    {
+     "id": "road",
+     "kind": "ground",
+     "pbr": "road",
+     "rep": 3,
+     "s": [
+      2000,
+      2000
+     ],
+     "p": [
+      0,
+      -0.09,
+      0
+     ]
+    },
+    {
+     "id": "pavement",
+     "kind": "ground",
+     "pbr": "curb",
+     "rep": 1.5,
+     "s": [
+      80,
+      8
+     ],
+     "p": [
+      0,
+      0,
+      6.5
+     ]
+    },
+    {
+     "id": "kerb",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      0,
+      -0.045,
+      10.5
+     ],
+     "props": {
+      "s": [
+       80,
+       0.09,
+       0.16
+      ],
+      "c": "#b8b2a8"
+     }
+    },
+    {
+     "id": "lane_0",
+     "kind": "kit",
+     "kit": "Pl",
+     "p": [
+      -24,
+      -0.085,
+      16
+     ],
+     "props": {
+      "rx": -1.5707963267948966,
+      "s": [
+       3,
+       0.09
+      ],
+      "c": "#e8e4d8"
+     }
+    },
+    {
+     "id": "lane_1",
+     "kind": "kit",
+     "kit": "Pl",
+     "p": [
+      -17,
+      -0.085,
+      16
+     ],
+     "props": {
+      "rx": -1.5707963267948966,
+      "s": [
+       3,
+       0.09
+      ],
+      "c": "#e8e4d8"
+     }
+    },
+    {
+     "id": "lane_2",
+     "kind": "kit",
+     "kit": "Pl",
+     "p": [
+      -10,
+      -0.085,
+      16
+     ],
+     "props": {
+      "rx": -1.5707963267948966,
+      "s": [
+       3,
+       0.09
+      ],
+      "c": "#e8e4d8"
+     }
+    },
+    {
+     "id": "lane_3",
+     "kind": "kit",
+     "kit": "Pl",
+     "p": [
+      -3,
+      -0.085,
+      16
+     ],
+     "props": {
+      "rx": -1.5707963267948966,
+      "s": [
+       3,
+       0.09
+      ],
+      "c": "#e8e4d8"
+     }
+    },
+    {
+     "id": "lane_4",
+     "kind": "kit",
+     "kit": "Pl",
+     "p": [
+      4,
+      -0.085,
+      16
+     ],
+     "props": {
+      "rx": -1.5707963267948966,
+      "s": [
+       3,
+       0.09
+      ],
+      "c": "#e8e4d8"
+     }
+    },
+    {
+     "id": "lane_5",
+     "kind": "kit",
+     "kit": "Pl",
+     "p": [
+      11,
+      -0.085,
+      16
+     ],
+     "props": {
+      "rx": -1.5707963267948966,
+      "s": [
+       3,
+       0.09
+      ],
+      "c": "#e8e4d8"
+     }
+    },
+    {
+     "id": "lane_6",
+     "kind": "kit",
+     "kit": "Pl",
+     "p": [
+      18,
+      -0.085,
+      16
+     ],
+     "props": {
+      "rx": -1.5707963267948966,
+      "s": [
+       3,
+       0.09
+      ],
+      "c": "#e8e4d8"
+     }
+    },
+    {
+     "id": "lane_7",
+     "kind": "kit",
+     "kit": "Pl",
+     "p": [
+      25,
+      -0.085,
+      16
+     ],
+     "props": {
+      "rx": -1.5707963267948966,
+      "s": [
+       3,
+       0.09
+      ],
+      "c": "#e8e4d8"
+     }
+    },
+    {
+     "id": "modular_urban_apartments_facade",
+     "kind": "kit",
+     "kit": "Building",
+     "p": [
+      0,
+      0,
+      2.5
+     ],
+     "props": {
+      "kit": "modular_urban_apartments_facade",
+      "floors": 4,
+      "ground": [
+       "door_centered_large",
+       "window_centered_large",
+       "window_centered_double",
+       "door_centered_small",
+       "window_centered_large"
+      ],
+      "upper": [
+       "window_centered_large",
+       "window_centered_double",
+       "window_centered_small"
+      ],
+      "lit": 0.35
+     }
+    },
+    {
+     "id": "factory_east",
+     "kind": "kit",
+     "kit": "Building",
+     "p": [
+      8.1,
+      0,
+      2.5
+     ],
+     "props": {
+      "kit": "modular_factory_facade",
+      "floors": 3,
+      "ground": [
+       "door_garage_door",
+       "door_recessed_large",
+       "window_centered_medium"
+      ],
+      "upper": [
+       "window_tall_large",
+       "window_tall_small"
+      ],
+      "lit": 0.35
+     }
+    },
+    {
+     "id": "apartments_west",
+     "kind": "kit",
+     "kit": "Building",
+     "p": [
+      -8.1,
+      0,
+      2.5
+     ],
+     "props": {
+      "kit": "modular_urban_apartments_facade",
+      "floors": 5,
+      "ground": [
+       "window_centered_large",
+       "door_centered_large",
+       "window_centered_large",
+       "window_centered_double"
+      ],
+      "upper": [
+       "window_centered_small",
+       "window_centered_large"
+      ],
+      "lit": 0.35
+     }
+    },
+    {
+     "id": "factory_far_west",
+     "kind": "kit",
+     "kit": "Building",
+     "p": [
+      -15.3,
+      0,
+      2.5
+     ],
+     "props": {
+      "kit": "modular_factory_facade",
+      "floors": 4,
+      "ground": [
+       "window_centered_double",
+       "door_garage_door",
+       "window_centered_large"
+      ],
+      "upper": [
+       "window_centered_large",
+       "window_centered_medium"
+      ],
+      "lit": 0.35
+     }
+    },
+    {
+     "id": "apartments_east",
+     "kind": "kit",
+     "kit": "Building",
+     "p": [
+      15.3,
+      0,
+      2.5
+     ],
+     "props": {
+      "kit": "modular_urban_apartments_facade",
+      "floors": 4,
+      "ground": [
+       "door_centered_small",
+       "window_centered_large",
+       "window_centered_large",
+       "door_centered_large"
+      ],
+      "upper": [
+       "window_centered_double",
+       "window_centered_large"
+      ],
+      "lit": 0.35
+     }
+    },
+    {
+     "id": "street_lamp_01_1",
+     "kind": "model",
+     "model": "street_lamp_01",
+     "p": [
+      -2.2,
+      0,
+      10
+     ],
+     "ry": 0
+    },
+    {
+     "id": "street_lamp_01_2",
+     "kind": "model",
+     "model": "street_lamp_01",
+     "p": [
+      7.2,
+      0,
+      10
+     ],
+     "ry": 0
+    },
+    {
+     "id": "fire_hydrant_3",
+     "kind": "model",
+     "model": "fire_hydrant",
+     "p": [
+      4.6,
+      0,
+      9.9
+     ],
+     "ry": 0
+    },
+    {
+     "id": "metal_trash_can_4",
+     "kind": "model",
+     "model": "metal_trash_can",
+     "p": [
+      -3.8,
+      0,
+      9.6
+     ],
+     "ry": 0
+    },
+    {
+     "id": "utility_box_02_5",
+     "kind": "model",
+     "model": "utility_box_02",
+     "p": [
+      8.6,
+      0,
+      3.4
+     ],
+     "ry": 0
+    },
+    {
+     "id": "modular_street_seating_6",
+     "kind": "model",
+     "model": "modular_street_seating",
+     "p": [
+      5.4,
+      0,
+      3.6
+     ],
+     "ry": 0
+    },
+    {
+     "id": "covered_car_7",
+     "kind": "model",
+     "model": "covered_car",
+     "p": [
+      -5.6,
+      -0.09,
+      13.2
+     ],
+     "ry": 1.571
+    },
+    {
+     "id": "water_manhole_cover_8",
+     "kind": "model",
+     "model": "water_manhole_cover",
+     "p": [
+      2,
+      -0.085,
+      14
+     ],
+     "ry": 0
+    },
+    {
+     "id": "shopfront",
+     "kind": "kit",
+     "kit": "ShopFront",
+     "p": [
+      2.0,
+      0,
+      2.62
+     ],
+     "props": {
+      "s": [
+       2.4,
+       2.0
+      ],
+      "name": "SULLIVAN'S TEA",
+      "lit": true
+     },
+     "why": "Sullivan's tea shop: the customer runs in at night"
+    }
+   ]
+  },
+  "shop": {
+   "origin": [
+    30,
+    0
+   ],
+   "kind": "tea shop interior at night",
+   "landmark": "shelves_main",
+   "objects": [
+    {
+     "id": "floor",
+     "kind": "ground",
+     "pbr": "planks",
+     "rep": 2,
+     "s": [
+      6,
+      5
+     ],
+     "p": [
+      0,
+      0,
+      8
+     ]
+    },
+    {
+     "id": "back_wall",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      0,
+      1.1,
+      5.95
+     ],
+     "props": {
+      "s": [
+       5.2,
+       2.2,
+       0.1
+      ],
+      "c": "#8a6a4e",
+      "pbr": [
+       "plaster",
+       1.5
+      ]
+     }
+    },
+    {
+     "id": "wall_left",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      -2.55,
+      1.1,
+      8.4
+     ],
+     "props": {
+      "s": [
+       0.1,
+       2.2,
+       5
+      ],
+      "c": "#8a6a4e",
+      "pbr": [
+       "plaster",
+       1.5
+      ]
+     }
+    },
+    {
+     "id": "wall_right",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      2.55,
+      1.1,
+      8.4
+     ],
+     "props": {
+      "s": [
+       0.1,
+       2.2,
+       5
+      ],
+      "c": "#8a6a4e",
+      "pbr": [
+       "plaster",
+       1.5
+      ]
+     }
+    },
+    {
+     "id": "window",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      -2.49,
+      1.15,
+      8.0
+     ],
+     "props": {
+      "s": [
+       0.02,
+       0.75,
+       1.0
+      ],
+      "c": "#1c2b5a",
+      "e": 0.6
+     },
+     "on": "wall",
+     "why": "the night outside"
+    },
+    {
+     "id": "shelves_main",
+     "kind": "kit",
+     "kit": "Shelves",
+     "p": [
+      0.6,
+      0,
+      6.17
+     ],
+     "props": {
+      "s": [
+       2.0,
+       1.45,
+       0.32
+      ],
+      "n": 4
+     }
+    },
+    {
+     "id": "shelves_side",
+     "kind": "kit",
+     "kit": "Shelves",
+     "p": [
+      -1.5,
+      0,
+      6.17
+     ],
+     "props": {
+      "s": [
+       1.3,
+       1.45,
+       0.32
+      ],
+      "n": 4
+     }
+    },
+    {
+     "id": "shop_sign",
+     "kind": "kit",
+     "kit": "Sign",
+     "p": [
+      0.6,
+      1.8,
+      6.02
+     ],
+     "props": {
+      "s": [
+       1.7,
+       0.28
+      ],
+      "text": "SULLIVAN'S TEA",
+      "glow": 0.25
+     },
+     "on": "wall"
+    },
+    {
+     "id": "counter",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      0.6,
+      0.275,
+      6.85
+     ],
+     "props": {
+      "s": [
+       2.2,
+       0.55,
+       0.42
+      ],
+      "c": "#7a4a2c",
+      "pbr": [
+       "wood",
+       0.6
+      ]
+     },
+     "why": "the shop counter he stands behind"
+    },
+    {
+     "id": "lamp",
+     "kind": "model",
+     "model": "vintage_oil_lamp",
+     "p": [
+      1.5,
+      0.55,
+      6.85
+     ],
+     "h": 0.4,
+     "on": "counter",
+     "why": "mesh is 0.80 m; a counter oil lamp is 0.4 m"
+    },
+    {
+     "id": "table",
+     "kind": "model",
+     "model": "WoodenTable_01",
+     "p": [
+      -0.1,
+      0,
+      8.1
+     ],
+     "h": 0.75,
+     "why": "mesh is 0.55 m; a real table top is 0.75 m"
+    },
+    {
+     "id": "chair",
+     "kind": "model",
+     "model": "WoodenChair_01",
+     "p": [
+      -0.9,
+      0,
+      8.3
+     ],
+     "ry": 0.8,
+     "h": 0.9,
+     "seat": 0.45,
+     "why": "mesh is 2.27 m (wrong unit); a real chair is 0.9 m with a 0.45 m seat"
+    },
+    {
+     "id": "cup",
+     "kind": "kit",
+     "kit": "Teacup",
+     "p": [
+      -0.25,
+      0.45,
+      8.25
+     ],
+     "props": {
+      "r": 0.035,
+      "h": 0.055,
+      "bagAt": 17.4
+     },
+     "on": "table",
+     "why": "the cup of hot water; the silk bag goes in on 'bag' and stays (macro on 'water' and 'sold')"
+    }
+   ]
+  }
+ }
 }

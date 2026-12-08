@@ -46,9 +46,14 @@ An object has `id`, `kind` and `p: [x, y, z]` (kit units: the rig is about 1 m t
 
 - `model`: requires `model`, a Poly Haven name that must exist in `PH_H`. If `h` is omitted, the real size from `PH_H` is used. `PH_H` is measured from each model's own mesh (`tools/ph_dims.py` in the kit).
 - `model` must not carry `kit` or `props`, and `kit` must not carry `model`.
-- `kit`: requires `kit` (Building, SeaReal, Bx, Pl or Scatter) and `props`. `props` holds that component's own props, for example `{s, c, pbr}` for a Bx.
+- `kit`: requires `kit` and `props`. `props` holds that component's own props, for example `{s, c, pbr}` for a Bx. The kits:
+  - Set pieces: Building (`{kit, floors, ground, upper, lit}`; `lit` 0-1 = share of windows glowing at night), SeaReal, Bx (`p` = centre), Pl, Scatter, Cyl (`p` = bottom).
+  - Built story props (`set/props.tsx`, `p` = bottom centre unless noted): Pouch (`{h}`: a tied cloth tea bag with a tag), Teacup (`{r, h, bagAt}`: porcelain cup of tea on a saucer; from `bagAt` seconds a pouch sits in the tea), Sign (`{s: [w, h], text, glow}`, `p` = centre, hung on a wall), Shelves (`{s: [w, h, d], n}`: a shelf unit full of tins), ShopFront (`{s: [w, h], name, lit}`: display window, door, awning and name board, facing +z).
+  - A story noun's object must be a model or a built prop, never a bare Bx, Cyl or Pl (lint rule bare_prop): a white cube does not read as a silk bag.
 - `kit`: the object's `p` is passed as the component's `p` (SeaReal gets the frame `f` instead).
 - `ground`: requires `pbr` and `s: [w, d]`, exactly two numbers. `rep` sets the texture repeat and `tint` the colour. `pbr` is one of road, walk, brick, plaster, wood, sand, cab, forest, karoo, beach, planks, curb or meadow.
+
+`on` names the object this one rests on (a cup `on` the table, a bag `on` the crate; `"wall"` for a sign or window hung on a wall). Every object whose bottom is above the floor needs it: the SUPPORT gate checks that the bottom sits on that object's top (+-2 cm) and that its centre is inside that object's footprint.
 
 `seat` is the seat-top height in m; the target is 0.40 to 0.50 (lint rule 6). It is required on any object a `seat` contact uses. `h` is the full height, not the seat height.
 
@@ -92,6 +97,8 @@ An array with one entry per character per beat. Every field is required. A cue l
 - `gaze`: `[[wordRef, target]]`. The target is a character, an object id or `cam`.
 - `pose`: `[[wordRef, act]]`. These acts exist: idle, walk, talk, push, point, cross, flex, shrug, slump, bounce, cheer, tired, tiredWalk, wink, lookSide, think, present, proud, eureka, pull and wave. These acts are being added to the engine: run, kneel, crouch, carry, lean, sit_chair, sit_ground and step_up. The schema and the lint accept them.
 - `blocking`: `[[wordRef, target]]`. The target is an object id, a character id or `[x, z]`. Where the character stands, from that word on.
+  A key belongs to the place on screen at its word. A character is drawn only while the place on screen is the place of their latest key, so someone waiting in the shop is not drawn in the street outside: give them their first shop key at the first shop shot. A seat key puts the hips on the seat's front edge, turned with the chair (`ry`): turn a chair toward the camera when the SEAT gate says the seat hides the legs.
+  A carry (`both` contact) puts the object on the carrier's hands as drawn; the CARRY gate checks it from the shot camera.
 - `contacts`: `[{hand, object, from, to}]`. `hand` is left, right, both or seat. `seat` means the body sits on the object.
 
 ```json acting
@@ -148,6 +155,8 @@ The lint fails, and names the rule, on any of these:
 6. A seat contact on an object with no `seat`, or with a `seat` outside 0.40 to 0.50 m.
 7. Noun rule: a noun from story.json `nouns` with no shot framing it within 3 frames of the word's start. A shot frames an object when the object id is in its `sub` or is its `fg`. Split `sub` on `+`, and strip a leading `who:`, `arms:`, `prop:` or `hand:` from each part before matching (`pos:` never matches). A shot is on screen from its cut (its start in the timeline, which is the previous shot's end) to the next cut. The frame rate is 30 fps, so 3 frames is 0.1 s.
 8. A shot without `why`.
+9. setting: the voice says a place word (shop, kitchen, ship, street, office, ...) while the place on screen has no id, kind or object that names it. "ran into his shop" over a bare street failed the first tea-bag animatic. Build the place (or the shop front), or move the shot. Waive one word with story `waivers` `{kind: "LINT", rule: "setting", key: "<word>", why}` only for a word that is not a place shown.
+10. bare_prop: a story noun points at a bare Bx, Cyl or Pl. Waive with `{kind: "LINT", rule: "bare_prop", key: "<object id>", why}`.
 
 Dangling references also fail: a scene `place` missing from world, a shot `scene` missing from scenes, an acting `beat` missing from story `types`, or a word reference that is not in the script. A `kind: "lookbook"` story skips `kit_story_lint.mjs`.
 

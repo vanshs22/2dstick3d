@@ -3,6 +3,7 @@
 # Refuses when a hard gate fails. Muxes src/videos/<video>/audio/voice.wav when present (picture is timed to the natural-tempo voice).
 cd "$(dirname "$0")/.."; V=$1; OUT=$2; COMP=Video; [ "$3" = "--draft" ] && COMP=Preview
 tools/gate.sh $V || { echo "GATES FAIL - not rendering"; exit 1; }
+python3 tools/review.py ok $V || { echo "REVIEW not passed - look at every shot first (tools/review.sh $V), then render"; exit 1; }   # the eyes step: gates check numbers, not pictures
 CH=${CHROME:-/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell}
 # Speed: P separate render processes (concurrency 1 each) working through a queue of frame chunks, then a lossless concat. On 4 CPU cores with no GPU
 # this was 2.8x faster than one process at concurrency 3 (30 frames: 156 s vs 438 s): the tabs of one process share one software-GL

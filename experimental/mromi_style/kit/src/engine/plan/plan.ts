@@ -6,6 +6,7 @@ import {timeOf, cutsOf, type Shot} from '../camera/direct';
 export {cutsOf};
 import {type PersonP, type ActName, seq, sitK} from '../chars/rig';
 import {RS} from '../set/kit';
+import {boxOf} from '../set/props';
 import {PH_H} from '../set/ph_dims';
 import type {WorldPlan, WObj} from '../set/world';
 type V3 = [number, number, number];
@@ -28,7 +29,7 @@ export const SEAT_EDGE = 0.18;
 /** the scene (plan/scenes.json row) on screen at time t */
 export function sceneAtT(t: number, shots: Shot[], cuts: Record<string, number>, scenes: SceneRow[]): SceneRow {
   let cur = (shots as any[])[0];
-  for (const s of shots as any[]) if (cuts[s.name] <= t + 1e-6) cur = s;
+  for (const s of shots as any[]) if (Math.round(cuts[s.name] * 30) <= Math.round(t * 30 + 1e-6)) cur = s;   // on the cut FRAME, as the camera cuts (clock SHOT_START): a place switch 0.4 frame late framed the old place
   const sc = scenes.find((q) => q.id === cur.scene); if (!sc) throw new Error(`plan: shot ${cur.name}: no scene "${cur.scene}" in scenes.json`);
   return sc;
 }
@@ -56,6 +57,7 @@ export function propsOf(w: WorldPlan): Record<string, [V3, V3]> {
     if (o.kind === 'model') { const h = hOf(o); out[o.id] = [[p[0], p[1] + h / 2, p[2]], [h * 0.8, h, h * 0.8]]; }
     else if (o.kit === 'Bx' && P.s) out[o.id] = [p, P.s];                                  // a box is centred on p
     else if (o.kit === 'Cyl') out[o.id] = [[p[0], p[1] + P.h / 2, p[2]], [2 * P.r, P.h, 2 * P.r]];
+    else if (o.kit) { const b = boxOf(o.kit, p, P); if (b) out[o.id] = b; }
   }
   return out;
 }
@@ -77,10 +79,11 @@ export function planPeople(acting: ActRow[], words: Words, w: WorldPlan, shots: 
     // blocking: each key = where the person is at that time; a move fills the whole gap to the next key (keys in two places: a jump at the cut)
     const block = (all('blocking') as Track<string | [number, number]>).map((k) => {
       const place = placeAtT(k.t);
-      if (Array.isArray(k.v)) { const o = w.places[place].origin; return {t: k.t, p: [o[0] + k.v[0], 0, o[1] + k.v[1]] as V3, seat: undefined as string | undefined}; }
+      if (Array.isArray(k.v)) { const o = w.places[place].origin; return {t: k.t, p: [o[0] + k.v[0], 0, o[1] + k.v[1]] as V3, seat: undefined as string | undefined, place}; }
       const ob = objectAt(w, place, k.v); if (!ob) throw new Error(`plan: ${who} blocking "${k.v}" is not an object of place ${place}`);
       const seat = ob.o.seat ? k.v : undefined;
-      return {t: k.t, p: [ob.p[0], 0, ob.p[2] + (seat ? SEAT_EDGE : STAND_OFF)] as V3, seat};
+      const ry = seat ? ob.o.ry ?? 0 : 0, off = seat ? SEAT_EDGE : STAND_OFF;   // a seat's front edge turns with the chair
+      return {t: k.t, p: [ob.p[0] + off * Math.sin(ry), 0, ob.p[2] + off * Math.cos(ry)] as V3, seat, place};
     });
     if (!block.length) throw new Error(`plan: ${who} has no blocking`);
     const moves = block.slice(1).map((b, j) => {
@@ -101,6 +104,8 @@ export function planPeople(acting: ActRow[], words: Words, w: WorldPlan, shots: 
     const t = f / 30, P: PersonP[] = [];
     for (const tr of tracks) {
       if (t < tr.block[0].t - 1e-6) continue;   // not on stage yet
+      // on stage only in the place of the latest blocking key: someone waiting in the shop is not drawn in the street outside it
+      if (at(tr.block.map((b) => ({t: b.t, v: b.place})), t) !== placeAtT(t)) continue;
       const p = posAt(tr, t), mv = tr.moves.find((m) => t >= m.a.t && t < m.b.t && m.d > 0.05);
       // act: the pose track (frames since its key, so gestures pop in once); a move forces its gait
       const keys: [number, ActName][] = tr.pose.map((k) => [Math.round(k.t * 30), k.v]);

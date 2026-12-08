@@ -169,7 +169,7 @@ export const RS = S;
 /** h omitted = the model's REAL size (Poly Haven dimensions, tools/ph_dims.py) - never stretch a pebble into a mountain */
 export const Mdl: React.FC<{src: string; p: V3; h?: number; ry?: number; tint?: string; wind?: number; leaf?: number; shade?: number}> = ({src, p, h: h0, ry = 0, tint, wind = 0, leaf = 1, shade = 0}) => {
   const h = h0 ?? (PH_H[src] ?? 1) * RS;
-  const g = useMemo(() => { const o = GLB[src]; if (!o) return null; const c = o.clone(true), bb = new THREE.Box3().setFromObject(c), sz = bb.getSize(new THREE.Vector3()), k = h / sz.y, w = new THREE.Group();
+  const g = useMemo(() => { const o = GLB[src]; if (!o) throw new Error(`model ${src} is not loaded (missing from loadModels, or no public/models/${src}): it would silently vanish`); const c = o.clone(true), bb = new THREE.Box3().setFromObject(c), sz = bb.getSize(new THREE.Vector3()), k = h / sz.y, w = new THREE.Group();
     c.traverse((m) => { const q = m as THREE.Mesh; if (q.isMesh) { q.castShadow = q.receiveShadow = true; const ms = (Array.isArray(q.material) ? q.material : [q.material]) as THREE.MeshStandardMaterial[]; const nm = ms.map((mm) => { const w = wind || shade ? windify(mm, h, wind, leaf, shade, new THREE.Vector3(...p), Math.max(sz.x, sz.z) * k / 2) as THREE.MeshStandardMaterial : mm; w.envMapIntensity = 0.9; if (tint) w.color = new THREE.Color(tint); return w; }); q.material = Array.isArray(q.material) ? nm : nm[0]; } });
     c.position.set(-(bb.min.x + bb.max.x) / 2, -bb.min.y, -(bb.min.z + bb.max.z) / 2); w.add(c); w.scale.setScalar(k); return w; }, [src, h, shade, p[0], p[1], p[2]]);
   return g ? <primitive object={g} position={p} rotation={[0, ry, 0]} /> : null;
@@ -206,8 +206,9 @@ export const FootGrass = ({people, cam, slide, n = 70, h = 0.13, cols = FOOT_COL
  *  ground / upper: module suffixes per bay (e.g. 'door_centered_large', 'window_centered_double'); sides: bays per side wall. */
 const modNode = (kit: string, name: string) => { const o = GLB[kit]?.getObjectByName(name + '_01'); return o ? o.clone(true) : null; };
 const modW = (o: THREE.Object3D) => { o.position.set(0, 0, 0); o.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(o); return Math.round(-b.min.x / 3) * 3 || 3; };
-export const Building = ({kit, p, ry = 0, ground, upper, floors, sides = 2, core = '#2a2622'}: {kit: string; p: V3; ry?: number; ground: string[]; upper: string[]; floors: number; sides?: number; core?: string}) => {
+export const Building = ({kit, p, ry = 0, ground, upper, floors, sides = 2, core = '#2a2622', lit = 0}: {kit: string; p: V3; ry?: number; ground: string[]; upper: string[]; floors: number; sides?: number; core?: string; lit?: number}) => {
   const g = useMemo(() => {
+    if (!GLB[kit]) throw new Error(`Building kit ${kit} is not loaded: it would draw a bare black box`);
     const root = new THREE.Group();
     const wall = (rot: number, ox: number, oz: number, bays: {g: string; u: string}[]) => {
       const side = new THREE.Group(); side.rotation.y = rot; side.position.set(ox, 0, oz); let x = 0;
@@ -229,8 +230,13 @@ export const Building = ({kit, p, ry = 0, ground, upper, floors, sides = 2, core
     const box = new THREE.Mesh(new THREE.BoxGeometry(front.len - 0.1, floors * 3 + 0.4, sides * 3 - 0.1), new THREE.MeshStandardMaterial({color: core, roughness: 1}));
     box.position.set(front.len / 2, floors * 1.5 + 0.2, -sides * 1.5); root.add(box);
     root.traverse((m) => { const q = m as THREE.Mesh; if (q.isMesh) { q.castShadow = q.receiveShadow = true; } });
+    // lit (0-1): that share of the window panes glow warm (night). Picked by a hash of the pane's position, so it never flickers.
+    if (lit > 0) { root.updateMatrixWorld(true); let i = 0; root.traverse((m) => { const q = m as THREE.Mesh; if (!q.isMesh) return;
+      const mat = q.material as THREE.MeshStandardMaterial; if (!/glass/.test(mat.name ?? '')) return;
+      const wp = q.getWorldPosition(new THREE.Vector3()), h = Math.abs(Math.sin(wp.x * 12.9898 + wp.y * 78.233 + (i++) * 0.1) * 43758.5453) % 1;
+      if (h < lit) { const g = mat.clone(); g.emissive = new THREE.Color(h < lit * 0.3 ? '#ffd9a0' : '#ffb35e'); g.emissiveIntensity = 1.6; q.material = g; } }); }
     const w = new THREE.Group(); root.position.x = -front.len / 2; w.add(root); w.scale.setScalar(RS); return w;
-  }, [kit, floors, sides, ground.join(), upper.join()]);
+  }, [kit, floors, sides, ground.join(), upper.join(), lit]);
   return <primitive object={g} position={p} rotation={[0, ry, 0]} />;
 };
 

@@ -1,690 +1,689 @@
 [
-{
-"beat": "hook",
-"who": "goldman",
-"emotion": "busy",
-"energy": 0.5,
-"faces": [
-[
-0,
-"neutral"
-],
-[
-0.85,
-"smirk"
-],
-[
-"accident",
-"smirk"
-],
-[
-3.61,
-"smirk"
-]
-],
-"gaze": [
-[
-0,
-"crate_carried"
-],
-[
-"accident",
-"cam"
-]
-],
-"pose": [
-[
-0,
-"idle"
-],
-[
-"by",
-"shrug"
-]
-],
-"contacts": [],
-"blocking": [
-[
-0,
-"crate_carried"
-]
-]
-},
-{
-"beat": "ship",
-"who": "goldman",
-"emotion": "strain",
-"energy": 0.7,
-"faces": [
-[
-"New",
-"neutral"
-],
-[
-"Thomas",
-"tired"
-],
-[
-5.2,
-"worried"
-]
-],
-"gaze": [
-[
-"New",
-"ship_pinnace_2"
-],
-[
-"Thomas",
-"crate_stack"
-]
-],
-"pose": [
-[
-"New",
-"idle"
-],
-[
-"Thomas",
-"carry"
-],
-[
-"Tins",
-"idle"
-]
-],
-"contacts": [
-{
-"hand": "both",
-"object": "crate_carried",
-"from": "Thomas",
-"to": "Tins"
-}
-],
-"blocking": [
-[
-"Thomas",
-"crate_carried"
-],
-[
-"Tins",
-[
-1.5,
-9.4
-]
-]
-]
-},
-{
-"beat": "bags",
-"who": "goldman",
-"emotion": "idea",
-"energy": 0.6,
-"faces": [
-[
-"much",
-"worried"
-],
-[
-"so",
-"happy"
-],
-[
-10.47,
-"grin"
-],
-[
-11.32,
-"happy"
-],
-[
-12.17,
-"grin"
-]
-],
-"gaze": [
-[
-"much",
-"cam"
-],
-[
-"sewed",
-"silk_bag_h"
-]
-],
-"pose": [
-[
-"cost",
-"think"
-],
-[
-"so",
-"eureka"
-],
-[
-"sewed",
-"present"
-]
-],
-"contacts": [],
-"blocking": [
-[
-"much",
-[
-1.5,
-9.4
-]
-]
-]
-},
-{
-"beat": "night",
-"who": "goldman",
-"emotion": "calm",
-"energy": 0.3,
-"faces": [
-[
-"That",
-"neutral"
-],
-[
-13.61,
-"smirk"
-],
-[
-14.46,
-"neutral"
-],
-[
-15.31,
-"smirk"
-]
-],
-"gaze": [
-[
-"That",
-"cup"
-],
-[
-"customer",
-"woman"
-]
-],
-"pose": [
-[
-"That",
-"idle"
-]
-],
-"contacts": [],
-"blocking": [
-[
-"That",
-[
-2.6,
-7.65
-]
-]
-]
-},
-{
-"beat": "night",
-"who": "woman",
-"emotion": "eager",
-"energy": 0.9,
-"faces": [
-[
-"That",
-"worried"
-],
-[
-13.61,
-"tired"
-],
-[
-14.46,
-"worried"
-],
-[
-"shop",
-"happy"
-]
-],
-"gaze": [
-[
-"That",
-"chair"
-],
-[
-"shop",
-"goldman"
-]
-],
-"pose": [
-[
-"That",
-"run"
-],
-[
-"shop",
-"idle"
-]
-],
-"contacts": [],
-"blocking": [
-[
-"That",
-[
--0.6,
-9.3
-]
-],
-[
-"shop",
-"chair"
-]
-]
-},
-{
-"beat": "cup",
-"who": "woman",
-"emotion": "curious",
-"energy": 0.5,
-"faces": [
-[
-"sat",
-"neutral"
-],
-[
-"dropped",
-"surprised"
-],
-[
-17.37,
-"happy"
-],
-[
-18.22,
-"surprised"
-],
-[
-"leaves",
-"happy"
-],
-[
-19.69,
-"grin"
-],
-[
-20.54,
-"happy"
-]
-],
-"gaze": [
-[
-"sat",
-"goldman"
-],
-[
-"dropped",
-"cup"
-]
-],
-"pose": [
-[
-"sat",
-"sit_chair"
-]
-],
-"contacts": [
-{
-"hand": "right",
-"object": "cup",
-"from": "dropped",
-"to": "water"
-}
-],
-"blocking": [
-[
-"sat",
-"chair"
-]
-]
-},
-{
-"beat": "cup",
-"who": "goldman",
-"emotion": "watchful",
-"energy": 0.4,
-"faces": [
-[
-"sat",
-"neutral"
-],
-[
-16.53,
-"smirk"
-],
-[
-17.38,
-"neutral"
-],
-[
-18.23,
-"smirk"
-],
-[
-"leaves",
-"surprised"
-],
-[
-19.69,
-"happy"
-],
-[
-20.54,
-"surprised"
-]
-],
-"gaze": [
-[
-"sat",
-"woman"
-],
-[
-"dropped",
-"cup"
-]
-],
-"pose": [
-[
-"sat",
-"idle"
-],
-[
-"leaves",
-"lookSide"
-]
-],
-"contacts": [],
-"blocking": [
-[
-"sat",
-[
-2.6,
-7.65
-]
-]
-]
-},
-{
-"beat": "worked",
-"who": "goldman",
-"emotion": "joy",
-"energy": 0.8,
-"faces": [
-[
-"worked",
-"grin"
-],
-[
-"Orders",
-"proud"
-],
-[
-22.55,
-"grin"
-],
-[
-23.4,
-"proud"
-],
-[
-24.25,
-"grin"
-],
-[
-25.1,
-"proud"
-],
-[
-25.95,
-"grin"
-],
-[
-26.8,
-"proud"
-],
-[
-27.65,
-"grin"
-],
-[
-29.21,
-"smug"
-]
-],
-"gaze": [
-[
-"worked",
-"woman"
-],
-[
-"Orders",
-"cam"
-]
-],
-"pose": [
-[
-"worked",
-"cheer"
-],
-[
-"Orders",
-"proud"
-],
-[
-"Today",
-"present"
-]
-],
-"contacts": [],
-"blocking": [
-[
-"worked",
-[
-2.6,
-7.65
-]
-]
-]
-},
-{
-"beat": "worked",
-"who": "woman",
-"emotion": "delight",
-"energy": 0.6,
-"faces": [
-[
-"worked",
-"grin"
-],
-[
-21.93,
-"happy"
-],
-[
-22.78,
-"grin"
-],
-[
-23.63,
-"happy"
-],
-[
-"Today",
-"happy"
-],
-[
-24.93,
-"grin"
-],
-[
-25.78,
-"happy"
-],
-[
-26.63,
-"grin"
-],
-[
-27.48,
-"happy"
-],
-[
-28.33,
-"grin"
-],
-[
-29.18,
-"happy"
-]
-],
-"gaze": [
-[
-"worked",
-"goldman"
-]
-],
-"pose": [
-[
-"worked",
-"sit_chair"
-]
-],
-"contacts": [],
-"blocking": [
-[
-"worked",
-"chair"
-]
-]
-},
-{
-"beat": "button",
-"who": "goldman",
-"emotion": "smug",
-"energy": 0.5,
-"faces": [
-[
-"His#3",
-"smug"
-],
-[
-6.09,
-"smirk"
-],
-[
-6.94,
-"smug"
-],
-[
-7.79,
-"smirk"
-],
-[
-8.64,
-"smug"
-],
-[
-"wrapper",
-"wink"
-]
-],
-"gaze": [
-[
-"His#3",
-"cam"
-]
-],
-"pose": [
-[
-"His#3",
-"point"
-]
-],
-"contacts": [],
-"blocking": [
-[
-"His#3",
-[
-2.6,
-7.65
-]
-]
-]
-},
-{
-"beat": "button",
-"who": "woman",
-"emotion": "amused",
-"energy": 0.4,
-"faces": [
-[
-"His#3",
-"smirk"
-],
-[
-6.09,
-"neutral"
-],
-[
-6.94,
-"smirk"
-],
-[
-7.79,
-"neutral"
-],
-[
-8.64,
-"smirk"
-],
-[
-9.49,
-"neutral"
-],
-[
-10.34,
-"smirk"
-],
-[
-11.19,
-"neutral"
-],
-[
-12.04,
-"smirk"
-]
-],
-"gaze": [
-[
-"His#3",
-"goldman"
-]
-],
-"pose": [
-[
-"His#3",
-"sit_chair"
-]
-],
-"contacts": [],
-"blocking": [
-[
-"His#3",
-"chair"
-]
-]
-}
+ {
+  "beat": "hook",
+  "who": "goldman",
+  "emotion": "busy",
+  "energy": 0.5,
+  "faces": [
+   [
+    0,
+    "neutral"
+   ],
+   [
+    0.85,
+    "smirk"
+   ],
+   [
+    "accident",
+    "smirk"
+   ],
+   [
+    3.61,
+    "smirk"
+   ]
+  ],
+  "gaze": [
+   [
+    0,
+    "crate_carried"
+   ],
+   [
+    "accident",
+    "cam"
+   ]
+  ],
+  "pose": [
+   [
+    0,
+    "idle"
+   ],
+   [
+    "by",
+    "shrug"
+   ]
+  ],
+  "contacts": [],
+  "blocking": [
+   [
+    0,
+    "crate_carried"
+   ]
+  ]
+ },
+ {
+  "beat": "ship",
+  "who": "goldman",
+  "emotion": "strain",
+  "energy": 0.7,
+  "faces": [
+   [
+    "New",
+    "neutral"
+   ],
+   [
+    "Thomas",
+    "tired"
+   ],
+   [
+    5.2,
+    "worried"
+   ]
+  ],
+  "gaze": [
+   [
+    "New",
+    "ship_pinnace_2"
+   ],
+   [
+    "Thomas",
+    "crate_stack"
+   ]
+  ],
+  "pose": [
+   [
+    "New",
+    "idle"
+   ],
+   [
+    "Thomas",
+    "carry"
+   ],
+   [
+    "Tins",
+    "idle"
+   ]
+  ],
+  "contacts": [
+   {
+    "hand": "both",
+    "object": "crate_carried",
+    "from": "Thomas",
+    "to": "Tins"
+   }
+  ],
+  "blocking": [
+   [
+    "Thomas",
+    "crate_carried"
+   ],
+   [
+    "Tins",
+    [
+     1.5,
+     9.4
+    ]
+   ]
+  ]
+ },
+ {
+  "beat": "bags",
+  "who": "goldman",
+  "emotion": "idea",
+  "energy": 0.6,
+  "faces": [
+   [
+    "much",
+    "worried"
+   ],
+   [
+    "so",
+    "happy"
+   ],
+   [
+    10.47,
+    "grin"
+   ],
+   [
+    11.32,
+    "happy"
+   ],
+   [
+    12.17,
+    "grin"
+   ]
+  ],
+  "gaze": [
+   [
+    "much",
+    "cam"
+   ],
+   [
+    "sewed",
+    "silk_bag_h"
+   ]
+  ],
+  "pose": [
+   [
+    "cost",
+    "think"
+   ],
+   [
+    "so",
+    "eureka"
+   ],
+   [
+    "sewed",
+    "present"
+   ]
+  ],
+  "contacts": [],
+  "blocking": [
+   [
+    "much",
+    [
+     1.5,
+     9.4
+    ]
+   ]
+  ]
+ },
+ {
+  "beat": "night",
+  "who": "goldman",
+  "emotion": "calm",
+  "energy": 0.3,
+  "faces": [
+   [
+    "That",
+    "neutral"
+   ],
+   [
+    13.61,
+    "smirk"
+   ],
+   [
+    14.46,
+    "neutral"
+   ],
+   [
+    15.31,
+    "smirk"
+   ]
+  ],
+  "gaze": [
+   [
+    "She",
+    "woman"
+   ]
+  ],
+  "pose": [
+   [
+    "That",
+    "idle"
+   ]
+  ],
+  "contacts": [],
+  "blocking": [
+   [
+    "She",
+    [
+     0.6,
+     6.42
+    ]
+   ]
+  ]
+ },
+ {
+  "beat": "night",
+  "who": "woman",
+  "emotion": "eager",
+  "energy": 0.9,
+  "faces": [
+   [
+    "That",
+    "worried"
+   ],
+   [
+    13.61,
+    "tired"
+   ],
+   [
+    14.46,
+    "worried"
+   ],
+   [
+    "shop",
+    "happy"
+   ]
+  ],
+  "gaze": [
+   [
+    "That",
+    "shopfront"
+   ],
+   [
+    "shop",
+    "shopfront"
+   ]
+  ],
+  "pose": [
+   [
+    "That",
+    "run"
+   ],
+   [
+    "shop",
+    "idle"
+   ]
+  ],
+  "contacts": [],
+  "blocking": [
+   [
+    "That",
+    [
+     1.4,
+     4.5
+    ]
+   ],
+   [
+    "shop",
+    [
+     2.8,
+     3.1
+    ]
+   ]
+  ]
+ },
+ {
+  "beat": "cup",
+  "who": "woman",
+  "emotion": "curious",
+  "energy": 0.5,
+  "faces": [
+   [
+    "sat",
+    "neutral"
+   ],
+   [
+    "dropped",
+    "surprised"
+   ],
+   [
+    17.37,
+    "happy"
+   ],
+   [
+    18.22,
+    "surprised"
+   ],
+   [
+    "leaves",
+    "happy"
+   ],
+   [
+    19.69,
+    "grin"
+   ],
+   [
+    20.54,
+    "happy"
+   ]
+  ],
+  "gaze": [
+   [
+    "She",
+    "goldman"
+   ],
+   [
+    "dropped",
+    "cup"
+   ]
+  ],
+  "pose": [
+   [
+    "She",
+    "sit_chair"
+   ]
+  ],
+  "contacts": [
+   {
+    "hand": "right",
+    "object": "cup",
+    "from": "dropped",
+    "to": "water"
+   }
+  ],
+  "blocking": [
+   [
+    "She",
+    "chair"
+   ]
+  ]
+ },
+ {
+  "beat": "cup",
+  "who": "goldman",
+  "emotion": "watchful",
+  "energy": 0.4,
+  "faces": [
+   [
+    "sat",
+    "neutral"
+   ],
+   [
+    16.53,
+    "smirk"
+   ],
+   [
+    17.38,
+    "neutral"
+   ],
+   [
+    18.23,
+    "smirk"
+   ],
+   [
+    "leaves",
+    "surprised"
+   ],
+   [
+    19.69,
+    "happy"
+   ],
+   [
+    20.54,
+    "surprised"
+   ]
+  ],
+  "gaze": [
+   [
+    "sat",
+    "woman"
+   ],
+   [
+    "dropped",
+    "cup"
+   ]
+  ],
+  "pose": [
+   [
+    "sat",
+    "idle"
+   ],
+   [
+    "leaves",
+    "lookSide"
+   ]
+  ],
+  "contacts": [],
+  "blocking": [
+   [
+    "sat",
+    [
+     0.6,
+     6.42
+    ]
+   ]
+  ]
+ },
+ {
+  "beat": "worked",
+  "who": "goldman",
+  "emotion": "joy",
+  "energy": 0.8,
+  "faces": [
+   [
+    "worked",
+    "grin"
+   ],
+   [
+    "Orders",
+    "proud"
+   ],
+   [
+    22.55,
+    "grin"
+   ],
+   [
+    23.4,
+    "proud"
+   ],
+   [
+    24.25,
+    "grin"
+   ],
+   [
+    25.1,
+    "proud"
+   ],
+   [
+    25.95,
+    "grin"
+   ],
+   [
+    26.8,
+    "proud"
+   ],
+   [
+    27.65,
+    "grin"
+   ],
+   [
+    29.21,
+    "smug"
+   ]
+  ],
+  "gaze": [
+   [
+    "worked",
+    "woman"
+   ],
+   [
+    "Orders",
+    "cam"
+   ]
+  ],
+  "pose": [
+   [
+    "worked",
+    "cheer"
+   ],
+   [
+    "Orders",
+    "proud"
+   ],
+   [
+    "Today",
+    "present"
+   ]
+  ],
+  "contacts": [],
+  "blocking": [
+   [
+    "worked",
+    [
+     0.6,
+     6.42
+    ]
+   ]
+  ]
+ },
+ {
+  "beat": "worked",
+  "who": "woman",
+  "emotion": "delight",
+  "energy": 0.6,
+  "faces": [
+   [
+    "worked",
+    "grin"
+   ],
+   [
+    21.93,
+    "happy"
+   ],
+   [
+    22.78,
+    "grin"
+   ],
+   [
+    23.63,
+    "happy"
+   ],
+   [
+    "Today",
+    "happy"
+   ],
+   [
+    24.93,
+    "grin"
+   ],
+   [
+    25.78,
+    "happy"
+   ],
+   [
+    26.63,
+    "grin"
+   ],
+   [
+    27.48,
+    "happy"
+   ],
+   [
+    28.33,
+    "grin"
+   ],
+   [
+    29.18,
+    "happy"
+   ]
+  ],
+  "gaze": [
+   [
+    "worked",
+    "goldman"
+   ]
+  ],
+  "pose": [
+   [
+    "worked",
+    "sit_chair"
+   ]
+  ],
+  "contacts": [],
+  "blocking": [
+   [
+    "worked",
+    "chair"
+   ]
+  ]
+ },
+ {
+  "beat": "button",
+  "who": "goldman",
+  "emotion": "smug",
+  "energy": 0.5,
+  "faces": [
+   [
+    "His#3",
+    "smug"
+   ],
+   [
+    6.09,
+    "smirk"
+   ],
+   [
+    6.94,
+    "smug"
+   ],
+   [
+    7.79,
+    "smirk"
+   ],
+   [
+    8.64,
+    "smug"
+   ],
+   [
+    "wrapper",
+    "wink"
+   ]
+  ],
+  "gaze": [
+   [
+    "His#3",
+    "cam"
+   ]
+  ],
+  "pose": [
+   [
+    "His#3",
+    "point"
+   ]
+  ],
+  "contacts": [],
+  "blocking": [
+   [
+    "His#3",
+    [
+     0.6,
+     6.42
+    ]
+   ]
+  ]
+ },
+ {
+  "beat": "button",
+  "who": "woman",
+  "emotion": "amused",
+  "energy": 0.4,
+  "faces": [
+   [
+    "His#3",
+    "smirk"
+   ],
+   [
+    6.09,
+    "neutral"
+   ],
+   [
+    6.94,
+    "smirk"
+   ],
+   [
+    7.79,
+    "neutral"
+   ],
+   [
+    8.64,
+    "smirk"
+   ],
+   [
+    9.49,
+    "neutral"
+   ],
+   [
+    10.34,
+    "smirk"
+   ],
+   [
+    11.19,
+    "neutral"
+   ],
+   [
+    12.04,
+    "smirk"
+   ]
+  ],
+  "gaze": [
+   [
+    "His#3",
+    "goldman"
+   ]
+  ],
+  "pose": [
+   [
+    "His#3",
+    "sit_chair"
+   ]
+  ],
+  "contacts": [],
+  "blocking": [
+   [
+    "His#3",
+    "chair"
+   ]
+  ]
+ }
 ]

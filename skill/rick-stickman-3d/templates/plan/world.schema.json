@@ -105,7 +105,12 @@
             "Bx",
             "Pl",
             "Scatter",
-            "Cyl"
+            "Cyl",
+            "Pouch",
+            "Teacup",
+            "Sign",
+            "Shelves",
+            "ShopFront"
           ]
         },
         "props": {

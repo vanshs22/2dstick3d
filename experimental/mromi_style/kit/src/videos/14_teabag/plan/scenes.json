@@ -27,7 +27,7 @@
   "place": "street",
   "time": "night",
   "weather": "clear",
-  "why": "the shop at night, where the bag is first brewed",
+  "why": "the shop street at night: she runs to the lit shop",
   "layers": {
    "fg": "street_lamp_01_1",
    "action": "pavement",
@@ -41,7 +41,31 @@
   "warm": "#ffc27a",
   "cool": "#4f6fb0",
   "life": [
-   "lamps"
+   "lamps",
+   "windows"
+  ],
+  "hero_prop": "shopfront"
+ },
+ {
+  "id": "shop_night",
+  "place": "shop",
+  "time": "indoor",
+  "weather": "clear",
+  "why": "inside the shop at night, where the bag is first brewed",
+  "layers": {
+   "fg": "table",
+   "action": "floor",
+   "landmark": "shelves_main"
+  },
+  "key_dir": [
+   -3,
+   5,
+   4
+  ],
+  "warm": "#ffc27a",
+  "cool": "#4f6fb0",
+  "life": [
+   "lamp"
   ],
   "hero_prop": "cup"
  }
