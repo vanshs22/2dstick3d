@@ -1,0 +1,531 @@
+{
+ "places": {
+  "village": {
+   "origin": [
+    0,
+    0
+   ],
+   "kind": "village street",
+   "landmark": "modular_urban_apartments_facade",
+   "objects": [
+    {
+     "id": "road",
+     "kind": "ground",
+     "pbr": "road",
+     "rep": 3,
+     "s": [
+      2000,
+      2000
+     ],
+     "p": [
+      0,
+      -0.09,
+      0
+     ]
+    },
+    {
+     "id": "pavement",
+     "kind": "ground",
+     "pbr": "curb",
+     "rep": 1.5,
+     "s": [
+      80,
+      8
+     ],
+     "p": [
+      0,
+      0,
+      6.5
+     ]
+    },
+    {
+     "id": "kerb",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      0,
+      -0.045,
+      10.5
+     ],
+     "props": {
+      "s": [
+       80,
+       0.09,
+       0.16
+      ],
+      "c": "#b8b2a8"
+     }
+    },
+    {
+     "id": "lane_0",
+     "kind": "kit",
+     "kit": "Pl",
+     "p": [
+      -24,
+      -0.085,
+      16
+     ],
+     "props": {
+      "rx": -1.5707963267948966,
+      "s": [
+       3,
+       0.09
+      ],
+      "c": "#e8e4d8"
+     }
+    },
+    {
+     "id": "lane_1",
+     "kind": "kit",
+     "kit": "Pl",
+     "p": [
+      -17,
+      -0.085,
+      16
+     ],
+     "props": {
+      "rx": -1.5707963267948966,
+      "s": [
+       3,
+       0.09
+      ],
+      "c": "#e8e4d8"
+     }
+    },
+    {
+     "id": "lane_2",
+     "kind": "kit",
+     "kit": "Pl",
+     "p": [
+      -10,
+      -0.085,
+      16
+     ],
+     "props": {
+      "rx": -1.5707963267948966,
+      "s": [
+       3,
+       0.09
+      ],
+      "c": "#e8e4d8"
+     }
+    },
+    {
+     "id": "lane_3",
+     "kind": "kit",
+     "kit": "Pl",
+     "p": [
+      -3,
+      -0.085,
+      16
+     ],
+     "props": {
+      "rx": -1.5707963267948966,
+      "s": [
+       3,
+       0.09
+      ],
+      "c": "#e8e4d8"
+     }
+    },
+    {
+     "id": "lane_4",
+     "kind": "kit",
+     "kit": "Pl",
+     "p": [
+      4,
+      -0.085,
+      16
+     ],
+     "props": {
+      "rx": -1.5707963267948966,
+      "s": [
+       3,
+       0.09
+      ],
+      "c": "#e8e4d8"
+     }
+    },
+    {
+     "id": "lane_5",
+     "kind": "kit",
+     "kit": "Pl",
+     "p": [
+      11,
+      -0.085,
+      16
+     ],
+     "props": {
+      "rx": -1.5707963267948966,
+      "s": [
+       3,
+       0.09
+      ],
+      "c": "#e8e4d8"
+     }
+    },
+    {
+     "id": "lane_6",
+     "kind": "kit",
+     "kit": "Pl",
+     "p": [
+      18,
+      -0.085,
+      16
+     ],
+     "props": {
+      "rx": -1.5707963267948966,
+      "s": [
+       3,
+       0.09
+      ],
+      "c": "#e8e4d8"
+     }
+    },
+    {
+     "id": "lane_7",
+     "kind": "kit",
+     "kit": "Pl",
+     "p": [
+      25,
+      -0.085,
+      16
+     ],
+     "props": {
+      "rx": -1.5707963267948966,
+      "s": [
+       3,
+       0.09
+      ],
+      "c": "#e8e4d8"
+     }
+    },
+    {
+     "id": "modular_urban_apartments_facade",
+     "kind": "kit",
+     "kit": "Building",
+     "p": [
+      0,
+      0,
+      2.5
+     ],
+     "props": {
+      "kit": "modular_urban_apartments_facade",
+      "floors": 4,
+      "ground": [
+       "door_centered_large",
+       "window_centered_large",
+       "window_centered_double",
+       "door_centered_small",
+       "window_centered_large"
+      ],
+      "upper": [
+       "window_centered_large",
+       "window_centered_double",
+       "window_centered_small"
+      ],
+      "lit": 0.35
+     }
+    },
+    {
+     "id": "factory_east",
+     "kind": "kit",
+     "kit": "Building",
+     "p": [
+      8.1,
+      0,
+      2.5
+     ],
+     "props": {
+      "kit": "modular_factory_facade",
+      "floors": 3,
+      "ground": [
+       "door_garage_door",
+       "door_recessed_large",
+       "window_centered_medium"
+      ],
+      "upper": [
+       "window_tall_large",
+       "window_tall_small"
+      ],
+      "lit": 0.35
+     }
+    },
+    {
+     "id": "apartments_west",
+     "kind": "kit",
+     "kit": "Building",
+     "p": [
+      -8.1,
+      0,
+      2.5
+     ],
+     "props": {
+      "kit": "modular_urban_apartments_facade",
+      "floors": 5,
+      "ground": [
+       "window_centered_large",
+       "door_centered_large",
+       "window_centered_large",
+       "window_centered_double"
+      ],
+      "upper": [
+       "window_centered_small",
+       "window_centered_large"
+      ],
+      "lit": 0.35
+     }
+    },
+    {
+     "id": "factory_far_west",
+     "kind": "kit",
+     "kit": "Building",
+     "p": [
+      -15.3,
+      0,
+      2.5
+     ],
+     "props": {
+      "kit": "modular_factory_facade",
+      "floors": 4,
+      "ground": [
+       "window_centered_double",
+       "door_garage_door",
+       "window_centered_large"
+      ],
+      "upper": [
+       "window_centered_large",
+       "window_centered_medium"
+      ],
+      "lit": 0.35
+     }
+    },
+    {
+     "id": "apartments_east",
+     "kind": "kit",
+     "kit": "Building",
+     "p": [
+      15.3,
+      0,
+      2.5
+     ],
+     "props": {
+      "kit": "modular_urban_apartments_facade",
+      "floors": 4,
+      "ground": [
+       "door_centered_small",
+       "window_centered_large",
+       "window_centered_large",
+       "door_centered_large"
+      ],
+      "upper": [
+       "window_centered_double",
+       "window_centered_large"
+      ],
+      "lit": 0.35
+     }
+    },
+    {
+     "id": "street_lamp_01_1",
+     "kind": "model",
+     "model": "street_lamp_01",
+     "p": [
+      -9.5,
+      0,
+      10.6
+     ],
+     "ry": 0
+    },
+    {
+     "id": "street_lamp_01_2",
+     "kind": "model",
+     "model": "street_lamp_01",
+     "p": [
+      7.2,
+      0,
+      10
+     ],
+     "ry": 0
+    },
+    {
+     "id": "fire_hydrant_3",
+     "kind": "model",
+     "model": "fire_hydrant",
+     "p": [
+      4.6,
+      0,
+      9.9
+     ],
+     "ry": 0
+    },
+    {
+     "id": "metal_trash_can_4",
+     "kind": "model",
+     "model": "metal_trash_can",
+     "p": [
+      -3.8,
+      0,
+      9.6
+     ],
+     "ry": 0
+    },
+    {
+     "id": "utility_box_02_5",
+     "kind": "model",
+     "model": "utility_box_02",
+     "p": [
+      8.6,
+      0,
+      3.4
+     ],
+     "ry": 0
+    },
+    {
+     "id": "modular_street_seating_6",
+     "kind": "model",
+     "model": "modular_street_seating",
+     "p": [
+      5.4,
+      0,
+      3.6
+     ],
+     "ry": 0
+    },
+    {
+     "id": "car_main",
+     "kind": "kit",
+     "kit": "Car",
+     "p": [
+      -7.0,
+      0,
+      13.0
+     ],
+     "ry": 1.5708,
+     "props": {
+      "style": "old",
+      "c": "#23232a"
+     },
+     "seat": 0.45,
+     "path": [
+      [
+       8.22,
+       -7.0,
+       13.0
+      ],
+      [
+       16.6,
+       0.4,
+       13.0
+      ],
+      [
+       21.2,
+       0.4,
+       13.0
+      ],
+      [
+       27.0,
+       4.6,
+       13.0
+      ]
+     ],
+     "why": "Arnold's horseless carriage: an open 1890s car (the bench is the driver's seat); drives 8.22 s to 16.6 s, waits, drives away from 21.2 s"
+    },
+    {
+     "id": "limit_pole",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      8.8,
+      0.55,
+      10.38
+     ],
+     "props": {
+      "s": [
+       0.05,
+       1.1,
+       0.05
+      ],
+      "c": "#555"
+     },
+     "why": "the post the limit sign is nailed to"
+    },
+    {
+     "id": "limit_sign",
+     "kind": "kit",
+     "kit": "Sign",
+     "p": [
+      8.8,
+      1.1,
+      10.4
+     ],
+     "props": {
+      "s": [
+       0.9,
+       0.5
+      ],
+      "text": "LIMIT 2 MPH",
+      "glow": 0
+     },
+     "on": "wall",
+     "why": "a village speed-limit board on its post"
+    },
+    {
+     "id": "bench_v",
+     "kind": "model",
+     "model": "painted_wooden_bench",
+     "p": [
+      2.4,
+      0,
+      9.4
+     ],
+     "ry": 0
+    },
+    {
+     "id": "shilling_coin",
+     "kind": "kit",
+     "kit": "Tin",
+     "p": [
+      2.4,
+      0.39,
+      9.4
+     ],
+     "props": {
+      "r": 0.12,
+      "c": "#d8d8de"
+     },
+     "on": "bench_v",
+     "why": "the shilling: a coin on the bench, three times real size so it reads"
+    },
+    {
+     "id": "ticket_h",
+     "kind": "kit",
+     "kit": "Ticket",
+     "p": [
+      -2.3,
+      0,
+      9.0
+     ],
+     "props": {
+      "w": 0.9,
+      "h": 0.63,
+      "vis": [
+       [
+        0,
+        3.4
+       ],
+       [
+        16.7,
+        19.4
+       ],
+       [
+        26.0,
+        31
+       ]
+      ]
+     },
+     "why": "the ticket: a slip 0.5 x 0.35 m so the numbers read at FS; exists in the policeman's hands at the start, while he writes it, and at the end"
+    }
+   ]
+  }
+ }
+}

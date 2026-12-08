@@ -22,10 +22,10 @@ import {camAt, oldF} from '../camera/camera';
 import {INTENTS} from '../camera/direct';
 import {camSegs, pushPull} from './camsegs';
 export type DirIssue = {kind: 'DIRECT' | 'SCREENDIR' | 'RHYTHM' | 'SHOTLEN' | 'MOVING' | 'MEDIAN'; key: string; f: number; msg: string};
-/** camera speed between rt and rt + 1 frame: position travel / distance to subject + view turn (rad) + relative fov change */
+/** camera speed between rt and rt + 1 frame: position travel relative to its subject (anchor) / distance to subject + view turn (rad) + relative fov change */
 const speedAt = (rt: number) => { const a = camAt(rt), b = camAt(rt + 1 / 30), d = Math.max(0.5, a.p.distanceTo(a.anchor));
   const fa = a.l.clone().sub(a.p).normalize(), fb = b.l.clone().sub(b.p).normalize();
-  return a.p.distanceTo(b.p) / d + fa.angleTo(fb) + Math.abs(b.fov - a.fov) / Math.max(1, a.fov); };
+  return a.p.clone().sub(a.anchor).distanceTo(b.p.clone().sub(b.anchor)) / d + fa.angleTo(fb) + Math.abs(b.fov - a.fov) / Math.max(1, a.fov); };
 export function direction(): DirIssue[] {
   const out: DirIssue[] = [], end = TOTAL / 30, D = (key: string, t: number, msg: string) => out.push({kind: 'DIRECT', key, f: Math.round(t * 30), msg});
   const starts = Object.entries(SHOT_REAL).sort((a, b) => a[1] - b[1]);

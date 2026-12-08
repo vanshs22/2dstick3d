@@ -20,7 +20,7 @@ import {WORDS_REAL} from '@story/timeline';
 import {timeOf} from '../camera/direct';
 // @ts-ignore json import
 import STORY_J from '@story/plan/story.json';
-import type {WorldPlan} from '../set/world';
+import {pathAt, type WorldPlan} from '../set/world';
 type I = {kind: 'SUPPORT' | 'CARRY' | 'SETBLOCK' | 'CAMROOM' | 'NOUNVIS'; key: string; f: number; msg: string};
 export function setChecks(): I[] {
   const W = (ST as any).WORLD as WorldPlan | undefined, HELD = (ST as any).HELD as ((f: number) => Record<string, number[]>) | undefined, out: I[] = [];
@@ -75,11 +75,13 @@ export function setChecks(): I[] {
     for (let fr = Math.round(t0 * 30); fr <= Math.round((t0 + 0.5) * 30) && !ok; fr++) {
       const rt = fr / 30, f = oldF(rt), c = camAt(rt); applyCam(pc, c);
       if (PL(f) !== pid) { best = `shot is in ${PL(f)}, ${n.object} is in ${pid}`; continue; }
-      const ps = cs.map((v) => v.clone().project(pc)), inFront = ps.every((q) => q.z < 1), cx = (Math.min(...ps.map((q) => q.x)) + Math.max(...ps.map((q) => q.x))) / 2, cy = (Math.min(...ps.map((q) => q.y)) + Math.max(...ps.map((q) => q.y))) / 2;
-      const hgt = (Math.max(...ps.map((q) => q.y)) - Math.min(...ps.map((q) => q.y))) / 2;
+      const hp = HELD?.(f)?.[n.object], oo = Object.values(W.places).flatMap((q) => q.objects).find((q) => q.id === n.object), dl = hp && oo ? new THREE.Vector3(hp[0] - oo.p[0], hp[1] - oo.p[1], hp[2] - oo.p[2]) : oo?.path ? new THREE.Vector3(pathAt(oo, rt).x - oo.p[0], 0, pathAt(oo, rt).z - oo.p[2]) : new THREE.Vector3();   // a carried object is where the hands hold it, not at its rest place
+      const ps = cs.map((v) => v.clone().add(dl).project(pc)), inFront = ps.every((q) => q.z < 1), cx = (Math.min(...ps.map((q) => q.x)) + Math.max(...ps.map((q) => q.x))) / 2, cy = (Math.min(...ps.map((q) => q.y)) + Math.max(...ps.map((q) => q.y))) / 2;
+      /* size = the larger of the box's height and width (as a share of the frame height): a plate is flat, its height alone read as 1 % */
+      const hgt = Math.max((Math.max(...ps.map((q) => q.y)) - Math.min(...ps.map((q) => q.y))) / 2, (Math.max(...ps.map((q) => q.x)) - Math.min(...ps.map((q) => q.x))) / 2 * (9 / 16));
       if (!inFront || Math.abs(cx) > 0.95 || Math.abs(cy) > 0.95) { best = `${n.object} is outside the frame`; continue; }
       if (hgt < 0.045) { best = `${n.object} is only ${(hgt * 100).toFixed(1)} % of the frame height`; continue; }
-      const ctr = new THREE.Vector3(...bc), ray = new THREE.Ray(c.p.clone(), ctr.clone().sub(c.p).normalize()), d = ctr.distanceTo(c.p); let blk = '';
+      const ctr = new THREE.Vector3(...bc).add(dl), ray = new THREE.Ray(c.p.clone(), ctr.clone().sub(c.p).normalize()), d = ctr.distanceTo(c.p); let blk = '';
       for (const o of W.places[pid].objects) { const q = box[o.id]; if (!q || o.kind !== 'kit' || o.id === n.object) continue;   // only built kit boxes block: a model's box is loose (a pier's box is mostly air)
         const B = new THREE.Box3().setFromCenterAndSize(new THREE.Vector3(...q[0]), new THREE.Vector3(...q[1])); if (B.containsPoint(c.p) || B.containsPoint(ctr)) continue;
         const hit = ray.intersectBox(B, new THREE.Vector3()); if (hit && hit.distanceTo(c.p) < d - bs[1] / 2 - 0.02) { blk = o.id; break; } }

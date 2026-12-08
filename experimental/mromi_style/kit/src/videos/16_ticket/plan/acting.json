@@ -1,0 +1,840 @@
+[
+ {
+  "beat": "hook",
+  "who": "cop",
+  "emotion": "stern",
+  "energy": 0.5,
+  "faces": [
+   [
+    0,
+    "smug"
+   ],
+   [
+    0.8,
+    "proud"
+   ],
+   [
+    1.6,
+    "smug"
+   ],
+   [
+    2.4,
+    "proud"
+   ],
+   [
+    3.2,
+    "smug"
+   ]
+  ],
+  "gaze": [
+   [
+    0,
+    "cam"
+   ],
+   [
+    1.8,
+    "ticket_h"
+   ]
+  ],
+  "pose": [
+   [
+    0,
+    "carry"
+   ],
+   [
+    1.8,
+    "present"
+   ]
+  ],
+  "contacts": [
+   {
+    "hand": "both",
+    "object": "ticket_h",
+    "from": -1,
+    "to": 3.4
+   }
+  ],
+  "blocking": [
+   [
+    0,
+    [
+     -2.0,
+     9.0
+    ]
+   ]
+  ]
+ },
+ {
+  "beat": "limit",
+  "who": "cop",
+  "emotion": "alert",
+  "energy": 0.6,
+  "faces": [
+   [
+    3.4,
+    "neutral"
+   ],
+   [
+    4.2,
+    "worried"
+   ],
+   [
+    5.0,
+    "neutral"
+   ],
+   [
+    5.8,
+    "worried"
+   ],
+   [
+    6.6,
+    "neutral"
+   ],
+   [
+    7.4,
+    "worried"
+   ],
+   [
+    8.2,
+    "neutral"
+   ],
+   [
+    9.0,
+    "worried"
+   ],
+   [
+    9.8,
+    "neutral"
+   ],
+   [
+    10.6,
+    "worried"
+   ],
+   [
+    11.4,
+    "neutral"
+   ],
+   [
+    12.2,
+    "worried"
+   ],
+   [
+    13.0,
+    "neutral"
+   ],
+   [
+    13.8,
+    "worried"
+   ],
+   [
+    14.6,
+    "neutral"
+   ]
+  ],
+  "gaze": [
+   [
+    3.4,
+    "car_main"
+   ],
+   [
+    9.0,
+    "limit_sign"
+   ],
+   [
+    13.7,
+    "car_main"
+   ]
+  ],
+  "pose": [
+   [
+    3.4,
+    "idle"
+   ],
+   [
+    7.0,
+    "think"
+   ],
+   [
+    10.5,
+    "cross"
+   ],
+   [
+    13.7,
+    "lookSide"
+   ]
+  ],
+  "contacts": [],
+  "blocking": [
+   [
+    3.4,
+    [
+     -2.0,
+     9.0
+    ]
+   ]
+  ]
+ },
+ {
+  "beat": "chase",
+  "who": "cop",
+  "emotion": "determined",
+  "energy": 0.9,
+  "faces": [
+   [
+    14.7,
+    "angry"
+   ],
+   [
+    15.5,
+    "worried"
+   ],
+   [
+    16.3,
+    "angry"
+   ]
+  ],
+  "gaze": [
+   [
+    14.7,
+    "car_main"
+   ]
+  ],
+  "pose": [
+   [
+    14.7,
+    "run"
+   ]
+  ],
+  "contacts": [],
+  "blocking": [
+   [
+    14.7,
+    [
+     -2.0,
+     9.0
+    ]
+   ],
+   [
+    16.8,
+    [
+     0.2,
+     9.0
+    ]
+   ]
+  ]
+ },
+ {
+  "beat": "fine",
+  "who": "cop",
+  "emotion": "officious",
+  "energy": 0.5,
+  "faces": [
+   [
+    16.9,
+    "smug"
+   ],
+   [
+    17.7,
+    "proud"
+   ],
+   [
+    18.5,
+    "smug"
+   ],
+   [
+    19.3,
+    "proud"
+   ],
+   [
+    20.1,
+    "smug"
+   ],
+   [
+    20.9,
+    "proud"
+   ],
+   [
+    21.7,
+    "smug"
+   ]
+  ],
+  "gaze": [
+   [
+    16.9,
+    "goldman"
+   ],
+   [
+    19.3,
+    "shilling_coin"
+   ],
+   [
+    21.0,
+    "goldman"
+   ]
+  ],
+  "pose": [
+   [
+    16.9,
+    "carry"
+   ],
+   [
+    19.5,
+    "idle"
+   ],
+   [
+    21.0,
+    "proud"
+   ]
+  ],
+  "contacts": [
+   {
+    "hand": "both",
+    "object": "ticket_h",
+    "from": 16.9,
+    "to": 19.4
+   }
+  ],
+  "blocking": [
+   [
+    16.9,
+    [
+     0.2,
+     9.0
+    ]
+   ]
+  ]
+ },
+ {
+  "beat": "button",
+  "who": "cop",
+  "emotion": "amused",
+  "energy": 0.8,
+  "faces": [
+   [
+    22.4,
+    "grin"
+   ],
+   [
+    23.2,
+    "smirk"
+   ],
+   [
+    24.0,
+    "grin"
+   ],
+   [
+    24.8,
+    "smirk"
+   ],
+   [
+    25.6,
+    "grin"
+   ],
+   [
+    26.4,
+    "smirk"
+   ],
+   [
+    27.2,
+    "grin"
+   ],
+   [
+    28.0,
+    "smirk"
+   ],
+   [
+    28.8,
+    "grin"
+   ],
+   [
+    29.6,
+    "smirk"
+   ]
+  ],
+  "gaze": [
+   [
+    22.4,
+    "car_main"
+   ],
+   [
+    26.1,
+    "cam"
+   ]
+  ],
+  "pose": [
+   [
+    22.4,
+    "run"
+   ],
+   [
+    26.1,
+    "carry"
+   ]
+  ],
+  "contacts": [
+   {
+    "hand": "both",
+    "object": "ticket_h",
+    "from": 26.1,
+    "to": 31
+   }
+  ],
+  "blocking": [
+   [
+    22.4,
+    [
+     0.2,
+     9.0
+    ]
+   ],
+   [
+    26.1,
+    [
+     3.9,
+     9.0
+    ]
+   ]
+  ]
+ },
+ {
+  "beat": "era",
+  "who": "goldman",
+  "emotion": "proud",
+  "energy": 0.5,
+  "faces": [
+   [
+    5.0,
+    "proud"
+   ],
+   [
+    5.8,
+    "smug"
+   ],
+   [
+    6.6,
+    "proud"
+   ],
+   [
+    7.4,
+    "smug"
+   ]
+  ],
+  "gaze": [
+   [
+    5.0,
+    "cop"
+   ]
+  ],
+  "pose": [
+   [
+    5.0,
+    "sit_chair"
+   ]
+  ],
+  "contacts": [
+   {
+    "hand": "seat",
+    "object": "car_main",
+    "from": 5.0,
+    "to": 31
+   }
+  ],
+  "blocking": [
+   [
+    5.0,
+    "car_main"
+   ]
+  ]
+ },
+ {
+  "beat": "drive",
+  "who": "goldman",
+  "emotion": "cheerful",
+  "energy": 0.7,
+  "faces": [
+   [
+    8.2,
+    "happy"
+   ],
+   [
+    9.0,
+    "grin"
+   ],
+   [
+    9.8,
+    "happy"
+   ],
+   [
+    10.6,
+    "grin"
+   ],
+   [
+    11.4,
+    "happy"
+   ],
+   [
+    12.2,
+    "grin"
+   ],
+   [
+    13.0,
+    "happy"
+   ],
+   [
+    13.8,
+    "grin"
+   ],
+   [
+    14.6,
+    "happy"
+   ],
+   [
+    15.4,
+    "grin"
+   ],
+   [
+    16.2,
+    "happy"
+   ]
+  ],
+  "gaze": [
+   [
+    8.22,
+    "cam"
+   ],
+   [
+    10.0,
+    "limit_sign"
+   ],
+   [
+    12.5,
+    "cop"
+   ],
+   [
+    15.0,
+    "cam"
+   ]
+  ],
+  "pose": [
+   [
+    8.22,
+    "sit_chair"
+   ],
+   [
+    11.0,
+    "present"
+   ],
+   [
+    14.0,
+    "sit_chair"
+   ]
+  ],
+  "contacts": [],
+  "blocking": [
+   [
+    8.22,
+    "car_main"
+   ]
+  ]
+ },
+ {
+  "beat": "fine",
+  "who": "goldman",
+  "emotion": "sheepish",
+  "energy": 0.4,
+  "faces": [
+   [
+    16.6,
+    "worried"
+   ],
+   [
+    17.4,
+    "neutral"
+   ],
+   [
+    18.2,
+    "worried"
+   ],
+   [
+    19.0,
+    "neutral"
+   ],
+   [
+    19.8,
+    "worried"
+   ],
+   [
+    20.6,
+    "neutral"
+   ],
+   [
+    21.4,
+    "worried"
+   ],
+   [
+    22.2,
+    "neutral"
+   ],
+   [
+    23.0,
+    "worried"
+   ],
+   [
+    23.8,
+    "neutral"
+   ]
+  ],
+  "gaze": [
+   [
+    16.6,
+    "cop"
+   ],
+   [
+    19.5,
+    "shilling_coin"
+   ],
+   [
+    21.0,
+    "cop"
+   ]
+  ],
+  "pose": [
+   [
+    16.6,
+    "sit_chair"
+   ],
+   [
+    19.0,
+    "shrug"
+   ],
+   [
+    21.0,
+    "sit_chair"
+   ]
+  ],
+  "contacts": [],
+  "blocking": [
+   [
+    16.6,
+    "car_main"
+   ]
+  ]
+ },
+ {
+  "beat": "button",
+  "who": "goldman",
+  "emotion": "deadpan",
+  "energy": 0.3,
+  "faces": [
+   [
+    24,
+    "smug"
+   ],
+   [
+    24.8,
+    "neutral"
+   ],
+   [
+    25.6,
+    "smug"
+   ],
+   [
+    26.4,
+    "neutral"
+   ],
+   [
+    27.2,
+    "smug"
+   ],
+   [
+    28.0,
+    "neutral"
+   ],
+   [
+    28.8,
+    "smug"
+   ],
+   [
+    29.6,
+    "neutral"
+   ]
+  ],
+  "gaze": [
+   [
+    24.0,
+    "cop"
+   ],
+   [
+    27.0,
+    "cam"
+   ]
+  ],
+  "pose": [
+   [
+    24.0,
+    "sit_chair"
+   ],
+   [
+    27.5,
+    "sit_chair"
+   ]
+  ],
+  "contacts": [],
+  "blocking": [
+   [
+    24.0,
+    "car_main"
+   ]
+  ]
+ },
+ {
+  "beat": "era",
+  "who": "grandma",
+  "emotion": "distrustful",
+  "energy": 0.4,
+  "faces": [
+   [
+    6.4,
+    "worried"
+   ],
+   [
+    7.2,
+    "angry"
+   ],
+   [
+    8.0,
+    "worried"
+   ]
+  ],
+  "gaze": [
+   [
+    6.4,
+    "car_main"
+   ],
+   [
+    7.4,
+    "car_main"
+   ]
+  ],
+  "pose": [
+   [
+    6.4,
+    "idle"
+   ],
+   [
+    7.4,
+    "cross"
+   ]
+  ],
+  "contacts": [],
+  "blocking": [
+   [
+    6.4,
+    [
+     -5.2,
+     9.0
+    ]
+   ]
+  ]
+ },
+ {
+  "beat": "era",
+  "who": "shopper",
+  "emotion": "distrustful",
+  "energy": 0.4,
+  "faces": [
+   [
+    6.4,
+    "worried"
+   ],
+   [
+    7.2,
+    "sad"
+   ],
+   [
+    8.0,
+    "worried"
+   ]
+  ],
+  "gaze": [
+   [
+    6.4,
+    "grandma"
+   ],
+   [
+    7.4,
+    "car_main"
+   ]
+  ],
+  "pose": [
+   [
+    6.4,
+    "idle"
+   ],
+   [
+    7.4,
+    "cross"
+   ]
+  ],
+  "contacts": [],
+  "blocking": [
+   [
+    6.4,
+    [
+     -4.2,
+     8.4
+    ]
+   ]
+  ]
+ },
+ {
+  "beat": "era",
+  "who": "kid",
+  "emotion": "distrustful",
+  "energy": 0.4,
+  "faces": [
+   [
+    6.4,
+    "surprised"
+   ],
+   [
+    7.2,
+    "worried"
+   ],
+   [
+    8.0,
+    "surprised"
+   ]
+  ],
+  "gaze": [
+   [
+    6.4,
+    "car_main"
+   ],
+   [
+    7.4,
+    "car_main"
+   ]
+  ],
+  "pose": [
+   [
+    6.4,
+    "idle"
+   ],
+   [
+    7.4,
+    "cross"
+   ]
+  ],
+  "contacts": [],
+  "blocking": [
+   [
+    6.4,
+    [
+     -3.4,
+     9.2
+    ]
+   ]
+  ]
+ }
+]

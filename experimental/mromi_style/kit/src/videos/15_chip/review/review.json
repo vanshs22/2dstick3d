@@ -1,0 +1,90 @@
+{
+ "plan": "c28a0983f0b8b9fe",
+ "questions": [
+  "every noun the voice says in this shot is on screen and recognisable as that thing",
+  "the place matches the words (a shop is a shop, a ship is a ship) and the time of day matches",
+  "hands touch what they hold or carry; nothing floats or sinks",
+  "seated people read as seated (seat visible or clearly implied)",
+  "all text (cards, signs, captions) is inside the frame and readable",
+  "the subject is clear: faces readable, nobody cut by the frame edge or hidden behind another"
+ ],
+ "how": "look at review/sheet.jpg (and the full-size stills); for each shot answer every question; PASS only when all are yes, else FAIL with what is wrong, fix the plan and run review again; BODY shots: look at review/body.jpg at full size and start the note with \"body:\" saying where the hips are, which way the thighs point and what the hands touch; read review/DIRECTION.md and fill \"direction\" with \"read:\" and what you checked (one move per shot, nobody frozen, gaze and hands as the words say)",
+ "shots": {
+  "s1": {
+   "verdict": "TODO",
+   "notes": ""
+  },
+  "s2": {
+   "verdict": "TODO",
+   "notes": ""
+  },
+  "s3": {
+   "verdict": "TODO",
+   "notes": ""
+  },
+  "s4": {
+   "verdict": "TODO",
+   "notes": ""
+  },
+  "s5": {
+   "verdict": "TODO",
+   "notes": ""
+  },
+  "s6": {
+   "verdict": "TODO",
+   "notes": ""
+  },
+  "s7": {
+   "verdict": "TODO",
+   "notes": ""
+  },
+  "s8": {
+   "verdict": "TODO",
+   "notes": ""
+  },
+  "s9": {
+   "verdict": "TODO",
+   "notes": ""
+  },
+  "s10": {
+   "verdict": "TODO",
+   "notes": ""
+  },
+  "s11": {
+   "verdict": "TODO",
+   "notes": ""
+  },
+  "s12": {
+   "verdict": "TODO",
+   "notes": ""
+  },
+  "s13": {
+   "verdict": "TODO",
+   "notes": ""
+  },
+  "s14": {
+   "verdict": "TODO",
+   "notes": ""
+  },
+  "s15": {
+   "verdict": "TODO",
+   "notes": ""
+  },
+  "s16": {
+   "verdict": "TODO",
+   "notes": ""
+  }
+ },
+ "body": [
+  "s1",
+  "s10",
+  "s11",
+  "s13",
+  "s14",
+  "s2",
+  "s3",
+  "s9"
+ ],
+ "direction": "",
+ "panel": ""
+}

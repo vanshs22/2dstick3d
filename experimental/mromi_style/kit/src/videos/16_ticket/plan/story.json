@@ -1,0 +1,46 @@
+{
+ "kind": "story",
+ "length": 30,
+ "true": "On 28 January 1896 Walter Arnold was fined one shilling in Kent, England, for driving at 8 mph where the limit was 2 mph: the first speeding ticket on record.",
+ "invented": "The village street, the staging of the chase, the coin on the bench and Arnold's quiet drive away.",
+ "types": {
+  "hook": "HOOK",
+  "era": "SETUP",
+  "drive": "DOUBT",
+  "limit": "ESCALATE",
+  "chase": "TURN",
+  "fine": "REVEAL",
+  "button": "BUTTON"
+ },
+ "nouns": [
+  {
+   "word": "ticket",
+   "object": "ticket_h"
+  },
+  {
+   "word": "Cars",
+   "object": "car_main"
+  },
+  {
+   "word": "car",
+   "object": "car_main"
+  },
+  {
+   "word": "limit",
+   "object": "limit_sign"
+  },
+  {
+   "word": "ticket#2",
+   "object": "ticket_h"
+  },
+  {
+   "word": "shilling",
+   "object": "shilling_coin"
+  },
+  {
+   "word": "ticket#3",
+   "object": "ticket_h"
+  }
+ ],
+ "waivers": []
+}

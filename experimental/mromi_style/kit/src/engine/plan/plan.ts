@@ -8,7 +8,7 @@ import {type PersonP, type ActName, seq, sitK} from '../chars/rig';
 import {RS} from '../set/kit';
 import {boxOf} from '../set/props';
 import {PH_H} from '../set/ph_dims';
-import type {WorldPlan, WObj} from '../set/world';
+import {pathAt, type WorldPlan, type WObj} from '../set/world';
 type V3 = [number, number, number];
 type Ref = string | number;
 type Words = [string, number, number][];
@@ -44,9 +44,9 @@ export function objectAt(w: WorldPlan, place: string, id: string): {p: V3; o: WO
 function hOf(o: WObj) { return (o.h ?? (o.model ? PH_H[o.model] : undefined) ?? 0.5) * RS; }
 
 /** seats of every place, for the SEAT gate: objects with a seat height */
-export function seatsOf(w: WorldPlan): Record<string, {p: V3; top: number; r: number}> {
-  const out: Record<string, {p: V3; top: number; r: number}> = {};
-  for (const [pid, pl] of Object.entries(w.places)) for (const o of pl.objects) if (o.seat) out[o.id] = {p: objectAt(w, pid, o.id)!.p, top: o.seat * RS, r: 0.2};
+export function seatsOf(w: WorldPlan): Record<string, {p: V3; top: number; r: number; path?: WObj['path']}> {
+  const out: Record<string, {p: V3; top: number; r: number; path?: WObj['path']}> = {};
+  for (const [pid, pl] of Object.entries(w.places)) for (const o of pl.objects) if (o.seat) out[o.id] = {p: objectAt(w, pid, o.id)!.p, top: o.seat * RS, r: 0.2, ...(o.path ? {path: o.path} : {})};
   return out;
 }
 /** camera PROPS (centre, size) for prop:<id> shot subjects: every model object, from its height */
@@ -57,7 +57,7 @@ export function propsOf(w: WorldPlan): Record<string, [V3, V3]> {
     if (o.kind === 'model') { const h = hOf(o); out[o.id] = [[p[0], p[1] + h / 2, p[2]], [h * 0.8, h, h * 0.8]]; }
     else if (o.kit === 'Bx' && P.s) out[o.id] = [p, P.s];                                  // a box is centred on p
     else if (o.kit === 'Cyl') out[o.id] = [[p[0], p[1] + P.h / 2, p[2]], [2 * P.r, P.h, 2 * P.r]];
-    else if (o.kit) { const b = boxOf(o.kit, p, P); if (b) out[o.id] = b; }
+    else if (o.kit) { const b = boxOf(o.kit, p, {...P, ry: o.path ? pathAt(o, 0).ry : o.ry}); if (b) out[o.id] = b; }
   }
   return out;
 }
@@ -121,6 +121,9 @@ export function planPeople(acting: ActRow[], words: Words, w: WorldPlan, shots: 
       c.talk = c.act === 'talk';
       // seated: on the seat the blocking named; k comes from the rig's sit_chair entry curve
       const sitKey = at(tr.block.map((b) => ({t: b.t, v: b.seat})), t);
+      // a seat on a moving object (the driver of a car): ride the path, facing the way it heads
+      const sob = sitKey ? objectAt(w, placeAtT(t), sitKey)?.o : undefined;
+      if (sob?.path && sitKey) { const q = pathAt(sob, t), q0 = pathAt(sob, 0); c.p = [p[0] + q.x - q0.x, 0, p[2] + q.z - q0.z]; }
       if (c.act === 'sit_chair' && sitKey) {
         c.sit = {y: seats[sitKey].top, k: sitK(c.lf ?? 0), id: sitKey};
         // drawn side-on, facing the way the seat faces: a flat card seated facing the camera hides its bent legs behind the body and

@@ -200,8 +200,8 @@ arr(story.nouns).forEach((n, i) => {
   if (!objs[n.object]) { fail('ref', 'story.json', `nouns[${i}]: object "${n.object}" not in world.json`); return; }
   const t = resolve(n.word);
   if (t == null) return;
-  // an object carried by a person (a 'both' contact) is framed with them
-  const carriers = acting.filter(a => arr(a.contacts).some(c => c.hand === 'both' && c.object === n.object)).map(a => a.who);
+  // an object carried by a person (a 'both' contact) or sat in or on (a 'seat' contact: the driver of a car) is framed with them
+  const carriers = acting.filter(a => arr(a.contacts).some(c => (c.hand === 'both' || c.hand === 'seat') && c.object === n.object)).map(a => a.who);
   const framed = spans.some(x => (subIds(x.s).includes(n.object) || subIds(x.s).some(p => carriers.includes(p)) || x.s.fg === n.object || sceneById[x.s.scene]?.layers?.landmark === n.object) && inPlace(x.s, n.object) && x.a <= t + 0.1 + EPS && x.b >= t - 0.1 - EPS);
   if (!framed) fail('noun', 'story.json', `nouns[${i}] "${n.word}" (${t} s): no shot frames "${n.object}" within 0.1 s`);
 });
@@ -255,10 +255,11 @@ for (const [pid, pl] of Object.entries(world)) {
   if (lintWaived('realness', pid)) continue;
   const kind = String(pl.kind ?? '').toLowerCase(), names = arr(pl.objects).map(o => [o.id, o.model ?? '', o.kit ?? ''].join(' ').toLowerCase().replace(/_/g, ' ')).join(' | ');
   const exterior = /\b(exterior|outside|street|front)\b/.test(kind) && !/\b(interior|inside)\b/.test(kind);
-  for (const [re, groups] of FIT) if (re.test(kind)) {
-    const miss = Object.entries(groups).filter(([, g]) => !g.test(names)).map(([k]) => k);
+  // the head noun is the last place word ("restaurant kitchen interior" is a kitchen): pick the list whose word matches latest
+  const hit = FIT.map(([re, groups]) => [kind.search(re), groups]).filter(([i]) => i >= 0).sort((a, b) => b[0] - a[0])[0];
+  if (hit) {
+    const miss = Object.entries(hit[1]).filter(([, g]) => !g.test(names)).map(([k]) => k);
     if (miss.length) fail('realness', 'world.json', `place "${pid}" (${pl.kind}) is missing what a real one has: ${miss.join(', ')}. Build them (a model or a kit prop) or waive`);
-    break;
   }
   if (INTERIOR.test(kind) && !exterior) {
     const need = {floor: arr(pl.objects).some(o => o.kind === 'ground') || /floor/.test(names), walls: /wall/.test(names), ceiling: /ceiling|roof/.test(names), light: /lamp|light|practical|lantern|candle/.test(names)};

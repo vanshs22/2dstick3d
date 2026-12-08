@@ -1,0 +1,46 @@
+{
+ "kind": "story",
+ "length": 30,
+ "true": "The potato chip is said to have been invented in 1853 at Saratoga Springs, New York, when chef George Crum sliced potatoes paper thin for a customer who kept sending back thick fried ones.",
+ "invented": "The exact words, the plate sent out as a joke, and the whole town queueing for chips (the legend itself is unproven).",
+ "types": {
+  "hook": "HOOK",
+  "order": "SETUP",
+  "thick": "DOUBT",
+  "slice": "ESCALATE",
+  "plate": "TURN",
+  "bite": "REVEAL",
+  "button": "BUTTON"
+ },
+ "nouns": [
+  {
+   "word": "chips",
+   "object": "plate_chips_k"
+  },
+  {
+   "word": "potatoes",
+   "object": "plate_fries"
+  },
+  {
+   "word": "potato#2",
+   "object": "spuds"
+  },
+  {
+   "word": "salt",
+   "object": "salt_shaker"
+  },
+  {
+   "word": "plate",
+   "object": "plate_chips_k"
+  },
+  {
+   "word": "chips#2",
+   "object": "plate_chips_d"
+  },
+  {
+   "word": "chip",
+   "object": "plate_chips_k"
+  }
+ ],
+ "waivers": []
+}

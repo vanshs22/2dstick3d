@@ -1,0 +1,737 @@
+[
+ {
+  "beat": "hook",
+  "who": "goldman",
+  "emotion": "smug",
+  "energy": 0.5,
+  "faces": [
+   [
+    0,
+    "smirk"
+   ],
+   [
+    0.8,
+    "grin"
+   ],
+   [
+    1.6,
+    "smirk"
+   ]
+  ],
+  "gaze": [
+   [
+    0,
+    "cam"
+   ]
+  ],
+  "pose": [
+   [
+    0,
+    "carry"
+   ]
+  ],
+  "contacts": [
+   {
+    "hand": "both",
+    "object": "plate_chips_k",
+    "from": -1,
+    "to": 2.2
+   }
+  ],
+  "blocking": [
+   [
+    0,
+    [
+     -0.55,
+     6.85
+    ]
+   ]
+  ]
+ },
+ {
+  "beat": "slice",
+  "who": "goldman",
+  "emotion": "fed up",
+  "energy": 0.7,
+  "faces": [
+   [
+    10.44,
+    "angry"
+   ],
+   [
+    11.24,
+    "tired"
+   ],
+   [
+    12.04,
+    "angry"
+   ],
+   [
+    12.14,
+    "smug"
+   ],
+   [
+    12.94,
+    "proud"
+   ],
+   [
+    13.74,
+    "smug"
+   ],
+   [
+    14.44,
+    "grin"
+   ],
+   [
+    15.24,
+    "proud"
+   ],
+   [
+    16.04,
+    "grin"
+   ]
+  ],
+  "gaze": [
+   [
+    10.44,
+    "rancher"
+   ],
+   [
+    12.14,
+    "spuds"
+   ],
+   [
+    14.44,
+    "pan_k"
+   ],
+   [
+    15.6,
+    "salt_shaker"
+   ]
+  ],
+  "pose": [
+   [
+    10.44,
+    "cross"
+   ],
+   [
+    12.14,
+    "push"
+   ],
+   [
+    13.6,
+    "flex"
+   ],
+   [
+    14.44,
+    "present"
+   ],
+   [
+    15.5,
+    "point"
+   ]
+  ],
+  "contacts": [],
+  "blocking": [
+   [
+    10.44,
+    [
+     -0.55,
+     6.85
+    ]
+   ]
+  ]
+ },
+ {
+  "beat": "plate",
+  "who": "goldman",
+  "emotion": "cheeky",
+  "energy": 0.6,
+  "faces": [
+   [
+    16.78,
+    "smirk"
+   ],
+   [
+    17.58,
+    "smug"
+   ],
+   [
+    18.38,
+    "smirk"
+   ]
+  ],
+  "gaze": [
+   [
+    16.78,
+    "plate_chips_k"
+   ],
+   [
+    17.9,
+    "cam"
+   ]
+  ],
+  "pose": [
+   [
+    16.78,
+    "carry"
+   ]
+  ],
+  "contacts": [
+   {
+    "hand": "both",
+    "object": "plate_chips_k",
+    "from": 16.78,
+    "to": 18.3
+   }
+  ],
+  "blocking": [
+   [
+    16.78,
+    [
+     -0.55,
+     6.85
+    ]
+   ]
+  ]
+ },
+ {
+  "beat": "button",
+  "who": "goldman",
+  "emotion": "smug",
+  "energy": 0.4,
+  "faces": [
+   [
+    26.3,
+    "smug"
+   ],
+   [
+    27.1,
+    "grin"
+   ],
+   [
+    27.9,
+    "smug"
+   ],
+   [
+    28.7,
+    "grin"
+   ],
+   [
+    29.5,
+    "smug"
+   ]
+  ],
+  "gaze": [
+   [
+    26.32,
+    "plate_chips_k"
+   ],
+   [
+    28.4,
+    "cam"
+   ]
+  ],
+  "pose": [
+   [
+    26.32,
+    "idle"
+   ],
+   [
+    27.8,
+    "proud"
+   ],
+   [
+    29.0,
+    "present"
+   ]
+  ],
+  "contacts": [],
+  "blocking": [
+   [
+    26.32,
+    [
+     -0.55,
+     6.85
+    ]
+   ]
+  ]
+ },
+ {
+  "beat": "order",
+  "who": "rancher",
+  "emotion": "impatient",
+  "energy": 0.4,
+  "faces": [
+   [
+    2.3,
+    "neutral"
+   ],
+   [
+    3.1,
+    "worried"
+   ],
+   [
+    3.9,
+    "neutral"
+   ],
+   [
+    4.7,
+    "worried"
+   ],
+   [
+    5.5,
+    "neutral"
+   ],
+   [
+    6.3,
+    "worried"
+   ],
+   [
+    7.1,
+    "neutral"
+   ],
+   [
+    7.9,
+    "worried"
+   ]
+  ],
+  "gaze": [
+   [
+    2.3,
+    "plate_fries"
+   ]
+  ],
+  "pose": [
+   [
+    2.3,
+    "sit_chair"
+   ],
+   [
+    4.2,
+    "think"
+   ],
+   [
+    6.0,
+    "shrug"
+   ]
+  ],
+  "contacts": [
+   {
+    "hand": "seat",
+    "object": "chair_c",
+    "from": 2.3,
+    "to": 24.4
+   }
+  ],
+  "blocking": [
+   [
+    2.3,
+    "chair_c"
+   ]
+  ]
+ },
+ {
+  "beat": "thick",
+  "who": "rancher",
+  "emotion": "angry",
+  "energy": 0.8,
+  "faces": [
+   [
+    8.46,
+    "angry"
+   ],
+   [
+    9.26,
+    "rage"
+   ],
+   [
+    10.06,
+    "angry"
+   ],
+   [
+    10.4,
+    "neutral"
+   ],
+   [
+    11.2,
+    "tired"
+   ],
+   [
+    12.0,
+    "neutral"
+   ],
+   [
+    12.8,
+    "tired"
+   ],
+   [
+    13.6,
+    "neutral"
+   ],
+   [
+    14.4,
+    "tired"
+   ],
+   [
+    15.2,
+    "neutral"
+   ],
+   [
+    16.0,
+    "tired"
+   ],
+   [
+    16.8,
+    "neutral"
+   ],
+   [
+    17.6,
+    "tired"
+   ],
+   [
+    18.4,
+    "neutral"
+   ]
+  ],
+  "gaze": [
+   [
+    8.46,
+    "cam"
+   ],
+   [
+    10.4,
+    "plate_fries"
+   ],
+   [
+    14.0,
+    "plate_fries"
+   ]
+  ],
+  "pose": [
+   [
+    8.46,
+    "point"
+   ],
+   [
+    10.4,
+    "cross"
+   ],
+   [
+    13.5,
+    "tired"
+   ],
+   [
+    16.2,
+    "sit_chair"
+   ]
+  ],
+  "contacts": [],
+  "blocking": [
+   [
+    8.46,
+    "chair_c"
+   ]
+  ]
+ },
+ {
+  "beat": "bite",
+  "who": "rancher",
+  "emotion": "delighted",
+  "energy": 0.7,
+  "faces": [
+   [
+    18.7,
+    "surprised"
+   ],
+   [
+    19.5,
+    "happy"
+   ],
+   [
+    19.86,
+    "grin"
+   ],
+   [
+    20.66,
+    "happy"
+   ],
+   [
+    21.46,
+    "grin"
+   ],
+   [
+    22.26,
+    "happy"
+   ],
+   [
+    23.06,
+    "grin"
+   ],
+   [
+    23.86,
+    "happy"
+   ],
+   [
+    24.66,
+    "grin"
+   ],
+   [
+    25.46,
+    "happy"
+   ]
+  ],
+  "gaze": [
+   [
+    18.7,
+    "plate_chips_d"
+   ],
+   [
+    20.3,
+    "cam"
+   ],
+   [
+    22.0,
+    "shopper"
+   ]
+  ],
+  "pose": [
+   [
+    18.7,
+    "sit_chair"
+   ],
+   [
+    19.9,
+    "cheer"
+   ],
+   [
+    22.4,
+    "sit_chair"
+   ]
+  ],
+  "contacts": [
+   {
+    "hand": "right",
+    "object": "plate_chips_d",
+    "from": 19.2,
+    "to": 19.8
+   }
+  ],
+  "blocking": [
+   [
+    18.7,
+    "chair_c"
+   ]
+  ]
+ },
+ {
+  "beat": "bite",
+  "who": "shopper",
+  "emotion": "eager",
+  "energy": 0.8,
+  "faces": [
+   [
+    21.0,
+    "happy"
+   ],
+   [
+    21.8,
+    "grin"
+   ],
+   [
+    22.6,
+    "happy"
+   ],
+   [
+    23.4,
+    "grin"
+   ],
+   [
+    24.2,
+    "happy"
+   ],
+   [
+    25.0,
+    "grin"
+   ],
+   [
+    25.8,
+    "happy"
+   ]
+  ],
+  "gaze": [
+   [
+    21.0,
+    "plate_chips_d"
+   ],
+   [
+    23.0,
+    "rancher"
+   ]
+  ],
+  "pose": [
+   [
+    21.0,
+    "cheer"
+   ],
+   [
+    22.8,
+    "point"
+   ],
+   [
+    24.0,
+    "bounce"
+   ]
+  ],
+  "contacts": [],
+  "blocking": [
+   [
+    21.0,
+    [
+     1.6,
+     8.9
+    ]
+   ]
+  ]
+ },
+ {
+  "beat": "bite",
+  "who": "shopper2",
+  "emotion": "eager",
+  "energy": 0.8,
+  "faces": [
+   [
+    21.1,
+    "grin"
+   ],
+   [
+    21.9,
+    "surprised"
+   ],
+   [
+    22.7,
+    "grin"
+   ],
+   [
+    23.5,
+    "surprised"
+   ],
+   [
+    24.3,
+    "grin"
+   ],
+   [
+    25.1,
+    "surprised"
+   ],
+   [
+    25.9,
+    "grin"
+   ]
+  ],
+  "gaze": [
+   [
+    21.1,
+    "plate_chips_d"
+   ],
+   [
+    23.0,
+    "rancher"
+   ]
+  ],
+  "pose": [
+   [
+    21.1,
+    "cheer"
+   ],
+   [
+    22.8,
+    "point"
+   ],
+   [
+    24.0,
+    "bounce"
+   ]
+  ],
+  "contacts": [],
+  "blocking": [
+   [
+    21.1,
+    [
+     -1.0,
+     9.1
+    ]
+   ]
+  ]
+ },
+ {
+  "beat": "bite",
+  "who": "kid",
+  "emotion": "eager",
+  "energy": 0.8,
+  "faces": [
+   [
+    21.2,
+    "surprised"
+   ],
+   [
+    22.0,
+    "happy"
+   ],
+   [
+    22.8,
+    "surprised"
+   ],
+   [
+    23.6,
+    "happy"
+   ],
+   [
+    24.4,
+    "surprised"
+   ],
+   [
+    25.2,
+    "happy"
+   ],
+   [
+    26.0,
+    "surprised"
+   ]
+  ],
+  "gaze": [
+   [
+    21.2,
+    "plate_chips_d"
+   ],
+   [
+    23.0,
+    "rancher"
+   ]
+  ],
+  "pose": [
+   [
+    21.2,
+    "cheer"
+   ],
+   [
+    22.8,
+    "point"
+   ],
+   [
+    24.0,
+    "bounce"
+   ]
+  ],
+  "contacts": [],
+  "blocking": [
+   [
+    21.2,
+    [
+     0.7,
+     9.5
+    ]
+   ]
+  ]
+ }
+]

@@ -1,0 +1,48 @@
+[
+ {
+  "id": "dining_day",
+  "place": "dining",
+  "time": "indoor",
+  "weather": "clear",
+  "why": "the dining room where the customer sends his plate back",
+  "layers": {
+   "fg": "table_2",
+   "action": "floor",
+   "landmark": "sign_back"
+  },
+  "key_dir": [
+   -3,
+   5,
+   4
+  ],
+  "warm": "#ffd9a8",
+  "cool": "#6f8fb8",
+  "life": [
+   "lamp_light"
+  ],
+  "hero_prop": "plate_chips_d"
+ },
+ {
+  "id": "kitchen_day",
+  "place": "kitchen",
+  "time": "indoor",
+  "weather": "clear",
+  "why": "the kitchen where Crum loses his temper and slices",
+  "layers": {
+   "fg": "worktop",
+   "action": "k_floor",
+   "landmark": "stove"
+  },
+  "key_dir": [
+   -3,
+   5,
+   4
+  ],
+  "warm": "#ffc890",
+  "cool": "#5f7fb0",
+  "life": [
+   "stove_light"
+  ],
+  "hero_prop": "plate_chips_k"
+ }
+]

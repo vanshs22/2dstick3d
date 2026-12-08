@@ -12,8 +12,9 @@ import {stage, velocities} from '../core/staging';
 import {camAt, oldF, charPts, viewOf, applyCam, ASPECT} from '../camera/camera';
 import {computePose, SEAT_CUSHION} from '../chars/rig';
 import {SK, LOOKS} from '../chars/charparts';
+import {pathAt} from '../set/world';
 import * as STORY from '@story/solids';
-type Seat = {p: [number, number, number]; top: number; r: number};
+type Seat = {p: [number, number, number]; top: number; r: number; path?: [number, number, number][]};
 type Contact = {f: number; who: string; hand: 'L' | 'R'; p: [number, number, number]};
 const SEATS: Record<string, Seat> = (STORY as any).SEATS ?? {};
 const CONTACTS: Contact[] = (STORY as any).CONTACTS ?? [];
@@ -28,7 +29,9 @@ export function body(): BodyIssue[] {
       const feet = pose.y * S * pose.sq;   // ground solve: the lowest foot sits at p.y (rig units) above the floor
       if (Math.abs(feet) > 0.03) out.push({kind: 'SEAT', key: c.key, f: fr, msg: `${p.who} feet ${feet > 0 ? 'off' : 'into'} the floor by ${Math.abs(feet).toFixed(2)} m (sit k=${k.toFixed(2)})`});
       if (k < 0.999) return;
-      const s = p.sit.id ? SEATS[p.sit.id] : undefined;
+      let s = p.sit.id ? SEATS[p.sit.id] : undefined;
+      /* a seat on a moving object (car) follows its path */
+      if (s?.path) { const q = pathAt({path: s.path} as any, rt), q0 = pathAt({path: s.path} as any, 0); s = {...s, p: [s.p[0] + q.x - q0.x, s.p[1], s.p[2] + q.z - q0.z]}; }
       if (!s) { out.push({kind: 'SEAT', key: c.key, f: fr, msg: `${p.who} seated on unknown seat '${p.sit.id}' (add it to SEATS)`}); return; }
       if (Math.abs(p.sit.y - s.top) > 0.03) out.push({kind: 'SEAT', key: c.key, f: fr, msg: `${p.who} sit.y ${p.sit.y.toFixed(2)} but ${p.sit.id} top is ${s.top.toFixed(2)}`});
       if (Math.hypot(p.p[0] - s.p[0], p.p[2] - s.p[2]) > s.r) out.push({kind: 'SEAT', key: c.key, f: fr, msg: `${p.who} hips off ${p.sit.id} (${Math.hypot(p.p[0] - s.p[0], p.p[2] - s.p[2]).toFixed(2)} m from its centre)`});
