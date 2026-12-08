@@ -110,7 +110,9 @@
             "Teacup",
             "Sign",
             "Shelves",
-            "ShopFront"
+            "ShopFront",
+            "Chair",
+            "CafeTable"
           ]
         },
         "props": {

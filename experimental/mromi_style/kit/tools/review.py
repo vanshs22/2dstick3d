@@ -30,8 +30,12 @@ def plan_hash(v):
     return h.hexdigest()[:16]
 def rows(v):
     """[(shot, frame, label)] from the generated timeline (cut times) and the plan."""
-    js = ("import {SHOT_REAL, WORDS_REAL, END_REAL} from '@story/timeline';\n"
-          "console.log(JSON.stringify({cuts: SHOT_REAL, words: WORDS_REAL, end: END_REAL}));\n")
+    js = ("import {SHOT_REAL, WORDS_REAL, END_REAL} from '@story/timeline';\nimport * as ST from '@story/stage';\n"
+          "import {oldF} from './engine/camera/camera';\nimport {TOTAL} from './engine/core/clock';\n"
+          "const body: number[] = [];\n"   # frames where someone sits, kneels, carries or holds, or a held object moves (HELD keeps a set-down object's rest place): their still is looked at full size
+          "for (let fr = 0; fr < TOTAL; fr += 3) { const f = oldF(fr / 30), H = (ST as any).HELD ? (ST as any).HELD : () => ({});\n"
+          "  if (JSON.stringify(H(f)) !== JSON.stringify(H(f + 6)) || ST.stage(f).people.some((q: any) => q.sit || q.hold || q.basket || /sit|kneel|carry|crouch/.test(q.act ?? ''))) body.push(fr); }\n"
+          "console.log(JSON.stringify({cuts: SHOT_REAL, words: WORDS_REAL, end: END_REAL, body}));\n")
     tmp = os.path.join(root, 'src', '_review.ts'); open(tmp, 'w').write(js)
     try: out = subprocess.run(['npx', 'tsx', '--tsconfig', f'src/videos/{v}/tsconfig.json', 'src/_review.ts'], cwd=root, capture_output=True, text=True, check=True).stdout
     finally: os.remove(tmp)
@@ -43,7 +47,7 @@ def rows(v):
         b = cuts[i + 1][1] if i + 1 < len(cuts) else T['end']
         said = ' '.join(w[0] for w in T['words'] if a - 0.01 <= w[1] < b - 0.01)
         sh = next(s for s in shots if s['name'] == n)
-        R.append((n, round((a + b) / 2 * 30), f"{n} {a:.1f}-{b:.1f}s {sh['intent']} {sh['sub']} {sh.get('from', '')}{'>' + sh['to'] if sh.get('to') else ''} | {said}"))
+        R.append((n, round((a + b) / 2 * 30), ("BODY " if any(a * 30 <= x < b * 30 for x in T['body']) else "") + f"{n} {a:.1f}-{b:.1f}s {sh['intent']} {sh['sub']} {sh.get('from', '')}{'>' + sh['to'] if sh.get('to') else ''} | {said}"))
         for nn in story.get('nouns', []):
             w, k = (nn['word'].split('#') + ['1'])[:2]; hits = [x for x in T['words'] if norm(x[0]) == norm(w)]
             if len(hits) >= int(k) and a - 0.01 <= hits[int(k) - 1][1] < b - 0.01:
@@ -71,6 +75,19 @@ elif cmd == 'sheet':
     os.makedirs(os.path.join(vdir(v), 'review'), exist_ok=True); sheet.save(os.path.join(vdir(v), 'review', 'sheet.jpg'), quality=88)
     rv = {"plan": plan_hash(v), "questions": QUESTIONS, "how": "look at review/sheet.jpg (and the full-size stills); for each shot answer every question; PASS only when all are yes, else FAIL with what is wrong, fix the plan and run review again",
           "shots": {n: {"verdict": "TODO", "notes": ""} for n, _, _ in R}}
+    # BODY shots (someone sits, kneels, carries or holds): a 270 px thumbnail hid a sitter whose thighs bent backward, in front of a
+    # chair nobody could see (tea-bag review 3, passed by mistake). Their stills go on body.jpg at full size, and their notes must
+    # start with "body:" and say what the body does (where the hips are, which way the thighs point, what the hands are on).
+    B = [(n, f, lab) for n, f, lab in R if lab.startswith('BODY ')]
+    if B:
+        bw, bh = 540, 960; bs = Image.new('RGB', (min(3, len(B)) * bw, ((len(B) + 2) // 3) * (bh + 30)), '#111'); bg = ImageDraw.Draw(bs)
+        for i, (n, f, lab) in enumerate(B):
+            x, y = (i % 3) * bw, (i // 3) * (bh + 30); p = os.path.join(d, f'f{f}.png')
+            if os.path.exists(p): bs.paste(Image.open(p).convert('RGB'), (x, y))
+            bg.text((x + 4, y + bh + 6), lab[:70], fill='#eee', font=font)
+        bs.save(os.path.join(vdir(v), 'review', 'body.jpg'), quality=90)
+    rv['body'] = sorted({n for n, _, _ in B})
+    rv['how'] += '; BODY shots: look at review/body.jpg at full size and start the note with "body:" saying where the hips are, which way the thighs point and what the hands touch'
     json.dump(rv, open(os.path.join(vdir(v), 'review', 'review.json'), 'w'), indent=1)
     print(f"review: {len(R)} stills -> src/videos/{v}/review/sheet.jpg; fill src/videos/{v}/review/review.json")
 elif cmd == 'ok':
@@ -79,5 +96,6 @@ elif cmd == 'ok':
     rv = json.load(open(p))
     if rv.get('plan') != plan_hash(v): print('REVIEW: stale (the plan or the words changed since the review): run tools/review.sh again'); sys.exit(1)
     bad = [f"{n}: {s['verdict']} {s.get('notes', '')}" for n, s in rv['shots'].items() if s.get('verdict') != 'PASS']
+    bad += [f"{n}: BODY shot without a 'body:' note (look at review/body.jpg full size)" for n in rv.get('body', []) if not rv['shots'].get(n, {}).get('notes', '').startswith('body:')]
     if bad: print('REVIEW: not passed\n  ' + '\n  '.join(bad)); sys.exit(1)
     print(f"REVIEW: PASS ({len(rv['shots'])} shots)")

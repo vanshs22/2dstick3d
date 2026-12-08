@@ -830,38 +830,47 @@
     },
     {
      "id": "table",
-     "kind": "model",
-     "model": "WoodenTable_01",
+     "kind": "kit",
+     "kit": "CafeTable",
      "p": [
-      -0.1,
-      0,
-      8.1
-     ],
-     "h": 0.75,
-     "why": "mesh is 0.55 m; a real table top is 0.75 m"
-    },
-    {
-     "id": "chair",
-     "kind": "model",
-     "model": "WoodenChair_01",
-     "p": [
-      -0.9,
+      -0.3,
       0,
       8.3
      ],
-     "ry": 0.8,
-     "h": 0.9,
+     "props": {
+      "s": [
+       0.7,
+       0.7
+      ],
+      "h": 0.75
+     },
+     "why": "a small cafe table she sits at"
+    },
+    {
+     "id": "chair",
+     "kind": "kit",
+     "kit": "Chair",
+     "p": [
+      -0.95,
+      0,
+      8.3
+     ],
+     "ry": 1.5708,
+     "props": {
+      "seat": 0.45,
+      "back": 0.9
+     },
      "seat": 0.45,
-     "why": "mesh is 2.27 m (wrong unit); a real chair is 0.9 m with a 0.45 m seat"
+     "why": "side-on to the camera so the sit reads: thighs forward, shins down"
     },
     {
      "id": "cup",
      "kind": "kit",
      "kit": "Teacup",
      "p": [
-      -0.25,
+      -0.42,
       0.45,
-      8.25
+      8.3
      ],
      "props": {
       "r": 0.035,

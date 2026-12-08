@@ -35,8 +35,14 @@ boxes for buildings and a sunset behind a "night" street. So:
    (nouns visible and recognisable; place and time of day match the words; hands on held things, nothing floating; seated reads as
    seated; all text inside the frame; faces readable, nobody cut or hidden). `render.sh` refuses to run until the review is PASS for the
    current plan (a plan change makes it stale).
-3. Send the user the review sheet before rendering the animatic.
-4. When your eyes see a fault that a gate passed, fix the gate first, with a fixture or check that fails on the faulty plan, then fix the plan.
+   BODY shots (someone sits, kneels, carries or holds) also go on `review/body.jpg` at full size; their note must start with
+   `body:` and say where the hips are, which way the thighs point and what the hands touch (`review.py ok` refuses otherwise).
+   A 270 px thumbnail hid a sitter squatting in front of a chair nobody could see, and the review passed it.
+3. A sit reads only side-on: seated people are drawn in profile as the seat faces (gate SEAT fails a camera-facing sit), so turn
+   the chair side-on to the camera (`ry` near +-pi/2). Use the built `Chair` and `CafeTable` kits: the Poly Haven chair scaled from
+   a 2.27 m mesh drew as a thin dark frame.
+4. Send the user the review sheet before rendering the animatic.
+5. When your eyes see a fault that a gate passed, fix the gate first, with a fixture or check that fails on the faulty plan, then fix the plan.
 Engine traps found this way (fixed, keep them fixed): Building facades must be loaded (`worldModels` lists their kits; a missing model
 now throws instead of drawing nothing); the night HDRI's town glow reads as a sunset, so night scenes use a plain dark sky; the place
 switches on the camera's cut FRAME, not the exact second; a character appears only in the place of their latest blocking key.

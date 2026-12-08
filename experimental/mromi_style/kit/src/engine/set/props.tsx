@@ -5,7 +5,7 @@
 import React, {useMemo} from 'react';
 import * as THREE from 'three';
 import {useCurrentFrame} from 'remotion';
-import {cv, type V3} from './kit';
+import {cv, RS, type V3} from './kit';
 
 const M = (c: string, r = 0.6, e?: string, ei = 0) => <meshStandardMaterial color={c} roughness={r} emissive={e ?? '#000000'} emissiveIntensity={ei} />;
 
@@ -39,6 +39,28 @@ export const Teacup: React.FC<{p: V3; r?: number; h?: number; ry?: number; bagAt
     {sink >= 0 && <group position={[0, h * 0.08 + h * (0.95 - 0.35 * sink), 0]}><Pouch p={[0, 0, 0]} h={h * 0.7} tag={false} />
       <mesh position={[-r * 0.5, h * 0.5, 0]} rotation={[0, 0, 0.7]}><cylinderGeometry args={[h * 0.01, h * 0.01, h * 0.8, 6]} />{M('#d8cfbf', 0.9)}</mesh>
       <mesh position={[-r * 1.25, -h * 0.05, 0]} castShadow><boxGeometry args={[h * 0.25, h * 0.3, h * 0.02]} />{M('#c8402e', 0.6)}</mesh></group>}
+  </group>);
+};
+
+/** a wooden side chair, built so it reads at any size: seat board, four legs, a back with two slats. It faces local +z (ry turns
+ *  it). seat = seat-top height in real m (default 0.45), back = back-top height in real m (default 0.9). The Poly Haven chair,
+ *  scaled from a 2.27 m mesh, drew as a thin dark frame nobody could see behind the sitter (tea-bag review 3). */
+export const Chair: React.FC<{p: V3; ry?: number; seat?: number; back?: number; c?: string}> = ({p, ry = 0, seat = 0.45, back = 0.9, c = '#8a5a34'}) => {
+  const st = seat * RS, bt = back * RS, w = 0.42 * RS, d = 0.4 * RS, th = 0.035 * RS, lg = 0.035 * RS;
+  return (<group position={p} rotation={[0, ry, 0]}>
+    <mesh position={[0, st - th / 2, 0]} castShadow receiveShadow><boxGeometry args={[w, th, d]} />{M(c, 0.55)}</mesh>
+    {[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b], i) => <mesh key={i} position={[a * (w / 2 - lg), (st - th) / 2, b * (d / 2 - lg)]} castShadow><boxGeometry args={[lg, st - th, lg]} />{M(c, 0.6)}</mesh>)}
+    {[-1, 1].map((a, i) => <mesh key={'b' + i} position={[a * (w / 2 - lg), (st + bt) / 2, -d / 2 + lg / 2]} castShadow><boxGeometry args={[lg, bt - st, lg]} />{M(c, 0.6)}</mesh>)}
+    {[0.55, 0.85].map((k, i) => <mesh key={'s' + i} position={[0, st + (bt - st) * k, -d / 2 + lg / 2]} castShadow><boxGeometry args={[w, (bt - st) * 0.14, lg * 0.8]} />{M(c, 0.55)}</mesh>)}
+  </group>);
+};
+
+/** a small square cafe table: top slab and four legs. s = [w, d] real m (default 0.7 x 0.7), h = top height real m (default 0.75) */
+export const CafeTable: React.FC<{p: V3; ry?: number; s?: [number, number]; h?: number; c?: string}> = ({p, ry = 0, s = [0.7, 0.7], h = 0.75, c = '#7a4a2c'}) => {
+  const W = s[0] * RS, D = s[1] * RS, H = h * RS, th = 0.04 * RS, lg = 0.045 * RS;
+  return (<group position={p} rotation={[0, ry, 0]}>
+    <mesh position={[0, H - th / 2, 0]} castShadow receiveShadow><boxGeometry args={[W, th, D]} />{M(c, 0.45)}</mesh>
+    {[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b], i) => <mesh key={i} position={[a * (W / 2 - lg), (H - th) / 2, b * (D / 2 - lg)]} castShadow><boxGeometry args={[lg, H - th, lg]} />{M(c, 0.55)}</mesh>)}
   </group>);
 };
 
@@ -93,6 +115,8 @@ export function boxOf(kit: string, p: V3, P: Record<string, any>): [V3, V3] | nu
   if (kit === 'Pouch') { const h = P.h ?? 0.05; return [[p[0], p[1] + h / 2, p[2]], [h * 0.8, h, h * 0.56]]; }
   if (kit === 'Teacup') { const r = P.r ?? 0.035, h = (P.h ?? 0.055) * 1.08; return [[p[0], p[1] + h / 2, p[2]], [r * 3.2, h, r * 3.2]]; }
   if (kit === 'Sign') return [p, [P.s[0], P.s[1], 0.03]];
+  if (kit === 'Chair') { const h = (P.back ?? 0.9) * RS; return [[p[0], p[1] + h / 2, p[2]], [0.42 * RS, h, 0.4 * RS]]; }
+  if (kit === 'CafeTable') { const s = P.s ?? [0.7, 0.7], h = (P.h ?? 0.75) * RS; return [[p[0], p[1] + h / 2, p[2]], [s[0] * RS, h, s[1] * RS]]; }
   if (kit === 'Shelves') return [[p[0], p[1] + P.s[1] / 2, p[2]], P.s];
   if (kit === 'ShopFront') return [[p[0], p[1] + P.s[1] / 2, p[2]], [P.s[0], P.s[1], 0.4]];
   return null;

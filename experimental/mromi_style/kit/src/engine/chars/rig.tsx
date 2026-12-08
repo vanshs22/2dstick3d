@@ -396,8 +396,10 @@ export const sitK = (lf: number) => cl(entry(lf, 12).e);
 function legsFor(hip1: number, view: View): [Leg, Leg] {
   if (view === 'side') {
     const ca = (hip1 - SK.S * Math.cos(0.05) - SK.FH) / SK.T;
-    if (ca >= 0.05) { const a = -Math.acos(cl(ca, 0.05, 1)); return [[a - 0.02, -a - 0.05 + 0.02, 0, 0], [a, -a - 0.05, 0, 0]]; }
-    const a = -1.5, cb = cl((hip1 - SK.FH - SK.T * Math.cos(a)) / SK.S, -1, 1), ab = -Math.acos(cb); return [[a - 0.02, ab - a + 0.02, 0, 0], [a, ab - a, 0, 0]];
+    // thighs forward (+), shins hanging back under the knees: the first side-view sit bent the thighs backward, so the sitter
+    // squatted in front of the chair with her feet under it (tea-bag review 3)
+    if (ca >= 0.05) { const a = Math.acos(cl(ca, 0.05, 1)); return [[a + 0.02, -a + 0.05 - 0.02, 0, 0], [a, -a + 0.05, 0, 0]]; }
+    const a = 1.5, cb = cl((hip1 - SK.FH - SK.T * Math.cos(a)) / SK.S, -1, 1), ab = Math.acos(cb); return [[a + 0.02, ab - a - 0.02, 0, 0], [a, ab - a, 0, 0]];
   }
   // knees apart, shins back under them: a front-view sitter must not read as a short stander
   const ha = 0.3, kb = -0.22, lift = cl(1 - (hip1 - SK.S * Math.cos(ha + kb) - SK.FH) / (SK.T * Math.cos(ha)), 0, 0.95);
