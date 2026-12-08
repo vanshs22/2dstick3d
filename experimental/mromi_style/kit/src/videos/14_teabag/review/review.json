@@ -11,72 +11,72 @@
  "how": "look at review/sheet.jpg (and the full-size stills); for each shot answer every question; PASS only when all are yes, else FAIL with what is wrong, fix the plan and run review again; BODY shots: look at review/body.jpg at full size and start the note with \"body:\" saying where the hips are, which way the thighs point and what the hands touch",
  "shots": {
   "s1": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "Sullivan on the harbour sand, pier and sea behind; crate at his feet."
   },
   "s2": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "body: card shot; behind it he lifts the crate, both hands under it."
   },
   "s3": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "body: walking, crate on both hands at chest height, hands under its bottom."
   },
   "s4": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "body: crate held at chest on both hands; arms bent under it."
   },
   "s5": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "body: crate set down on the stack (CU of the crate); nothing floats."
   },
   "s6": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "He stands by the crate stack; sachet too small here, it gets its own ECU next."
   },
   "s7": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "Drawstring silk sachet sits on the crate lid (measured top), tie and tag visible."
   },
   "s8": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "Lit SULLIVAN'S TEA shopfront on a night street, customer arriving."
   },
   "s9": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "Customer at the shop door under the sign."
   },
   "s10": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "body: she sits on the chair side-on, hips on the seat, thighs forward, shins down, feet on the floor; hands toward the table."
   },
   "s11": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "body: cup close-up; bag in the tea, string over the rim, tag outside; her hand off frame."
   },
   "s12": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "body: cup on the cafe table, bag in the tea; nobody in frame."
   },
   "s13": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "body: Sullivan behind the counter, hands at his sides; standing."
   },
   "s14": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "body: she sits side-on at the cafe table, thighs forward, feet on the floor; he stands behind the counter."
   },
   "s15": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "body: she sits side-on, thighs forward, feet on the floor, hands at the table edge; whole figure inside the frame."
   },
   "s16": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "body: cup ECU at eye level; string over the rim; nobody in frame."
   },
   "s17": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "body: Sullivan push-in, standing behind the counter."
   }
  },
  "body": [
