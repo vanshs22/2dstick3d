@@ -1,0 +1,96 @@
+# Realism upgrade plan
+
+Goal: make the three.js cartoon shorts look close to real-world and cinematic. Renderer stays three.js at its best. Render time does not matter, because final renders will run on a GPU. Blender is out unless three.js hits a hard wall. Paths are relative to `experimental/mromi_style/kit/` unless noted. The plan was drafted by a read-only planner pass; Poly Haven asset names are search targets, not verified slugs.
+
+## Repo facts the plan rests on
+
+- The repo holds no assets. HDRIs, PBR textures and models come from outside the checkout.
+- Missing assets fail silently. The HDRI loader (`render/Video.tsx:14`), `loadModels` (`set/kit.tsx:142`) and the PBR loader (`kit.tsx:19`) all resolve on error, so a missing file renders flat with no warning.
+- Causes of the brown, murky look: REAL mode multiplies AO in brown `#2e2018` (`Video.tsx:163`); one lens blur is forced on every shot (`REAL_CINF = 7`); tone mapping is NEUTRAL unless `X('agx')` is set; fake contact-shadow and halo sprites in `FX` (`Video.tsx:125-145`); one shadow-casting sun plus flat fills.
+- CPU limits: `tools/render.sh`, `tools/stills.sh` and `src/engine/tools/stills.mjs` hard-code `--gl=swangle`. The `v4` flag sets AO strength 0 and a 2048 shadow map.
+- Camera: no handheld, focus equals subject distance, four fixed FOVs.
+- Gates teach gaming: the VARIETY signature includes angle and amount, and DIRECTING.md section 6 advises changing them to pass. Nearly every `angle` in stories 15 to 18 is `"high"`.
+- Lint gap: `bare_prop` only catches Bx, Cyl and Pl. Hand-built kits (Car, Monitor, Cam, CoffeePot, Stove, Tin) pass.
+- A `both` contact reaches with the right hand only.
+
+## 1. Renderer, lighting and post
+
+Stay in the single pmndrs `postprocessing` EffectComposer.
+
+1. `LOOK_TIER=final|preview` read in `look/look.ts`. Final replaces the `v4` path. Preview keeps swangle at 540x960 for gates, review stills and drafts.
+2. GPU path: `render.sh`, `stills.sh` and `stills.mjs` take `GL=${GL:-swangle}`. On the GPU box, benchmark `GL=angle-egl`, `egl` and `vulkan` with `tools/render_bench.sh` and pick the fastest that matches a swangle still.
+3. Renderer: soft shadows, sun map 4096 in final, every practical light casts a 1024 map, antialias off, tone mapping left to the post chain.
+4. Image-based light through PMREM. Delete the canvas-gradient fallback environment. A missing HDRI throws.
+5. AO: add `n8ao` (MIT), radius about 0.5 m, black. Keep the old AOPass as preview fallback for one release.
+6. DOF: replace the custom LensBlur with `DepthOfFieldEffect` driven by a physical lens (section 4).
+7. Bloom: mipmap blur, threshold 1.0 on HDR values, so only practicals and speculars glow.
+8. Tone and grade: AgX or ACES (A/B on the pilot), a `.cube` LUT per scene kind built from reference frames, vignette 0.25, grain 0.03, chromatic aberration only on long lenses. Remove the brown AO tint and the lifted blue black.
+9. Motion blur: 4 sub-frames per frame averaged in the shell, final tier only, deterministic.
+10. Delete the FX contact and halo fakes once AO and soft shadows work.
+11. Light rig per scene kind in `look/scene.ts`: key from the HDRI sun or a window RectAreaLight, fill from the environment only, rim light, practicals from world.json. No ambient or hemisphere light in final.
+12. Interiors: bake a LightProbe from a CubeCamera once per place.
+
+## 2. Assets
+
+1. `assets/catalog.json` committed, binaries fetched by `tools/fetch_assets.py`. Entry fields: id, nouns, src, url, sha256, licence, file, scale_to_m, h_m, era, and a probe (top_y, grip, seat_y).
+2. The fetcher verifies sha256, converts FBX to GLB, writes `public/LICENCES.md`, and refuses anything not CC0 (or CC-BY with an attribution line).
+3. `loadModels` loads GLB by catalog file with Draco and KTX2 support and throws on error. `Mdl` scales by `h_m`. `tools/glb_dims.py` and `tools/model_probe.py` fill the probe.
+4. Lint in `skill/rick-stickman-3d/tools/plan_lint.mjs`: `primitive_noun` fails a story noun or landmark that is a hand-built kit instead of a catalog model; `licence` fails any model missing from the catalog.
+5. Sourcing targets: desk and table (Poly Haven, Kenney Furniture); chair (Poly Haven); CRT monitor and video camera (Poly Haven, else Quaternius); coffee pot (Poly Haven or in-house lathe GLB); cars (Quaternius, Kenney); coin, ticket, frisbee and chip (in-house lathe or extrude with ambientCG PBR, committed as GLB); pot, pan, plate, stove, potatoes (Poly Haven kitchen sets and scans); street dressing (Poly Haven, Kenney City Kit). Every pick is verified by eye on a probe sheet first.
+
+## 3. Backgrounds and sets
+
+1. Each place declares fg, mid and bg layers. Foreground objects sit within 1.5 m of the camera path in at least half the shots.
+2. New HARD gate `check/check_dress.ts` on a low-res object-id buffer per shot: at least 6 distinct catalog objects visible, at most 35 percent of the frame in one flat material, and a foreground object covering at least 3 percent of the frame in at least 40 percent of shots.
+3. HDRI per time of day in `SCENE_KINDS` (hdri, rot, exposure): day, golden, overcast, night (a real dark sky, not the sunset glow), interior (reflections only plus window rect lights).
+4. Set kits `src/engine/kits/{office,kitchen,lab,street,park,diner}/kit.json` as prefab lists, referenced from world.json. Walls get plaster, baseboard, door, window with backplate, and ceiling fixtures.
+
+## 4. Camera
+
+1. Physical lens: `focal_mm` (18, 24, 35, 50, 85, 100 macro) on a Super35 sensor plus `fstop`; DOF from the thin-lens formula. New shot fields `focal`, `fstop`, `focus`, and `pull` for focus pulls. Remove the global `REAL_CINF`.
+2. Handheld: `camera/handheld.ts`, seeded layered-sine noise, 0.4 to 1.2 degrees and 1 to 3 cm, a pure function of the frame so chunked renders match. Shots opt in with `rig:"handheld"`.
+3. Shot types `ots | two | single | insert | pov | wide` solved in `direct.ts`. OTS puts the foreground shoulder in the near 25 percent of the frame, out of focus. Inserts are macro f/2.8 on a prop's probe.
+4. Hard composition gates in `check/check_framing.ts`: THIRDS (eyes within 0.06 of a third line unless the shot declares symmetry), HEADROOM (5 to 12 percent in MCU and MS), LEADROOM (1.5x space on the facing side).
+5. Replace ONEMOVE with MOTIVATED: a move starts or stops within 3 frames of a subject motion, word or reveal. Keep LANDING. Replace the VARIETY signature with a per-scene coverage plan: one wide, one OTS or two-shot, one single, one insert.
+6. Anti-gaming: VARIETY compares measured outcomes (subject screen size, frame centre, camera azimuth), so an angle change under 15 degrees or a size change under one grade counts as the same shot. `tools/gate.sh` flags a plan edit whose only diff after a gate fail is `angle` or `amount`. Remove the gaming advice from DIRECTING.md section 6.
+
+## 5. Characters (stick arms stay)
+
+1. Body and head variety in `chars/charparts.ts`: height, torso width, head size, nose, ears, 12 hair styles, skin.
+2. Era wardrobe files `wardrobe/<era>.json` (1890s, 1950s, 1970s, 1990s, today) with garment layers. acting.json `who` takes era and outfit; lint checks the era against the story year.
+3. Visemes: CMUdict phonemes on `words.gen.ts` mapped to 8 mouth shapes with 2-frame minimum hold and blending. Optional Rhubarb Lip Sync on `voice.wav`. Verify the CMUdict licence first.
+4. Anticipation and overshoot in `seq()` (`chars/rig.tsx`): per-act anticip 4 frames, overshoot 0.12, settle 6 frames, closed-form spring. Stagger group reactions by 2 to 4 frames.
+5. Both-hand IK (`reach2`) with grip targets from the catalog probe; the prop follows the hand. The CONTACT gate checks both hands.
+6. Secondary motion for hair, tie and coat tails: an analytic spring from root velocity, a pure function of the frame.
+7. Sit poses `sit_desk`, `sit_lean_back`, `sit_side` with probe seat heights.
+
+## 6. Story and hook
+
+1. Hook lint: the first 1.5 s shows a contradiction or question in picture (a moving subject plus an unexpected object or state); the first sentence is 12 words or fewer with no date or name in the first 3 words.
+2. Every story has a TURN that reverses the expectation the hook set, and one JOKE beat with setup and payoff at least 4 s apart.
+3. Non-literal shots: every noun is framed, implied, or told by an insert. At most 40 percent of shots may simply show the noun being spoken; a `slideshow` lint fails 3 consecutive such shots.
+4. Each scene declares want, obstacle and change; lint requires a non-empty change.
+
+## 7. Process and QA
+
+1. `tools/ship.sh <v>`: draft render, `ricks-clips-check` measure and compare, fail if fewer than 18 of 24 checks are in range or any is more than 2 range-widths out, require a `judged.md`.
+2. A real full-length draft with voice before any final. `review.py ok` requires the draft MP4 hash, not stills only.
+3. `tools/sbs.py` pairs each shot's mid-frame with the closest reference shot, output at full 1080 width, never thumbnails.
+4. Real viewer test: at least 3 humans who have not seen the plan answer what happened, what was funny, and where they looked away, logged in `review/viewers.json`. A simulated panel is not accepted.
+
+## 8. Order of work
+
+| Step | Work | Acceptance test | Effort |
+|---|---|---|---|
+| M0 | Asset fetcher and catalog, loaders throw, `GL` env var, `LOOK_TIER` | fetch on a clean checkout then `gate.sh 18_coffee` passes; deleting an HDRI fails the render loudly | 2 d |
+| M1 pilot | One shot from 18_coffee with GLBs, interior HDRI, window light, N8AO, soft shadows, AgX and LUT, focus pull, handheld, `reach2` on the pot | 1080 still beside a reference frame; 3 s clip inside reference ranges in `look_check.py` and `measure.py`; user eye sign-off | 5 d |
+| M2 | Renderer stack for all scene kinds, delete FX fakes, motion blur | 4 stills per scene kind in range; swangle and GPU luma differ under 3 percent | 3 d |
+| M3 | Catalog for every noun in stories 15 to 18, new lint rules, prefab kits, DRESS gate | lint fails today's plans, then passes after the swap | 5 d |
+| M4 | Camera system and gates | angle-only tweak still fails VARIETY; OTS fixture passes; 15_chip re-plan passes with no waivers | 4 d |
+| M5 | Characters | viseme strip matches the waveform; both-hand CONTACT fixture; anticipation visible on `point` | 6 d |
+| M6 | Story lint, `ship.sh`, viewer file | re-cut 18_coffee passes `ship.sh` with 3 real viewers logged | 3 d |
+| M7 | Scale to stories 15 to 17 | each ships through `ship.sh` | 1 to 2 d each |
+
+Prove first in M1 before scaling: GPU flag parity with swangle; AO and DOF stable across chunk boundaries; flat cards reading against PBR and HDRI without looking pasted on (may need card normal maps and a shadow-receiving card material); one GLB prop held correctly by IK.
+
+Risks: flat cards may clash with photoreal sets; n8ao and DOF may be too slow in swangle (preview falls back to the old AOPass); Poly Haven has few small props, so in-house CC0 GLBs are needed; CMUdict misses proper nouns; the headless GPU flag is unknown until benchmarked on the target box.
