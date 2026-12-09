@@ -5,3 +5,8 @@ node_modules/
 stickworld/forma/.tool/
 stickworld/assets/real/
 graphify-out/
+
+# fetched assets and build output (REALISM_PLAN M0: binaries are fetched, not committed)
+experimental/mromi_style/kit/public/pbr/
+experimental/mromi_style/kit/public/models/
+experimental/mromi_style/kit/build/

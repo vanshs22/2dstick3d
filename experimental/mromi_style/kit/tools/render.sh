@@ -4,7 +4,7 @@
 cd "$(dirname "$0")/.."; V=$1; OUT=$2; COMP=Video; [ "$3" = "--draft" ] && COMP=Preview
 tools/gate.sh $V || { echo "GATES FAIL - not rendering"; exit 1; }
 python3 tools/review.py ok $V || { echo "REVIEW not passed - look at every shot first (tools/review.sh $V), then render"; exit 1; }   # the eyes step: gates check numbers, not pictures
-CH=${CHROME:-/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell}
+. tools/env.sh || exit 1
 # Speed: P separate render processes (concurrency 1 each) working through a queue of frame chunks, then a lossless concat. On 4 CPU cores with no GPU
 # this was 2.8x faster than one process at concurrency 3 (30 frames: 156 s vs 438 s): the tabs of one process share one software-GL
 # GPU process and wait on each other. P=1 = the old single-process path.
@@ -17,7 +17,7 @@ N=$(npx tsx --tsconfig src/videos/$V/tsconfig.json src/_total.ts) || { rm -f src
 C=${CHUNK:-$(( (N + 3*P - 1) / (3*P) ))}; : > $B.parts/list.txt; i=0; fail=0
 for a in $(seq 0 $C $((N-1))); do b=$((a+C-1)); [ $b -ge $N ] && b=$((N-1))
   while [ $(jobs -rp | wc -l) -ge $P ]; do wait -n || fail=1; done
-  : > $B.parts/c$i.mp4; npx remotion render $B $COMP $B.parts/c$i.mp4 --frames=$a-$b --browser-executable=$CH --chrome-mode=headless-shell --gl=swangle --concurrency=1 --timeout=300000 --crf=16 >$B.parts/c$i.log 2>&1 &
+  : > $B.parts/c$i.mp4; npx remotion render $B $COMP $B.parts/c$i.mp4 --frames=$a-$b --browser-executable=$CH --chrome-mode=headless-shell --gl=$GLF $SC ${PROPS:+--props=$PROPS} --concurrency=1 --timeout=300000 --crf=16 >$B.parts/c$i.log 2>&1 &
   echo "file '$PWD/$B.parts/c$i.mp4'" >> $B.parts/list.txt; i=$((i+1)); done
 while [ $(jobs -rp | wc -l) -gt 0 ]; do wait -n || fail=1; done
 for k in $(seq 0 $((i-1))); do [ -s $B.parts/c$k.mp4 ] || fail=1; done   # a chunk reaped before wait -n saw it still counts

@@ -2,7 +2,7 @@
 // glossy car paint and glass, dressing primitives, seeded InstancedMesh scatter, and frame-driven animated water. Learned from the rick-clips-shorts skill.
 // Needs public/pbr (python3 experimental/mromi_style/fetch_pbr.py <kit>/public/pbr). Every frame is a pure function of the frame number.
 import React, {useMemo} from 'react';
-import {staticFile, delayRender, continueRender} from 'remotion';
+import {staticFile, delayRender, continueRender, cancelRender} from 'remotion';
 import * as THREE from 'three';
 import {NOINK} from '../look/ink';
 import {REAL} from '../look/real';
@@ -16,7 +16,7 @@ export const registerForma = (fd: Record<string, FM[]>) => Object.assign(FDREG, 
 // ---- real photo PBR (CC0, Poly Haven): colour + normal + roughness maps, loaded once from public/pbr
 export const PBR_NAMES = ['road', 'walk', 'brick', 'plaster', 'wood', 'sand', 'cab', 'forest', 'karoo', 'beach', 'planks', 'curb', 'meadow'];
 export const IMGS: Record<string, HTMLImageElement> = {};
-export const PBR_READY: Promise<void> = typeof Image === 'undefined' ? Promise.resolve() /* node (gates, tools): no textures */ : Promise.all(PBR_NAMES.flatMap((n) => ['Diffuse', 'nor_gl', 'Rough', 'AO'].map((m) => new Promise<void>((res) => { const im = new Image(); im.onload = () => { IMGS[n + '_' + m] = im; res(); }; im.onerror = () => res(); im.src = staticFile(`pbr/${n}_${m}.jpg`); })))).then(() => undefined);
+export const PBR_READY: Promise<void> = typeof Image === 'undefined' ? Promise.resolve() /* node (gates, tools): no textures */ : Promise.all(PBR_NAMES.flatMap((n) => ['Diffuse', 'nor_gl', 'Rough', 'AO'].map((m) => new Promise<void>((res) => { const im = new Image(); im.onload = () => { IMGS[n + '_' + m] = im; res(); }; im.onerror = () => cancelRender(new Error(`missing texture public/pbr/${n}_${m}.jpg (run fetch_pbr.py)`)); im.src = staticFile(`pbr/${n}_${m}.jpg`); })))).then(() => undefined);
 export const PBR_HOLD = delayRender('pbr textures'); PBR_READY.then(() => setTimeout(() => continueRender(PBR_HOLD), 1500));
 export const STR: Record<string, number> = {plaster: 0.25, wood: 0.35, cab: 0.3, walk: 0.5, road: 0.5, sand: 0.6, brick: 0.7};   // detail strength per material (rick-clips-shorts: flat painted surfaces stay quiet)
 export const FLAT: Record<string, HTMLCanvasElement> = {};
@@ -139,7 +139,7 @@ export const Books = ({p, w, n, seed = 1}: {p: V3; w: number; n: number; seed?: 
 // ---- real CC0 models (Poly Haven glTF, fetched by experimental/mromi_style/fetch_models.py into public/models)
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 export const GLB: Record<string, THREE.Object3D> = {};
-export const loadModels = (names: string[]): Promise<void> => { const h = delayRender('models', {timeoutInMilliseconds: 300000}), L = new GLTFLoader(); return Promise.all(names.map((n) => new Promise<void>((res) => L.load(staticFile(`models/${n}/${n}.gltf`), (g) => { GLB[n] = g.scene; res(); }, undefined, () => res())))).then(() => { setTimeout(() => continueRender(h), 1000); }); };
+export const loadModels = (names: string[]): Promise<void> => { const h = delayRender('models', {timeoutInMilliseconds: 300000}), L = new GLTFLoader(); return Promise.all(names.map((n) => new Promise<void>((res) => L.load(staticFile(`models/${n}/${n}.gltf`), (g) => { GLB[n] = g.scene; res(); }, undefined, () => cancelRender(new Error(`missing model public/models/${n}/${n}.gltf (run fetch_models.py)`)))))).then(() => { setTimeout(() => continueRender(h), 1000); }); };
 // h = height in rig metres (real object height x 0.6); sits on y=0, centred on x/z
 // wind: vertex sway grows with height^2 (trunk still, crown moves), gusts by position, fast leaf flutter; driven by WIND_T (set per frame by setWind) so every frame is deterministic
 export const WIND_T = {value: 0};

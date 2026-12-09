@@ -1,19 +1,19 @@
 // "The shopping cart nobody would touch" - Ricks-Clips-style short (formula C). v1: no voice, estimated word timings.
 import '@fontsource/archivo-black/400.css';
 import React, {useEffect, useLayoutEffect, useMemo, useState} from 'react';
-import {AbsoluteFill, useCurrentFrame, useVideoConfig, Audio, staticFile, delayRender, continueRender, getInputProps} from 'remotion';
+import {AbsoluteFill, useCurrentFrame, useVideoConfig, Audio, staticFile, delayRender, continueRender, cancelRender, getInputProps} from 'remotion';
 import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
-import {EffectComposer} from '@react-three/postprocessing';
+import {EffectComposer, N8AO} from '@react-three/postprocessing';
 import {BlendFunction, BloomEffect, NoiseEffect, ToneMappingEffect, ToneMappingMode} from 'postprocessing';
 import * as THREE from 'three';
 import {RGBELoader} from 'three/examples/jsm/loaders/RGBELoader.js';
 import {SCENE_KINDS} from '../look/scene';
 const HDR_RAW: Record<string, THREE.Texture> = {};
 const HDR_HOLD = delayRender('hdri');
-const HDR_READY: Promise<void> = Promise.all([...new Set(Object.values(SCENE_KINDS).map((q) => q.hdri))].map((n) => new Promise<void>((res) => new RGBELoader().load(staticFile(`pbr/hdri_${n}.hdr`), (t) => { t.mapping = THREE.EquirectangularReflectionMapping; HDR_RAW[n] = t; res(); }, undefined, () => res())))).then(() => { setTimeout(() => continueRender(HDR_HOLD), 1500); });
+const HDR_READY: Promise<void> = Promise.all([...new Set(Object.values(SCENE_KINDS).map((q) => q.hdri))].map((n) => new Promise<void>((res) => new RGBELoader().load(staticFile(`pbr/hdri_${n}.hdr`), (t) => { t.mapping = THREE.EquirectangularReflectionMapping; HDR_RAW[n] = t; res(); }, undefined, () => cancelRender(new Error(`missing HDRI public/pbr/hdri_${n}.hdr (run fetch_pbr.py)`)))))).then(() => { setTimeout(() => continueRender(HDR_HOLD), 1500); });
 import {InkPass, GradeEffect, GradeParams, LensBlur} from '../look/ink';
-import {LOOK_LIGHT, LOOK_FOG, LOOK_CHAR_TINT, LOOK_HALO, LOOK_GRADE, LOOK_BLACK, LOOK_BLOOM, LOOK_NOISE, LOOK_DOF, LOOK_BG, LOOK_PREM, LOOK_COLOUR, todAt, X, XV} from '../look/look';
+import {LOOK_LIGHT, LOOK_FOG, LOOK_CHAR_TINT, LOOK_HALO, LOOK_GRADE, LOOK_BLACK, LOOK_BLOOM, LOOK_NOISE, LOOK_DOF, LOOK_BG, LOOK_PREM, LOOK_COLOUR, todAt, X, XV, TIER} from '../look/look';
 import {AOPass, PREM, ColourEffect} from '../look/premium';
 import {TOTAL, shotAt, type V3, warp} from '../core/clock';
 import {stage, velocities} from '../core/staging';
@@ -137,10 +137,10 @@ const FX: React.FC<{f: number; people: {p: V3}[]; carts: {p: V3}[]; cam: THREE.V
     {carts.map((c, i) => <mesh key={'c' + i} geometry={plane} material={mats.contact} rotation={[-Math.PI / 2, 0, 0]} position={[c.p[0], 0.008, c.p[2]]} scale={[1.0, 0.7, 1]} renderOrder={1} />)}
     {people.map((p, i) => <group key={'p' + i}>
       <mesh geometry={plane} material={mats.contact} rotation={[-Math.PI / 2, 0, 0]} position={[p.p[0], 0.009, p.p[2]]} scale={[0.95, 0.55, 1]} renderOrder={1} />
-      <mesh geometry={plane} material={mats.halo} rotation={[0, ry(p.p), 0]} position={[p.p[0] - Math.sin(ry(p.p)) * 0.12, 0.95, p.p[2] - Math.cos(ry(p.p)) * 0.12]} scale={[1.7, 2.3, 1]} renderOrder={-1} />
+      {!REAL && <mesh geometry={plane} material={mats.halo} rotation={[0, ry(p.p), 0]} position={[p.p[0] - Math.sin(ry(p.p)) * 0.12, 0.95, p.p[2] - Math.cos(ry(p.p)) * 0.12]} scale={[1.7, 2.3, 1]} renderOrder={-1} />}
     </group>)}
-    {LAMPS.map((l, i) => <mesh key={'l' + i} geometry={plane} material={mats.lamp} position={[l[0], l[1] - 0.12, l[2] + 0.2]} rotation={[0, ry(l), 0]} scale={1.3} />)}
-    {[[-0.9, -3], [0.7, -7], [0.2, 0]].map(([x, z], i) => <mesh key={'s' + i} geometry={plane} material={mats.shaft} position={[x, 1.8, z]} rotation={[0, 0.5, 0.28]} scale={[0.9, 4, 1]} />)}
+    {!REAL && LAMPS.map((l, i) => <mesh key={'l' + i} geometry={plane} material={mats.lamp} position={[l[0], l[1] - 0.12, l[2] + 0.2]} rotation={[0, ry(l), 0]} scale={1.3} />)}
+    {!REAL && [[-0.9, -3], [0.7, -7], [0.2, 0]].map(([x, z], i) => <mesh key={'s' + i} geometry={plane} material={mats.shaft} position={[x, 1.8, z]} rotation={[0, 0.5, 0.28]} scale={[0.9, 4, 1]} />)}
   </>);
 };
 
@@ -159,12 +159,12 @@ const Post: React.FC<{k: number; focus: number; cInf: number; tod: ReturnType<ty
     const b = new BloomEffect({blendFunction: BlendFunction.ADD, intensity: LOOK_BLOOM.intensity, luminanceThreshold: LOOK_BLOOM.threshold, luminanceSmoothing: LOOK_BLOOM.smoothing, mipmapBlur: true, levels: 6, radius: LOOK_BLOOM.radius});   // LOOK
     const g = new GradeEffect(LOOK_GRADE.day, 1); g.black = LOOK_BLACK;
     const n = new NoiseEffect({blendFunction: BlendFunction.OVERLAY, premultiply: true}); n.blendMode.opacity.value = LOOK_NOISE;
-    const tm = X('agx') ? ToneMappingMode.AGX : X('aces') ? ToneMappingMode.ACES_FILMIC : X('reinhard') ? ToneMappingMode.REINHARD2 : ToneMappingMode.NEUTRAL;
-    const A = LOOK_PREM.ao, ao = new AOPass(camera as THREE.PerspectiveCamera, {radius: XV('aor', A.radius), strength: XV('ao', A.strength), bias: 0.004, color: REAL ? '#2e2018' : A.color, scale: A.scale, gain: XV('aog', A.gain)});
+    const tm = X('agx') || (REAL && !X('neutral') && !X('aces')) ? ToneMappingMode.AGX : X('aces') ? ToneMappingMode.ACES_FILMIC : X('reinhard') ? ToneMappingMode.REINHARD2 : ToneMappingMode.NEUTRAL;
+    const A = LOOK_PREM.ao, ao = new AOPass(camera as THREE.PerspectiveCamera, {radius: XV('aor', A.radius), strength: XV('ao', A.strength), bias: 0.004, color: REAL ? '#000000' : A.color, scale: A.scale, gain: XV('aog', A.gain)});
     const cv = LOOK_COLOUR ? new ColourEffect(LOOK_COLOUR.day) : null;   // COLOUR v2 hue-aware vibrance (null = v5)
     return {ao, ink: new InkPass(scene, camera as THREE.PerspectiveCamera), bloom: b, tone: new ToneMappingEffect({mode: tm}), grade: g, noise: n, lens: new LensBlur({maxCoC: 18, nearScale: 1.1}), cv};
   }, [camera, scene]);
-  fx.lens.focus = Math.max(0.3, focus); fx.lens.cInf = (REAL ? REAL_CINF : cInf) * LOOK_DOF.cInfScale * (sc ? sc.depth : 1);   // REAL: one lens for the whole scene fx.lens.farDim = 0.08;
+  fx.lens.focus = Math.max(0.3, focus); fx.lens.cInf = (REAL && X('onelens') ? REAL_CINF : cInf) * LOOK_DOF.cInfScale * (sc ? sc.depth : 1);   // REAL: one lens for the whole scene fx.lens.farDim = 0.08;
   { const G0 = LOOK_GRADE[tod], sv = sc ? sc.sat : 1, cn = sc ? sc.contrast : 1;
     const G = sc ? {...G0, ky: G0.ky.map((y) => Math.min(1, Math.max(0, 0.5 + (y - 0.5) * cn))), sat: G0.sat.map((x) => x * sv) as [number, number, number]} : G0;
     fx.grade.set({...G, sat: [G.sat[0], G.sat[1], XV('hsat', G.sat[2])]}, GRADE_NIGHT, sc ? 0 : k); } fx.bloom.intensity = (LOOK_BLOOM.intensity + 0.25 * k) * (sc ? sc.bloom : 1);   // LOOK
@@ -182,7 +182,7 @@ const Post: React.FC<{k: number; focus: number; cInf: number; tod: ReturnType<ty
   useEffect(() => () => { fx.ink.dispose(); fx.lens.dispose(); fx.ao.dispose(); }, [fx]);
   return useMemo(() => (
     <EffectComposer multisampling={XV("msaa", 4)}>
-      {!X('noaopass') && <primitive object={fx.ao} dispose={null} />}{!X('nobloom') && <primitive object={fx.bloom} dispose={null} />}{!X('noink') && !REAL && <primitive object={fx.ink} dispose={null} />}
+      {!X('noaopass') && (REAL && !X('oldao') ? <N8AO aoRadius={XV('n8r', 0.3)} distanceFalloff={1} intensity={XV('n8i', 2.5)} color="black" quality={TIER === 'preview' ? 'low' : 'high'} halfRes={TIER === 'preview'} /> : <primitive object={fx.ao} dispose={null} />)}{!X('nobloom') && <primitive object={fx.bloom} dispose={null} />}{!X('noink') && !REAL && <primitive object={fx.ink} dispose={null} />}
       {!X('nolens') && <><primitive object={fx.lens.pre} dispose={null} /><primitive object={fx.lens.main} dispose={null} /></>}
       {!X('notone') && <primitive object={fx.tone} dispose={null} />}{fx.cv && !X('nocolour') && <primitive object={fx.cv} dispose={null} />}{!X('nograde') && <primitive object={fx.grade} dispose={null} />}{!X('nonoise') && <primitive object={fx.noise} dispose={null} />}
     </EffectComposer>), [fx]);

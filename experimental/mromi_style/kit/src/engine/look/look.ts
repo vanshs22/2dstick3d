@@ -12,6 +12,9 @@ const _exp = (() => { try { return String((getInputProps() as any)?.exp ?? ''); 
 export const X = (k: string) => _exp.includes(k);
 export const XV = (k: string, def: number) => { const e = _exp.find((s) => s.startsWith(k + '=')); return e ? +e.slice(k.length + 1) : def; };
 
+/** LOOK_TIER (tools/env.sh passes exp=preview): 'preview' = cheap CPU path for gates, review stills and drafts; 'final' = the full stack (GPU renders) */
+export const TIER: 'preview' | 'final' = X('preview') ? 'preview' : 'final';
+
 /** X('v4') renders the previous (v4) look for A/B comparisons; everything below falls back to the archived v4 values. */
 export const V4 = X('v4');
 /** X('v5') renders the v5 (premium, before Colour v2) look: one daylight setup, sepia-warm grade, no sky in the wides. */
@@ -224,7 +227,7 @@ export const LOOK_PREM = V4 ? {
   ao: {strength: 0, radius: 0.9, gain: 6, color: '#2a2440', scale: 0.5}, pool: {gain: 0, edge: 0, radius: 0.45},
   ink: {farOpacity: 0.85, fadeNear: 18, fadeFar: 30}, interior: null as null | {sun: number; sky: number; amb: number; rim: number; lamp: number; cool: number}, asphalt: '#5c5e6c', sidewalk: '#b9b3a8', macroGround: 1,
 } : {
-  shadow: {extent: 26, mapSize: 4096, dist: 60, far: 110}, cookie: {strength: 0.3, tile: 34}, macro: 0.1, ground: 0.2,
+  shadow: {extent: 26, mapSize: TIER === 'preview' ? 2048 : 4096, dist: 60, far: 110}, cookie: {strength: 0.3, tile: 34}, macro: 0.1, ground: 0.2,
   ao: {strength: 1.0, radius: 0.9, gain: 6, color: '#2a2440', scale: 0.5}, pool: {gain: 0.08, edge: 0.0, radius: 0.45},
   ink: {farOpacity: 0.5, fadeNear: 9, fadeFar: 26}, interior: (V5 ? {sun: 0.45, sky: 0.45, amb: 0.6, rim: 0.4, lamp: 60, cool: 0} : {sun: 0.28, sky: 0.24, amb: 0.34, rim: 0.3, lamp: 70, cool: 24}) as null | {sun: number; sky: number; amb: number; rim: number; lamp: number; cool: number},
   // Colour v2: ground less yellow-grey (part of the sepia veil): asphalt a touch cooler, sidewalk neutral grey-beige
