@@ -45,6 +45,30 @@ Stay in the single pmndrs `postprocessing` EffectComposer.
 3. HDRI per time of day in `SCENE_KINDS` (hdri, rot, exposure): day, golden, overcast, night (a real dark sky, not the sunset glow), interior (reflections only plus window rect lights).
 4. Set kits `src/engine/kits/{office,kitchen,lab,street,park,diner}/kit.json` as prefab lists, referenced from world.json. Walls get plaster, baseboard, door, window with backplate, and ceiling fixtures.
 
+### 3b. Whole-scene realism: everything real, everything blended (added after review)
+
+Rule: no part of a frame may be a flat colour or a hand-built primitive. Sky, ground, walls, plants, rocks, props and vehicles all come from real assets (Poly Haven, ambientCG, Kenney, Quaternius, all CC0) and are lit by one shared light so they read as one place.
+
+1. **Sky.** The HDRI is the sky and the only distant background. No painted gradient, no flat horizon band. The HDRI sun direction drives the key light, so shadows match the sky. A missing HDRI throws.
+2. **Ground and terrain.**
+   - Ground uses ambientCG or Poly Haven PBR texture sets (grass, sand, dirt, gravel, asphalt, pavement, rock), with colour, normal, roughness and displacement maps. Never a flat colour.
+   - Triplanar or macro-variation blending breaks visible tiling, and a large-scale noise map varies colour across the ground.
+   - Terrain is a displaced mesh with gentle height variation, so it is not a flat plane.
+   - Surface zones blend into each other (grass into path, sand into rock) with a splat-mask shader, so no hard edges.
+   - A far-ground ring continues to the horizon and fades into HDRI-matched haze, so the ground never ends at a visible seam.
+3. **Scatter.** `tools/scatter.mjs` fills areas with real GLB instances from the catalog: grass tufts, flowers, pebbles, rocks, bushes, fallen leaves, trees. It uses seeded random placement with density, scale and rotation variation, never repeating the same instance twice in a row, and it keeps clear of the walk paths and the camera line. Instanced meshes keep it cheap on the GPU.
+4. **Blending rules (so nothing looks pasted).**
+   - Every object casts and receives shadows from the same sun, plus ambient occlusion in contact areas.
+   - Contact blending: a ground-object contact gets an AO contact shadow, and big objects get a soft dirt or grass skirt decal at the base.
+   - One colour pipeline: all textures in the correct colour space, one exposure, one LUT per scene. A `check_match` gate compares each object's average luminance and saturation against the HDRI, and flags any object more than a set distance from the scene's range.
+   - Atmospheric depth: distance haze tinted from the HDRI, applied to everything, so far objects fade into the sky.
+   - Scale check: every catalog model carries a real height (`h_m`). Lint fails any object more than 20 percent off real size unless the plan declares a stylised scale.
+   - Foreground, middle and background layers hold real assets at each depth (section 3.1), so parallax and depth of field have something to work on.
+5. **Place recipes.** `kits/<place>/kit.json` lists what a place must contain. Example `park`: terrain with grass and a gravel path; 6 to 12 trees in three size classes; a swing set, benches, railing or fence, a bin, a lamp post; scatter of grass, flowers and rocks; parked cars at the edge from the car catalog; a sky HDRI for the time of day. A matching recipe exists for beach, street, kitchen, lab, diner and office. Each recipe has a minimum object count per layer, enforced by the DRESS gate.
+6. **Catalog coverage first.** Before a story is built, a script lists every noun in its plan and reports which have a catalog GLB. Missing nouns are sourced from Poly Haven first, then Kenney and Quaternius, then built in-house as a textured GLB. A noun with no real asset blocks the story, so nothing silently falls back to a box.
+7. **Acceptance test.** A park pilot frame (sky, ground, trees, swings, railing, a car, grass and rocks) rendered at 1080 and compared side by side with a real park photo. Reviewed for: seams at ground and sky, floating or sunken objects, shadow direction mismatch, tiling, and colour outliers.
+8. **Honest limit.** Poly Haven has few vehicles and no swing sets that I verified. Some of these assets will come from Kenney or Quaternius, and a few must be built in-house.
+
 ## 4. Camera
 
 1. Physical lens: `focal_mm` (18, 24, 35, 50, 85, 100 macro) on a Super35 sensor plus `fstop`; DOF from the thin-lens formula. New shot fields `focal`, `fstop`, `focus`, and `pull` for focus pulls. Remove the global `REAL_CINF`.
