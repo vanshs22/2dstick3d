@@ -29,6 +29,24 @@ The other references cover measurement data, sources and the old kit notes.
    (`references/VIEWER_PANEL.md`). Four stories made this way (potato chip, first speeding ticket, frisbee, coffee-pot webcam) are in
    `experimental/mromi_style/kit/src/videos/15_chip` to `18_coffee`; use them as worked examples.
 
+## REALISM RULES (kit videos; the realism plan is built into the tools, read `references/PLACE_RECIPES.md` and `references/LENS.md`)
+Every frame is real assets lit by one HDRI, with the stickman cards on top. The lint and gates enforce it; do not look for a way around them.
+1. **Assets.** Only models in `kit/assets/catalog.json` (80 CC0 Poly Haven models, each with `nouns` and a real height `h_m`). Run
+   `node tools/catalog_coverage.mjs <planDir> --kit <kit>` before writing any plan: it lists every noun and whether a real model covers it.
+   A story noun built as a hand-built kit when the catalog has a model fails lint `primitive_noun`. A model not in the catalog fails `licence`.
+   `python3 tools/fetch_assets.py` (kit) fetches and verifies them. Honest gaps (no monitor, coffee maker, swing set, door, fridge...) are listed in `PLACE_RECIPES.md`.
+2. **Places.** Start every place from a recipe: `node tools/place_scaffold.mjs <office|lab|kitchen|diner|street|park> --id <place> --origin x,z --room w,d,h --merge <world.json> --check`.
+   Then rename/add objects the story names. Gate DRESS (hard): at least 6 distinct dressing objects visible per shot, at most 35 % of the frame one flat surface, a foreground object in 40 % of shots.
+3. **Story.** `story.json` needs `hook {picture, line}`, `turn {beat}`, `joke {setup, payoff}` (shot names, 4 s apart); `scenes.json` needs `want`, `obstacle`, `change` per scene
+   (lint `story_lint.mjs`, run by plan_lint). The hook is in the picture in the first 1.5 s: a moving subject plus a thing that does not fit. First sentence 12 words or fewer.
+   At most 40 % of shots may just show the noun being spoken.
+4. **Camera.** Physical lens fields on shots: `focal` (18/24/35/50/85/100), `fstop`, `focus`, `pull`, `rig:"handheld"`, `type:"ots"|"insert"` (see `LENS.md`).
+   Gates THIRDS, HEADROOM, LEADROOM, MOTIVATED and VARIETY measure the picture (subject size, centre, azimuth), not the plan labels: a changed `angle` alone does not pass them.
+   Each scene needs a wide, a two-shot or OTS, a single and an insert.
+5. **Rendering here.** Env vars: `GL=swangle` (software; a GPU box sets `angle-egl|egl|vulkan`), `LOOK_TIER=preview` (cheap), `RES=720` (output width; 720 = 720x1280 test size, unset = 1080),
+   `CHROME=<chrome-headless-shell>`, `PIPER_MODEL=<voice.onnx>`, `HF_HOME` for whisper. A missing HDRI, texture or model fails the render loudly.
+6. **Ship.** `tools/ship.sh <video>`: gates, review, `judged.md`, `viewers.json` (3 entries; human or agent, see `VIEWER_PANEL.md`), draft MP4 measure. A final render needs a recorded draft (`review.py ok --final`).
+
 ## THE EYES STEP (kit videos; read before every render)
 Gates and lint check numbers. The first tea-bag animatic passed all of them and still showed: a shop the voice named but nobody built,
 a white cube for the silk bag, a glowing cylinder for the cup, a crate at the knees beside dangling arms, a clipped "1908" card, black
@@ -52,7 +70,7 @@ boxes for buildings and a sunset behind a "night" street. So:
 4. Direct every second, not only every shot (`references/DIRECTING.md`). `review.sh` also writes `review/DIRECTION.md`: the camera's
    measured moves (push, pull, zoom, crane, track, hold, with seconds, distance and lens) and every person's change of act, face,
    gaze, seat and hands at the second it happens. Read it and fill `direction` in review.json with `read:` and what you checked.
-   One decided move per shot, in one direction, lasting 0.45 s or more and landing on its word (gates ONEMOVE, MOVETIME, LANDING).
+   One decided move per shot, in one direction, lasting 0.45 s or more and landing on its word (gates MOTIVATED, MOVETIME, LANDING).
    Everyone on screen has a gaze and a pose, and a new body key at least every 3 s (lint `direction`). Places have what a real one
    has (lint `realness`: a cafe has seats, tables, a sign, lamps, cups and a window; an interior has a ceiling and a light; a car is a
    model, never a box).

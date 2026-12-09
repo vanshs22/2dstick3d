@@ -36,7 +36,7 @@ Rules, with the gate that enforces each (`src/engine/check/check_direction.ts`, 
 How to choose:
 - **push** for tension, a decision, a strain (MS to MCU on "heavy").
 - **pull** for a reveal, or when the framing must widen anyway (two people while one sits down: a swing or drift there went out
-  as she sat and crept back in, which the old ONEMOVE gate failed; a pull keeps going out).
+  as she sat and crept back in, which the old one-move gate failed; a pull keeps going out).
 - **zoom** only as a shock snap (4 to 8 frames), never as a slow move.
 - **macro_slide** for a detail insert; **drift** for a calm hold that must not be dead; **swing** (arc) to show a relation from a new
   side, at most 40 degrees, and only when the framing size stays the same.

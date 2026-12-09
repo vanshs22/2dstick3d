@@ -51,7 +51,9 @@ if (room) {
   sy = recipe.room.h > 0 && room.h != null ? room.h / recipe.room.h : 1;
   for (const o of objects) {
     const bare = o.id.slice(pre.length);
-    o.p = [o.p[0] * sx, o.p[1] * sy, o.p[2] * sz];
+    // y scales only for the shell and things hung on it: a desk stays 0.75 high and a lamp stays on its desk when the room is stretched
+    const hung = o.kind === 'ground' || o.on === 'wall' || (o.kind === 'kit' && o.kit === 'Bx' && SHELL_BX.has(bare));
+    o.p = [o.p[0] * sx, hung ? o.p[1] * sy : o.p[1], o.p[2] * sz];
     if (o.kind === 'ground') o.s = [o.s[0] * sx, o.s[1] * sz];
     else if (o.kind === 'kit' && o.kit === 'Bx' && SHELL_BX.has(bare)) o.props = { ...o.props, s: [o.props.s[0] * sx, o.props.s[1] * sy, o.props.s[2] * sz] };
   }
