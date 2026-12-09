@@ -124,3 +124,98 @@ Rule: no part of a frame may be a flat colour or a hand-built primitive. Sky, gr
 Prove first in M1 before scaling: GPU flag parity with swangle; AO and DOF stable across chunk boundaries; flat cards reading against PBR and HDRI without looking pasted on (may need card normal maps and a shadow-receiving card material); one GLB prop held correctly by IK.
 
 Risks: flat cards may clash with photoreal sets; n8ao and DOF may be too slow in swangle (preview falls back to the old AOPass); Poly Haven has few small props, so in-house CC0 GLBs are needed; CMUdict misses proper nouns; the headless GPU flag is unknown until benchmarked on the target box.
+
+## 9. Status (9 Dec 2026, branch `claude/peaceful-maxwell-y030s6`)
+
+Legend: DONE = built and tested here. PARTIAL = built, with a gap named. TODO = not started. All renders so far ran on CPU (swangle) at 720x1280; nothing was run on a GPU.
+
+### Section 1 Renderer, lighting, post
+| Item | State | Note |
+|---|---|---|
+| 1 LOOK_TIER, `GL`, `RES` env | DONE | `tools/env.sh`. Preview = 2048 shadow map and low-quality AO. GPU flag benchmark (`render_bench.sh`) not run: no GPU |
+| 2 HDRI / texture / model missing throws | DONE | `cancelRender` in all three loaders |
+| 3 soft shadows, 1024 maps for practicals | PARTIAL | sun map 4096 final; practical lights still cast no shadow |
+| 4 IBL via PMREM, delete gradient fallback | PARTIAL | HDRI throws; the canvas-gradient fallback environment is still in `Video.tsx` |
+| 5 n8ao | DONE | `N8AO` from `@react-three/postprocessing` (no new dependency), black, radius 0.3. `halfRes` crashes with three 0.187, so it is off. Old AOPass kept behind `X('oldao')` |
+| 6 DOF from the lens | PARTIAL | physical lens drives the existing custom `LensBlur`, not pmndrs `DepthOfFieldEffect` |
+| 7 bloom on HDR values | TODO | |
+| 8 tone and grade | PARTIAL | AgX default, brown AO tint removed. Per-scene `.cube` LUT, chromatic aberration: TODO |
+| 9 motion blur, 4 sub-frames | TODO | |
+| 10 delete FX fakes | PARTIAL | halo, lamp glow, light shafts off in the real look; contact blob kept |
+| 11 light rig per scene kind, no ambient/hemi in final | TODO | |
+| 12 baked LightProbe for interiors | TODO | |
+
+### Section 2 Assets
+| Item | State | Note |
+|---|---|---|
+| 1 `assets/catalog.json` | DONE | about 105 CC0 Poly Haven models with nouns, `h_m`, sha256 |
+| 2 `tools/fetch_assets.py` | PARTIAL | sha256 and licence checks, `LICENCES.md`. No FBX to GLB conversion |
+| 3 loaders throw; Draco/KTX2 | PARTIAL | throw: DONE. Draco/KTX2: TODO |
+| 4 lint `primitive_noun`, `licence` | DONE | fixtures included |
+| 5 sourcing targets | PARTIAL | desk, chair, lamp, camera, kettle, plate, cup, CRT/TV, microwave added. Still no model: egg, popcorn, candy, fridge, sink, jar, keyboard, typewriter, toaster, newspaper, telescope, fork, door, window |
+| 6 in-house props with Sculta + texture step | TODO | coin pilot not started. This is the main fix for the missing nouns above |
+
+### Section 3 Backgrounds and sets
+| Item | State | Note |
+|---|---|---|
+| 3.1 fg/mid/bg layers | PARTIAL | optional `layer` field in `world.json`; the gate uses geometry, not the field |
+| 3.2 DRESS hard gate | PARTIAL | CPU ray-id buffer (36x64) against loose boxes, not a rendered object-id buffer. Foreground rule redesigned after round 1 (nearest third of subject distance, 2 %, 30 % of non-insert shots). Prop-only inserts are skipped |
+| 3.3 HDRI per time of day, real night sky | TODO | |
+| 3.4 set kits | DONE | `src/engine/kits/recipes/{office,lab,kitchen,diner,street,park}.json`, gate-clean on a 5-shot probe. No `beach` recipe. Scaffold: `tools/place_scaffold.mjs` |
+| 3b.2 terrain, splat blending, far-ground ring | TODO | |
+| 3b.3 `scatter.mjs` | TODO | existing `Scatter` kit only |
+| 3b.4 blending rules, `check_match` gate, haze, 20 % scale lint | TODO | |
+| 3b.6 catalog coverage script | DONE | `tools/catalog_coverage.mjs` |
+| 3b.7 park pilot frame vs a real photo | TODO | |
+
+### Section 4 Camera
+| Item | State | Note |
+|---|---|---|
+| 1 physical lens (`focal`, `fstop`, `focus`, `pull`) | DONE | `references/LENS.md` |
+| 2 handheld | DONE | deterministic, bounds tested; motion gates read the steady camera |
+| 3 shot types | PARTIAL | `ots` and `insert` have solvers (insert camera no longer lands inside a neighbouring prop). `two`, `single`, `pov`, `wide` are aliases |
+| 4 THIRDS, HEADROOM, LEADROOM | DONE | hard gates |
+| 5 MOTIVATED, per-scene coverage plan | DONE | |
+| 6 anti-gaming VARIETY, `gate.sh` GAMING check, DIRECTING.md | DONE | |
+
+### Section 5 Characters: TODO (all of it)
+Body and head variety, era wardrobe, visemes, `reach2` both-hand IK, secondary motion, sit poses. Only the OTS back-view default was done.
+
+### Section 6 Story and hook: DONE
+`tools/story_lint.mjs` (run by `plan_lint`): hook, TURN, JOKE, slideshow, want/obstacle/change.
+
+### Section 7 Process and QA
+| Item | State | Note |
+|---|---|---|
+| 7.1 `ship.sh` | PARTIAL | the pass path has never run on a real draft; needs reference data and pandas |
+| 7.2 draft MP4 hash in `review.py ok --final` | DONE | |
+| 7.3 `sbs.py` | DONE | tested with a stubbed `review.py` |
+| 7.4 real viewers | PARTIAL | file format done. By your decision agent viewers (critic + scout) are accepted for now; no human viewers yet |
+| added | DONE | look mode (`NOGATE=1`), crashed-still detection, pixel QA (`still_qa.py`), `cams.sh`, full gate output |
+
+### Section 8 Milestones
+| Milestone | State |
+|---|---|
+| M0 loaders, `GL`, `LOOK_TIER` | DONE except the GPU benchmark |
+| M1 pilot shot of 18_coffee | PARTIAL: renderer verified on 18_coffee (neutral light, AO, real lamp glow). The story itself was not re-dressed or re-planned; no reference-frame comparison |
+| M2 renderer stack for all scene kinds | PARTIAL (see section 1) |
+| M3 catalog, terrain, scatter, DRESS, kits | PARTIAL (see section 3) |
+| M4 camera system and gates | DONE |
+| M5 characters | TODO |
+| M6 story lint, `ship.sh`, viewers | DONE except the `ship.sh` pass path |
+| M7 scale to stories 15 to 17 | TODO. 15_chip to 18_coffee fail the new gates (112, 224, 82 and 29 hard fails) |
+
+### The test loop (4 storyboards, critic, video, viewers)
+| Step | State |
+|---|---|
+| Round 1: four authors (19 to 22) built storyboards from the skill alone | DONE. Gates: 19, 20, 22 pass, 21 has one DRESS fail. By eye (critic): almost every shot fails (empty floors, missing props, tiny actors) |
+| Skill fixes from round 1 | DONE (committed) |
+| Round 2: authors revise storyboards with the new tools; critic review | TODO |
+| Render drafts at 720p, viewers (critic + scout) watch | TODO. Estimate about 45 min per video alone on CPU |
+| Fix skill, repeat until the video passes | TODO |
+| `PASSING EXAMPLE` in `SKILL.md` | none yet |
+
+### Known limits
+- No GPU: the 1080 finals, GPU flag parity and the swangle vs GPU luma check (M2) wait for a GPU box.
+- Missing assets (item 2.5 list) are the main reason frames look empty; Sculta props (2.6) are the plan for them.
+- One black frame in round 1 (21_microwave s16) could not be reproduced. A guard now stops a render on a black frame or lost WebGL context, with the shot name.
