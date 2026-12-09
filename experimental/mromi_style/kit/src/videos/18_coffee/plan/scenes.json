@@ -1,0 +1,48 @@
+[
+ {
+  "id": "lab_day",
+  "place": "lab",
+  "time": "day",
+  "weather": "clear",
+  "why": "the lab in the morning",
+  "layers": {
+   "fg": "work_a",
+   "action": "floor",
+   "landmark": "coffee_table"
+  },
+  "key_dir": [
+   -4,
+   6,
+   3
+  ],
+  "warm": "#ffe9c4",
+  "cool": "#8fb0d8",
+  "life": [
+   "monitor_1"
+  ],
+  "hero_prop": "coffee_pot"
+ },
+ {
+  "id": "lab_late",
+  "place": "lab",
+  "time": "day",
+  "weather": "clear",
+  "why": "the same lab, later: today",
+  "layers": {
+   "fg": "work_a",
+   "action": "floor",
+   "landmark": "coffee_table"
+  },
+  "key_dir": [
+   -6,
+   3,
+   2
+  ],
+  "warm": "#ffd2a0",
+  "cool": "#8fb0d8",
+  "life": [
+   "monitor_1"
+  ],
+  "hero_prop": "coffee_pot"
+ }
+]

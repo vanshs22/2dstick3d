@@ -97,3 +97,14 @@ The voice names a thing, the picture shows that thing, big enough to read, as th
   Set it in a layout effect that runs on every commit.
 - Screen-space AO radius is in world units. A fixed radius blacks out the lower half of a small prop filmed from close (a 3 cm bag
   at 0.5 u). The radius follows the subject distance (`0.2 x focus`, capped).
+
+## 6. What four new stories taught (chip, ticket, frisbee, coffee pot)
+
+- Walkers: the pace limit is 0.8 to 2.2 of the gait. A walk of 2 kit units needs 4 s, a run of 2 units needs 1.9 s. Place people near where they must go and start the key early. A person who leaves the shot while the camera frames them makes the camera push and pull (ONEMOVE): start the run on the cut.
+- A subject that moves fast (a runner, a car) used to fail LANDING because the camera follows it. The gate now measures the camera relative to its subject.
+- Interiors: a wide shot needs a deep room (d 36 to 40, w 16 to 18) and a tall ceiling (h 5 to 6) or CAMROOM and SETBLOCK fail. Put the lights up at the ceiling.
+- Everything in the way: a street lamp or sign next to the action hides faces (SETBLOCK). Move scenery out of the actors' lines, not the actors.
+- Closing shot: a calm last hold covers the tail of the voice. A shot that is held longer than 3 s fails LENGTH, so split it.
+- VARIETY: two shots with the same move, sizes, angle and amount fail. Change `angle` (high or eye, not low near the floor: CAMIN) or `amount` before changing the story.
+- Word refs: `word#n` counts every occurrence, in any case. When the ref hits an earlier use, give the time in seconds. A land word must be 0.45 s after the start and 0.1 s before the next cut.
+- Props the line names must read at a glance: scale small things up (coin 0.2 m, pie tin 0.6 m) and say why in `why`.

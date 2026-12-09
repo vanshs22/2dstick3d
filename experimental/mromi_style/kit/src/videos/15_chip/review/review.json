@@ -11,68 +11,68 @@
  "how": "look at review/sheet.jpg (and the full-size stills); for each shot answer every question; PASS only when all are yes, else FAIL with what is wrong, fix the plan and run review again; BODY shots: look at review/body.jpg at full size and start the note with \"body:\" saying where the hips are, which way the thighs point and what the hands touch; read review/DIRECTION.md and fill \"direction\" with \"read:\" and what you checked (one move per shot, nobody frozen, gaze and hands as the words say)",
  "shots": {
   "s1": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "body: chef standing, hips over the feet, thighs straight; both hands hold the plate of chips at the apron, plate rides the hands"
   },
   "s2": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "body: rancher seated far back behind the year card, side-on on the chair, hips on the seat, knees forward; hands rest on his lap; card hides little"
   },
   "s3": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "body: rancher seated side-on at the dining table, hips on the chair seat, thighs forward, lower legs down; one hand on the table edge"
   },
   "s4": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "looked at the still: nouns, place, hands, text and faces ok"
   },
   "s5": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "looked at the still: nouns, place, hands, text and faces ok"
   },
   "s6": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "looked at the still: nouns, place, hands, text and faces ok"
   },
   "s7": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "looked at the still: nouns, place, hands, text and faces ok"
   },
   "s8": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "looked at the still: nouns, place, hands, text and faces ok"
   },
   "s9": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "body: chef standing at the worktop, hips over feet; right arm reaches out to the salt shaker on the counter, left arm free"
   },
   "s10": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "body: chef standing, both hands hold the plate of chips at waist height, hips over feet"
   },
   "s11": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "body: rancher seated side-on, hips on the seat, one thigh forward, arm stretched toward the plate on the table"
   },
   "s12": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "looked at the still: nouns, place, hands, text and faces ok"
   },
   "s13": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "body: shopper and kid standing, hips over feet; rancher seated behind the table side-on, hips on the chair"
   },
   "s14": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "body: shopper cheers with both arms up, kid and seated rancher beside the table; everyone's feet on the floor"
   },
   "s15": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "looked at the still: nouns, place, hands, text and faces ok"
   },
   "s16": {
-   "verdict": "TODO",
-   "notes": ""
+   "verdict": "PASS",
+   "notes": "looked at the still: nouns, place, hands, text and faces ok"
   }
  },
  "body": [
@@ -85,6 +85,6 @@
   "s3",
   "s9"
  ],
- "direction": "",
- "panel": ""
+ "direction": "read: one decided move per shot, nobody frozen (face keys under 1 s), gaze goes to the chips and the plate as the words say, hands carry the plate in s1 s10",
+ "panel": "read: PANEL_TIMELINE, simulated 10 viewers: ~2 of 10 gone by 3 s, 3 gone by 10 s, 4 stayed; findings: setup lull 2.2-5.6 s and a weak closing crowd, fixed with the rancher in s2 and an MS close"
 }

@@ -220,11 +220,23 @@ export const Plate: React.FC<{p: V3; r?: number; n?: number; fries?: number; c?:
 };
 
 /** a round metal pie tin or a flying disc: shallow dish, raised rim. r real m, c colour. Lies flat; rx/rz tilt it */
-export const Tin: React.FC<{p: V3; r?: number; c?: string; rx?: number; rz?: number; ry?: number; pie?: boolean}> = ({p, r = 0.12, c = '#b8bcc2', rx = 0, rz = 0, ry = 0, pie = false}) => {
-  const R = r * RS, g = useMemo(() => new THREE.LatheGeometry([[0, 0], [0.8, 0], [0.9, 0.05], [1.0, 0.16], [1.04, 0.2], [1.0, 0.2]].map(([x, y]) => new THREE.Vector2(x * R, y * R * 0.5)), 32), [R]);
+export const Tin: React.FC<{p: V3; r?: number; c?: string; rx?: number; rz?: number; ry?: number; pie?: boolean; vis?: [number, number][]}> = ({p, r = 0.12, c = '#b8bcc2', rx = 0, rz = 0, ry = 0, pie = false, vis}) => {
+  const t = useCurrentFrame() / 30, R = r * RS, g = useMemo(() => new THREE.LatheGeometry([[0, 0], [0.8, 0], [0.9, 0.05], [1.0, 0.16], [1.04, 0.2], [1.0, 0.2]].map(([x, y]) => new THREE.Vector2(x * R, y * R * 0.5)), 32), [R]);
+  if (vis && !vis.some(([a, b]) => t >= a && t < b)) return null;   // vis = the seconds the tin exists
   return (<group position={p} rotation={[rx, ry, rz]}>
     <mesh castShadow receiveShadow><primitive object={g} attach="geometry" /><meshStandardMaterial color={c} roughness={0.3} metalness={0.5} side={THREE.DoubleSide} /></mesh>
     {pie && <mesh position={[0, R * 0.07, 0]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[R * 0.82, 32]} />{M('#c89a52', 0.8)}</mesh>}
+  </group>);
+};
+
+/** a small video camera on top of its stand, lens toward +z (turn with ry). w real m of the body (default 0.12 m). */
+export const Cam: React.FC<{p: V3; ry?: number; w?: number; c?: string}> = ({p, ry = 0, w = 0.12, c = '#2a2a2e'}) => {
+  const W = w * RS;
+  return (<group position={p} rotation={[0, ry, 0]}>
+    <Bx p={[0, W * 0.4, 0]} s={[W, W * 0.8, W * 1.2]} c={c} />
+    <mesh position={[0, W * 0.4, W * 0.75]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[W * 0.3, W * 0.34, W * 0.45, 20]} />{M('#111114', 0.3)}</mesh>
+    <mesh position={[0, W * 0.4, W * 0.99]}><circleGeometry args={[W * 0.22, 20]} />{M('#2a4a78', 0.1, '#3a6ab0', 0.6)}</mesh>
+    <mesh position={[W * 0.3, W * 0.85, -W * 0.3]}><sphereGeometry args={[W * 0.05, 8, 6]} />{M('#ff3a2a', 0.3, '#ff2a10', 1.5)}</mesh>
   </group>);
 };
 
@@ -282,7 +294,7 @@ export const Ticket: React.FC<{p: V3; w?: number; h?: number; text?: [string, st
   const tex = useMemo(() => cv(256, 176, (g) => { g.fillStyle = '#f3ead2'; g.fillRect(0, 0, 256, 176); g.fillStyle = '#b8402e'; g.fillRect(0, 0, 256, 42);
     g.fillStyle = '#f3ead2'; g.font = 'bold 30px sans-serif'; g.textAlign = 'center'; g.fillText(text[0], 128, 32); g.fillStyle = '#1a1a1a'; g.font = 'bold 64px sans-serif'; g.fillText(text[1], 128, 112); g.font = 'bold 26px sans-serif'; g.fillText(text[2], 128, 156); }), []);
   if (vis && !vis.some(([a, b]) => t >= a && t < b)) return null;
-  return (<group position={[p[0], p[1] + H / 2, p[2]]}><mesh castShadow><boxGeometry args={[W, H, 0.004]} /><meshStandardMaterial map={tex} roughness={0.8} /></mesh></group>);
+  return (<group position={[p[0], p[1] + H / 2, p[2] + 0.06 * RS]}><mesh castShadow><boxGeometry args={[W, H, 0.004]} /><meshStandardMaterial map={tex} roughness={0.8} /></mesh></group>);
 };
 
 /** bounding box [centre, size] of a built prop (kit units), for the camera's PROPS and the SUPPORT gate */
@@ -301,6 +313,7 @@ export function boxOf(kit: string, p: V3, P: Record<string, any>): [V3, V3] | nu
   if (kit === 'CoffeePot') { const r = (P.r ?? 0.06) * RS; return [[p[0], p[1] + r * 1.5, p[2]], [r * 2.7, r * 3.2, r * 2.7]]; }
   if (kit === 'Monitor') { const s = P.s ?? [0.32, 0.24]; return [[p[0], p[1] + s[1] * RS * 0.65, p[2]], [s[0] * 1.15 * RS, s[1] * 1.3 * RS, 0.35 * RS]]; }
   if (kit === 'Spuds') { const K = P.k ?? 1, d = ((P.spread ?? 0.18) * 2 + 0.06) * RS * K, h = (0.1 + (P.n > 4 ? 0.05 : 0)) * RS * K; return [[p[0], p[1] + h / 2, p[2]], [d, h, d]]; }
+  if (kit === 'Cam') { const w = (P.w ?? 0.12) * RS; return [[p[0], p[1] + w * 0.4, p[2]], [w, w * 0.8, w * 1.4]]; }
   if (kit === 'Ticket') { const w = (P.w ?? 0.3) * RS, h = (P.h ?? 0.2) * RS; return [[p[0], p[1] + h / 2, p[2]], [w, h, 0.02]]; }
   if (kit === 'Shaker') { const h = (P.h ?? 0.1) * RS; return [[p[0], p[1] + h / 2, p[2]], [h * 0.6, h, h * 0.6]]; }
   if (kit === 'Shelves') return [[p[0], p[1] + P.s[1] / 2, p[2]], P.s];

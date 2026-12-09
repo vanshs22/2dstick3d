@@ -29,7 +29,7 @@ export function setChecks(): I[] {
   for (const [pid, pl] of Object.entries(W.places)) for (const o of pl.objects) {
     if (o.kind === 'ground' || !box[o.id]) continue;
     const [c, s] = box[o.id], bottom = c[1] - s[1] / 2, on = (o as any).on as string | undefined;
-    if (bottom < 0.01 || on === 'wall') continue;
+    if (bottom < 0.01 || on === 'wall' || on === 'air') continue;
     const P = (m: string) => out.push({kind: 'SUPPORT', key: pid, f: 0, msg: `${o.id}: ${m}`});
     if (!on) { P(`bottom ${bottom.toFixed(2)} above the floor with no "on" (name what it rests on)`); continue; }
     if (!pl.objects.some((q) => q.id === on) || !box[on]) { P(`on "${on}": not an object of ${pid}`); continue; }

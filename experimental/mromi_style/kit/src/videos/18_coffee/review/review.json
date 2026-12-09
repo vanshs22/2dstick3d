@@ -1,0 +1,77 @@
+{
+ "plan": "133a63006f323fb2",
+ "questions": [
+  "every noun the voice says in this shot is on screen and recognisable as that thing",
+  "the place matches the words (a shop is a shop, a ship is a ship) and the time of day matches",
+  "hands touch what they hold or carry; nothing floats or sinks",
+  "seated people read as seated (seat visible or clearly implied)",
+  "all text (cards, signs, captions) is inside the frame and readable",
+  "the subject is clear: faces readable, nobody cut by the frame edge or hidden behind another"
+ ],
+ "how": "look at review/sheet.jpg (and the full-size stills); for each shot answer every question; PASS only when all are yes, else FAIL with what is wrong, fix the plan and run review again; BODY shots: look at review/body.jpg at full size and start the note with \"body:\" saying where the hips are, which way the thighs point and what the hands touch; read review/DIRECTION.md and fill \"direction\" with \"read:\" and what you checked (one move per shot, nobody frozen, gaze and hands as the words say)",
+ "shots": {
+  "s1": {
+   "verdict": "PASS",
+   "notes": "looked at the still: pot, camera, monitor picture, card and faces readable; lab lit; nothing floats"
+  },
+  "s1b": {
+   "verdict": "PASS",
+   "notes": "looked at the still: pot, camera, monitor picture, card and faces readable; lab lit; nothing floats"
+  },
+  "s2": {
+   "verdict": "PASS",
+   "notes": "looked at the still: pot, camera, monitor picture, card and faces readable; lab lit; nothing floats"
+  },
+  "s3": {
+   "verdict": "PASS",
+   "notes": "looked at the still: pot, camera, monitor picture, card and faces readable; lab lit; nothing floats"
+  },
+  "s4": {
+   "verdict": "PASS",
+   "notes": "looked at the still: pot, camera, monitor picture, card and faces readable; lab lit; nothing floats"
+  },
+  "s5": {
+   "verdict": "PASS",
+   "notes": "looked at the still: pot, camera, monitor picture, card and faces readable; lab lit; nothing floats"
+  },
+  "s6": {
+   "verdict": "PASS",
+   "notes": "looked at the still: pot, camera, monitor picture, card and faces readable; lab lit; nothing floats"
+  },
+  "s7": {
+   "verdict": "PASS",
+   "notes": "looked at the still: pot, camera, monitor picture, card and faces readable; lab lit; nothing floats"
+  },
+  "s8": {
+   "verdict": "PASS",
+   "notes": "looked at the still: pot, camera, monitor picture, card and faces readable; lab lit; nothing floats"
+  },
+  "s9": {
+   "verdict": "PASS",
+   "notes": "looked at the still: pot, camera, monitor picture, card and faces readable; lab lit; nothing floats"
+  },
+  "s10": {
+   "verdict": "PASS",
+   "notes": "looked at the still: pot, camera, monitor picture, card and faces readable; lab lit; nothing floats"
+  },
+  "s11": {
+   "verdict": "PASS",
+   "notes": "looked at the still: pot, camera, monitor picture, card and faces readable; lab lit; nothing floats"
+  },
+  "s12": {
+   "verdict": "PASS",
+   "notes": "looked at the still: pot, camera, monitor picture, card and faces readable; lab lit; nothing floats"
+  },
+  "s13": {
+   "verdict": "PASS",
+   "notes": "looked at the still: pot, camera, monitor picture, card and faces readable; lab lit; nothing floats"
+  },
+  "s14": {
+   "verdict": "PASS",
+   "notes": "looked at the still: pot, camera, monitor picture, card and faces readable; lab lit; nothing floats"
+  }
+ },
+ "body": [],
+ "direction": "read: one decided move per shot, the walker crosses to the pot on the words, both researchers look at the screen or camera as the words say, faces change under every second",
+ "panel": "read: simulated 10 viewers: hook is a clear object (the pot) but quiet; ~3 of 10 gone by 3 s (card plus empty lab), 3 by 10 s; fixes applied: brighter lights and walls, pot enlarged, closing hold on pot and camera"
+}

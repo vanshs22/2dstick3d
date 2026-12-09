@@ -1,0 +1,332 @@
+{
+ "places": {
+  "lab": {
+   "origin": [
+    0,
+    0
+   ],
+   "kind": "university computer lab interior",
+   "landmark": "coffee_table",
+   "objects": [
+    {
+     "id": "floor",
+     "kind": "ground",
+     "pbr": "planks",
+     "rep": 2,
+     "s": [
+      18.0,
+      40.0
+     ],
+     "p": [
+      0,
+      0,
+      25.849999999999998
+     ]
+    },
+    {
+     "id": "back_wall",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      0,
+      3.0,
+      5.95
+     ],
+     "props": {
+      "s": [
+       18.0,
+       6.0,
+       0.1
+      ],
+      "c": "#cdd5da",
+      "pbr": [
+       "plaster",
+       1.5
+      ]
+     }
+    },
+    {
+     "id": "wall_left",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      -8.95,
+      3.0,
+      25.849999999999998
+     ],
+     "props": {
+      "s": [
+       0.1,
+       6.0,
+       39.8
+      ],
+      "c": "#cdd5da",
+      "pbr": [
+       "plaster",
+       1.5
+      ]
+     }
+    },
+    {
+     "id": "wall_right",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      8.95,
+      3.0,
+      25.849999999999998
+     ],
+     "props": {
+      "s": [
+       0.1,
+       6.0,
+       39.8
+      ],
+      "c": "#cdd5da",
+      "pbr": [
+       "plaster",
+       1.5
+      ]
+     }
+    },
+    {
+     "id": "window",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      -8.89,
+      1.15,
+      7.95
+     ],
+     "props": {
+      "s": [
+       0.02,
+       0.75,
+       1.0
+      ],
+      "c": "#bcd6f0",
+      "e": 0.8
+     },
+     "on": "wall",
+     "why": "daylight in the lab"
+    },
+    {
+     "id": "ceiling",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      0,
+      6.05,
+      25.849999999999998
+     ],
+     "props": {
+      "s": [
+       18.0,
+       0.1,
+       39.8
+      ],
+      "c": "#cdd5da",
+      "pbr": [
+       "plaster",
+       1.5
+      ]
+     },
+     "on": "wall",
+     "why": "a room has a ceiling: wide and high shots showed black void without one"
+    },
+    {
+     "id": "work_a",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      0.4,
+      0.375,
+      8.4
+     ],
+     "props": {
+      "s": [
+       1.4,
+       0.75,
+       0.7
+      ],
+      "c": "#b99468",
+      "pbr": [
+       "wood",
+       0.6
+      ]
+     },
+     "why": "a researcher's desk, 0.75 m high"
+    },
+    {
+     "id": "monitor_1",
+     "kind": "kit",
+     "kit": "Monitor",
+     "p": [
+      0.4,
+      0.75,
+      8.3
+     ],
+     "props": {
+      "s": [
+       0.6,
+       0.45
+      ],
+      "fill": 0.1
+     },
+     "on": "work_a",
+     "why": "an old beige monitor, twice real size so the picture of the pot reads"
+    },
+    {
+     "id": "work_b",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      -2.2,
+      0.375,
+      8.4
+     ],
+     "props": {
+      "s": [
+       1.4,
+       0.75,
+       0.7
+      ],
+      "c": "#b99468",
+      "pbr": [
+       "wood",
+       0.6
+      ]
+     },
+     "why": "the second desk"
+    },
+    {
+     "id": "monitor_2",
+     "kind": "kit",
+     "kit": "Monitor",
+     "p": [
+      -2.2,
+      0.75,
+      8.3
+     ],
+     "props": {
+      "s": [
+       0.6,
+       0.45
+      ],
+      "fill": 0.1
+     },
+     "on": "work_b",
+     "why": "the second monitor, same picture"
+    },
+    {
+     "id": "coffee_table",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      3.4,
+      0.425,
+      8.4
+     ],
+     "props": {
+      "s": [
+       1.1,
+       0.85,
+       0.6
+      ],
+      "c": "#7a5a3a",
+      "pbr": [
+       "wood",
+       0.6
+      ]
+     },
+     "why": "the coffee corner table, 0.85 m high"
+    },
+    {
+     "id": "coffee_pot",
+     "kind": "kit",
+     "kit": "CoffeePot",
+     "p": [
+      3.8,
+      0.85,
+      8.4
+     ],
+     "props": {
+      "r": 0.2,
+      "fill": 0.08
+     },
+     "on": "coffee_table",
+     "why": "the Trojan Room pot, empty, 1.6 x real size so the glass reads"
+    },
+    {
+     "id": "cam_stand",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      3.1,
+      0.55,
+      8.4
+     ],
+     "props": {
+      "s": [
+       0.06,
+       1.1,
+       0.06
+      ],
+      "c": "#333"
+     },
+     "on": "ground",
+     "why": "the camera stand beside the table"
+    },
+    {
+     "id": "cam_obj",
+     "kind": "kit",
+     "kit": "Cam",
+     "p": [
+      3.1,
+      1.1,
+      8.4
+     ],
+     "props": {
+      "w": 0.26
+     },
+     "on": "cam_stand",
+     "why": "the camera, twice real size so it reads"
+    },
+    {
+     "id": "ceil_light_a",
+     "kind": "kit",
+     "kit": "Practical",
+     "p": [
+      0.0,
+      5.5,
+      8.5
+     ],
+     "props": {
+      "i": 16,
+      "d": 14.0,
+      "r": 0.05
+     },
+     "on": "wall",
+     "why": "the ceiling tube light over the desks"
+    },
+    {
+     "id": "ceil_light_b",
+     "kind": "kit",
+     "kit": "Practical",
+     "p": [
+      3.4,
+      5.5,
+      8.4
+     ],
+     "props": {
+      "i": 14,
+      "d": 10.0,
+      "r": 0.05
+     },
+     "on": "wall",
+     "why": "the light over the coffee corner"
+    }
+   ]
+  }
+ }
+}

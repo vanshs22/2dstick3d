@@ -1,0 +1,59 @@
+{
+ "kind": "story",
+ "length": 30,
+ "true": "In 1991 researchers at the University of Cambridge Computer Laboratory pointed a camera at the Trojan Room coffee pot so they could check from their desks whether it was empty; in 1993 the picture went onto the web: the first webcam.",
+ "invented": "The room layout, which researcher walked to the pot, and the closing line.",
+ "types": {
+  "hook": "HOOK",
+  "setup": "SETUP",
+  "walk": "DOUBT",
+  "empty": "ESCALATE",
+  "camera": "TURN",
+  "screen": "REVEAL",
+  "world": "REVEAL",
+  "button": "BUTTON"
+ },
+ "nouns": [
+  {
+   "word": "coffee",
+   "object": "coffee_pot"
+  },
+  {
+   "word": "pot",
+   "object": "coffee_pot"
+  },
+  {
+   "word": "coffee#2",
+   "object": "coffee_pot"
+  },
+  {
+   "word": "pot#2",
+   "object": "coffee_pot"
+  },
+  {
+   "word": "camera",
+   "object": "cam_obj"
+  },
+  {
+   "word": "pot#3",
+   "object": "coffee_pot"
+  },
+  {
+   "word": "computer",
+   "object": "monitor_1"
+  },
+  {
+   "word": "coffee#3",
+   "object": "monitor_2"
+  },
+  {
+   "word": "cameras",
+   "object": "cam_obj"
+  },
+  {
+   "word": "coffee#4",
+   "object": "coffee_pot"
+  }
+ ],
+ "waivers": []
+}

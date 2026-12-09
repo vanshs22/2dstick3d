@@ -490,8 +490,8 @@
       9.4
      ],
      "props": {
-      "r": 0.12,
-      "c": "#d8d8de"
+      "r": 0.2,
+      "c": "#e8b830"
      },
      "on": "bench_v",
      "why": "the shilling: a coin on the bench, three times real size so it reads"

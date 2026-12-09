@@ -1,0 +1,50 @@
+{
+ "kind": "story",
+ "length": 30,
+ "true": "The Frisbie Pie Company of Bridgeport, Connecticut sold pies in tins; students tossed the empty tins and shouted 'Frisbie' as a warning. Walter Morrison later made a plastic flying disc, and Wham-O bought it and renamed it the Frisbee.",
+ "invented": "The lawn, the staging, which students threw which tin, and who watched.",
+ "types": {
+  "hook": "HOOK",
+  "pies": "SETUP",
+  "toss": "DOUBT",
+  "shout": "ESCALATE",
+  "plastic": "TURN",
+  "name": "REVEAL",
+  "button": "BUTTON"
+ },
+ "nouns": [
+  {
+   "word": "pie",
+   "object": "pie_tin_a"
+  },
+  {
+   "word": "tins",
+   "object": "pie_tin_a"
+  },
+  {
+   "word": "Frisbie",
+   "object": "frisbie_sign"
+  },
+  {
+   "word": "tins#2",
+   "object": "pie_tin_a"
+  },
+  {
+   "word": "tins#3",
+   "object": "flying_tin"
+  },
+  {
+   "word": "plastic",
+   "object": "plastic_disc"
+  },
+  {
+   "word": "baker's",
+   "object": "frisbie_sign"
+  },
+  {
+   "word": "flying",
+   "object": "plastic_disc"
+  }
+ ],
+ "waivers": []
+}

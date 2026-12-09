@@ -107,15 +107,13 @@
  {
   "name": "s9",
   "scene": "village_day",
-  "intent": "reveal",
+  "intent": "follow",
   "sub": "cop",
-  "from": "MS",
+  "from": "FS",
   "start": 15.1,
   "land": 15.64,
   "why": "and gave chase: he runs after the car",
-  "to": "FS",
-  "cut_word": 15.1,
-  "amount": 1.0
+  "cut_word": 15.1
  },
  {
   "name": "s10",

@@ -1,0 +1,48 @@
+[
+ {
+  "id": "lawn_day",
+  "place": "lawn",
+  "time": "day",
+  "weather": "clear",
+  "why": "the lawn where the pies were eaten and the tins thrown",
+  "layers": {
+   "fg": "island_tree_01_a",
+   "action": "ground",
+   "landmark": "island_tree_01_c"
+  },
+  "key_dir": [
+   -4,
+   6,
+   3
+  ],
+  "warm": "#ffe3b0",
+  "cool": "#6f8fb8",
+  "life": [
+   "flying_tin"
+  ],
+  "hero_prop": "pie_tin_a"
+ },
+ {
+  "id": "lawn_gold",
+  "place": "lawn",
+  "time": "golden",
+  "weather": "clear",
+  "why": "the same lawn at the end, warmer",
+  "layers": {
+   "fg": "island_tree_01_a",
+   "action": "ground",
+   "landmark": "island_tree_01_c"
+  },
+  "key_dir": [
+   -6,
+   3,
+   2
+  ],
+  "warm": "#ffd09a",
+  "cool": "#6f8fb8",
+  "life": [
+   "flying_tin"
+  ],
+  "hero_prop": "pie_tin_a"
+ }
+]

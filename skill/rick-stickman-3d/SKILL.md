@@ -21,6 +21,14 @@ description: Make a 55-66 s vertical story short in the Rick's Clips style - 2D 
 
 The other references cover measurement data, sources and the old kit notes.
 
+## START A NEW STORY (kit videos)
+0. Write the script, one sentence per line (a leading `|` is a long pause), about 28 to 30 s of voice. Run
+   `bash tools/new_video.sh <kitDir> <videoId> <script.txt>`: it makes the voice, aligns every word, writes `audio/` and `words.gen.ts`.
+   Then write the six plan files (`story, world, scenes, shots, acting`, optional `cards`), run `tools/plan_lint.mjs`, then
+   `node tools/plan_build.mjs . <videoId> --check` until the gates pass, then the review (step 2) and the viewer panel
+   (`references/VIEWER_PANEL.md`). Four stories made this way (potato chip, first speeding ticket, frisbee, coffee-pot webcam) are in
+   `experimental/mromi_style/kit/src/videos/15_chip` to `18_coffee`; use them as worked examples.
+
 ## THE EYES STEP (kit videos; read before every render)
 Gates and lint check numbers. The first tea-bag animatic passed all of them and still showed: a shop the voice named but nobody built,
 a white cube for the silk bag, a glowing cylinder for the cup, a crate at the knees beside dangling arms, a clipped "1908" card, black

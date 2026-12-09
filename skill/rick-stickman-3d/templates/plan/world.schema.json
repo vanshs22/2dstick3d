@@ -114,7 +114,7 @@
             "Chair",
             "CafeTable",
             "Dust",
-            "Practical", "Car", "Stove", "Pot", "Plate", "Tin", "CoffeePot", "Monitor", "Spuds", "Shaker", "Ticket"
+            "Practical", "Car", "Stove", "Pot", "Plate", "Tin", "CoffeePot", "Monitor", "Spuds", "Shaker", "Ticket", "Cam"
           ]
         },
         "props": {
@@ -161,7 +161,7 @@
         },
         "on": {
           "type": "string",
-          "description": "The id of the object this one rests on (a cup on a table, a bag on a crate). Required for every object above the floor: the SUPPORT gate checks its bottom sits on that object's top and inside its footprint. 'wall' = hung on a wall (no support check)."
+          "description": "The id of the object this one rests on (a cup on a table, a bag on a crate). Required for every object above the floor: the SUPPORT gate checks its bottom sits on that object's top and inside its footprint. 'wall' = hung on a wall, 'air' = thrown or flying (no support check)."
         },
         "path": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/vec3"}, "description": "A moving object (a car): keys [t seconds, x, z], place-local, linear between keys. The first key is the start; p is the start position (the SUPPORT, CAMROOM and seat gates read p). A seat contact on it rides the path."},
           "seat": {
