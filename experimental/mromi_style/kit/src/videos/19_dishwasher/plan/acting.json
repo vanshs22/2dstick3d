@@ -1,0 +1,783 @@
+[
+ {
+  "beat": "hook",
+  "who": "woman",
+  "emotion": "scrubbing, put out",
+  "energy": 0.5,
+  "faces": [
+   [
+    0,
+    "worried"
+   ],
+   [
+    0.85,
+    "worried"
+   ],
+   [
+    1.0,
+    "tired"
+   ],
+   [
+    1.85,
+    "tired"
+   ],
+   [
+    2.0,
+    "worried"
+   ],
+   [
+    2.85,
+    "worried"
+   ]
+  ],
+  "gaze": [
+   [
+    0,
+    "kitchen_tub"
+   ],
+   [
+    1.5,
+    "youngwoman"
+   ],
+   [
+    2.4,
+    "kitchen_plate_1"
+   ]
+  ],
+  "pose": [
+   [
+    0,
+    "push"
+   ],
+   [
+    2.2,
+    "tired"
+   ]
+  ],
+  "blocking": [
+   [
+    0,
+    [
+     0.2,
+     1.75
+    ]
+   ]
+  ],
+  "contacts": [
+   {
+    "hand": "right",
+    "object": "kitchen_tub",
+    "from": -1,
+    "to": 3.2
+   }
+  ]
+ },
+ {
+  "beat": "servants",
+  "who": "woman",
+  "emotion": "complaining",
+  "energy": 0.6,
+  "faces": [
+   [
+    3.3,
+    "angry"
+   ],
+   [
+    4.15,
+    "angry"
+   ],
+   [
+    4.4,
+    "rage"
+   ],
+   [
+    5.2,
+    "angry"
+   ],
+   [
+    5.9,
+    "sad"
+   ]
+  ],
+  "gaze": [
+   [
+    3.3,
+    "cam"
+   ],
+   [
+    4.5,
+    "youngwoman"
+   ],
+   [
+    5.5,
+    "kitchen_plate_2"
+   ]
+  ],
+  "pose": [
+   [
+    3.3,
+    "talk"
+   ],
+   [
+    4.5,
+    "point"
+   ],
+   [
+    5.6,
+    "shrug"
+   ]
+  ],
+  "blocking": [
+   [
+    3.3,
+    [
+     0.2,
+     1.75
+    ]
+   ]
+  ],
+  "contacts": []
+ },
+ {
+  "beat": "hated",
+  "who": "woman",
+  "emotion": "fed up",
+  "energy": 0.7,
+  "faces": [
+   [
+    6.65,
+    "angry"
+   ],
+   [
+    7.5,
+    "tired"
+   ],
+   [
+    8.3,
+    "rage"
+   ]
+  ],
+  "gaze": [
+   [
+    6.65,
+    "kitchen_tub"
+   ],
+   [
+    8.2,
+    "cam"
+   ]
+  ],
+  "pose": [
+   [
+    6.65,
+    "push"
+   ],
+   [
+    7.9,
+    "tired"
+   ],
+   [
+    8.4,
+    "slump"
+   ]
+  ],
+  "blocking": [
+   [
+    6.65,
+    [
+     0.2,
+     1.75
+    ]
+   ]
+  ],
+  "contacts": [
+   {
+    "hand": "right",
+    "object": "kitchen_tub",
+    "from": 6.5,
+    "to": 9.0
+   }
+  ]
+ },
+ {
+  "beat": "debt",
+  "who": "woman",
+  "emotion": "grieving",
+  "energy": 0.3,
+  "faces": [
+   [
+    9.2,
+    "sad"
+   ],
+   [
+    10.0,
+    "worried"
+   ],
+   [
+    10.9,
+    "sad"
+   ]
+  ],
+  "gaze": [
+   [
+    9.2,
+    "cam"
+   ],
+   [
+    10.0,
+    "kitchen_plate_3"
+   ]
+  ],
+  "pose": [
+   [
+    9.2,
+    "tiredWalk"
+   ],
+   [
+    11.0,
+    "think"
+   ]
+  ],
+  "blocking": [
+   [
+    9.2,
+    [
+     0.2,
+     1.75
+    ]
+   ],
+   [
+    11.5,
+    [
+     1.35,
+     1.8
+    ]
+   ]
+  ],
+  "contacts": []
+ },
+ {
+  "beat": "build",
+  "who": "woman",
+  "emotion": "working it out",
+  "energy": 0.7,
+  "faces": [
+   [
+    11.5,
+    "worried"
+   ],
+   [
+    12.4,
+    "surprised"
+   ],
+   [
+    13.2,
+    "smirk"
+   ],
+   [
+    14.1,
+    "happy"
+   ],
+   [
+    14.9,
+    "smirk"
+   ]
+  ],
+  "gaze": [
+   [
+    11.5,
+    "kitchen_plate_3"
+   ],
+   [
+    12.7,
+    "kitchen_cup_1"
+   ],
+   [
+    13.6,
+    "kitchen_racks"
+   ]
+  ],
+  "pose": [
+   [
+    11.5,
+    "present"
+   ],
+   [
+    12.8,
+    "point"
+   ],
+   [
+    13.7,
+    "eureka"
+   ]
+  ],
+  "blocking": [
+   [
+    11.5,
+    [
+     1.35,
+     1.8
+    ]
+   ]
+  ],
+  "contacts": []
+ },
+ {
+  "beat": "boiler",
+  "who": "woman",
+  "emotion": "inventing",
+  "energy": 0.8,
+  "faces": [
+   [
+    15.35,
+    "happy"
+   ],
+   [
+    16.2,
+    "grin"
+   ],
+   [
+    17.0,
+    "surprised"
+   ],
+   [
+    17.9,
+    "grin"
+   ],
+   [
+    18.6,
+    "proud"
+   ]
+  ],
+  "gaze": [
+   [
+    15.35,
+    "kitchen_boiler"
+   ],
+   [
+    17.9,
+    "kitchen_racks"
+   ]
+  ],
+  "pose": [
+   [
+    15.35,
+    "present"
+   ],
+   [
+    16.9,
+    "push"
+   ],
+   [
+    18.3,
+    "flex"
+   ]
+  ],
+  "blocking": [
+   [
+    15.35,
+    [
+     1.35,
+     1.8
+    ]
+   ]
+  ],
+  "contacts": []
+ },
+ {
+  "beat": "patent",
+  "who": "woman",
+  "emotion": "proud",
+  "energy": 0.6,
+  "faces": [
+   [
+    19.1,
+    "proud"
+   ],
+   [
+    20.0,
+    "smug"
+   ],
+   [
+    20.9,
+    "proud"
+   ],
+   [
+    21.7,
+    "smug"
+   ],
+   [
+    22.4,
+    "grin"
+   ],
+   [
+    23.0,
+    "proud"
+   ]
+  ],
+  "gaze": [
+   [
+    19.1,
+    "cam"
+   ],
+   [
+    21.4,
+    "kitchen_boiler"
+   ],
+   [
+    22.4,
+    "cam"
+   ]
+  ],
+  "pose": [
+   [
+    19.1,
+    "proud"
+   ],
+   [
+    21.5,
+    "present"
+   ],
+   [
+    22.6,
+    "proud"
+   ]
+  ],
+  "blocking": [
+   [
+    19.1,
+    [
+     1.35,
+     1.8
+    ]
+   ]
+  ],
+  "contacts": []
+ },
+ {
+  "beat": "homes",
+  "who": "woman",
+  "emotion": "patient",
+  "energy": 0.4,
+  "faces": [
+   [
+    23.5,
+    "worried"
+   ],
+   [
+    24.4,
+    "tired"
+   ],
+   [
+    25.3,
+    "neutral"
+   ],
+   [
+    26.1,
+    "smug"
+   ]
+  ],
+  "gaze": [
+   [
+    23.5,
+    "kitchen_kettle"
+   ],
+   [
+    25.0,
+    "cam"
+   ]
+  ],
+  "pose": [
+   [
+    23.5,
+    "shrug"
+   ],
+   [
+    25.0,
+    "think"
+   ],
+   [
+    26.2,
+    "cross"
+   ]
+  ],
+  "blocking": [
+   [
+    23.5,
+    [
+     1.35,
+     1.8
+    ]
+   ]
+  ],
+  "contacts": []
+ },
+ {
+  "beat": "census",
+  "who": "woman",
+  "emotion": "smug",
+  "energy": 0.4,
+  "faces": [
+   [
+    27.05,
+    "smug"
+   ],
+   [
+    27.9,
+    "smirk"
+   ],
+   [
+    28.8,
+    "grin"
+   ],
+   [
+    29.5,
+    "smug"
+   ]
+  ],
+  "gaze": [
+   [
+    27.05,
+    "youngwoman"
+   ],
+   [
+    28.3,
+    "cam"
+   ]
+  ],
+  "pose": [
+   [
+    27.05,
+    "cross"
+   ],
+   [
+    28.4,
+    "proud"
+   ],
+   [
+    29.3,
+    "present"
+   ]
+  ],
+  "blocking": [
+   [
+    27.05,
+    [
+     1.35,
+     1.8
+    ]
+   ]
+  ],
+  "contacts": []
+ },
+ {
+  "beat": "hook",
+  "who": "youngwoman",
+  "emotion": "bored",
+  "energy": 0.2,
+  "faces": [
+   [
+    0,
+    "neutral"
+   ],
+   [
+    0.85,
+    "neutral"
+   ],
+   [
+    1.0,
+    "tired"
+   ],
+   [
+    1.85,
+    "tired"
+   ],
+   [
+    2.0,
+    "neutral"
+   ],
+   [
+    2.85,
+    "neutral"
+   ],
+   [
+    3.7,
+    "neutral"
+   ],
+   [
+    4.55,
+    "neutral"
+   ],
+   [
+    5.4,
+    "neutral"
+   ],
+   [
+    6.25,
+    "neutral"
+   ]
+  ],
+  "gaze": [
+   [
+    0,
+    "woman"
+   ],
+   [
+    2.2,
+    "kitchen_plate_1"
+   ],
+   [
+    4.0,
+    "woman"
+   ],
+   [
+    5.6,
+    "cam"
+   ]
+  ],
+  "pose": [
+   [
+    0,
+    "cross"
+   ],
+   [
+    2.6,
+    "shrug"
+   ],
+   [
+    4.6,
+    "idle"
+   ],
+   [
+    5.8,
+    "lookSide"
+   ]
+  ],
+  "blocking": [
+   [
+    0,
+    [
+     -0.8,
+     2.6
+    ]
+   ]
+  ],
+  "contacts": []
+ },
+ {
+  "beat": "census",
+  "who": "youngwoman",
+  "emotion": "deadpan",
+  "energy": 0.3,
+  "faces": [
+   [
+    27.05,
+    "neutral"
+   ],
+   [
+    27.7,
+    "worried"
+   ],
+   [
+    28.35,
+    "neutral"
+   ],
+   [
+    28.9,
+    "smirk"
+   ],
+   [
+    29.4,
+    "neutral"
+   ]
+  ],
+  "gaze": [
+   [
+    27.05,
+    "woman"
+   ],
+   [
+    28.2,
+    "cam"
+   ]
+  ],
+  "pose": [
+   [
+    27.05,
+    "idle"
+   ],
+   [
+    28.3,
+    "point"
+   ],
+   [
+    29.4,
+    "cross"
+   ]
+  ],
+  "blocking": [
+   [
+    27.05,
+    [
+     -0.8,
+     2.6
+    ]
+   ]
+  ],
+  "contacts": []
+ },
+ {
+  "beat": "homes",
+  "who": "goldman",
+  "emotion": "busy",
+  "energy": 0.7,
+  "faces": [
+   [
+    24.9,
+    "happy"
+   ],
+   [
+    25.7,
+    "grin"
+   ],
+   [
+    26.4,
+    "proud"
+   ]
+  ],
+  "gaze": [
+   [
+    24.9,
+    "diner_rack_plate_a"
+   ],
+   [
+    26.0,
+    "cam"
+   ]
+  ],
+  "pose": [
+   [
+    24.9,
+    "push"
+   ],
+   [
+    25.8,
+    "present"
+   ],
+   [
+    26.4,
+    "proud"
+   ]
+  ],
+  "blocking": [
+   [
+    24.9,
+    [
+     -0.55,
+     4.4
+    ]
+   ]
+  ],
+  "contacts": []
+ }
+]

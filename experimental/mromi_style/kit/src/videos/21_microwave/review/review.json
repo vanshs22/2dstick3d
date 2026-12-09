@@ -1,0 +1,85 @@
+{
+ "plan": "afc87c0972fa130e",
+ "questions": [
+  "every noun the voice says in this shot is on screen and recognisable as that thing",
+  "the place matches the words (a shop is a shop, a ship is a ship) and the time of day matches",
+  "hands touch what they hold or carry; nothing floats or sinks",
+  "seated people read as seated (seat visible or clearly implied)",
+  "all text (cards, signs, captions) is inside the frame and readable",
+  "the subject is clear: faces readable, nobody cut by the frame edge or hidden behind another"
+ ],
+ "how": "look at review/sheet.jpg (and the full-size stills); for each shot answer every question; PASS only when all are yes, else FAIL with what is wrong, fix the plan and run review again; BODY shots: look at review/body.jpg at full size and start the note with \"body:\" saying where the hips are, which way the thighs point and what the hands touch; read review/DIRECTION.md and fill \"direction\" with \"read:\" and what you checked (one move per shot, nobody frozen, gaze and hands as the words say)",
+ "shots": {
+  "s1": {
+   "verdict": "FAIL",
+   "notes": "looked at f26/f23: Spencer (straw hat, readable face, looks right) stands behind a light-blue bench; his hands and the bowl contact are hidden by the bench. 'popcorn' = a wooden bowl with dark clutter, no kernels, not recognisable as popcorn. The bottom 45 % of the frame is empty salmon floor. Hook contradiction (food next to a radar set) does not read."
+  },
+  "s2": {
+   "verdict": "PASS",
+   "notes": "looked at f72/f56/f61: olive radio cabinet with dials and an antenna reads as an equipment set (a radio standing in for 'radar machine'), a camera head and lamp beside it; a big orange rock (sample boulders) fills the right 25 % in the foreground. Lab-bench feel, no person."
+  },
+  "s3": {
+   "verdict": "FAIL",
+   "notes": "looked at f122: WS of a long room with ceiling beams, planks, stool, plant, shelves; Spencer is about 6 % of the frame height and his face cannot be read; the radar set is unreadable at this size. The room reads as a cafe counter hall more than a lab."
+  },
+  "s4": {
+   "verdict": "PASS",
+   "notes": "looked at f187/f191: Spencer MS, face readable (sceptical), radar cabinet to his right on the bench, kettle and shelves behind. Hands hidden by the bench front. Floor fills the bottom 40 %."
+  },
+  "s5": {
+   "verdict": "PASS",
+   "notes": "looked at f266: Spencer's face readable, looking right at the kettle, bench with bowls, plants, a wood cabinet behind. The candy bar/pocket is not shown (no asset); nothing is cut."
+  },
+  "s6": {
+   "verdict": "FAIL",
+   "notes": "looked at f340/f335: ECU of the bowl is an orange wood wedge over a beige blur. No popcorn kernels, bowl not recognisable, noun 'popcorn' not readable."
+  },
+  "s7": {
+   "verdict": "FAIL",
+   "notes": "looked at f394/f397: Spencer small at left, the radar cabinet is a tiny shape at the far right edge, 50 % of the frame is empty floor, his hands and the bowl are hidden behind the bench. 'machine' not readable."
+  },
+  "s8": {
+   "verdict": "FAIL",
+   "notes": "looked at f437: same bowl wedge as s6; nothing shows that corn popped."
+  },
+  "s9": {
+   "verdict": "FAIL",
+   "notes": "looked at f475/f491: the copper kettle reads clearly and a green shrub sits in front of it, but Spencer's face is cut by the left frame edge (half a face)."
+  },
+  "s10": {
+   "verdict": "FAIL",
+   "notes": "looked at f519/f520: wide MS, Spencer small, radar cabinet and kettle are tiny in the background, floor 40 %; 'machine' not clearly in frame."
+  },
+  "s11": {
+   "verdict": "PASS",
+   "notes": "looked at f577: two-shot, both faces readable (Spencer left, the co-worker in hat and blue jacket at right looks at the kettle), bench with objects, shelves and cabinets behind; hands hidden by the bench; no egg object."
+  },
+  "s12": {
+   "verdict": "PASS",
+   "notes": "looked at f634: the co-worker's face is large and readable (annoyed, hands on his head, eyes closed behind glasses), bench with rocks, camera, shrub, barrels and a cabinet behind. No egg or splatter is drawn, so the payoff is only the face."
+  },
+  "s13": {
+   "verdict": "FAIL",
+   "notes": "looked at f686/f697: Spencer is a tiny figure far away behind the bench; the 'metal box' is a small blue cabinet at left; a stool and half-empty floor fill the frame; text and noun not readable."
+  },
+  "s14": {
+   "verdict": "PASS",
+   "notes": "looked at f732/f724: radio set with antenna at left, camera head beside it, orange rock foreground at right; the machine is readable; no box around it is drawn."
+  },
+  "s15": {
+   "verdict": "FAIL",
+   "notes": "looked at f771: the frame shows a dull grey tube, a plant and an orange lamp arm; the notebook is not recognisable. 'patent' has no picture."
+  },
+  "s16": {
+   "verdict": "FAIL",
+   "notes": "looked at f822: the frame is completely black (camera inside geometry or a chunk-start glitch); only the caption shows. Gates passed this frame."
+  },
+  "s17": {
+   "verdict": "FAIL",
+   "notes": "looked at f879/f878: bowl wedge again, no popcorn kernels, unreadable as popcorn."
+  }
+ },
+ "body": [],
+ "direction": "read: DIRECTION.md read: each shot has one move that lands on its word; Spencer changes pose about every 2 s and gaze at each beat; the co-worker enters only for s11/s12; faces change every 0.8 s. Not checked visually: hand contacts (hidden behind the bench). Moves and holds measured; nothing frozen.",
+ "panel": "not run: no viewer panel was asked for (storyboard only)"
+}

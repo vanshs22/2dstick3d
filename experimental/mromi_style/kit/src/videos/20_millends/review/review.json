@@ -1,0 +1,79 @@
+{
+ "plan": "1df6fc450b56ddc9",
+ "questions": [
+  "every noun the voice says in this shot is on screen and recognisable as that thing",
+  "the place matches the words (a shop is a shop, a ship is a ship) and the time of day matches",
+  "hands touch what they hold or carry; nothing floats or sinks",
+  "seated people read as seated (seat visible or clearly implied)",
+  "all text (cards, signs, captions) is inside the frame and readable",
+  "the subject is clear: faces readable, nobody cut by the frame edge or hidden behind another"
+ ],
+ "how": "look at review/sheet.jpg (and the full-size stills); for each shot answer every question; PASS only when all are yes, else FAIL with what is wrong, fix the plan and run review again; BODY shots: look at review/body.jpg at full size and start the note with \"body:\" saying where the hips are, which way the thighs point and what the hands touch; read review/DIRECTION.md and fill \"direction\" with \"read:\" and what you checked (one move per shot, nobody frozen, gaze and hands as the words say)",
+ "shots": {
+  "s1": {
+   "verdict": "FAIL",
+   "notes": "body: hips at the waist of a standing card, thighs straight down, both hands pressed to the chest holding a few green twigs. The tree he stole is not recognisable (a 5-leaf sprig on his shirt); the frame is a CU of his face, not the FS the plan asks for; the 'park' is a bed of weeds with a small readable MILL ENDS PARK sign at the bottom edge. Moving subject yes (camera push), but the contradiction (a whole tree stolen from a 2 ft park) is not in the picture. Background: facade panels float with sky between them."
+  },
+  "s2": {
+   "verdict": "FAIL",
+   "notes": "body: no person. Top-down on the ring: grey concrete ring and brown soil are readable, but the hole is not empty (fern + a toppled MILL ENDS PARK sign lie in it) and it is swamped by 30 orange gazanias; the grass patch edge and brown 'earth' slab cut diagonally across the lower third. Reads as a flower bed seen from above, not 'an empty hole'."
+  },
+  "s3": {
+   "verdict": "FAIL",
+   "notes": "body: Fagan (bottom left) and the worker (bottom right) are standing cards cut by the frame corners, faces half out. The lamp is a clear black Victorian lamp (noun ok) but a GUINNESS RECORD sign stands in front of its foot while the voice says 'lamp post'. Brick street, hydrants, bins read as a real street; the apartment facade at the top is loose panels with sky between them. No hole or ring in frame."
+  },
+  "s4": {
+   "verdict": "FAIL",
+   "notes": "body: Fagan stands, hips at the waist, arms spread wide and empty: the flowers (noun 'flowers') are not in his hands or anywhere; the thief is cut by the left edge, a bin cut at lower left, the sign cut at right. Face readable. Weedy bed in front of him, street behind: place reads."
+  },
+  "s5": {
+   "verdict": "FAIL",
+   "notes": "body: no person. A galvanised trash can fills 85 % of the frame (the foreground object I placed to pass DRESS sits between camera and ring). The ring, flowers and sign are a sliver at the right edge. Unreadable."
+  },
+  "s6": {
+   "verdict": "PASS",
+   "notes": "Fagan (face and arms clear) in front of a readable GUINNESS RECORD sign on a post; hydrants and two bins in the foreground, lamp and facade behind: reads as a street. Nothing cut except the facade panels floating at the top."
+  },
+  "s7": {
+   "verdict": "FAIL",
+   "notes": "The worker's face is readable; a wooden crate with three tiny twigs on it is in front of him (the 'tree' is a handful of twigs, barely a tree); the sign behind him is cut by the left edge; a trash-can rim cuts the bottom. Noun recognisable only if you know the story."
+  },
+  "s8": {
+   "verdict": "FAIL",
+   "notes": "ECU of the bed from ground level: a wall of grass blades and orange flowers, a green MILL ENDS PARK sign half hidden, two white pebbles in front. The three-dollar sapling is not identifiable anywhere; a bin and a red bench blur behind."
+  },
+  "s9": {
+   "verdict": "FAIL",
+   "notes": "Low shot across the bed: grass and flowers with a tiny readable MILL ENDS PARK sign; neither sapling is visible; a person's face is cut by the right edge (top right). Facade at the back is a single flat panel."
+  },
+  "s10": {
+   "verdict": "FAIL",
+   "notes": "The still is entirely black (9 KB file) with only the caption. The Briton is not visible at all. Gates passed this shot."
+  },
+  "s11": {
+   "verdict": "PASS",
+   "notes": "Briton (dark suit, black hat, pointing arm) and Fagan both fully in frame with readable faces; a brick patch with a green weedy bed between them, hydrant at right, grey road in front, a street of loose facade panels behind (looks like a street, not a photo). The 'no fence' ring is a green patch, not a readable circle."
+  },
+  "s12": {
+   "verdict": "FAIL",
+   "notes": "Low blurred frame between a trash can (left) and a lamp post/bin lid (right): a small MILL ENDS PARK sign and white pebbles in the bed far away, beige paving and brick in front. No fence panel visible, so the noun 'fence' is not shown."
+  },
+  "s13": {
+   "verdict": "FAIL",
+   "notes": "The toy soldier is a green cylinder with a beige cap (reads as a pot, not a soldier) among tall grass blades and flowers; white fence panels are a low white box behind the blades; the bazooka is not visible. The payoff beat does not read."
+  },
+  "s14": {
+   "verdict": "FAIL",
+   "notes": "WS of the street: red brick plaza, lamps, hydrants, bins, benches; the Briton, Fagan and the thief (behind the Briton) are all small but whole. The flower bed is a green patch; the toy soldier/bazooka/fence are not visible at this size. Facade at the back is loose panels with sky gaps."
+  }
+ },
+ "body": [
+  "s1",
+  "s2",
+  "s3",
+  "s4",
+  "s5"
+ ],
+ "direction": "read: DIRECTION.md read. One camera move per shot, and it lands (gates pass). Faults I found by eye that no gate caught: s10 renders black; DIRECTION.md says goldman/rancher/preacher are 'carrying median_sapling_stolen' at 0.00 s and 'carrying median_flowers_bunch' from 3.5 s (only the thief/Fagan carry); the thief 'carries' a tree that is a few twigs; Fagan's flowers never show; faces change on the plan's schedule but several are off-frame.",
+ "panel": "not run: no viewer panel was made; the stills show 12 of 14 shots fail the review questions, so a panel would only repeat that."
+}

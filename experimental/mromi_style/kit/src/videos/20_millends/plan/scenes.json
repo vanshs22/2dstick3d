@@ -1,0 +1,28 @@
+[
+ {
+  "id": "median_day",
+  "place": "median",
+  "time": "day",
+  "weather": "clear",
+  "why": "one bright day on the Naito Parkway median where the whole story happens",
+  "layers": {
+   "fg": "median_bench_m",
+   "action": "median_strip",
+   "landmark": "median_lamp_new"
+  },
+  "key_dir": [
+   -4,
+   6,
+   3
+  ],
+  "warm": "#ffe3b0",
+  "cool": "#6f8fb8",
+  "life": [
+   "median_sapling_new"
+  ],
+  "hero_prop": "median_ring",
+  "want": "to keep a park the size of a dinner plate alive and taken seriously",
+  "obstacle": "thieves take its tree and England says it is no park at all",
+  "change": "the park gets a fence and a toy guard and wins the joke"
+ }
+]

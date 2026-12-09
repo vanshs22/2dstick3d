@@ -1,0 +1,100 @@
+{
+ "kind": "story",
+ "length": 30,
+ "true": "Mill Ends Park in Portland, Oregon, is a 2 ft (0.61 m) circle in a street median, begun in 1948 when columnist Dick Fagan planted flowers in a hole meant for a light pole. Guinness listed it as the world's smallest park from 1971. In March 2013 its one tree was stolen, the city planted a replacement, and the stolen tree was found beside it. In April 2013 two Britons from Burntwood joked that it was no park (no fence, no picnic); Portlanders answered with a tiny fence and a toy soldier with a bazooka.",
+ "invented": "Who stood where, who planted what and when, the Guinness sign, the worker, the exact staging of every beat.",
+ "types": {
+  "hook": "HOOK",
+  "hole": "SETUP",
+  "planted": "SETUP",
+  "record": "ESCALATE",
+  "replaced": "ESCALATE",
+  "returned": "TURN",
+  "england": "DOUBT",
+  "fence": "REVEAL",
+  "soldier": "BUTTON"
+ },
+ "nouns": [
+  {
+   "word": "park",
+   "object": "median_park_sign"
+  },
+  {
+   "word": "tree",
+   "object": "median_sapling_stolen"
+  },
+  {
+   "word": "lamp",
+   "object": "median_lamp_new"
+  },
+  {
+   "word": "flowers",
+   "object": "median_flowers_bunch"
+  },
+  {
+   "word": "Guinness",
+   "object": "median_guinness_sign"
+  },
+  {
+   "word": "tree#2",
+   "object": "median_sapling_carried"
+  },
+  {
+   "word": "sapling",
+   "object": "median_sapling_new"
+  },
+  {
+   "word": "tree#3",
+   "object": "median_sapling_returned"
+  },
+  {
+   "word": "fence#2",
+   "object": "median_fence_s"
+  },
+  {
+   "word": "soldier",
+   "object": "median_soldier"
+  },
+  {
+   "word": "bazooka",
+   "object": "median_bazooka"
+  }
+ ],
+ "waivers": [
+  {
+   "kind": "LINT",
+   "rule": "setting",
+   "key": "room",
+   "why": "'room' in 'no picnic room' means space, not a place shown on screen"
+  },
+  {
+   "kind": "LINT",
+   "rule": "bare_prop",
+   "key": "median_fence_s",
+   "why": "the catalog has no fence model (PLACE_RECIPES honest gaps list a hand-built Bx fence); four whitewashed panels around the ring"
+  },
+  {
+   "kind": "LINT",
+   "rule": "bare_prop",
+   "key": "median_soldier",
+   "why": "the catalog has no toy soldier; hand-built from a Cyl body, a Cyl head and a Bx bazooka at hero size"
+  },
+  {
+   "kind": "LINT",
+   "rule": "bare_prop",
+   "key": "median_bazooka",
+   "why": "the catalog has no bazooka; a hand-built Bx tube held by the toy soldier"
+  }
+ ],
+ "hook": {
+  "picture": "a man sprints across a street median clutching a whole little pine tree, past an empty two-foot circle of soil with a toy-sized park sign",
+  "line": "Someone stole the only tree from Portland's two-foot park."
+ },
+ "turn": {
+  "beat": "returned"
+ },
+ "joke": {
+  "setup": "s11",
+  "payoff": "s13"
+ }
+}

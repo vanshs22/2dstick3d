@@ -1,0 +1,1584 @@
+{
+ "places": {
+  "kitchen": {
+   "origin": [
+    0,
+    0
+   ],
+   "kind": "home kitchen interior in Shelbyville, Illinois",
+   "landmark": "kitchen_counter",
+   "objects": [
+    {
+     "id": "kitchen_floor",
+     "kind": "ground",
+     "pbr": "planks",
+     "s": [
+      18,
+      30
+     ],
+     "p": [
+      0,
+      0,
+      15
+     ],
+     "rep": 2,
+     "layer": "bg"
+    },
+    {
+     "id": "kitchen_window",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       0.02,
+       1.2,
+       1.8
+      ],
+      "c": "#bcd6f0",
+      "e": 0.7
+     },
+     "p": [
+      -8.88,
+      2.0,
+      7
+     ],
+     "on": "wall",
+     "why": "daylight over the sink",
+     "layer": "mid"
+    },
+    {
+     "id": "kitchen_window_light",
+     "kind": "kit",
+     "kit": "Practical",
+     "props": {
+      "i": 9,
+      "d": 7,
+      "r": 0.05,
+      "c": "#eaf2ff"
+     },
+     "p": [
+      -9.6,
+      2.0,
+      7
+     ],
+     "on": "wall",
+     "why": "the sky behind the window",
+     "layer": "bg"
+    },
+    {
+     "id": "kitchen_door",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       0.06,
+       2.0,
+       0.95
+      ],
+      "c": "#4e3220"
+     },
+     "p": [
+      8.88,
+      1.0,
+      5
+     ],
+     "on": "wall",
+     "why": "a door frame stands in: no door model in the catalog",
+     "layer": "mid"
+    },
+    {
+     "id": "kitchen_lamp_fixture",
+     "kind": "model",
+     "model": "modern_ceiling_lamp_01",
+     "p": [
+      0.5,
+      3.5,
+      4
+     ],
+     "on": "wall",
+     "why": "a visible ceiling fixture",
+     "layer": "bg"
+    },
+    {
+     "id": "kitchen_ceil_light_1",
+     "kind": "kit",
+     "kit": "Practical",
+     "props": {
+      "i": 14,
+      "d": 10,
+      "r": 0.05
+     },
+     "p": [
+      0.5,
+      3.3000000000000003,
+      4
+     ],
+     "on": "wall",
+     "why": "the main ceiling light",
+     "layer": "bg"
+    },
+    {
+     "id": "kitchen_back_wall",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      0,
+      0.6,
+      0.0
+     ],
+     "props": {
+      "s": [
+       18.0,
+       1.2,
+       0.4
+      ],
+      "c": "#8a6a48",
+      "pbr": [
+       "wood",
+       0.6
+      ]
+     },
+     "why": "wainscot of the back wall"
+    },
+    {
+     "id": "kitchen_back_upper",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      0,
+      2.4000000000000004,
+      0.0
+     ],
+     "props": {
+      "s": [
+       18.0,
+       2.4000000000000004,
+       0.4
+      ],
+      "c": "#e2d8c0",
+      "pbr": [
+       "plaster",
+       1.5
+      ]
+     },
+     "why": "plaster of the back wall above the wainscot",
+     "on": "kitchen_back_wall"
+    },
+    {
+     "id": "kitchen_wall_left",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      -9.0,
+      1.8,
+      15.0
+     ],
+     "props": {
+      "s": [
+       0.2,
+       3.6,
+       30.0
+      ],
+      "c": "#9a5a40",
+      "pbr": [
+       "brick",
+       1.2
+      ]
+     },
+     "why": "brick side wall"
+    },
+    {
+     "id": "kitchen_wall_right",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      9.0,
+      1.8,
+      15.0
+     ],
+     "props": {
+      "s": [
+       0.2,
+       3.6,
+       30.0
+      ],
+      "c": "#9a5a40",
+      "pbr": [
+       "brick",
+       1.2
+      ]
+     },
+     "why": "brick side wall"
+    },
+    {
+     "id": "kitchen_ceiling",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      0,
+      3.7,
+      15.0
+     ],
+     "props": {
+      "s": [
+       18.0,
+       0.2,
+       30.0
+      ],
+      "c": "#7a5a3a",
+      "pbr": [
+       "wood",
+       1.0
+      ]
+     },
+     "why": "planked ceiling",
+     "on": "wall"
+    },
+    {
+     "id": "kitchen_back_window",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      2.6,
+      1.7,
+      0.22
+     ],
+     "props": {
+      "s": [
+       1.3,
+       1.0,
+       0.04
+      ],
+      "c": "#bcd6f0",
+      "e": 0.7
+     },
+     "why": "a window in the back wall",
+     "on": "wall"
+    },
+    {
+     "id": "kitchen_back_window_light",
+     "kind": "kit",
+     "kit": "Practical",
+     "p": [
+      2.6,
+      1.7,
+      0.6
+     ],
+     "props": {
+      "i": 6,
+      "d": 5,
+      "r": 0.05,
+      "c": "#eaf2ff"
+     },
+     "why": "daylight through the back window",
+     "on": "wall"
+    },
+    {
+     "id": "kitchen_hood",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      4.3,
+      1.55,
+      0.3
+     ],
+     "props": {
+      "s": [
+       1.2,
+       0.6,
+       0.4
+      ],
+      "c": "#2a2a2e"
+     },
+     "why": "a range hood over the stove",
+     "on": "wall"
+    },
+    {
+     "id": "kitchen_picture",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      -1.9,
+      1.8,
+      0.22
+     ],
+     "props": {
+      "s": [
+       0.7,
+       0.9,
+       0.04
+      ],
+      "c": "#6b8a5a"
+     },
+     "why": "a framed picture on the wall",
+     "on": "wall"
+    },
+    {
+     "id": "kitchen_counter",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      0.1,
+      0.27,
+      0.9
+     ],
+     "props": {
+      "s": [
+       2.8,
+       0.54,
+       0.62
+      ],
+      "c": "#b89a70",
+      "pbr": [
+       "wood",
+       0.5
+      ]
+     },
+     "why": "the work counter: a washing tub, china and a cup stand on it"
+    },
+    {
+     "id": "kitchen_tub",
+     "kind": "kit",
+     "kit": "Pot",
+     "p": [
+      -0.35,
+      0.54,
+      0.9
+     ],
+     "props": {
+      "r": 0.32,
+      "h": 0.14,
+      "c": "#8a929a"
+     },
+     "why": "the wash tub she scrubs the china in (a real tub, hero size so the plates in it read)",
+     "on": "kitchen_counter"
+    },
+    {
+     "id": "kitchen_plate_1",
+     "kind": "kit",
+     "kit": "Plate",
+     "p": [
+      0.3,
+      0.54,
+      0.9
+     ],
+     "props": {
+      "r": 0.2,
+      "n": 0
+     },
+     "why": "china plate (hero size, 0.2 m radius, so a plate reads at MS)",
+     "on": "kitchen_counter"
+    },
+    {
+     "id": "kitchen_plate_2",
+     "kind": "kit",
+     "kit": "Plate",
+     "p": [
+      0.8,
+      0.54,
+      0.9
+     ],
+     "props": {
+      "r": 0.2,
+      "c": "#e8e0d0"
+     },
+     "why": "a second plate: the chipped one",
+     "on": "kitchen_counter"
+    },
+    {
+     "id": "kitchen_plate_3",
+     "kind": "kit",
+     "kit": "Plate",
+     "p": [
+      1.15,
+      0.54,
+      0.9
+     ],
+     "props": {
+      "r": 0.2
+     },
+     "why": "a third plate waiting to be measured",
+     "on": "kitchen_counter"
+    },
+    {
+     "id": "kitchen_cup_1",
+     "kind": "kit",
+     "kit": "Teacup",
+     "p": [
+      1.4,
+      0.54,
+      0.9
+     ],
+     "props": {
+      "r": 0.075,
+      "h": 0.11
+     },
+     "why": "a china cup on its saucer, bigger than life so it reads",
+     "on": "kitchen_counter"
+    },
+    {
+     "id": "kitchen_kettle",
+     "kind": "model",
+     "model": "vintage_electric_kettle",
+     "p": [
+      -1.0,
+      0.54,
+      0.9
+     ],
+     "why": "a kettle at hero size (real mesh 0.30 m, drawn 0.5 m) so it reads in the hot-water shot",
+     "on": "kitchen_counter",
+     "h": 0.5
+    },
+    {
+     "id": "kitchen_stove",
+     "kind": "kit",
+     "kit": "Stove",
+     "p": [
+      4.3,
+      0,
+      0.7
+     ],
+     "props": {
+      "s": [
+       0.8,
+       0.62
+      ],
+      "h": 0.9,
+      "lit": true
+     },
+     "why": "the range, a burner lit"
+    },
+    {
+     "id": "kitchen_pan",
+     "kind": "model",
+     "model": "brass_pan_01",
+     "p": [
+      4.3,
+      0.54,
+      0.7
+     ],
+     "why": "the frying pan on the range (mesh is 0.053 m, a pan is 0.15 m)",
+     "on": "kitchen_stove",
+     "h": 0.15
+    },
+    {
+     "id": "kitchen_tins",
+     "kind": "kit",
+     "kit": "Shelves",
+     "p": [
+      -3.9,
+      0,
+      0.12
+     ],
+     "props": {
+      "s": [
+       1.7,
+       1.55,
+       0.3
+      ],
+      "n": 4
+     },
+     "why": "kitchen shelves full of tins on the back wall"
+    },
+    {
+     "id": "kitchen_shelf",
+     "kind": "model",
+     "model": "Shelf_01",
+     "p": [
+      5.7,
+      0,
+      0.35
+     ],
+     "why": "a tall shelf unit against the back wall"
+    },
+    {
+     "id": "kitchen_bowl_1",
+     "kind": "model",
+     "model": "wooden_bowl_01",
+     "p": [
+      5.4,
+      1.25,
+      0.35
+     ],
+     "why": "a bowl on the shelf",
+     "on": "kitchen_shelf"
+    },
+    {
+     "id": "kitchen_barrel",
+     "kind": "model",
+     "model": "wooden_barrels_01",
+     "p": [
+      -5.8,
+      0,
+      1.4
+     ],
+     "why": "a water barrel in the corner"
+    },
+    {
+     "id": "kitchen_cabinet",
+     "kind": "model",
+     "model": "modern_wooden_cabinet",
+     "p": [
+      -2.3,
+      0,
+      0.5
+     ],
+     "why": "a low cabinet by the counter"
+    },
+    {
+     "id": "kitchen_plant",
+     "kind": "model",
+     "model": "potted_plant_01",
+     "p": [
+      -5.9,
+      0,
+      3.2
+     ],
+     "why": "a house plant in the corner"
+    },
+    {
+     "id": "kitchen_crate",
+     "kind": "model",
+     "model": "wooden_crate_02",
+     "p": [
+      4.9,
+      0,
+      2.6
+     ],
+     "why": "a crate of vegetables by the stove"
+    },
+    {
+     "id": "kitchen_table",
+     "kind": "kit",
+     "kit": "CafeTable",
+     "p": [
+      0.5,
+      0,
+      6.8
+     ],
+     "props": {
+      "s": [
+       1.6,
+       1.0
+      ],
+      "h": 0.75,
+      "c": "#8a5a34"
+     },
+     "why": "a kitchen table: a foreground piece 2 m in front of the counter"
+    },
+    {
+     "id": "kitchen_chair_a",
+     "kind": "kit",
+     "kit": "Chair",
+     "p": [
+      -0.6,
+      0,
+      6.8
+     ],
+     "props": {
+      "seat": 0.45,
+      "back": 0.9
+     },
+     "why": "a chair at the table",
+     "ry": 1.5708,
+     "seat": 0.45
+    },
+    {
+     "id": "kitchen_chair_b",
+     "kind": "kit",
+     "kit": "Chair",
+     "p": [
+      1.6,
+      0,
+      6.8
+     ],
+     "props": {
+      "seat": 0.45,
+      "back": 0.9
+     },
+     "why": "a chair at the table",
+     "ry": -1.5708,
+     "seat": 0.45
+    },
+    {
+     "id": "kitchen_sign",
+     "kind": "kit",
+     "kit": "Sign",
+     "p": [
+      0.1,
+      1.9,
+      0.07
+     ],
+     "props": {
+      "s": [
+       1.2,
+       0.5
+      ],
+      "text": "WASH DAY",
+      "bg": "#3a4a5a",
+      "fg": "#f2e6c8"
+     },
+     "why": "a painted board hung over the counter",
+     "on": "wall"
+    },
+    {
+     "id": "kitchen_dust",
+     "kind": "kit",
+     "kit": "Dust",
+     "p": [
+      0,
+      1.3,
+      3
+     ],
+     "props": {
+      "s": [
+       4,
+       1.4,
+       4
+      ],
+      "n": 100,
+      "size": 0.008,
+      "o": 0.3
+     },
+     "why": "air in the light",
+     "on": "wall"
+    },
+    {
+     "id": "kitchen_rug",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      -0.5,
+      0.01,
+      3.2
+     ],
+     "props": {
+      "s": [
+       3.8,
+       0.02,
+       3.0
+      ],
+      "c": "#8a3a30"
+     },
+     "why": "a rag rug in front of the counter"
+    },
+    {
+     "id": "kitchen_rug2",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      3.0,
+      0.01,
+      3.0
+     ],
+     "props": {
+      "s": [
+       3.0,
+       0.02,
+       2.4
+      ],
+      "c": "#3a5a7a"
+     },
+     "why": "a second rug in front of the machine bench"
+    },
+    {
+     "id": "kitchen_bowl_2",
+     "kind": "kit",
+     "kit": "Tin",
+     "p": [
+      -1.2,
+      0.54,
+      0.9
+     ],
+     "props": {
+      "r": 0.14,
+      "pie": true
+     },
+     "why": "a pie tin on the counter",
+     "on": "kitchen_counter"
+    },
+    {
+     "id": "kitchen_picture_2",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      1.4,
+      1.9,
+      0.22
+     ],
+     "props": {
+      "s": [
+       0.6,
+       0.8,
+       0.04
+      ],
+      "c": "#5a6a8a"
+     },
+     "why": "a second picture",
+     "on": "wall"
+    },
+    {
+     "id": "kitchen_clock",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      -3.0,
+      2.6,
+      0.22
+     ],
+     "props": {
+      "s": [
+       0.6,
+       0.6,
+       0.05
+      ],
+      "c": "#e8e2d0"
+     },
+     "why": "a wall clock",
+     "on": "wall"
+    },
+    {
+     "id": "kitchen_cabinet_fg",
+     "kind": "model",
+     "model": "drawer_cabinet",
+     "p": [
+      6.2,
+      0,
+      4.2
+     ],
+     "why": "a chest of drawers in the foreground, right"
+    },
+    {
+     "id": "kitchen_plant_fg",
+     "kind": "model",
+     "model": "potted_plant_01",
+     "p": [
+      5.6,
+      0,
+      8.9
+     ],
+     "why": "a pot plant in the right foreground"
+    },
+    {
+     "id": "kitchen_barrel_fg",
+     "kind": "model",
+     "model": "wooden_barrels_01",
+     "p": [
+      1.6,
+      0,
+      8.2
+     ],
+     "why": "a barrel in the foreground"
+    },
+    {
+     "id": "kitchen_wall_shelf",
+     "kind": "kit",
+     "kit": "Shelves",
+     "p": [
+      0.1,
+      1.2,
+      0.12
+     ],
+     "props": {
+      "s": [
+       1.5,
+       0.42,
+       0.22
+      ],
+      "n": 2
+     },
+     "why": "a shelf of tins over the counter",
+     "on": "kitchen_back_wall"
+    },
+    {
+     "id": "kitchen_crate_fg1",
+     "kind": "model",
+     "model": "wooden_crate_02",
+     "p": [
+      1.9,
+      0,
+      3.15
+     ],
+     "why": "a crate in front of the counter, in the foreground of the close shots"
+    },
+    {
+     "id": "kitchen_crate_fg2",
+     "kind": "model",
+     "model": "wooden_crate_01",
+     "p": [
+      0.75,
+      0,
+      3.5
+     ],
+     "why": "a small crate in front of the counter, in the foreground"
+    },
+    {
+     "id": "kitchen_workbench",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      2.65,
+      0.27,
+      0.95
+     ],
+     "props": {
+      "s": [
+       1.6,
+       0.54,
+       0.8
+      ],
+      "c": "#9a7a52",
+      "pbr": [
+       "wood",
+       0.5
+      ]
+     },
+     "why": "the bench the machine is built on"
+    },
+    {
+     "id": "kitchen_boiler",
+     "kind": "kit",
+     "kit": "Pot",
+     "p": [
+      2.6,
+      0.54,
+      0.95
+     ],
+     "props": {
+      "r": 0.36,
+      "h": 0.28,
+      "c": "#b5683a"
+     },
+     "why": "the copper boiler (hero size 0.36 m radius) of the first dishwasher",
+     "on": "kitchen_workbench"
+    },
+    {
+     "id": "kitchen_racks",
+     "kind": "kit",
+     "kit": "Tin",
+     "p": [
+      2.6,
+      0.7080000000000001,
+      0.95
+     ],
+     "props": {
+      "r": 0.34,
+      "c": "#c9ced6"
+     },
+     "why": "the wheel that holds the wire racks, laid across the boiler rim (no rack kit exists; see SKILL_ISSUES)",
+     "on": "kitchen_boiler"
+    },
+    {
+     "id": "kitchen_rack_plate_a",
+     "kind": "kit",
+     "kit": "Plate",
+     "p": [
+      2.6,
+      0.7580000000000001,
+      0.8
+     ],
+     "props": {
+      "r": 0.12
+     },
+     "why": "a plate set in the wheel",
+     "on": "kitchen_racks"
+    },
+    {
+     "id": "kitchen_rack_plate_b",
+     "kind": "kit",
+     "kit": "Plate",
+     "p": [
+      2.75,
+      0.7580000000000001,
+      1.05
+     ],
+     "props": {
+      "r": 0.12
+     },
+     "why": "a plate set in the wheel",
+     "on": "kitchen_racks"
+    },
+    {
+     "id": "kitchen_rack_plate_c",
+     "kind": "kit",
+     "kit": "Plate",
+     "p": [
+      2.45,
+      0.7580000000000001,
+      1.05
+     ],
+     "props": {
+      "r": 0.12
+     },
+     "why": "a plate set in the wheel",
+     "on": "kitchen_racks"
+    }
+   ]
+  },
+  "diner": {
+   "origin": [
+    40,
+    0
+   ],
+   "kind": "restaurant dining room (a diner) interior",
+   "landmark": "diner_counter",
+   "objects": [
+    {
+     "id": "diner_floor",
+     "kind": "ground",
+     "pbr": "planks",
+     "s": [
+      18,
+      30
+     ],
+     "p": [
+      0,
+      0,
+      15
+     ],
+     "rep": 2,
+     "layer": "bg"
+    },
+    {
+     "id": "diner_window",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       0.02,
+       1.2,
+       2.2
+      ],
+      "c": "#bcd6f0",
+      "e": 0.6
+     },
+     "p": [
+      -8.88,
+      2.0,
+      7
+     ],
+     "on": "wall",
+     "why": "the street-front window",
+     "layer": "mid"
+    },
+    {
+     "id": "diner_window_light",
+     "kind": "kit",
+     "kit": "Practical",
+     "props": {
+      "i": 11,
+      "d": 9,
+      "r": 0.05,
+      "c": "#eaf2ff"
+     },
+     "p": [
+      -9.6,
+      2.0,
+      7
+     ],
+     "on": "wall",
+     "why": "daylight (or the street lamps) behind the window",
+     "layer": "bg"
+    },
+    {
+     "id": "diner_door",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       0.06,
+       2.0,
+       0.95
+      ],
+      "c": "#3a2a1c"
+     },
+     "p": [
+      8.88,
+      1.0,
+      5
+     ],
+     "on": "wall",
+     "why": "a door frame stands in: no door model in the catalog",
+     "layer": "mid"
+    },
+    {
+     "id": "diner_stool_1",
+     "kind": "model",
+     "model": "metal_stool_01",
+     "p": [
+      0.4,
+      0,
+      2.3
+     ],
+     "why": "a counter stool",
+     "layer": "mid"
+    },
+    {
+     "id": "diner_stool_2",
+     "kind": "model",
+     "model": "wooden_stool_01",
+     "p": [
+      1.4,
+      0,
+      2.3
+     ],
+     "why": "a second counter stool",
+     "layer": "mid"
+    },
+    {
+     "id": "diner_table_1",
+     "kind": "model",
+     "model": "dining_table",
+     "p": [
+      -3.8,
+      0,
+      9.5
+     ],
+     "why": "a diner table",
+     "layer": "fg"
+    },
+    {
+     "id": "diner_chair_1",
+     "kind": "model",
+     "model": "WoodenChair_01",
+     "p": [
+      -4.9,
+      0,
+      9.5
+     ],
+     "ry": -1.5707963267948966,
+     "why": "a chair at the table",
+     "layer": "fg"
+    },
+    {
+     "id": "diner_chair_2",
+     "kind": "model",
+     "model": "GreenChair_01",
+     "p": [
+      -2.7,
+      0,
+      9.5
+     ],
+     "ry": 1.5707963267948966,
+     "why": "a second chair",
+     "layer": "fg"
+    },
+    {
+     "id": "diner_bench_1",
+     "kind": "model",
+     "model": "painted_wooden_bench",
+     "p": [
+      -6.5,
+      0,
+      12.5
+     ],
+     "ry": 1.5707963267948966,
+     "why": "a booth-style bench along the wall",
+     "layer": "mid"
+    },
+    {
+     "id": "diner_lamp_fixture",
+     "kind": "model",
+     "model": "hanging_industrial_lamp",
+     "p": [
+      0.5,
+      3.5,
+      4
+     ],
+     "on": "wall",
+     "why": "a visible ceiling fixture",
+     "layer": "bg"
+    },
+    {
+     "id": "diner_ceil_light_2",
+     "kind": "kit",
+     "kit": "Practical",
+     "props": {
+      "i": 13,
+      "d": 9,
+      "r": 0.05
+     },
+     "p": [
+      0.5,
+      3.3000000000000003,
+      4
+     ],
+     "on": "wall",
+     "why": "light over the counter",
+     "layer": "bg"
+    },
+    {
+     "id": "diner_plant_1",
+     "kind": "model",
+     "model": "potted_plant_01",
+     "p": [
+      6.4,
+      0,
+      1.3
+     ],
+     "why": "a corner plant by the window",
+     "layer": "mid"
+    },
+    {
+     "id": "diner_back_wall",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      0,
+      0.6,
+      0.0
+     ],
+     "props": {
+      "s": [
+       18.0,
+       1.2,
+       0.4
+      ],
+      "c": "#6a4a30",
+      "pbr": [
+       "wood",
+       0.6
+      ]
+     },
+     "why": "wainscot of the back wall"
+    },
+    {
+     "id": "diner_back_upper",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      0,
+      2.4000000000000004,
+      0.0
+     ],
+     "props": {
+      "s": [
+       18.0,
+       2.4000000000000004,
+       0.4
+      ],
+      "c": "#c9b9a0",
+      "pbr": [
+       "plaster",
+       1.5
+      ]
+     },
+     "why": "plaster of the back wall above the wainscot",
+     "on": "diner_back_wall"
+    },
+    {
+     "id": "diner_wall_left",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      -9.0,
+      1.8,
+      15.0
+     ],
+     "props": {
+      "s": [
+       0.2,
+       3.6,
+       30.0
+      ],
+      "c": "#8a6a50",
+      "pbr": [
+       "brick",
+       1.2
+      ]
+     },
+     "why": "brick side wall"
+    },
+    {
+     "id": "diner_wall_right",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      9.0,
+      1.8,
+      15.0
+     ],
+     "props": {
+      "s": [
+       0.2,
+       3.6,
+       30.0
+      ],
+      "c": "#8a6a50",
+      "pbr": [
+       "brick",
+       1.2
+      ]
+     },
+     "why": "brick side wall"
+    },
+    {
+     "id": "diner_ceiling",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      0,
+      3.7,
+      15.0
+     ],
+     "props": {
+      "s": [
+       18.0,
+       0.2,
+       30.0
+      ],
+      "c": "#6a4a30",
+      "pbr": [
+       "wood",
+       1.0
+      ]
+     },
+     "why": "planked ceiling",
+     "on": "wall"
+    },
+    {
+     "id": "diner_back_window",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      4.4,
+      1.7,
+      0.22
+     ],
+     "props": {
+      "s": [
+       1.3,
+       1.0,
+       0.04
+      ],
+      "c": "#bcd6f0",
+      "e": 0.7
+     },
+     "why": "a window in the back wall",
+     "on": "wall"
+    },
+    {
+     "id": "diner_menu",
+     "kind": "kit",
+     "kit": "Sign",
+     "p": [
+      -0.3,
+      1.8,
+      0.07
+     ],
+     "props": {
+      "s": [
+       0.9,
+       0.6
+      ],
+      "text": "SOUP 5c",
+      "bg": "#3a2a1c",
+      "fg": "#f2e6c8"
+     },
+     "why": "a menu board",
+     "on": "wall"
+    },
+    {
+     "id": "diner_counter",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      1.8,
+      0.27,
+      0.9
+     ],
+     "props": {
+      "s": [
+       4.0,
+       0.54,
+       0.62
+      ],
+      "c": "#7a5a3a",
+      "pbr": [
+       "wood",
+       0.5
+      ]
+     },
+     "why": "the lunch counter"
+    },
+    {
+     "id": "diner_urn",
+     "kind": "model",
+     "model": "vintage_electric_kettle",
+     "p": [
+      0.2,
+      0.54,
+      0.9
+     ],
+     "why": "the hot-water urn on the counter (mesh 0.30 m, drawn 0.5 m)",
+     "on": "diner_counter",
+     "h": 0.5
+    },
+    {
+     "id": "diner_pie",
+     "kind": "kit",
+     "kit": "Tin",
+     "p": [
+      3.8,
+      0.54,
+      0.9
+     ],
+     "props": {
+      "r": 0.2,
+      "pie": true
+     },
+     "why": "a pie in its tin on the counter",
+     "on": "diner_counter"
+    },
+    {
+     "id": "diner_plate_c",
+     "kind": "kit",
+     "kit": "Plate",
+     "p": [
+      2.9,
+      0.54,
+      0.9
+     ],
+     "props": {
+      "r": 0.2,
+      "fries": 4
+     },
+     "why": "a plate of fries waiting on the counter",
+     "on": "diner_counter"
+    },
+    {
+     "id": "diner_sign",
+     "kind": "kit",
+     "kit": "Sign",
+     "p": [
+      1.8,
+      2.3,
+      0.07
+     ],
+     "props": {
+      "s": [
+       2.0,
+       0.5
+      ],
+      "text": "HOT MEALS",
+      "bg": "#1f3b2c",
+      "fg": "#f2d58a"
+     },
+     "why": "the diner sign on the back wall",
+     "on": "wall"
+    },
+    {
+     "id": "diner_tins",
+     "kind": "kit",
+     "kit": "Shelves",
+     "p": [
+      -2.3,
+      0,
+      0.12
+     ],
+     "props": {
+      "s": [
+       1.8,
+       1.55,
+       0.3
+      ],
+      "n": 4
+     },
+     "why": "shelves of tins behind the counter"
+    },
+    {
+     "id": "diner_shelf",
+     "kind": "model",
+     "model": "Shelf_01",
+     "p": [
+      -5.0,
+      0,
+      0.35
+     ],
+     "why": "a tall shelf against the back wall"
+    },
+    {
+     "id": "diner_dust",
+     "kind": "kit",
+     "kit": "Dust",
+     "p": [
+      0,
+      1.3,
+      3
+     ],
+     "props": {
+      "s": [
+       4,
+       1.4,
+       4
+      ],
+      "n": 100,
+      "size": 0.008,
+      "o": 0.3
+     },
+     "why": "air in the light",
+     "on": "wall"
+    },
+    {
+     "id": "diner_workbench",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      -0.2,
+      0.27,
+      3.4
+     ],
+     "props": {
+      "s": [
+       1.8,
+       0.54,
+       0.8
+      ],
+      "c": "#9a7a52",
+      "pbr": [
+       "wood",
+       0.5
+      ]
+     },
+     "why": "the bench the new machine stands on"
+    },
+    {
+     "id": "diner_boiler",
+     "kind": "kit",
+     "kit": "Pot",
+     "p": [
+      -0.5,
+      0.54,
+      3.4
+     ],
+     "props": {
+      "r": 0.36,
+      "h": 0.28,
+      "c": "#b5683a"
+     },
+     "why": "the copper boiler machine, bought by the restaurant",
+     "on": "diner_workbench"
+    },
+    {
+     "id": "diner_racks",
+     "kind": "kit",
+     "kit": "Tin",
+     "p": [
+      -0.5,
+      0.7080000000000001,
+      3.4
+     ],
+     "props": {
+      "r": 0.34,
+      "c": "#c9ced6"
+     },
+     "why": "the wheel that holds the plates",
+     "on": "diner_boiler"
+    },
+    {
+     "id": "diner_rack_plate_a",
+     "kind": "kit",
+     "kit": "Plate",
+     "p": [
+      -0.5,
+      0.7580000000000001,
+      3.25
+     ],
+     "props": {
+      "r": 0.12
+     },
+     "why": "a plate in the wheel",
+     "on": "diner_racks"
+    },
+    {
+     "id": "diner_rack_plate_b",
+     "kind": "kit",
+     "kit": "Plate",
+     "p": [
+      -0.35,
+      0.7580000000000001,
+      3.5
+     ],
+     "props": {
+      "r": 0.12
+     },
+     "why": "a plate in the wheel",
+     "on": "diner_racks"
+    },
+    {
+     "id": "diner_rack_plate_c",
+     "kind": "kit",
+     "kit": "Plate",
+     "p": [
+      -0.65,
+      0.7580000000000001,
+      3.5
+     ],
+     "props": {
+      "r": 0.12
+     },
+     "why": "a plate in the wheel",
+     "on": "diner_racks"
+    },
+    {
+     "id": "diner_rug",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      1.0,
+      0.01,
+      5.0
+     ],
+     "props": {
+      "s": [
+       3.9,
+       0.02,
+       3.4
+      ],
+      "c": "#2f5a3c"
+     },
+     "why": "a runner rug in front of the counter"
+    },
+    {
+     "id": "diner_rug2",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      -4.0,
+      0.01,
+      9.5
+     ],
+     "props": {
+      "s": [
+       3.4,
+       0.02,
+       2.6
+      ],
+      "c": "#7a3a30"
+     },
+     "why": "a rug under the dining table"
+    },
+    {
+     "id": "diner_clock",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      3.8,
+      2.6,
+      0.22
+     ],
+     "props": {
+      "s": [
+       0.6,
+       0.6,
+       0.05
+      ],
+      "c": "#e8e2d0"
+     },
+     "why": "a wall clock",
+     "on": "wall"
+    }
+   ]
+  }
+ }
+}

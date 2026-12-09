@@ -180,7 +180,7 @@ const Post: React.FC<{k: number; focus: number; cInf: number; tod: ReturnType<ty
   useEffect(() => () => { fx.ink.dispose(); fx.lens.dispose(); fx.ao.dispose(); }, [fx]);
   return useMemo(() => (
     <EffectComposer multisampling={XV("msaa", 4)}>
-      {!X('noaopass') && (REAL && !X('oldao') ? <N8AO aoRadius={XV('n8r', 0.3)} distanceFalloff={1} intensity={XV('n8i', 2.5)} color="black" quality={TIER === 'preview' ? 'low' : 'high'} halfRes={TIER === 'preview'} /> : <primitive object={fx.ao} dispose={null} />)}{!X('nobloom') && <primitive object={fx.bloom} dispose={null} />}{!X('noink') && !REAL && <primitive object={fx.ink} dispose={null} />}
+      {!X('noaopass') && (REAL && !X('oldao') ? <N8AO aoRadius={XV('n8r', 0.3)} distanceFalloff={1} intensity={XV('n8i', 2.5)} color="black" quality={TIER === 'preview' ? 'low' : 'high'} /> : <primitive object={fx.ao} dispose={null} />)}{!X('nobloom') && <primitive object={fx.bloom} dispose={null} />}{!X('noink') && !REAL && <primitive object={fx.ink} dispose={null} />}
       {!X('nolens') && <><primitive object={fx.lens.pre} dispose={null} /><primitive object={fx.lens.main} dispose={null} /></>}
       {!X('notone') && <primitive object={fx.tone} dispose={null} />}{fx.cv && !X('nocolour') && <primitive object={fx.cv} dispose={null} />}{!X('nograde') && <primitive object={fx.grade} dispose={null} />}{!X('nonoise') && <primitive object={fx.noise} dispose={null} />}
     </EffectComposer>), [fx]);

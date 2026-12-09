@@ -1,0 +1,11 @@
+== bash tools/gate.sh 20_millends
+
+GATES: PASS  hard=0  waived=0  warnings=94
+== plan_lint
+PLAN LINT: PASS
+== story_lint
+STORY LINT: PASS
+== plan_build --check
+type check: 0 error(s) in src/videos/20_millends
+GATES: PASS  hard=0  waived=0  warnings=94
+PLAN BUILD: PASS

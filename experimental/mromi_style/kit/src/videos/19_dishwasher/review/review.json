@@ -1,0 +1,81 @@
+{
+ "plan": "24df6c36d54250dc",
+ "questions": [
+  "every noun the voice says in this shot is on screen and recognisable as that thing",
+  "the place matches the words (a shop is a shop, a ship is a ship) and the time of day matches",
+  "hands touch what they hold or carry; nothing floats or sinks",
+  "seated people read as seated (seat visible or clearly implied)",
+  "all text (cards, signs, captions) is inside the frame and readable",
+  "the subject is clear: faces readable, nobody cut by the frame edge or hidden behind another"
+ ],
+ "how": "look at review/sheet.jpg (and the full-size stills); for each shot answer every question; PASS only when all are yes, else FAIL with what is wrong, fix the plan and run review again; BODY shots: look at review/body.jpg at full size and start the note with \"body:\" saying where the hips are, which way the thighs point and what the hands touch; read review/DIRECTION.md and fill \"direction\" with \"read:\" and what you checked (one move per shot, nobody frozen, gaze and hands as the words say)",
+ "shots": {
+  "s1": {
+   "verdict": "FAIL",
+   "notes": "Two women in a plain room, but nobody scrubs: the woman in the orange dress and cap stands at the counter with her arms low, the tub is off-frame, the servant (teal dress) has crossed arms. Hook picture (rich woman washing her own china) is not visible. Red rug is ~45% of the frame; the wall has two blank pale rectangles (pictures) and a white blob (window). Reads as an empty room, not a kitchen."
+  },
+  "s2": {
+   "verdict": "FAIL",
+   "notes": "CU of the plate: a flat white ellipse on the lip of a counter, wood wainscot above and below. 'china' is not recognisable as a plate; nothing else in frame."
+  },
+  "s3": {
+   "verdict": "PASS",
+   "notes": "MS two-shot, both faces readable, nobody cut. Behind them a shelf with tins, a kettle and a barrel-ish shape read as kitchen dressing. Weak: blank pastel squares on the wall, rug dominates the floor."
+  },
+  "s4": {
+   "verdict": "FAIL",
+   "notes": "Same flat white ellipse on a counter edge as s2, plates not recognisable, no chip visible, no people."
+  },
+  "s5": {
+   "verdict": "FAIL",
+   "notes": "Woman at the counter, face readable, but hands rest at her belly and the tub is off-frame to the left, so she is not scrubbing; three small white ellipses (plates) and a cup are on the counter. 'scrubbed' / 'hated it' not shown by the hands. Rug fills the bottom 35%."
+  },
+  "s6": {
+   "verdict": "FAIL",
+   "notes": "Woman is small at left, walking away, about 60% of the frame is rug, floor and bare wall. 'in debt' is carried by her slumped face only; shot has no reason to be this wide."
+  },
+  "s7": {
+   "verdict": "PASS",
+   "notes": "Woman large in frame, reaching toward the cup; row of plates and one cup on the counter. Cup reads as a cup, plates read as white discs (weak). Counter, pan, rug and chest in frame; looks like a plain room with a counter."
+  },
+  "s8": {
+   "verdict": "FAIL",
+   "notes": "Copper tub with a pale disc and a few white blobs across its rim. 'racks' (wire racks) are not recognisable; it reads as a tub with a lid. Wood wall behind, blown-out window at top."
+  },
+  "s9": {
+   "verdict": "FAIL",
+   "notes": "Woman small at left, boiler is an orange tub on a dark bench at right, racks invisible, a big blue rug is ~40% of the frame. Place: wall with blank rectangles and a blown-out white window."
+  },
+  "s10": {
+   "verdict": "FAIL",
+   "notes": "Same framing as s9, woman cranking is not readable, no water or steam visible for 'soapy water squirted up'."
+  },
+  "s11": {
+   "verdict": "PASS",
+   "notes": "1886 calendar card with PATENTED and Patent 355,139 is inside the frame and readable; the kitchen is dimmed behind it. The shot under it is not seen."
+  },
+  "s12": {
+   "verdict": "FAIL",
+   "notes": "Woman proud, small, left of a copper tub on a bench; 'dishwasher' is not recognisable as a machine (an orange tub), wall mostly bare."
+  },
+  "s13": {
+   "verdict": "PASS",
+   "notes": "Kettle in CU at hero size: reads clearly as a kettle on a counter. Nothing says 'no hot water' (no steam, no stove), but the noun is readable."
+  },
+  "s14": {
+   "verdict": "FAIL",
+   "notes": "Cook (hat, glasses, apron, grin) is large and readable but the place is not a diner: dark wood wall, a green rug, a copper tub on a bench behind him. No counter, sign or stools in frame. Reads as the same room as the kitchen. His hands are out to the sides, not on the machine."
+  },
+  "s15": {
+   "verdict": "PASS",
+   "notes": "FS, both women visible with readable faces, kitchen with rug, chest, chair and barrel in the foreground, counter and pan behind. Small but clear."
+  },
+  "s16": {
+   "verdict": "PASS",
+   "notes": "Servant MCU, smirk readable, kettle and pan behind her, pink rug at the bottom. The 'one' gesture is not readable (one arm points sideways, no raised finger). The joke lands only through the voice."
+  }
+ },
+ "body": [],
+ "direction": "read: DIRECTION.md read for all 16 shots. Each shot has one push/pull/track chain (the engine adds a creep after landing); crane_down in s1 and crane_up in s11 are the large moves. Faces change about every 0.85 s on the speaking woman. Checked gaze and hands against the words: gaze targets (tub, plates, cup, racks, boiler) are in the sheet but the hands do not scrub or pour (only a reach-to-top contact on the tub, which is off-frame in s5). Walk s6 is slow (2.3 s for 1.1 units). Servant is idle (cross/lookSide) which is the intended joke setup.",
+ "panel": "not run (viewer panel is part of ship.sh; not asked in this storyboard task)"
+}

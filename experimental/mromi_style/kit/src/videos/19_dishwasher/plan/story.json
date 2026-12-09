@@ -1,0 +1,69 @@
+{
+ "kind": "story",
+ "length": 30,
+ "true": "Josephine Cochrane of Shelbyville, Illinois, a socialite, said her servants kept chipping her china; she tried washing it herself, was left in debt when her husband died in 1883, measured her dishes and built wire compartments in a wheel inside a copper boiler that squirted soapy water up (patent 1886). Homes lacked the hot water, so restaurants and hotels were her first big buyers. A historian found only one servant in her 1880 census.",
+ "invented": "The kitchen, the servant standing by, the exact scrubbing, who stood where. The servants-chipped-china line is Cochrane's own account (disputed by the census).",
+ "types": {
+  "hook": "HOOK",
+  "servants": "SETUP",
+  "hated": "DOUBT",
+  "debt": "TURN",
+  "build": "ESCALATE",
+  "boiler": "ESCALATE",
+  "patent": "REVEAL",
+  "homes": "REVEAL",
+  "census": "BUTTON"
+ },
+ "nouns": [
+  {
+   "word": "china",
+   "object": "kitchen_plate_1"
+  },
+  {
+   "word": "plates",
+   "object": "kitchen_plate_2"
+  },
+  {
+   "word": "plate",
+   "object": "kitchen_plate_3"
+  },
+  {
+   "word": "cup",
+   "object": "kitchen_cup_1"
+  },
+  {
+   "word": "racks",
+   "object": "kitchen_racks"
+  },
+  {
+   "word": "racks#2",
+   "object": "kitchen_racks"
+  },
+  {
+   "word": "boiler",
+   "object": "kitchen_boiler"
+  },
+  {
+   "word": "dishwasher",
+   "object": "kitchen_boiler"
+  }
+ ],
+ "waivers": [
+  {
+   "kind": "DRESS",
+   "key": "story",
+   "why": "DRESS foreground-object rule (an object within 0.9 kit units of the camera covering 3 % of the frame in 40 % of shots) cannot be met honestly in a 9:16 interior: the camera stands 3-9 units from a 1-unit person and the portrait frame is only ~23 deg wide at 35 mm, so an object within 0.9 of the lens is in view only when it sits in the line of sight and hides the subject; low furniture is below the frame at that range. Measured with a probe over all 16 shots (only 1 of 16 ever reached 3 %), and the shipped worked examples 15_chip (0 of 16) and 18_coffee (1 of 15) fail the same rule. The place IS dressed in the foreground (table, chairs, crates, barrel, chest of drawers, plant) and every other DRESS check passes. Logged in SKILL_ISSUES.md."
+  }
+ ],
+ "hook": {
+  "picture": "a rich woman in a fine kitchen scrubs china plates in a tub with her own hands while her servant stands idle with folded arms",
+  "line": "A rich woman in Illinois washed her own china."
+ },
+ "turn": {
+  "beat": "debt"
+ },
+ "joke": {
+  "setup": "s3",
+  "payoff": "s16"
+ }
+}

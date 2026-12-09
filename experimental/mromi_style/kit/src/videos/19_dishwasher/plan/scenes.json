@@ -1,0 +1,80 @@
+[
+ {
+  "id": "kitchen_day",
+  "place": "kitchen",
+  "time": "indoor",
+  "weather": "clear",
+  "why": "the Cochrane kitchen where the china is washed and the machine is built",
+  "layers": {
+   "fg": "kitchen_table",
+   "action": "kitchen_floor",
+   "landmark": "kitchen_counter"
+  },
+  "key_dir": [
+   -4,
+   5,
+   3
+  ],
+  "warm": "#ffd9a8",
+  "cool": "#7f9fc8",
+  "life": [
+   "kitchen_stove"
+  ],
+  "hero_prop": "kitchen_plate_1",
+  "want": "to keep her fine china unchipped without washing it herself",
+  "obstacle": "her servants chip it and she hates washing it, and then she is left in debt",
+  "change": "she builds a machine that washes the plates for her"
+ },
+ {
+  "id": "diner_day",
+  "place": "diner",
+  "time": "indoor",
+  "weather": "clear",
+  "why": "a restaurant, the first big buyer, with the machine at work",
+  "layers": {
+   "fg": "diner_table_1",
+   "action": "diner_floor",
+   "landmark": "diner_counter"
+  },
+  "key_dir": [
+   -4,
+   5,
+   3
+  ],
+  "warm": "#ffd0a0",
+  "cool": "#7f9fc8",
+  "life": [
+   "diner_urn"
+  ],
+  "hero_prop": "diner_boiler",
+  "want": "clean plates for a room full of diners",
+  "obstacle": "homes cannot heat enough water, so only big kitchens can run it",
+  "change": "the restaurant buys the machine first"
+ },
+ {
+  "id": "kitchen_late",
+  "place": "kitchen",
+  "time": "indoor",
+  "weather": "clear",
+  "why": "the same kitchen, for the punchline about the servants",
+  "layers": {
+   "fg": "kitchen_table",
+   "action": "kitchen_floor",
+   "landmark": "kitchen_counter"
+  },
+  "key_dir": [
+   -6,
+   4,
+   2
+  ],
+  "warm": "#ffc890",
+  "cool": "#7f9fc8",
+  "life": [
+   "kitchen_stove"
+  ],
+  "hero_prop": "kitchen_boiler",
+  "want": "to show the servants she blamed",
+  "obstacle": "she said there were many and there was one",
+  "change": "the census shows a single servant"
+ }
+]

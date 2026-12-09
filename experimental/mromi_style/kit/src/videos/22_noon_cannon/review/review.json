@@ -1,0 +1,93 @@
+{
+ "plan": "25826eca4ba34c61",
+ "questions": [
+  "every noun the voice says in this shot is on screen and recognisable as that thing",
+  "the place matches the words (a shop is a shop, a ship is a ship) and the time of day matches",
+  "hands touch what they hold or carry; nothing floats or sinks",
+  "seated people read as seated (seat visible or clearly implied)",
+  "all text (cards, signs, captions) is inside the frame and readable",
+  "the subject is clear: faces readable, nobody cut by the frame edge or hidden behind another"
+ ],
+ "how": "look at review/sheet.jpg (and the full-size stills); for each shot answer every question; PASS only when all are yes, else FAIL with what is wrong, fix the plan and run review again; BODY shots: look at review/body.jpg at full size and start the note with \"body:\" saying where the hips are, which way the thighs point and what the hands touch; read review/DIRECTION.md and fill \"direction\" with \"read:\" and what you checked (one move per shot, nobody frozen, gaze and hands as the words say)",
+ "shots": {
+  "s1": {
+   "verdict": "FAIL",
+   "notes": "cannon NOT on the plinth: the model draws as a tiny black barrel stuck out of the facade wall about 1 m above the ground at the right; the plinth is empty except for the lens disc. Grandma (walking, stern face) is readable and nobody is cut. Place reads as a paved plaza in front of an orange apartment block with six identical clay pots, not as the Palais-Royal garden (no arcade, gravel or deciduous trees)."
+  },
+  "s2": {
+   "verdict": "FAIL",
+   "notes": "grandma MS readable, looking around; cannon again a floating barrel in the wall at top right, nothing on the plinth. 'nobody near it' is true (watchmaker absent) but the hero object is not credible."
+  },
+  "s3": {
+   "verdict": "FAIL",
+   "notes": "watchmaker in hat, face readable and the apron reads as a craftsman; his arm points but does not touch the glass; the lens is a tiny pale disc on the plinth edge and the cannon is not in frame at all although the sub is goldman+cannon."
+  },
+  "s4": {
+   "verdict": "PASS",
+   "notes": "glass: a pale-blue disc on a black post, reads as a plate or lens on a stand, sharp, centred, text-free; background is a plain wall. 'fuse' is not shown (no cannon behind it). Passes for the noun glass only."
+  },
+  "s5": {
+   "verdict": "FAIL",
+   "notes": "two people (goldman small, grandma big, arms up laughing) with leaves of a foreground plant over the lower half; faces readable. The noun 'Cannons' is said here and no cannon is in frame."
+  },
+  "s6": {
+   "verdict": "PASS",
+   "notes": "faces readable (both stern, arms crossed) but this is a wide two-shot of two full-length figures, not an over-the-shoulder: grandma is not a near shoulder. The only way to pass THIRDS/LEADROOM was a WS at 85 mm. Noun-free line, so no noun fails. A floating barrel shows at the wall."
+  },
+  "s7": {
+   "verdict": "FAIL",
+   "notes": "watchmaker with arm out; lens is a tiny disc beside him; no cannon on the plinth, so 'the sun crossed the glass' lights nothing; sun not shown."
+  },
+  "s8": {
+   "verdict": "PASS",
+   "notes": "same glass CU as s4, sharp and readable as glass on a post. 'lit the fuse' is not shown: no flame, no fuse, no cannon."
+  },
+  "s9": {
+   "verdict": "FAIL",
+   "notes": "body: both standing: hips over the feet, thighs vertical, feet on the paving; grandma's arms are up and out (free, nothing held); goldman's hands at his belt. both visible in FS, grandma arms up (the 'boom' reaction) and he stands proud; faces readable. The cannon that just fired is a barrel floating in the wall; no flash or smoke. 'body: standing' see below."
+  },
+  "s10": {
+   "verdict": "FAIL",
+   "notes": "body: standing: hips over the feet, thighs vertical; arms out to the sides with empty hands, the contact on the pocket watch is not visible (hand open, no object). grandma MCU stands with both arms out at the left edge; her hands are EMPTY: the pocket watch (the noun 'watches') is not visible anywhere. A floating barrel, a bench, a bin and pots sit behind. Face small but readable."
+  },
+  "s11": {
+   "verdict": "FAIL",
+   "notes": "body: both standing side by side: hips over the feet, thighs vertical, hands hanging at the sides, nobody seated or carrying. WS from above: both look sad and quiet next to the plinth (reads as 'silent'); the cannon is the floating barrel in the wall, so the thing that 'stayed silent' is not where it should be. No cloud or grey light (weather unsupported)."
+  },
+  "s12": {
+   "verdict": "FAIL",
+   "notes": "watchmaker MS, face readable, a pot covers his lower third; the motto sign on the plinth ('Carved on its base') is not visible at all; the plinth front is bare."
+  },
+  "s13": {
+   "verdict": "FAIL",
+   "notes": "the noun 'hours' / motto_sign is hidden: a potted plant (placed there for the foreground gate) stands exactly in front of the sign; no text readable; goldman's head is cut by the top-right edge."
+  },
+  "s14": {
+   "verdict": "PASS",
+   "notes": "two-shot MS, goldman worried and grandma smug, both faces readable, hands at sides, clean. Plinth and lens behind. This one reads."
+  },
+  "s15": {
+   "verdict": "PASS",
+   "notes": "goldman MS, mouth open, worried; plinth with lens behind him is empty, which accidentally reads as 'it did not show up'. Faces readable."
+  },
+  "s16": {
+   "verdict": "FAIL",
+   "notes": "'Thieves stole it': the plinth is empty (good) but a big foreground pot and leaves hide goldman's torso and arms; his face is readable but small at the top; reads as a plant shot."
+  },
+  "s17": {
+   "verdict": "FAIL",
+   "notes": "the man in a boater hat is readable and the light is warmer, but the copy cannon is not on the plinth (nothing there) and the plinth is a dark box; 'golden hour' reads as a dim brown dusk."
+  },
+  "s18": {
+   "verdict": "FAIL",
+   "notes": "the CU on the copy shows only a blank window in the facade wall and dark paving: no cannon, no hand, no fuse. Nothing of 'fires the copy by hand' is visible."
+  }
+ },
+ "body": [
+  "s10",
+  "s11",
+  "s9"
+ ],
+ "direction": "read: DIRECTION.md. One decided move per shot (push, crane down, dolly, swing) and every cut on a word or a pose key; goldman is absent until 4.1 s as intended. Faces change about every 0.8 s and each person has a pose or gaze key every 2-3 s. I checked gaze at the lens/cannon/watch as the words say: the targets are right in the plan but the watch and cannon are not drawn where gaze points.",
+ "panel": "not run: no human or agent viewer panel was convened for this storyboard test (viewers.json not written)."
+}

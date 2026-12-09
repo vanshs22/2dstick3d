@@ -1,0 +1,2226 @@
+{
+ "places": {
+  "lab": {
+   "origin": [
+    0,
+    0
+   ],
+   "kind": "university research lab interior",
+   "landmark": "lab_radar_set",
+   "objects": [
+    {
+     "id": "lab_floor",
+     "kind": "ground",
+     "pbr": "planks",
+     "s": [
+      18,
+      38
+     ],
+     "p": [
+      0,
+      0,
+      19
+     ],
+     "rep": 2,
+     "layer": "bg"
+    },
+    {
+     "id": "lab_back_wall",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       18,
+       2.6,
+       0.4222222222222223
+      ],
+      "c": "#cdd5da",
+      "pbr": [
+       "plaster",
+       1.5
+      ]
+     },
+     "p": [
+      0,
+      1.3,
+      0
+     ],
+     "layer": "mid"
+    },
+    {
+     "id": "lab_wall_left",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       0.225,
+       2.6,
+       38
+      ],
+      "c": "#cdd5da",
+      "pbr": [
+       "plaster",
+       1.5
+      ]
+     },
+     "p": [
+      -9,
+      1.3,
+      19
+     ],
+     "layer": "mid"
+    },
+    {
+     "id": "lab_wall_right",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       0.225,
+       2.6,
+       38
+      ],
+      "c": "#cdd5da",
+      "pbr": [
+       "plaster",
+       1.5
+      ]
+     },
+     "p": [
+      9,
+      1.3,
+      19
+     ],
+     "layer": "mid"
+    },
+    {
+     "id": "lab_ceiling",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       18,
+       0.09285714285714287,
+       38
+      ],
+      "c": "#cdd5da",
+      "pbr": [
+       "plaster",
+       1.5
+      ]
+     },
+     "p": [
+      0,
+      2.6464285714285714,
+      19
+     ],
+     "on": "wall",
+     "why": "a room has a ceiling: wide and high shots showed black void without one",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_baseboard",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       7.9,
+       0.1,
+       0.04
+      ],
+      "c": "#8a8f94"
+     },
+     "p": [
+      0,
+      0.05,
+      0.08444444444444445
+     ],
+     "why": "kickboard along the back wall",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_window",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       0.02,
+       0.9,
+       1.3
+      ],
+      "c": "#bcd6f0",
+      "e": 0.8
+     },
+     "p": [
+      -8.887500000000001,
+      1.2071428571428573,
+      9.28888888888889
+     ],
+     "on": "wall",
+     "why": "daylight in the lab",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_window_light",
+     "kind": "kit",
+     "kit": "Practical",
+     "props": {
+      "i": 10,
+      "d": 8,
+      "r": 0.05,
+      "c": "#eaf2ff"
+     },
+     "p": [
+      -9.674999999999999,
+      1.2071428571428573,
+      9.28888888888889
+     ],
+     "on": "wall",
+     "why": "the sky behind the window",
+     "layer": "bg"
+    },
+    {
+     "id": "lab_door",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       0.06,
+       2.1,
+       0.95
+      ],
+      "c": "#4e3220"
+     },
+     "p": [
+      8.887500000000001,
+      0.9750000000000002,
+      4.222222222222222
+     ],
+     "on": "wall",
+     "why": "a door frame stands in for a door model: no door model in the catalog",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_work_a",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       1.4,
+       0.75,
+       0.7
+      ],
+      "c": "#b99468",
+      "pbr": [
+       "wood",
+       0.6
+      ]
+     },
+     "p": [
+      -6.2,
+      0.375,
+      3.0
+     ],
+     "why": "a researcher's desk, 0.75 m high",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_work_a_chair",
+     "kind": "model",
+     "model": "GreenChair_01",
+     "p": [
+      -6.2,
+      0,
+      2.1
+     ],
+     "ry": 3.141592653589793,
+     "why": "desk chair",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_work_b",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       1.4,
+       0.75,
+       0.7
+      ],
+      "c": "#b99468",
+      "pbr": [
+       "wood",
+       0.6
+      ]
+     },
+     "p": [
+      -6.2,
+      0.375,
+      15.0
+     ],
+     "why": "the second desk",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_work_b_chair",
+     "kind": "model",
+     "model": "SchoolChair_01",
+     "p": [
+      -6.2,
+      0,
+      14.1
+     ],
+     "ry": 3.141592653589793,
+     "why": "the second desk chair",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_ceil_light_a",
+     "kind": "kit",
+     "kit": "Practical",
+     "props": {
+      "i": 16,
+      "d": 14,
+      "r": 0.05
+     },
+     "p": [
+      -5.8500000000000005,
+      2.553571428571429,
+      13.933333333333334
+     ],
+     "on": "wall",
+     "why": "the ceiling tube light over the desks",
+     "layer": "bg"
+    },
+    {
+     "id": "lab_shelf_1",
+     "kind": "model",
+     "model": "Shelf_01",
+     "p": [
+      8.85,
+      0,
+      9.0
+     ],
+     "ry": -1.5707963267948966,
+     "why": "a wall shelf",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_bookshelf_1",
+     "kind": "model",
+     "model": "wooden_bookshelf_worn",
+     "p": [
+      -8.85,
+      0,
+      9.5
+     ],
+     "ry": 1.5707963267948966,
+     "why": "a floor bookshelf",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_cabinet_1",
+     "kind": "model",
+     "model": "vintage_cabinet_01",
+     "p": [
+      8.85,
+      0,
+      3.0
+     ],
+     "ry": -1.5707963267948966,
+     "why": "a storage cabinet",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_bench",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       4.2,
+       0.5599999999999999,
+       0.8
+      ],
+      "c": "#7d8590"
+     },
+     "p": [
+      1.1,
+      0.27999999999999997,
+      5.0
+     ],
+     "why": "the steel test bench in the middle of the lab (body)",
+     "layer": "fg"
+    },
+    {
+     "id": "lab_bench_top_0",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       1.05,
+       0.04,
+       0.8
+      ],
+      "c": "#8b6b45",
+      "pbr": [
+       "wood",
+       0.6
+      ]
+     },
+     "p": [
+      -0.475,
+      0.58,
+      5.0
+     ],
+     "on": "lab_bench",
+     "why": "a timber worktop slab (the top is four slabs so no one surface fills a close-up)",
+     "layer": "fg"
+    },
+    {
+     "id": "lab_bench_top_1",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       1.05,
+       0.04,
+       0.8
+      ],
+      "c": "#7a5c3a",
+      "pbr": [
+       "wood",
+       0.6
+      ]
+     },
+     "p": [
+      0.5750000000000001,
+      0.58,
+      5.0
+     ],
+     "on": "lab_bench",
+     "why": "a timber worktop slab (the top is four slabs so no one surface fills a close-up)",
+     "layer": "fg"
+    },
+    {
+     "id": "lab_bench_top_2",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       1.0499999999999998,
+       0.04,
+       0.8
+      ],
+      "c": "#8b6b45",
+      "pbr": [
+       "wood",
+       0.6
+      ]
+     },
+     "p": [
+      1.625,
+      0.58,
+      5.0
+     ],
+     "on": "lab_bench",
+     "why": "a timber worktop slab (the top is four slabs so no one surface fills a close-up)",
+     "layer": "fg"
+    },
+    {
+     "id": "lab_bench_top_3",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       1.0500000000000003,
+       0.04,
+       0.8
+      ],
+      "c": "#7a5c3a",
+      "pbr": [
+       "wood",
+       0.6
+      ]
+     },
+     "p": [
+      2.675,
+      0.58,
+      5.0
+     ],
+     "on": "lab_bench",
+     "why": "a timber worktop slab (the top is four slabs so no one surface fills a close-up)",
+     "layer": "fg"
+    },
+    {
+     "id": "lab_radar_set",
+     "kind": "model",
+     "model": "vintage_radio_transceiver",
+     "h": 0.6,
+     "p": [
+      1.7,
+      0.6,
+      4.85
+     ],
+     "ry": 0,
+     "on": "lab_bench_top_2",
+     "why": "stand-in for a 1945 radar set (the catalog has no radar set or magnetron; this is the nearest real equipment cabinet), hero size 1.4x so it reads at medium shots",
+     "layer": "fg"
+    },
+    {
+     "id": "lab_popcorn_bowl",
+     "kind": "model",
+     "model": "wooden_bowl_01",
+     "h": 0.27,
+     "p": [
+      -0.15,
+      0.6,
+      4.95
+     ],
+     "on": "lab_bench_top_0",
+     "why": "hero size (real 0.094 m, 2.9x; uniform scale, so the width grows too) so a bowl of popcorn reads at medium shots",
+     "layer": "fg"
+    },
+    {
+     "id": "lab_kettle_1",
+     "kind": "model",
+     "model": "vintage_electric_kettle",
+     "h": 0.55,
+     "p": [
+      0.95,
+      0.6,
+      4.9
+     ],
+     "on": "lab_bench_top_1",
+     "why": "the kettle with the egg, hero size 1.8x",
+     "layer": "fg"
+    },
+    {
+     "id": "lab_binder_1",
+     "kind": "model",
+     "model": "binder_notebook",
+     "h": 0.12,
+     "p": [
+      -0.45,
+      0.6,
+      5.1
+     ],
+     "on": "lab_bench_top_0",
+     "why": "his notebook (real 0.025 m thick, 5x so it reads in the patent insert)",
+     "layer": "fg"
+    },
+    {
+     "id": "lab_bench_lamp",
+     "kind": "model",
+     "model": "desk_lamp_arm_01",
+     "p": [
+      -0.8,
+      0.6,
+      4.8
+     ],
+     "on": "lab_bench_top_0",
+     "why": "bench lamp, real size",
+     "layer": "fg"
+    },
+    {
+     "id": "lab_bench_books",
+     "kind": "model",
+     "model": "book_encyclopedia_set_01",
+     "h": 0.24,
+     "p": [
+      3.0,
+      0.6,
+      4.7
+     ],
+     "on": "lab_bench_top_3",
+     "why": "reference books, real size",
+     "layer": "fg"
+    },
+    {
+     "id": "lab_utility_box_1",
+     "kind": "model",
+     "model": "utility_box_01",
+     "p": [
+      -2.4,
+      0,
+      4.7
+     ],
+     "why": "the metal box: a real steel cabinet stands in for the box Spencer built round the machine",
+     "layer": "fg"
+    },
+    {
+     "id": "lab_work_a_lamp",
+     "kind": "model",
+     "model": "desk_lamp_arm_01",
+     "p": [
+      -6.6,
+      0.75,
+      3.1
+     ],
+     "on": "lab_work_a",
+     "why": "desk lamp",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_work_a_notes",
+     "kind": "model",
+     "model": "binder_notebook",
+     "p": [
+      -5.8,
+      0.75,
+      3.1
+     ],
+     "on": "lab_work_a",
+     "why": "notes",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_work_b_radio",
+     "kind": "model",
+     "model": "vintage_radio_transceiver",
+     "p": [
+      -5.8,
+      0.75,
+      15.1
+     ],
+     "on": "lab_work_b",
+     "why": "a second radio set on the second desk",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_work_b_notes",
+     "kind": "model",
+     "model": "binder_notebook",
+     "p": [
+      -6.6,
+      0.75,
+      15.0
+     ],
+     "on": "lab_work_b",
+     "why": "notes",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_bench_light",
+     "kind": "kit",
+     "kit": "Practical",
+     "props": {
+      "i": 16,
+      "d": 12,
+      "r": 0.05
+     },
+     "p": [
+      0.5,
+      2.55,
+      5.0
+     ],
+     "on": "wall",
+     "why": "the light over the bench",
+     "layer": "bg"
+    },
+    {
+     "id": "lab_hanging_lamp",
+     "kind": "model",
+     "model": "hanging_industrial_lamp",
+     "p": [
+      0.5,
+      2.5,
+      5.0
+     ],
+     "on": "wall",
+     "why": "a factory-style hanging lamp over the bench",
+     "layer": "bg"
+    },
+    {
+     "id": "lab_bench_light_2",
+     "kind": "kit",
+     "kit": "Practical",
+     "props": {
+      "i": 12,
+      "d": 10,
+      "r": 0.05
+     },
+     "p": [
+      0.5,
+      2.55,
+      10.0
+     ],
+     "on": "wall",
+     "why": "fill light in front of the bench",
+     "layer": "bg"
+    },
+    {
+     "id": "lab_stool_1",
+     "kind": "model",
+     "model": "metal_stool_01",
+     "p": [
+      1.4,
+      0,
+      9.6
+     ],
+     "why": "a lab stool in the foreground",
+     "layer": "fg"
+    },
+    {
+     "id": "lab_crate_2",
+     "kind": "model",
+     "model": "wooden_crate_02",
+     "p": [
+      -1.3,
+      0,
+      9.3
+     ],
+     "why": "a crate of parts in the foreground",
+     "layer": "fg"
+    },
+    {
+     "id": "lab_plant_2",
+     "kind": "model",
+     "model": "potted_plant_01",
+     "p": [
+      3.2,
+      0,
+      9.0
+     ],
+     "why": "a lab plant in the foreground",
+     "layer": "fg"
+    },
+    {
+     "id": "lab_crate_3",
+     "kind": "model",
+     "model": "wooden_crate_01",
+     "p": [
+      -3.2,
+      0,
+      9.8
+     ],
+     "why": "a crate in the foreground",
+     "layer": "fg"
+    },
+    {
+     "id": "lab_trash_1",
+     "kind": "model",
+     "model": "metal_trash_can",
+     "p": [
+      -5.0,
+      0,
+      9.0
+     ],
+     "why": "a bin in the foreground",
+     "layer": "fg"
+    },
+    {
+     "id": "lab_stool_2",
+     "kind": "model",
+     "model": "wooden_stool_01",
+     "p": [
+      0.2,
+      0,
+      10.8
+     ],
+     "why": "a low stool in the foreground",
+     "layer": "fg"
+    },
+    {
+     "id": "lab_barrels_1",
+     "kind": "model",
+     "model": "wooden_barrels_01",
+     "p": [
+      -2.4,
+      0,
+      11.4
+     ],
+     "why": "barrels of parts in the foreground",
+     "layer": "fg"
+    },
+    {
+     "id": "lab_bookshelf_2",
+     "kind": "model",
+     "model": "wooden_bookshelf_worn",
+     "p": [
+      -5.5,
+      0,
+      0.5
+     ],
+     "ry": 0,
+     "why": "back-wall shelves",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_shelf_2",
+     "kind": "model",
+     "model": "Shelf_01",
+     "p": [
+      -3.4,
+      0,
+      0.5
+     ],
+     "ry": 0,
+     "why": "back-wall shelf unit",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_back_window",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       3.2,
+       1.5,
+       0.04
+      ],
+      "c": "#bcd6f0",
+      "e": 0.8
+     },
+     "p": [
+      0.0,
+      2.5,
+      0.1
+     ],
+     "on": "wall",
+     "why": "daylight window in the back wall",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_blackboard",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       2.6,
+       1.1,
+       0.04
+      ],
+      "c": "#2c3a33"
+     },
+     "p": [
+      -1.6,
+      1.6,
+      0.08
+     ],
+     "on": "wall",
+     "why": "a chalkboard with sums",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_drawers_1",
+     "kind": "model",
+     "model": "drawer_cabinet",
+     "p": [
+      2.6,
+      0,
+      0.5
+     ],
+     "ry": 0,
+     "why": "back-wall drawers",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_utility_box_2",
+     "kind": "model",
+     "model": "utility_box_02",
+     "p": [
+      4.3,
+      0,
+      0.5
+     ],
+     "ry": 0,
+     "why": "a power box against the back wall",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_cabinet_3",
+     "kind": "model",
+     "model": "vintage_cabinet_01",
+     "p": [
+      6.0,
+      0,
+      0.5
+     ],
+     "ry": 0,
+     "why": "an old steel cabinet on the back wall",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_cabinet_2",
+     "kind": "model",
+     "model": "modern_wooden_cabinet",
+     "p": [
+      8.7,
+      0,
+      12.0
+     ],
+     "ry": -1.5707963267948966,
+     "why": "a low cabinet",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_bench_camera",
+     "kind": "model",
+     "model": "Camera_01",
+     "h": 0.2,
+     "p": [
+      0.35,
+      0.6,
+      5.2
+     ],
+     "on": "lab_bench_top_1",
+     "why": "a still camera used to photograph the test (hero size 2.5x)",
+     "layer": "fg"
+    },
+    {
+     "id": "lab_bench_pan",
+     "kind": "model",
+     "model": "brass_pan_01",
+     "h": 0.12,
+     "p": [
+      -0.1,
+      0.6,
+      5.22
+     ],
+     "on": "lab_bench_top_0",
+     "why": "a brass sample pan (hero size 2x)",
+     "layer": "fg"
+    },
+    {
+     "id": "lab_bench_lantern",
+     "kind": "model",
+     "model": "Lantern_01",
+     "h": 0.4,
+     "p": [
+      3.0,
+      0.6,
+      5.1
+     ],
+     "on": "lab_bench_top_3",
+     "why": "a work lantern (hero size 1.4x)",
+     "layer": "fg"
+    },
+    {
+     "id": "lab_chartL_1",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       0.03,
+       0.9,
+       1.2
+      ],
+      "c": "#c9a24b"
+     },
+     "p": [
+      -8.93,
+      1.6,
+      3.5
+     ],
+     "on": "wall",
+     "why": "a wall chart on the left wall",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_chartR_1",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       0.03,
+       0.9,
+       1.2
+      ],
+      "c": "#7a9b5a"
+     },
+     "p": [
+      8.93,
+      1.6,
+      5.5
+     ],
+     "on": "wall",
+     "why": "a wall chart on the right wall",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_chartL_2",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       0.03,
+       0.9,
+       1.2
+      ],
+      "c": "#b8584a"
+     },
+     "p": [
+      -8.93,
+      1.6,
+      7.5
+     ],
+     "on": "wall",
+     "why": "a wall chart on the left wall",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_chartR_2",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       0.03,
+       0.9,
+       1.2
+      ],
+      "c": "#9b6a9b"
+     },
+     "p": [
+      8.93,
+      1.6,
+      9.5
+     ],
+     "on": "wall",
+     "why": "a wall chart on the right wall",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_chartL_3",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       0.03,
+       0.9,
+       1.2
+      ],
+      "c": "#4a7a9b"
+     },
+     "p": [
+      -8.93,
+      1.6,
+      11.5
+     ],
+     "on": "wall",
+     "why": "a wall chart on the left wall",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_chartR_3",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       0.03,
+       0.9,
+       1.2
+      ],
+      "c": "#c9a24b"
+     },
+     "p": [
+      8.93,
+      1.6,
+      13.5
+     ],
+     "on": "wall",
+     "why": "a wall chart on the right wall",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_chartL_4",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       0.03,
+       0.9,
+       1.2
+      ],
+      "c": "#7a9b5a"
+     },
+     "p": [
+      -8.93,
+      1.6,
+      15.5
+     ],
+     "on": "wall",
+     "why": "a wall chart on the left wall",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_chartR_4",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       0.03,
+       0.9,
+       1.2
+      ],
+      "c": "#b8584a"
+     },
+     "p": [
+      8.93,
+      1.6,
+      17.5
+     ],
+     "on": "wall",
+     "why": "a wall chart on the right wall",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_chartL_5",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       0.03,
+       0.9,
+       1.2
+      ],
+      "c": "#9b6a9b"
+     },
+     "p": [
+      -8.93,
+      1.6,
+      19.5
+     ],
+     "on": "wall",
+     "why": "a wall chart on the left wall",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_chartR_5",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       0.03,
+       0.9,
+       1.2
+      ],
+      "c": "#4a7a9b"
+     },
+     "p": [
+      8.93,
+      1.6,
+      21.5
+     ],
+     "on": "wall",
+     "why": "a wall chart on the right wall",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_bookshelf_3",
+     "kind": "model",
+     "model": "wooden_bookshelf_worn",
+     "p": [
+      -2.0,
+      0,
+      2.0
+     ],
+     "ry": 0,
+     "why": "shelves behind the bench",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_drawers_2",
+     "kind": "model",
+     "model": "drawer_cabinet",
+     "p": [
+      3.0,
+      0,
+      1.7999999999999998
+     ],
+     "ry": 0,
+     "why": "drawers behind the bench",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_crate_4",
+     "kind": "model",
+     "model": "wooden_crate_02",
+     "p": [
+      0.8,
+      0,
+      2.8
+     ],
+     "why": "crate behind the bench",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_plant_3",
+     "kind": "model",
+     "model": "potted_plant_01",
+     "p": [
+      4.2,
+      0,
+      3.2
+     ],
+     "why": "plant behind the bench",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_barrels_2",
+     "kind": "model",
+     "model": "wooden_barrels_01",
+     "p": [
+      -3.8,
+      0,
+      3.4
+     ],
+     "why": "barrels behind the bench",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_stool_3",
+     "kind": "model",
+     "model": "metal_stool_01",
+     "p": [
+      -1.0,
+      0,
+      3.2
+     ],
+     "why": "stool behind the bench",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_cabinet_4",
+     "kind": "model",
+     "model": "vintage_cabinet_01",
+     "p": [
+      1.8,
+      0,
+      1.4
+     ],
+     "ry": 0,
+     "why": "old cabinet behind the bench",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_rug_1",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       6.5,
+       0.02,
+       10.0
+      ],
+      "c": "#6b4a3a"
+     },
+     "p": [
+      -2.75,
+      0.01,
+      6.5
+     ],
+     "why": "a worn rug (left half) so the floor is not one flat surface",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_rug_2",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       6.5,
+       0.02,
+       10.0
+      ],
+      "c": "#5a3f33"
+     },
+     "p": [
+      3.75,
+      0.01,
+      6.5
+     ],
+     "why": "a worn rug (right half)",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_chart_1",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       1.2,
+       0.9,
+       0.03
+      ],
+      "c": "#c9a24b"
+     },
+     "p": [
+      -3.4,
+      1.75,
+      0.07
+     ],
+     "on": "wall",
+     "why": "a wall chart of radar diagrams",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_chart_2",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       1.2,
+       0.9,
+       0.03
+      ],
+      "c": "#b8584a"
+     },
+     "p": [
+      -0.2,
+      1.75,
+      0.07
+     ],
+     "on": "wall",
+     "why": "a wall chart of radar diagrams",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_chart_3",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       1.2,
+       0.9,
+       0.03
+      ],
+      "c": "#4a7a9b"
+     },
+     "p": [
+      3.0,
+      1.75,
+      0.07
+     ],
+     "on": "wall",
+     "why": "a wall chart of radar diagrams",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_chart_4",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       1.2,
+       0.9,
+       0.03
+      ],
+      "c": "#7a9b5a"
+     },
+     "p": [
+      5.4,
+      1.75,
+      0.07
+     ],
+     "on": "wall",
+     "why": "a wall chart of radar diagrams",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_wainscot_back",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       18,
+       1.3,
+       0.03
+      ],
+      "c": "#8a6a52",
+      "pbr": [
+       "brick",
+       1.5
+      ]
+     },
+     "p": [
+      0,
+      0.65,
+      0.05
+     ],
+     "why": "brick lower wall band so the wall is not one flat plaster surface",
+     "layer": "bg"
+    },
+    {
+     "id": "lab_wainscot_left",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       0.03,
+       1.3,
+       38
+      ],
+      "c": "#8a6a52",
+      "pbr": [
+       "brick",
+       1.5
+      ]
+     },
+     "p": [
+      -8.95,
+      0.65,
+      19
+     ],
+     "why": "brick lower wall band so the wall is not one flat plaster surface",
+     "layer": "bg"
+    },
+    {
+     "id": "lab_wainscot_right",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       0.03,
+       1.3,
+       38
+      ],
+      "c": "#8a6a52",
+      "pbr": [
+       "brick",
+       1.5
+      ]
+     },
+     "p": [
+      8.95,
+      0.65,
+      19
+     ],
+     "why": "brick lower wall band so the wall is not one flat plaster surface",
+     "layer": "bg"
+    },
+    {
+     "id": "lab_barrels_3",
+     "kind": "model",
+     "model": "metal_trash_can",
+     "p": [
+      0.0,
+      0,
+      2.2
+     ],
+     "why": "barrels by the back wall",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_plant_4",
+     "kind": "model",
+     "model": "potted_plant_01",
+     "p": [
+      1.2,
+      0,
+      2.6
+     ],
+     "why": "a plant by the back wall",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_stool_4",
+     "kind": "model",
+     "model": "metal_stool_01",
+     "p": [
+      -0.8,
+      0,
+      3.0
+     ],
+     "why": "a stool by the back wall",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_crate_5",
+     "kind": "model",
+     "model": "WoodenTable_02",
+     "p": [
+      0.3,
+      0,
+      3.4
+     ],
+     "why": "a crate by the back wall",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_panel_back",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       18,
+       1.3,
+       0.03
+      ],
+      "c": "#7a6048",
+      "pbr": [
+       "wood",
+       1.5
+      ]
+     },
+     "p": [
+      0,
+      1.95,
+      0.06
+     ],
+     "on": "wall",
+     "why": "a timber panel band so the upper wall is not one flat plaster surface",
+     "layer": "bg"
+    },
+    {
+     "id": "lab_panel_left",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       0.03,
+       1.3,
+       38
+      ],
+      "c": "#7a6048",
+      "pbr": [
+       "wood",
+       1.5
+      ]
+     },
+     "p": [
+      -8.94,
+      1.95,
+      19
+     ],
+     "on": "wall",
+     "why": "a timber panel band so the upper wall is not one flat plaster surface",
+     "layer": "bg"
+    },
+    {
+     "id": "lab_panel_right",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       0.03,
+       1.3,
+       38
+      ],
+      "c": "#7a6048",
+      "pbr": [
+       "wood",
+       1.5
+      ]
+     },
+     "p": [
+      8.94,
+      1.95,
+      19
+     ],
+     "on": "wall",
+     "why": "a timber panel band so the upper wall is not one flat plaster surface",
+     "layer": "bg"
+    },
+    {
+     "id": "lab_bench_lantern2",
+     "kind": "model",
+     "model": "wooden_lantern_01",
+     "h": 0.3,
+     "p": [
+      2.2,
+      0.6,
+      5.25
+     ],
+     "on": "lab_bench_top_3",
+     "why": "a second work lantern on the bench",
+     "layer": "fg"
+    },
+    {
+     "id": "lab_bench_notes2",
+     "kind": "model",
+     "model": "binder_notebook",
+     "h": 0.1,
+     "p": [
+      0.3,
+      0.6,
+      4.7
+     ],
+     "on": "lab_bench_top_1",
+     "why": "a second notebook of readings",
+     "layer": "fg"
+    },
+    {
+     "id": "lab_beam_0",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       18,
+       0.18,
+       0.9
+      ],
+      "c": "#6b5440",
+      "pbr": [
+       "wood",
+       1.5
+      ]
+     },
+     "p": [
+      0,
+      2.5,
+      1.5
+     ],
+     "on": "wall",
+     "why": "a timber ceiling beam so the ceiling is not one flat plaster surface",
+     "layer": "bg"
+    },
+    {
+     "id": "lab_beam_1",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       18,
+       0.18,
+       0.9
+      ],
+      "c": "#6b5440",
+      "pbr": [
+       "wood",
+       1.5
+      ]
+     },
+     "p": [
+      0,
+      2.5,
+      3.7
+     ],
+     "on": "wall",
+     "why": "a timber ceiling beam so the ceiling is not one flat plaster surface",
+     "layer": "bg"
+    },
+    {
+     "id": "lab_beam_2",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       18,
+       0.18,
+       0.9
+      ],
+      "c": "#6b5440",
+      "pbr": [
+       "wood",
+       1.5
+      ]
+     },
+     "p": [
+      0,
+      2.5,
+      5.9
+     ],
+     "on": "wall",
+     "why": "a timber ceiling beam so the ceiling is not one flat plaster surface",
+     "layer": "bg"
+    },
+    {
+     "id": "lab_beam_3",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       18,
+       0.18,
+       0.9
+      ],
+      "c": "#6b5440",
+      "pbr": [
+       "wood",
+       1.5
+      ]
+     },
+     "p": [
+      0,
+      2.5,
+      8.100000000000001
+     ],
+     "on": "wall",
+     "why": "a timber ceiling beam so the ceiling is not one flat plaster surface",
+     "layer": "bg"
+    },
+    {
+     "id": "lab_beam_4",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       18,
+       0.18,
+       0.9
+      ],
+      "c": "#6b5440",
+      "pbr": [
+       "wood",
+       1.5
+      ]
+     },
+     "p": [
+      0,
+      2.5,
+      10.3
+     ],
+     "on": "wall",
+     "why": "a timber ceiling beam so the ceiling is not one flat plaster surface",
+     "layer": "bg"
+    },
+    {
+     "id": "lab_beam_5",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       18,
+       0.18,
+       0.9
+      ],
+      "c": "#6b5440",
+      "pbr": [
+       "wood",
+       1.5
+      ]
+     },
+     "p": [
+      0,
+      2.5,
+      12.5
+     ],
+     "on": "wall",
+     "why": "a timber ceiling beam so the ceiling is not one flat plaster surface",
+     "layer": "bg"
+    },
+    {
+     "id": "lab_beam_6",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       18,
+       0.18,
+       0.9
+      ],
+      "c": "#6b5440",
+      "pbr": [
+       "wood",
+       1.5
+      ]
+     },
+     "p": [
+      0,
+      2.5,
+      14.700000000000001
+     ],
+     "on": "wall",
+     "why": "a timber ceiling beam so the ceiling is not one flat plaster surface",
+     "layer": "bg"
+    },
+    {
+     "id": "lab_beam_7",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       18,
+       0.18,
+       0.9
+      ],
+      "c": "#6b5440",
+      "pbr": [
+       "wood",
+       1.5
+      ]
+     },
+     "p": [
+      0,
+      2.5,
+      16.900000000000002
+     ],
+     "on": "wall",
+     "why": "a timber ceiling beam so the ceiling is not one flat plaster surface",
+     "layer": "bg"
+    },
+    {
+     "id": "lab_beam_8",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       18,
+       0.18,
+       0.9
+      ],
+      "c": "#6b5440",
+      "pbr": [
+       "wood",
+       1.5
+      ]
+     },
+     "p": [
+      0,
+      2.5,
+      19.1
+     ],
+     "on": "wall",
+     "why": "a timber ceiling beam so the ceiling is not one flat plaster surface",
+     "layer": "bg"
+    },
+    {
+     "id": "lab_beam_9",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       18,
+       0.18,
+       0.9
+      ],
+      "c": "#6b5440",
+      "pbr": [
+       "wood",
+       1.5
+      ]
+     },
+     "p": [
+      0,
+      2.5,
+      21.3
+     ],
+     "on": "wall",
+     "why": "a timber ceiling beam so the ceiling is not one flat plaster surface",
+     "layer": "bg"
+    },
+    {
+     "id": "lab_beam_10",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       18,
+       0.18,
+       0.9
+      ],
+      "c": "#6b5440",
+      "pbr": [
+       "wood",
+       1.5
+      ]
+     },
+     "p": [
+      0,
+      2.5,
+      23.5
+     ],
+     "on": "wall",
+     "why": "a timber ceiling beam so the ceiling is not one flat plaster surface",
+     "layer": "bg"
+    },
+    {
+     "id": "lab_beam_11",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       18,
+       0.18,
+       0.9
+      ],
+      "c": "#6b5440",
+      "pbr": [
+       "wood",
+       1.5
+      ]
+     },
+     "p": [
+      0,
+      2.5,
+      25.700000000000003
+     ],
+     "on": "wall",
+     "why": "a timber ceiling beam so the ceiling is not one flat plaster surface",
+     "layer": "bg"
+    },
+    {
+     "id": "lab_beam_12",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       18,
+       0.18,
+       0.9
+      ],
+      "c": "#6b5440",
+      "pbr": [
+       "wood",
+       1.5
+      ]
+     },
+     "p": [
+      0,
+      2.5,
+      27.900000000000002
+     ],
+     "on": "wall",
+     "why": "a timber ceiling beam so the ceiling is not one flat plaster surface",
+     "layer": "bg"
+    },
+    {
+     "id": "lab_beam_13",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       18,
+       0.18,
+       0.9
+      ],
+      "c": "#6b5440",
+      "pbr": [
+       "wood",
+       1.5
+      ]
+     },
+     "p": [
+      0,
+      2.5,
+      30.1
+     ],
+     "on": "wall",
+     "why": "a timber ceiling beam so the ceiling is not one flat plaster surface",
+     "layer": "bg"
+    },
+    {
+     "id": "lab_beam_14",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       18,
+       0.18,
+       0.9
+      ],
+      "c": "#6b5440",
+      "pbr": [
+       "wood",
+       1.5
+      ]
+     },
+     "p": [
+      0,
+      2.5,
+      32.300000000000004
+     ],
+     "on": "wall",
+     "why": "a timber ceiling beam so the ceiling is not one flat plaster surface",
+     "layer": "bg"
+    },
+    {
+     "id": "lab_beam_15",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       18,
+       0.18,
+       0.9
+      ],
+      "c": "#6b5440",
+      "pbr": [
+       "wood",
+       1.5
+      ]
+     },
+     "p": [
+      0,
+      2.5,
+      34.5
+     ],
+     "on": "wall",
+     "why": "a timber ceiling beam so the ceiling is not one flat plaster surface",
+     "layer": "bg"
+    },
+    {
+     "id": "lab_beam_16",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       18,
+       0.18,
+       0.9
+      ],
+      "c": "#6b5440",
+      "pbr": [
+       "wood",
+       1.5
+      ]
+     },
+     "p": [
+      0,
+      2.5,
+      36.7
+     ],
+     "on": "wall",
+     "why": "a timber ceiling beam so the ceiling is not one flat plaster surface",
+     "layer": "bg"
+    },
+    {
+     "id": "lab_stool_5",
+     "kind": "model",
+     "model": "tree_stump_01",
+     "p": [
+      -0.3,
+      0,
+      4.0
+     ],
+     "why": "a stool behind the bench",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_barrels_4",
+     "kind": "model",
+     "model": "wooden_barrels_01",
+     "p": [
+      0.9,
+      0,
+      3.6
+     ],
+     "why": "barrels behind the bench",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_plant_5",
+     "kind": "model",
+     "model": "planter_box_01",
+     "p": [
+      -1.3,
+      0,
+      3.7
+     ],
+     "why": "a plant behind the bench",
+     "layer": "mid"
+    },
+    {
+     "id": "lab_bench_lantern3",
+     "kind": "model",
+     "model": "Lantern_01",
+     "h": 0.35,
+     "p": [
+      -0.4,
+      0.6,
+      4.75
+     ],
+     "on": "lab_bench_top_0",
+     "why": "a small inspection lantern next to the bowl",
+     "layer": "fg"
+    },
+    {
+     "id": "lab_bench_bowl2",
+     "kind": "model",
+     "model": "wooden_bowl_01",
+     "h": 0.2,
+     "p": [
+      0.2,
+      0.6,
+      5.22
+     ],
+     "on": "lab_bench_top_1",
+     "why": "a small bowl of screws (hero size 2x)",
+     "layer": "fg"
+    },
+    {
+     "id": "lab_bench_fern",
+     "kind": "model",
+     "model": "fern_02",
+     "h": 0.3,
+     "p": [
+      0.25,
+      0.6,
+      4.7
+     ],
+     "on": "lab_bench_top_1",
+     "why": "a sprig in a jar on the bench (hero size 0.7x)",
+     "layer": "fg"
+    },
+    {
+     "id": "lab_bench_flower",
+     "kind": "model",
+     "model": "flower_gazania",
+     "h": 0.2,
+     "p": [
+      -0.3,
+      0.6,
+      5.28
+     ],
+     "on": "lab_bench_top_0",
+     "why": "a flower someone left on the bench (hero size 1.2x)",
+     "layer": "fg"
+    },
+    {
+     "id": "lab_bench_vcam",
+     "kind": "model",
+     "model": "vintage_video_camera",
+     "h": 0.3,
+     "p": [
+      2.35,
+      0.6,
+      5.15
+     ],
+     "on": "lab_bench_top_3",
+     "why": "a camera used to record the dials (hero size 2x)",
+     "layer": "fg"
+    },
+    {
+     "id": "lab_bench_seccam",
+     "kind": "model",
+     "model": "security_camera_01",
+     "h": 0.3,
+     "p": [
+      1.95,
+      0.6,
+      4.8
+     ],
+     "on": "lab_bench_top_2",
+     "why": "a spare camera head on the bench",
+     "layer": "fg"
+    },
+    {
+     "id": "lab_bench_pebbles",
+     "kind": "model",
+     "model": "namaqualand_rocks_01",
+     "h": 0.15,
+     "p": [
+      3.1,
+      0.6,
+      5.25
+     ],
+     "on": "lab_bench_top_3",
+     "why": "mineral samples (hero size 1x)",
+     "layer": "fg"
+    },
+    {
+     "id": "lab_bench_boulders",
+     "kind": "model",
+     "model": "namaqualand_boulders_01",
+     "h": 0.25,
+     "p": [
+      2.3,
+      0.6,
+      5.28
+     ],
+     "on": "lab_bench_top_3",
+     "why": "sample rocks (real 0.25 m)",
+     "layer": "fg"
+    },
+    {
+     "id": "lab_bench_rooibos",
+     "kind": "model",
+     "model": "wild_rooibos_bush",
+     "h": 0.3,
+     "p": [
+      -0.55,
+      0.6,
+      4.72
+     ],
+     "on": "lab_bench_top_0",
+     "why": "a potted herb on the bench (hero size 0.9x)",
+     "layer": "fg"
+    },
+    {
+     "id": "lab_bench_drawer_0",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       0.95,
+       0.45,
+       0.03
+      ],
+      "c": "#9aa3ad"
+     },
+     "p": [
+      -0.6,
+      0.225,
+      5.42
+     ],
+     "why": "a drawer front on the bench so its steel face is not one flat surface",
+     "layer": "fg"
+    },
+    {
+     "id": "lab_bench_drawer_1",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       0.95,
+       0.45,
+       0.03
+      ],
+      "c": "#6f7882"
+     },
+     "p": [
+      0.44999999999999996,
+      0.225,
+      5.42
+     ],
+     "why": "a drawer front on the bench so its steel face is not one flat surface",
+     "layer": "fg"
+    },
+    {
+     "id": "lab_bench_drawer_2",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       0.95,
+       0.45,
+       0.03
+      ],
+      "c": "#9aa3ad"
+     },
+     "p": [
+      1.5,
+      0.225,
+      5.42
+     ],
+     "why": "a drawer front on the bench so its steel face is not one flat surface",
+     "layer": "fg"
+    },
+    {
+     "id": "lab_bench_drawer_3",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       0.95,
+       0.45,
+       0.03
+      ],
+      "c": "#6f7882"
+     },
+     "p": [
+      2.5500000000000003,
+      0.225,
+      5.42
+     ],
+     "why": "a drawer front on the bench so its steel face is not one flat surface",
+     "layer": "fg"
+    },
+    {
+     "id": "lab_bench_shrub",
+     "kind": "model",
+     "model": "shrub_01",
+     "h": 0.3,
+     "p": [
+      0.65,
+      0.6,
+      5.3
+     ],
+     "on": "lab_bench_top_1",
+     "why": "a potted shrub on the bench (hero size 0.75x)",
+     "layer": "fg"
+    }
+   ]
+  }
+ }
+}

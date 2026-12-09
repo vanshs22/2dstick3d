@@ -1,0 +1,58 @@
+{
+ "kind": "story",
+ "length": 30,
+ "true": "In 1786 the watchmaker Rousseau set a small cannon on the meridian line in the Palais-Royal garden in Paris, with a magnifying glass over the fuse: at solar noon the sun lit it and it fired. Parisians set their pocket watches by it. It stayed silent when the sun was hidden, and its plinth carries the Latin motto Horas non numero nisi serenas (I count only the serene hours). The original was stolen in 1998; the copy is now fired by hand.",
+ "invented": "The neighbour's scoffing line, the two characters, the staging, the garden's trees and benches, and the man of today.",
+ "types": {
+  "hook": "HOOK",
+  "glass": "SETUP",
+  "laugh": "DOUBT",
+  "noon": "ESCALATE",
+  "watches": "ESCALATE",
+  "clouds": "TURN",
+  "motto": "REVEAL",
+  "late": "BUTTON"
+ },
+ "nouns": [
+  {
+   "word": "cannon",
+   "object": "cannon"
+  },
+  {
+   "word": "glass",
+   "object": "lens_glass"
+  },
+  {
+   "word": "Cannons",
+   "object": "cannon"
+  },
+  {
+   "word": "glass#2",
+   "object": "lens_glass"
+  },
+  {
+   "word": "watches",
+   "object": "pocket_watch"
+  },
+  {
+   "word": "hours",
+   "object": "motto_sign"
+  },
+  {
+   "word": "copy",
+   "object": "n_cannon"
+  }
+ ],
+ "waivers": [],
+ "hook": {
+  "picture": "an old woman jumps back from a small bronze cannon on a stone plinth while the voice says it fired itself with nobody near it",
+  "line": "A cannon in Paris fired itself at noon, with nobody near it."
+ },
+ "turn": {
+  "beat": "clouds"
+ },
+ "joke": {
+  "setup": "s11",
+  "payoff": "s14"
+ }
+}

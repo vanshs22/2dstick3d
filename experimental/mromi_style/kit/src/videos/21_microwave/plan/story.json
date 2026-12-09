@@ -1,0 +1,87 @@
+{
+ "kind": "story",
+ "length": 30,
+ "true": "In 1945 Raytheon engineer Percy Spencer noticed a candy bar melting in his pocket while he stood near an active radar magnetron. He tested popcorn kernels and then an egg near it, and Raytheon filed a patent on 8 October 1945 (granted 1950). Sources: Library of Congress blog 'Ride the (electromagnetic) Wave with Percy Spencer!' (2021) and MIT Lemelson Center, Percy Spencer. The first Radarange (1947) was about 6 ft tall and 750 lb.",
+ "invented": "The kit lab layout and which radar set it was; the co-worker's looks. The egg bursting in a co-worker's face is told in popular retellings (Wikipedia, Reader's Digest 1958 profile) and is legend-level; the candy bar brand is disputed so it is not named.",
+ "types": {
+  "hook": "HOOK",
+  "setup": "SETUP",
+  "melt": "DOUBT",
+  "kernels": "ESCALATE",
+  "popped": "TURN",
+  "egg": "REVEAL",
+  "patent": "REVEAL",
+  "today": "BUTTON"
+ },
+ "nouns": [
+  {
+   "word": "popcorn",
+   "object": "lab_popcorn_bowl"
+  },
+  {
+   "word": "radar",
+   "object": "lab_radar_set"
+  },
+  {
+   "word": "machine",
+   "object": "lab_radar_set"
+  },
+  {
+   "word": "radar#2",
+   "object": "lab_radar_set"
+  },
+  {
+   "word": "popcorn#2",
+   "object": "lab_popcorn_bowl"
+  },
+  {
+   "word": "machine#2",
+   "object": "lab_radar_set"
+  },
+  {
+   "word": "kettle",
+   "object": "lab_kettle_1"
+  },
+  {
+   "word": "machine#3",
+   "object": "lab_radar_set"
+  },
+  {
+   "word": "box",
+   "object": "lab_utility_box_1"
+  },
+  {
+   "word": "machine#4",
+   "object": "lab_radar_set"
+  },
+  {
+   "word": "popcorn#3",
+   "object": "lab_popcorn_bowl"
+  }
+ ],
+ "waivers": [
+  {
+   "kind": "LINT",
+   "rule": "keywords",
+   "key": "metal",
+   "why": "'metal' is the adjective in 'a metal box' (the box is lab_utility_box_1, listed as noun box); no metal bin or stool is meant"
+  },
+  {
+   "kind": "LINT",
+   "rule": "setting",
+   "key": "kitchen",
+   "why": "'every kitchen' is a general statement about homes today; the story stays in the lab and no kitchen is shown"
+  }
+ ],
+ "hook": {
+  "picture": "a calm engineer holds a bowl of popcorn up to a humming radar set in a lab: kitchen food at military equipment",
+  "line": "He popped popcorn with a radar machine."
+ },
+ "turn": {
+  "beat": "popped"
+ },
+ "joke": {
+  "setup": "s9",
+  "payoff": "s12"
+ }
+}

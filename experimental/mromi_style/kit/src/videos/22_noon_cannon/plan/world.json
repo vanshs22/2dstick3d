@@ -1,0 +1,2069 @@
+{
+ "places": {
+  "garden": {
+   "origin": [
+    0,
+    0
+   ],
+   "kind": "formal park garden exterior (the Palais-Royal garden, Paris)",
+   "landmark": "cannon",
+   "objects": [
+    {
+     "id": "garden_meadow",
+     "kind": "ground",
+     "pbr": "meadow",
+     "s": [
+      20,
+      20
+     ],
+     "p": [
+      0,
+      0,
+      10
+     ],
+     "rep": 3,
+     "layer": "bg"
+    },
+    {
+     "id": "garden_path",
+     "kind": "ground",
+     "pbr": "sand",
+     "s": [
+      1.2,
+      20.0
+     ],
+     "p": [
+      0,
+      0.001,
+      10
+     ],
+     "rep": 2,
+     "layer": "bg"
+    },
+    {
+     "id": "garden_tree_1",
+     "kind": "model",
+     "model": "island_tree_01",
+     "p": [
+      -6.5,
+      0,
+      4
+     ],
+     "why": "a large tree",
+     "layer": "bg"
+    },
+    {
+     "id": "garden_tree_2",
+     "kind": "model",
+     "model": "island_tree_01",
+     "p": [
+      7.8,
+      0,
+      15.5
+     ],
+     "why": "a second large tree",
+     "layer": "bg"
+    },
+    {
+     "id": "garden_tree_3",
+     "kind": "model",
+     "model": "tree_small_02",
+     "p": [
+      -7.5,
+      0,
+      16
+     ],
+     "why": "a third large tree",
+     "layer": "bg"
+    },
+    {
+     "id": "garden_tree_4",
+     "kind": "model",
+     "model": "island_tree_02",
+     "p": [
+      5.5,
+      0,
+      5
+     ],
+     "why": "a medium tree",
+     "layer": "mid"
+    },
+    {
+     "id": "garden_tree_5",
+     "kind": "model",
+     "model": "tree_small_02",
+     "p": [
+      -5,
+      0,
+      9
+     ],
+     "why": "a second medium tree",
+     "layer": "mid"
+    },
+    {
+     "id": "garden_tree_6",
+     "kind": "model",
+     "model": "island_tree_03",
+     "p": [
+      6.5,
+      0,
+      9.5
+     ],
+     "why": "a third medium tree",
+     "layer": "mid"
+    },
+    {
+     "id": "garden_tree_7",
+     "kind": "model",
+     "model": "island_tree_03",
+     "p": [
+      -6,
+      0,
+      13
+     ],
+     "why": "a fourth medium tree",
+     "layer": "mid"
+    },
+    {
+     "id": "garden_tree_8",
+     "kind": "model",
+     "model": "pine_sapling_small",
+     "p": [
+      3,
+      0,
+      3
+     ],
+     "why": "a small sapling",
+     "layer": "mid"
+    },
+    {
+     "id": "garden_tree_9",
+     "kind": "model",
+     "model": "island_tree_03",
+     "p": [
+      -3.2,
+      0,
+      17.5
+     ],
+     "why": "a second small tree",
+     "layer": "mid"
+    },
+    {
+     "id": "garden_bench_1",
+     "kind": "model",
+     "model": "painted_wooden_bench",
+     "p": [
+      3.4,
+      0,
+      7.4
+     ],
+     "ry": -1.5707963267948966,
+     "why": "a bench facing the path",
+     "layer": "fg"
+    },
+    {
+     "id": "garden_bench_2",
+     "kind": "model",
+     "model": "painted_wooden_bench",
+     "p": [
+      -1.4,
+      0,
+      12
+     ],
+     "ry": 1.5707963267948966,
+     "why": "a second bench",
+     "layer": "fg"
+    },
+    {
+     "id": "garden_bin_1",
+     "kind": "model",
+     "model": "metal_trash_can",
+     "p": [
+      1.8,
+      0,
+      6.6
+     ],
+     "why": "a bin by the bench",
+     "layer": "fg"
+    },
+    {
+     "id": "garden_lamp_1",
+     "kind": "model",
+     "model": "street_lamp_01",
+     "p": [
+      -3.6,
+      0,
+      6.6
+     ],
+     "why": "a lamp post along the path",
+     "layer": "mid"
+    },
+    {
+     "id": "garden_lamp_2",
+     "kind": "model",
+     "model": "street_lamp_01",
+     "p": [
+      -1.6,
+      0,
+      16.5
+     ],
+     "why": "a second lamp post",
+     "layer": "mid"
+    },
+    {
+     "id": "garden_fence_post_1",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       0.08,
+       0.9,
+       0.08
+      ],
+      "c": "#6b5a3a"
+     },
+     "p": [
+      -9.5,
+      0.45,
+      2
+     ],
+     "why": "fence post: no chainlink fence model in the catalog",
+     "layer": "bg"
+    },
+    {
+     "id": "garden_fence_post_2",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       0.08,
+       0.9,
+       0.08
+      ],
+      "c": "#6b5a3a"
+     },
+     "p": [
+      -9.5,
+      0.45,
+      18
+     ],
+     "why": "fence post",
+     "layer": "bg"
+    },
+    {
+     "id": "garden_fence_rail_1",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       0.04,
+       0.04,
+       16
+      ],
+      "c": "#6b5a3a"
+     },
+     "p": [
+      -9.5,
+      0.75,
+      10
+     ],
+     "on": "wall",
+     "why": "top fence rail (hand-built, not a catalog model)",
+     "layer": "bg"
+    },
+    {
+     "id": "garden_scatter_grass",
+     "kind": "kit",
+     "kit": "Scatter",
+     "props": {
+      "w": 17.5,
+      "d": 20,
+      "n": 400,
+      "size": 0.12,
+      "cols": [
+       "#5f8a3e",
+       "#6f9a46",
+       "#4f7a34"
+      ],
+      "kind": "grass",
+      "seed": 7
+     },
+     "p": [
+      0,
+      0,
+      10
+     ],
+     "why": "grass blades over the meadow",
+     "layer": "bg"
+    },
+    {
+     "id": "garden_scatter_pebbles",
+     "kind": "kit",
+     "kit": "Scatter",
+     "props": {
+      "w": 2,
+      "d": 20,
+      "n": 60,
+      "size": 0.05,
+      "cols": [
+       "#9a9088",
+       "#8a8078",
+       "#aaa098"
+      ],
+      "kind": "pebble",
+      "seed": 3
+     },
+     "p": [
+      0,
+      0,
+      10
+     ],
+     "why": "pebbles along the gravel path",
+     "layer": "bg"
+    },
+    {
+     "id": "palais_0",
+     "kind": "kit",
+     "p": [
+      -8.1,
+      0,
+      0.8
+     ],
+     "layer": "bg",
+     "kit": "Building",
+     "props": {
+      "kit": "modular_urban_apartments_facade",
+      "floors": 4,
+      "ground": [
+       "door_centered_large",
+       "window_centered_large",
+       "window_centered_double",
+       "door_centered_small",
+       "window_centered_large"
+      ],
+      "upper": [
+       "window_centered_large",
+       "window_centered_double",
+       "window_centered_small"
+      ],
+      "lit": 0.0
+     }
+    },
+    {
+     "id": "palais_1",
+     "kind": "kit",
+     "p": [
+      0,
+      0,
+      0.8
+     ],
+     "layer": "bg",
+     "kit": "Building",
+     "props": {
+      "kit": "modular_urban_apartments_facade",
+      "floors": 4,
+      "ground": [
+       "door_centered_large",
+       "window_centered_large",
+       "window_centered_double",
+       "door_centered_small",
+       "window_centered_large"
+      ],
+      "upper": [
+       "window_centered_large",
+       "window_centered_double",
+       "window_centered_small"
+      ],
+      "lit": 0.0
+     }
+    },
+    {
+     "id": "palais_2",
+     "kind": "kit",
+     "p": [
+      8.1,
+      0,
+      0.8
+     ],
+     "layer": "bg",
+     "kit": "Building",
+     "props": {
+      "kit": "modular_urban_apartments_facade",
+      "floors": 4,
+      "ground": [
+       "door_centered_large",
+       "window_centered_large",
+       "window_centered_double",
+       "door_centered_small",
+       "window_centered_large"
+      ],
+      "upper": [
+       "window_centered_large",
+       "window_centered_double",
+       "window_centered_small"
+      ],
+      "lit": 0.0
+     }
+    },
+    {
+     "id": "pedestal",
+     "kind": "kit",
+     "p": [
+      -1.2,
+      0.3,
+      8.0
+     ],
+     "layer": "mid",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       1.1,
+       0.6,
+       0.6
+      ],
+      "c": "#b9b1a2",
+      "pbr": [
+       "curb",
+       1
+      ]
+     },
+     "why": "the stone plinth the small cannon stands on"
+    },
+    {
+     "id": "cannon",
+     "kind": "model",
+     "p": [
+      -1.2,
+      0.6,
+      8.0
+     ],
+     "layer": "fg",
+     "model": "cannon_01",
+     "h": 0.5,
+     "why": "the Palais-Royal cannon is small and bronze; the catalog field gun is 2.3 m long, scaled down to a plinth piece",
+     "on": "air",
+     "path": [
+      [
+       0,
+       -1.2,
+       8.0
+      ],
+      [
+       26.18,
+       -1.19,
+       8.0
+      ],
+      [
+       26.22,
+       -81.2,
+       8.0
+      ]
+     ]
+    },
+    {
+     "id": "lens_post",
+     "kind": "kit",
+     "p": [
+      -1.15,
+      0.7,
+      7.95
+     ],
+     "layer": "mid",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       0.03,
+       0.2,
+       0.03
+      ],
+      "c": "#3b3b3b"
+     },
+     "on": "pedestal",
+     "why": "the iron arm that holds the glass over the touch hole"
+    },
+    {
+     "id": "lens_glass",
+     "kind": "kit",
+     "p": [
+      -1.15,
+      0.8,
+      7.95
+     ],
+     "layer": "mid",
+     "kit": "Tin",
+     "props": {
+      "r": 0.14,
+      "c": "#bfe3f2",
+      "rx": 1.5708
+     },
+     "on": "lens_post",
+     "why": "the magnifying glass, a lens-sized disc on its arm; no lens model in the catalog"
+    },
+    {
+     "id": "motto_sign",
+     "kind": "kit",
+     "p": [
+      -1.2,
+      0.3,
+      8.26
+     ],
+     "layer": "mid",
+     "kit": "Sign",
+     "props": {
+      "s": [
+       0.62,
+       0.16
+      ],
+      "text": "HORAS NON NUMERO NISI SERENAS",
+      "bg": "#2a2a2a",
+      "fg": "#e8e2d0"
+     },
+     "on": "wall",
+     "why": "the Latin motto cut in the plinth"
+    },
+    {
+     "id": "pocket_watch",
+     "kind": "kit",
+     "p": [
+      0,
+      0,
+      0
+     ],
+     "layer": "mid",
+     "kit": "Tin",
+     "props": {
+      "r": 0.15,
+      "c": "#d9b35a",
+      "vis": [
+       [
+        14.6,
+        17.6
+       ]
+      ]
+     },
+     "why": "a brass pocket watch, hero size; no watch model in the catalog"
+    },
+    {
+     "id": "planter_a",
+     "kind": "model",
+     "p": [
+      -3.0,
+      0,
+      7.2
+     ],
+     "layer": "mid",
+     "model": "planter_box_01"
+    },
+    {
+     "id": "planter_b",
+     "kind": "model",
+     "p": [
+      2.9,
+      0,
+      7.4
+     ],
+     "layer": "mid",
+     "model": "planter_box_01"
+    },
+    {
+     "id": "pot_plant_a",
+     "kind": "model",
+     "p": [
+      -2.3,
+      0,
+      9.8
+     ],
+     "layer": "mid",
+     "model": "potted_plant_01"
+    },
+    {
+     "id": "pot_plant_b",
+     "kind": "model",
+     "p": [
+      3.1,
+      0,
+      9.0
+     ],
+     "layer": "mid",
+     "model": "potted_plant_01"
+    },
+    {
+     "id": "flowers_0",
+     "kind": "model",
+     "p": [
+      -2.1,
+      0,
+      8.7
+     ],
+     "layer": "mid",
+     "model": "flower_gazania"
+    },
+    {
+     "id": "flowers_1",
+     "kind": "model",
+     "p": [
+      -0.4,
+      0,
+      7.2
+     ],
+     "layer": "mid",
+     "model": "flower_gazania"
+    },
+    {
+     "id": "flowers_2",
+     "kind": "model",
+     "p": [
+      -2.4,
+      0,
+      7.4
+     ],
+     "layer": "mid",
+     "model": "flower_gazania"
+    },
+    {
+     "id": "flowers_3",
+     "kind": "model",
+     "p": [
+      0.9,
+      0,
+      7.0
+     ],
+     "layer": "mid",
+     "model": "flower_gazania"
+    },
+    {
+     "id": "shrub_0",
+     "kind": "model",
+     "p": [
+      -3.6,
+      0,
+      9.4
+     ],
+     "layer": "mid",
+     "model": "shrub_01"
+    },
+    {
+     "id": "shrub_1",
+     "kind": "model",
+     "p": [
+      3.6,
+      0,
+      10.4
+     ],
+     "layer": "mid",
+     "model": "shrub_01"
+    },
+    {
+     "id": "shrub_2",
+     "kind": "model",
+     "p": [
+      -0.9,
+      0,
+      6.2
+     ],
+     "layer": "mid",
+     "model": "shrub_01"
+    },
+    {
+     "id": "fern_a",
+     "kind": "model",
+     "p": [
+      -1.9,
+      0,
+      6.6
+     ],
+     "layer": "mid",
+     "model": "fern_02"
+    },
+    {
+     "id": "fern_b",
+     "kind": "model",
+     "p": [
+      2.2,
+      0,
+      6.2
+     ],
+     "layer": "mid",
+     "model": "fern_02"
+    },
+    {
+     "id": "bench_3",
+     "kind": "model",
+     "p": [
+      -3.9,
+      0,
+      7.6
+     ],
+     "layer": "mid",
+     "model": "painted_wooden_bench",
+     "ry": 1.5708
+    },
+    {
+     "id": "bin_2",
+     "kind": "model",
+     "p": [
+      -3.2,
+      0,
+      11.2
+     ],
+     "layer": "fg",
+     "model": "metal_trash_can"
+    },
+    {
+     "id": "back_flowers_0",
+     "kind": "model",
+     "p": [
+      -2.6,
+      0,
+      5.4
+     ],
+     "layer": "mid",
+     "model": "flower_gazania"
+    },
+    {
+     "id": "back_flowers_1",
+     "kind": "model",
+     "p": [
+      -0.2,
+      0,
+      5.0
+     ],
+     "layer": "mid",
+     "model": "flower_gazania"
+    },
+    {
+     "id": "back_flowers_2",
+     "kind": "model",
+     "p": [
+      0.9,
+      0,
+      6.2
+     ],
+     "layer": "mid",
+     "model": "flower_gazania"
+    },
+    {
+     "id": "back_flowers_3",
+     "kind": "model",
+     "p": [
+      -3.4,
+      0,
+      6.4
+     ],
+     "layer": "mid",
+     "model": "flower_gazania"
+    },
+    {
+     "id": "back_planter",
+     "kind": "model",
+     "p": [
+      -2.0,
+      0,
+      5.6
+     ],
+     "layer": "mid",
+     "model": "planter_box_01"
+    },
+    {
+     "id": "back_fern",
+     "kind": "model",
+     "p": [
+      -0.9,
+      0,
+      5.6
+     ],
+     "layer": "mid",
+     "model": "fern_02"
+    },
+    {
+     "id": "back_shrub",
+     "kind": "model",
+     "p": [
+      -1.8,
+      0,
+      6.4
+     ],
+     "layer": "mid",
+     "model": "shrub_01"
+    },
+    {
+     "id": "back_bench",
+     "kind": "model",
+     "p": [
+      -0.2,
+      0,
+      4.2
+     ],
+     "layer": "mid",
+     "model": "painted_wooden_bench"
+    },
+    {
+     "id": "behind_pot2",
+     "kind": "model",
+     "p": [
+      -1.1,
+      0,
+      6.8
+     ],
+     "layer": "mid",
+     "model": "potted_plant_01"
+    },
+    {
+     "id": "behind_lamp",
+     "kind": "model",
+     "p": [
+      -2.8,
+      0,
+      6.0
+     ],
+     "layer": "mid",
+     "model": "street_lamp_02"
+    },
+    {
+     "id": "behind_pot",
+     "kind": "model",
+     "p": [
+      0.3,
+      0,
+      7.4
+     ],
+     "layer": "mid",
+     "model": "potted_plant_01"
+    },
+    {
+     "id": "behind_planter",
+     "kind": "model",
+     "p": [
+      0.9,
+      0,
+      6.4
+     ],
+     "layer": "mid",
+     "model": "planter_box_01"
+    },
+    {
+     "id": "fg_flowers_0",
+     "kind": "model",
+     "p": [
+      -1.6,
+      0,
+      11.0
+     ],
+     "layer": "fg",
+     "model": "flower_gazania"
+    },
+    {
+     "id": "fg_flowers_1",
+     "kind": "model",
+     "p": [
+      0.0,
+      0,
+      11.4
+     ],
+     "layer": "fg",
+     "model": "flower_gazania"
+    },
+    {
+     "id": "fg_flowers_2",
+     "kind": "model",
+     "p": [
+      1.7,
+      0,
+      11.0
+     ],
+     "layer": "fg",
+     "model": "flower_gazania"
+    },
+    {
+     "id": "fg_flowers_3",
+     "kind": "model",
+     "p": [
+      3.2,
+      0,
+      11.6
+     ],
+     "layer": "fg",
+     "model": "flower_gazania"
+    },
+    {
+     "id": "fg_flowers_4",
+     "kind": "model",
+     "p": [
+      -3.0,
+      0,
+      12.2
+     ],
+     "layer": "fg",
+     "model": "flower_gazania"
+    },
+    {
+     "id": "fg_planter_a",
+     "kind": "model",
+     "p": [
+      -0.8,
+      0,
+      12.0
+     ],
+     "layer": "fg",
+     "model": "planter_box_01"
+    },
+    {
+     "id": "fg_planter_b",
+     "kind": "model",
+     "p": [
+      2.4,
+      0,
+      12.4
+     ],
+     "layer": "fg",
+     "model": "planter_box_01"
+    },
+    {
+     "id": "fg_pot",
+     "kind": "model",
+     "p": [
+      0.9,
+      0,
+      12.6
+     ],
+     "layer": "fg",
+     "model": "potted_plant_01"
+    },
+    {
+     "id": "side_pot",
+     "kind": "model",
+     "p": [
+      -3.3,
+      0,
+      8.9
+     ],
+     "layer": "mid",
+     "model": "potted_plant_01"
+    },
+    {
+     "id": "side_flower",
+     "kind": "model",
+     "p": [
+      -3.0,
+      0,
+      9.6
+     ],
+     "layer": "mid",
+     "model": "flower_gazania"
+    },
+    {
+     "id": "fg_shrub",
+     "kind": "model",
+     "p": [
+      -2.2,
+      0,
+      11.6
+     ],
+     "layer": "fg",
+     "model": "shrub_01"
+    },
+    {
+     "id": "plaza",
+     "kind": "ground",
+     "p": [
+      -0.3,
+      0.002,
+      8.6
+     ],
+     "layer": "bg",
+     "pbr": "curb",
+     "rep": 3,
+     "s": [
+      5.0,
+      3.2
+     ]
+    },
+    {
+     "id": "cross_walk",
+     "kind": "ground",
+     "p": [
+      0,
+      0.0015,
+      6.2
+     ],
+     "layer": "bg",
+     "pbr": "walk",
+     "rep": 4,
+     "s": [
+      16.0,
+      1.3
+     ]
+    },
+    {
+     "id": "near_walk",
+     "kind": "ground",
+     "p": [
+      0,
+      0.0015,
+      14.2
+     ],
+     "layer": "bg",
+     "pbr": "walk",
+     "rep": 4,
+     "s": [
+      16.0,
+      1.4
+     ]
+    },
+    {
+     "id": "near_sand",
+     "kind": "ground",
+     "p": [
+      0,
+      0.0015,
+      17.6
+     ],
+     "layer": "bg",
+     "pbr": "sand",
+     "rep": 4,
+     "s": [
+      16.0,
+      1.4
+     ]
+    },
+    {
+     "id": "far_walk",
+     "kind": "ground",
+     "p": [
+      0,
+      0.0015,
+      3.4
+     ],
+     "layer": "bg",
+     "pbr": "sand",
+     "rep": 4,
+     "s": [
+      16.0,
+      1.0
+     ]
+    },
+    {
+     "id": "fgpot_s2",
+     "kind": "model",
+     "p": [
+      1.71,
+      0,
+      12.6
+     ],
+     "layer": "fg",
+     "model": "potted_plant_01"
+    },
+    {
+     "id": "fgpot_s3",
+     "kind": "model",
+     "p": [
+      0.72,
+      0,
+      10.22
+     ],
+     "layer": "fg",
+     "model": "potted_plant_01"
+    },
+    {
+     "id": "fgpot_s5",
+     "kind": "model",
+     "p": [
+      2.04,
+      0,
+      10.76
+     ],
+     "layer": "fg",
+     "model": "potted_plant_01"
+    },
+    {
+     "id": "fgpot_s9",
+     "kind": "model",
+     "p": [
+      2.45,
+      0,
+      15.03
+     ],
+     "layer": "fg",
+     "model": "potted_plant_01"
+    },
+    {
+     "id": "fgpot_s12",
+     "kind": "model",
+     "p": [
+      0.79,
+      0,
+      9.87
+     ],
+     "layer": "fg",
+     "model": "potted_plant_01"
+    },
+    {
+     "id": "fgpot_s14",
+     "kind": "model",
+     "p": [
+      2.13,
+      0,
+      10.67
+     ],
+     "layer": "fg",
+     "model": "potted_plant_01"
+    },
+    {
+     "id": "fgpot_s15",
+     "kind": "model",
+     "p": [
+      0.09,
+      0,
+      10.54
+     ],
+     "layer": "fg",
+     "model": "potted_plant_01"
+    }
+   ]
+  },
+  "garden_now": {
+   "origin": [
+    60,
+    0
+   ],
+   "kind": "formal park garden exterior (the Palais-Royal garden, today)",
+   "landmark": "n_cannon",
+   "objects": [
+    {
+     "id": "n_garden_meadow",
+     "kind": "ground",
+     "pbr": "meadow",
+     "s": [
+      20,
+      20
+     ],
+     "p": [
+      0,
+      0,
+      10
+     ],
+     "rep": 3,
+     "layer": "bg"
+    },
+    {
+     "id": "n_garden_path",
+     "kind": "ground",
+     "pbr": "sand",
+     "s": [
+      1.2,
+      20.0
+     ],
+     "p": [
+      0,
+      0.001,
+      10
+     ],
+     "rep": 2,
+     "layer": "bg"
+    },
+    {
+     "id": "n_garden_tree_1",
+     "kind": "model",
+     "model": "island_tree_01",
+     "p": [
+      -6.5,
+      0,
+      4
+     ],
+     "why": "a large tree",
+     "layer": "bg"
+    },
+    {
+     "id": "n_garden_tree_2",
+     "kind": "model",
+     "model": "island_tree_01",
+     "p": [
+      7.8,
+      0,
+      15.5
+     ],
+     "why": "a second large tree",
+     "layer": "bg"
+    },
+    {
+     "id": "n_garden_tree_3",
+     "kind": "model",
+     "model": "tree_small_02",
+     "p": [
+      -7.5,
+      0,
+      16
+     ],
+     "why": "a third large tree",
+     "layer": "bg"
+    },
+    {
+     "id": "n_garden_tree_4",
+     "kind": "model",
+     "model": "island_tree_02",
+     "p": [
+      5.5,
+      0,
+      5
+     ],
+     "why": "a medium tree",
+     "layer": "mid"
+    },
+    {
+     "id": "n_garden_tree_5",
+     "kind": "model",
+     "model": "tree_small_02",
+     "p": [
+      -5,
+      0,
+      9
+     ],
+     "why": "a second medium tree",
+     "layer": "mid"
+    },
+    {
+     "id": "n_garden_tree_6",
+     "kind": "model",
+     "model": "island_tree_03",
+     "p": [
+      6.5,
+      0,
+      9.5
+     ],
+     "why": "a third medium tree",
+     "layer": "mid"
+    },
+    {
+     "id": "n_garden_tree_7",
+     "kind": "model",
+     "model": "island_tree_03",
+     "p": [
+      -6,
+      0,
+      13
+     ],
+     "why": "a fourth medium tree",
+     "layer": "mid"
+    },
+    {
+     "id": "n_garden_tree_8",
+     "kind": "model",
+     "model": "pine_sapling_small",
+     "p": [
+      3,
+      0,
+      3
+     ],
+     "why": "a small sapling",
+     "layer": "mid"
+    },
+    {
+     "id": "n_garden_tree_9",
+     "kind": "model",
+     "model": "island_tree_03",
+     "p": [
+      -3.2,
+      0,
+      17.5
+     ],
+     "why": "a second small tree",
+     "layer": "mid"
+    },
+    {
+     "id": "n_garden_bench_1",
+     "kind": "model",
+     "model": "painted_wooden_bench",
+     "p": [
+      3.4,
+      0,
+      7.4
+     ],
+     "ry": -1.5707963267948966,
+     "why": "a bench facing the path",
+     "layer": "fg"
+    },
+    {
+     "id": "n_garden_bench_2",
+     "kind": "model",
+     "model": "painted_wooden_bench",
+     "p": [
+      -1.4,
+      0,
+      12
+     ],
+     "ry": 1.5707963267948966,
+     "why": "a second bench",
+     "layer": "fg"
+    },
+    {
+     "id": "n_garden_bin_1",
+     "kind": "model",
+     "model": "metal_trash_can",
+     "p": [
+      1.8,
+      0,
+      6.6
+     ],
+     "why": "a bin by the bench",
+     "layer": "fg"
+    },
+    {
+     "id": "n_garden_lamp_1",
+     "kind": "model",
+     "model": "street_lamp_01",
+     "p": [
+      -3.6,
+      0,
+      6.6
+     ],
+     "why": "a lamp post along the path",
+     "layer": "mid"
+    },
+    {
+     "id": "n_garden_lamp_2",
+     "kind": "model",
+     "model": "street_lamp_01",
+     "p": [
+      -1.6,
+      0,
+      16.5
+     ],
+     "why": "a second lamp post",
+     "layer": "mid"
+    },
+    {
+     "id": "n_garden_fence_post_1",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       0.08,
+       0.9,
+       0.08
+      ],
+      "c": "#6b5a3a"
+     },
+     "p": [
+      -9.5,
+      0.45,
+      2
+     ],
+     "why": "fence post: no chainlink fence model in the catalog",
+     "layer": "bg"
+    },
+    {
+     "id": "n_garden_fence_post_2",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       0.08,
+       0.9,
+       0.08
+      ],
+      "c": "#6b5a3a"
+     },
+     "p": [
+      -9.5,
+      0.45,
+      18
+     ],
+     "why": "fence post",
+     "layer": "bg"
+    },
+    {
+     "id": "n_garden_fence_rail_1",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       0.04,
+       0.04,
+       16
+      ],
+      "c": "#6b5a3a"
+     },
+     "p": [
+      -9.5,
+      0.75,
+      10
+     ],
+     "on": "wall",
+     "why": "top fence rail (hand-built, not a catalog model)",
+     "layer": "bg"
+    },
+    {
+     "id": "n_garden_scatter_grass",
+     "kind": "kit",
+     "kit": "Scatter",
+     "props": {
+      "w": 17.5,
+      "d": 20,
+      "n": 400,
+      "size": 0.12,
+      "cols": [
+       "#5f8a3e",
+       "#6f9a46",
+       "#4f7a34"
+      ],
+      "kind": "grass",
+      "seed": 7
+     },
+     "p": [
+      0,
+      0,
+      10
+     ],
+     "why": "grass blades over the meadow",
+     "layer": "bg"
+    },
+    {
+     "id": "n_garden_scatter_pebbles",
+     "kind": "kit",
+     "kit": "Scatter",
+     "props": {
+      "w": 2,
+      "d": 20,
+      "n": 60,
+      "size": 0.05,
+      "cols": [
+       "#9a9088",
+       "#8a8078",
+       "#aaa098"
+      ],
+      "kind": "pebble",
+      "seed": 3
+     },
+     "p": [
+      0,
+      0,
+      10
+     ],
+     "why": "pebbles along the gravel path",
+     "layer": "bg"
+    },
+    {
+     "id": "n_palais_0",
+     "kind": "kit",
+     "p": [
+      -8.1,
+      0,
+      0.8
+     ],
+     "layer": "bg",
+     "kit": "Building",
+     "props": {
+      "kit": "modular_urban_apartments_facade",
+      "floors": 4,
+      "ground": [
+       "door_centered_large",
+       "window_centered_large",
+       "window_centered_double",
+       "door_centered_small",
+       "window_centered_large"
+      ],
+      "upper": [
+       "window_centered_large",
+       "window_centered_double",
+       "window_centered_small"
+      ],
+      "lit": 0.0
+     }
+    },
+    {
+     "id": "n_palais_1",
+     "kind": "kit",
+     "p": [
+      0,
+      0,
+      0.8
+     ],
+     "layer": "bg",
+     "kit": "Building",
+     "props": {
+      "kit": "modular_urban_apartments_facade",
+      "floors": 4,
+      "ground": [
+       "door_centered_large",
+       "window_centered_large",
+       "window_centered_double",
+       "door_centered_small",
+       "window_centered_large"
+      ],
+      "upper": [
+       "window_centered_large",
+       "window_centered_double",
+       "window_centered_small"
+      ],
+      "lit": 0.0
+     }
+    },
+    {
+     "id": "n_palais_2",
+     "kind": "kit",
+     "p": [
+      8.1,
+      0,
+      0.8
+     ],
+     "layer": "bg",
+     "kit": "Building",
+     "props": {
+      "kit": "modular_urban_apartments_facade",
+      "floors": 4,
+      "ground": [
+       "door_centered_large",
+       "window_centered_large",
+       "window_centered_double",
+       "door_centered_small",
+       "window_centered_large"
+      ],
+      "upper": [
+       "window_centered_large",
+       "window_centered_double",
+       "window_centered_small"
+      ],
+      "lit": 0.0
+     }
+    },
+    {
+     "id": "n_pedestal",
+     "kind": "kit",
+     "p": [
+      -1.2,
+      0.3,
+      8.0
+     ],
+     "layer": "mid",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       1.1,
+       0.6,
+       0.6
+      ],
+      "c": "#b9b1a2",
+      "pbr": [
+       "curb",
+       1
+      ]
+     },
+     "why": "the stone plinth the small cannon stands on"
+    },
+    {
+     "id": "n_cannon",
+     "kind": "model",
+     "p": [
+      -1.2,
+      0.6,
+      8.0
+     ],
+     "layer": "fg",
+     "model": "cannon_01",
+     "h": 0.5,
+     "why": "the copy of the cannon: same small piece on the same plinth",
+     "on": "n_pedestal"
+    },
+    {
+     "id": "n_planter_a",
+     "kind": "model",
+     "p": [
+      -3.0,
+      0,
+      7.2
+     ],
+     "layer": "mid",
+     "model": "planter_box_01"
+    },
+    {
+     "id": "n_planter_b",
+     "kind": "model",
+     "p": [
+      2.9,
+      0,
+      7.4
+     ],
+     "layer": "mid",
+     "model": "planter_box_01"
+    },
+    {
+     "id": "n_pot_plant_a",
+     "kind": "model",
+     "p": [
+      -2.3,
+      0,
+      9.8
+     ],
+     "layer": "mid",
+     "model": "potted_plant_01"
+    },
+    {
+     "id": "n_pot_plant_b",
+     "kind": "model",
+     "p": [
+      3.1,
+      0,
+      9.0
+     ],
+     "layer": "mid",
+     "model": "potted_plant_01"
+    },
+    {
+     "id": "n_flowers_0",
+     "kind": "model",
+     "p": [
+      -2.1,
+      0,
+      8.7
+     ],
+     "layer": "mid",
+     "model": "flower_gazania"
+    },
+    {
+     "id": "n_flowers_1",
+     "kind": "model",
+     "p": [
+      -0.4,
+      0,
+      7.2
+     ],
+     "layer": "mid",
+     "model": "flower_gazania"
+    },
+    {
+     "id": "n_flowers_2",
+     "kind": "model",
+     "p": [
+      -2.4,
+      0,
+      7.4
+     ],
+     "layer": "mid",
+     "model": "flower_gazania"
+    },
+    {
+     "id": "n_flowers_3",
+     "kind": "model",
+     "p": [
+      0.9,
+      0,
+      7.0
+     ],
+     "layer": "mid",
+     "model": "flower_gazania"
+    },
+    {
+     "id": "n_shrub_0",
+     "kind": "model",
+     "p": [
+      -3.6,
+      0,
+      9.4
+     ],
+     "layer": "mid",
+     "model": "shrub_01"
+    },
+    {
+     "id": "n_shrub_1",
+     "kind": "model",
+     "p": [
+      3.6,
+      0,
+      10.4
+     ],
+     "layer": "mid",
+     "model": "shrub_01"
+    },
+    {
+     "id": "n_shrub_2",
+     "kind": "model",
+     "p": [
+      -0.9,
+      0,
+      6.2
+     ],
+     "layer": "mid",
+     "model": "shrub_01"
+    },
+    {
+     "id": "n_fern_a",
+     "kind": "model",
+     "p": [
+      -1.9,
+      0,
+      6.6
+     ],
+     "layer": "mid",
+     "model": "fern_02"
+    },
+    {
+     "id": "n_fern_b",
+     "kind": "model",
+     "p": [
+      2.2,
+      0,
+      6.2
+     ],
+     "layer": "mid",
+     "model": "fern_02"
+    },
+    {
+     "id": "n_bench_3",
+     "kind": "model",
+     "p": [
+      -3.9,
+      0,
+      7.6
+     ],
+     "layer": "mid",
+     "model": "painted_wooden_bench",
+     "ry": 1.5708
+    },
+    {
+     "id": "n_bin_2",
+     "kind": "model",
+     "p": [
+      -3.2,
+      0,
+      11.2
+     ],
+     "layer": "fg",
+     "model": "metal_trash_can"
+    },
+    {
+     "id": "n_back_flowers_0",
+     "kind": "model",
+     "p": [
+      -2.6,
+      0,
+      5.4
+     ],
+     "layer": "mid",
+     "model": "flower_gazania"
+    },
+    {
+     "id": "n_back_flowers_1",
+     "kind": "model",
+     "p": [
+      -0.2,
+      0,
+      5.0
+     ],
+     "layer": "mid",
+     "model": "flower_gazania"
+    },
+    {
+     "id": "n_back_flowers_2",
+     "kind": "model",
+     "p": [
+      0.9,
+      0,
+      6.2
+     ],
+     "layer": "mid",
+     "model": "flower_gazania"
+    },
+    {
+     "id": "n_back_flowers_3",
+     "kind": "model",
+     "p": [
+      -3.4,
+      0,
+      6.4
+     ],
+     "layer": "mid",
+     "model": "flower_gazania"
+    },
+    {
+     "id": "n_back_planter",
+     "kind": "model",
+     "p": [
+      -2.0,
+      0,
+      5.6
+     ],
+     "layer": "mid",
+     "model": "planter_box_01"
+    },
+    {
+     "id": "n_back_fern",
+     "kind": "model",
+     "p": [
+      -0.9,
+      0,
+      5.6
+     ],
+     "layer": "mid",
+     "model": "fern_02"
+    },
+    {
+     "id": "n_back_shrub",
+     "kind": "model",
+     "p": [
+      -1.8,
+      0,
+      6.4
+     ],
+     "layer": "mid",
+     "model": "shrub_01"
+    },
+    {
+     "id": "n_back_bench",
+     "kind": "model",
+     "p": [
+      -0.2,
+      0,
+      4.2
+     ],
+     "layer": "mid",
+     "model": "painted_wooden_bench"
+    },
+    {
+     "id": "n_behind_pot2",
+     "kind": "model",
+     "p": [
+      -1.1,
+      0,
+      6.8
+     ],
+     "layer": "mid",
+     "model": "potted_plant_01"
+    },
+    {
+     "id": "n_behind_lamp",
+     "kind": "model",
+     "p": [
+      -2.8,
+      0,
+      6.0
+     ],
+     "layer": "mid",
+     "model": "street_lamp_02"
+    },
+    {
+     "id": "n_behind_pot",
+     "kind": "model",
+     "p": [
+      0.3,
+      0,
+      7.4
+     ],
+     "layer": "mid",
+     "model": "potted_plant_01"
+    },
+    {
+     "id": "n_behind_planter",
+     "kind": "model",
+     "p": [
+      0.9,
+      0,
+      6.4
+     ],
+     "layer": "mid",
+     "model": "planter_box_01"
+    },
+    {
+     "id": "n_fg_flowers_0",
+     "kind": "model",
+     "p": [
+      -1.6,
+      0,
+      11.0
+     ],
+     "layer": "fg",
+     "model": "flower_gazania"
+    },
+    {
+     "id": "n_fg_flowers_1",
+     "kind": "model",
+     "p": [
+      0.0,
+      0,
+      11.4
+     ],
+     "layer": "fg",
+     "model": "flower_gazania"
+    },
+    {
+     "id": "n_fg_flowers_2",
+     "kind": "model",
+     "p": [
+      1.7,
+      0,
+      11.0
+     ],
+     "layer": "fg",
+     "model": "flower_gazania"
+    },
+    {
+     "id": "n_fg_flowers_3",
+     "kind": "model",
+     "p": [
+      3.2,
+      0,
+      11.6
+     ],
+     "layer": "fg",
+     "model": "flower_gazania"
+    },
+    {
+     "id": "n_fg_flowers_4",
+     "kind": "model",
+     "p": [
+      -3.0,
+      0,
+      12.2
+     ],
+     "layer": "fg",
+     "model": "flower_gazania"
+    },
+    {
+     "id": "n_fg_planter_a",
+     "kind": "model",
+     "p": [
+      -0.8,
+      0,
+      12.0
+     ],
+     "layer": "fg",
+     "model": "planter_box_01"
+    },
+    {
+     "id": "n_fg_planter_b",
+     "kind": "model",
+     "p": [
+      2.4,
+      0,
+      12.4
+     ],
+     "layer": "fg",
+     "model": "planter_box_01"
+    },
+    {
+     "id": "n_fg_pot",
+     "kind": "model",
+     "p": [
+      0.9,
+      0,
+      12.6
+     ],
+     "layer": "fg",
+     "model": "potted_plant_01"
+    },
+    {
+     "id": "n_side_pot",
+     "kind": "model",
+     "p": [
+      -3.3,
+      0,
+      8.9
+     ],
+     "layer": "mid",
+     "model": "potted_plant_01"
+    },
+    {
+     "id": "n_side_flower",
+     "kind": "model",
+     "p": [
+      -3.0,
+      0,
+      9.6
+     ],
+     "layer": "mid",
+     "model": "flower_gazania"
+    },
+    {
+     "id": "n_fg_shrub",
+     "kind": "model",
+     "p": [
+      -2.2,
+      0,
+      11.6
+     ],
+     "layer": "fg",
+     "model": "shrub_01"
+    },
+    {
+     "id": "n_plaza",
+     "kind": "ground",
+     "p": [
+      -0.3,
+      0.002,
+      8.6
+     ],
+     "layer": "bg",
+     "pbr": "curb",
+     "rep": 3,
+     "s": [
+      5.0,
+      3.2
+     ]
+    },
+    {
+     "id": "n_cross_walk",
+     "kind": "ground",
+     "p": [
+      0,
+      0.0015,
+      6.2
+     ],
+     "layer": "bg",
+     "pbr": "walk",
+     "rep": 4,
+     "s": [
+      16.0,
+      1.3
+     ]
+    },
+    {
+     "id": "n_near_walk",
+     "kind": "ground",
+     "p": [
+      0,
+      0.0015,
+      14.2
+     ],
+     "layer": "bg",
+     "pbr": "walk",
+     "rep": 4,
+     "s": [
+      16.0,
+      1.4
+     ]
+    },
+    {
+     "id": "n_near_sand",
+     "kind": "ground",
+     "p": [
+      0,
+      0.0015,
+      17.6
+     ],
+     "layer": "bg",
+     "pbr": "sand",
+     "rep": 4,
+     "s": [
+      16.0,
+      1.4
+     ]
+    },
+    {
+     "id": "n_far_walk",
+     "kind": "ground",
+     "p": [
+      0,
+      0.0015,
+      3.4
+     ],
+     "layer": "bg",
+     "pbr": "sand",
+     "rep": 4,
+     "s": [
+      16.0,
+      1.0
+     ]
+    }
+   ]
+  }
+ }
+}

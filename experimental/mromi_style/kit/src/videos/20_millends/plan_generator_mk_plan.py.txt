@@ -1,0 +1,193 @@
+import json, copy
+V='/projects/sandbox/2dstick3d/experimental/mromi_style/kit/src/videos/20_millends'
+W=json.load(open(V+'/audio/words.json'))
+def wt(w,n=1):
+    c=[x for x in W if x[0].lower().strip('.,:')==w.lower().strip('.,:')]
+    return c[n-1][1]
+# ---------- world: scaffolded street, edited
+world=json.load(open('/projects/sandbox/work/sb2/world_scaffold.json'))
+P=world['places']['median']
+objs={o['id']:o for o in P['objects']}
+# a wide paved median replaces the middle of the road; keep the recipe's lamps, hydrant etc. on the walks
+objs['median_manhole_1']['p']=[3.0,0.002,18.0]
+objs['median_facade_near']['p']=[-3.5,0,-3.0]; objs['median_facade_near']['ry']=0
+objs['median_facade_far']['p']=[9.5,0,-3.0]; objs['median_facade_far']['ry']=0
+for k in ['median_lamp_2','median_barrier_1','median_car_1','median_trash_1']: objs.pop(k)
+def add(o):
+    o.setdefault('layer','mid'); objs[o['id']]=o
+add({"id":"median_strip","kind":"ground","pbr":"brick","s":[5.0,30.0],"p":[0,0.002,15.0],"rep":3,"layer":"bg"})
+add({"id":"median_lawn","kind":"ground","pbr":"meadow","s":[2.4,1.9],"p":[0,0.003,9.0],"rep":2,"layer":"bg"})
+add({"id":"median_earth","kind":"ground","pbr":"sand","s":[2.4,1.0],"p":[0,0.003,10.45],"rep":2,"tint":"#8a6a4a","layer":"bg"})
+add({"id":"median_pave","kind":"ground","pbr":"plaster","s":[2.4,1.4],"p":[0,0.003,11.65],"rep":2,"layer":"bg"})
+add({"id":"median_lawn_grass","kind":"kit","kit":"Scatter","p":[0,0.003,9.0],"props":{"w":2.2,"d":1.8,"n":3000,"size":0.1,"cols":["#4e7a36","#5f8a3c","#3f6a30","#6f9444"],"kind":"grass","seed":11},"why":"grass blades on the median lawn","layer":"mid"})
+add({"id":"median_kerb_l","kind":"ground","pbr":"curb","s":[0.25,30.0],"p":[-2.62,0.003,15.0],"rep":1,"layer":"bg"})
+add({"id":"median_kerb_r","kind":"ground","pbr":"curb","s":[0.25,30.0],"p":[2.62,0.003,15.0],"rep":1,"layer":"bg"})
+# the park: a concrete ring 61 cm across (r 0.2 u = 0.33 m... drawn at 0.2 u), soil inside
+add({"id":"median_ring","kind":"kit","kit":"Cyl","p":[0,0.003,9.5],"props":{"r":0.2,"h":0.03,"c":"#b9b5ad"},"on":"median_lawn","why":"the concrete ring of the 2 ft park, drawn about 1.2 x real width so it reads (real 0.61 m = 0.37 u)","layer":"fg"})
+add({"id":"median_soil","kind":"kit","kit":"Cyl","p":[0,0.033,9.5],"props":{"r":0.17,"h":0.012,"c":"#4a3322"},"on":"median_ring","why":"the soil in the ring","layer":"fg"})
+add({"id":"median_park_sign","kind":"kit","kit":"Sign","p":[-0.1,0.11,9.62],"props":{"s":[0.2,0.07],"text":"MILL ENDS PARK","glow":0},"on":"wall","why":"the miniature park sign (the real one is about this small)","layer":"fg"})
+# Guinness sign on a post, beside Fagan
+add({"id":"median_pole_g","kind":"kit","kit":"Bx","p":[1.0,0.55,6.8],"props":{"s":[0.06,1.1,0.06],"c":"#4a3a2a"},"on":"median_strip","why":"post of the record sign","layer":"mid"})
+add({"id":"median_guinness_sign","kind":"kit","kit":"Sign","p":[1.0,1.05,6.86],"props":{"s":[1.0,0.36],"text":"GUINNESS RECORD","glow":0},"on":"wall","why":"stands for the Guinness record title (invented prop)","layer":"mid"})
+# the lamp post that never came: a real lamp beside the hole
+add({"id":"median_lamp_new","kind":"model","model":"street_lamp_01","p":[0.4,0,5.0],"why":"the lamp post the hole was meant for (a neighbouring one stands here)","layer":"mid"})
+# trees and dressing
+add({"id":"median_tree_a","kind":"model","model":"tree_small_02","p":[-4.8,0,3.0],"layer":"bg"})
+add({"id":"median_tree_b","kind":"model","model":"island_tree_03","p":[5.4,0,4.0],"layer":"bg"})
+add({"id":"median_tree_c","kind":"model","model":"tree_small_02","p":[5.2,0,7.0],"layer":"bg"})
+add({"id":"median_bench_m","kind":"model","model":"painted_wooden_bench","p":[-2.2,0,5.5],"ry":1.5707963267948966,"layer":"fg"})
+add({"id":"median_bin_m","kind":"model","model":"metal_trash_can","p":[-2.1,0,7.0],"layer":"mid"})
+add({"id":"median_planter_a","kind":"model","model":"planter_box_01","p":[0.8,0,6.6],"layer":"mid"})
+add({"id":"median_shrub_a","kind":"model","model":"shrub_01","p":[-1.7,0,6.2],"layer":"mid"})
+
+add({"id":"median_hydrant_m","kind":"model","model":"fire_hydrant","p":[2.2,0,11.6],"layer":"fg"})
+add({"id":"median_crate_s","kind":"model","model":"wooden_crate_02","p":[3.5,0,9.0],"layer":"fg"})
+add({"id":"median_cam_01","kind":"model","model":"security_camera_01","p":[-2.3,1.9,5.0],"on":"wall","why":"a camera on a street pole; invented dressing","layer":"mid"}) if False else None
+for i,(m,x,z,ry) in enumerate([("shrub_01",-2.0,11.4,0),("shrub_01",2.1,12.3,0),("planter_box_01",-1.5,12.6,0),("metal_trash_can",2.2,10.7,0),("trashbag",-2.2,12.0,0),
+   ("utility_box_01",-2.0,4.5,0),("concrete_road_barrier",1.6,3.5,1.57),("fire_hydrant",-1.4,3.0,0),("wooden_crate_01",1.3,5.2,0.4),("fern_02",0.4,7.2,0),
+   ("shrub_01",1.0,7.4,0),("planter_box_01",0.7,5.6,0),("metal_trash_can",1.9,6.0,0),("painted_wooden_bench",1.9,5.0,-1.57),("island_tree_03",-1.9,2.5,0),("island_tree_03",2.1,1.5,0)]):
+    add({"id":f"median_dress_{i}","kind":"model","model":m,"p":[x,0,z],"ry":ry,"layer":"fg" if z>10 else "mid"})
+import math
+for i in range(7):
+    a=i*0.9+0.5; r=0.27
+    add({"id":f"median_bloom_{i}","kind":"model","model":"flower_gazania","p":[round(r*math.cos(a),2),0.003,round(9.5+r*math.sin(a),2)],"h":0.3,"on":"median_lawn","why":"flowers around the ring at hero size (real 0.17 m, drawn 0.3 m) so the flower bed reads","layer":"mid"})
+for i,(x,z) in enumerate([(0.29,9.56),(-0.27,9.42),(0.32,9.85),(-0.3,9.15),(0.22,9.2),(-0.24,9.8)]):
+    add({"id":f"median_sprout_{i}","kind":"model","model":"grass_medium_01","p":[x,0.003,z],"on":"median_lawn","why":"grass tuft at the edge of the ring","layer":"mid"})
+for i in range(8):
+    a=3.3+i*0.35; r=0.45+0.12*(i%3)
+    add({"id":f"median_tuft_{i}","kind":"model","model":["grass_medium_01","fern_02","grass_medium_01","shrub_01"][i%4],"p":[round(r*math.cos(a),2),0.002,round(9.5+r*math.sin(a),2)],"on":"median_strip","why":"a weed tuft cracking through the paving around the ring","layer":"mid"})
+add({"id":"median_pebbles","kind":"kit","kit":"Scatter","p":[0,0.003,9.5],"props":{"w":1.6,"d":1.6,"n":60,"size":0.03,"cols":["#9a9088","#8a8078","#aaa098"],"kind":"pebble","seed":5},"why":"grit and pebbles around the ring","layer":"mid"})
+add({"id":"median_fg_s1","kind":"model","model":"metal_trash_can","p":[0.2,0,11.6],"layer":"fg"})
+add({"id":"median_fg_s10","kind":"model","model":"fire_hydrant","p":[-0.8,0,10.8],"layer":"fg"})
+add({"id":"median_fg_s7","kind":"model","model":"metal_trash_can","p":[4.4,0,10.2],"layer":"fg"})
+add({"id":"median_fg_s6","kind":"model","model":"street_lamp_02","p":[3.4,0,13.4],"layer":"fg"})
+add({"id":"median_fg_s11","kind":"model","model":"street_lamp_02","p":[-5.0,0,12.0],"layer":"fg"})
+# --- things that move in and out of the story (path = parked far off until needed)
+FAR=-60
+def gated(id, model, p, appear, h=None, why=None, on='air', ry=0):
+    o={"id":id,"kind":"model","model":model,"p":[p[0],p[1],p[2]],"on":on,
+       "path":[[0,p[0],FAR],[appear-0.04,p[0],FAR],[appear,p[0],p[2]],[40,p[0],p[2]]],"why":why or "appears when the story puts it there"}
+    if h: o["h"]=h
+    add(o)
+# stolen tree: carried by the thief from frame 0 (off the ground, rides on the hands)
+add({"id":"median_sapling_stolen","kind":"model","model":"pine_sapling_small","p":[-40,0.1,9.9],"h":0.4,"on":"air","why":"the real tree is about 30 cm; 0.4 m so it reads as a tree in the hook (hero size)","layer":"fg"})
+add({"id":"median_sapling_carried","kind":"model","model":"pine_sapling_small","p":[3.5,0.28,9.0],"path":[[0,3.5,9.0],[15.26,3.5,9.0],[15.3,3.5,FAR],[40,3.5,FAR]],"h":0.4,"on":"air","why":"the replacement sapling waits on a crate (above it), the worker presents it, then it is planted offscreen. 0.4 m hero size","layer":"fg"})
+gated("median_sapling_new","pine_sapling_small",[0,0.044,9.5],15.3,h=0.4,why="the replacement tree in the ring, 0.4 m (hero size, real about 0.3 m); planted offscreen at 'sapling'")
+gated("median_sapling_returned","pine_sapling_small",[0.62,0.0,9.9],17.3,h=0.4,why="the stolen tree turns up beside the ring; 0.4 m hero size")
+for i,(dx,dz) in enumerate([(-0.07,0.03),(0.06,0.05),(0.0,-0.08)]):
+    gated(f"median_flowers_in_{'abc'[i]}","flower_gazania",[dx,0.044,9.5+dz],8.8,h=0.4,why="flowers in the ring after planting; 0.4 m hero size (real 0.17 m)")
+add({"id":"median_flowers_bunch","kind":"model","model":"flower_gazania","p":[-40,0.1,9.2],"h":0.5,"on":"air","why":"the flowers in Fagan's hand; 0.5 m hero size (real 0.17 m) so they read","layer":"fg"})
+# the fence: four hand-built panels (no fence model in the catalog)
+F=0.22
+for id_,(x,z,s) in {"n":(0,9.5-F,[0.46,0.05,0.012]),"s":(0,9.5+F,[0.46,0.05,0.012]),"e":(F,9.5,[0.012,0.05,0.46]),"w":(-F,9.5,[0.012,0.05,0.46])}.items():
+    o={"id":f"median_fence_{id_}","kind":"kit","kit":"Bx","p":[x,0.027,z],"props":{"s":s,"c":"#e8e2d0"},"on":"air",
+       "path":[[0,x,FAR],[24.96,x,FAR],[25.0,x,z],[40,x,z]],
+       "why":"fence panel of the tiny fence (no fence model in the catalog); parked offscreen until it is built","layer":"fg"}
+    add(o)
+# toy soldier + bazooka (hero size ~0.14 u; a real one is about 6 cm)
+def gatedkit(id_,kit,props,p,appear,why):
+    add({"id":id_,"kind":"kit","kit":kit,"p":[p[0],p[1],p[2]],"props":props,"on":"air","path":[[0,p[0],FAR],[appear-0.04,p[0],FAR],[appear,p[0],p[2]],[40,p[0],p[2]]],"why":why,"layer":"fg"})
+SX,SZ=0.1,9.45
+gatedkit("median_soldier","Cyl",{"r":0.03,"h":0.14,"c":"#4f6b3a"},[SX,0.044,SZ],26.36,"toy soldier, hero size (real about 6 cm, drawn 0.14 u = 23 cm)")
+gatedkit("median_soldier_head","Cyl",{"r":0.024,"h":0.03,"c":"#d9b48f"},[SX,0.184,SZ],26.36,"the toy soldier's head")
+gatedkit("median_bazooka","Bx",{"s":[0.022,0.022,0.14],"c":"#3a3a2a"},[SX+0.05,0.15,SZ+0.04],26.36,"the toy soldier's bazooka")
+P['objects']=list(objs.values())
+P['landmark']='median_lamp_new'
+json.dump(world,open(V+'/plan/world.json','w'),indent=1)
+
+# ---------- story
+T=lambda w,n=1: wt(w,n)
+story={"kind":"story","length":30,
+ "true":"Mill Ends Park in Portland, Oregon, is a 2 ft (0.61 m) circle in a street median, begun in 1948 when columnist Dick Fagan planted flowers in a hole meant for a light pole. Guinness listed it as the world's smallest park from 1971. In March 2013 its one tree was stolen, the city planted a replacement, and the stolen tree was found beside it. In April 2013 two Britons from Burntwood joked that it was no park (no fence, no picnic); Portlanders answered with a tiny fence and a toy soldier with a bazooka.",
+ "invented":"Who stood where, who planted what and when, the Guinness sign, the worker, the exact staging of every beat.",
+ "types":{"hook":"HOOK","hole":"SETUP","planted":"SETUP","record":"ESCALATE","replaced":"ESCALATE","returned":"TURN","england":"DOUBT","fence":"REVEAL","soldier":"BUTTON"},
+ "nouns":[
+  {"word":"park","object":"median_park_sign"},
+  {"word":"tree","object":"median_sapling_stolen"},
+  {"word":"lamp","object":"median_lamp_new"},
+  {"word":"flowers","object":"median_flowers_bunch"},
+  {"word":"Guinness","object":"median_guinness_sign"},
+  {"word":"tree#2","object":"median_sapling_carried"},
+  {"word":"sapling","object":"median_sapling_new"},
+  {"word":"tree#3","object":"median_sapling_returned"},
+  {"word":"fence#2","object":"median_fence_s"},
+  {"word":"soldier","object":"median_soldier"},
+  {"word":"bazooka","object":"median_bazooka"}],
+ "waivers":[
+  {"kind":"LINT","rule":"setting","key":"room","why":"'room' in 'no picnic room' means space, not a place shown on screen"},
+  {"kind":"LINT","rule":"bare_prop","key":"median_fence_s","why":"the catalog has no fence model (PLACE_RECIPES honest gaps list a hand-built Bx fence); four whitewashed panels around the ring"},
+  {"kind":"LINT","rule":"bare_prop","key":"median_soldier","why":"the catalog has no toy soldier; hand-built from a Cyl body, a Cyl head and a Bx bazooka at hero size"},
+  {"kind":"LINT","rule":"bare_prop","key":"median_bazooka","why":"the catalog has no bazooka; a hand-built Bx tube held by the toy soldier"}],
+ "hook":{"picture":"a man sprints across a street median clutching a whole little pine tree, past an empty two-foot circle of soil with a toy-sized park sign","line":"Someone stole the only tree from Portland's two-foot park."},
+ "turn":{"beat":"returned"},
+ "joke":{"setup":"s11","payoff":"s13"}}
+json.dump(story,open(V+'/plan/story.json','w'),indent=1)
+
+# ---------- scenes
+scenes=[{"id":"median_day","place":"median","time":"day","weather":"clear","why":"one bright day on the Naito Parkway median where the whole story happens",
+ "layers":{"fg":"median_bench_m","action":"median_strip","landmark":"median_lamp_new"},
+ "key_dir":[-4,6,3],"warm":"#ffe3b0","cool":"#6f8fb8","life":["median_sapling_new"],"hero_prop":"median_ring",
+ "want":"to keep a park the size of a dinner plate alive and taken seriously",
+ "obstacle":"thieves take its tree and England says it is no park at all",
+ "change":"the park gets a fence and a toy guard and wins the joke"}]
+json.dump(scenes,open(V+'/plan/scenes.json','w'),indent=1)
+
+# ---------- shots
+def S(name,intent,sub,frm,start,land,why,cut,**k):
+    k.setdefault('curve','snap' if k.get('move')=='zoom' else 'out')
+    d={"name":name,"scene":"median_day","intent":intent,"sub":sub,"from":frm,"start":start,"land":land,"why":why,"cut_word":cut}; d.update(k); return d
+shots=[
+ S("s1","follow","youngman+prop:median_park_sign","FS",0,2.6,"hook: a man carries off the tree while the line says someone stole it",0,amount=0.2),
+ S("s2","detail","prop:median_soil","ECU",T('It'),T('empty'),"the empty circle: the tree is gone",2.9,angle="top"),
+ S("s3","reveal","prop:median_lamp_new","MS",T('meant'),T('lamp'),"the lamp post the hole was meant for: crane up its length",5.0,to="FS",move="crane_up"),
+ S("s4","tension","goldman+prop:median_ring","MS",T('newspaper'),T('flowers'),"the newspaper man holds his flowers",6.84,to="MCU",curve="out"),
+ S("s5","detail","prop:median_flowers_in_a+prop:median_park_sign","CU",9.08,10.22,"flowers in the ring and the tiny sign: he called it a park",8.9,move="pull",curve="out"),
+ S("s6","tension","goldman+prop:median_guinness_sign","MS",T('Guinness'),T('smallest'),"Guinness names the smallest park: the sign beside the proud man",10.9,to="MCU",curve="out"),
+ S("s7","calm","rancher+prop:median_sapling_carried","MS",13.1,T('tree',2),"the city worker brings the replacement tree",13.0,move="swing",side=20,curve="out"),
+ S("s8","detail","prop:median_sapling_new","ECU",T('three-dollar'),T('sapling'),"the three-dollar sapling in the ring",15.4),
+ S("s9","calm","prop:median_sapling_returned+prop:median_sapling_new","MS",T('Soon,'),T('up,'),"the old tree turns up beside the new one",17.4,to="FS",move="pull",curve="out"),
+ S("s10","tension","preacher","CU",T('Then'),T('was'),"England speaks: a stern Briton",20.2,to="MCU",symmetry=True,angle="low",curve="out"),
+ S("s11","relation","preacher+prop:median_ring","MS",22.74,23.7,"no fence, no picnic room: he points at the bare ring",22.2,move="swing",side=-25),
+ S("s12","detail","prop:median_fence_s+prop:median_ring","ECU",T('Portland'),T('fence',2),"the tiny fence goes up around the ring",25.1,side=0,focal=50,move="macro_slide"),
+ S("s13","shock","prop:median_soldier+prop:median_bazooka","MCU",T('toy'),T('soldier'),"payoff: the toy soldier with a bazooka",26.5,move="zoom"),
+ S("s14","reveal","preacher+prop:median_soldier","WS",28.7,29.5,"the Briton backs away from the tiny guard",28.6,to="EWS",move="pull",curve="out"),
+]
+json.dump(shots,open(V+'/plan/shots.json','w'),indent=1)
+
+# ---------- acting
+def faces(seq,step=0.8):
+    out=[];t=0.0;i=0
+    while t<30: out.append([round(t,2),seq[i%len(seq)]]);t+=step;i+=1
+    return out
+acting=[]
+def A(beat,who,emotion,energy,fc,gaze,pose,blocking,contacts=[]):
+    acting.append({"beat":beat,"who":who,"emotion":emotion,"energy":energy,"faces":fc,"gaze":gaze,"pose":pose,"blocking":blocking,"contacts":contacts})
+# thief
+A("hook","youngman","guilty",0.9,
+  [[0,"worried"],[0.8,"fake"],[1.6,"smirk"],[2.4,"grin"],[3.2,"smug"]]+[[round(3.2+0.9*(i+1),2),["smug","smirk","grin","happy"][i%4]] for i in range(30)],
+  [[0,"median_sapling_stolen"],[1.4,"cam"],[3.3,"median_ring"],[8,"cam"],[14,"median_ring"],[20,"cam"],[26,"median_soldier"]],
+  [[0,"carry"],[3.4,"walk"],[16.0,"idle"],[17.0,"lookSide"],[20.0,"think"],[23.0,"idle"],[25.0,"lookSide"],[27.0,"shrug"]],
+  [[0,[-0.5,9.1]],[3.4,[-0.5,9.1]],[16.0,[-3.2,6.0]]],
+  [{"hand":"both","object":"median_sapling_stolen","from":-1,"to":3.3}])
+# Fagan
+A("planted","goldman","proud",0.5,
+  faces(["proud","smug","happy","neutral","proud","grin"],0.85),
+  [[0,"median_ring"],[6.5,"median_flowers_bunch"],[8.4,"median_ring"],[10.9,"median_guinness_sign"],[12.8,"cam"],[15,"median_ring"],[19,"median_sapling_returned"],[24,"cam"],[27,"median_soldier"]],
+  [[0,"idle"],[3.0,"think"],[6.4,"present"],[8.0,"proud"],[10.9,"present"],[13.0,"idle"],[16.0,"think"],[19.0,"lookSide"],[22.0,"idle"],[25.0,"shrug"],[27.5,"proud"]],
+  [[0,[0.95,9.35]]],
+  [{"hand":"both","object":"median_flowers_bunch","from":-1,"to":8.9}])
+# city worker
+A("replaced","rancher","interested",0.5,
+  faces(["neutral","happy","proud","neutral","smug"],0.9),
+  [[0,"median_sapling_carried"],[13.0,"median_ring"],[15.4,"median_sapling_new"],[17.6,"median_sapling_returned"],[21,"cam"],[27,"median_soldier"]],
+  [[0,"idle"],[3.0,"think"],[6.0,"idle"],[9.0,"talk"],[12.0,"idle"],[13.0,"present"],[15.4,"proud"],[18.0,"lookSide"],[21.0,"idle"],[24.0,"shrug"],[27.0,"idle"]],
+  [[0,[3.0,8.0]]],
+  [])
+# the Briton
+A("england","preacher","stern",0.6,
+  [[round(0.85*i,2),("shock" if 0.85*i>=28.4 else "surprised" if 0.85*i>=27 else "angry" if 0.85*i>=20 else ["neutral","worried","smug","neutral","sad","smirk"][i%6])] for i in range(36)],
+  [[0,"cam"],[22.74,"median_ring"],[24.5,"cam"],[26.5,"median_soldier"],[28.7,"median_bazooka"]],
+  [[0,"idle"],[3.0,"cross"],[6.0,"idle"],[9.0,"cross"],[12.0,"idle"],[16.0,"cross"],[20.2,"talk"],[22.74,"point"],[24.6,"cross"],[26.5,"lookSide"],[28.7,"shrug"]],
+  [[0,[-1.6,9.4]]],[])
+json.dump(acting,open(V+'/plan/acting.json','w'),indent=1)
+json.dump([],open(V+'/plan/cards.json','w'))

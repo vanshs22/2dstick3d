@@ -1,0 +1,1618 @@
+{
+ "places": {
+  "median": {
+   "origin": [
+    0,
+    0
+   ],
+   "kind": "downtown street exterior",
+   "landmark": "median_lamp_new",
+   "objects": [
+    {
+     "id": "median_road",
+     "kind": "ground",
+     "pbr": "road",
+     "s": [
+      8,
+      30
+     ],
+     "p": [
+      0,
+      0,
+      15
+     ],
+     "rep": 4,
+     "layer": "bg"
+    },
+    {
+     "id": "median_walk_near",
+     "kind": "ground",
+     "pbr": "walk",
+     "s": [
+      3,
+      30
+     ],
+     "p": [
+      -5.5,
+      0,
+      15
+     ],
+     "rep": 3,
+     "layer": "bg"
+    },
+    {
+     "id": "median_walk_far",
+     "kind": "ground",
+     "pbr": "walk",
+     "s": [
+      3,
+      30
+     ],
+     "p": [
+      5.5,
+      0,
+      15
+     ],
+     "rep": 3,
+     "layer": "bg"
+    },
+    {
+     "id": "median_curb_near",
+     "kind": "ground",
+     "pbr": "curb",
+     "s": [
+      0.25,
+      30
+     ],
+     "p": [
+      -4,
+      0.001,
+      15
+     ],
+     "rep": 1,
+     "layer": "bg"
+    },
+    {
+     "id": "median_curb_far",
+     "kind": "ground",
+     "pbr": "curb",
+     "s": [
+      0.25,
+      30
+     ],
+     "p": [
+      4,
+      0.001,
+      15
+     ],
+     "rep": 1,
+     "layer": "bg"
+    },
+    {
+     "id": "median_facade_near",
+     "kind": "model",
+     "model": "modular_urban_apartments_facade",
+     "p": [
+      -3.5,
+      0,
+      -3.0
+     ],
+     "ry": 0,
+     "why": "a backdrop facade",
+     "layer": "bg"
+    },
+    {
+     "id": "median_facade_far",
+     "kind": "model",
+     "model": "modular_factory_facade",
+     "p": [
+      9.5,
+      0,
+      -3.0
+     ],
+     "ry": 0,
+     "why": "the other backdrop facade (the catalog's only two)",
+     "layer": "bg"
+    },
+    {
+     "id": "median_lamp_1",
+     "kind": "model",
+     "model": "street_lamp_01",
+     "p": [
+      -4.3,
+      0,
+      8
+     ],
+     "why": "a street lamp",
+     "layer": "mid"
+    },
+    {
+     "id": "median_bench_1",
+     "kind": "model",
+     "model": "painted_wooden_bench",
+     "p": [
+      -4.3,
+      0,
+      14
+     ],
+     "ry": 1.5707963267948966,
+     "why": "a bench against the near curb",
+     "layer": "fg"
+    },
+    {
+     "id": "median_hydrant_1",
+     "kind": "model",
+     "model": "fire_hydrant",
+     "p": [
+      4.3,
+      0,
+      11
+     ],
+     "why": "a fire hydrant",
+     "layer": "mid"
+    },
+    {
+     "id": "median_manhole_1",
+     "kind": "model",
+     "model": "water_manhole_cover",
+     "p": [
+      3.0,
+      0.002,
+      18.0
+     ],
+     "why": "a manhole cover flush with the road",
+     "layer": "bg"
+    },
+    {
+     "id": "median_utility_1",
+     "kind": "model",
+     "model": "utility_box_02",
+     "p": [
+      4,
+      0,
+      6
+     ],
+     "why": "a utility box at the curb",
+     "layer": "mid"
+    },
+    {
+     "id": "median_crate_1",
+     "kind": "model",
+     "model": "wooden_crate_01",
+     "p": [
+      -4,
+      0,
+      4
+     ],
+     "why": "a delivery crate left on the sidewalk",
+     "layer": "fg"
+    },
+    {
+     "id": "median_strip",
+     "kind": "ground",
+     "pbr": "brick",
+     "s": [
+      5.0,
+      30.0
+     ],
+     "p": [
+      0,
+      0.002,
+      15.0
+     ],
+     "rep": 3,
+     "layer": "bg"
+    },
+    {
+     "id": "median_lawn",
+     "kind": "ground",
+     "pbr": "meadow",
+     "s": [
+      2.4,
+      1.9
+     ],
+     "p": [
+      0,
+      0.003,
+      9.0
+     ],
+     "rep": 2,
+     "layer": "bg"
+    },
+    {
+     "id": "median_earth",
+     "kind": "ground",
+     "pbr": "sand",
+     "s": [
+      2.4,
+      1.0
+     ],
+     "p": [
+      0,
+      0.003,
+      10.45
+     ],
+     "rep": 2,
+     "tint": "#8a6a4a",
+     "layer": "bg"
+    },
+    {
+     "id": "median_pave",
+     "kind": "ground",
+     "pbr": "plaster",
+     "s": [
+      2.4,
+      1.4
+     ],
+     "p": [
+      0,
+      0.003,
+      11.65
+     ],
+     "rep": 2,
+     "layer": "bg"
+    },
+    {
+     "id": "median_lawn_grass",
+     "kind": "kit",
+     "kit": "Scatter",
+     "p": [
+      0,
+      0.003,
+      9.0
+     ],
+     "props": {
+      "w": 2.2,
+      "d": 1.8,
+      "n": 3000,
+      "size": 0.1,
+      "cols": [
+       "#4e7a36",
+       "#5f8a3c",
+       "#3f6a30",
+       "#6f9444"
+      ],
+      "kind": "grass",
+      "seed": 11
+     },
+     "why": "grass blades on the median lawn",
+     "layer": "mid"
+    },
+    {
+     "id": "median_kerb_l",
+     "kind": "ground",
+     "pbr": "curb",
+     "s": [
+      0.25,
+      30.0
+     ],
+     "p": [
+      -2.62,
+      0.003,
+      15.0
+     ],
+     "rep": 1,
+     "layer": "bg"
+    },
+    {
+     "id": "median_kerb_r",
+     "kind": "ground",
+     "pbr": "curb",
+     "s": [
+      0.25,
+      30.0
+     ],
+     "p": [
+      2.62,
+      0.003,
+      15.0
+     ],
+     "rep": 1,
+     "layer": "bg"
+    },
+    {
+     "id": "median_ring",
+     "kind": "kit",
+     "kit": "Cyl",
+     "p": [
+      0,
+      0.003,
+      9.5
+     ],
+     "props": {
+      "r": 0.2,
+      "h": 0.03,
+      "c": "#b9b5ad"
+     },
+     "on": "median_lawn",
+     "why": "the concrete ring of the 2 ft park, drawn about 1.2 x real width so it reads (real 0.61 m = 0.37 u)",
+     "layer": "fg"
+    },
+    {
+     "id": "median_soil",
+     "kind": "kit",
+     "kit": "Cyl",
+     "p": [
+      0,
+      0.033,
+      9.5
+     ],
+     "props": {
+      "r": 0.17,
+      "h": 0.012,
+      "c": "#4a3322"
+     },
+     "on": "median_ring",
+     "why": "the soil in the ring",
+     "layer": "fg"
+    },
+    {
+     "id": "median_park_sign",
+     "kind": "kit",
+     "kit": "Sign",
+     "p": [
+      -0.1,
+      0.11,
+      9.62
+     ],
+     "props": {
+      "s": [
+       0.2,
+       0.07
+      ],
+      "text": "MILL ENDS PARK",
+      "glow": 0
+     },
+     "on": "wall",
+     "why": "the miniature park sign (the real one is about this small)",
+     "layer": "fg"
+    },
+    {
+     "id": "median_pole_g",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      1.0,
+      0.55,
+      6.8
+     ],
+     "props": {
+      "s": [
+       0.06,
+       1.1,
+       0.06
+      ],
+      "c": "#4a3a2a"
+     },
+     "on": "median_strip",
+     "why": "post of the record sign",
+     "layer": "mid"
+    },
+    {
+     "id": "median_guinness_sign",
+     "kind": "kit",
+     "kit": "Sign",
+     "p": [
+      1.0,
+      1.05,
+      6.86
+     ],
+     "props": {
+      "s": [
+       1.0,
+       0.36
+      ],
+      "text": "GUINNESS RECORD",
+      "glow": 0
+     },
+     "on": "wall",
+     "why": "stands for the Guinness record title (invented prop)",
+     "layer": "mid"
+    },
+    {
+     "id": "median_lamp_new",
+     "kind": "model",
+     "model": "street_lamp_01",
+     "p": [
+      0.4,
+      0,
+      5.0
+     ],
+     "why": "the lamp post the hole was meant for (a neighbouring one stands here)",
+     "layer": "mid"
+    },
+    {
+     "id": "median_tree_a",
+     "kind": "model",
+     "model": "tree_small_02",
+     "p": [
+      -4.8,
+      0,
+      3.0
+     ],
+     "layer": "bg"
+    },
+    {
+     "id": "median_tree_b",
+     "kind": "model",
+     "model": "island_tree_03",
+     "p": [
+      5.4,
+      0,
+      4.0
+     ],
+     "layer": "bg"
+    },
+    {
+     "id": "median_tree_c",
+     "kind": "model",
+     "model": "tree_small_02",
+     "p": [
+      5.2,
+      0,
+      7.0
+     ],
+     "layer": "bg"
+    },
+    {
+     "id": "median_bench_m",
+     "kind": "model",
+     "model": "painted_wooden_bench",
+     "p": [
+      -2.2,
+      0,
+      5.5
+     ],
+     "ry": 1.5707963267948966,
+     "layer": "fg"
+    },
+    {
+     "id": "median_bin_m",
+     "kind": "model",
+     "model": "metal_trash_can",
+     "p": [
+      -2.1,
+      0,
+      7.0
+     ],
+     "layer": "mid"
+    },
+    {
+     "id": "median_planter_a",
+     "kind": "model",
+     "model": "planter_box_01",
+     "p": [
+      0.8,
+      0,
+      6.6
+     ],
+     "layer": "mid"
+    },
+    {
+     "id": "median_shrub_a",
+     "kind": "model",
+     "model": "shrub_01",
+     "p": [
+      -1.7,
+      0,
+      6.2
+     ],
+     "layer": "mid"
+    },
+    {
+     "id": "median_hydrant_m",
+     "kind": "model",
+     "model": "fire_hydrant",
+     "p": [
+      2.2,
+      0,
+      11.6
+     ],
+     "layer": "fg"
+    },
+    {
+     "id": "median_crate_s",
+     "kind": "model",
+     "model": "wooden_crate_02",
+     "p": [
+      3.5,
+      0,
+      9.0
+     ],
+     "layer": "fg"
+    },
+    {
+     "id": "median_dress_0",
+     "kind": "model",
+     "model": "shrub_01",
+     "p": [
+      -2.0,
+      0,
+      11.4
+     ],
+     "ry": 0,
+     "layer": "fg"
+    },
+    {
+     "id": "median_dress_1",
+     "kind": "model",
+     "model": "shrub_01",
+     "p": [
+      2.1,
+      0,
+      12.3
+     ],
+     "ry": 0,
+     "layer": "fg"
+    },
+    {
+     "id": "median_dress_2",
+     "kind": "model",
+     "model": "planter_box_01",
+     "p": [
+      -1.5,
+      0,
+      12.6
+     ],
+     "ry": 0,
+     "layer": "fg"
+    },
+    {
+     "id": "median_dress_3",
+     "kind": "model",
+     "model": "metal_trash_can",
+     "p": [
+      2.2,
+      0,
+      10.7
+     ],
+     "ry": 0,
+     "layer": "fg"
+    },
+    {
+     "id": "median_dress_4",
+     "kind": "model",
+     "model": "trashbag",
+     "p": [
+      -2.2,
+      0,
+      12.0
+     ],
+     "ry": 0,
+     "layer": "fg"
+    },
+    {
+     "id": "median_dress_5",
+     "kind": "model",
+     "model": "utility_box_01",
+     "p": [
+      -2.0,
+      0,
+      4.5
+     ],
+     "ry": 0,
+     "layer": "mid"
+    },
+    {
+     "id": "median_dress_6",
+     "kind": "model",
+     "model": "concrete_road_barrier",
+     "p": [
+      1.6,
+      0,
+      3.5
+     ],
+     "ry": 1.57,
+     "layer": "mid"
+    },
+    {
+     "id": "median_dress_7",
+     "kind": "model",
+     "model": "fire_hydrant",
+     "p": [
+      -1.4,
+      0,
+      3.0
+     ],
+     "ry": 0,
+     "layer": "mid"
+    },
+    {
+     "id": "median_dress_8",
+     "kind": "model",
+     "model": "wooden_crate_01",
+     "p": [
+      1.3,
+      0,
+      5.2
+     ],
+     "ry": 0.4,
+     "layer": "mid"
+    },
+    {
+     "id": "median_dress_9",
+     "kind": "model",
+     "model": "fern_02",
+     "p": [
+      0.4,
+      0,
+      7.2
+     ],
+     "ry": 0,
+     "layer": "mid"
+    },
+    {
+     "id": "median_dress_10",
+     "kind": "model",
+     "model": "shrub_01",
+     "p": [
+      1.0,
+      0,
+      7.4
+     ],
+     "ry": 0,
+     "layer": "mid"
+    },
+    {
+     "id": "median_dress_11",
+     "kind": "model",
+     "model": "planter_box_01",
+     "p": [
+      0.7,
+      0,
+      5.6
+     ],
+     "ry": 0,
+     "layer": "mid"
+    },
+    {
+     "id": "median_dress_12",
+     "kind": "model",
+     "model": "metal_trash_can",
+     "p": [
+      1.9,
+      0,
+      6.0
+     ],
+     "ry": 0,
+     "layer": "mid"
+    },
+    {
+     "id": "median_dress_13",
+     "kind": "model",
+     "model": "painted_wooden_bench",
+     "p": [
+      1.9,
+      0,
+      5.0
+     ],
+     "ry": -1.57,
+     "layer": "mid"
+    },
+    {
+     "id": "median_dress_14",
+     "kind": "model",
+     "model": "island_tree_03",
+     "p": [
+      -1.9,
+      0,
+      2.5
+     ],
+     "ry": 0,
+     "layer": "mid"
+    },
+    {
+     "id": "median_dress_15",
+     "kind": "model",
+     "model": "island_tree_03",
+     "p": [
+      2.1,
+      0,
+      1.5
+     ],
+     "ry": 0,
+     "layer": "mid"
+    },
+    {
+     "id": "median_bloom_0",
+     "kind": "model",
+     "model": "flower_gazania",
+     "p": [
+      0.24,
+      0.003,
+      9.63
+     ],
+     "h": 0.3,
+     "on": "median_lawn",
+     "why": "flowers around the ring at hero size (real 0.17 m, drawn 0.3 m) so the flower bed reads",
+     "layer": "mid"
+    },
+    {
+     "id": "median_bloom_1",
+     "kind": "model",
+     "model": "flower_gazania",
+     "p": [
+      0.05,
+      0.003,
+      9.77
+     ],
+     "h": 0.3,
+     "on": "median_lawn",
+     "why": "flowers around the ring at hero size (real 0.17 m, drawn 0.3 m) so the flower bed reads",
+     "layer": "mid"
+    },
+    {
+     "id": "median_bloom_2",
+     "kind": "model",
+     "model": "flower_gazania",
+     "p": [
+      -0.18,
+      0.003,
+      9.7
+     ],
+     "h": 0.3,
+     "on": "median_lawn",
+     "why": "flowers around the ring at hero size (real 0.17 m, drawn 0.3 m) so the flower bed reads",
+     "layer": "mid"
+    },
+    {
+     "id": "median_bloom_3",
+     "kind": "model",
+     "model": "flower_gazania",
+     "p": [
+      -0.27,
+      0.003,
+      9.48
+     ],
+     "h": 0.3,
+     "on": "median_lawn",
+     "why": "flowers around the ring at hero size (real 0.17 m, drawn 0.3 m) so the flower bed reads",
+     "layer": "mid"
+    },
+    {
+     "id": "median_bloom_4",
+     "kind": "model",
+     "model": "flower_gazania",
+     "p": [
+      -0.16,
+      0.003,
+      9.28
+     ],
+     "h": 0.3,
+     "on": "median_lawn",
+     "why": "flowers around the ring at hero size (real 0.17 m, drawn 0.3 m) so the flower bed reads",
+     "layer": "mid"
+    },
+    {
+     "id": "median_bloom_5",
+     "kind": "model",
+     "model": "flower_gazania",
+     "p": [
+      0.08,
+      0.003,
+      9.24
+     ],
+     "h": 0.3,
+     "on": "median_lawn",
+     "why": "flowers around the ring at hero size (real 0.17 m, drawn 0.3 m) so the flower bed reads",
+     "layer": "mid"
+    },
+    {
+     "id": "median_bloom_6",
+     "kind": "model",
+     "model": "flower_gazania",
+     "p": [
+      0.25,
+      0.003,
+      9.4
+     ],
+     "h": 0.3,
+     "on": "median_lawn",
+     "why": "flowers around the ring at hero size (real 0.17 m, drawn 0.3 m) so the flower bed reads",
+     "layer": "mid"
+    },
+    {
+     "id": "median_sprout_0",
+     "kind": "model",
+     "model": "grass_medium_01",
+     "p": [
+      0.29,
+      0.003,
+      9.56
+     ],
+     "on": "median_lawn",
+     "why": "grass tuft at the edge of the ring",
+     "layer": "mid"
+    },
+    {
+     "id": "median_sprout_1",
+     "kind": "model",
+     "model": "grass_medium_01",
+     "p": [
+      -0.27,
+      0.003,
+      9.42
+     ],
+     "on": "median_lawn",
+     "why": "grass tuft at the edge of the ring",
+     "layer": "mid"
+    },
+    {
+     "id": "median_sprout_2",
+     "kind": "model",
+     "model": "grass_medium_01",
+     "p": [
+      0.32,
+      0.003,
+      9.85
+     ],
+     "on": "median_lawn",
+     "why": "grass tuft at the edge of the ring",
+     "layer": "mid"
+    },
+    {
+     "id": "median_sprout_3",
+     "kind": "model",
+     "model": "grass_medium_01",
+     "p": [
+      -0.3,
+      0.003,
+      9.15
+     ],
+     "on": "median_lawn",
+     "why": "grass tuft at the edge of the ring",
+     "layer": "mid"
+    },
+    {
+     "id": "median_sprout_4",
+     "kind": "model",
+     "model": "grass_medium_01",
+     "p": [
+      0.22,
+      0.003,
+      9.2
+     ],
+     "on": "median_lawn",
+     "why": "grass tuft at the edge of the ring",
+     "layer": "mid"
+    },
+    {
+     "id": "median_sprout_5",
+     "kind": "model",
+     "model": "grass_medium_01",
+     "p": [
+      -0.24,
+      0.003,
+      9.8
+     ],
+     "on": "median_lawn",
+     "why": "grass tuft at the edge of the ring",
+     "layer": "mid"
+    },
+    {
+     "id": "median_tuft_0",
+     "kind": "model",
+     "model": "grass_medium_01",
+     "p": [
+      -0.44,
+      0.002,
+      9.43
+     ],
+     "on": "median_strip",
+     "why": "a weed tuft cracking through the paving around the ring",
+     "layer": "mid"
+    },
+    {
+     "id": "median_tuft_1",
+     "kind": "model",
+     "model": "fern_02",
+     "p": [
+      -0.5,
+      0.002,
+      9.22
+     ],
+     "on": "median_strip",
+     "why": "a weed tuft cracking through the paving around the ring",
+     "layer": "mid"
+    },
+    {
+     "id": "median_tuft_2",
+     "kind": "model",
+     "model": "grass_medium_01",
+     "p": [
+      -0.45,
+      0.002,
+      8.98
+     ],
+     "on": "median_strip",
+     "why": "a weed tuft cracking through the paving around the ring",
+     "layer": "mid"
+    },
+    {
+     "id": "median_tuft_3",
+     "kind": "model",
+     "model": "shrub_01",
+     "p": [
+      -0.16,
+      0.002,
+      9.08
+     ],
+     "on": "median_strip",
+     "why": "a weed tuft cracking through the paving around the ring",
+     "layer": "mid"
+    },
+    {
+     "id": "median_tuft_4",
+     "kind": "model",
+     "model": "grass_medium_01",
+     "p": [
+      -0.01,
+      0.002,
+      8.93
+     ],
+     "on": "median_strip",
+     "why": "a weed tuft cracking through the paving around the ring",
+     "layer": "mid"
+    },
+    {
+     "id": "median_tuft_5",
+     "kind": "model",
+     "model": "fern_02",
+     "p": [
+      0.23,
+      0.002,
+      8.85
+     ],
+     "on": "median_strip",
+     "why": "a weed tuft cracking through the paving around the ring",
+     "layer": "mid"
+    },
+    {
+     "id": "median_tuft_6",
+     "kind": "model",
+     "model": "grass_medium_01",
+     "p": [
+      0.29,
+      0.002,
+      9.15
+     ],
+     "on": "median_strip",
+     "why": "a weed tuft cracking through the paving around the ring",
+     "layer": "mid"
+    },
+    {
+     "id": "median_tuft_7",
+     "kind": "model",
+     "model": "shrub_01",
+     "p": [
+      0.49,
+      0.002,
+      9.21
+     ],
+     "on": "median_strip",
+     "why": "a weed tuft cracking through the paving around the ring",
+     "layer": "mid"
+    },
+    {
+     "id": "median_pebbles",
+     "kind": "kit",
+     "kit": "Scatter",
+     "p": [
+      0,
+      0.003,
+      9.5
+     ],
+     "props": {
+      "w": 1.6,
+      "d": 1.6,
+      "n": 60,
+      "size": 0.03,
+      "cols": [
+       "#9a9088",
+       "#8a8078",
+       "#aaa098"
+      ],
+      "kind": "pebble",
+      "seed": 5
+     },
+     "why": "grit and pebbles around the ring",
+     "layer": "mid"
+    },
+    {
+     "id": "median_fg_s1",
+     "kind": "model",
+     "model": "metal_trash_can",
+     "p": [
+      0.2,
+      0,
+      11.6
+     ],
+     "layer": "fg"
+    },
+    {
+     "id": "median_fg_s10",
+     "kind": "model",
+     "model": "fire_hydrant",
+     "p": [
+      -0.8,
+      0,
+      10.8
+     ],
+     "layer": "fg"
+    },
+    {
+     "id": "median_fg_s7",
+     "kind": "model",
+     "model": "metal_trash_can",
+     "p": [
+      4.4,
+      0,
+      10.2
+     ],
+     "layer": "fg"
+    },
+    {
+     "id": "median_fg_s6",
+     "kind": "model",
+     "model": "street_lamp_02",
+     "p": [
+      3.4,
+      0,
+      13.4
+     ],
+     "layer": "fg"
+    },
+    {
+     "id": "median_fg_s11",
+     "kind": "model",
+     "model": "street_lamp_02",
+     "p": [
+      -5.0,
+      0,
+      12.0
+     ],
+     "layer": "fg"
+    },
+    {
+     "id": "median_sapling_stolen",
+     "kind": "model",
+     "model": "pine_sapling_small",
+     "p": [
+      -40,
+      0.1,
+      9.9
+     ],
+     "h": 0.4,
+     "on": "air",
+     "why": "the real tree is about 30 cm; 0.4 m so it reads as a tree in the hook (hero size)",
+     "layer": "fg"
+    },
+    {
+     "id": "median_sapling_carried",
+     "kind": "model",
+     "model": "pine_sapling_small",
+     "p": [
+      3.5,
+      0.28,
+      9.0
+     ],
+     "path": [
+      [
+       0,
+       3.5,
+       9.0
+      ],
+      [
+       15.26,
+       3.5,
+       9.0
+      ],
+      [
+       15.3,
+       3.5,
+       -60
+      ],
+      [
+       40,
+       3.5,
+       -60
+      ]
+     ],
+     "h": 0.4,
+     "on": "air",
+     "why": "the replacement sapling waits on a crate (above it), the worker presents it, then it is planted offscreen. 0.4 m hero size",
+     "layer": "fg"
+    },
+    {
+     "id": "median_sapling_new",
+     "kind": "model",
+     "model": "pine_sapling_small",
+     "p": [
+      0,
+      0.044,
+      9.5
+     ],
+     "on": "air",
+     "path": [
+      [
+       0,
+       0,
+       -60
+      ],
+      [
+       15.260000000000002,
+       0,
+       -60
+      ],
+      [
+       15.3,
+       0,
+       9.5
+      ],
+      [
+       40,
+       0,
+       9.5
+      ]
+     ],
+     "why": "the replacement tree in the ring, 0.4 m (hero size, real about 0.3 m); planted offscreen at 'sapling'",
+     "h": 0.4,
+     "layer": "mid"
+    },
+    {
+     "id": "median_sapling_returned",
+     "kind": "model",
+     "model": "pine_sapling_small",
+     "p": [
+      0.62,
+      0.0,
+      9.9
+     ],
+     "on": "air",
+     "path": [
+      [
+       0,
+       0.62,
+       -60
+      ],
+      [
+       17.26,
+       0.62,
+       -60
+      ],
+      [
+       17.3,
+       0.62,
+       9.9
+      ],
+      [
+       40,
+       0.62,
+       9.9
+      ]
+     ],
+     "why": "the stolen tree turns up beside the ring; 0.4 m hero size",
+     "h": 0.4,
+     "layer": "mid"
+    },
+    {
+     "id": "median_flowers_in_a",
+     "kind": "model",
+     "model": "flower_gazania",
+     "p": [
+      -0.07,
+      0.044,
+      9.53
+     ],
+     "on": "air",
+     "path": [
+      [
+       0,
+       -0.07,
+       -60
+      ],
+      [
+       8.760000000000002,
+       -0.07,
+       -60
+      ],
+      [
+       8.8,
+       -0.07,
+       9.53
+      ],
+      [
+       40,
+       -0.07,
+       9.53
+      ]
+     ],
+     "why": "flowers in the ring after planting; 0.4 m hero size (real 0.17 m)",
+     "h": 0.4,
+     "layer": "mid"
+    },
+    {
+     "id": "median_flowers_in_b",
+     "kind": "model",
+     "model": "flower_gazania",
+     "p": [
+      0.06,
+      0.044,
+      9.55
+     ],
+     "on": "air",
+     "path": [
+      [
+       0,
+       0.06,
+       -60
+      ],
+      [
+       8.760000000000002,
+       0.06,
+       -60
+      ],
+      [
+       8.8,
+       0.06,
+       9.55
+      ],
+      [
+       40,
+       0.06,
+       9.55
+      ]
+     ],
+     "why": "flowers in the ring after planting; 0.4 m hero size (real 0.17 m)",
+     "h": 0.4,
+     "layer": "mid"
+    },
+    {
+     "id": "median_flowers_in_c",
+     "kind": "model",
+     "model": "flower_gazania",
+     "p": [
+      0.0,
+      0.044,
+      9.42
+     ],
+     "on": "air",
+     "path": [
+      [
+       0,
+       0.0,
+       -60
+      ],
+      [
+       8.760000000000002,
+       0.0,
+       -60
+      ],
+      [
+       8.8,
+       0.0,
+       9.42
+      ],
+      [
+       40,
+       0.0,
+       9.42
+      ]
+     ],
+     "why": "flowers in the ring after planting; 0.4 m hero size (real 0.17 m)",
+     "h": 0.4,
+     "layer": "mid"
+    },
+    {
+     "id": "median_flowers_bunch",
+     "kind": "model",
+     "model": "flower_gazania",
+     "p": [
+      -40,
+      0.1,
+      9.2
+     ],
+     "h": 0.5,
+     "on": "air",
+     "why": "the flowers in Fagan's hand; 0.5 m hero size (real 0.17 m) so they read",
+     "layer": "fg"
+    },
+    {
+     "id": "median_fence_n",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      0,
+      0.027,
+      9.28
+     ],
+     "props": {
+      "s": [
+       0.46,
+       0.05,
+       0.012
+      ],
+      "c": "#e8e2d0"
+     },
+     "on": "air",
+     "path": [
+      [
+       0,
+       0,
+       -60
+      ],
+      [
+       24.96,
+       0,
+       -60
+      ],
+      [
+       25.0,
+       0,
+       9.28
+      ],
+      [
+       40,
+       0,
+       9.28
+      ]
+     ],
+     "why": "fence panel of the tiny fence (no fence model in the catalog); parked offscreen until it is built",
+     "layer": "fg"
+    },
+    {
+     "id": "median_fence_s",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      0,
+      0.027,
+      9.72
+     ],
+     "props": {
+      "s": [
+       0.46,
+       0.05,
+       0.012
+      ],
+      "c": "#e8e2d0"
+     },
+     "on": "air",
+     "path": [
+      [
+       0,
+       0,
+       -60
+      ],
+      [
+       24.96,
+       0,
+       -60
+      ],
+      [
+       25.0,
+       0,
+       9.72
+      ],
+      [
+       40,
+       0,
+       9.72
+      ]
+     ],
+     "why": "fence panel of the tiny fence (no fence model in the catalog); parked offscreen until it is built",
+     "layer": "fg"
+    },
+    {
+     "id": "median_fence_e",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      0.22,
+      0.027,
+      9.5
+     ],
+     "props": {
+      "s": [
+       0.012,
+       0.05,
+       0.46
+      ],
+      "c": "#e8e2d0"
+     },
+     "on": "air",
+     "path": [
+      [
+       0,
+       0.22,
+       -60
+      ],
+      [
+       24.96,
+       0.22,
+       -60
+      ],
+      [
+       25.0,
+       0.22,
+       9.5
+      ],
+      [
+       40,
+       0.22,
+       9.5
+      ]
+     ],
+     "why": "fence panel of the tiny fence (no fence model in the catalog); parked offscreen until it is built",
+     "layer": "fg"
+    },
+    {
+     "id": "median_fence_w",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      -0.22,
+      0.027,
+      9.5
+     ],
+     "props": {
+      "s": [
+       0.012,
+       0.05,
+       0.46
+      ],
+      "c": "#e8e2d0"
+     },
+     "on": "air",
+     "path": [
+      [
+       0,
+       -0.22,
+       -60
+      ],
+      [
+       24.96,
+       -0.22,
+       -60
+      ],
+      [
+       25.0,
+       -0.22,
+       9.5
+      ],
+      [
+       40,
+       -0.22,
+       9.5
+      ]
+     ],
+     "why": "fence panel of the tiny fence (no fence model in the catalog); parked offscreen until it is built",
+     "layer": "fg"
+    },
+    {
+     "id": "median_soldier",
+     "kind": "kit",
+     "kit": "Cyl",
+     "p": [
+      0.1,
+      0.044,
+      9.45
+     ],
+     "props": {
+      "r": 0.03,
+      "h": 0.14,
+      "c": "#4f6b3a"
+     },
+     "on": "air",
+     "path": [
+      [
+       0,
+       0.1,
+       -60
+      ],
+      [
+       26.32,
+       0.1,
+       -60
+      ],
+      [
+       26.36,
+       0.1,
+       9.45
+      ],
+      [
+       40,
+       0.1,
+       9.45
+      ]
+     ],
+     "why": "toy soldier, hero size (real about 6 cm, drawn 0.14 u = 23 cm)",
+     "layer": "fg"
+    },
+    {
+     "id": "median_soldier_head",
+     "kind": "kit",
+     "kit": "Cyl",
+     "p": [
+      0.1,
+      0.184,
+      9.45
+     ],
+     "props": {
+      "r": 0.024,
+      "h": 0.03,
+      "c": "#d9b48f"
+     },
+     "on": "air",
+     "path": [
+      [
+       0,
+       0.1,
+       -60
+      ],
+      [
+       26.32,
+       0.1,
+       -60
+      ],
+      [
+       26.36,
+       0.1,
+       9.45
+      ],
+      [
+       40,
+       0.1,
+       9.45
+      ]
+     ],
+     "why": "the toy soldier's head",
+     "layer": "fg"
+    },
+    {
+     "id": "median_bazooka",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      0.15000000000000002,
+      0.15,
+      9.489999999999998
+     ],
+     "props": {
+      "s": [
+       0.022,
+       0.022,
+       0.14
+      ],
+      "c": "#3a3a2a"
+     },
+     "on": "air",
+     "path": [
+      [
+       0,
+       0.15000000000000002,
+       -60
+      ],
+      [
+       26.32,
+       0.15000000000000002,
+       -60
+      ],
+      [
+       26.36,
+       0.15000000000000002,
+       9.489999999999998
+      ],
+      [
+       40,
+       0.15000000000000002,
+       9.489999999999998
+      ]
+     ],
+     "why": "the toy soldier's bazooka",
+     "layer": "fg"
+    }
+   ]
+  }
+ }
+}

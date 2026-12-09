@@ -1,0 +1,28 @@
+[
+ {
+  "id": "lab_day",
+  "place": "lab",
+  "time": "day",
+  "weather": "clear",
+  "why": "the Raytheon lab on the afternoon the candy bar melted, and the days after",
+  "layers": {
+   "fg": "lab_bench",
+   "action": "lab_floor",
+   "landmark": "lab_radar_set"
+  },
+  "key_dir": [
+   -4,
+   6,
+   3
+  ],
+  "warm": "#ffe9c4",
+  "cool": "#8fb0d8",
+  "life": [
+   "lab_radar_set"
+  ],
+  "hero_prop": "lab_radar_set",
+  "want": "to understand why his candy bar melted and whether the radar set cooks food",
+  "obstacle": "nothing near him was hot, and an egg is not popcorn",
+  "change": "popcorn pops, the egg bursts, and the idea becomes a patent"
+ }
+]

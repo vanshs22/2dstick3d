@@ -1,0 +1,50 @@
+[
+ {
+  "id": "garden_day",
+  "place": "garden",
+  "time": "day",
+  "weather": "clear",
+  "why": "the Palais-Royal garden at noon: the cannon, the glass and the two neighbours",
+  "layers": {
+   "fg": "garden_bench_1",
+   "action": "garden_path",
+   "landmark": "cannon"
+  },
+  "key_dir": [
+   -1.5,
+   9,
+   2
+  ],
+  "warm": "#fff1d6",
+  "cool": "#6f8fb8",
+  "life": [],
+  "hero_prop": "cannon",
+  "want": "to tell Paris the time with sunlight alone",
+  "obstacle": "the neighbour laughs and the clouds hide the sun",
+  "change": "the glass works at noon, and on grey days the cannon never shows up"
+ },
+ {
+  "id": "garden_now",
+  "place": "garden_now",
+  "time": "golden",
+  "weather": "clear",
+  "why": "the same garden today: the copy on its plinth, fired by hand",
+  "layers": {
+   "fg": "n_garden_bench_1",
+   "action": "n_garden_path",
+   "landmark": "n_cannon"
+  },
+  "key_dir": [
+   -6,
+   3,
+   2
+  ],
+  "warm": "#ffd09a",
+  "cool": "#6f8fb8",
+  "life": [],
+  "hero_prop": "n_cannon",
+  "want": "to keep the old noon custom alive",
+  "obstacle": "the original was stolen and the glass is gone",
+  "change": "a man fires the copy by hand"
+ }
+]
