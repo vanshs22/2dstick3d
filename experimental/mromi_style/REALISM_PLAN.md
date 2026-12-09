@@ -38,6 +38,12 @@ Stay in the single pmndrs `postprocessing` EffectComposer.
 4. Lint in `skill/rick-stickman-3d/tools/plan_lint.mjs`: `primitive_noun` fails a story noun or landmark that is a hand-built kit instead of a catalog model; `licence` fails any model missing from the catalog.
 5. Sourcing targets: desk and table (Poly Haven, Kenney Furniture); chair (Poly Haven); CRT monitor and video camera (Poly Haven, else Quaternius); coffee pot (Poly Haven or in-house lathe GLB); cars (Quaternius, Kenney); coin, ticket, frisbee and chip (in-house lathe or extrude with ambientCG PBR, committed as GLB); pot, pan, plate, stove, potatoes (Poly Haven kitchen sets and scans); street dressing (Poly Haven, Kenney City Kit). Every pick is verified by eye on a probe sheet first.
 
+6. **In-house props with Sculta (final decision).** Where no real asset exists (coin, ticket, frisbee, potato chip, coffee pot, plate, pie tin, and similar small story props), build the shape with Sculta (`github.com/wrong-nebula/sculta`, a pure-Rust headless modeling engine: lathe, loft, bevel, boolean, text, exports GLB).
+   - Sculta is an external tool, used only to generate models. Its licence is GPL-3.0-or-later, so it is never bundled or linked into the kit or skill. Only the output GLBs are committed, listed in the catalog with `src:"sculta"` and the Sculta script kept beside them as `assets/src/<id>.pipe`.
+   - Sculta GLBs carry only flat PBR factors, no textures. Each one therefore needs a texture step: UV unwrap (box or cylindrical projection in a small script) and an ambientCG PBR set (metal, paper, plastic, ceramic, wood) bound in three.js. The catalog entry names the texture set.
+   - Sculta does not replace the renderer. All lighting, shadows, AO, depth of field, bloom and grading stay in three.js (section 1).
+   - First check: build one prop (coin), load it in three.js beside a Poly Haven prop under the same HDRI, and confirm it does not look plainer or cleaner than the scans. Only then build the rest.
+
 ## 3. Backgrounds and sets
 
 1. Each place declares fg, mid and bg layers. Foreground objects sit within 1.5 m of the camera path in at least half the shots.
@@ -109,7 +115,7 @@ Rule: no part of a frame may be a flat colour or a hand-built primitive. Sky, gr
 | M0 | Asset fetcher and catalog, loaders throw, `GL` env var, `LOOK_TIER` | fetch on a clean checkout then `gate.sh 18_coffee` passes; deleting an HDRI fails the render loudly | 2 d |
 | M1 pilot | One shot from 18_coffee with GLBs, interior HDRI, window light, N8AO, soft shadows, AgX and LUT, focus pull, handheld, `reach2` on the pot | 1080 still beside a reference frame; 3 s clip inside reference ranges in `look_check.py` and `measure.py`; user eye sign-off | 5 d |
 | M2 | Renderer stack for all scene kinds, delete FX fakes, motion blur | 4 stills per scene kind in range; swangle and GPU luma differ under 3 percent | 3 d |
-| M3 | Catalog for every noun in stories 15 to 18, new lint rules, prefab kits, DRESS gate | lint fails today's plans, then passes after the swap | 5 d |
+| M3 | Catalog for every noun in stories 15 to 18 (Poly Haven, Kenney, Quaternius, plus Sculta-built props with the texture step), terrain, scatter and blending rules from section 3b, new lint rules, prefab kits, DRESS gate, park pilot frame | lint fails today's plans, then passes after the swap | 5 d |
 | M4 | Camera system and gates | angle-only tweak still fails VARIETY; OTS fixture passes; 15_chip re-plan passes with no waivers | 4 d |
 | M5 | Characters | viseme strip matches the waveform; both-hand CONTACT fixture; anticipation visible on `point` | 6 d |
 | M6 | Story lint, `ship.sh`, viewer file | re-cut 18_coffee passes `ship.sh` with 3 real viewers logged | 3 d |
