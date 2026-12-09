@@ -1,5 +1,7 @@
 # Performance: the pose library
 
+> `K` = `experimental/mromi_style/kit`, `SK` = `skill/rick-stickman-3d`; `K/tools` and `SK/tools` are different folders.
+
 Acts are set per person in `stage.ts` (`act`, with `lf` = frames since the act started) and planned in acting.json `pose`.
 Kit code: `src/engine/chars/rig.tsx`.
 
@@ -29,7 +31,7 @@ seat the thighs slope down a little and the feet still reach the floor; that is 
 
 ## Checks
 
-- `npx tsx tools/foot_slide.ts` (kit): a planted foot moves less than 2 cm real per frame, in side and front view, for every
+- `npx tsx tools/foot_slide.ts` (run in the kit folder `K`): a planted foot moves less than 2 cm real per frame, in side and front view, for every
   act (run and carry step by design and are reported, not gated). It also measures jitter: the mean jerk (third
   difference) of the hips and feet, after mixamo-llm-mocap's `eval_fidelity.py`. A new act fails above 2x the worst older act
   (walk), times the cube of its step rate against walk (run: 1.7). Prints `FOOT SLIDE: PASS`.

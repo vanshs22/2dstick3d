@@ -1,5 +1,7 @@
 # Directing every second (kit videos)
 
+`SK` = `skill/rick-stickman-3d`, `K` = `experimental/mromi_style/kit`. `K/tools/` (gate.sh, review.sh, direction.sh, cams.sh) and `SK/tools/` (plan_lint.mjs, plan_build.mjs) are different folders. Quickstart: `SKILL.md`.
+
 Every second of the film is decided before a render: what the camera does, for how long and why, and what every person on screen
 does with their face, eyes, body and hands, and what they do next. Nothing is left to defaults. This page says how the plan decides
 it, how the tools read it back, and which gate or lint rule fails when something is left undecided.
@@ -9,7 +11,7 @@ it, how the tools read it back, and which gate or lint rule fails when something
 - `shots.json` decides the camera: one `intent` per shot (the story reason), an optional `move`, the size `from` and `to`, and the two
   words `start` and `land` the move runs between. `why` says what the shot is for.
 - `acting.json` decides the people: `faces`, `gaze`, `pose`, `blocking` and `contacts`, each keyed to a word or a time.
-- `tools/direction.sh <video>` (run by `tools/review.sh`) writes `src/videos/<v>/review/DIRECTION.md`. It is read back from the real
+- `K/tools/direction.sh <video>` (run by `K/tools/review.sh`) writes `src/videos/<v>/review/DIRECTION.md`. It is read back from the real
   camera and stage, frame by frame, not from the plan. Per shot it prints:
   - the words said and the place;
   - the camera's segments, measured from its own motion: PUSH IN, PULL OUT, ZOOM IN or OUT, CRANE UP or DOWN, TRACK/ARC, HOLD, each
@@ -98,14 +100,16 @@ The voice names a thing, the picture shows that thing, big enough to read, as th
 - Screen-space AO radius is in world units. A fixed radius blacks out the lower half of a small prop filmed from close (a 3 cm bag
   at 0.5 u). The radius follows the subject distance (`0.2 x focus`, capped).
 
-## 7. What four new stories taught (chip, ticket, frisbee, coffee pot)
+## 7. What the stories taught (chip, ticket, frisbee, coffee pot, then four round-1 test stories)
+
+The first four fail the current gates and the round-1 tests (19_dishwasher to 22_noon_cannon) met them with waivers; this is what they found, not a recipe that passes.
 
 - Walkers: the pace limit is 0.8 to 2.2 of the gait. A walk of 2 kit units needs 4 s, a run of 2 units needs 1.9 s. Place people near where they must go and start the key early. A person who leaves the shot while the camera frames them makes the camera push and pull (MOTIVATED): start the run on the cut.
 - A subject that moves fast (a runner, a car) used to fail LANDING because the camera follows it. The gate now measures the camera relative to its subject.
-- Interiors: a wide shot needs a deep room (d 36 to 40, w 16 to 18) and a tall ceiling (h 5 to 6) or CAMROOM and SETBLOCK fail. Put the lights up at the ceiling.
+- Interiors: a wide shot needs a floor deep and wide enough for its camera (CAMROOM) and nothing between the camera and a face, the ceiling box included (SETBLOCK). Room sizes are in `PLACE_RECIPES.md` (the recipe's `room`); widen with `--room` only when a gate names the shot, and print the cameras with `bash K/tools/cams.sh <video>`. Put the lights up at the ceiling.
 - Everything in the way: a street lamp or sign next to the action hides faces (SETBLOCK). Move scenery out of the actors' lines, not the actors.
-- Closing shot: a calm last hold covers the tail of the voice. A shot that is held longer than 3 s fails LENGTH, so split it.
+- Closing shot: a calm last hold covers the tail of the voice. A shot outside 1.2 to 3.0 s fails LENGTH (a 1.2 s shot can fail as 1.1999 s: use 1.25), so split a long hold and merge a very short one.
 - VARIETY and the composition gates measure the picture (subject size, frame centre, camera azimuth), not the plan fields. Changing `angle` or `amount` alone does not pass: two shots under 15 degrees apart, in the same size grade, with the subject centre moved under 0.08, are the same shot. Change the staging (where people stand, which side the camera is on) or the coverage (a wide, an OTS or two-shot, a single, an insert per scene). tools/gate.sh prints GAMING when a rerun after a gate fail changed only `angle` or `amount`.
-- THIRDS (eyes on a third), HEADROOM (5 to 12 %) and LEADROOM (1.5x in front) are hard in single CU, MCU and MS shots; a deliberately centred shot sets `symmetry: true` in shots.json. MOTIVATED: a camera move starts or stops within 3 frames of an act or gaze change, a person entering or a word onset (it replaces ONEMOVE).
-- Word refs: `word#n` counts every occurrence, in any case. When the ref hits an earlier use, give the time in seconds. A land word must be 0.45 s after the start and 0.1 s before the next cut.
+- THIRDS (eyes on a third), HEADROOM (5 to 12 %) and LEADROOM (1.5x in front) are hard, and only look at a shot whose `sub` is exactly one person (`check_framing.ts` `single`; a second part such as a prop or `pos:` makes it not single and exempts it). A deliberately centred single sets `symmetry: true` in shots.json, which exempts THIRDS only: LEADROOM and HEADROOM still apply. There is no offset field: stage the person off the centre or choose the side with `side`. MOTIVATED: a camera move starts or stops within 3 frames of an act or gaze change, a person entering or a word onset (it replaces ONEMOVE).
+- Word refs: `word#n` counts every occurrence, in any case; `audio/words.txt` lists the ref of every word. A bare word is its first use (lint `cut_order` and `start_cut` say when a ref hit an earlier one); give the time in seconds if no ref fits. A land word must be 0.45 s after the start and 0.1 s before the next cut.
 - Props the line names must read at a glance: scale small things up (coin 0.2 m, pie tin 0.6 m) and say why in `why`.

@@ -1,5 +1,7 @@
 # System audit: why the Tudor video falls short (evidence, root causes, fixes)
 
+> OLD ENGINE (`stickworld/`), not for kit videos. A kit video follows the KIT-VIDEO QUICKSTART in `SKILL.md`; this page is kept for measurements and ideas (`LEGACY_STICKWORLD.md`).
+
 Benchmark: `REFERENCE_FILM_ANALYSIS.md`. Evidence: our Tudor animatic and its code, measured with the same tools as the references.
 
 ## Measurements (Tudor vs the 13 distinct references)

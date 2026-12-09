@@ -6,7 +6,7 @@ gates check that the picture is correct and the panel checks that it is worth wa
 
 ## Run it (after `review.sh`, before `render.sh`)
 
-1. `python3 tools/panel_prep.py <kitDir> <videoId>` writes `review/PANEL_TIMELINE.md` (second, words, shot, subject, card) and prints the
+1. `K/tools/review.sh` already runs `python3 K/tools/panel_prep.py . <videoId>`; by hand: `python3 skill/rick-stickman-3d/tools/panel_prep.py experimental/mromi_style/kit <videoId>` (`SK/tools` and `K/tools` hold the same script). It writes `review/PANEL_TIMELINE.md` (second, words, shot, subject, card) and prints the
    hook warnings that need no panel: voice starts after 0.6 s, no tension word in the first sentence, a calm first shot.
 2. Cast ten viewers, each one line (age, why they are on the feed, what they like): 3 ideal viewers for the topic, 3 nearby, 2 casual
    scrollers, 1 skeptic, 1 fan of the topic. Never ten ideal viewers.
@@ -31,7 +31,7 @@ gates check that the picture is correct and the panel checks that it is worth wa
 
 ## The viewer record: `src/videos/<v>/review/viewers.json`
 
-`tools/ship.sh` reads this file and needs at least 3 entries. One JSON array, one object per viewer:
+`K/tools/ship.sh` reads this file and needs at least 3 entries. One JSON array, one object per viewer:
 
 ```json
 [{"viewer": "Mia, 24, scrolls for food facts", "kind": "human",
@@ -52,4 +52,4 @@ gates check that the picture is correct and the panel checks that it is worth wa
 
 `skill/rick-stickman-3d/tools/story_lint.mjs <planDir> [--words words.json]` checks REALISM_PLAN section 6 (rules `hook`, `turn`, `joke`,
 `slideshow`, `change`; the header of the file lists each). It needs `story.json` `hook {picture, line}`, `turn {beat}`,
-`joke {setup, payoff}` (shot names) and `scenes.json` `want`, `obstacle`, `change`. Test: `tools/story_lint_test.sh`.
+`joke {setup, payoff}` (shot names) and `scenes.json` `want`, `obstacle`, `change`. Test: `bash skill/rick-stickman-3d/tools/story_lint_test.sh`. `plan_lint.mjs` runs it. (`kit_story_lint.mjs` is the old `[beat]` format: do not use it.)

@@ -1,5 +1,7 @@
 // Self-check for the physical lens, handheld and shot types (REALISM_PLAN 4.1-4.3). Run: tools/lenstest.sh. No story needed.
 import {handheld, hhEase, seedOf, HH_ROT_DEG} from '../handheld';
+import * as THREE from 'three';
+import {assertFiniteCam, blockedBy, coverage, pickClear, NEAR, type Box} from '../guard';
 import {direct, fovOf, focalOf, cInfPx, LENS_FOV, type Shot, type SetupX} from '../direct';
 let bad = 0; const ok = (c: boolean, m: string) => { if (!c) { bad++; console.log('FAIL', m); } else console.log('ok  ', m); };
 const throws = (f: () => unknown, re: RegExp, m: string) => { try { f(); ok(false, m + ' (did not throw)'); } catch (e) { ok(re.test(String(e)), m); } };
@@ -36,4 +38,31 @@ throws(() => key({type: 'ots'}), /ots needs fg/, 'direct: ots without fg');
 throws(() => key({type: 'insert'}), /insert needs a prop/, 'direct: insert on a person');
 { const k = key({type: 'ots', fg: 'man', side: -1}, 1); ok(k.lx!.ots!.fg === 'man' && k.lx!.ots!.side === -1 && Math.abs(k.fov - fovOf(85)) < 1e-9 && k.el === 6, 'direct: ots = 85 mm, el 6, fg and side on the key'); }
 { const k = key({type: 'insert', sub: 'prop:lamp', from: 'CU'}, 1); ok(Math.abs(k.fov - fovOf(100)) < 1e-9 && k.lx!.fstop === 2.8, 'direct: insert = 100 mm f/2.8'); }
+// ---- guards (camera/guard.ts): a non-finite camera throws with its shot (it rendered BLACK); an insert camera is clear of the neighbouring props
+{ const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z), cam = (o: object = {}) => ({p: V(1, 1, 5), l: V(1, 1, -5), fov: 40, fd: 3, cInf: 2, roll: 0, yaw: 0, pitch: 0, shot: 's16', key: 's161', ...o});
+  let n = 0; try { assertFiniteCam(cam(), 1.5); n++; } catch { /* must not throw */ }
+  ok(n === 1, 'guard: a finite camera passes');
+  throws(() => assertFiniteCam(cam({p: V(NaN, 1, 5)}), 27.4), /shot s16 key s161 at 27.40 s has a non-finite p/, 'guard: NaN position throws with the shot name');
+  throws(() => assertFiniteCam(cam({fov: Infinity}), 1), /non-finite fov/, 'guard: infinite fov throws');
+  throws(() => assertFiniteCam(cam({l: V(1, 1, 5)}), 1), /zero view direction/, 'guard: camera on its look-at throws');
+  // insert: subject (a bowl) on a bench, a second bowl beside the camera and a flower in front of the lens (the 21_microwave s6 / s2 layout)
+  const sub: Box = {id: 'bowl', c: [0, 0.7, 0], h: [0.13, 0.16, 0.13]}, at = V(...sub.c), nb: Box[] = [{id: 'bowl2', c: [0.2, 0.66, 0.3], h: [0.12, 0.06, 0.12]}, {id: 'flower', c: [-0.1, 0.7, 0.25], h: [0.06, 0.06, 0.06]}, {id: 'pan', c: [0.05, 0.62, 0.3], h: [0.1, 0.03, 0.1]}];
+  const fov0 = 69, el0 = 0, az0 = 0;   // the engine's solveFit, reduced to a search: turn / raise the view, narrow the fov by m, back off until the whole subject box is in the frame
+  const cams = (f: {dAz: number; dEl: number; m: number}) => { const fov = 2 * Math.atan(Math.tan(fov0 * Math.PI / 360) / f.m) * 180 / Math.PI, az = (az0 + f.dAz) * Math.PI / 180, el = (el0 + f.dEl) * Math.PI / 180;
+    for (let d = 0.25; d < 9; d += 0.01) { const p = at.clone().add(V(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).multiplyScalar(d)), pc = new THREE.PerspectiveCamera(fov, 9 / 16, NEAR, 450);
+      pc.position.copy(p); pc.lookAt(at); pc.updateMatrixWorld(true); pc.updateProjectionMatrix();
+      if ([-1, 1].every((x) => [-1, 1].every((y) => [-1, 1].every((z) => { const q = V(sub.c[0] + x * sub.h[0], sub.c[1] + y * sub.h[1], sub.c[2] + z * sub.h[2]).project(pc); return Math.abs(q.x) < 0.95 && Math.abs(q.y) < 0.95 && q.z < 1; })))) return {p, pc, fov}; }
+    throw new Error('fixture: no fit'); };
+  const f0 = {dAz: 0, dEl: 0, m: 1}, c0 = cams(f0);
+  ok(blockedBy(c0, at, nb) !== null, `insert: the framing as solved (${c0.p.distanceTo(at).toFixed(2)} u from the subject, 0.08 u from the other bowl) is blocked`);
+  ok(Math.max(...nb.map((o) => coverage(c0.p, at, o, c0.fov))) > 0.25, 'insert: the blocked framing really has a prop over a quarter of the frame');
+  const fix = pickClear(at, nb, (f) => [cams(f)]);
+  ok(fix !== null, 'insert: a clear camera exists');
+  if (fix) { const {p, pc} = cams(fix);
+    const cov = Math.max(...nb.map((o) => coverage(p, at, o, cams(fix).fov)));
+    ok(blockedBy({p, fov: cams(fix).fov}, at, nb) === null && cov <= 0.25, `insert: no other prop covers more than a quarter of the frame (worst ${(100 * cov).toFixed(0)} %; the solved framing had ${(100 * Math.max(...nb.map((o) => coverage(c0.p, at, o, c0.fov)))).toFixed(0)} %)`);
+    ok(p.distanceTo(at) >= 8 * NEAR, `insert: ${p.distanceTo(at).toFixed(2)} u from the subject (>= 8 x near)`);
+    const n = at.clone().project(pc); ok(Math.hypot(n.x, n.y) < 0.02, 'insert: subject centred');
+    ok([-1, 1].every((x) => [-1, 1].every((y) => [-1, 1].every((z) => { const q = V(sub.c[0] + x * sub.h[0], sub.c[1] + y * sub.h[1], sub.c[2] + z * sub.h[2]).project(pc); return Math.abs(q.x) < 1 && Math.abs(q.y) < 1 && q.z < 1; }))), 'insert: the whole subject box is inside the frame and in front of the camera'); }
+}
 console.log(bad ? `FAIL (${bad})` : 'PASS'); (globalThis as any).process.exit(bad ? 1 : 0);

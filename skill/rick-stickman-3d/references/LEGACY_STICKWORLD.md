@@ -1,0 +1,152 @@
+# Legacy: the `stickworld/` engine (engine B). NOT for kit videos
+
+Everything on this page describes the older `stickworld/` engine (three.js + Canvas2D cards + Playwright, `films/*.json`, `stickworld/web/*.js`,
+`render.mjs`, `film.py`). None of those files are in this skill folder and none of these commands work in the kit
+(`experimental/mromi_style/kit`). A kit video follows the KIT-VIDEO QUICKSTART at the top of `SKILL.md` and nothing on this page.
+Numbers here (55-66 s, 210-250 words, 3.7 words/s, 15-field shots.json, `shotlint.js`) are the old engine's, and contradict the kit's gates
+(30 s, about 86 words, shots 1.2-3.0 s). Kept for reference only.
+
+Original description of the old skill: a 55-66 s vertical story short in the Rick's Clips style, 2D stickman cards (wide-ellipse head, noodle
+limbs, painted clothes) in a lit 3D world, a never-still camera that lands on every spoken noun, dissolves, depth of field, word captions,
+narration + music/SFX, built on `stickworld/`.
+
+## Legacy reading list (old engine only)
+- `references/KIT_DIRECTING_AND_BODY.md` is engine A (the kit): its sections 2 and following still apply to kit videos; its section 1 is the pre-plan-files pipeline.
+- `references/PLACES.md`, `BACKGROUND.md`, `CHARACTER_QA.md`, `SCENE_LOGIC.md`, `STYLE_BIBLE.md`, `MOTION.md`, `SHOT_GRAMMAR.md`, `CAMERA_DIRECTOR.md`,
+  `REF_STYLE_PACKS.md`, `STORY_FORMULA.md`, `REFERENCE_FILM_ANALYSIS.md`, `SYSTEM_AUDIT.md`, `FILM_PRODUCTION_SYSTEM.md`, `REAL_WORLD.md`: written for the old engine (Forma, `films/`, `web/*.js`).
+  The kit-relevant ideas in them are repeated in the references named in the quickstart.
+
+## Rules (old engine)
+- Original stories, characters and sets. Use the reference videos only for measurement and side-by-side checks.
+- The voice is never edited. The picture is timed to it, and every visual lands 0-3 frames before its word.
+- Captions are on by default (the refs have them).
+- **No frame is rendered while a character-logic gate fails** (Stage 5).
+- Show the user side-by-side stills before any video render.
+
+## PRODUCTION SYSTEM v3 (old engine)
+The system is a small animation studio, not an image generator. Order: script -> story structure (a physical event that PROVES each beat) ->
+visual direction -> **shots.json** (15 fields per shot; `node stickworld/web/shotlint.js films/<f>/shots.json` must print `shot lint OK`) ->
+assets -> sets (one DISTINCT set per location) -> character animation -> cinematography -> animatic (`FAST=1`) -> final render -> edit -> sound -> QC.
+- Benchmark: `references/REFERENCE_FILM_ANALYSIS.md` (13 distinct reference videos). Diagnosis of our past failures: `references/SYSTEM_AUDIT.md`.
+  Full method, rig table, standards: `references/FILM_PRODUCTION_SYSTEM.md`.
+- Camera: **never zoom**. Use `web/cinema.js` rigs (dolly, track, orbit, crane, over, pov, static) at a fixed lens; `CAMERA ISSUE` = lens change > 5 %,
+  no foreground parallax, dolly < 0.6 m. Measured proof: lens zoom indep. motion 0.015, dolly with foreground 0.20, orbit 0.61, track of a walker 0.43
+  (references 0.17-0.45). Measure any clip with `tools/ref_study.py`.
+- Characters walk (`web/walker.js`: path, planted feet 0.5 mm/frame, turns to a target), react in staggered groups (`react`), perform with `perform()`.
+- Worlds move (`web/activity.js`): water scroll, rocking ships, rising smoke, falling snow/rain, flags, gulls, motes, custom time functions.
+- Scenes per set live in `scenes/tudor2_*.js`; copy the pattern (build set + cast + `directed(ctx, {S01: rig...})`, `frame()` = `runDirected` + life + reactions).
+- Captions are burned in by `tools/film.py` (on by default); sound events come from `film.json` (`crack scrape gasp laugh murmur wind tick coin drip boom glitter splash whoosh hit waves`) with music gaps before reveals.
+
+## Stage 1 - Idea → Stage 2 - Script → Stage 3 - Voice timing
+Same as before:
+- **Ideas:** 10 ideas, each with title, hook, twist, 3 visual moments, and whether it is true, legend or fiction.
+- **Script:** 210-250 words at 3.7 words/s, following `STORY_FORMULA.md`.
+- **Voice timing:** `python3 tools/transcribe.py voice.wav work/voice` writes word timings (faster-whisper).
+
+## Stage 4 - Director's pass: the film file (`stickworld/films/<film>.json`)
+Write the whole film as data before any code. Use the schema at the top of `stickworld/web/blocking.js`.
+1. **cast**: each character's identity, kept constant for the whole film: `outfit` (garment, colour, pattern, details),
+   `hair` (`["cap", ...]`, `["bun", ...]`, …), `height`, `mustache`/`glasses`/`beard`.
+2. **places**: one per location: `set` (a module in `stickworld/sets/`), `time`, `weather`, `seats`.
+3. **shots**: one per camera setup, derived from `SHOT_GRAMMAR.md`. Each shot holds:
+   - `words` and `cut`;
+   - `props`: each with its `holder` and `hand`, or `at`;
+   - `chars`: for EVERY character in the shot:
+
+| field | must say | example |
+|---|---|---|
+| `at` | where on the ground (m) | `[0.8, 2.3]` |
+| `stance` | what the body rests on | `stand`, `sit:bench`, `kneel`, `walk`, `lie` |
+| `action` | the verb (ACTIONS key), or a new verb + `task` | `talk`, `plant`, `tieShoe` + task |
+| `hands.L` / `hands.R` | the character's OWN left/right hand role | `free`, `gesture`, `wave`, `point`, `hold:<item>`, `write:<item>`, `work`, `touch:<x>` |
+| `objects` | task objects and where they rest, when not simply carried | `[{item:'notepad', at:'table'}]` |
+| `gaze` | who or what the head looks at | `wife`, `work`, `cam`, `book` |
+| `emotion` | the face (EMOTIONS key) | `nervous`, `angry`, `focused` |
+| `says` | speaking in this shot | `true` |
+| `task` (new verbs only) | `body`, `tool`, `contact`, `effect` | `{body:'kneel, hands at the shoe', tool:'laces', contact:'knee on ground', effect:'loop forms'}` |
+
+Think through every verb with the four questions in `SCENE_LOGIC.md` §1 (body, tool, contact, effect), including verbs
+not in any table. Compose new poses from `pose.hands` targets, `pose.lean`, `pose.feet` and hand roles. The reach
+solver bends the body to reach anything below the shoulders.
+
+## Stage 5 - Character-logic gates (hard; all must pass)
+1. `node stickworld/web/blocking.js stickworld/films/<film>.json` must print `blocking OK`. It checks:
+   - roles, props and hands;
+   - tools for verbs, and seats;
+   - gaze targets and speakers facing listeners;
+   - unknown verbs without a task;
+   - continuity with the previous shot and look-ahead to the next.
+2. Render each shot and read the console. The drawer's geometric validator prints `CARD ISSUES` for:
+   - a hand missing its grip;
+   - a floating object;
+   - a zig-zag arm (elbow under 35°);
+   - a hand inside the head;
+   - off balance;
+   - feet off the ground;
+   - a target out of reach.
+
+   Zero issues are allowed.
+3. The renderer prints `SHOT ISSUE` for two characters inside each other, a character inside an object, a face cut by the frame edge, or a caption over a face. Zero issues are allowed.
+4. Look at the frame, check the visual checklist in `SCENE_LOGIC.md` §8 and the LOOK list in `CHARACTER_QA.md` §H, and fix what they find.
+5. Hands in poses use named LANDMARKS (`side, hang, hip, belly, chest, cross, shaft, front, reach, point, present, shoulderUp, lap, overhead, wave, chin, mouth, forehead, ear, cheek`), never pixel guesses, unless the target is on the ground.
+
+## Stage 6 - Sets, world and shots
+- A place is built ONCE in `stickworld/sets/<place>.js` from `scenes/props3d.js` (real 3D buildings, cars, signs,
+  trees, benches, lamps, fences, brooms, barrels, crates…) and `scenes/lib.js` (painted textures, lanterns, snow,
+  grass). Every shot in that place uses the same set, so continuity is automatic.
+- Dress the set for the whole film: props needed in later shots (a sign, a hole, a counter) exist in the set and
+  change state per shot.
+- A shot module (`stickworld/scenes/<shot>.js`) does the following: build the set, `placeCast(resolve(film, i))`, set
+  the camera, then `stage(card, sx, headW)` to hit a target framing. Last come DOF, ink, bloom, grade and captions.
+
+- **Shot brief before any camera** (write it as a comment in the shot module): who is in the shot, what they DO, and
+  which objects prove it (`mustSee`). "Mom cooks" means the pot, the hob and the spoon in the pot are in frame and
+  readable. Then call `autoCamera(cards, { shot, prefer, mustSee, bounds })`. It must print score < 10 and no
+  `MUST-SEE … only N % visible`. Subjects more than ~1.5 m apart get TWO shots (one per subject + its kit), not one wide.
+- A working character is staged BESIDE the thing they work on, body turned to it, cheated to the camera (a cook at
+  the hob's end, not with her back to us in front of it). `allowBack` only when the story wants a back view.
+- Realism checklists for kitchens, beaches and any new place: `references/PLACES.md` §1b and §7.
+- Prop readability gate: close-up sheet of the place's dressing (`scenes/props_kitchen.js` pattern). Every object must
+  be nameable from its silhouette and be in its in-use state (`PLACES.md` §8) before any story frame is rendered.
+
+## Stage 7 - Frames first, compared side by side
+- Render: `cd stickworld && node render.mjs <shot> <frames>` (EXP=exposure).
+- Compare: `python3 compare.py ref.png ours.png out.jpg` prints luma, contrast, saturation, warmth, DOF index, edge
+  density and the hue/sat histogram correlation. Fix the largest gap first.
+- Send every comparison sheet to the user. Video rendering starts only after frames pass by the numbers AND by the
+  user's eye.
+
+## Stage 8 - Motion, video and sound (after stills pass) - see `references/MOTION.md`
+- **One take per place**: a scene module `scenes/<film>_<place>.js` whose camera keys come from clean `autoCamera()`
+  poses and land on narration words (`beat(words, 'soup')`). Push-in by default; travel between subjects inside a place
+  (pull-back + arc, push-in); never still (holds creep); `ctx.life()` on every visible character; actions switch on words.
+- **Stills of every key AND every mid-move** before the full render. Mid-move frames catch floor-staring cameras and
+  travel through people.
+- Render each take as a frame range (`node render.mjs <scene> 0-198 out/<film>`); neighbouring takes overlap 4-7 frames
+  = the dissolve. ~5-15 s/frame on CPU: run takes in parallel in the background.
+- `python3 stickworld/tools/film.py stickworld/films/<film>`: dissolves, synth music (stops before the twist) + SFX
+  (whoosh on moves, hit on the payoff word, ambience), music -12 dB under the voice, -14 LUFS, QA report.
+- Analyse the MP4 with `tools/analyze_ref.py` like a reference and fix the biggest gap. Worked example: `films/soup/`
+  (10 s: kitchen take with 3 subjects -> dissolve -> beach reveal).
+- No voice? Piper TTS offline (`references/MOTION.md` §2). Find stories with the method in `STORY_FORMULA.md` (true,
+  two sources per claim).
+
+## Engine map (`stickworld/`)
+| file | what |
+|---|---|
+| `web/char.js` | character system: skeleton + IK, reach solver, ACTIONS, EMOTIONS, outfits, HAIR, PROPS (hand-held), ITEMS (object-first, grips/tips/points), geometric validator, seeded face asymmetry |
+| `web/blocking.js` | director's sheet resolver + blocking/continuity validator (CLI) |
+| `web/main.js` | renderer: cards (contact shadow, lantern lights, FX), `placeCast`, `stage`, ink pass, DOF, bloom, grade, captions |
+| `scenes/props3d.js`, `scenes/lib.js`, `sets/` | world builders and shared places |
+| `scenes/logic.js`, `scenes/cast.js` | test sheets: object tasks and every action (run after any char.js change) |
+| `render.mjs`, `compare.py` | frame render (Playwright, swiftshader OK) and side-by-side metrics |
+
+## After changing `web/char.js`
+Run both test sheets: `VW=1250 VH=620 node render.mjs logic 0` and `VW=1600 VH=1280 node render.mjs cast 0`. Every
+case must print OK except the deliberate `BROKEN` case, which must print its issue. Look at both sheets.
+
+## Optional Forma assets (procedural props)
+Parameterised crates, barrels, piers, buildings, doors, furniture, lamps, ropes via `stickworld/forma/` (README there). Optional: with no Forma install everything falls back to the existing props. In a place spec add `forma: 'crate', fp: {...}` next to the normal `prop`. Prefer the scanned ship over the Forma ship. Results and limits: `stickworld/proof/FORMA_HARBOUR.md`.
+
+## Real-world rendering (v4) - read `references/REAL_WORLD.md`
+Photo PBR textures + HDRI sky/sun + scanned CC0 models on Forma geometry (`tools/fetch_real.py`, `web/realEnv.js`); fixed grade with contrast; measure the look against the refs with `tools/compare_ref.py` (contrast >= 0.16, highlights >= 0.015, motion >= 0.09) before showing anything. 30 s stories: `scenes/storyI_lunch.js` (time-function actors + 10 moving-camera shots). Known gaps are listed there: one location, no foreground dressing, flat cards.

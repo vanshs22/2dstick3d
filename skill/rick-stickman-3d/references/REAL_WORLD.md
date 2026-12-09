@@ -1,5 +1,7 @@
 # Real-world rendering (v4): photo materials, HDRI light, scanned objects, ref-matched grade
 
+> OLD ENGINE (`stickworld/`), not for kit videos. A kit video follows the KIT-VIDEO QUICKSTART in `SKILL.md`; this page is kept for measurements and ideas (`LEGACY_STICKWORLD.md`).
+
 Why: Forma boxes with procedural noise read as toys. Every ref frame (seen at full res: Ref-1, Ref-3) has real material detail, strong contrast, saturated colour, hot highlights/bloom, foreground objects overlapping the subject, and a camera that is always moving.
 
 ## Pipeline (all in `stickworld/`)

@@ -20,6 +20,10 @@ import {TAKES, PROPS, KICKS, WHIPS, FLASHES} from '@story/takes';
 import type {Size, Setup, Move, Take} from './takes_api';
 import {focalOf, cInfPx, RS, type SetupX, type LensX} from './direct';
 import {handheld, hhEase, seedOf} from './handheld';
+import {assertFiniteCam, pickClear, blockedBy, type Box, type Fix} from './guard';
+import * as ST from '@story/stage';
+import {PH_FOOT} from '../set/ph_foot';
+import type {WorldPlan} from '../set/world';
 export type {Size, Setup, Move, Take};
 export {TAKES, PROPS, KICKS, WHIPS, FLASHES, oldF, realOf, span, shotEndReal, T};
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
@@ -87,6 +91,10 @@ const cartBox = (c: {p: V3; ry?: number; sc?: number}) => { const r = c.ry ?? 0,
   for (const x of [-0.33 * k, 0.33 * k]) for (const z of [-0.24 * k, 0.24 * k]) for (const y of [0, 1.05 * k]) o.push(V(c.p[0] + x * Math.cos(r) + z * Math.sin(r), y, c.p[2] - x * Math.sin(r) + z * Math.cos(r)));
   return o; };
 export function findPerson(st: ReturnType<typeof stage>, who: string) { return st.people.findIndex((p) => p.who === who); }
+/** true half extents of a prop that is a model (id -> its mesh footprint from PH_FOOT): the plan's box assumes a width of 1.6 x the height. null = not a model. */
+const FOOT = new Map<string, number | null>();
+const footHalf = (id: string, h: number): V3 | null => { let fr = FOOT.get(id); if (fr === undefined) { fr = null; const W = (ST as any).WORLD as WorldPlan | undefined;
+  for (const pl of Object.values(W?.places ?? {})) { const o = pl.objects.find((q) => q.id === id); if (o) fr = o.kind === 'model' ? PH_FOOT[o.model!] ?? null : null; } FOOT.set(id, fr); } return fr ? [fr * h / 2, h / 2, fr * h / 2] : null; };
 /** key points of the subject list at one instant (old frame f) seen from roughly `cam` */
 function sampleAt(sub: string[], size: Size, f: number, cam: THREE.Vector3): Sample {
   const st = stage(f), vel = velocities(f, st), pts: THREE.Vector3[] = []; let anchor = V(0, 0, 0), na = 0, head: CharPts | undefined, nChar = 0;
@@ -114,7 +122,7 @@ function sampleAt(sub: string[], size: Size, f: number, cam: THREE.Vector3): Sam
       for (const y of [0, 1.45]) for (const d of [-0.14, 0.14]) pts.push(V(c.p[0] + d, y, c.p[2]), V(c.p[0], y, c.p[2] + d));
       anchor.add(V(c.p[0], 1.0, c.p[2])); na++;
     } else if (k === 'cart') { const c = st.carts[+arg]; if (!c) continue; const b = cartBox(c); pts.push(...b); anchor.add(V(c.p[0], 0.55 * (c.sc ?? 1) * CART_K, c.p[2])); na++; }
-    else { const [p, h] = propBox(k, arg);
+    else { const [p, h0] = propBox(k, arg), h = k === 'prop' && (size === 'ECU' || size === 'CU') ? footHalf(arg, h0[1]) ?? h0 : h0;   // an insert is framed on the real footprint
       for (const d of [[h[0], 0, 0], [-h[0], 0, 0], [0, h[1], 0], [0, -h[1], 0], [0, 0, h[2]], [0, 0, -h[2]]]) pts.push(V(p[0] + d[0], p[1] + d[1], p[2] + d[2]));
       anchor.add(V(...p)); na++; }
   }
@@ -216,7 +224,8 @@ function smoothed(s: Setup, rt: number, shot: string, cam: THREE.Vector3): Sampl
   const o = out as Sample; o.pts.forEach((p) => p.multiplyScalar(1 / ws)); o.anchor.multiplyScalar(1 / ws); void need; return o;
 }
 const countNon = (q: Sample, s: Setup) => (s.sub.some((x) => x.includes(':')) ? 1 : 0);
-function frameAt(s: Setup, rt: number, u: number, lt: number, shot: string) {
+/** the subject's framing at one instant, as a function of an optional insert Fix (see insertFix): the fit is solved again for the turned / raised view and narrower fov, so the subject keeps its place in the frame */
+function framing(s: Setup, rt: number, u: number, lt: number, shot: string) {
   const e = easeF(s.ease, u);
   const az = s.az + (s.arc ?? (s.pan ? 0 : ARC_DRIFT * (Math.round(s.at * 7) % 2 ? 1 : -1))) * e, el = s.el + (s.crane ?? 0) * e, fov = s.fov + ((s.fov1 ?? s.fov) - s.fov) * e;
   const st = s.settle ?? [0.06, 0.45], ks = 1 - st[0] * (1 - easeF('out', lt / Math.max(0.01, st[1])));
@@ -229,10 +238,14 @@ function frameAt(s: Setup, rt: number, u: number, lt: number, shot: string) {
   const ots = (s as SetupX).lx?.ots;   // over the shoulder: the subject sits on the far side of the frame, the near person's shoulder in the near ~25 %
   const r = arms ? rectArms(s.size, k, s.sx ?? 0, s.sy ?? 0) : rectFor(s.size, single, k, (s.sx ?? 0) + (ots ? 0.3 * ots.side : 0), s.sy ?? 0);
   const top = single && !!SINGLE[s.size], O = ots && otsFrame(ots, smp, rt, el, az - s.az, fov, r, top);
-  if (O) return {...O, anchor: smp.anchor, el};
-  const {C} = solveFit(smp.pts, smp.anchor, B, fov, r, top);
-  return {C, B, fov, anchor: smp.anchor, el, az};
+  return (fx?: Fix) => {
+    if (O) return {...O, anchor: smp.anchor, el};
+    if (!fx) { const {C} = solveFit(smp.pts, smp.anchor, B, fov, r, top); return {C, B, fov, anchor: smp.anchor, el, az}; }
+    const B2 = basis(az + fx.dAz, el + fx.dEl), fov2 = 2 * Math.atan(Math.tan(fov * D2R / 2) / fx.m) / D2R, {C} = solveFit(smp.pts, smp.anchor, B2, fov2, r, top);
+    return {C, B: B2, fov: fov2, anchor: smp.anchor, el: el + fx.dEl, az: az + fx.dAz};
+  };
 }
+const frameAt = (s: Setup, rt: number, u: number, lt: number, shot: string, fx?: Fix) => framing(s, rt, u, lt, shot)(fx);
 /** OTS: camera behind the person `fg` looking at the subject. The view axis runs fg -> subject; the camera backs off to at least `clear` behind fg
  *  (a longer lens keeps the subject's size), then swings sideways (phi) until fg's card shows only its inner edge at the near side of the frame
  *  (x = +-0.5 NDC = the near 25 % of the width). null when fg is not on stage in this beat. */
@@ -251,13 +264,36 @@ function otsFrame(o: NonNullable<LensX['ots']>, smp: Sample, rt: number, el: num
   return {C, B, fov: 2 * Math.atan(tt) / D2R, az: az0 + best};
 }
 const cache = new Map<string, ReturnType<typeof frameAt>>();
-export const clearCamCache = () => cache.clear();
+const INSERT = new Map<string, Fix | null>();
+export const clearCamCache = () => { cache.clear(); INSERT.clear(); };
+/** INSERT CLEARANCE. An ECU / CU on a prop is framed from a few tenths of a kit unit, so on a crowded bench the camera lands inside a
+ *  neighbouring prop (a huge out-of-focus wedge of its wall) or has one across the lens. The other props of the subject's place and the
+ *  people are obstacles (boxes); the take's cameras swing round the subject, rise and back off (longer lens, same framing) until no obstacle in front of
+ *  the subject covers over a quarter of the frame in any key (camera/guard.ts). One decision per take, so its keys move together. */
+const BARE = new Set(['Bx', 'Pl', 'Cyl', 'Building', 'SeaReal', 'Scatter', 'Dust', 'Practical']);
+function obstacles(sub: string[]): Box[] {
+  const W = (ST as any).WORLD as WorldPlan | undefined, ids = sub.map((x) => x.split(':')[1]); if (!W) return [];
+  const pl = Object.values(W.places).find((q) => q.objects.some((o) => ids.includes(o.id))); if (!pl) return [];
+  return pl.objects.flatMap((o): Box[] => { const q = (PROPS as any)[o.id] as [V3, V3 | number] | undefined; if (!q || ids.includes(o.id) || o.path || o.kind === 'ground') return [];
+    const r = typeof q[1] === 'number' ? [q[1], q[1], q[1]] : q[1];
+    if (o.kind === 'model') { const fh = footHalf(o.id, r[1]) ?? [0.8 * r[1], r[1] / 2, 0.8 * r[1]]; return [{id: o.id, c: [...q[0]], h: [Math.min(0.6, fh[0]), fh[1], Math.min(0.6, fh[2])]}]; }
+    return o.kit && !BARE.has(o.kit) ? [{id: o.id, c: [...q[0]], h: [r[0], r[1], r[2]]}] : []; });
+}
+function insertFix(tk: (typeof TK)[number], shot: string) {
+  const k0 = tk.ks[0].s; if (!k0.sub.every((x) => x.startsWith('prop:')) || !(k0.size === 'ECU' || k0.size === 'CU')) return null;
+  let r = INSERT.get(tk.name); if (r !== undefined) return r;
+  const Gs = tk.ks.flatMap((k) => [0, 1].map((u) => framing(k.s, k.ts, u, 1, shot))), at = Gs[0]().anchor, ts = [...tk.ks.flatMap((k) => [k.ts, k.te]), tk.t1 - 0.05],
+    B = [...obstacles(k0.sub), ...ts.flatMap((t) => stage(oldF(t)).people.filter((q) => !q.bg).map((q): Box => ({id: q.who, c: [q.p[0], q.p[1] + 0.5, q.p[2]], h: [0.22, 0.55, 0.22], person: true})))];   // people (cards) block too, where they stand during the take
+  r = B.length ? pickClear(at, B, (f) => Gs.map((g) => { const F = g(f); return {p: F.C, fov: F.fov}; })) : null;
+  if (r && !r.dAz && !r.dEl && r.m === 1) r = null;
+  INSERT.set(tk.name, r); return r;
+}
 type Solved = {p: THREE.Vector3; fwd: THREE.Vector3; fov: number; anchor: THREE.Vector3; az: number; el: number};
 /** one key held (no travel): position + aim, incl. its own push creep / arc / tripod pan */
 function heldAt(tk: (typeof TK)[number], j: number, rt: number): Solved {
   const k = tk.ks[j], s = k.s, t1 = j + 1 < tk.ks.length ? tk.ks[j + 1].ts : tk.t1, shot = shotAt(oldF(rt)).name;
   const u = (rt - k.ts) / Math.max(1 / 30, t1 - k.ts), lt = rt - k.ts;
-  let F = frameAt(s, rt, u, lt, shot);
+  let F = frameAt(s, rt, u, lt, shot, (s.pan ? null : insertFix(tk, shot)) ?? undefined);
   let p = F.C.clone(), fwd = F.B.fwd.clone();
   if (s.pan) {   // fixed tripod: position of the key start, re-aimed so the subject keeps the solved screen placement
     const key = tk.name + j; let F0 = cache.get(key); if (!F0) { F0 = frameAt(s, k.ts, 0, 0, shotAt(oldF(k.ts)).name); cache.set(key, F0); }
@@ -328,7 +364,9 @@ export function camAt(rt: number): Cam {
     if (lx.pull && rt > lx.pull.t0) fd += (depth(lx.pull.to) - fd) * easeF('io', (rt - lx.pull.t0) / lx.pull.dur);
   }
   const prev = tk.ks[Math.max(0, j - 1)].s, cInf = lx && s.dof === undefined ? cInfPx(focalOf(F.fov), lx.fstop, fd) : moving ? (prev.dof ?? DOF[prev.size]) + ((s.dof ?? DOF[s.size]) - (prev.dof ?? DOF[prev.size])) * easeF('ref', u) : (s.dof ?? DOF[s.size]);
-  return {p, l, fov: F.fov * fz, roll, yaw, pitch, blur: Math.max(w.blur, mb), key: tk.name + j + (moving ? '~' : ''), focus, cInf, setup: s, shot: tk.name, anchor: F.anchor, fd, steady};
+  const cam: Cam = {p, l, fov: F.fov * fz, roll, yaw, pitch, blur: Math.max(w.blur, mb), key: tk.name + j + (moving ? '~' : ''), focus, cInf, setup: s, shot: tk.name, anchor: F.anchor, fd, steady};
+  assertFiniteCam(cam, rt);   // a NaN camera renders as a black frame (guard.ts)
+  return cam;
 }
 /** apply to a three camera (used by the Rig and by the framing checker, so both see the same image) */
 export function applyCam(camera: THREE.PerspectiveCamera, c: Cam) {

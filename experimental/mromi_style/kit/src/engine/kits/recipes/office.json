@@ -1,16 +1,27 @@
 {
  "place": "office",
- "kind": "small office interior",
+ "kind": "office interior (a hall-sized room: wide camera work needs the depth)",
  "landmark": "desk_1",
  "room": {
-  "w": 7.0,
-  "d": 7.0,
-  "h": 2.7
+  "w": 16,
+  "d": 26,
+  "h": 5.8
  },
+ "stage": {
+  "a": [
+   0.35,
+   6.5
+  ],
+  "b": [
+   -0.45,
+   5.2
+  ]
+ },
+ "stage_prop": "laptop_1",
  "min": {
-  "fg": 4,
-  "mid": 10,
-  "bg": 4
+  "fg": 8,
+  "mid": 56,
+  "bg": 6
  },
  "objects": [
   {
@@ -18,15 +29,15 @@
    "kind": "ground",
    "pbr": "planks",
    "s": [
-    7.0,
-    7.0
+    16,
+    26
    ],
    "p": [
     0,
-    0,
-    3.5
+    0.0,
+    13.0
    ],
-   "rep": 2,
+   "rep": 6,
    "layer": "bg"
   },
   {
@@ -35,8 +46,8 @@
    "kit": "Bx",
    "props": {
     "s": [
-     7.0,
-     2.7,
+     16,
+     5.8,
      0.1
     ],
     "c": "#d6d2c8",
@@ -47,7 +58,7 @@
    },
    "p": [
     0,
-    1.35,
+    2.9,
     0
    ]
   },
@@ -58,8 +69,8 @@
    "props": {
     "s": [
      0.1,
-     2.7,
-     7.0
+     5.8,
+     26
     ],
     "c": "#d6d2c8",
     "pbr": [
@@ -68,9 +79,9 @@
     ]
    },
    "p": [
-    -3.5,
-    1.35,
-    3.5
+    -8.0,
+    2.9,
+    13.0
    ]
   },
   {
@@ -80,8 +91,8 @@
    "props": {
     "s": [
      0.1,
-     2.7,
-     7.0
+     5.8,
+     26
     ],
     "c": "#d6d2c8",
     "pbr": [
@@ -90,9 +101,9 @@
     ]
    },
    "p": [
-    3.5,
-    1.35,
-    3.5
+    8.0,
+    2.9,
+    13.0
    ]
   },
   {
@@ -101,23 +112,47 @@
    "kit": "Bx",
    "props": {
     "s": [
-     7.0,
+     16,
      0.1,
-     7.0
+     26
     ],
-    "c": "#d6d2c8",
+    "c": "#8a6e52",
     "pbr": [
-     "plaster",
+     "wood",
      1.5
     ]
    },
    "p": [
     0,
-    2.75,
-    3.5
+    5.85,
+    13.0
    ],
    "on": "wall",
    "why": "a room has a ceiling"
+  },
+  {
+   "id": "dado",
+   "kind": "kit",
+   "kit": "Bx",
+   "props": {
+    "s": [
+     15.9,
+     0.9,
+     0.06
+    ],
+    "c": "#9a7a58",
+    "pbr": [
+     "wood",
+     0.6
+    ]
+   },
+   "p": [
+    0,
+    0.45,
+    0.08
+   ],
+   "why": "a wood-panelled lower wall: one wall material is not the whole frame",
+   "layer": "mid"
   },
   {
    "id": "baseboard",
@@ -125,18 +160,94 @@
    "kit": "Bx",
    "props": {
     "s": [
-     6.9,
+     15.9,
      0.1,
      0.04
     ],
-    "c": "#86807a"
+    "c": "#5a4a3a"
    },
    "p": [
     0,
     0.05,
-    0.02
+    0.13
    ],
-   "why": "kickboard along the back wall"
+   "why": "kickboard along the back wall",
+   "layer": "mid"
+  },
+  {
+   "id": "wall_upper",
+   "kind": "kit",
+   "kit": "Bx",
+   "props": {
+    "s": [
+     15.9,
+     2.1999999999999997,
+     0.06
+    ],
+    "c": "#a8613f",
+    "pbr": [
+     "brick",
+     1.2
+    ]
+   },
+   "p": [
+    0,
+    4.7,
+    0.08
+   ],
+   "on": "wall",
+   "why": "brick above the picture line: the top of the wall is not plaster",
+   "layer": "mid"
+  },
+  {
+   "id": "plant_1",
+   "kind": "model",
+   "model": "potted_plant_01",
+   "p": [
+    -6.6,
+    0,
+    0.5
+   ],
+   "why": "a corner plant",
+   "layer": "mid"
+  },
+  {
+   "id": "cabinet_2",
+   "kind": "model",
+   "model": "modern_wooden_cabinet",
+   "p": [
+    -4.45,
+    0,
+    0.3
+   ],
+   "why": "a low cabinet under the window",
+   "layer": "mid"
+  },
+  {
+   "id": "kettle_1",
+   "kind": "model",
+   "model": "vintage_electric_kettle",
+   "p": [
+    -4.57,
+    0.408,
+    0.3
+   ],
+   "on": "cabinet_2",
+   "why": "a kettle on the low cabinet",
+   "layer": "mid"
+  },
+  {
+   "id": "plate_1",
+   "kind": "model",
+   "model": "carved_wooden_plate",
+   "p": [
+    -4.33,
+    0.408,
+    0.3
+   ],
+   "on": "cabinet_2",
+   "why": "a plate on the low cabinet",
+   "layer": "mid"
   },
   {
    "id": "window",
@@ -144,20 +255,125 @@
    "kit": "Bx",
    "props": {
     "s": [
-     0.02,
-     0.9,
-     1.4
+     1.72,
+     2.1199999999999997,
+     0.02
     ],
-    "c": "#bcd6f0",
-    "e": 0.7
+    "c": "#a9c8e8",
+    "e": 0.35
    },
    "p": [
-    3.45,
-    1.3,
-    2.0
+    -4.45,
+    2.75,
+    0.07
    ],
    "on": "wall",
-   "why": "daylight",
+   "why": "daylight in the office",
+   "layer": "mid"
+  },
+  {
+   "id": "window_top",
+   "kind": "kit",
+   "kit": "Bx",
+   "props": {
+    "s": [
+     1.9,
+     0.09,
+     0.14
+    ],
+    "c": "#4a3a2a"
+   },
+   "p": [
+    -4.45,
+    3.855,
+    0.12
+   ],
+   "on": "wall",
+   "why": "window frame",
+   "layer": "mid"
+  },
+  {
+   "id": "window_bottom",
+   "kind": "kit",
+   "kit": "Bx",
+   "props": {
+    "s": [
+     1.9,
+     0.09,
+     0.14
+    ],
+    "c": "#4a3a2a"
+   },
+   "p": [
+    -4.45,
+    1.645,
+    0.12
+   ],
+   "on": "wall",
+   "why": "window frame",
+   "layer": "mid"
+  },
+  {
+   "id": "window_left",
+   "kind": "kit",
+   "kit": "Bx",
+   "props": {
+    "s": [
+     0.09,
+     2.3,
+     0.14
+    ],
+    "c": "#4a3a2a"
+   },
+   "p": [
+    -5.355,
+    2.75,
+    0.12
+   ],
+   "on": "wall",
+   "why": "window frame",
+   "layer": "mid"
+  },
+  {
+   "id": "window_right",
+   "kind": "kit",
+   "kit": "Bx",
+   "props": {
+    "s": [
+     0.09,
+     2.3,
+     0.14
+    ],
+    "c": "#4a3a2a"
+   },
+   "p": [
+    -3.545,
+    2.75,
+    0.12
+   ],
+   "on": "wall",
+   "why": "window frame",
+   "layer": "mid"
+  },
+  {
+   "id": "window_sill",
+   "kind": "kit",
+   "kit": "Bx",
+   "props": {
+    "s": [
+     2.1,
+     0.05,
+     0.30000000000000004
+    ],
+    "c": "#6a5640"
+   },
+   "p": [
+    -4.45,
+    1.575,
+    0.2
+   ],
+   "on": "wall",
+   "why": "window sill",
    "layer": "mid"
   },
   {
@@ -166,181 +382,105 @@
    "kit": "Practical",
    "props": {
     "i": 10,
-    "d": 8,
+    "d": 9,
     "r": 0.05,
     "c": "#eaf2ff"
    },
    "p": [
-    3.8,
-    1.3,
-    2.0
+    -4.45,
+    2.75,
+    -0.5
    ],
    "on": "wall",
    "why": "the sky behind the window",
    "layer": "bg"
   },
   {
-   "id": "door",
+   "id": "bookshelf_1",
+   "kind": "model",
+   "model": "wooden_bookshelf_worn",
+   "p": [
+    -2.7,
+    0,
+    0.2
+   ],
+   "why": "a bookshelf",
+   "layer": "mid"
+  },
+  {
+   "id": "books_2",
+   "kind": "model",
+   "model": "book_encyclopedia_set_01",
+   "p": [
+    -2.7,
+    1.238,
+    0.2
+   ],
+   "on": "bookshelf_1",
+   "why": "books on top of the bookshelf",
+   "layer": "mid"
+  },
+  {
+   "id": "picture_1_frame",
    "kind": "kit",
    "kit": "Bx",
    "props": {
     "s": [
-     0.06,
-     2.1,
-     0.95
+     0.9,
+     0.7,
+     0.04
     ],
-    "c": "#3d2a1c"
+    "c": "#3a2a1c"
    },
    "p": [
-    -3.45,
-    1.05,
-    1.0
+    -1.45,
+    2.5,
+    0.07
    ],
    "on": "wall",
-   "why": "a door frame stands in: no door model in the catalog",
+   "why": "wall picture",
    "layer": "mid"
   },
   {
-   "id": "desk_1",
-   "kind": "model",
-   "model": "metal_office_desk",
-   "p": [
-    -1.8,
-    0,
-    2.1
-   ],
-   "ry": 3.141592653589793,
-   "why": "an office desk",
-   "layer": "fg"
-  },
-  {
-   "id": "chair_1",
-   "kind": "model",
-   "model": "SchoolChair_01",
-   "p": [
-    -1.8,
-    0,
-    1.4
-   ],
-   "ry": 3.141592653589793,
-   "why": "the desk chair",
-   "layer": "fg"
-  },
-  {
-   "id": "lamp_1",
-   "kind": "model",
-   "model": "desk_lamp_arm_01",
-   "p": [
-    -2.3,
-    0.72,
-    2.3
-   ],
-   "on": "desk_1",
-   "why": "a desk lamp",
-   "layer": "fg"
-  },
-  {
-   "id": "monitor_1",
+   "id": "picture_1",
    "kind": "kit",
-   "kit": "Monitor",
+   "kit": "Bx",
    "props": {
     "s": [
-     0.5,
-     0.38
+     0.8,
+     0.33,
+     0.012
     ],
-    "fill": 0.2
+    "c": "#7fb0d8"
    },
    "p": [
-    -1.6,
-    0.72,
-    2.0
+    -1.45,
+    2.632,
+    0.1
    ],
-   "on": "desk_1",
-   "why": "a monitor on the desk",
-   "layer": "fg"
-  },
-  {
-   "id": "binder_1",
-   "kind": "model",
-   "model": "binder_notebook",
-   "p": [
-    -1.4,
-    0.73,
-    2.25
-   ],
-   "on": "desk_1",
-   "why": "paperwork",
+   "on": "wall",
+   "why": "wall picture",
    "layer": "mid"
   },
   {
-   "id": "desk_2",
-   "kind": "model",
-   "model": "metal_office_desk",
-   "p": [
-    1.8,
-    0,
-    2.1
-   ],
-   "why": "the second desk",
-   "layer": "mid"
-  },
-  {
-   "id": "chair_2",
-   "kind": "model",
-   "model": "GreenChair_01",
-   "p": [
-    1.8,
-    0,
-    1.4
-   ],
-   "ry": 3.141592653589793,
-   "why": "the second desk chair",
-   "layer": "mid"
-  },
-  {
-   "id": "lamp_2",
-   "kind": "model",
-   "model": "desk_lamp_arm_01",
-   "p": [
-    1.3,
-    0.72,
-    2.3
-   ],
-   "on": "desk_2",
-   "why": "the second desk lamp",
-   "layer": "mid"
-  },
-  {
-   "id": "monitor_2",
+   "id": "picture_1_ground",
    "kind": "kit",
-   "kit": "Monitor",
+   "kit": "Bx",
    "props": {
     "s": [
-     0.5,
-     0.38
+     0.8,
+     0.27,
+     0.012
     ],
-    "fill": 0.2
+    "c": "#6a9a62"
    },
    "p": [
-    2.0,
-    0.72,
-    2.0
+    -1.45,
+    2.335,
+    0.1
    ],
-   "on": "desk_2",
-   "why": "the second monitor",
-   "layer": "mid"
-  },
-  {
-   "id": "books_1",
-   "kind": "model",
-   "model": "book_encyclopedia_set_01",
-   "p": [
-    1.5,
-    0.73,
-    2.3
-   ],
-   "on": "desk_2",
-   "why": "reference books",
+   "on": "wall",
+   "why": "wall picture",
    "layer": "mid"
   },
   {
@@ -348,50 +488,11 @@
    "kind": "model",
    "model": "Shelf_01",
    "p": [
+    -1.45,
     0,
-    0,
-    6.9
+    0.12
    ],
-   "ry": 3.141592653589793,
-   "why": "a wall shelf for files",
-   "layer": "mid"
-  },
-  {
-   "id": "cabinet_1",
-   "kind": "model",
-   "model": "drawer_cabinet",
-   "p": [
-    -3.3,
-    0,
-    6.7
-   ],
-   "ry": 1.5707963267948966,
-   "why": "a filing cabinet",
-   "layer": "mid"
-  },
-  {
-   "id": "bookshelf_1",
-   "kind": "model",
-   "model": "wooden_bookshelf_worn",
-   "p": [
-    3.25,
-    0,
-    5.8
-   ],
-   "ry": -1.5707963267948966,
-   "why": "a bookshelf",
-   "layer": "mid"
-  },
-  {
-   "id": "plant_1",
-   "kind": "model",
-   "model": "potted_plant_01",
-   "p": [
-    -2.6,
-    0,
-    6.5
-   ],
-   "why": "a corner plant",
+   "why": "a shelf for files",
    "layer": "mid"
   },
   {
@@ -399,12 +500,346 @@
    "kind": "model",
    "model": "vintage_video_camera",
    "p": [
-    0,
-    0.73,
-    6.0
+    -1.45,
+    1.248,
+    0.12
    ],
    "on": "shelf_1",
    "why": "an old webcam kept as a curio",
+   "layer": "mid"
+  },
+  {
+   "id": "wall_clock",
+   "kind": "model",
+   "model": "wall_clock",
+   "p": [
+    -0.2,
+    3.3,
+    0.07
+   ],
+   "on": "wall",
+   "why": "a wall clock (twice real size so it reads)",
+   "layer": "mid",
+   "h": 0.6
+  },
+  {
+   "id": "cabinet_1",
+   "kind": "model",
+   "model": "drawer_cabinet",
+   "p": [
+    -0.2,
+    0,
+    0.2
+   ],
+   "why": "a filing cabinet",
+   "layer": "mid"
+  },
+  {
+   "id": "books_1",
+   "kind": "model",
+   "model": "book_encyclopedia_set_01",
+   "p": [
+    -0.2,
+    1.053,
+    0.2
+   ],
+   "on": "cabinet_1",
+   "why": "reference books on the cabinet",
+   "layer": "mid"
+  },
+  {
+   "id": "picture_2_frame",
+   "kind": "kit",
+   "kit": "Bx",
+   "props": {
+    "s": [
+     0.7999999999999999,
+     1.0,
+     0.04
+    ],
+    "c": "#3a2a1c"
+   },
+   "p": [
+    1.35,
+    2.4,
+    0.07
+   ],
+   "on": "wall",
+   "why": "wall picture",
+   "layer": "mid"
+  },
+  {
+   "id": "picture_2",
+   "kind": "kit",
+   "kit": "Bx",
+   "props": {
+    "s": [
+     0.7,
+     0.49500000000000005,
+     0.012
+    ],
+    "c": "#d8a86a"
+   },
+   "p": [
+    1.35,
+    2.598,
+    0.1
+   ],
+   "on": "wall",
+   "why": "wall picture",
+   "layer": "mid"
+  },
+  {
+   "id": "picture_2_ground",
+   "kind": "kit",
+   "kit": "Bx",
+   "props": {
+    "s": [
+     0.7,
+     0.405,
+     0.012
+    ],
+    "c": "#a05a4a"
+   },
+   "p": [
+    1.35,
+    2.152,
+    0.1
+   ],
+   "on": "wall",
+   "why": "wall picture",
+   "layer": "mid"
+  },
+  {
+   "id": "rack_1",
+   "kind": "model",
+   "model": "worn_metal_rack",
+   "p": [
+    1.35,
+    0,
+    0.3
+   ],
+   "why": "a metal storage rack",
+   "layer": "mid"
+  },
+  {
+   "id": "toolbox_1",
+   "kind": "model",
+   "model": "metal_toolbox",
+   "p": [
+    1.35,
+    1.14,
+    0.3
+   ],
+   "on": "rack_1",
+   "why": "a toolbox on the rack",
+   "layer": "mid"
+  },
+  {
+   "id": "wall_shelf_1",
+   "kind": "kit",
+   "kit": "Bx",
+   "props": {
+    "s": [
+     1.3,
+     0.05,
+     0.22
+    ],
+    "c": "#6a5036"
+   },
+   "p": [
+    2.45,
+    1.95,
+    0.16
+   ],
+   "on": "wall",
+   "why": "a wall shelf",
+   "layer": "mid"
+  },
+  {
+   "id": "books_3",
+   "kind": "model",
+   "model": "book_encyclopedia_set_01",
+   "p": [
+    2.45,
+    1.975,
+    0.16
+   ],
+   "on": "wall_shelf_1",
+   "why": "books on the wall shelf",
+   "layer": "mid"
+  },
+  {
+   "id": "wall_shelf_2",
+   "kind": "kit",
+   "kit": "Bx",
+   "props": {
+    "s": [
+     1.3,
+     0.05,
+     0.22
+    ],
+    "c": "#6a5036"
+   },
+   "p": [
+    2.45,
+    2.7,
+    0.16
+   ],
+   "on": "wall",
+   "why": "a second wall shelf",
+   "layer": "mid"
+  },
+  {
+   "id": "binder_2",
+   "kind": "model",
+   "model": "binder_notebook",
+   "p": [
+    2.2,
+    2.725,
+    0.16
+   ],
+   "on": "wall_shelf_2",
+   "why": "a binder on the upper wall shelf",
+   "layer": "mid"
+  },
+  {
+   "id": "lamp_3",
+   "kind": "model",
+   "model": "desk_lamp_arm_01",
+   "p": [
+    2.8,
+    2.725,
+    0.16
+   ],
+   "on": "wall_shelf_2",
+   "why": "a lamp on the upper wall shelf",
+   "layer": "mid"
+  },
+  {
+   "id": "door_frame",
+   "kind": "kit",
+   "kit": "Bx",
+   "props": {
+    "s": [
+     0.8200000000000001,
+     1.53,
+     0.1
+    ],
+    "c": "#2e2018"
+   },
+   "p": [
+    3.3,
+    0.765,
+    0.1
+   ],
+   "on": "wall",
+   "why": "door frame",
+   "layer": "mid"
+  },
+  {
+   "id": "door",
+   "kind": "kit",
+   "kit": "Bx",
+   "props": {
+    "s": [
+     0.66,
+     1.45,
+     0.06
+    ],
+    "c": "#4e3220"
+   },
+   "p": [
+    3.3,
+    0.725,
+    0.16
+   ],
+   "on": "wall",
+   "why": "a door frame stands in for a door model: the catalog has none",
+   "layer": "mid"
+  },
+  {
+   "id": "door_knob",
+   "kind": "kit",
+   "kit": "Bx",
+   "props": {
+    "s": [
+     0.05,
+     0.05,
+     0.05
+    ],
+    "c": "#c8a24a"
+   },
+   "p": [
+    3.53,
+    0.72,
+    0.22
+   ],
+   "on": "wall",
+   "why": "door handle",
+   "layer": "fg"
+  },
+  {
+   "id": "whiteboard",
+   "kind": "kit",
+   "kit": "Bx",
+   "props": {
+    "s": [
+     2.2,
+     1.3,
+     0.04
+    ],
+    "c": "#f1f1ec"
+   },
+   "p": [
+    4.9,
+    2.5,
+    0.09
+   ],
+   "on": "wall",
+   "why": "a whiteboard",
+   "layer": "mid"
+  },
+  {
+   "id": "whiteboard_tray",
+   "kind": "kit",
+   "kit": "Bx",
+   "props": {
+    "s": [
+     2.2,
+     0.05,
+     0.12
+    ],
+    "c": "#8a8a8a"
+   },
+   "p": [
+    4.9,
+    1.83,
+    0.12
+   ],
+   "on": "wall",
+   "why": "whiteboard tray",
+   "layer": "mid"
+  },
+  {
+   "id": "pinboard",
+   "kind": "kit",
+   "kit": "Bx",
+   "props": {
+    "s": [
+     1.0,
+     0.8,
+     0.04
+    ],
+    "c": "#b98a58"
+   },
+   "p": [
+    -6.4,
+    2.4,
+    0.09
+   ],
+   "on": "wall",
+   "why": "a cork pinboard",
    "layer": "mid"
   },
   {
@@ -412,22 +847,122 @@
    "kind": "model",
    "model": "utility_box_02",
    "p": [
-    3.45,
+    3.95,
     1.0,
-    1.0
+    0.15
    ],
    "on": "wall",
-   "why": "an electrical box",
+   "why": "an electrical box on the wall",
    "layer": "bg"
+  },
+  {
+   "id": "cabinet_3",
+   "kind": "model",
+   "model": "vintage_cabinet_01",
+   "p": [
+    6.0,
+    0,
+    0.25
+   ],
+   "why": "a tall vintage cabinet",
+   "layer": "mid"
+  },
+  {
+   "id": "radio_1",
+   "kind": "model",
+   "model": "boombox",
+   "p": [
+    6.0,
+    1.341,
+    0.25
+   ],
+   "on": "cabinet_3",
+   "why": "a boombox on the cabinet",
+   "layer": "mid"
+  },
+  {
+   "id": "picture_3_frame",
+   "kind": "kit",
+   "kit": "Bx",
+   "props": {
+    "s": [
+     1.0,
+     0.7,
+     0.04
+    ],
+    "c": "#3a2a1c"
+   },
+   "p": [
+    6.0,
+    3.1,
+    0.07
+   ],
+   "on": "wall",
+   "why": "wall picture",
+   "layer": "mid"
+  },
+  {
+   "id": "picture_3",
+   "kind": "kit",
+   "kit": "Bx",
+   "props": {
+    "s": [
+     0.9,
+     0.33,
+     0.012
+    ],
+    "c": "#9ac0a0"
+   },
+   "p": [
+    6.0,
+    3.232,
+    0.1
+   ],
+   "on": "wall",
+   "why": "wall picture",
+   "layer": "mid"
+  },
+  {
+   "id": "picture_3_ground",
+   "kind": "kit",
+   "kit": "Bx",
+   "props": {
+    "s": [
+     0.9,
+     0.27,
+     0.012
+    ],
+    "c": "#c8b88a"
+   },
+   "p": [
+    6.0,
+    2.935,
+    0.1
+   ],
+   "on": "wall",
+   "why": "wall picture",
+   "layer": "mid"
+  },
+  {
+   "id": "plant_3",
+   "kind": "model",
+   "model": "potted_plant_01",
+   "p": [
+    7.0,
+    0,
+    0.5
+   ],
+   "why": "a corner plant",
+   "layer": "mid"
   },
   {
    "id": "lamp_fixture",
    "kind": "model",
    "model": "hanging_industrial_lamp",
    "p": [
-    0,
-    2.7,
-    3.5
+    0.0,
+    4.987,
+    5.5
    ],
    "on": "wall",
    "why": "a visible ceiling fixture",
@@ -438,22 +973,239 @@
    "kind": "kit",
    "kit": "Practical",
    "props": {
-    "i": 15,
-    "d": 11.0,
+    "i": 18,
+    "d": 16.0,
     "r": 0.05
    },
    "p": [
     0,
-    2.6500000000000004,
-    3.5
+    5.6,
+    5.5
    ],
    "on": "wall",
    "why": "the main ceiling light",
    "layer": "bg"
+  },
+  {
+   "id": "ceil_light_2",
+   "kind": "kit",
+   "kit": "Practical",
+   "props": {
+    "i": 14,
+    "d": 12.0,
+    "r": 0.05
+   },
+   "p": [
+    0,
+    5.6,
+    10.0
+   ],
+   "on": "wall",
+   "why": "the front ceiling light",
+   "layer": "bg"
+  },
+  {
+   "id": "desk_1",
+   "kind": "model",
+   "model": "metal_office_desk",
+   "p": [
+    -3.3,
+    0,
+    3.0
+   ],
+   "ry": 3.1416,
+   "why": "an office desk",
+   "layer": "fg"
+  },
+  {
+   "id": "chair_1",
+   "kind": "model",
+   "model": "SchoolChair_01",
+   "p": [
+    -3.3,
+    0,
+    2.3
+   ],
+   "why": "the desk chair",
+   "layer": "fg"
+  },
+  {
+   "id": "lamp_1",
+   "kind": "model",
+   "model": "desk_lamp_arm_01",
+   "p": [
+    -3.48,
+    0.473,
+    3.0
+   ],
+   "on": "desk_1",
+   "why": "a desk lamp",
+   "layer": "fg"
+  },
+  {
+   "id": "binder_1",
+   "kind": "model",
+   "model": "binder_notebook",
+   "p": [
+    -3.15,
+    0.473,
+    3.0
+   ],
+   "on": "desk_1",
+   "why": "paperwork",
+   "layer": "mid"
+  },
+  {
+   "id": "desk_2",
+   "kind": "model",
+   "model": "metal_office_desk",
+   "p": [
+    3.3,
+    0,
+    3.0
+   ],
+   "ry": 3.1416,
+   "why": "the second desk",
+   "layer": "mid"
+  },
+  {
+   "id": "chair_2",
+   "kind": "model",
+   "model": "GreenChair_01",
+   "p": [
+    3.3,
+    0,
+    2.3
+   ],
+   "why": "the second desk chair",
+   "layer": "mid"
+  },
+  {
+   "id": "lamp_2",
+   "kind": "model",
+   "model": "desk_lamp_arm_01",
+   "p": [
+    3.12,
+    0.473,
+    3.0
+   ],
+   "on": "desk_2",
+   "why": "the second desk lamp",
+   "layer": "mid"
+  },
+  {
+   "id": "laptop_1",
+   "kind": "model",
+   "model": "classic_laptop",
+   "p": [
+    3.45,
+    0.473,
+    3.0
+   ],
+   "on": "desk_2",
+   "why": "a laptop on the second desk",
+   "layer": "mid"
+  },
+  {
+   "id": "monitor_1",
+   "kind": "model",
+   "model": "television_02",
+   "p": [
+    -3.3,
+    0.473,
+    3.0
+   ],
+   "ry": 3.1416,
+   "on": "desk_1",
+   "why": "a CRT monitor on the first desk (the old recipe had a Monitor kit here)",
+   "layer": "mid"
+  },
+  {
+   "id": "monitor_2",
+   "kind": "model",
+   "model": "television_02",
+   "p": [
+    3.25,
+    0.473,
+    3.0
+   ],
+   "ry": 3.1416,
+   "on": "desk_2",
+   "why": "a CRT monitor on the second desk",
+   "layer": "mid"
+  },
+  {
+   "id": "plant_2",
+   "kind": "model",
+   "model": "potted_plant_01",
+   "p": [
+    3.4,
+    0,
+    9.4
+   ],
+   "why": "a plant in the foreground corner",
+   "layer": "fg"
+  },
+  {
+   "id": "bin_1",
+   "kind": "model",
+   "model": "metal_trash_can",
+   "p": [
+    -3.4,
+    0,
+    9.0
+   ],
+   "why": "a waste bin",
+   "layer": "fg"
+  },
+  {
+   "id": "chair_3",
+   "kind": "model",
+   "model": "painted_wooden_chair_01",
+   "p": [
+    -2.2,
+    0,
+    9.8
+   ],
+   "ry": 2.8274,
+   "why": "a visitor chair",
+   "layer": "fg"
+  },
+  {
+   "id": "crate_1",
+   "kind": "model",
+   "model": "wooden_crate_01",
+   "p": [
+    2.2,
+    0,
+    9.0
+   ],
+   "why": "a box of supplies",
+   "layer": "fg"
+  },
+  {
+   "id": "rug_1",
+   "kind": "kit",
+   "kit": "Bx",
+   "props": {
+    "s": [
+     3.6,
+     0.015,
+     2.6
+    ],
+    "c": "#7a5a4a"
+   },
+   "p": [
+    0,
+    0.007,
+    5.9
+   ],
+   "why": "a rug under the cast: a flat object, narrower than 4 so it is dressing, not floor",
+   "layer": "mid"
   }
  ],
  "gaps": [
   "no printer, fax or landline-phone model: the catalog has none",
-  "no door model: a Bx frame stands in"
+  "no door model: a Bx frame (door_frame, door, door_knob) stands in"
  ]
 }

@@ -1,5 +1,7 @@
 # Camera direction: the story picks the move
 
+> `K` = `experimental/mromi_style/kit`, `SK` = `skill/rick-stickman-3d`; `K/tools` and `SK/tools` are different folders.
+
 The camera never runs fixed numbers. For every shot, the plan answers one question: what should the viewer feel or notice
 here? That answer is the shot's **intent**. The intent picks the move, the angle and the lens. The voice picks when the move
 starts and the word it lands on. Code: `src/engine/camera/direct.ts` in the kit (repo copy: `experimental/mromi_style/kit/`) (`direct()`, `INTENTS`).
@@ -85,5 +87,5 @@ Warnings (they never block):
 A waiver in the video's `solids.ts` can name one rule: `{key: '*', kind: 'DIRECT', rule: 'LENGTH', why: '...'}`.
 Use one only for a test video (the lookbook's 1 s look-test shots), never to pass a story.
 
-Proof that each gate catches its mistake: `tools/dirtest.sh` runs the `_dirtest` fixture, which breaks each rule once, and
+Proof that each gate catches its mistake: `K/tools/dirtest.sh` runs the `_dirtest` fixture, which breaks each rule once, and
 prints DIRTEST PASS only when all five fail by name. Videos made before these gates fail MOTIVE (their shots have no intent).

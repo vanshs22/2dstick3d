@@ -3,7 +3,7 @@ import '@fontsource/archivo-black/400.css';
 import React, {useEffect, useLayoutEffect, useMemo, useState} from 'react';
 import {AbsoluteFill, useCurrentFrame, useVideoConfig, Audio, staticFile, delayRender, continueRender, cancelRender, getInputProps} from 'remotion';
 import {ThreeCanvas} from '@remotion/three';
-import {useThree} from '@react-three/fiber';
+import {useThree, useFrame} from '@react-three/fiber';
 import {EffectComposer, N8AO} from '@react-three/postprocessing';
 import {BlendFunction, BloomEffect, NoiseEffect, ToneMappingEffect, ToneMappingMode} from 'postprocessing';
 import * as THREE from 'three';
@@ -186,6 +186,20 @@ const Post: React.FC<{k: number; focus: number; cInf: number; tod: ReturnType<ty
     </EffectComposer>), [fx]);
 };
 
+// BLACK-FRAME GUARD: a frame whose canvas is all black passes every gate and shows only the HTML caption (21_microwave s16, 20_millends s10).
+// After the composer has drawn, three 1-px rows of the canvas are read back; all of them black (<= 2/255) or a lost WebGL context ends the
+// render with the shot, key and frame instead of a silent black still. Cost: three row reads. exp=noguard switches it off.
+const Guard: React.FC<{tag: string}> = ({tag}) => {
+  const gl = useThree((s) => s.gl);
+  useEffect(() => { const c = gl.domElement, h = () => cancelRender(new Error(`render: WebGL context lost at ${tag}: the frame would be black (too many parallel renders / out of GPU memory?)`)); c.addEventListener('webglcontextlost', h); return () => c.removeEventListener('webglcontextlost', h); }, [gl]);
+  useFrame(() => {
+    if (X('noguard')) return; const g = gl.getContext(), w = g.drawingBufferWidth, h = g.drawingBufferHeight, px = new Uint8Array(w * 4); let m = 0;
+    for (const y of [0.25, 0.5, 0.75]) { g.readPixels(0, Math.floor(h * y), w, 1, g.RGBA, g.UNSIGNED_BYTE, px); for (let i = 0; i < px.length; i++) if (i % 4 < 3 && px[i] > m) m = px[i]; }
+    if (m <= 2) cancelRender(new Error(`render: black frame at ${tag}: the canvas has nothing drawn (camera inside geometry, NaN, lost context or a failed pass)`));
+  }, 2);
+  return null;
+};
+
 // ---------- captions (matched to Ricks Clips: 1-2 words (look/captions.ts), lowercase, white heavy + black outline, ~74px@1080 ascender 54px, centre 70 % height, hard swap) ----------
 const Caption: React.FC<{f: number; width: number; height: number}> = ({f, width, height}) => {
   const t = f / 30; let ci = -1;
@@ -219,7 +233,7 @@ const Inner: React.FC<{f: number; rt: number; width: number; height: number}> = 
   setCharTint(new THREE.Color(LOOK_CHAR_TINT[tod]).lerp(new THREE.Color('#a3aedb'), k));
   { const sh = shotAt(f), sw = st.extra.includes('sunsweep') ? (sh.t - 0.5) * 2 : 0; setFaceLight(tod, k, sunOffset(LOOK_LIGHT[tod].sunOff, sw)); }   // engine v2
   const bg = new THREE.Color(LOOK_BG[tod]).lerp(new THREE.Color('#1a2350'), k), fogC = new THREE.Color(FG.color).lerp(new THREE.Color('#1a2350'), k);
-  const voice = (getInputProps() as any).voice !== false;
+  const voice = (getInputProps() as any).voice !== false, ots = (cc.setup as any).lx?.ots?.fg as string | undefined;   // the near person of an over-the-shoulder shot shows her back unless staging sets view
   return (
     <AbsoluteFill style={{backgroundColor: '#000'}}>
       {voice && AUDIO.voice && <Audio src={staticFile(AUDIO.voice)} />}
@@ -231,9 +245,10 @@ const Inner: React.FC<{f: number; rt: number; width: number; height: number}> = 
         <Rig c={cc} />
         <Lights f={f} extra={st.extra} at={cc.anchor} />
         <SetBefore d={d} f={f} st={st} cam={cam} vel={vel} tod={tod} />
-        {st.people.map((p, i) => (!p.bg || Math.abs(p.p[0] - cam.x) < 32) && <Character key={i} c={p} f={f} cam={cam} vel={vel[i]} />)}
+        {st.people.map((p, i) => (!p.bg || Math.abs(p.p[0] - cam.x) < 32) && <Character key={i} c={ots === p.who && (!p.view || p.view === 'auto') ? {...p, view: 'back'} : p} f={f} cam={cam} vel={vel[i]} />)}
         <SetAfter d={d} f={f} st={st} cam={cam} vel={vel} tod={tod} />
         <FX f={f} people={st.people} carts={st.carts} cam={cam} />
+        <Guard tag={`shot ${cc.shot} key ${cc.key} frame ${Math.round(rt * 30)}`} />
         <Post k={k} focus={cc.fd} cInf={cc.cInf} tod={tod} anchor={cc.anchor} sc={sceneAt(f, SCENES)} />
       </ThreeCanvas>
       </div>

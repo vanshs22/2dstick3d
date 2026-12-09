@@ -1,5 +1,7 @@
 # Scene logic: make every frame physically and narratively correct
 
+> OLD ENGINE (`stickworld/`), not for kit videos. A kit video follows the KIT-VIDEO QUICKSTART in `SKILL.md`; this page is kept for measurements and ideas (`LEGACY_STICKWORLD.md`).
+
 Read this before staging any shot. Every rule here comes from a defect found while matching the reference frames.
 The engine enforces some rules (`stickworld/web/char.js` validator, `card()` warnings). The rest you must apply when
 planning.

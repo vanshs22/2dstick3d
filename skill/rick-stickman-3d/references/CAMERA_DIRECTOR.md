@@ -1,5 +1,7 @@
 # Camera director (web/camdir.js)
 
+> OLD ENGINE (`stickworld/`), not for kit videos. A kit video follows the KIT-VIDEO QUICKSTART in `SKILL.md`; this page is kept for measurements and ideas (`LEGACY_STICKWORLD.md`).
+
 `plan(beats)` turns a beat list into `cinema.js` shots; `qcShot()` checks framing. Test: `node stickworld/tools/camdir_test.mjs`.
 
 ## Rules (measured from the reference video and the shot-director / cinematic-skills packs)

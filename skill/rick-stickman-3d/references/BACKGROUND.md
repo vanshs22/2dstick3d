@@ -1,5 +1,7 @@
 # Backgrounds: making the 3D world read like the references
 
+> Written for the old `stickworld/` engine. For a kit place use `PLACE_RECIPES.md` and `PLAN_FILES.md`; the ideas here are background only (`LEGACY_STICKWORLD.md`).
+
 ## What makes the reference sets look 3D (and what implements it)
 | trait in the refs | how we do it | where |
 |---|---|---|

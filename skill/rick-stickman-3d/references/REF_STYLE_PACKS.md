@@ -1,5 +1,7 @@
 # Style packs learned (Stick3D pack, shorts kit, history-bean kit, Blender skill guide, freshstack, cinematic-skills)
 
+> OLD ENGINE (`stickworld/`), not for kit videos. A kit video follows the KIT-VIDEO QUICKSTART in `SKILL.md`; this page is kept for measurements and ideas (`LEGACY_STICKWORLD.md`).
+
 Honest limit stated by the packs: the reference look is inked cartoon-3D with FLAT stickman sprites in a 3D set, not volumetric photoreal people.
 
 ## Look

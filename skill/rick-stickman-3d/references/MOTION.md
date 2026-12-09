@@ -1,5 +1,7 @@
 # Motion, takes, timing and sound (the film layer)
 
+> OLD ENGINE (`stickworld/`), not for kit videos. A kit video follows the KIT-VIDEO QUICKSTART in `SKILL.md`; this page is kept for measurements and ideas (`LEGACY_STICKWORLD.md`).
+
 Sources: our own measurements (`refs/RICK_MEASURED.md`, 141 shots), the kits' measured camera study ("Premium Light
 Kit" 03_CAMERA_GRAMMAR: three refs checked by eye) and the "3D Animation Master Prompts" method. Numbers, not adjectives.
 

@@ -1,5 +1,7 @@
 # Places: building ANY real-world scene (not only the references)
 
+> Written for the old `stickworld/` engine. For a kit place use `PLACE_RECIPES.md` and `PLAN_FILES.md`; the ideas here are background only (`LEGACY_STICKWORLD.md`).
+
 A story place is DATA, built by one generic builder: `stickworld/sets/place.js`. Never hand-code a new world from boxes.
 
 ```js

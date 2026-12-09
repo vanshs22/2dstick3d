@@ -1,5 +1,7 @@
 # Story formula (measured from 20 Rick's Clips transcripts, `refs/scripts/`)
 
+**Kit videos are 30 s: 28 to 30 s of voice is about 86 words (the kit voice speaks about 3.0 words/s, the 8 stories 15_chip..22_noon_cannon have 74 to 90 words). The 200-307 words, 57-79 s and 3.7 words/s below are measured on the 60 s reference videos and the old engine; use this page for the beat skeleton and hook shapes, not for length.**
+
 ## Numbers
 | metric | range | median |
 |---|---|---|

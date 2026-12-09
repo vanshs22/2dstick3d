@@ -9,6 +9,8 @@
                                               review.json records its draft_sha256, a changed draft prints a warning.
   tools/review.py ok <video> --final          also needs the draft MP4 (build/<v>.draft.mp4) and its sha256 recorded in
                                               review.json, matching the file: stills alone are not enough for a final render
+  tools/review.py ok <video>  also refuses: stills made under NOGATE=1 (review/NOGATE flag, 'nogate' in review.json), any BLACK pixel-QA flag, and any
+                                              other flag in review.json qa_flags (tools/still_qa.py) without a reply 'read: ...' in review.json qa
   tools/review.py draft <video>               record the draft MP4's sha256 in review.json (run after watching the draft)
 
 Every gate passed on the first tea-bag animatic while it showed a shop that was not there, a floating white cube, a clipped card and
@@ -42,8 +44,8 @@ def rows(v):
           "for (let fr = 0; fr < TOTAL; fr += 3) { const f = oldF(fr / 30), H = (ST as any).HELD ? (ST as any).HELD : () => ({});\n"
           "  if (JSON.stringify(H(f)) !== JSON.stringify(H(f + 6)) || ST.stage(f).people.some((q: any) => q.sit || q.hold || q.basket || /sit|kneel|carry|crouch/.test(q.act ?? ''))) body.push(fr); }\n"
           "console.log(JSON.stringify({cuts: SHOT_REAL, words: WORDS_REAL, end: END_REAL, body}));\n")
-    tmp = os.path.join(root, 'src', '_review.ts'); open(tmp, 'w').write(js)
-    try: out = subprocess.run(['npx', 'tsx', '--tsconfig', f'src/videos/{v}/tsconfig.json', 'src/_review.ts'], cwd=root, capture_output=True, text=True, check=True).stdout
+    tmp = os.path.join(root, 'src', f'_review_{v}.ts'); open(tmp, 'w').write(js)   # per-video name: two reviews at once must not delete each other's file
+    try: out = subprocess.run(['npx', 'tsx', '--tsconfig', f'src/videos/{v}/tsconfig.json', f'src/_review_{v}.ts'], cwd=root, capture_output=True, text=True, check=True).stdout
     finally: os.remove(tmp)
     T = json.loads(out.strip().splitlines()[-1]); shots = json.load(open(os.path.join(vdir(v), 'plan', 'shots.json')))
     story = json.load(open(os.path.join(vdir(v), 'plan', 'story.json')))
@@ -78,9 +80,16 @@ elif cmd == 'sheet':
             line += w + ' '
         L.append(line)
         for j, t in enumerate(L[:4]): g.text((x + 4, y + H + 2 + j * 15), t, fill='#eee', font=font)
-    os.makedirs(os.path.join(vdir(v), 'review'), exist_ok=True); sheet.save(os.path.join(vdir(v), 'review', 'sheet.jpg'), quality=88)
+    os.makedirs(os.path.join(vdir(v), 'review'), exist_ok=True)
+    nogate = os.path.join(d, 'NOGATE'); flag = os.path.join(vdir(v), 'review', 'NOGATE')   # stills.sh writes <d>/NOGATE when they were rendered with NOGATE=1 and failing gates
+    if os.path.exists(nogate):
+        g.rectangle((0, 0, cols * W, 22), fill='#c00'); g.text((6, 4), 'GATES NOT CLEAN: stills are for looking only, review.json cannot be marked PASS from them', fill='#fff', font=font)
+        open(flag, 'w').write(open(nogate).read())
+    elif os.path.exists(flag): os.remove(flag)
+    sheet.save(os.path.join(vdir(v), 'review', 'sheet.jpg'), quality=88)
     rv = {"plan": plan_hash(v), "questions": QUESTIONS, "how": "look at review/sheet.jpg (and the full-size stills); for each shot answer every question; PASS only when all are yes, else FAIL with what is wrong, fix the plan and run review again",
           "shots": {n: {"verdict": "TODO", "notes": ""} for n, _, _ in R}}
+    if os.path.exists(nogate): rv['nogate'] = True
     # BODY shots (someone sits, kneels, carries or holds): a 270 px thumbnail hid a sitter whose thighs bent backward, in front of a
     # chair nobody could see (tea-bag review 3, passed by mistake). Their stills go on body.jpg at full size, and their notes must
     # start with "body:" and say what the body does (where the hips are, which way the thighs point, what the hands are on).
@@ -106,7 +115,12 @@ elif cmd == 'ok':
     if not os.path.exists(p): print('REVIEW: none (run tools/review.sh first)'); sys.exit(1)
     rv = json.load(open(p))
     if rv.get('plan') != plan_hash(v): print('REVIEW: stale (the plan or the words changed since the review): run tools/review.sh again'); sys.exit(1)
-    bad = [f"{n}: {s['verdict']} {s.get('notes', '')}" for n, s in rv['shots'].items() if s.get('verdict') != 'PASS']
+    bad = []
+    if os.path.exists(os.path.join(os.path.dirname(p), 'NOGATE')) or rv.get('nogate'):
+        bad.append('stills were made with NOGATE=1 while gates failed (GATES NOT CLEAN): looking only. Fix the gates, then run tools/review.sh again without NOGATE')
+    bad += [f"{k}: pixel QA flag BLACK ({', '.join(x)}): the frame is black; fix the shot and run tools/review.sh again" for k, x in rv.get('qa_flags', {}).items() if k.endswith(':BLACK')]
+    bad += [f"{k}: pixel QA flag ({'; '.join(rv['qa_flags'].get(k, []))}) has no reply: write 'read: ...' in review.json qa -> {k} (see review/QA.md)" for k, a in rv.get('qa', {}).items() if not str(a).startswith('read:')]
+    bad += [f"{n}: {s['verdict']} {s.get('notes', '')}" for n, s in rv['shots'].items() if s.get('verdict') != 'PASS']
     bad += [f"{n}: BODY shot without a 'body:' note (look at review/body.jpg full size)" for n in rv.get('body', []) if not rv['shots'].get(n, {}).get('notes', '').startswith('body:')]
     if not rv.get('direction', 'read:').startswith('read:'): bad.append("direction: review/DIRECTION.md not read (fill 'direction' with 'read: ...')")
     if not rv.get('panel', 'read:').startswith('read:'): bad.append("panel: review/PANEL.md not done (run tools/panel_prep.py, fill 'panel' with 'read: ...')")

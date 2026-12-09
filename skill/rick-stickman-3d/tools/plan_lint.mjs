@@ -1,6 +1,10 @@
 #!/usr/bin/env node
-// plan_lint.mjs <planDir> [--kit <kitDir>] [--words <words.json>]
+// plan_lint.mjs <planDir|videoDir> [--kit <kitDir>] [--words <words.json>]
+//   e.g. node skill/rick-stickman-3d/tools/plan_lint.mjs experimental/mromi_style/kit/src/videos/23_name
+// --kit defaults to the repo's kit (../../../experimental/mromi_style/kit from this script) when it is there.
 // Lints the five plan files (story, world, scenes, acting, shots). Rules: references/PLAN_FILES.md "Lint".
+// Also catches what would make plan_build --check throw (start before its cut, a word ref that hits an earlier use of the word,
+// a gaze/contact/blocking target that is not in the place on screen) and digits in the script (numerals cannot be aligned).
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -8,12 +12,14 @@ import { fileURLToPath } from 'node:url';
 
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf(k); return i < 0 ? d : args.splice(i, 2)[1]; };
-const kitDir = opt('--kit', '/tmp/rk/animated-shorts-kit/code');
+const here = path.dirname(fileURLToPath(import.meta.url));
+const repoKit = path.resolve(here, '../../../experimental/mromi_style/kit');
+const kitDir = opt('--kit', repoKit);
 const wordsArg = opt('--words');
 const noStory = (() => { const i = args.indexOf('--no-story'); return i >= 0 && !!args.splice(i, 1); })();   // plan_lint_test.sh only: story rules have story_lint_test.sh
 let planDir = args[0];
-if (!planDir) { console.error('usage: plan_lint.mjs <planDir> [--kit <kitDir>] [--words <words.json>]'); process.exit(2); }
-const schemaDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '../templates/plan');
+if (!planDir) { console.error(`usage: plan_lint.mjs <planDir|videoDir> [--kit <kitDir>] [--words <words.json>]   (default kit: ${repoKit})`); process.exit(2); }
+const schemaDir = path.join(here, '../templates/plan');
 const NAMES = ['story', 'world', 'scenes', 'acting', 'shots'];
 // a <videoDir> works too: its plan/ is used
 if (planDir && fs.existsSync(path.join(planDir, 'plan/story.json'))) planDir = path.join(planDir, 'plan');
@@ -36,7 +42,7 @@ if (fails.length) finish();
 const wordsFile = wordsArg ?? [path.join(planDir, 'words.json'), path.join(planDir, '..', 'audio', 'words.json')].find((p) => fs.existsSync(p)) ?? path.join(planDir, 'words.json');   // a video's voice words live in audio/
 const words = fs.existsSync(wordsFile) ? JSON.parse(fs.readFileSync(wordsFile, 'utf8')) : [];
 const phFile = path.join(kitDir, 'src/engine/set/ph_dims.ts');
-if (!fs.existsSync(phFile)) { console.error(`plan_lint: no ${phFile} (pass --kit <kitDir>)`); process.exit(2); }
+if (!fs.existsSync(phFile)) { console.error(`plan_lint: no ${phFile}: pass --kit <kitDir> (the default is ${repoKit}, which has no such kit)`); process.exit(2); }
 const phSrc = fs.readFileSync(phFile, 'utf8');
 const phBlock = phSrc.slice(phSrc.indexOf('PH_H'), phSrc.indexOf('};', phSrc.indexOf('PH_H')));
 const PH_V = Object.fromEntries([...phBlock.matchAll(/^\s*['"]?([\w.-]+)['"]?\s*:\s*([\d.]+)/gm)].map(m => [m[1], +m[2]]));
@@ -71,8 +77,18 @@ const resolve = ref => {
   const [w, n] = String(ref).split('#');
   return words.filter(x => norm(x[0]) === norm(w))[(Number(n) || 1) - 1]?.[1] ?? null;
 };
-const checkRef = (ref, file, where) => { if (ref != null && resolve(ref) == null) fail('ref', file, `${where}: word "${ref}" not in the script`); };
+const occ = ref => words.filter(x => norm(x[0]) === norm(String(ref).split('#')[0])).map(x => x[1]);   // every time a word is spoken
+const checkRef = (ref, file, where) => {
+  if (ref == null || typeof ref === 'number') return;
+  const [w, n] = String(ref).split('#'), t = occ(ref);
+  if (n !== undefined && !(Number(n) >= 1)) fail('ref', file, `${where}: "${ref}": the occurrence after # must be 1 or more`);
+  else if (resolve(ref) == null) fail('ref', file, `${where}: word "${ref}" not in the script` + (t.length ? ` (it is spoken ${t.length} time${t.length > 1 ? 's' : ''}, at ${t.join(', ')} s: use ${t.length > 1 ? `${w}#1 to ${w}#${t.length}` : w})` : ''));
+};
 shots.forEach((s, i) => ['start', 'land', 'cut_word'].forEach(k => checkRef(s[k], 'shots.json', `[${i}] "${s.name}".${k}`)));
+shots.forEach((s, i) => checkRef(s.pull?.at_word, 'shots.json', `[${i}] "${s.name}".pull.at_word`));
+// script: a numeral in the script is not a word the voice says ("1945" is spoken "nineteen forty five"), so it cannot be aligned and
+// its time (and the next word's) is wrong. words.json comes from script.txt: spell numbers out there and run new_video.sh again.
+words.forEach(([w, t]) => { if (/\d/.test(w)) fail('script', 'words.json', `the script has "${w}" at ${t} s: a numeral cannot be aligned to the voice; spell it out in script.txt ("nineteen forty five") and run new_video.sh again`); });
 acting.forEach((a, i) => {
   for (const k of ['faces', 'gaze', 'pose', 'blocking']) arr(a[k]).forEach((c, j) => checkRef(c[0], 'acting.json', `[${i}].${k}[${j}] ${a.who}`));
   arr(a.contacts).forEach((c, j) => ['from', 'to'].forEach(k => checkRef(c[k], 'acting.json', `[${i}].contacts[${j}].${k} ${a.who}`)));
@@ -159,12 +175,54 @@ const EPS = 1e-6;
 const cuts = shots.map((s, i) => resolve(s.cut_word ?? s.start));
 const spans = shots.map((s, i) => ({ s, a: cuts[i], b: i + 1 < shots.length ? cuts[i + 1] : story.length }))
   .filter(x => x.a != null && x.b != null);
+const hint = ref => { const t = typeof ref === 'string' ? occ(ref) : []; return t.length > 1 ? ` ("${String(ref).split('#')[0]}" is spoken at ${t.join(', ')} s; a plain word is its first use)` : ''; };
 // cuts must run forward in time (a word ref takes the FIRST time the word is spoken: "bag" in "tea bag" is not the later "bag"; use bag#2)
-cuts.forEach((c, i) => { if (i && c != null && cuts[i - 1] != null && c <= cuts[i - 1]) fail('cut_order', 'shots.json', `shot ${shots[i].name} cuts at ${c} s, not after ${shots[i - 1].name} (${cuts[i - 1]} s): a word ref hit an earlier use of the word? add #n`); });
+cuts.forEach((c, i) => { if (i && c != null && cuts[i - 1] != null && c <= cuts[i - 1]) fail('cut_order', 'shots.json', `shot ${shots[i].name} cuts at ${c} s, not after ${shots[i - 1].name} (${cuts[i - 1]} s): a word ref hit an earlier use of the word? add #n${hint(shots[i].cut_word ?? shots[i].start)}`); });
 // the move must land at least 3 frames before the next cut, or the landing is never seen (engine/camera/direct.ts throws the same)
 shots.forEach((sh, i) => { const l = resolve(sh.land), st = resolve(sh.start), n = cuts[i + 1];
   if (l != null && st != null && !(l > st)) fail('land', 'shots.json', `shot ${sh.name} lands at ${l} s, not after its start (${st} s): a word ref hit an earlier use of the word? add #n`);
   else if (l != null && n != null && cuts[i] != null && n > cuts[i] && l > n - 0.1 + EPS) fail('land', 'shots.json', `shot ${sh.name} lands at ${l} s, less than 3 frames before the next cut (${n} s): land on an earlier word`); });
+// start_cut: the camera move starts at or after the shot's own cut (engine/camera/direct.ts throws "start .. is before its cut"). The
+// first shot cuts at 0. A shock/transition intent moves its start into its frame range first, and needs that many frames cut-to-land.
+const FRAMES = {shock: [4, 8], transition: [6, 10]};   // engine/camera/direct.ts INTENTS[].frames
+shots.forEach((sh, i) => {
+  const cut = i ? cuts[i] : 0, land = resolve(sh.land); let st = resolve(sh.start);
+  if (cut == null || st == null || land == null) return;
+  const fr = FRAMES[sh.intent];
+  if (fr) {
+    const room = (land - cut) * 30 + 1e-6;
+    if (room < fr[0]) { fail('land', 'shots.json', `shot ${sh.name}: a ${sh.intent} needs ${fr[0]}+ frames between its cut (${cut} s) and its land word (${land} s), it has ${room.toFixed(1)}`); return; }
+    const len = (land - st) * 30; if (len < fr[0] || len > fr[1]) st = land - Math.min(room, (fr[0] + fr[1]) / 2) / 30;
+  }
+  if (st < cut - 1e-6) fail('start_cut', 'shots.json', `shot ${sh.name}: start ${st.toFixed(2)} s is before its cut ${cut.toFixed(2)} s (${sh.cut_word !== undefined ? 'cut_word' : 'start'}): start the move at or after the cut${hint(sh.start)}`);
+});
+// place_ref: what an acting row points at must exist in the place on screen at that time (engine/plan/plan.ts throws "gaze .. is
+// neither a person nor an object of <place>"). The place switches on the cut FRAME, as the camera cuts.
+const cutsE = shots.map((s, i) => (i ? cuts[i] : 0));
+const placeAt = t => { let cur = shots[0]; shots.forEach((s, i) => { if (cutsE[i] != null && Math.round(cutsE[i] * 30) <= Math.round(t * 30 + 1e-6)) cur = s; }); return sceneById[cur?.scene]?.place; };
+const cast = new Set(acting.map(a => a.who));
+const inPl = (pid, id) => arr(world[pid]?.objects).some(o => o.id === id);
+const ordered = cutsE.every((c, i) => c != null && (!i || c > cutsE[i - 1]));   // with cuts out of order (cut_order) the place on screen is unknown
+// A person is drawn only while the place of their latest blocking key is on screen; a gaze/contact target is looked up in the place on
+// screen at every drawn frame, so it is checked frame by frame like the engine does. A blocking object key is looked up at its own time.
+if (ordered) {
+  const end = Math.max(Number(story.length) || 0, words.length ? words.at(-1)[2] : 0), seen = new Set();
+  const bad = (who, what, id, t, pid) => { const k = `${who}/${what}/${id}`; if (!seen.has(k)) { seen.add(k); fail('place_ref', 'acting.json', `${who}.${what} "${id}" is not an object of place "${pid}", the place on screen at ${t.toFixed(2)} s with ${who} drawn there: look at an object of "${pid}", or move the key so "${id}"'s place is on screen`); } };
+  for (const who of cast) {
+    const rows = acting.filter(a => a.who === who), keys = k => rows.flatMap(r => arr(r[k]).map(([ref, v]) => ({t: resolve(ref), v}))).filter(x => x.t != null).sort((p, q) => p.t - q.t);
+    const block = keys('blocking').map(b => ({...b, place: placeAt(b.t)})), gaze = keys('gaze');
+    const ct = rows.flatMap(r => arr(r.contacts)).map(c => ({...c, t0: resolve(c.from), t1: resolve(c.to)})).filter(c => c.t0 != null && c.t1 != null && c.hand !== 'seat');
+    for (const b of block) if (typeof b.v === 'string' && b.place && world[b.place] && !inPl(b.place, b.v)) bad(who, 'blocking', b.v, b.t, b.place);
+    for (const c of ct) if (c.hand === 'both') { const pid = placeAt(c.t0); if (pid && world[pid] && !inPl(pid, c.object)) bad(who, 'contact', c.object, c.t0, pid); }
+    for (let f = 0; block.length && f <= Math.ceil(end * 30); f++) {
+      const t = f / 30, pid = placeAt(t), lb = block.filter(b => b.t <= t + 1e-6).at(-1);
+      if (!lb || lb.place !== pid || !world[pid]) continue;
+      const g = gaze.filter(x => x.t <= t + 1e-6).at(-1)?.v;
+      if (g && g !== 'cam' && !cast.has(g) && !inPl(pid, g)) bad(who, 'gaze', g, t, pid);
+      for (const c of ct) if (c.hand !== 'both' && t >= c.t0 && t < c.t1 + 0.2 && !inPl(pid, c.object)) bad(who, 'contact', c.object, t, pid);
+    }
+  }
+}
 const subIds = s => String(s.sub ?? '').split('+').filter(p => !p.startsWith('pos:')).map(p => p.replace(/^(who|arms|prop|hand):/, ''));
 
 // ---- 5. face gap (a lookbook is a look test with no performance: skipped, like the story lint)
@@ -210,7 +268,7 @@ const inPlace = (shot, id) => arr(world[sceneById[shot.scene]?.place]?.objects).
 arr(story.nouns).forEach((n, i) => {
   if (!objs[n.object]) { fail('ref', 'story.json', `nouns[${i}]: object "${n.object}" not in world.json`); return; }
   const t = resolve(n.word);
-  if (t == null) return;
+  if (t == null || cuts.some(c => c == null)) return;   // an unresolved ref (rule ref) is reported once, not again as a missing noun
   // an object carried by a person (a 'both' contact) or sat in or on (a 'seat' contact: the driver of a car) is framed with them
   const carriers = acting.filter(a => arr(a.contacts).some(c => (c.hand === 'both' || c.hand === 'seat') && c.object === n.object)).map(a => a.who);
   const framed = spans.some(x => (subIds(x.s).includes(n.object) || subIds(x.s).some(p => carriers.includes(p)) || x.s.fg === n.object || sceneById[x.s.scene]?.layers?.landmark === n.object) && inPlace(x.s, n.object) && x.a <= t + 0.1 + EPS && x.b >= t - 0.1 - EPS);
@@ -317,7 +375,7 @@ words.forEach(([w, t]) => {
 });
 
 // ---- 13. story (REALISM_PLAN 6): hook, TURN, JOKE, slideshow, scene want/obstacle/change live in story_lint.mjs; its failures count here
-if (!noStory) { const r = spawnSync(process.execPath, [path.join(path.dirname(fileURLToPath(import.meta.url)), 'story_lint.mjs'), planDir, ...(wordsArg ? ['--words', wordsArg] : [])], {encoding: 'utf8'});
+if (!noStory) { const r = spawnSync(process.execPath, [path.join(here, 'story_lint.mjs'), planDir, ...(wordsArg ? ['--words', wordsArg] : [])], {encoding: 'utf8'});
   for (const l of r.stdout.split('\n')) { const m = l.match(/^LINT FAIL (\S+) /); if (m && !lintWaived(m[1])) fails.push(l); } }
 
 finish();

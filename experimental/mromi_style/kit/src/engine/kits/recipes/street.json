@@ -1,48 +1,44 @@
 {
  "place": "street",
- "kind": "downtown street exterior",
+ "kind": "downtown street exterior (a wide pavement in front of the shop fronts, the road beyond: wide camera work needs the depth)",
  "landmark": "lamp_1",
  "room": {
-  "w": 14.0,
-  "d": 30.0,
+  "w": 24,
+  "d": 30,
   "h": 0
  },
+ "stage": {
+  "a": [
+   0.35,
+   6.5
+  ],
+  "b": [
+   -0.45,
+   5.2
+  ]
+ },
+ "stage_prop": "shop_2",
  "min": {
-  "fg": 3,
-  "mid": 8,
-  "bg": 4
+  "fg": 4,
+  "mid": 32,
+  "bg": 14
  },
  "objects": [
   {
-   "id": "road",
+   "id": "apron",
    "kind": "ground",
-   "pbr": "road",
+   "pbr": "brick",
    "s": [
-    8,
-    30.0
+    24,
+    3.5
    ],
    "p": [
     0,
-    0,
-    15.0
+    0.0,
+    1.75
    ],
-   "rep": 4,
-   "layer": "bg"
-  },
-  {
-   "id": "walk_near",
-   "kind": "ground",
-   "pbr": "walk",
-   "s": [
-    3,
-    30.0
-   ],
-   "p": [
-    -5.5,
-    0,
-    15.0
-   ],
-   "rep": 3,
+   "rep": 6,
+   "tint": "#b09080",
    "layer": "bg"
   },
   {
@@ -50,31 +46,65 @@
    "kind": "ground",
    "pbr": "walk",
    "s": [
-    3,
-    30.0
+    24,
+    2.5
    ],
    "p": [
-    5.5,
     0,
-    15.0
+    0.0,
+    4.75
    ],
-   "rep": 3,
+   "rep": 6,
    "layer": "bg"
   },
   {
-   "id": "curb_near",
+   "id": "paving",
    "kind": "ground",
    "pbr": "curb",
    "s": [
-    0.25,
-    30.0
+    24,
+    3.0
    ],
    "p": [
-    -4.0,
+    0,
     0.001,
-    15.0
+    7.5
    ],
-   "rep": 1,
+   "rep": 8,
+   "tint": "#c8c0b4",
+   "layer": "bg"
+  },
+  {
+   "id": "walk_edge",
+   "kind": "ground",
+   "pbr": "walk",
+   "s": [
+    24,
+    2.5
+   ],
+   "p": [
+    0,
+    0.0,
+    10.25
+   ],
+   "rep": 6,
+   "layer": "bg"
+  },
+  {
+   "id": "kerb_apron",
+   "kind": "ground",
+   "pbr": "brick",
+   "s": [
+    24,
+    2.4
+   ],
+   "p": [
+    0,
+    0.0,
+    12.7
+   ],
+   "rep": 6,
+   "tint": "#8a7064",
    "layer": "bg"
   },
   {
@@ -82,65 +112,452 @@
    "kind": "ground",
    "pbr": "curb",
    "s": [
-    0.25,
-    30.0
+    24,
+    0.25
    ],
    "p": [
-    4.0,
+    0,
     0.001,
-    15.0
+    14.1
    ],
-   "rep": 1,
+   "rep": 12,
+   "layer": "bg"
+  },
+  {
+   "id": "road",
+   "kind": "ground",
+   "pbr": "road",
+   "s": [
+    24,
+    13.0
+   ],
+   "p": [
+    0,
+    0.0,
+    20.7
+   ],
+   "rep": 4,
+   "layer": "bg"
+  },
+  {
+   "id": "curb_near",
+   "kind": "ground",
+   "pbr": "curb",
+   "s": [
+    24,
+    0.25
+   ],
+   "p": [
+    0,
+    0.001,
+    27.3
+   ],
+   "rep": 12,
+   "layer": "bg"
+  },
+  {
+   "id": "walk_near",
+   "kind": "ground",
+   "pbr": "walk",
+   "s": [
+    24,
+    2.6
+   ],
+   "p": [
+    0,
+    0.0,
+    28.7
+   ],
+   "rep": 6,
    "layer": "bg"
   },
   {
    "id": "facade_near",
-   "kind": "model",
-   "model": "modular_urban_apartments_facade",
+   "kind": "kit",
+   "kit": "Building",
+   "props": {
+    "kit": "modular_urban_apartments_facade",
+    "floors": 4,
+    "ground": [
+     "door_centered_large",
+     "window_centered_large",
+     "window_centered_double",
+     "door_centered_small",
+     "window_centered_large"
+    ],
+    "upper": [
+     "window_centered_large",
+     "window_centered_double",
+     "window_centered_small"
+    ],
+    "lit": 0.0
+   },
    "p": [
-    -7.0,
+    -9.0,
     0,
-    15.0
+    0.8
    ],
-   "ry": 1.5707963267948966,
-   "why": "a backdrop facade",
+   "why": "a closed building block of the facade kit",
+   "layer": "bg"
+  },
+  {
+   "id": "facade_mid",
+   "kind": "kit",
+   "kit": "Building",
+   "props": {
+    "kit": "modular_urban_apartments_facade",
+    "floors": 3,
+    "ground": [
+     "window_centered_large",
+     "door_centered_small",
+     "window_centered_double",
+     "window_centered_large",
+     "door_centered_large"
+    ],
+    "upper": [
+     "window_centered_small",
+     "window_centered_double",
+     "window_centered_large"
+    ],
+    "lit": 0.0
+   },
+   "p": [
+    0.0,
+    0,
+    0.8
+   ],
+   "why": "a closed building block of the facade kit",
    "layer": "bg"
   },
   {
    "id": "facade_far",
-   "kind": "model",
-   "model": "modular_factory_facade",
+   "kind": "kit",
+   "kit": "Building",
+   "props": {
+    "kit": "modular_urban_apartments_facade",
+    "floors": 5,
+    "ground": [
+     "window_centered_double",
+     "door_centered_small",
+     "window_centered_large",
+     "door_centered_large",
+     "window_centered_large"
+    ],
+    "upper": [
+     "window_centered_double",
+     "window_centered_small",
+     "window_centered_large"
+    ],
+    "lit": 0.0
+   },
    "p": [
-    7.0,
+    9.0,
     0,
-    15.0
+    0.8
    ],
-   "ry": -1.5707963267948966,
-   "why": "the other backdrop facade (the catalog's only two)",
+   "why": "a closed building block of the facade kit",
    "layer": "bg"
   },
   {
-   "id": "lamp_1",
-   "kind": "model",
-   "model": "street_lamp_01",
+   "id": "shop_1",
+   "kind": "kit",
+   "kit": "ShopFront",
+   "props": {
+    "s": [
+     2.8,
+     2.2
+    ],
+    "name": "BAKERY",
+    "lit": false
+   },
    "p": [
-    -4.3,
+    -3.4,
     0,
-    8.0
+    1.0
    ],
-   "why": "a street lamp",
+   "why": "a hand-built shop front: the catalog has no shop model",
    "layer": "mid"
   },
   {
-   "id": "lamp_2",
-   "kind": "model",
-   "model": "street_lamp_01",
+   "id": "shop_2",
+   "kind": "kit",
+   "kit": "ShopFront",
+   "props": {
+    "s": [
+     2.8,
+     2.2
+    ],
+    "name": "CAFE",
+    "lit": true
+   },
    "p": [
-    4.3,
+    0.0,
     0,
-    20.0
+    1.0
    ],
-   "why": "a street lamp on the far side",
+   "why": "a hand-built shop front: the catalog has no shop model",
+   "layer": "mid"
+  },
+  {
+   "id": "shop_3",
+   "kind": "kit",
+   "kit": "ShopFront",
+   "props": {
+    "s": [
+     2.8,
+     2.2
+    ],
+    "name": "TEA",
+    "lit": false
+   },
+   "p": [
+    3.4,
+    0,
+    1.0
+   ],
+   "why": "a hand-built shop front: the catalog has no shop model",
+   "layer": "mid"
+  },
+  {
+   "id": "cafe_table_1",
+   "kind": "model",
+   "model": "WoodenTable_02",
+   "p": [
+    -1.2,
+    0,
+    3.3
+   ],
+   "why": "a cafe table outside the shop",
+   "layer": "mid"
+  },
+  {
+   "id": "cafe_chair_1",
+   "kind": "model",
+   "model": "painted_wooden_chair_01",
+   "p": [
+    -1.2,
+    0,
+    3.9
+   ],
+   "ry": 3.1416,
+   "why": "a cafe chair",
+   "layer": "mid"
+  },
+  {
+   "id": "cafe_cup_1",
+   "kind": "model",
+   "model": "tea_set_01",
+   "p": [
+    -1.2,
+    0.251,
+    3.3
+   ],
+   "on": "cafe_table_1",
+   "why": "a cup on the cafe table",
+   "layer": "mid"
+  },
+  {
+   "id": "barrel_1",
+   "kind": "model",
+   "model": "wooden_barrels_01",
+   "p": [
+    6.4,
+    0,
+    2.6
+   ],
+   "why": "barrels outside the shop",
+   "layer": "mid"
+  },
+  {
+   "id": "plant_1",
+   "kind": "model",
+   "model": "potted_plant_01",
+   "p": [
+    -2.2,
+    0,
+    1.9
+   ],
+   "why": "a potted plant by the bakery",
+   "layer": "mid"
+  },
+  {
+   "id": "planter_2",
+   "kind": "model",
+   "model": "planter_box_01",
+   "p": [
+    -0.4,
+    0,
+    1.8
+   ],
+   "why": "a planter by the cafe door",
+   "layer": "mid"
+  },
+  {
+   "id": "bucket_2",
+   "kind": "model",
+   "model": "wooden_bucket_01",
+   "p": [
+    0.9,
+    0,
+    1.9
+   ],
+   "why": "a bucket of flowers",
+   "layer": "mid"
+  },
+  {
+   "id": "crate_2",
+   "kind": "model",
+   "model": "wooden_crate_02",
+   "p": [
+    2.0,
+    0,
+    2.0
+   ],
+   "why": "a crate of goods",
+   "layer": "mid"
+  },
+  {
+   "id": "stool_1",
+   "kind": "model",
+   "model": "wooden_stool_01",
+   "p": [
+    3.2,
+    0,
+    2.2
+   ],
+   "why": "a stool by the tea shop",
+   "layer": "mid"
+  },
+  {
+   "id": "jug_1",
+   "kind": "model",
+   "model": "jug_01",
+   "p": [
+    -3.6,
+    0,
+    2.2
+   ],
+   "why": "a jug on the pavement",
+   "layer": "mid"
+  },
+  {
+   "id": "crate_3",
+   "kind": "model",
+   "model": "wooden_crate_01",
+   "p": [
+    1.3,
+    0,
+    1.5
+   ],
+   "why": "a crate by the cafe window",
+   "layer": "mid"
+  },
+  {
+   "id": "basket_2",
+   "kind": "model",
+   "model": "wicker_basket_01",
+   "p": [
+    -1.3,
+    0,
+    2.3
+   ],
+   "why": "a basket of bread",
+   "layer": "mid"
+  },
+  {
+   "id": "lamp_3",
+   "kind": "model",
+   "model": "street_lamp_02",
+   "p": [
+    0.7,
+    0,
+    2.7
+   ],
+   "why": "a short shop lamp",
+   "layer": "mid"
+  },
+  {
+   "id": "trashbag_2",
+   "kind": "model",
+   "model": "trashbag",
+   "p": [
+    1.9,
+    0,
+    1.4
+   ],
+   "why": "a bag of rubbish",
+   "layer": "mid"
+  },
+  {
+   "id": "basket_3",
+   "kind": "model",
+   "model": "wicker_basket_01",
+   "p": [
+    2.6,
+    0,
+    1.9
+   ],
+   "why": "a basket of fruit",
+   "layer": "mid"
+  },
+  {
+   "id": "jug_2",
+   "kind": "model",
+   "model": "jug_01",
+   "p": [
+    1.0,
+    0,
+    1.7
+   ],
+   "why": "a jug of water",
+   "layer": "mid"
+  },
+  {
+   "id": "pot_1",
+   "kind": "model",
+   "model": "brass_pot_01",
+   "p": [
+    0.2,
+    0,
+    2.3
+   ],
+   "why": "a pot of herbs by the cafe door",
+   "layer": "mid"
+  },
+  {
+   "id": "pot_2",
+   "kind": "model",
+   "model": "pot_enamel_01",
+   "p": [
+    -0.8,
+    0,
+    1.6
+   ],
+   "why": "an enamel pot of flowers",
+   "layer": "mid"
+  },
+  {
+   "id": "tub_1",
+   "kind": "model",
+   "model": "plastic_container",
+   "p": [
+    4.5,
+    0,
+    2.0
+   ],
+   "why": "a tub of goods",
+   "layer": "mid"
+  },
+  {
+   "id": "bottles_1",
+   "kind": "model",
+   "model": "wine_bottles_01",
+   "p": [
+    5.4,
+    0,
+    2.2
+   ],
+   "why": "bottles by the door",
    "layer": "mid"
   },
   {
@@ -148,36 +565,59 @@
    "kind": "model",
    "model": "painted_wooden_bench",
    "p": [
-    -4.3,
+    -5.2,
     0,
-    14.0
+    3.4
    ],
-   "ry": 1.5707963267948966,
-   "why": "a bench against the near curb",
-   "layer": "fg"
+   "why": "a bench against the shop fronts",
+   "layer": "mid"
   },
   {
-   "id": "trash_1",
+   "id": "utility_1",
    "kind": "model",
-   "model": "metal_trash_can",
+   "model": "utility_box_02",
    "p": [
-    -4.3,
+    -12.2,
     0,
-    16.5
+    3.0
    ],
-   "why": "a bin by the bench",
-   "layer": "fg"
+   "why": "a utility box on the pavement",
+   "layer": "bg"
+  },
+  {
+   "id": "lamp_1",
+   "kind": "model",
+   "model": "street_lamp_01",
+   "p": [
+    -7.0,
+    0,
+    12.6
+   ],
+   "why": "a street lamp at the curb",
+   "layer": "mid"
+  },
+  {
+   "id": "lamp_2",
+   "kind": "model",
+   "model": "street_lamp_01",
+   "p": [
+    7.0,
+    0,
+    12.6
+   ],
+   "why": "a second street lamp at the curb",
+   "layer": "mid"
   },
   {
    "id": "hydrant_1",
    "kind": "model",
    "model": "fire_hydrant",
    "p": [
-    4.3,
+    9.4,
     0,
-    11.0
+    11.4
    ],
-   "why": "a fire hydrant",
+   "why": "a fire hydrant at the curb",
    "layer": "mid"
   },
   {
@@ -185,11 +625,25 @@
    "kind": "model",
    "model": "concrete_road_barrier",
    "p": [
-    -1.5,
+    -9.5,
     0,
-    24.0
+    18.0
    ],
-   "why": "a road barrier marking a closed lane",
+   "ry": 1.5708,
+   "why": "a road barrier at the side of the road",
+   "layer": "mid"
+  },
+  {
+   "id": "car_1",
+   "kind": "model",
+   "model": "covered_car",
+   "p": [
+    9.5,
+    0,
+    22.0
+   ],
+   "ry": 1.5708,
+   "why": "a parked car under a cover",
    "layer": "mid"
   },
   {
@@ -197,55 +651,102 @@
    "kind": "model",
    "model": "water_manhole_cover",
    "p": [
-    0,
+    0.5,
     0.002,
-    18.0
+    21.0
    ],
-   "why": "a manhole cover flush with the road",
+   "why": "a manhole cover in the road",
    "layer": "bg"
   },
   {
-   "id": "utility_1",
+   "id": "bin_2",
    "kind": "model",
-   "model": "utility_box_02",
+   "model": "metal_trash_can",
    "p": [
-    4.0,
+    3.6,
     0,
-    6.0
+    2.6
    ],
-   "why": "a utility box at the curb",
+   "why": "a bin by the shop fronts",
    "layer": "mid"
+  },
+  {
+   "id": "trashbag_1",
+   "kind": "model",
+   "model": "trashbag",
+   "p": [
+    4.4,
+    0,
+    2.7
+   ],
+   "why": "a bag of rubbish by the bin",
+   "layer": "mid"
+  },
+  {
+   "id": "basket_1",
+   "kind": "model",
+   "model": "wicker_basket_01",
+   "p": [
+    -3.0,
+    0,
+    3.6
+   ],
+   "why": "a basket on the pavement",
+   "layer": "mid"
+  },
+  {
+   "id": "trash_1",
+   "kind": "model",
+   "model": "metal_trash_can",
+   "p": [
+    -3.4,
+    0,
+    9.0
+   ],
+   "why": "a street bin",
+   "layer": "fg"
+  },
+  {
+   "id": "planter_1",
+   "kind": "model",
+   "model": "planter_box_01",
+   "p": [
+    3.4,
+    0,
+    9.4
+   ],
+   "why": "a planter box",
+   "layer": "fg"
   },
   {
    "id": "crate_1",
    "kind": "model",
    "model": "wooden_crate_01",
    "p": [
-    -4.0,
+    2.2,
     0,
-    4.0
+    9.0
    ],
-   "why": "a delivery crate left on the sidewalk",
+   "why": "a box of goods",
    "layer": "fg"
   },
   {
-   "id": "car_1",
+   "id": "bucket_1",
    "kind": "model",
-   "model": "covered_car",
+   "model": "wooden_bucket_01",
    "p": [
-    -4.3,
+    -2.2,
     0,
-    22.0
+    9.8
    ],
-   "ry": 1.5707963267948966,
-   "why": "a parked car, tarp-covered: the catalog has no uncovered car model",
-   "layer": "mid"
+   "why": "a bucket",
+   "layer": "fg"
   }
  ],
  "gaps": [
   "no uncovered car/vehicle model: covered_car is a tarp over a car shape",
-  "only two facade kits exist (modular_urban_apartments_facade, modular_factory_facade): no small shopfront variety",
-  "no traffic light or road sign model",
-  "no door model for the facades (they are backdrop models, not walk-in buildings)"
+  "one facade kit family (modular_urban_apartments_facade via the Building kit): no shopfront variety",
+  "no traffic light or road-sign model",
+  "a Building is a closed block of the facade kit: the old recipe placed the facade models whole, which read as loose panels with sky between them"
  ]
 }

@@ -1,5 +1,7 @@
 # Film production system (phase 3): how a short animated documentary is made here
 
+> OLD ENGINE (`stickworld/`), not for kit videos. A kit video follows the KIT-VIDEO QUICKSTART in `SKILL.md`; this page is kept for measurements and ideas (`LEGACY_STICKWORLD.md`).
+
 Pipeline, each stage with an owner, outputs and a gate. A stage may not start until the gate before it passes.
 `SCRIPT -> STORY STRUCTURE -> VISUAL DIRECTION -> SHOT DESIGN -> ASSETS -> SCENE CONSTRUCTION -> CHARACTER ANIMATION -> CINEMATOGRAPHY -> RENDER -> EDIT -> SOUND -> FINAL QC`
 

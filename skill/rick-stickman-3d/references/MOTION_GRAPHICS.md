@@ -1,5 +1,7 @@
 # Captions, graphic cards and dissolves
 
+> `K` = `experimental/mromi_style/kit`, `SK` = `skill/rick-stickman-3d`; `K/tools` and `SK/tools` are different folders.
+
 ## Captions (kit: `src/engine/look/captions.ts`)
 
 `chunkCaps(WORDS)` makes the captions from the voice's word timing; `Video.tsx` uses it for every video (the old `CAPS` in
@@ -34,8 +36,8 @@ Use a card where the story states a fact that a picture of the place cannot show
 ## Dissolves
 
 A shot with `"transition": "dissolve4"` in shots.json dissolves in over 4 frames. In `takes.ts`:
-`export const DISSOLVES = dissolvesOf(SHOTS, SHOT_REAL);` (`engine/camera/direct.ts`). `tools/render.sh` then runs
-`tools/dissolve.py` on the rendered picture: from the cut, 4 frames blend the last frame of the outgoing shot into the incoming
+`export const DISSOLVES = dissolvesOf(SHOTS, SHOT_REAL);` (`engine/camera/direct.ts`). `K/tools/render.sh` then runs
+`K/tools/dissolve.py` on the rendered picture: from the cut, 4 frames blend the last frame of the outgoing shot into the incoming
 shot (20, 40, 60, 80 %). Use dissolves only at a change of place or time; a cut inside a scene stays a hard cut. Whips across a
 place change come from `whipsOf()` (CAMERA_DIRECTION.md).
 

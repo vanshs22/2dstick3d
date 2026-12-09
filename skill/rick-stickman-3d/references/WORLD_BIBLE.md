@@ -1,5 +1,7 @@
 # World bible: the set comes from world.json
 
+> `K` = `experimental/mromi_style/kit`, `SK` = `skill/rick-stickman-3d`; `K/tools` and `SK/tools` are different folders.
+
 Every place of a story is written once, in `plan/world.json` (fields: PLAN_FILES.md, "world.json"). The video's set draws it
 with `<World>` (`src/engine/set/world.tsx` in the kit). The same object is in the same place from every angle and in every shot,
 because nothing in the set reads the shot or the camera.
@@ -22,11 +24,11 @@ goes in set code: add it to world.json.
 ## Real size (SCALE)
 
 - A model with no `h` is drawn at its real height: `PH_H[model] * RS`. `PH_H` is measured from each model's mesh by
-  `tools/ph_dims.py` (Poly Haven glTFs are in metres). The Poly Haven API dimensions were wrong for some assets: grass_medium_01
+  `K/tools/ph_dims.py` (Poly Haven glTFs are in metres). The Poly Haven API dimensions were wrong for some assets: grass_medium_01
   said 1.18 m for a 0.34 m mesh, flower_gazania 0.40 m for 0.17 m.
 - `h` is in real metres. More than 10 % off the real size needs a `why`.
 - `plan_lint.mjs --kit <kit>` fails `scale` when a used model's `PH_H` no longer matches its mesh, or its files are incomplete.
-  Re-run `python3 tools/ph_dims.py` in the kit after adding models.
+  Re-run `python3 K/tools/ph_dims.py` in the kit after adding models.
 
 ## Continuity
 

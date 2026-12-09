@@ -1,6 +1,8 @@
 # Plan files
 
-Every video is planned in five JSON files in `<videoDir>/plan/` before any scene code is written. Code generated from a plan is cheap to throw away; a plan is cheap to fix. A plan also lets `tools/plan_lint.mjs` catch a missing layer, a dead face or an unframed noun before a single frame renders.
+Paths: `SK` = `skill/rick-stickman-3d` (plan tools: `SK/tools/plan_lint.mjs`, `plan_build.mjs`, `new_video.sh`), `K` = `experimental/mromi_style/kit` (engine, gates: `K/tools/gate.sh`). Two different `tools/` folders; run from the repo root. The whole sequence is the KIT-VIDEO QUICKSTART in `SKILL.md`.
+
+Every video is planned in five JSON files in `<videoDir>/plan/` (`K/src/videos/<id>/plan/`; plus an optional `cards.json`) before any scene code is written. Code generated from a plan is cheap to throw away; a plan is cheap to fix. A plan also lets `SK/tools/plan_lint.mjs` catch a missing layer, a dead face or an unframed noun before a single frame renders.
 
 Schemas (JSON Schema draft 2020-12) live in `templates/plan/*.schema.json`. They check shape only: required fields, types and enums. Cross-file rules belong to the lint (see the end). `templates/plan/selftest.py` checks the schemas and the five examples below.
 
@@ -18,14 +20,16 @@ A word reference (`wordRef`) is either a word of the script or a time in seconds
 
 ## story.json
 
-The `kit_story_lint.mjs` format plus `nouns` and an optional `kind`.
+What is said and why it works: `length`, `true`, `invented`, `types`, `nouns`, the `hook`/`turn`/`joke` that `story_lint.mjs` checks, `waivers`, and an optional `kind`.
 
 - `kind`: `story` (default) or `lookbook`. A lookbook has no narration and no performance, so the story lint and the `face_gap` rule are skipped. `true` and `invented` are then optional, and `length` may be any positive integer.
-- `length`: integer seconds. For a story it must be 30, 45 or 60.
+- `length`: integer seconds. For a story it must be 30, 45 or 60. A 30 s story is 28 to 30 s of voice, about 86 words (the voice speaks about 3.0 words/s).
 - `true`: string. The true fact the story stands on. Required for a story.
 - `invented`: string. What is invented around the fact. Required for a story.
 - `types`: object, beat id to one of HOOK, SETUP, DOUBT, ESCALATE, TURN, REVEAL or BUTTON.
 - `nouns`: array of `{word: wordRef, object: world object id}`. Every noun the narration names that the viewer must see. Can be empty.
+- `hook {picture, line}`, `turn {beat}`, `joke {setup, payoff}`: required by `story_lint.mjs` (run by plan_lint). `picture` is what is visibly odd in the first 1.5 s; `line` is the first spoken line (12 words or fewer, no year and no capitalised name in its first 3 words); `turn.beat` is the id of the beat typed TURN; `joke.setup` and `joke.payoff` are SHOT NAMES whose cuts are at least 4 s apart (renaming or splitting a shot breaks them). Each scene in `scenes.json` also needs `want`, `obstacle`, `change`.
+- `waivers`: array of `{key, kind, rule?, why}` copied into the generated `solids.ts` `GATE_WAIVERS`; `kind: "LINT"` waives a lint rule, any other kind a gate (`why` required). Re-run `plan_build` after editing it (`gate.sh` does when the plan is newer than `set.tsx`). Waivers record real exceptions; they are not a way to pass.
 
 ```json story
 {"length": 30, "true": "Harbour lights were lit by hand until 1950.", "invented": "One keeper forgot.",
@@ -50,7 +54,7 @@ An object has `id`, `kind` and `p: [x, y, z]` (kit units: the rig is about 1 m t
   - Set pieces: Building (`{kit, floors, ground, upper, lit}`; `lit` 0-1 = share of windows glowing at night), SeaReal, Bx (`p` = centre), Pl, Scatter, Cyl (`p` = bottom).
   - Built story props (`set/props.tsx`, `p` = bottom centre unless noted): Pouch (`{h}`: a tied cloth tea bag with a tag), Teacup (`{r, h, bagAt}`: porcelain cup of tea on a saucer; from `bagAt` seconds a pouch sits in the tea), Sign (`{s: [w, h], text, glow}`, `p` = centre, hung on a wall), Shelves (`{s: [w, h, d], n}`: a shelf unit full of tins), ShopFront (`{s: [w, h], name, lit}`: display window, door, awning and name board, facing +z).
   - More built props (kit units come from real metres): Car (`{style: old|modern, c}`, nose +z at ry 0; the old style is an open 1890s cockpit, the bench centre is the origin, give it `seat`), Stove, Pot (`pan`, `oil`), Plate (`r, n, fries, vis`), Tin (`r, pie, vis`: a pie tin or a coin), CoffeePot (`r, fill`), Monitor (`s, fill`: draws the Trojan Room pot picture), Cam (`w`: a small video camera, lens +z), Spuds (`n, spread, k`), Shaker, Ticket (`w, h, text[3], vis`: a slip held by a `both` contact). `vis` = the seconds the object exists.
-  - `path` on any object: `[[t, x, z], ...]` (seconds, place-local, at least 2 keys; linear, ry follows the direction). A person with a `seat` contact on a moving object rides it, the SEAT gate follows it, and the camera boxes and NOUNVIS use the real position. To park a thrown or flying object out of sight, add a key far off the lawn; give it `"on": "air"` (no SUPPORT check).
+  - `path` on any object: `[[t, x, z], ...]` (seconds, place-local, at least 2 keys; linear, ry follows the direction; the object's `ry` is overridden by its heading). A person with a `seat` contact on a moving object rides it and the SEAT gate follows it. The camera's `prop:<id>` box (`engine/plan/plan.ts` propsOf) uses the object's static `p`, and the logs of 20_millends and 22_noon_cannon report NOUNVIS, SETBLOCK and DRESS doing the same: set `p` to where the object rests when it is on screen, not where it is parked. To park a thrown or flying object out of sight, add a key far off the lawn; give it `"on": "air"` (no SUPPORT check). A `path` object cannot be carried (the path wins), so a thing that appears and is then carried needs two objects. Only `Tin`, `Plate` and `Ticket` have `vis`; models do not.
   - A noun that is a bare `Bx` fails `bare_prop`: use a kit prop (Cam for a camera, Ticket for a slip, Tin for a coin or disc).
   - A story noun's object must be a model or a built prop, never a bare Bx, Cyl or Pl (lint rule bare_prop): a white cube does not read as a silk bag.
 - `kit`: the object's `p` is passed as the component's `p` (SeaReal gets the frame `f` instead).
@@ -58,7 +62,7 @@ An object has `id`, `kind` and `p: [x, y, z]` (kit units: the rig is about 1 m t
 
 `on` names the object this one rests on (a cup `on` the table, a bag `on` the crate; `"wall"` for a sign or window hung on a wall). Every object whose bottom is above the floor needs it: the SUPPORT gate checks that the bottom sits on that object's top (+-2 cm) and that its centre is inside that object's footprint.
 
-An interior place (its `kind` contains interior, inside or room) is filmed from inside: every shot's camera must stand over one of the place's `ground` objects (gate CAMROOM), and no set object may hide a face on screen (gate SETBLOCK, a ray from the camera to each head against every object's box). Build back and side walls, leave the side toward the camera open, and size the floor for the widest shot: the tea shop needed 7.2 x 11.5 kit units for an FS two-shot.
+An interior place (its `kind` contains interior, inside or room) is filmed from inside: every shot's camera must stand over one of the place's `ground` objects (gate CAMROOM), and no set object may hide a face on screen (gate SETBLOCK, a ray from the camera to each head against every object's box). Build back and side walls and leave the side toward the camera open. Size the floor for the widest shot: start from the room size of the recipe in `PLACE_RECIPES.md` and widen it with `--room` only when CAMROOM names the shot (`bash K/tools/cams.sh <video>` prints every camera and the floor extents).
 
 `seat` is the seat-top height in m; the target is 0.40 to 0.50 (lint rule 6). It is required on any object a `seat` contact uses. `h` is the full height, not the seat height.
 
@@ -116,7 +120,7 @@ An array with one entry per character per beat. Every field is required. A cue l
 
 An array of shots. This is the Task 2 `Shot` type plus `scene`, `transition` and `cut_word`.
 
-Required fields: `name`, `scene`, `intent`, `sub`, `from`, `start`, `land`, `why`.
+Required fields: `name`, `scene`, `intent`, `sub`, `from`, `start`, `land`, `why`. A shot lasts 1.2 to 3.0 s from its cut to the next cut (gate LENGTH; the last shot runs to the end of the voice).
 
 - `name`: string.
 - `scene`: a scene id. Object ids in `sub` and `fg` resolve against that scene's place.
@@ -133,9 +137,11 @@ Optional fields:
 - `transition`: cut, dissolve4 or whip. How this shot enters. Omitted: `cut`.
 - `cut_word`: a wordRef, where the cut happens. Omitted: the shot's start.
 - `to`: a size.
-- `side`: a number.
+- `side`: the camera's azimuth round the subject in degrees (default 20); for `swing` and `type: "ots"` only its sign is used (which side).
 - `lens`: wide, normal, long or macro. Omitted: the intent's default lens (see `CAMERA_DIRECTION.md`).
-- `hold`: seconds.
+- `hold`: seconds. Accepted by the schema and not read by the engine; it changes nothing.
+- `symmetry`: true exempts the shot from THIRDS only (LEADROOM and HEADROOM still apply).
+- `focal`, `fstop`, `focus`, `pull`, `rig`, `type`: physical lens, focus pull, handheld, shot type; see `LENS.md`.
 - `curve`: io, out, in, snap or lin.
 - `amount`: a number from 0 to 1.
 - `fg`: an object id.
@@ -148,7 +154,7 @@ Unknown fields are rejected.
   "transition": "cut", "cut_word": "harbour", "fg": "bench"}]
 ```
 
-## Lint rules (`tools/plan_lint.mjs <videoDir or planDir>`)
+## Lint rules (`SK/tools/plan_lint.mjs <videoDir or planDir>`)
 
 The lint fails, and names the rule, on any of these:
 
@@ -171,13 +177,13 @@ Dangling references also fail: a scene `place` missing from world, a shot `scene
 ## Lint
 
 ```sh
-node tools/plan_lint.mjs <planDir> [--kit <kitDir>] [--words <words.json>]
-bash tools/plan_lint_test.sh   # fixtures in tools/plan_lint_fixtures; prints PLAN LINT TEST PASS
+node skill/rick-stickman-3d/tools/plan_lint.mjs experimental/mromi_style/kit/src/videos/<id> [--kit <kitDir>] [--words <words.json>]
+bash skill/rick-stickman-3d/tools/plan_lint_test.sh   # fixtures in tools/plan_lint_fixtures; prints PLAN LINT TEST PASS
 ```
 
 - `<planDir>` holds the five plan files. A `<videoDir>` also works: its `plan/` is used.
-- `--kit` is the kit root. `PH_H` is read from `<kit>/src/engine/set/ph_dims.ts`. Default: `/tmp/rk/animated-shorts-kit/code`.
-- `--words` is a JSON array of `[word, start, end]`. Default: `<planDir>/words.json`. Without a words file, every string word reference fails.
+- `--kit` is the kit root. `PH_H` is read from `<kit>/src/engine/set/ph_dims.ts`. Default: the repo's kit, `experimental/mromi_style/kit`, found relative to the script (`../../../experimental/mromi_style/kit`); pass `--kit` only for another kit.
+- `--words` is a JSON array of `[word, start, end]`. Default: `<planDir>/words.json`, else `<videoDir>/audio/words.json`. Without a words file, every string word reference fails.
 - The lint prints one line per issue, `LINT FAIL <rule> <file>: <message>`. It then prints `PLAN LINT: PASS` or `PLAN LINT: FAIL (n)`, and exits with 1 on a fail.
 
 Timeline: a shot's cut is its `cut_word`, or its `start` if `cut_word` is missing. A shot is on screen from its cut to the next shot's cut. The last shot runs to story.json `length`.
@@ -207,22 +213,26 @@ Rules:
   - beach: sand, water.
   Look at photos of the real place before you build it, and add what those photos show beyond the list: the list is the floor, not the goal.
 - `keywords`: see rule 13. A world object's id or model name is split into words (structure words such as wall, floor, road, sea, window are skipped); a spoken word that equals one, singular or plural, must be in `story.nouns`.
-- `ref`: a dangling reference. This is a scene `place` missing from world.json, a shot `scene` missing from scenes.json, or an acting `beat` missing from story `types`. It is also a word reference that is not in the script, checked in shots `start`, `land` and `cut_word`, acting cues and contacts, and story `nouns`. Finally, it is a seat-contact or noun object that is not in world.json.
+- `ref`: a dangling reference. This is a scene `place` missing from world.json, a shot `scene` missing from scenes.json, or an acting `beat` missing from story `types`. It is also a word reference that is not in the script (the message lists when the word is spoken), checked in shots `start`, `land`, `cut_word` and `pull.at_word`, acting cues and contacts, and story `nouns`; a `#n` below 1 fails too. Finally, it is a seat-contact or noun object that is not in world.json.
+- `cut_order`: a shot cuts at or before the previous shot's cut. A bare word is its FIRST use ("bag" in "tea bag" is not a later "bag"): use `bag#2`. `audio/words.txt` (written by `new_video.sh`) lists the ref of every word.
+- `start_cut`: a shot's `start` is earlier than its cut (`cut_word`, else `start`; the first shot cuts at 0). `engine/camera/direct.ts` throws "start .. is before its cut". For `shock` (4-8 frames) and `transition` (6-10 frames) the engine first moves `start` into that range; the lint does the same and fails `land` when the cut-to-land gap is shorter than the minimum.
+- `place_ref`: a `gaze`, `blocking` or contact target that is not an object of the place on screen. A blocking object key is looked up in the place on screen at its own time; a gaze or hand contact is looked up at every frame where the person is drawn (the place of their latest blocking key is on screen), as `engine/plan/plan.ts` does. A person is another cast member, `cam`, or an object id.
+- `script`: a word of the voice track contains a digit (`1945`). A numeral is not what the voice says ("nineteen forty five"), so it cannot be aligned and its time is wrong. Spell the number out in `script.txt` and run `new_video.sh` again (it refuses digits too).
 
-The lint does not run `kit_story_lint.mjs`. Run that on story.json separately when `kind` is `story`.
+The lint runs `story_lint.mjs` (rules `hook`, `turn`, `joke`, `slideshow`, `change`; see `VIEWER_PANEL.md` and `SKILL.md`). `kit_story_lint.mjs` is the old `[beat]`-block format and is not used for plan-file videos. A `kind: "lookbook"` story skips the story lint.
 
 ## From plan to video code: plan_build
 
-`node tools/plan_build.mjs <kitDir> <videoId> --check` writes the video's code files from `plan/`: `timeline.ts`, `stage.ts`,
+`node skill/rick-stickman-3d/tools/plan_build.mjs experimental/mromi_style/kit <videoId> --check` (arguments: the kit folder, then the video id; run from the repo root) writes the video's code files from `plan/`: `timeline.ts`, `stage.ts`,
 `takes.ts`, `solids.ts`, `look.ts` and `set.tsx` (plus `ENGINE`, `VERSION`, `tsconfig.json`). The files are thin: each reads the plan at
 run time through the kit's `engine/plan/plan.ts`, `engine/camera/direct.ts` and `engine/set/world.tsx`. Never edit a generated file
 (its first line says so): change the plan and build again. A hand-written file that would be overwritten is kept as `<name>.hand`.
-`--check` runs the type check (only errors in the video's own files count: the shared engine has known JSX typing noise) and the gates and prints `PLAN BUILD: PASS` or `FAIL`.
+`--check` first runs `plan_lint.mjs` (stops on a failure: `--no-lint` skips it), then the type check (only errors in the video's own files count: the shared engine has known JSX typing noise) and the gates, and prints `PLAN BUILD: PASS` or `FAIL`. An engine exception that gets past the lint (`direct: shot s7: ...`, `plan: youngman gaze ...`) is printed as `PLAN BUILD ERROR` with the message and the plan file to look in, not a stack trace (`PLAN_BUILD_STACK=1` shows it).
 
 Inputs: the five plan files, an optional `plan/cards.json` (graphic cards, `t0`/`t1` may be word refs), and `words.gen.ts`
-(`GEN_WORDS`, `SENT_LEN`, from transcribe.py). Gate waivers go in story.json `waivers` (each with a why).
+(`GEN_WORDS`, `SENT_LEN`, written by `new_video.sh`). Gate waivers go in story.json `waivers` (each with a why).
 
-How the plan becomes staging (`planPeople`, self-test: `npx tsx --tsconfig src/videos/<any>/tsconfig.json tools/plan_test.ts`):
+How the plan becomes staging (`planPeople`, self-test, from the kit folder: `npx tsx --tsconfig src/videos/<any>/tsconfig.json tools/plan_test.ts`):
 - Blocking keys say where a person is at a time. A vec2 is in the place's own coordinates (the place origin is added); a string is a
   world object of the place on screen at that time: the person stands 0.45 kit units in front of it (+z), or, for an object with a
   `seat`, on its front edge (0.18 forward, seat radius 0.2) so the SEAT gate sees the legs.

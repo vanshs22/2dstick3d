@@ -1,5 +1,7 @@
 # Tudor remake: final evaluation against the references (phase 6)
 
+> OLD ENGINE (`stickworld/`), not for kit videos. A kit video follows the KIT-VIDEO QUICKSTART in `SKILL.md`; this page is kept for measurements and ideas (`LEGACY_STICKWORLD.md`).
+
 Deliverable state: an **animatic** (360x640 rendered, upscaled to 1080x1920, no depth of field / ambient occlusion / bloom / motion blur) with synthesized
 sound, TTS voice and burned-in captions. A full-quality render of the same frames was started separately (`films/tudor2hq`); see the status line at the end.
 Story facts used: 1833; about 180 tons shipped Boston -> Calcutta; packed in sawdust; about 100 tons arrived; Calcutta became one of his most lucrative markets.

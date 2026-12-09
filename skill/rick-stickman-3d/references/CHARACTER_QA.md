@@ -1,5 +1,7 @@
 # Character QA: every way a character can be wrong, and what stops it
 
+> OLD ENGINE (`stickworld/`), not for kit videos. A kit video follows the KIT-VIDEO QUICKSTART in `SKILL.md`; this page is kept for measurements and ideas (`LEGACY_STICKWORLD.md`).
+
 Each row is a failure seen in practice or reasoned out. **PREVENT** means the engine makes it impossible by construction.
 **CHECK** means code reports it: `blocking.js` prints `ISSUE`, `char.js` prints `CARD ISSUES`, and `main.js` prints
 `SHOT ISSUE`. **LOOK** means only eyes can judge it: use the checklist in `SCENE_LOGIC.md` §8 on every frame.

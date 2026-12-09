@@ -2,16 +2,22 @@
 // Plan build: plan/*.json -> the code files of an animated-shorts-kit video. The generated files are thin: they read the plan at run
 // time through the kit's engine/plan/plan.ts, engine/camera/direct.ts and engine/set/world.tsx, so the plan stays the only place the
 // story is written down. Re-run after any plan change; never hand-edit a generated file (its first line says so).
-//   node tools/plan_build.mjs <kitDir> <videoId> [--check]
+//   node SK/tools/plan_build.mjs <kitDir> <videoId> [--check] [--no-lint]       (SK = skill/rick-stickman-3d)
+//   e.g. node skill/rick-stickman-3d/tools/plan_build.mjs experimental/mromi_style/kit 23_name --check
+// --check runs plan_lint first (it catches what would make the engine throw, by shot and file), then the type check and the gates;
+// an engine exception that still gets through is printed as one readable line (PLAN_BUILD_STACK=1 shows the stack).
 // Needs src/videos/<id>/plan/{story,world,scenes,acting,shots}.json, optional plan/cards.json, and words.gen.ts (GEN_WORDS, SENT_LEN:
 // from transcribe.py; a lookbook may write its words there by hand). --check then runs the type check and the gates.
 import fs from 'node:fs';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
-const a = process.argv.slice(2), kit = path.resolve(a[0] || ''), id = a[1];
+const a = process.argv.slice(2), pos = a.filter((x) => !x.startsWith('--')), kit = path.resolve(pos[0] || ''), id = pos[1];
 const V = path.join(kit, 'src/videos', id || '_'), P = path.join(V, 'plan');
-if (!id || !fs.existsSync(path.join(kit, 'src/engine/plan/plan.ts')) || !fs.existsSync(P)) {
-  console.error('usage: plan_build.mjs <kitDir> <videoId> [--check]   (needs <kit>/src/engine/plan/plan.ts and <kit>/src/videos/<id>/plan/)'); process.exit(2); }
+const here = path.dirname(new URL(import.meta.url).pathname), rel = (p) => path.relative(process.cwd(), p) || '.';
+const usage = `usage: node ${rel(path.join(here, 'plan_build.mjs'))} <kitDir> <videoId> [--check] [--no-lint]\n  e.g. node ${rel(path.join(here, 'plan_build.mjs'))} ${rel(path.resolve(here, '../../../experimental/mromi_style/kit'))} 23_name --check`;
+if (!id) { console.error(`plan_build: no videoId\n${usage}`); process.exit(2); }
+if (!fs.existsSync(path.join(kit, 'src/engine/plan/plan.ts'))) { console.error(`plan_build: "${pos[0]}" is not a kit (no ${rel(path.join(kit, 'src/engine/plan/plan.ts'))})\n${usage}`); process.exit(2); }
+if (!fs.existsSync(P)) { console.error(`plan_build: no ${rel(P)}: run new_video.sh <kitDir> ${id} <script.txt> first, then write the plan files there\n${usage}`); process.exit(2); }
 const need = ['story', 'world', 'scenes', 'acting', 'shots'].filter((f) => !fs.existsSync(path.join(P, f + '.json')));
 if (need.length) { console.error('plan_build: missing plan/' + need.join('.json, plan/') + '.json'); process.exit(1); }
 if (!fs.existsSync(path.join(V, 'words.gen.ts'))) { console.error('plan_build: missing words.gen.ts (GEN_WORDS, SENT_LEN): run transcribe.py on the voice first'); process.exit(1); }
@@ -127,7 +133,18 @@ for (const [f, s] of Object.entries(files)) {
 }
 console.log(`plan_build: wrote ${Object.keys(files).length} files to ${path.relative(kit, V)}`);
 if (a.includes('--check')) {
-  const run = (cmd, args) => { const r = spawnSync(cmd, args, {cwd: kit, encoding: 'utf8'}); process.stdout.write((r.stdout || '') + (r.stderr || '')); return r.status; };
+  if (!a.includes('--no-lint')) {   // the plan lint names the file, shot and key of every mistake the engine would throw on
+    const l = spawnSync(process.execPath, [path.join(here, 'plan_lint.mjs'), V, '--kit', kit], {encoding: 'utf8'});
+    process.stdout.write((l.stdout || '') + (l.stderr || ''));
+    if (l.status) { console.log('PLAN BUILD: FAIL (plan_lint first; fix these, or --no-lint to go on to the gates anyway)'); process.exit(1); }
+  }
+  // an uncaught engine Error becomes one line naming its file and shot instead of a stack trace
+  const readable = (out) => {
+    const m = out.match(/^(?:\w*Error): ((?:direct|plan|world|look|set):.*)$/m); if (!m || process.env.PLAN_BUILD_STACK) return out;
+    const file = /^direct: (?:shot|word)/.test(m[1]) ? 'plan/shots.json' : /^plan: .* (gaze|contact|blocking|carries)/.test(m[1]) ? 'plan/acting.json (the key named, in the place on screen at its time)' : /^look:/.test(m[1]) ? 'plan/scenes.json' : 'plan/*.json';
+    return out.split('\n').filter((l) => !/^\s+at |^\s*\^|^Node\.js|throw new Error\(|^\/.*\.(ts|tsx|js):\d+$/.test(l)).join('\n').replace(/\n{2,}/g, '\n') + `\nPLAN BUILD ERROR: the engine threw on the plan, it is not a gate failure.\n  ${m[1]}\n  look in ${file}; node ${rel(path.join(here, 'plan_lint.mjs'))} ${rel(V)} --kit ${rel(kit)} lists most of these with their file and key (PLAN_BUILD_STACK=1 shows the stack)\n`;
+  };
+  const run = (cmd, args) => { const r = spawnSync(cmd, args, {cwd: kit, encoding: 'utf8'}); process.stdout.write(readable((r.stdout || '') + (r.stderr || ''))); return r.status; };
   // type check: only errors in this video's own files count (the shared engine has known JSX typing noise in every video)
   const r = spawnSync('npx', ['tsc', '-p', `src/videos/${id}/tsconfig.json`], {cwd: kit, encoding: 'utf8'});
   const own = (r.stdout || '').split('\n').filter((l) => l.startsWith(`src/videos/${id}/`) && l.includes('error TS'));

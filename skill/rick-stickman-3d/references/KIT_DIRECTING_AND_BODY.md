@@ -1,36 +1,28 @@
 # Engine A (Remotion kit): directing, body logic and sharpness rules
 
-This page covers engine A, the Remotion + three.js kit. Read it before every new video.
-
-The kit lives in the repo at `experimental/mromi_style/kit/`.
+This page covers engine A, the Remotion + three.js kit in `experimental/mromi_style/kit/` (`K` below; `SK` = `skill/rick-stickman-3d`).
+**Which parts are current.** Section 1 (the old hand-written pipeline) is STALE: the plan-file pipeline in the KIT-VIDEO QUICKSTART of `SKILL.md` replaces it. Sections 2 (body logic) and 3 (directing) are current.
+Sections 4 to 6 were written for hand-built outdoor sets (grass, trees, `Building`, `SeaReal`); the rules about ink, blending and sharpness still hold, but the model names and sizes in them predate
+`assets/catalog.json`: **only models in the catalog are allowed for story nouns and place dressing (Forma and any other source are not; REALISM RULES in `SKILL.md`)**, and a model is drawn at its real size
+unless the plan gives `h` with a `why` (a hero size; lint `scale`). Section 7 names a hand-written example, not a plan-file one.
 - **Setup:** `experimental/mromi_style/kit_setup.sh` rebuilds a working copy in a fresh container. It copies the kit, runs `npm install`, and fetches the CC0 textures and models.
 - **Sync:** after you change the working copy, run `experimental/mromi_style/kit_sync.sh` so the change reaches the repo. A change made only in `/tmp` is lost when the container goes.
 
-The rules below came from real failures. Each one is enforced by a gate where it can be. `tools/gate.sh <video>` runs every gate. `tools/stills.sh` and `tools/render.sh` refuse to run while any hard gate fails.
+The rules below came from real failures. Each one is enforced by a gate where it can be. `K/tools/gate.sh <video>` runs every gate. `K/tools/stills.sh` and `K/tools/render.sh` refuse to run while any hard gate fails (`NOGATE=1` on stills/review is a look mode that renders anyway).
 
-## 1. Pipeline order (do not skip)
+## 1. Pipeline order (STALE: use the quickstart in `SKILL.md`)
 
-1. **Story and voice.**
-   - Write a `story.json` with one sentence per entry. Start an entry with `|` to put a long beat pause before it.
-   - Run `audio/make_voice.py story.json <video>/audio`. It runs piper at its **natural tempo**.
-   - Never use atempo, stretching or speed-up. The picture is timed to the voice, not the other way round.
-   - Run `audio/align_words.py voice.wav words.json sentences.json` to get faster-whisper word times. Generate `words.gen.ts` from them.
-2. **One placement table.** Write `place.ts` with every prop: model, position, height, collision half sizes and seat top.
-   - `set.tsx` renders from this table.
-   - `solids.ts` builds `LOGIC_SOLIDS` and `SEATS` from this table.
-   - Never type a collision box by hand in a second place. In 10_cove the props were not solids, so the gate could not see them.
-3. **Measure every model you sit on, stand on or put things on.** Use `tools/model_probe.py public/models <name> <h>`.
-   - It prints the footprint and the seat top, found by downward raycasts.
-   - Bounds lie: the bench's top is 0.55 m, but its seat is 0.40 m. A stump at h 0.3 has a seat at 0.284 m. A guessed height means a floating or sunk sitter.
-4. **Staging** (`stage.ts`): write it as a pure function of the **story frame**, not of per-shot positions. Continuity across cuts then comes for free.
-5. **Shot list:** `SHOTLIST.md` in the shot-director table format, then `takes.ts`.
-6. **`tools/gate.sh`:** every hard gate must be 0.
-7. **`tools/stills.sh <video> <dir> frames…`:** render strips around **every action**: sit, grab, lift, turn, entrance, the cut points, and frame 0 (the poster).
-   - Look at them. Do not claim "moves like a human" from three stills.
-8. **`tools/render.sh <video> out.mp4`:**
-   - It renders the `Video` composition (1080×1920) and muxes `audio/voice.wav`.
-   - `--draft` renders the 540×960 Preview. **Never ship a draft**: at 540 px the characters are blurry.
-9. **QA** with the rick-clips scripts (`cuts.py`, `activity.py`, `analyze_pacing.py`) and the ricks-clips-check compare.
+What replaced each old step:
+1. **Story and voice** (old: `story.json` + `audio/make_voice.py` by hand) -> `bash SK/tools/new_video.sh K <video> script.txt`: piper at its natural tempo (never atempo, stretching or speed-up: the picture is timed to the voice), faster-whisper word times per sentence, `words.gen.ts`.
+2. **One placement table** (old: hand-written `place.ts`, `set.tsx`, `solids.ts`) -> `plan/world.json` (places from `SK/tools/place_scaffold.mjs` recipes); `plan_build.mjs` generates `set.tsx`, `solids.ts`, `stage.ts`, `takes.ts`, `timeline.ts`, `look.ts`. Never hand-edit a generated file.
+3. **Measure every model you sit on, stand on or put things on** (still valid): `python3 K/tools/model_probe.py K/public/models <name> <h>` prints the footprint and the seat top, found by downward raycasts.
+   Bounds lie: the bench's top is 0.55 m, but its seat is 0.40 m. A guessed height means a floating or sunk sitter. The plan's `seat` is that measured height (lint `seat`: 0.40 to 0.50 m).
+4. **Staging** (old: `stage.ts`) -> `plan/acting.json`. Staging is a pure function of the story frame, so continuity across cuts comes for free.
+5. **Shot list** (old: `SHOTLIST.md` + `takes.ts`) -> `plan/shots.json`.
+6. **Gates:** `node SK/tools/plan_build.mjs K <video> --check`, or `bash K/tools/gate.sh <video>`; every hard gate must be 0.
+7. **Stills:** `bash K/tools/review.sh <video>` (one still per shot and noun). Look at them; do not claim "moves like a human" from three stills.
+8. **Render:** `bash K/tools/render.sh <video> out.mp4` renders the `Video` composition (1080x1920) and muxes `audio/voice.wav`. `--draft` renders the 540x960 Preview: never ship a draft (at 540 px the characters are blurry).
+9. **QA** with the rick-clips scripts (`cuts.py`, `activity.py`, `analyze_pacing.py`) and the ricks-clips-check compare (`K/tools/ship.sh`).
 
 ## 2. Body logic
 
@@ -88,7 +80,7 @@ The shot list uses the shot-director table: # | In | Beat | Size·angle·lens | 
 - **Geography first:** the first shot is EWS, WS or FS, so the viewer learns where things are before anything happens.
 - **A held beat:** at least one shot of 1.5 s or more where the camera travels less than 10 % of its subject distance and turns less than 6°. Put it right before the reveal.
   - Rick's Clips never fully stops the camera, so a slow creep counts as held.
-- **Shot length:** 1–5 s.
+- **Shot length:** 1.2 to 3.0 s (gate LENGTH, `check_direction.ts`; warning SHOTLEN below 1.5 s or above 2.5 s).
 
 **Warnings:**
 - **SCREENDIR:** a walker's screen direction flips across a cut.
@@ -222,7 +214,7 @@ Set `real: true` on the story's first scene kind (`sunny_day` has it). `engine/l
 ### Rules
 
 - **Every visible pixel belongs to a real object.** Size the ground plane to 2000 m so it meets the fog, not the HDRI's ground. Size near grass, beach and shore from the camera positions of every take, not by guess.
-- **Real size always.** Drop `h` in a REAL scene. If a place needs something bigger, use a bigger real model (`namaqualand_cliff_02` is 7 m, `coastal_cliff_01` is 10 m tall and 90 m long).
+- **Real size by default.** Drop `h` unless the plan needs a hero size: `h` more than 10 % off the real height needs a `why` on the object (lint `scale`). If a place needs something bigger, use a bigger real model (`namaqualand_cliff_02` is 7 m, `coastal_cliff_01` is 10 m tall and 90 m long).
 - **Know what the place contains.** Build each place from its inventory:
   - **Street:** joined buildings with doors and windows on the ground floor, a pavement with a kerb step, road markings, a manhole, lamps, a hydrant, a bin, a bench, a parked car.
   - **Beach or harbour:** dry sand, a wet strip, a reflective sea, a pier on piles, a ship at its real size, a headland or cliff, rocks at the shore, barrels and crates.
@@ -241,7 +233,7 @@ Set `real: true` on the story's first scene kind (`sunny_day` has it). `engine/l
 - **Results:** the first lookbook (lb1) fails all four pairs. The real-look build passes all four.
 - After the script, look at the stills at full size. The script cannot tell a building from loose panels.
 
-## 7. Worked example
+## 7. Worked example (hand-written, pre-plan-files)
 
-`kit/src/videos/11_lantern/` ("The Lantern", 30 s) uses all of the above:
+`K/src/videos/11_lantern/` ("The Lantern", 30 s) uses all of the above, written by hand (not from plan files; it is not a gate-passing example of the current pipeline):
 - `story.json`, `audio/`, `place.ts`, `stage.ts` (sit, reach, lift, a second sitter), `solids.ts` (SEATS, CONTACTS), `takes.ts` and `SHOTLIST.md`.
