@@ -20,7 +20,10 @@
   "life": [
    "monitor_1"
   ],
-  "hero_prop": "coffee_pot"
+  "hero_prop": "coffee_pot",
+  "want": "to know whether the pot is full without the walk down",
+  "obstacle": "the pot is on another floor and is often empty",
+  "change": "a camera on the pot puts its picture on every screen"
  },
  {
   "id": "lab_late",
@@ -43,6 +46,9 @@
   "life": [
    "monitor_1"
   ],
-  "hero_prop": "coffee_pot"
+  "hero_prop": "coffee_pot",
+  "want": "to show how far a camera on a pot has come",
+  "obstacle": "cameras are everywhere and the first one is forgotten",
+  "change": "the first one is shown to have watched coffee"
  }
 ]

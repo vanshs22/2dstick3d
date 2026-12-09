@@ -155,6 +155,91 @@
         },
         "cut_word": {
           "$ref": "#/$defs/wordRef"
+        },
+        "symmetry": {
+          "type": "boolean",
+          "description": "deliberately centred, symmetric framing: exempts the shot from the THIRDS gate"
+        },
+        "focal": {
+          "enum": [
+            18,
+            24,
+            35,
+            50,
+            85,
+            100
+          ],
+          "description": "focal length in mm (Super35, see references/LENS.md); overrides `lens`"
+        },
+        "fstop": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 22,
+          "description": "aperture; default 2.8"
+        },
+        "focus": {
+          "oneOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ],
+          "description": "focus distance in real metres, or a subject id; default = the framed subject"
+        },
+        "pull": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "to",
+            "dur"
+          ],
+          "properties": {
+            "to": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "string",
+                  "minLength": 1
+                }
+              ]
+            },
+            "at_word": {
+              "$ref": "#/$defs/wordRef"
+            },
+            "at_s": {
+              "type": "number",
+              "minimum": 0
+            },
+            "dur": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "description": "focus pull: from at_word / at_s the focus travels to `to` (metres or subject id) in dur seconds"
+        },
+        "rig": {
+          "enum": [
+            "handheld"
+          ],
+          "description": "operator shake (0.4-1.2 deg, 1-3 cm); omit for a tripod"
+        },
+        "type": {
+          "enum": [
+            "ots",
+            "two",
+            "single",
+            "insert",
+            "pov",
+            "wide"
+          ],
+          "description": "shot type; ots needs fg, insert needs a prop: sub (see references/LENS.md)"
         }
       }
     }

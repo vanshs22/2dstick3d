@@ -8,6 +8,8 @@
 //   OCCL   subject face/centre hidden behind set geometry, a cart or another person in front
 //   CAMIN  camera inside set geometry / under the floor    CAPT  CU/MCU eyes or mouth under the caption band
 //   SIGN   a text sign sharp in the eye zone (or very big)  EDGE  a standing non-subject face half cut by the frame edge
+//   THIRDS  single CU / MCU / MS: the eyes within 0.06 of a vertical third line (unless the shot has `symmetry: true` in shots.json)
+//   HEADROOM single MCU / MS: 5-12 % of the frame height above the head      LEADROOM single, head turned: space in front >= 1.5x behind
 //   FGBLOCK a non-subject in the foreground covering the subject; OCCL by passing people only counts if it lasts >= 5 frames
 import * as THREE from 'three';
 import {camAt, applyCam, oldF, setupAt, charPts, findPerson, inWhip, ASPECT, Setup, propBox, KICKS} from '../camera/camera';
@@ -15,6 +17,9 @@ import {TOTAL, type V3} from '../core/clock';
 import {stage, velocities} from '../core/staging';
 import {SOLIDS} from '@story/solids';
 import {CART_K} from '../chars/charparts';
+import * as TK from '@story/takes';
+import {thirdsOk, headroomOk, leadOk} from './camrules';
+const SYMM = new Set(((TK as any).SHOTS ?? []).filter((x: any) => x.symmetry).map((x: any) => x.name as string));
 const camV2 = (_f: number): any => { throw new Error('v2 camera compare removed in the engine'); };
 
 type Box = [number, number, number, number, number, number, string]; // x0 x1 y0 y1 z0 z1 name
@@ -73,7 +78,12 @@ export function check(step = 2, from = 0, to = TOTAL, v2 = false) {
         if (k === 'hand') { const pts = [q.handR, ...(q.basket ? [q.basket] : [])]; pts.map(P).forEach((n, j) => { grow(n); if (!isIn(n)) add('CROP', `${arg} ${j ? 'basket' : 'hand'} out (${n.x.toFixed(2)},${n.y.toFixed(2)})`); }); continue; }
         const face: [string, THREE.Vector3][] = [['top', q.top], ['chin', q.chin], ['cheekL', q.cheekL], ['cheekR', q.cheekR], ['eyes', q.eyes], ['mouth', q.mouth]];
         for (const [n, v] of face) { const pn = P(v); grow(pn); if (!s.ecu && !isIn(pn, n === 'top' ? 0 : 0.01)) add('CROP', `${arg} ${n} out (${pn.x.toFixed(2)},${pn.y.toFixed(2)})`);
-          else if (!s.ecu && n === 'top' && pn.y > 0.95 && pn.z < 1) add('HEADROOM', `${arg} head top touches the frame top (y=${pn.y.toFixed(2)})`); }
+        }
+        if (single && !s.ecu && !settling && k === 'char') {
+          const e = P(q.eyes), u = (e.x + 1) / 2, gap = (1 - P(q.top).y) / 2, dx = e.x - P(q.head).x;
+          if (['CU', 'MCU', 'MS'].includes(s.size) && !thirdsOk(u, SYMM.has(c.shot))) add('THIRDS', `${arg} eyes at ${u.toFixed(2)} of the width, not on a third (1/3 or 2/3 +-0.06; or symmetry:true)`);
+          if (['MCU', 'MS'].includes(s.size) && gap >= 0 && !headroomOk(gap)) add('HEADROOM', `${arg} headroom ${(gap * 100).toFixed(1)} % of the frame height (want 5-12 %)`);
+          if (Math.abs(dx) > 0.015 && !leadOk((P(q.head).x + 1) / 2, dx > 0 ? 1 : -1)) add('LEADROOM', `${arg} faces screen-${dx > 0 ? 'right' : 'left'} with head at ${((P(q.head).x + 1) / 2).toFixed(2)} of the width: space in front must be >= 1.5x behind`); }
         if (k === 'arms') for (const [n, v] of [['handL', q.handL], ['handR', q.handR]] as [string, THREE.Vector3][]) { const pn = P(v); if (v.y < q.hips.y + 0.15) continue; /* hanging hands may leave an MCU */ grow(pn); if (!(pn.z < 1 && Math.abs(pn.x) < 1.15 && Math.abs(pn.y) < 1.05)) /* a fingertip past the edge mid-swing is fine */ add('HANDS', `${arg} ${n} out (${pn.x.toFixed(2)},${pn.y.toFixed(2)})`); }
         if (s.size === 'FS' || s.size === 'WS' || s.size === 'EWS') { const pn = P(q.feet); grow(pn); if (!isIn(pn)) add('FEET', `${arg} feet out (${pn.x.toFixed(2)},${pn.y.toFixed(2)})`); }
         if (single && SINGLE_HW[s.size]) { const w = Math.abs(P(q.cheekR).x - P(q.cheekL).x) / 2, tgt = SINGLE_HW[s.size] * ((s.push ?? 1.05) > 1 ? 1 : 1);
@@ -113,7 +123,7 @@ export function check(step = 2, from = 0, to = TOTAL, v2 = false) {
     }
     // text signs (ads / plaques) must not compete with the subject: flag a sign inside the frame that is nearly sharp
     for (const [sp, name] of SIGNS) { const v = new THREE.Vector3(...sp), n = P(v); if (!(n.z < 1 && Math.abs(n.x) < 0.95 && Math.abs(n.y) < 0.95)) continue;
-      const fw = new THREE.Vector3(); cam.getWorldDirection(fw); const d = v.clone().sub(c.p).dot(fw), coc = Math.abs(c.cInf * (1 - c.focus / Math.max(d, 0.01)));
+      const fw = new THREE.Vector3(); cam.getWorldDirection(fw); const d = v.clone().sub(c.p).dot(fw), coc = Math.abs(c.cInf * (1 - c.fd / Math.max(d, 0.01)));
       const backWall = sp[2] < -13.9;   // back-wall signs hang above the 2 m aisle slabs, so aisle boxes don't hide them
       let hidden = false; for (const b of SET) if (!(backWall && b[6].startsWith('aisle shelf')) && segHits(c.p, v, b, 0.15)) { hidden = true; break; }
       const central = Math.abs(n.x) < 0.55 && n.y > -0.3 && n.y < 0.6, big = 1.0 / (d * Math.tan(c.fov * Math.PI / 360) * ASPECT) > 0.6;   // the eye zone / a sign wider than 30 % of the frame

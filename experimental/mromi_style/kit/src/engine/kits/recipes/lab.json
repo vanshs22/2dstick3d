@@ -1,0 +1,605 @@
+{
+ "place": "lab",
+ "kind": "university research lab interior",
+ "landmark": "coffee_table",
+ "room": {
+  "w": 8.0,
+  "d": 9.0,
+  "h": 2.8
+ },
+ "min": {
+  "fg": 3,
+  "mid": 8,
+  "bg": 6
+ },
+ "objects": [
+  {
+   "id": "floor",
+   "kind": "ground",
+   "pbr": "planks",
+   "s": [
+    8.0,
+    9.0
+   ],
+   "p": [
+    0,
+    0,
+    4.5
+   ],
+   "rep": 2,
+   "layer": "bg"
+  },
+  {
+   "id": "back_wall",
+   "kind": "kit",
+   "kit": "Bx",
+   "props": {
+    "s": [
+     8.0,
+     2.8,
+     0.1
+    ],
+    "c": "#cdd5da",
+    "pbr": [
+     "plaster",
+     1.5
+    ]
+   },
+   "p": [
+    0,
+    1.4,
+    0
+   ]
+  },
+  {
+   "id": "wall_left",
+   "kind": "kit",
+   "kit": "Bx",
+   "props": {
+    "s": [
+     0.1,
+     2.8,
+     9.0
+    ],
+    "c": "#cdd5da",
+    "pbr": [
+     "plaster",
+     1.5
+    ]
+   },
+   "p": [
+    -4.0,
+    1.4,
+    4.5
+   ]
+  },
+  {
+   "id": "wall_right",
+   "kind": "kit",
+   "kit": "Bx",
+   "props": {
+    "s": [
+     0.1,
+     2.8,
+     9.0
+    ],
+    "c": "#cdd5da",
+    "pbr": [
+     "plaster",
+     1.5
+    ]
+   },
+   "p": [
+    4.0,
+    1.4,
+    4.5
+   ]
+  },
+  {
+   "id": "ceiling",
+   "kind": "kit",
+   "kit": "Bx",
+   "props": {
+    "s": [
+     8.0,
+     0.1,
+     9.0
+    ],
+    "c": "#cdd5da",
+    "pbr": [
+     "plaster",
+     1.5
+    ]
+   },
+   "p": [
+    0,
+    2.8499999999999996,
+    4.5
+   ],
+   "on": "wall",
+   "why": "a room has a ceiling: wide and high shots showed black void without one"
+  },
+  {
+   "id": "baseboard",
+   "kind": "kit",
+   "kit": "Bx",
+   "props": {
+    "s": [
+     7.9,
+     0.1,
+     0.04
+    ],
+    "c": "#8a8f94"
+   },
+   "p": [
+    0,
+    0.05,
+    0.02
+   ],
+   "why": "kickboard along the back wall"
+  },
+  {
+   "id": "window",
+   "kind": "kit",
+   "kit": "Bx",
+   "props": {
+    "s": [
+     0.02,
+     0.9,
+     1.3
+    ],
+    "c": "#bcd6f0",
+    "e": 0.8
+   },
+   "p": [
+    -3.95,
+    1.3,
+    2.2
+   ],
+   "on": "wall",
+   "why": "daylight in the lab",
+   "layer": "mid"
+  },
+  {
+   "id": "window_light",
+   "kind": "kit",
+   "kit": "Practical",
+   "props": {
+    "i": 10,
+    "d": 8,
+    "r": 0.05,
+    "c": "#eaf2ff"
+   },
+   "p": [
+    -4.3,
+    1.3,
+    2.2
+   ],
+   "on": "wall",
+   "why": "the sky behind the window",
+   "layer": "bg"
+  },
+  {
+   "id": "door",
+   "kind": "kit",
+   "kit": "Bx",
+   "props": {
+    "s": [
+     0.06,
+     2.1,
+     0.95
+    ],
+    "c": "#4e3220"
+   },
+   "p": [
+    3.95,
+    1.05,
+    1.0
+   ],
+   "on": "wall",
+   "why": "a door frame stands in for a door model: no door model in the catalog",
+   "layer": "mid"
+  },
+  {
+   "id": "work_a",
+   "kind": "kit",
+   "kit": "Bx",
+   "props": {
+    "s": [
+     1.4,
+     0.75,
+     0.7
+    ],
+    "c": "#b99468",
+    "pbr": [
+     "wood",
+     0.6
+    ]
+   },
+   "p": [
+    -2.6,
+    0.375,
+    2.6
+   ],
+   "why": "a researcher's desk, 0.75 m high",
+   "layer": "mid"
+  },
+  {
+   "id": "work_a_chair",
+   "kind": "model",
+   "model": "GreenChair_01",
+   "p": [
+    -2.6,
+    0,
+    1.75
+   ],
+   "ry": 3.141592653589793,
+   "why": "desk chair",
+   "layer": "mid"
+  },
+  {
+   "id": "monitor_1",
+   "kind": "kit",
+   "kit": "Monitor",
+   "props": {
+    "s": [
+     0.6,
+     0.45
+    ],
+    "fill": 0.1
+   },
+   "p": [
+    -2.6,
+    0.75,
+    2.5
+   ],
+   "on": "work_a",
+   "why": "an old beige monitor, twice real size so the picture of the pot reads",
+   "layer": "mid"
+  },
+  {
+   "id": "binder_1",
+   "kind": "model",
+   "model": "binder_notebook",
+   "p": [
+    -2.15,
+    0.76,
+    2.55
+   ],
+   "on": "work_a",
+   "why": "a notebook left on the desk",
+   "layer": "mid"
+  },
+  {
+   "id": "work_b",
+   "kind": "kit",
+   "kit": "Bx",
+   "props": {
+    "s": [
+     1.4,
+     0.75,
+     0.7
+    ],
+    "c": "#b99468",
+    "pbr": [
+     "wood",
+     0.6
+    ]
+   },
+   "p": [
+    -2.6,
+    0.375,
+    5.0
+   ],
+   "why": "the second desk",
+   "layer": "mid"
+  },
+  {
+   "id": "work_b_chair",
+   "kind": "model",
+   "model": "SchoolChair_01",
+   "p": [
+    -2.6,
+    0,
+    4.15
+   ],
+   "ry": 3.141592653589793,
+   "why": "the second desk chair",
+   "layer": "mid"
+  },
+  {
+   "id": "monitor_2",
+   "kind": "kit",
+   "kit": "Monitor",
+   "props": {
+    "s": [
+     0.6,
+     0.45
+    ],
+    "fill": 0.1
+   },
+   "p": [
+    -2.6,
+    0.75,
+    4.9
+   ],
+   "on": "work_b",
+   "why": "the second monitor, same picture",
+   "layer": "mid"
+  },
+  {
+   "id": "radio_1",
+   "kind": "model",
+   "model": "vintage_radio_transceiver",
+   "p": [
+    -2.15,
+    0.76,
+    5.05
+   ],
+   "on": "work_b",
+   "why": "a desk radio",
+   "layer": "mid"
+  },
+  {
+   "id": "coffee_table",
+   "kind": "kit",
+   "kit": "Bx",
+   "props": {
+    "s": [
+     1.1,
+     0.85,
+     0.6
+    ],
+    "c": "#7a5a3a",
+    "pbr": [
+     "wood",
+     0.6
+    ]
+   },
+   "p": [
+    2.6,
+    0.425,
+    6.6
+   ],
+   "why": "the coffee corner table, 0.85 m high",
+   "layer": "fg"
+  },
+  {
+   "id": "coffee_pot",
+   "kind": "kit",
+   "kit": "CoffeePot",
+   "props": {
+    "r": 0.2,
+    "fill": 0.08
+   },
+   "p": [
+    2.9,
+    0.85,
+    6.6
+   ],
+   "on": "coffee_table",
+   "why": "the Trojan Room pot, empty, 1.6x real size so the glass reads",
+   "layer": "fg"
+  },
+  {
+   "id": "cam_stand",
+   "kind": "kit",
+   "kit": "Bx",
+   "props": {
+    "s": [
+     0.06,
+     1.1,
+     0.06
+    ],
+    "c": "#333"
+   },
+   "p": [
+    2.3,
+    0.55,
+    6.6
+   ],
+   "why": "the camera stand beside the table",
+   "layer": "fg"
+  },
+  {
+   "id": "cam_obj",
+   "kind": "kit",
+   "kit": "Cam",
+   "props": {
+    "w": 0.26
+   },
+   "p": [
+    2.3,
+    1.1,
+    6.6
+   ],
+   "on": "cam_stand",
+   "why": "the camera, twice real size so it reads",
+   "layer": "fg"
+  },
+  {
+   "id": "kettle_1",
+   "kind": "model",
+   "model": "vintage_electric_kettle",
+   "p": [
+    2.9,
+    0.85,
+    6.95
+   ],
+   "on": "coffee_table",
+   "why": "a kettle at the coffee corner",
+   "layer": "fg"
+  },
+  {
+   "id": "ceil_light_a",
+   "kind": "kit",
+   "kit": "Practical",
+   "props": {
+    "i": 16,
+    "d": 14.0,
+    "r": 0.05
+   },
+   "p": [
+    -2.6,
+    2.75,
+    3.3
+   ],
+   "on": "wall",
+   "why": "the ceiling tube light over the desks",
+   "layer": "bg"
+  },
+  {
+   "id": "ceil_light_b",
+   "kind": "kit",
+   "kit": "Practical",
+   "props": {
+    "i": 14,
+    "d": 10.0,
+    "r": 0.05
+   },
+   "p": [
+    2.6,
+    2.75,
+    6.6
+   ],
+   "on": "wall",
+   "why": "the light over the coffee corner",
+   "layer": "bg"
+  },
+  {
+   "id": "ceiling_fixture",
+   "kind": "model",
+   "model": "modern_ceiling_lamp_01",
+   "p": [
+    0,
+    2.8,
+    4.5
+   ],
+   "on": "wall",
+   "why": "a visible ceiling fixture; the Practical objects carry the actual light",
+   "layer": "bg"
+  },
+  {
+   "id": "shelf_1",
+   "kind": "model",
+   "model": "Shelf_01",
+   "p": [
+    3.9,
+    0,
+    2.0
+   ],
+   "ry": -1.5707963267948966,
+   "why": "a wall shelf",
+   "layer": "mid"
+  },
+  {
+   "id": "books_1",
+   "kind": "model",
+   "model": "book_encyclopedia_set_01",
+   "p": [
+    3.75,
+    1.25,
+    1.8
+   ],
+   "on": "shelf_1",
+   "why": "reference books on the shelf",
+   "layer": "mid"
+  },
+  {
+   "id": "old_camera",
+   "kind": "model",
+   "model": "Camera_01",
+   "p": [
+    3.75,
+    1.25,
+    2.2
+   ],
+   "on": "shelf_1",
+   "why": "an old still camera kept on the shelf",
+   "layer": "mid"
+  },
+  {
+   "id": "bookshelf_1",
+   "kind": "model",
+   "model": "wooden_bookshelf_worn",
+   "p": [
+    -3.9,
+    0,
+    7.6
+   ],
+   "ry": 1.5707963267948966,
+   "why": "a floor bookshelf",
+   "layer": "mid"
+  },
+  {
+   "id": "cabinet_1",
+   "kind": "model",
+   "model": "vintage_cabinet_01",
+   "p": [
+    3.9,
+    0,
+    7.9
+   ],
+   "ry": -1.5707963267948966,
+   "why": "a storage cabinet",
+   "layer": "mid"
+  },
+  {
+   "id": "utility_box_1",
+   "kind": "model",
+   "model": "utility_box_01",
+   "p": [
+    -3.95,
+    1.0,
+    8.6
+   ],
+   "on": "wall",
+   "why": "an electrical box on the back wall",
+   "layer": "bg"
+  },
+  {
+   "id": "crate_1",
+   "kind": "model",
+   "model": "wooden_crate_01",
+   "p": [
+    -2.0,
+    0,
+    8.3
+   ],
+   "why": "a storage crate",
+   "layer": "mid"
+  },
+  {
+   "id": "plant_1",
+   "kind": "model",
+   "model": "potted_plant_01",
+   "p": [
+    2.0,
+    0,
+    8.5
+   ],
+   "why": "a corner plant",
+   "layer": "mid"
+  },
+  {
+   "id": "security_cam_1",
+   "kind": "model",
+   "model": "security_camera_01",
+   "p": [
+    0,
+    2.5999999999999996,
+    8.85
+   ],
+   "ry": 3.141592653589793,
+   "on": "wall",
+   "why": "a later security camera, nodding at the pot's own webcam",
+   "layer": "bg"
+  }
+ ],
+ "gaps": [
+  "no real desk-monitor model: the beige CRT is the hand-built Monitor kit (no catalog 'monitor' noun)",
+  "no coffee-maker/percolator model: the Trojan Room pot is the hand-built CoffeePot kit",
+  "no door model: a Bx frame stands in",
+  "the catalog's only 'camera' noun model (vintage_video_camera) was kept out of this recipe on purpose: the lab's audio says 'desks' and 'camera' already as story words, and vintage_video_camera would read as a second, unexplained noun"
+ ]
+}

@@ -20,7 +20,10 @@
   "life": [
    "lamp_light"
   ],
-  "hero_prop": "plate_chips_d"
+  "hero_prop": "plate_chips_d",
+  "want": "a plate of potatoes he will eat",
+  "obstacle": "the chef keeps sending back thick fried ones",
+  "change": "he takes one bite of the thin chips and asks for more"
  },
  {
   "id": "kitchen_day",
@@ -43,6 +46,9 @@
   "life": [
    "stove_light"
   ],
-  "hero_prop": "plate_chips_k"
+  "hero_prop": "plate_chips_k",
+  "want": "to be rid of a customer who is never satisfied",
+  "obstacle": "he has run out of patience with thick fries",
+  "change": "the thin, salty joke plate turns into a hit"
  }
 ]

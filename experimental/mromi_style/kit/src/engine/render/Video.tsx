@@ -148,11 +148,9 @@ const FX: React.FC<{f: number; people: {p: V3}[]; carts: {p: V3}[]; cam: THREE.V
 const GRADE_DAY: GradeParams = {ky: [0.02, 0.11, 0.25, 0.52, 0.8, 0.94, 1], sat: [1.05, 1.16, 1.0], tintS: [0.022, -0.012], tintM: [0.0, 0.006], tintH: [-0.012, 0.014], vig: [0.3, 0.42]};
 const GRADE_NIGHT: GradeParams = {ky: [0.02, 0.1, 0.25, 0.5, 0.78, 0.93, 1], sat: [1.1, 1.0, 0.85], tintS: [0.05, -0.02], tintM: [0.045, -0.02], tintH: [0.015, 0.0], vig: [0.42, 0.36]};
 const GRADE = GRADE_DAY;
-// DOF (v3): LensBlur from src/v3 after the ink pass; focus = view distance to the current camera subject, blur at
-// infinity by shot size (CU 28 px .. WS 7 px @1080), so subjects are sharp and background signs go soft.
+// DOF: LensBlur after the ink pass; focus = the lens focus distance (cc.fd), cInf = thin-lens blur radius at infinity from the shot's
+// focal length, f-stop and focus (camera/LENS.md), so subjects are sharp and the background softens as a real lens would.
 const _sv = new THREE.Vector3();
-/** REAL: the lens-blur strength every shot uses (the MS value: background soft, not smeared) */
-const REAL_CINF = 7;
 const Post: React.FC<{k: number; focus: number; cInf: number; tod: ReturnType<typeof todAt>; anchor: THREE.Vector3; sc?: ReturnType<typeof sceneAt>}> = ({k, focus, cInf, tod, anchor, sc}) => {
   const {camera, scene} = useThree();
   const fx = useMemo(() => {
@@ -164,7 +162,7 @@ const Post: React.FC<{k: number; focus: number; cInf: number; tod: ReturnType<ty
     const cv = LOOK_COLOUR ? new ColourEffect(LOOK_COLOUR.day) : null;   // COLOUR v2 hue-aware vibrance (null = v5)
     return {ao, ink: new InkPass(scene, camera as THREE.PerspectiveCamera), bloom: b, tone: new ToneMappingEffect({mode: tm}), grade: g, noise: n, lens: new LensBlur({maxCoC: 18, nearScale: 1.1}), cv};
   }, [camera, scene]);
-  fx.lens.focus = Math.max(0.3, focus); fx.lens.cInf = (REAL && X('onelens') ? REAL_CINF : cInf) * LOOK_DOF.cInfScale * (sc ? sc.depth : 1);   // REAL: one lens for the whole scene fx.lens.farDim = 0.08;
+  fx.lens.focus = Math.max(0.3, focus); fx.lens.cInf = cInf * LOOK_DOF.cInfScale * (sc ? sc.depth : 1);   // cInf = thin lens of the shot (camera.ts camAt: focal, fstop, focus distance)
   { const G0 = LOOK_GRADE[tod], sv = sc ? sc.sat : 1, cn = sc ? sc.contrast : 1;
     const G = sc ? {...G0, ky: G0.ky.map((y) => Math.min(1, Math.max(0, 0.5 + (y - 0.5) * cn))), sat: G0.sat.map((x) => x * sv) as [number, number, number]} : G0;
     fx.grade.set({...G, sat: [G.sat[0], G.sat[1], XV('hsat', G.sat[2])]}, GRADE_NIGHT, sc ? 0 : k); } fx.bloom.intensity = (LOOK_BLOOM.intensity + 0.25 * k) * (sc ? sc.bloom : 1);   // LOOK
@@ -236,7 +234,7 @@ const Inner: React.FC<{f: number; rt: number; width: number; height: number}> = 
         {st.people.map((p, i) => (!p.bg || Math.abs(p.p[0] - cam.x) < 32) && <Character key={i} c={p} f={f} cam={cam} vel={vel[i]} />)}
         <SetAfter d={d} f={f} st={st} cam={cam} vel={vel} tod={tod} />
         <FX f={f} people={st.people} carts={st.carts} cam={cam} />
-        <Post k={k} focus={cc.focus} cInf={cc.cInf} tod={tod} anchor={cc.anchor} sc={sceneAt(f, SCENES)} />
+        <Post k={k} focus={cc.fd} cInf={cc.cInf} tod={tod} anchor={cc.anchor} sc={sceneAt(f, SCENES)} />
       </ThreeCanvas>
       </div>
       {fl > 0 && <AbsoluteFill style={{backgroundColor: '#fff', opacity: fl}} />}

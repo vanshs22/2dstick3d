@@ -1,0 +1,473 @@
+{
+ "place": "diner",
+ "kind": "roadside diner interior",
+ "landmark": "table_1",
+ "room": {
+  "w": 9.0,
+  "d": 7.0,
+  "h": 2.8
+ },
+ "min": {
+  "fg": 4,
+  "mid": 12,
+  "bg": 4
+ },
+ "objects": [
+  {
+   "id": "floor",
+   "kind": "ground",
+   "pbr": "walk",
+   "s": [
+    9.0,
+    7.0
+   ],
+   "p": [
+    0,
+    0,
+    3.5
+   ],
+   "rep": 3,
+   "layer": "bg"
+  },
+  {
+   "id": "back_wall",
+   "kind": "kit",
+   "kit": "Bx",
+   "props": {
+    "s": [
+     9.0,
+     2.8,
+     0.1
+    ],
+    "c": "#cdb9a0",
+    "pbr": [
+     "plaster",
+     1.5
+    ]
+   },
+   "p": [
+    0,
+    1.4,
+    0
+   ]
+  },
+  {
+   "id": "wall_left",
+   "kind": "kit",
+   "kit": "Bx",
+   "props": {
+    "s": [
+     0.1,
+     2.8,
+     7.0
+    ],
+    "c": "#cdb9a0",
+    "pbr": [
+     "plaster",
+     1.5
+    ]
+   },
+   "p": [
+    -4.5,
+    1.4,
+    3.5
+   ]
+  },
+  {
+   "id": "wall_right",
+   "kind": "kit",
+   "kit": "Bx",
+   "props": {
+    "s": [
+     0.1,
+     2.8,
+     7.0
+    ],
+    "c": "#cdb9a0",
+    "pbr": [
+     "plaster",
+     1.5
+    ]
+   },
+   "p": [
+    4.5,
+    1.4,
+    3.5
+   ]
+  },
+  {
+   "id": "ceiling",
+   "kind": "kit",
+   "kit": "Bx",
+   "props": {
+    "s": [
+     9.0,
+     0.1,
+     7.0
+    ],
+    "c": "#cdb9a0",
+    "pbr": [
+     "plaster",
+     1.5
+    ]
+   },
+   "p": [
+    0,
+    2.8499999999999996,
+    3.5
+   ],
+   "on": "wall",
+   "why": "a room has a ceiling"
+  },
+  {
+   "id": "baseboard",
+   "kind": "kit",
+   "kit": "Bx",
+   "props": {
+    "s": [
+     8.9,
+     0.1,
+     0.04
+    ],
+    "c": "#8a6a4a"
+   },
+   "p": [
+    0,
+    0.05,
+    0.02
+   ],
+   "why": "kickboard along the back wall"
+  },
+  {
+   "id": "window",
+   "kind": "kit",
+   "kit": "Bx",
+   "props": {
+    "s": [
+     0.02,
+     1.0,
+     2.6
+    ],
+    "c": "#bcd6f0",
+    "e": 0.6
+   },
+   "p": [
+    -4.45,
+    1.35,
+    1.5
+   ],
+   "on": "wall",
+   "why": "the street-front window",
+   "layer": "mid"
+  },
+  {
+   "id": "window_light",
+   "kind": "kit",
+   "kit": "Practical",
+   "props": {
+    "i": 11,
+    "d": 9,
+    "r": 0.05,
+    "c": "#eaf2ff"
+   },
+   "p": [
+    -4.8,
+    1.35,
+    1.5
+   ],
+   "on": "wall",
+   "why": "daylight (or the street lamps) behind the window",
+   "layer": "bg"
+  },
+  {
+   "id": "door",
+   "kind": "kit",
+   "kit": "Bx",
+   "props": {
+    "s": [
+     0.06,
+     2.1,
+     0.95
+    ],
+    "c": "#3a2a1c"
+   },
+   "p": [
+    4.45,
+    1.05,
+    1.0
+   ],
+   "on": "wall",
+   "why": "a door frame stands in: no door model in the catalog",
+   "layer": "mid"
+  },
+  {
+   "id": "sign_1",
+   "kind": "kit",
+   "kit": "Sign",
+   "props": {
+    "s": [
+     1.4,
+     0.4
+    ],
+    "text": "DINER",
+    "bg": "#1f3b2c",
+    "fg": "#f2d58a"
+   },
+   "p": [
+    0,
+    2.4,
+    0.06
+   ],
+   "why": "a hand-painted sign: no neon sign model in the catalog",
+   "layer": "mid"
+  },
+  {
+   "id": "counter_1",
+   "kind": "kit",
+   "kit": "Bx",
+   "props": {
+    "s": [
+     2.6,
+     0.9,
+     0.6
+    ],
+    "c": "#7a5a3a",
+    "pbr": [
+     "wood",
+     0.5
+    ]
+   },
+   "p": [
+    3.0,
+    0.45,
+    1.0
+   ],
+   "why": "the serving counter; no real counter model",
+   "layer": "mid"
+  },
+  {
+   "id": "coffee_urn",
+   "kind": "model",
+   "model": "vintage_electric_kettle",
+   "p": [
+    3.6,
+    0.9,
+    1.0
+   ],
+   "on": "counter_1",
+   "why": "the coffee urn behind the counter",
+   "layer": "mid"
+  },
+  {
+   "id": "plate_1",
+   "kind": "kit",
+   "kit": "Plate",
+   "props": {
+    "r": 0.13
+   },
+   "p": [
+    2.4,
+    0.9,
+    1.0
+   ],
+   "on": "counter_1",
+   "why": "a stacked plate on the counter",
+   "layer": "mid"
+  },
+  {
+   "id": "stool_1",
+   "kind": "model",
+   "model": "metal_stool_01",
+   "p": [
+    2.5,
+    0,
+    1.6
+   ],
+   "why": "a counter stool",
+   "layer": "mid"
+  },
+  {
+   "id": "stool_2",
+   "kind": "model",
+   "model": "wooden_stool_01",
+   "p": [
+    3.1,
+    0,
+    1.6
+   ],
+   "why": "a second counter stool",
+   "layer": "mid"
+  },
+  {
+   "id": "table_1",
+   "kind": "model",
+   "model": "dining_table",
+   "p": [
+    -2.6,
+    0,
+    3.4
+   ],
+   "why": "a diner table",
+   "layer": "fg"
+  },
+  {
+   "id": "chair_1",
+   "kind": "model",
+   "model": "WoodenChair_01",
+   "p": [
+    -3.3,
+    0,
+    3.4
+   ],
+   "ry": -1.5707963267948966,
+   "why": "a chair at the table",
+   "layer": "fg"
+  },
+  {
+   "id": "chair_2",
+   "kind": "model",
+   "model": "GreenChair_01",
+   "p": [
+    -1.9,
+    0,
+    3.4
+   ],
+   "ry": 1.5707963267948966,
+   "why": "a second chair",
+   "layer": "fg"
+  },
+  {
+   "id": "plate_2",
+   "kind": "kit",
+   "kit": "Plate",
+   "props": {
+    "r": 0.13,
+    "fries": 4
+   },
+   "p": [
+    -2.6,
+    0.49,
+    3.4
+   ],
+   "on": "table_1",
+   "why": "a plate on the table",
+   "layer": "fg"
+  },
+  {
+   "id": "bowl_1",
+   "kind": "model",
+   "model": "wooden_bowl_01",
+   "p": [
+    -2.3,
+    0.49,
+    3.4
+   ],
+   "on": "table_1",
+   "why": "a sugar bowl on the table",
+   "layer": "fg"
+  },
+  {
+   "id": "table_2",
+   "kind": "model",
+   "model": "WoodenTable_01",
+   "p": [
+    1.0,
+    0,
+    5.2
+   ],
+   "why": "a second table",
+   "layer": "mid"
+  },
+  {
+   "id": "table_3",
+   "kind": "model",
+   "model": "WoodenTable_02",
+   "p": [
+    3.2,
+    0,
+    5.2
+   ],
+   "why": "a side table",
+   "layer": "mid"
+  },
+  {
+   "id": "bench_1",
+   "kind": "model",
+   "model": "painted_wooden_bench",
+   "p": [
+    -4.0,
+    0,
+    5.0
+   ],
+   "ry": 1.5707963267948966,
+   "why": "a booth-style bench along the wall",
+   "layer": "mid"
+  },
+  {
+   "id": "lamp_fixture",
+   "kind": "model",
+   "model": "hanging_industrial_lamp",
+   "p": [
+    0,
+    2.8,
+    3.5
+   ],
+   "on": "wall",
+   "why": "a visible ceiling fixture",
+   "layer": "bg"
+  },
+  {
+   "id": "ceil_light_1",
+   "kind": "kit",
+   "kit": "Practical",
+   "props": {
+    "i": 15,
+    "d": 11.0,
+    "r": 0.05
+   },
+   "p": [
+    -2.6,
+    2.75,
+    3.4
+   ],
+   "on": "wall",
+   "why": "light over the tables",
+   "layer": "bg"
+  },
+  {
+   "id": "ceil_light_2",
+   "kind": "kit",
+   "kit": "Practical",
+   "props": {
+    "i": 13,
+    "d": 9.0,
+    "r": 0.05
+   },
+   "p": [
+    3.0,
+    2.75,
+    1.0
+   ],
+   "on": "wall",
+   "why": "light over the counter",
+   "layer": "bg"
+  },
+  {
+   "id": "plant_1",
+   "kind": "model",
+   "model": "potted_plant_01",
+   "p": [
+    3.9,
+    0,
+    0.6
+   ],
+   "why": "a corner plant by the window",
+   "layer": "mid"
+  }
+ ],
+ "gaps": [
+  "no grill/griddle model: the stove behind the counter is the hand-built Stove kit",
+  "no neon diner sign model: Sign is a hand-painted board",
+  "no door model: a Bx frame stands in"
+ ]
+}

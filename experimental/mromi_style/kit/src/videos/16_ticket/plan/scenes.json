@@ -20,7 +20,10 @@
   "life": [
    "car_main"
   ],
-  "hero_prop": "car_main"
+  "hero_prop": "car_main",
+  "want": "to drive his new car through the village",
+  "obstacle": "nobody trusts cars and the limit is two miles an hour",
+  "change": "the policeman catches him and he pays a shilling"
  },
  {
   "id": "village_gold",
@@ -43,6 +46,9 @@
   "life": [
    "car_main"
   ],
-  "hero_prop": "ticket_h"
+  "hero_prop": "ticket_h",
+  "want": "to end with the same street, years on",
+  "obstacle": "eight miles an hour now looks like a jog",
+  "change": "the first speeding ticket reads as a ticket for going slow"
  }
 ]

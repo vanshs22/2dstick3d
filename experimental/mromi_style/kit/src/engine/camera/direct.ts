@@ -10,13 +10,21 @@ export type Move2 = 'push' | 'pull' | 'swing' | 'track' | 'crane_up' | 'crane_do
 export type Angle = 'low' | 'eye' | 'high' | 'ots' | 'top';
 export type Lens = 'wide' | 'normal' | 'long' | 'macro';
 export type Curve = 'io' | 'out' | 'in' | 'snap' | 'lin';
+/** shot type: ots and insert have their own solver (see LENS.md); wide / two / single / pov only set defaults (wide, pov: 24 mm) */
+export type ShotType = 'ots' | 'two' | 'single' | 'insert' | 'pov' | 'wide';
+/** focus pull: at at_word / at_s the focus travels to `to` (metres, or a subject id) in `dur` seconds */
+export type Pull = {to: number | string; at_word?: When; at_s?: number; dur: number};
 /** a word ("lantern", "the#2" = 2nd occurrence, case-insensitive) or seconds */
 export type When = string | number;
 export type Shot = {
   name: string; scene?: string; intent: Intent; sub: string; from: Size; to?: Size; angle?: Angle; side?: number; lens?: Lens;
   move?: Move2; start: When; land: When; hold?: number; curve?: Curve; amount?: number; fg?: string; why: string;
   transition?: 'cut' | 'dissolve4' | 'whip'; cut_word?: When;
+  focal?: number; fstop?: number; focus?: number | string; pull?: Pull; rig?: 'handheld'; type?: ShotType;   // physical lens, handheld, shot type (LENS.md)
 };
+/** what a take key carries beyond Setup (camera.ts reads it as `(setup as SetupX).lx`): pull is resolved to absolute seconds */
+export type LensX = {fstop: number; focus?: number | string; pull?: {to: number | string; t0: number; dur: number}; rig?: 'handheld'; ots?: {fg: string; side: 1 | -1; clear: number}};
+export type SetupX = Setup & {lx?: LensX};
 type Def = {move: Move2; angle: Angle; lens: Lens; frames?: [number, number]; secs?: [number, number]; curve?: Curve};
 /** intent -> default move, angle, lens and timing (frames: the move's length is forced into this range, ending on `land`) */
 export const INTENTS: Record<Intent, Def> = {
@@ -32,7 +40,18 @@ export const INTENTS: Record<Intent, Def> = {
   transition: {move: 'whip', angle: 'eye', lens: 'normal', frames: [6, 10], curve: 'snap'},
 };
 export const ANGLE_EL: Record<Angle, number> = {low: -5, eye: 4, high: 20, ots: 6, top: 70};
-export const LENS_FOV: Record<Lens, number> = {wide: 56, normal: 40, long: 26, macro: 21};
+// ---- physical lens. Frame is 9:16 portrait = a Super35 body (24.9 x 18.7 mm sensor) turned on its side: the 24.9 mm long side is the
+// VERTICAL axis (three's fov is vertical), the width is cropped to 9:16. 24 mm -> 54.8 deg, 35 mm -> 39.2 deg (the old wide 56 / normal 40).
+const D2R = Math.PI / 180;
+export const SENSOR_H = 24.9, FOCALS = [18, 24, 35, 50, 85, 100], RS = 0.6;   // RS: kit units per real metre (= set/kit.tsx RS)
+export const LENS_MM: Record<Lens, number> = {wide: 24, normal: 35, long: 85, macro: 100};
+export const fovOf = (mm: number) => 2 * Math.atan(SENSOR_H / (2 * mm)) / D2R;
+export const focalOf = (fov: number) => SENSOR_H / (2 * Math.tan(fov * D2R / 2));
+export const LENS_FOV = Object.fromEntries(Object.entries(LENS_MM).map(([k, mm]) => [k, fovOf(mm)])) as Record<Lens, number>;
+/** thin lens: blur-disc RADIUS (px at 1080x1920) of things at infinity, focused at `focusKit` (kit units): c = f^2 / (N (s - f)) on the sensor, 1920 px = 24.9 mm */
+export const cInfPx = (focalMm: number, fstop: number, focusKit: number) => { const s = Math.max(focusKit / RS * 1000, focalMm * 1.05); return 0.5 * focalMm * focalMm / (fstop * (s - focalMm)) * 1920 / SENSOR_H; };
+/** type -> defaults: ots = long lens (the camera sits behind the near shoulder), insert = 100 mm macro */
+const TYPE_DEF: Record<ShotType, {focal?: number; angle?: Angle}> = {ots: {focal: 85, angle: 'ots'}, insert: {focal: 100}, wide: {focal: 24}, pov: {focal: 24}, two: {}, single: {}};
 const LADDER: Size[] = ['ECU', 'CU', 'MCU', 'MS', 'FS', 'WS', 'EWS'];
 const step = (s: Size, d: number) => LADDER[Math.max(0, Math.min(LADDER.length - 1, LADDER.indexOf(s) + d))];
 
@@ -58,7 +77,18 @@ export function direct(shots: Shot[], words: [string, number, number][], cuts: R
     const def = INTENTS[sh.intent]; if (!def) throw new Error(`direct: shot ${sh.name}: unknown intent "${sh.intent}"`);
     const mv = sh.move ?? def.move, a = sh.amount ?? 0.5, curve = sh.curve ?? def.curve;
     if (!(a >= 0 && a <= 1)) throw new Error(`direct: shot ${sh.name}: amount ${a} outside 0-1`);
-    const el0 = ANGLE_EL[sh.angle ?? def.angle], fov0 = LENS_FOV[sh.lens ?? def.lens], az0 = sh.side ?? 20;
+    const ty = sh.type, td = ty ? TYPE_DEF[ty] : undefined;
+    if (ty && !td) throw new Error(`direct: shot ${sh.name}: unknown type "${ty}"`);
+    if (ty === 'ots' && !sh.fg) throw new Error(`direct: shot ${sh.name}: type ots needs fg (the id of the near person whose shoulder frames the shot)`);
+    if (ty === 'insert' && !/(^|\+)prop:/.test(sh.sub)) throw new Error(`direct: shot ${sh.name}: type insert needs a prop: subject`);
+    const focal = sh.focal ?? td?.focal ?? LENS_MM[sh.lens ?? def.lens], fstop = sh.fstop ?? 2.8;
+    if (!FOCALS.includes(focal)) throw new Error(`direct: shot ${sh.name}: focal ${focal} mm not one of ${FOCALS.join(', ')}`);
+    if (!(fstop >= 1 && fstop <= 22)) throw new Error(`direct: shot ${sh.name}: fstop ${fstop} outside 1-22`);
+    if (sh.rig !== undefined && sh.rig !== 'handheld') throw new Error(`direct: shot ${sh.name}: unknown rig "${sh.rig}"`);
+    const el0 = ANGLE_EL[sh.angle ?? td?.angle ?? def.angle], fov0 = fovOf(focal), az0 = sh.side ?? 20;
+    const pl = sh.pull, lx: LensX = {fstop, focus: sh.focus, rig: sh.rig, pull: pl && {to: pl.to, t0: pl.at_s ?? (pl.at_word !== undefined ? timeOf(pl.at_word, words) : NaN), dur: pl.dur},
+      ots: ty === 'ots' ? {fg: sh.fg!, side: sh.side !== undefined && sh.side < 0 ? -1 : 1, clear: 0.45} : undefined};
+    if (lx.pull && !(lx.pull.t0 >= 0 && lx.pull.dur > 0)) throw new Error(`direct: shot ${sh.name}: pull needs at_word or at_s, and dur > 0`);
     let start = timeOf(sh.start, words); const land = timeOf(sh.land, words), cut = cuts[sh.name] ?? Math.min(start, land);
     if (def.frames) {   // shock / transition: the move is forced into its frame range, ending on `land`, never before the cut
       const len = (land - start) * 30, room = (land - cut) * 30 + 1e-6;
@@ -88,12 +118,12 @@ export function direct(shots: Shot[], words: [string, number, number][], cuts: R
     const swing = Math.abs(azB - azA);
     if (km === 'arc' && swing > 40) throw new Error(`direct: shot ${sh.name}: swing ${swing.toFixed(0)} deg > 40 within one shot (cut instead)`);
     const base = {arc: 0, push: 1} as const;
-    const k1 = K(cut, sh.sub.split('+'), sA, azA, elA, fovA, {...base, sy: syA || undefined, why: sh.why});
+    const k1 = K(cut, sh.sub.split('+'), sA, azA, elA, fovA, {...base, sy: syA || undefined, why: sh.why, lx} as Partial<Setup>);
     // after landing: a slow creep until the next cut (never a dead frame; none after a snap). Sized for ~0.25 % of the subject distance
     // per frame over the key's span (start .. next cut), above the STILL gate's 0.15 %; engine push creep = (push - 1) * 2.5 over the span.
     const span = ((next ?? land + 1.5) - start) * 30, cr = Math.min(0.08, 0.0025 * span / 2.5), settle = curve === 'snap' ? 1 : mv === 'pull' ? 1 - cr / 3 : 1 + cr;   // a pull keeps easing out, slower (a creep back in reversed the move: ONEMOVE; a full-size creep out never landed: LANDING)
     if (curve === 'snap') o.smooth = 0;   // operator smoothing would smear a 4-8 frame snap past its word
-    const k2 = K(start, sh.sub.split('+'), sB, azB, elB, fovB, {...base, push: settle, move: km, lead: 0, dur: land - start, ease: curve, ...o});
+    const k2 = K(start, sh.sub.split('+'), sB, azB, elB, fovB, {...base, push: settle, move: km, lead: 0, dur: land - start, ease: curve, ...o, lx} as Partial<Setup>);
     const dir = {intent: sh.intent, move: mv, from: sA, to: sB, angle: sh.angle ?? def.angle, amount: a, start, land, curve};
     if (start - cut < 1 / 30) return {name: sh.name, why: `${sh.intent}: ${sh.why}`, dir, keys: [{...k1, at: cut}, {...k2, at: Math.max(start, cut + 1 / 30), dur: land - Math.max(start, cut + 1 / 30)}]};
     return {name: sh.name, why: `${sh.intent}: ${sh.why}`, dir, keys: [k1, k2]};

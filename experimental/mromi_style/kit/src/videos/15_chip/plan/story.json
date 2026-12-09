@@ -42,5 +42,16 @@
    "object": "plate_chips_k"
   }
  ],
- "waivers": []
+ "waivers": [],
+ "hook": {
+  "picture": "a chef in a kitchen holds a plate of chips and smirks at the camera while the voice calls them an insult",
+  "line": "Potato chips began as an insult."
+ },
+ "turn": {
+  "beat": "plate"
+ },
+ "joke": {
+  "setup": "s10",
+  "payoff": "s16"
+ }
 }

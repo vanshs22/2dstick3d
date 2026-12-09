@@ -1,0 +1,36 @@
+{
+ "length": 30,
+ "true": "Harbour lights were lit by hand until 1950.",
+ "invented": "One grandma and one kid.",
+ "types": {
+  "1": "HOOK",
+  "2": "SETUP",
+  "3": "SETUP",
+  "4": "BUTTON"
+ },
+ "nouns": [
+  {
+   "word": "lamp",
+   "object": "lamp1"
+  },
+  {
+   "word": "bench",
+   "object": "bench"
+  },
+  {
+   "word": "lamp#2",
+   "object": "lamp1"
+  }
+ ],
+ "hook": {
+  "picture": "a harbour lamp stands dark at dusk while a grandma walks up to it",
+  "line": "The harbour lamp was dark."
+ },
+ "turn": {
+  "beat": "3"
+ },
+ "joke": {
+  "setup": "s1",
+  "payoff": "s4"
+ }
+}

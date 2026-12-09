@@ -96,6 +96,67 @@
           }
         }
       }
+    },
+    "hook": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "picture",
+        "line"
+      ],
+      "description": "Optional here, required by story_lint.mjs.",
+      "properties": {
+        "picture": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "One sentence: what is visibly odd in the first 1.5 s."
+        },
+        "line": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "The first spoken line: the expectation the TURN reverses."
+        }
+      }
+    },
+    "turn": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "beat"
+      ],
+      "properties": {
+        "beat": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "The beat id typed TURN."
+        }
+      }
+    },
+    "joke": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "setup",
+        "payoff"
+      ],
+      "description": "Shot names; their cuts must be at least 4 s apart.",
+      "properties": {
+        "setup": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Shot name."
+        },
+        "payoff": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Shot name."
+        }
+      }
     }
   },
   "if": {

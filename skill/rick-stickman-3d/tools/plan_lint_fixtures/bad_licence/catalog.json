@@ -1,0 +1,4 @@
+[
+{"id": "painted_wooden_bench", "nouns": ["bench", "park bench"], "src": "polyhaven", "url": "https://api.polyhaven.com/files/painted_wooden_bench", "licence": "CC0", "file": "public/models/painted_wooden_bench/painted_wooden_bench.gltf", "sha256": "2289ab82f3fe3045bf18f7b9541743d2c65b9f071cb34bbe424d2bc998f3e507", "h_m": 0.889, "era": ["any"]},
+{"id": "street_lamp_01", "nouns": ["street lamp", "lamp post", "lamp"], "src": "polyhaven", "url": "https://api.polyhaven.com/files/street_lamp_01", "licence": "CC0", "file": "public/models/street_lamp_01/street_lamp_01.gltf", "sha256": "5d0358ede168b5e04547780b99d8e6d651cbe644e468e67cb505019047cbd5c8", "h_m": 3.871, "era": ["any"]}
+]

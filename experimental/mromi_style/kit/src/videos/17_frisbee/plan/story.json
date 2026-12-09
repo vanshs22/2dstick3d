@@ -46,5 +46,16 @@
    "object": "plastic_disc"
   }
  ],
- "waivers": []
+ "waivers": [],
+ "hook": {
+  "picture": "a tin sails across a lawn from a young man's hand while the voice says frisbees began as empty pie tins",
+  "line": "Frisbees began as empty pie tins."
+ },
+ "turn": {
+  "beat": "plastic"
+ },
+ "joke": {
+  "setup": "s14",
+  "payoff": "s16"
+ }
 }

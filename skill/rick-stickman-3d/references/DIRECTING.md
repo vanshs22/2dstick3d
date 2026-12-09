@@ -28,7 +28,7 @@ Rules, with the gate that enforces each (`src/engine/check/check_direction.ts`, 
 
 | Rule | Gate |
 |---|---|
-| One move per shot, in one direction. A push that turns into a pull, or the reverse, is an undecided camera. Moves under 3 % of the subject distance are breathing, not a move. A lens change counts by the frame width at the subject, so a snap zoom that backs the camera off still counts as going in. | ONEMOVE |
+| One move per shot, in one direction. A push that turns into a pull, or the reverse, is an undecided camera. Moves under 3 % of the subject distance are breathing, not a move. A lens change counts by the frame width at the subject, so a snap zoom that backs the camera off still counts as going in. | MOTIVATED (every move starts or stops on a cause; ONEMOVE was removed) |
 | A move lasts at least 0.45 s from `start` to `land` (a snap is exempt). A 21 degree swing in 7 frames read as a jolt. When a shot has only two words, `land` may be a time in seconds. | MOVETIME |
 | The move lands on its word: speed falls below 20 % of its peak within 3 frames of `land`. | LANDING |
 | The land word is at least 3 frames before the next cut, so the landing is seen. | lint `land` |
@@ -36,7 +36,7 @@ Rules, with the gate that enforces each (`src/engine/check/check_direction.ts`, 
 How to choose:
 - **push** for tension, a decision, a strain (MS to MCU on "heavy").
 - **pull** for a reveal, or when the framing must widen anyway (two people while one sits down: a swing or drift there went out
-  as she sat and crept back in, which ONEMOVE failed; a pull keeps going out).
+  as she sat and crept back in, which the old ONEMOVE gate failed; a pull keeps going out).
 - **zoom** only as a shock snap (4 to 8 frames), never as a slow move.
 - **macro_slide** for a detail insert; **drift** for a calm hold that must not be dead; **swing** (arc) to show a relation from a new
   side, at most 40 degrees, and only when the framing size stays the same.
@@ -98,13 +98,14 @@ The voice names a thing, the picture shows that thing, big enough to read, as th
 - Screen-space AO radius is in world units. A fixed radius blacks out the lower half of a small prop filmed from close (a 3 cm bag
   at 0.5 u). The radius follows the subject distance (`0.2 x focus`, capped).
 
-## 6. What four new stories taught (chip, ticket, frisbee, coffee pot)
+## 7. What four new stories taught (chip, ticket, frisbee, coffee pot)
 
-- Walkers: the pace limit is 0.8 to 2.2 of the gait. A walk of 2 kit units needs 4 s, a run of 2 units needs 1.9 s. Place people near where they must go and start the key early. A person who leaves the shot while the camera frames them makes the camera push and pull (ONEMOVE): start the run on the cut.
+- Walkers: the pace limit is 0.8 to 2.2 of the gait. A walk of 2 kit units needs 4 s, a run of 2 units needs 1.9 s. Place people near where they must go and start the key early. A person who leaves the shot while the camera frames them makes the camera push and pull (MOTIVATED): start the run on the cut.
 - A subject that moves fast (a runner, a car) used to fail LANDING because the camera follows it. The gate now measures the camera relative to its subject.
 - Interiors: a wide shot needs a deep room (d 36 to 40, w 16 to 18) and a tall ceiling (h 5 to 6) or CAMROOM and SETBLOCK fail. Put the lights up at the ceiling.
 - Everything in the way: a street lamp or sign next to the action hides faces (SETBLOCK). Move scenery out of the actors' lines, not the actors.
 - Closing shot: a calm last hold covers the tail of the voice. A shot that is held longer than 3 s fails LENGTH, so split it.
-- VARIETY: two shots with the same move, sizes, angle and amount fail. Change `angle` (high or eye, not low near the floor: CAMIN) or `amount` before changing the story.
+- VARIETY and the composition gates measure the picture (subject size, frame centre, camera azimuth), not the plan fields. Changing `angle` or `amount` alone does not pass: two shots under 15 degrees apart, in the same size grade, with the subject centre moved under 0.08, are the same shot. Change the staging (where people stand, which side the camera is on) or the coverage (a wide, an OTS or two-shot, a single, an insert per scene). tools/gate.sh prints GAMING when a rerun after a gate fail changed only `angle` or `amount`.
+- THIRDS (eyes on a third), HEADROOM (5 to 12 %) and LEADROOM (1.5x in front) are hard in single CU, MCU and MS shots; a deliberately centred shot sets `symmetry: true` in shots.json. MOTIVATED: a camera move starts or stops within 3 frames of an act or gaze change, a person entering or a word onset (it replaces ONEMOVE).
 - Word refs: `word#n` counts every occurrence, in any case. When the ref hits an earlier use, give the time in seconds. A land word must be 0.45 s after the start and 0.1 s before the next cut.
 - Props the line names must read at a glance: scale small things up (coin 0.2 m, pie tin 0.6 m) and say why in `why`.

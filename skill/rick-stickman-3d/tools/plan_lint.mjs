@@ -3,13 +3,14 @@
 // Lints the five plan files (story, world, scenes, acting, shots). Rules: references/PLAN_FILES.md "Lint".
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf(k); return i < 0 ? d : args.splice(i, 2)[1]; };
 const kitDir = opt('--kit', '/tmp/rk/animated-shorts-kit/code');
 const wordsArg = opt('--words');
+const noStory = (() => { const i = args.indexOf('--no-story'); return i >= 0 && !!args.splice(i, 1); })();   // plan_lint_test.sh only: story rules have story_lint_test.sh
 let planDir = args[0];
 if (!planDir) { console.error('usage: plan_lint.mjs <planDir> [--kit <kitDir>] [--words <words.json>]'); process.exit(2); }
 const schemaDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '../templates/plan');
@@ -84,6 +85,16 @@ for (const [pid, pl] of Object.entries(world)) for (const o of arr(pl.objects)) 
   objs[o.id] ??= o;
   if (o.kind === 'model' && o.model && !PH_H.has(o.model)) fail('model', 'world.json', `places.${pid} object "${o.id}": model "${o.model}" not in PH_H`);
 }
+
+// ---- 2a. licence: every model is in the kit's assets/catalog.json (id, licence, sha256). An unknown model is the 'model' rule's.
+// Waive with story.waivers {kind: "LINT", rule: "licence", key: "<model>", why}.
+const catFile = path.join(kitDir, 'assets/catalog.json');
+const CAT = fs.existsSync(catFile) ? JSON.parse(fs.readFileSync(catFile, 'utf8')) : [];
+const catIds = new Set(CAT.map(e => e.id));
+const lintWaived = (rule, key) => arr(story.waivers).some(w => w.kind === 'LINT' && w.rule === rule && norm(w.key) === norm(key));
+for (const [pid, pl] of Object.entries(world)) for (const o of arr(pl.objects))
+  if (o.kind === 'model' && PH_H.has(o.model) && !catIds.has(o.model) && !lintWaived('licence', o.model))
+    fail('licence', 'world.json', `places.${pid} object "${o.id}": model ${o.model} is not in the catalog: add it with its licence`);
 
 // ---- 2b. scale: a model is drawn at its real size. An h more than 10 % off PH_H needs a why; PH_H must match the model's own mesh
 // (tools/glb_dims.py in the kit) within 10 %, and the model's files must be complete.
@@ -213,7 +224,6 @@ arr(story.nouns).forEach((n, i) => {
 const SETTINGS = ['shop', 'store', 'kitchen', 'office', 'house', 'room', 'bedroom', 'cafe', 'restaurant', 'school', 'classroom', 'ship',
   'boat', 'pier', 'harbour', 'harbor', 'beach', 'street', 'park', 'factory', 'workshop', 'garden', 'church', 'hospital', 'station',
   'train', 'market', 'bank', 'library', 'farm', 'forest', 'castle', 'palace', 'lab', 'laboratory', 'warehouse', 'bakery', 'mine'];
-const lintWaived = (rule, key) => arr(story.waivers).some(w => w.kind === 'LINT' && w.rule === rule && norm(w.key) === norm(key));
 const placeNames = (pid) => { const pl = world[pid] ?? {}; return [pid, pl.kind ?? '', ...arr(pl.objects).flatMap(o => [o.id, o.model ?? '', o.kit ?? ''])].join(' ').toLowerCase(); };
 words.forEach(([w, t]) => {
   const word = norm(w), base = word.replace(/(es|s)$/, ''), hit = SETTINGS.find(x => x === word || x === base);
@@ -233,6 +243,22 @@ const BARE = ['Bx', 'Cyl', 'Pl'];
   if (o && o.kind === 'kit' && BARE.includes(o.kit) && !lintWaived('bare_prop', id))
     fail('bare_prop', 'world.json', `object "${id}" is a story noun but a bare ${o.kit}: the viewer must recognise it; use a model or a kit prop`);
 });
+
+// ---- 9b. primitive_noun: a story noun or scene layer (fg, action, landmark) that is a hand-built kit prop while the catalog has a real
+// model for that noun (the noun word, or the kit name lower-cased: Chair -> chair, Cam -> camera). A kit with no catalog match
+// passes. Waive with {kind: "LINT", rule: "primitive_noun", key: "<object id>", why}.
+const HAND = ['Car', 'Monitor', 'Cam', 'CoffeePot', 'Stove', 'Tin', 'Pot', 'Plate', 'Chair', 'CafeTable', 'Teacup', 'Shaker', 'Spuds', 'Ticket', 'Pouch', 'Bx', 'Cyl', 'Pl'];
+const KIT_NOUN = { Cam: 'camera', CoffeePot: 'coffee pot', CafeTable: 'cafe table' };
+const sceneObj = (s, id) => arr(world[s.place]?.objects).find(o => o.id === id);
+const PN = [...arr(story.nouns).map(n => [n.object, objs[n.object], String(n.word).split('#')[0].toLowerCase()]),
+  ...scenes.flatMap(s => ['fg', 'action', 'landmark'].map(k => [s.layers?.[k], sceneObj(s, s.layers?.[k])]))];
+const donePN = new Set();
+for (const [id, o, word] of PN) {
+  if (!o || o.kind !== 'kit' || !HAND.includes(o.kit) || lintWaived('primitive_noun', id)) continue;
+  const noun = [word, KIT_NOUN[o.kit] ?? o.kit.toLowerCase()].find(w => w && CAT.some(e => arr(e.nouns).includes(w)));
+  if (!noun || donePN.has(`${id}/${noun}`)) continue; donePN.add(`${id}/${noun}`);
+  fail('primitive_noun', 'world.json', `noun '${noun}' (object "${id}") is a hand-built kit ${o.kit} but the catalog has a real model '${CAT.filter(e => arr(e.nouns).includes(noun)).map(e => e.id).join("', '")}': use it, or waive with a reason`);
+}
 
 // ---- 11. realness: a place looks like the real one. Its kind names what it is (a tea shop, a kitchen, a harbour); each kind has
 // the fittings a viewer expects, and every group must be present among the place's object ids, models or kits. An interior also
@@ -289,5 +315,9 @@ words.forEach(([w, t]) => {
   const k = sing(norm(w)); if (!OBJ_TOK.has(k) || NOUN_W.has(k) || seenKW.has(k) || lintWaived('keywords', k)) return; seenKW.add(k);
   fail('keywords', 'story.json', `the voice says "${norm(w)}" at ${t} s and the world has ${OBJ_TOK.get(k)}, but "${norm(w)}" is not in story.nouns: add {word: "${norm(w)}", object: "${OBJ_TOK.get(k)}"} so it is checked on screen (or waive it)`);
 });
+
+// ---- 13. story (REALISM_PLAN 6): hook, TURN, JOKE, slideshow, scene want/obstacle/change live in story_lint.mjs; its failures count here
+if (!noStory) { const r = spawnSync(process.execPath, [path.join(path.dirname(fileURLToPath(import.meta.url)), 'story_lint.mjs'), planDir, ...(wordsArg ? ['--words', wordsArg] : [])], {encoding: 'utf8'});
+  for (const l of r.stdout.split('\n')) { const m = l.match(/^LINT FAIL (\S+) /); if (m && !lintWaived(m[1])) fails.push(l); } }
 
 finish();

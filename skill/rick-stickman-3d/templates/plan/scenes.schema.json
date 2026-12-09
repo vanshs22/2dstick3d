@@ -91,6 +91,24 @@
       "hero_prop": {
         "type": "string",
         "minLength": 1
+      },
+      "want": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S",
+        "description": "What the people in this scene want. Optional here, required non-empty by story_lint.mjs."
+      },
+      "obstacle": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S",
+        "description": "What stands in the way. Optional here, required non-empty by story_lint.mjs."
+      },
+      "change": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S",
+        "description": "What is different at the end of the scene. Optional here, required non-empty by story_lint.mjs."
       }
     }
   },

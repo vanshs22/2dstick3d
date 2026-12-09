@@ -28,3 +28,28 @@ gates check that the picture is correct and the panel checks that it is worth wa
 - A card, a title or a long wide shot over a spoken setup reads as nothing happening: keep each setup shot under 2.5 s and change the picture.
 - Every fix on the picture is a keyword shown as it is said (see DIRECTING.md section 5).
 - The last line is the payoff: it lands on the last shot, not a trailing line after it.
+
+## The viewer record: `src/videos/<v>/review/viewers.json`
+
+`tools/ship.sh` reads this file and needs at least 3 entries. One JSON array, one object per viewer:
+
+```json
+[{"viewer": "Mia, 24, scrolls for food facts", "kind": "human",
+  "saw": "what happened, in their words",
+  "funny": "what was funny (or 'nothing')",
+  "looked_away": "where attention dropped: second, words or picture (or 'stayed')",
+  "verdict": "pass", "fixes": []}]
+```
+
+- `kind`: `human` or `agent`. REALISM_PLAN 7.4 counts only humans who have not seen the plan. In this test environment the user approved
+  agent viewers (for example a critic and a scout), so `agent` is accepted, and `ship.sh` prints `VIEWERS: agent panel (no human viewers)`
+  when no entry is `human`. An agent panel is a rehearsal, not the viewer test: say so when reporting the result.
+- `saw`, `funny`, `looked_away`: non-empty text, written before the viewer is told anything about the plan.
+- `verdict`: `pass` or `fix`. `ship.sh` fails while any entry says `fix`: apply `fixes`, then record the panel again.
+- `fixes`: array of strings (empty when `pass`).
+
+## Story lint
+
+`skill/rick-stickman-3d/tools/story_lint.mjs <planDir> [--words words.json]` checks REALISM_PLAN section 6 (rules `hook`, `turn`, `joke`,
+`slideshow`, `change`; the header of the file lists each). It needs `story.json` `hook {picture, line}`, `turn {beat}`,
+`joke {setup, payoff}` (shot names) and `scenes.json` `want`, `obstacle`, `change`. Test: `tools/story_lint_test.sh`.

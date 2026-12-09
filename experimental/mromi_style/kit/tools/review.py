@@ -5,7 +5,11 @@
   tools/review.py sheet <video> <stills_dir>  contact sheet (review/sheet.jpg) with each still's shot row under it, and a fresh
                                               review.json template (every shot TODO) for the current plan
   tools/review.py ok <video>                  exit 0 only when review.json matches the current plan (hash of plan/*.json and
-                                              audio/words.json) and every shot is PASS. render.sh calls this.
+                                              audio/words.json) and every shot is PASS. render.sh calls this. If build/<v>.draft.mp4 exists and
+                                              review.json records its draft_sha256, a changed draft prints a warning.
+  tools/review.py ok <video> --final          also needs the draft MP4 (build/<v>.draft.mp4) and its sha256 recorded in
+                                              review.json, matching the file: stills alone are not enough for a final render
+  tools/review.py draft <video>               record the draft MP4's sha256 in review.json (run after watching the draft)
 
 Every gate passed on the first tea-bag animatic while it showed a shop that was not there, a floating white cube, a clipped card and
 dangling arms. The gates check numbers; this step makes someone LOOK, shot by shot, and answer the same questions every time.
@@ -21,6 +25,8 @@ QUESTIONS = [
 ]
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 def vdir(v): return os.path.join(root, 'src', 'videos', v)
+def draft_path(v): return os.environ.get('DRAFT_MP4') or os.path.join(root, 'build', f'{v}.draft.mp4')   # ship.sh --draft-mp4 sets DRAFT_MP4
+def draft_sha(v): return hashlib.file_digest(open(draft_path(v), 'rb'), 'sha256').hexdigest()
 def plan_hash(v):
     h = hashlib.sha256()
     for f in sorted(os.listdir(os.path.join(vdir(v), 'plan'))):
@@ -95,6 +101,7 @@ elif cmd == 'sheet':
     json.dump(rv, open(os.path.join(vdir(v), 'review', 'review.json'), 'w'), indent=1)
     print(f"review: {len(R)} stills -> src/videos/{v}/review/sheet.jpg; fill src/videos/{v}/review/review.json")
 elif cmd == 'ok':
+    final = '--final' in sys.argv
     p = os.path.join(vdir(v), 'review', 'review.json')
     if not os.path.exists(p): print('REVIEW: none (run tools/review.sh first)'); sys.exit(1)
     rv = json.load(open(p))
@@ -103,5 +110,13 @@ elif cmd == 'ok':
     bad += [f"{n}: BODY shot without a 'body:' note (look at review/body.jpg full size)" for n in rv.get('body', []) if not rv['shots'].get(n, {}).get('notes', '').startswith('body:')]
     if not rv.get('direction', 'read:').startswith('read:'): bad.append("direction: review/DIRECTION.md not read (fill 'direction' with 'read: ...')")
     if not rv.get('panel', 'read:').startswith('read:'): bad.append("panel: review/PANEL.md not done (run tools/panel_prep.py, fill 'panel' with 'read: ...')")
+    dp = draft_path(v)
+    if not os.path.exists(dp): bad += [f"draft: build/{v}.draft.mp4 missing (a final needs a full-length draft with voice, watched)"] if final else []
+    elif final and not rv.get('draft_sha256'): bad.append(f"draft: no draft_sha256 in review.json (watch build/{v}.draft.mp4, then run tools/review.py draft {v})")
+    elif rv.get('draft_sha256') and rv['draft_sha256'] != draft_sha(v):   # plain ok only warns: a draft re-render must not be blocked by its own stale hash
+        (bad.append if final else print)(f"draft: build/{v}.draft.mp4 changed since it was reviewed (watch it, then run tools/review.py draft {v})")
     if bad: print('REVIEW: not passed\n  ' + '\n  '.join(bad)); sys.exit(1)
-    print(f"REVIEW: PASS ({len(rv['shots'])} shots)")
+    print(f"REVIEW: PASS ({len(rv['shots'])} shots{', draft ' + rv['draft_sha256'][:12] if final else ''})")
+elif cmd == 'draft':
+    p = os.path.join(vdir(v), 'review', 'review.json'); rv = json.load(open(p)); rv['draft_sha256'] = draft_sha(v)
+    json.dump(rv, open(p, 'w'), indent=1); print(f"review.json: draft_sha256 {rv['draft_sha256'][:12]} (build/{v}.draft.mp4)")

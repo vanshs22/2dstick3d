@@ -1,0 +1,251 @@
+{
+ "place": "street",
+ "kind": "downtown street exterior",
+ "landmark": "lamp_1",
+ "room": {
+  "w": 14.0,
+  "d": 30.0,
+  "h": 0
+ },
+ "min": {
+  "fg": 3,
+  "mid": 8,
+  "bg": 4
+ },
+ "objects": [
+  {
+   "id": "road",
+   "kind": "ground",
+   "pbr": "road",
+   "s": [
+    8,
+    30.0
+   ],
+   "p": [
+    0,
+    0,
+    15.0
+   ],
+   "rep": 4,
+   "layer": "bg"
+  },
+  {
+   "id": "walk_near",
+   "kind": "ground",
+   "pbr": "walk",
+   "s": [
+    3,
+    30.0
+   ],
+   "p": [
+    -5.5,
+    0,
+    15.0
+   ],
+   "rep": 3,
+   "layer": "bg"
+  },
+  {
+   "id": "walk_far",
+   "kind": "ground",
+   "pbr": "walk",
+   "s": [
+    3,
+    30.0
+   ],
+   "p": [
+    5.5,
+    0,
+    15.0
+   ],
+   "rep": 3,
+   "layer": "bg"
+  },
+  {
+   "id": "curb_near",
+   "kind": "ground",
+   "pbr": "curb",
+   "s": [
+    0.25,
+    30.0
+   ],
+   "p": [
+    -4.0,
+    0.001,
+    15.0
+   ],
+   "rep": 1,
+   "layer": "bg"
+  },
+  {
+   "id": "curb_far",
+   "kind": "ground",
+   "pbr": "curb",
+   "s": [
+    0.25,
+    30.0
+   ],
+   "p": [
+    4.0,
+    0.001,
+    15.0
+   ],
+   "rep": 1,
+   "layer": "bg"
+  },
+  {
+   "id": "facade_near",
+   "kind": "model",
+   "model": "modular_urban_apartments_facade",
+   "p": [
+    -7.0,
+    0,
+    15.0
+   ],
+   "ry": 1.5707963267948966,
+   "why": "a backdrop facade",
+   "layer": "bg"
+  },
+  {
+   "id": "facade_far",
+   "kind": "model",
+   "model": "modular_factory_facade",
+   "p": [
+    7.0,
+    0,
+    15.0
+   ],
+   "ry": -1.5707963267948966,
+   "why": "the other backdrop facade (the catalog's only two)",
+   "layer": "bg"
+  },
+  {
+   "id": "lamp_1",
+   "kind": "model",
+   "model": "street_lamp_01",
+   "p": [
+    -4.3,
+    0,
+    8.0
+   ],
+   "why": "a street lamp",
+   "layer": "mid"
+  },
+  {
+   "id": "lamp_2",
+   "kind": "model",
+   "model": "street_lamp_01",
+   "p": [
+    4.3,
+    0,
+    20.0
+   ],
+   "why": "a street lamp on the far side",
+   "layer": "mid"
+  },
+  {
+   "id": "bench_1",
+   "kind": "model",
+   "model": "painted_wooden_bench",
+   "p": [
+    -4.3,
+    0,
+    14.0
+   ],
+   "ry": 1.5707963267948966,
+   "why": "a bench against the near curb",
+   "layer": "fg"
+  },
+  {
+   "id": "trash_1",
+   "kind": "model",
+   "model": "metal_trash_can",
+   "p": [
+    -4.3,
+    0,
+    16.5
+   ],
+   "why": "a bin by the bench",
+   "layer": "fg"
+  },
+  {
+   "id": "hydrant_1",
+   "kind": "model",
+   "model": "fire_hydrant",
+   "p": [
+    4.3,
+    0,
+    11.0
+   ],
+   "why": "a fire hydrant",
+   "layer": "mid"
+  },
+  {
+   "id": "barrier_1",
+   "kind": "model",
+   "model": "concrete_road_barrier",
+   "p": [
+    -1.5,
+    0,
+    24.0
+   ],
+   "why": "a road barrier marking a closed lane",
+   "layer": "mid"
+  },
+  {
+   "id": "manhole_1",
+   "kind": "model",
+   "model": "water_manhole_cover",
+   "p": [
+    0,
+    0.002,
+    18.0
+   ],
+   "why": "a manhole cover flush with the road",
+   "layer": "bg"
+  },
+  {
+   "id": "utility_1",
+   "kind": "model",
+   "model": "utility_box_02",
+   "p": [
+    4.0,
+    0,
+    6.0
+   ],
+   "why": "a utility box at the curb",
+   "layer": "mid"
+  },
+  {
+   "id": "crate_1",
+   "kind": "model",
+   "model": "wooden_crate_01",
+   "p": [
+    -4.0,
+    0,
+    4.0
+   ],
+   "why": "a delivery crate left on the sidewalk",
+   "layer": "fg"
+  },
+  {
+   "id": "car_1",
+   "kind": "model",
+   "model": "covered_car",
+   "p": [
+    -4.3,
+    0,
+    22.0
+   ],
+   "ry": 1.5707963267948966,
+   "why": "a parked car, tarp-covered: the catalog has no uncovered car model",
+   "layer": "mid"
+  }
+ ],
+ "gaps": [
+  "no uncovered car/vehicle model: covered_car is a tarp over a car shape",
+  "only two facade kits exist (modular_urban_apartments_facade, modular_factory_facade): no small shopfront variety",
+  "no traffic light or road sign model",
+  "no door model for the facades (they are backdrop models, not walk-in buildings)"
+ ]
+}

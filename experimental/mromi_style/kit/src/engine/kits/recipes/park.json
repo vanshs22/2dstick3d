@@ -1,0 +1,359 @@
+{
+ "place": "park",
+ "kind": "neighborhood park exterior",
+ "landmark": "bench_1",
+ "room": {
+  "w": 20.0,
+  "d": 20.0,
+  "h": 0
+ },
+ "min": {
+  "fg": 2,
+  "mid": 7,
+  "bg": 7
+ },
+ "objects": [
+  {
+   "id": "meadow",
+   "kind": "ground",
+   "pbr": "meadow",
+   "s": [
+    20.0,
+    20.0
+   ],
+   "p": [
+    0,
+    0,
+    10.0
+   ],
+   "rep": 3,
+   "layer": "bg"
+  },
+  {
+   "id": "path",
+   "kind": "ground",
+   "pbr": "sand",
+   "s": [
+    2.2,
+    20.0
+   ],
+   "p": [
+    0,
+    0.001,
+    10.0
+   ],
+   "rep": 2,
+   "layer": "bg"
+  },
+  {
+   "id": "tree_1",
+   "kind": "model",
+   "model": "island_tree_01",
+   "p": [
+    -6.5,
+    0,
+    4.0
+   ],
+   "why": "a large tree",
+   "layer": "bg"
+  },
+  {
+   "id": "tree_2",
+   "kind": "model",
+   "model": "island_tree_01",
+   "p": [
+    6.0,
+    0,
+    15.5
+   ],
+   "why": "a second large tree",
+   "layer": "bg"
+  },
+  {
+   "id": "tree_3",
+   "kind": "model",
+   "model": "tree_small_02",
+   "p": [
+    -7.5,
+    0,
+    16.0
+   ],
+   "why": "a third large tree",
+   "layer": "bg"
+  },
+  {
+   "id": "tree_4",
+   "kind": "model",
+   "model": "quiver_tree_01",
+   "p": [
+    5.5,
+    0,
+    5.0
+   ],
+   "why": "a medium tree",
+   "layer": "mid"
+  },
+  {
+   "id": "tree_5",
+   "kind": "model",
+   "model": "quiver_tree_01",
+   "p": [
+    -5.0,
+    0,
+    9.0
+   ],
+   "why": "a second medium tree",
+   "layer": "mid"
+  },
+  {
+   "id": "tree_6",
+   "kind": "model",
+   "model": "island_tree_03",
+   "p": [
+    6.5,
+    0,
+    9.5
+   ],
+   "why": "a third medium tree",
+   "layer": "mid"
+  },
+  {
+   "id": "tree_7",
+   "kind": "model",
+   "model": "island_tree_03",
+   "p": [
+    -6.0,
+    0,
+    13.0
+   ],
+   "why": "a fourth medium tree",
+   "layer": "mid"
+  },
+  {
+   "id": "tree_8",
+   "kind": "model",
+   "model": "pine_sapling_small",
+   "p": [
+    3.0,
+    0,
+    3.0
+   ],
+   "why": "a small sapling",
+   "layer": "mid"
+  },
+  {
+   "id": "tree_9",
+   "kind": "model",
+   "model": "quiver_tree_02",
+   "p": [
+    -3.2,
+    0,
+    17.5
+   ],
+   "why": "a second small tree",
+   "layer": "mid"
+  },
+  {
+   "id": "bench_1",
+   "kind": "model",
+   "model": "painted_wooden_bench",
+   "p": [
+    1.4,
+    0,
+    6.0
+   ],
+   "ry": -1.5707963267948966,
+   "why": "a bench facing the path",
+   "layer": "fg"
+  },
+  {
+   "id": "bench_2",
+   "kind": "model",
+   "model": "painted_wooden_bench",
+   "p": [
+    -1.4,
+    0,
+    12.0
+   ],
+   "ry": 1.5707963267948966,
+   "why": "a second bench",
+   "layer": "fg"
+  },
+  {
+   "id": "bin_1",
+   "kind": "model",
+   "model": "metal_trash_can",
+   "p": [
+    1.8,
+    0,
+    6.6
+   ],
+   "why": "a bin by the bench",
+   "layer": "fg"
+  },
+  {
+   "id": "lamp_1",
+   "kind": "model",
+   "model": "street_lamp_01",
+   "p": [
+    1.6,
+    0,
+    9.5
+   ],
+   "why": "a lamp post along the path",
+   "layer": "mid"
+  },
+  {
+   "id": "lamp_2",
+   "kind": "model",
+   "model": "street_lamp_01",
+   "p": [
+    -1.6,
+    0,
+    16.5
+   ],
+   "why": "a second lamp post",
+   "layer": "mid"
+  },
+  {
+   "id": "boulder_1",
+   "kind": "model",
+   "model": "namaqualand_boulder_03",
+   "p": [
+    -8.5,
+    0,
+    7.0
+   ],
+   "why": "a decorative boulder",
+   "layer": "bg"
+  },
+  {
+   "id": "boulder_2",
+   "kind": "model",
+   "model": "namaqualand_boulder_04",
+   "p": [
+    8.0,
+    0,
+    12.5
+   ],
+   "why": "a second boulder",
+   "layer": "bg"
+  },
+  {
+   "id": "fence_post_1",
+   "kind": "kit",
+   "kit": "Bx",
+   "props": {
+    "s": [
+     0.08,
+     0.9,
+     0.08
+    ],
+    "c": "#6b5a3a"
+   },
+   "p": [
+    -9.5,
+    0.45,
+    2.0
+   ],
+   "why": "fence post: no chainlink fence model in the catalog",
+   "layer": "bg"
+  },
+  {
+   "id": "fence_post_2",
+   "kind": "kit",
+   "kit": "Bx",
+   "props": {
+    "s": [
+     0.08,
+     0.9,
+     0.08
+    ],
+    "c": "#6b5a3a"
+   },
+   "p": [
+    -9.5,
+    0.45,
+    18.0
+   ],
+   "why": "fence post",
+   "layer": "bg"
+  },
+  {
+   "id": "fence_rail_1",
+   "kind": "kit",
+   "kit": "Bx",
+   "props": {
+    "s": [
+     0.04,
+     0.04,
+     16.0
+    ],
+    "c": "#6b5a3a"
+   },
+   "p": [
+    -9.5,
+    0.75,
+    10.0
+   ],
+   "on": "wall",
+   "why": "top fence rail (hand-built, not a catalog model)",
+   "layer": "bg"
+  },
+  {
+   "id": "scatter_grass",
+   "kind": "kit",
+   "kit": "Scatter",
+   "props": {
+    "w": 17.5,
+    "d": 20.0,
+    "n": 400,
+    "size": 0.12,
+    "cols": [
+     "#5f8a3e",
+     "#6f9a46",
+     "#4f7a34"
+    ],
+    "kind": "grass",
+    "seed": 7
+   },
+   "p": [
+    0,
+    0,
+    10.0
+   ],
+   "why": "grass blades over the meadow",
+   "layer": "bg"
+  },
+  {
+   "id": "scatter_pebbles",
+   "kind": "kit",
+   "kit": "Scatter",
+   "props": {
+    "w": 2.0,
+    "d": 20.0,
+    "n": 60,
+    "size": 0.05,
+    "cols": [
+     "#9a9088",
+     "#8a8078",
+     "#aaa098"
+    ],
+    "kind": "pebble",
+    "seed": 3
+   },
+   "p": [
+    0,
+    0,
+    10.0
+   ],
+   "why": "pebbles along the gravel path",
+   "layer": "bg"
+  }
+ ],
+ "gaps": [
+  "no swing set or any playground equipment model in the catalog (noted in REALISM_PLAN.md 3b.8 too)",
+  "no car model suited to a park edge: covered_car exists but reads as a street scene, so it was left out here",
+  "no chainlink fence model: a hand-built Bx post-and-rail line stands in"
+ ]
+}

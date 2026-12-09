@@ -14,7 +14,7 @@
   "name": "s2",
   "scene": "dusk",
   "intent": "relation",
-  "sub": "grandma",
+  "sub": "prop:lamp1",
   "from": "MS",
   "move": "drift",
   "start": "grandma",

@@ -42,5 +42,13 @@
    "object": "ticket_h"
   }
  ],
- "waivers": []
+ "waivers": [],
+ "hook": {
+  "picture": "a policeman holds up a ticket while the voice says it was for eight miles an hour",
+  "line": "The first speeding ticket was for eight miles an hour."
+ },
+ "joke": {
+  "setup": "s14",
+  "payoff": "s16"
+ }
 }

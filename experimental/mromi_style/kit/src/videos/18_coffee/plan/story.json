@@ -55,5 +55,13 @@
    "object": "coffee_pot"
   }
  ],
- "waivers": []
+ "waivers": [],
+ "hook": {
+  "picture": "a coffee pot sits alone in a quiet lab while the voice says the first webcam watched it",
+  "line": "The first webcam watched a coffee pot."
+ },
+ "joke": {
+  "setup": "s11",
+  "payoff": "s13"
+ }
 }

@@ -189,6 +189,10 @@
           "type": "string",
           "minLength": 1,
           "description": "The reason for an h that is not the real size."
+        },
+        "layer": {
+          "enum": ["fg", "mid", "bg"],
+          "description": "Depth layer for the DRESS gate (section 3.1): fg = within ~1.5 m of the camera path, bg = far/structural. Optional; omitted objects are not counted toward a layer's minimum."
         }
       },
       "allOf": [

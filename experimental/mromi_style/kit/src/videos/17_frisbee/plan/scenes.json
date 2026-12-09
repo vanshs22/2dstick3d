@@ -20,7 +20,10 @@
   "life": [
    "flying_tin"
   ],
-  "hero_prop": "pie_tin_a"
+  "hero_prop": "pie_tin_a",
+  "want": "to eat the pies and play with the empty tins",
+  "obstacle": "a tin is only a tin; the baker's name rides on it as a shout",
+  "change": "the tin becomes a plastic disc sold by a toy company"
  },
  {
   "id": "lawn_gold",
@@ -43,6 +46,9 @@
   "life": [
    "flying_tin"
   ],
-  "hero_prop": "pie_tin_a"
+  "hero_prop": "pie_tin_a",
+  "want": "to show the plastic disc that replaced the tin",
+  "obstacle": "the tin is gone but the name is not",
+  "change": "the disc is plastic and the name is still a baker's"
  }
 ]

@@ -15,8 +15,13 @@
 //   CAMROOM   the camera of an interior shot outside the room's floor (check_set)
 //   NOUNVIS   a story noun the voice names is on screen, in the frame and big enough as it is said (check_set)
 //   SETBLOCK  a wall, counter or other set object between the camera and an on-screen face (check_set)
-//   DIRECT    camera direction: MOTIVE VARIETY LANDING STILL LENGTH (check_direction)
-// Soft warnings (printed, never block): EDGE, OFFC, SIZE, HANDS, FEET, HEADROOM, CAPT, SIGN, MISS, SCREENDIR, RHYTHM, SHOTLEN, MOVING, MEDIAN
+//   DRESS     a shot showing < 6 dressing objects or > 35 % of one wall material; < 40 % of shots with a foreground object (check_dress)
+//   DIRECT    camera direction: MOTIVE VARIETY MOTIVATED LANDING STILL LENGTH (check_direction). MOTIVATED replaces ONEMOVE (renamed: a move
+//             needs a cause, not just one direction); VARIETY now compares the measured picture (size, centre, azimuth), not plan fields
+//   THIRDS    single CU / MCU / MS: eyes not on a vertical third (shots.json `symmetry: true` exempts)  (check_framing)
+//   HEADROOM  single MCU / MS: head-top gap outside 5-12 % of the frame height (check_framing; was a soft warning)
+//   LEADROOM  single head turned: space in front of the face < 1.5x the space behind (check_framing)
+// Soft warnings (printed, never block): EDGE, OFFC, SIZE, HANDS, FEET, COVER, CAPT, SIGN, MISS, SCREENDIR, RHYTHM, SHOTLEN, MOVING, MEDIAN
 import * as THREE from 'three';
 import {TOTAL} from '../core/clock';
 import {stage, velocities} from '../core/staging';
@@ -27,9 +32,10 @@ import {body} from './check_body';
 import {direction} from './check_direction';
 import {cards} from './check_cards';
 import {setChecks} from './check_set';
+import {dress} from './check_dress';
 import {GATE_WAIVERS} from '@story/solids';
 
-const HARD = ['LOGIC', 'FLOOR', 'CAMIN', 'CAMFACE', 'CROP', 'OCCL', 'FGBLOCK', 'SEAT', 'CONTACT', 'DIRECT', 'CARD', 'SUPPORT', 'CARRY', 'SETBLOCK', 'CAMROOM', 'NOUNVIS'];
+const HARD = ['LOGIC', 'FLOOR', 'CAMIN', 'CAMFACE', 'CROP', 'OCCL', 'FGBLOCK', 'SEAT', 'CONTACT', 'DIRECT', 'CARD', 'SUPPORT', 'CARRY', 'SETBLOCK', 'CAMROOM', 'NOUNVIS', 'DRESS', 'THIRDS', 'HEADROOM', 'LEADROOM'];
 type G = {kind: string; key: string; f: number; msg: string};
 const out: G[] = [];
 
@@ -40,6 +46,7 @@ for (const i of body()) out.push(i);
 for (const i of direction()) out.push(i);
 for (const i of cards()) out.push(i);
 for (const i of setChecks()) out.push(i);
+for (const i of dress()) out.push(i);
 
 // ---- FLOOR + CAMFACE (every real frame) ----
 const cam = new THREE.PerspectiveCamera(40, ASPECT, 0.05, 80);

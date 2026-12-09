@@ -18,6 +18,8 @@ import {computePose, PersonP} from '../chars/rig';
 import {SK, LOOKS, CART_K} from '../chars/charparts';
 import {TAKES, PROPS, KICKS, WHIPS, FLASHES} from '@story/takes';
 import type {Size, Setup, Move, Take} from './takes_api';
+import {focalOf, cInfPx, RS, type SetupX, type LensX} from './direct';
+import {handheld, hhEase, seedOf} from './handheld';
 export type {Size, Setup, Move, Take};
 export {TAKES, PROPS, KICKS, WHIPS, FLASHES, oldF, realOf, span, shotEndReal, T};
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
@@ -178,7 +180,7 @@ export const flashAt = (rt: number) => { for (const x of FLASHES) { const d = Ma
 const DOF: Record<Size, number> = {ECU: 30, CU: 28, MCU: 22, MS: 17, FS: 12, WS: 7, EWS: 3};
 const SNAP = gsap.parseEase('expo.out');
 const easeF = (k: Setup['ease'] | 'ref', u: number) => { u = cl(u); if (k === 'snap') return SNAP(u); if (k === 'ref') u = Math.pow(u, 0.8); return k === 'lin' ? u : k === 'out' ? 1 - (1 - u) * (1 - u) : k === 'in' ? u * u : u * u * (3 - 2 * u); };   // 'ref': velocity peak at ~42 % of the move (reference median 40 %)
-export type Cam = {p: THREE.Vector3; l: THREE.Vector3; fov: number; roll: number; yaw: number; pitch: number; blur: number; key: string; focus: number; cInf: number; setup: Setup; shot: string; anchor: THREE.Vector3};
+export type Cam = {p: THREE.Vector3; l: THREE.Vector3; fov: number; roll: number; yaw: number; pitch: number; blur: number; key: string; focus: number; cInf: number; setup: Setup; shot: string; anchor: THREE.Vector3; fd: number; steady?: {p: THREE.Vector3; l: THREE.Vector3}};   // fd = focus distance of the lens (blur); focus = depth of the framed subject (gates)
 // ---- take timeline ----
 const t0Of = (t: Take) => (SHOT_REAL[t.name] !== undefined && Math.abs(SHOT_REAL[t.name] - t.keys[0].at) < 1e-6 ? span(t.name)[0] : t.keys[0].at);   // snap to the staging beat's first frame
 const TK = TAKES.map((t, i) => ({...t, t0: t0Of(t), t1: i + 1 < TAKES.length ? t0Of(TAKES[i + 1]) : END_REAL + 1 / 30,
@@ -224,9 +226,29 @@ function frameAt(s: Setup, rt: number, u: number, lt: number, shot: string) {
   const smp = smoothed(s, rt, shot, guess0 ? guess0.clone().addScaledVector(B.fwd, -3) : V(0, 1, 12));
   const arms = s.sub.length === 1 && s.sub[0].startsWith('arms:');
   const single = smp.nChar === 1 && s.sub.length === 1 && !arms;
-  const r = arms ? rectArms(s.size, k, s.sx ?? 0, s.sy ?? 0) : rectFor(s.size, single, k, s.sx ?? 0, s.sy ?? 0);
-  const {C} = solveFit(smp.pts, smp.anchor, B, fov, r, single && !!SINGLE[s.size]);
+  const ots = (s as SetupX).lx?.ots;   // over the shoulder: the subject sits on the far side of the frame, the near person's shoulder in the near ~25 %
+  const r = arms ? rectArms(s.size, k, s.sx ?? 0, s.sy ?? 0) : rectFor(s.size, single, k, (s.sx ?? 0) + (ots ? 0.3 * ots.side : 0), s.sy ?? 0);
+  const top = single && !!SINGLE[s.size], O = ots && otsFrame(ots, smp, rt, el, az - s.az, fov, r, top);
+  if (O) return {...O, anchor: smp.anchor, el};
+  const {C} = solveFit(smp.pts, smp.anchor, B, fov, r, top);
   return {C, B, fov, anchor: smp.anchor, el, az};
+}
+/** OTS: camera behind the person `fg` looking at the subject. The view axis runs fg -> subject; the camera backs off to at least `clear` behind fg
+ *  (a longer lens keeps the subject's size), then swings sideways (phi) until fg's card shows only its inner edge at the near side of the frame
+ *  (x = +-0.5 NDC = the near 25 % of the width). null when fg is not on stage in this beat. */
+function otsFrame(o: NonNullable<LensX['ots']>, smp: Sample, rt: number, el: number, dAz: number, fov: number, r: Rect, top: boolean) {
+  const gs = sampleAt([o.fg], 'MS', oldF(rt), smp.anchor.clone().add(V(0, 0, 3)));
+  if (!gs.pts.length) return null;
+  const S = smp.anchor, G = gs.anchor, h = G.clone().sub(S).setY(0), dist = Math.max(0.3, h.length()), az0 = Math.atan2(h.x, h.z) / D2R + dAz;
+  const B0 = basis(az0, el), fit = solveFit(smp.pts, S, B0, fov, r, top), d = Math.max(fit.d, dist + o.clear);
+  const tt = Math.tan(fov * D2R / 2) * fit.d / d, TA = tt * ASPECT, xs = (r[0] + r[1]) / 2, oy = fit.C.clone().sub(S).dot(B0.up);
+  const camAz = (az: number) => { const B = basis(az, el); return {B, C: S.clone().addScaledVector(B.fwd, -d).addScaledVector(B.right, -xs * d * TA).addScaledVector(B.up, oy)}; };
+  const err = (phi: number) => { const {B, C} = camAz(az0 + phi), v = G.clone().sub(C), c = Math.max(0.2, v.dot(B.fwd));
+    return v.dot(B.right) / (c * TA) + o.side * (0.5 + 0.3 / (c * TA)); };   // fg head centre minus its target (0.3 = card half-width, kit units)
+  let best = 0, be = 1e9; for (let ph = -60; ph <= 60; ph += 2) { const e = Math.abs(err(ph)); if (e < be) { be = e; best = ph; } }
+  for (let ph = best - 2; ph <= best + 2; ph += 0.25) { const e = Math.abs(err(ph)); if (e < be) { be = e; best = ph; } }   // ponytail: grid search, 0.25 deg resolution; a root finder if the cost shows up
+  const {B, C} = camAz(az0 + best);
+  return {C, B, fov: 2 * Math.atan(tt) / D2R, az: az0 + best};
 }
 const cache = new Map<string, ReturnType<typeof frameAt>>();
 export const clearCamCache = () => cache.clear();
@@ -280,9 +302,16 @@ export function camAt(rt: number): Cam {
   for (let q = -n; q <= n; q++) { const t = cl(rt + q / 30, tk.t0, tk.t1 - 1 / 30), w = n + 1 - Math.abs(q), z = solvedAt(t);
     p.addScaledVector(z.p, w); fwd.addScaledVector(z.fwd, w); fovS += z.fov * w; anchor.addScaledVector(z.anchor, w); ws += w; }
   p.multiplyScalar(1 / ws); fwd.normalize(); anchor.multiplyScalar(1 / ws);
-  const F = {fov: fovS / ws, anchor};
+  const F = {fov: fovS / ws, anchor}, lx = (s as SetupX).lx;
+  let hRoll = 0, steady: Cam['steady'];
+  if (lx?.rig === 'handheld') {   // operator shake on the final camera, so gates and renders see the same one (camera/handheld.ts)
+    steady = {p: p.clone(), l: p.clone().addScaledVector(fwd, 10)};   // the camera without shake: motion gates (LANDING, STILL) must measure this one
+    const h = handheld(rt * 30, seedOf(tk.name), hhEase((rt - tk.t0) * 30)), right = fwd.clone().cross(UPW).normalize(), up = right.clone().cross(fwd), m = RS / 100;
+    p.addScaledVector(right, h.pos[0] * m).addScaledVector(up, h.pos[1] * m).addScaledVector(fwd, h.pos[2] * m);
+    fwd.applyAxisAngle(UPW, h.rot[0] * D2R).applyAxisAngle(right, h.rot[1] * D2R).normalize(); hRoll = h.rot[2] * D2R;
+  }
   const l = p.clone().addScaledVector(fwd, 10);
-  const roll = ((s.roll ?? 0) + ((s.roll1 ?? s.roll ?? 0) - (s.roll ?? 0)) * easeF(s.ease, moving ? 0 : 1)) * D2R;
+  const roll = ((s.roll ?? 0) + ((s.roll1 ?? s.roll ?? 0) - (s.roll ?? 0)) * easeF(s.ease, moving ? 0 : 1)) * D2R + hRoll;
   // micro drift (reference: no handheld jitter), kicks on hits only
   let yaw = 0.0009 * Math.sin(rt * 2 * Math.PI / 5.3), pitch = 0.0007 * Math.sin(rt * 2 * Math.PI / 6.1 + 1), fz = 1;
   const Tt = Math.tan(F.fov * D2R / 2);
@@ -291,8 +320,15 @@ export function camAt(rt: number): Cam {
   const w = whipAmt(rt); yaw += w.ang;
   const mb = moving && s.move === 'whip' ? (s.blur ?? 9) * Math.sin(Math.PI * u) ** 2 : 0;   // in-take whip pan: motion blur
   const focus = Math.max(0.3, F.anchor.clone().sub(p).dot(fwd));
-  const prev = tk.ks[Math.max(0, j - 1)].s, cInf = moving ? (prev.dof ?? DOF[prev.size]) + ((s.dof ?? DOF[s.size]) - (prev.dof ?? DOF[prev.size])) * easeF('ref', u) : (s.dof ?? DOF[s.size]);
-  return {p, l, fov: F.fov * fz, roll, yaw, pitch, blur: Math.max(w.blur, mb), key: tk.name + j + (moving ? '~' : ''), focus, cInf, setup: s, shot: tk.name, anchor: F.anchor};
+  // lens focus: the framed subject unless the shot sets `focus` (metres or a subject id), plus its pull; blur from the thin lens at the CURRENT fov (zooms follow)
+  let fd = focus;
+  if (lx) {
+    const depth = (v: number | string) => { if (typeof v === 'number') return Math.max(0.3, v * RS); const q = sampleAt([v], 'MS', oldF(rt), p); return q.pts.length ? Math.max(0.3, q.anchor.clone().sub(p).dot(fwd)) : fd; };
+    if (lx.focus !== undefined) fd = depth(lx.focus);
+    if (lx.pull && rt > lx.pull.t0) fd += (depth(lx.pull.to) - fd) * easeF('io', (rt - lx.pull.t0) / lx.pull.dur);
+  }
+  const prev = tk.ks[Math.max(0, j - 1)].s, cInf = lx && s.dof === undefined ? cInfPx(focalOf(F.fov), lx.fstop, fd) : moving ? (prev.dof ?? DOF[prev.size]) + ((s.dof ?? DOF[s.size]) - (prev.dof ?? DOF[prev.size])) * easeF('ref', u) : (s.dof ?? DOF[s.size]);
+  return {p, l, fov: F.fov * fz, roll, yaw, pitch, blur: Math.max(w.blur, mb), key: tk.name + j + (moving ? '~' : ''), focus, cInf, setup: s, shot: tk.name, anchor: F.anchor, fd, steady};
 }
 /** apply to a three camera (used by the Rig and by the framing checker, so both see the same image) */
 export function applyCam(camera: THREE.PerspectiveCamera, c: Cam) {
