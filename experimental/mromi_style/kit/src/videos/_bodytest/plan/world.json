@@ -1,0 +1,188 @@
+{
+ "places": {
+  "studio": {
+   "origin": [
+    0,
+    0
+   ],
+   "kind": "test studio",
+   "landmark": "counter",
+   "objects": [
+    {
+     "id": "floor",
+     "kind": "ground",
+     "pbr": "planks",
+     "s": [
+      24,
+      30
+     ],
+     "p": [
+      0,
+      0,
+      15
+     ],
+     "rep": 2
+    },
+    {
+     "id": "back_wall",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      0,
+      1.8,
+      0
+     ],
+     "props": {
+      "s": [
+       24,
+       3.6,
+       0.4
+      ],
+      "c": "#e2d8c0",
+      "pbr": [
+       "plaster",
+       1.5
+      ]
+     },
+     "why": "plaster of the back wall"
+    },
+    {
+     "id": "counter",
+     "kind": "kit",
+     "kit": "Bx",
+     "p": [
+      -7,
+      0.27,
+      3.6
+     ],
+     "props": {
+      "s": [
+       1.6,
+       0.54,
+       0.62
+      ],
+      "c": "#b89a70",
+      "pbr": [
+       "wood",
+       0.5
+      ]
+     },
+     "why": "the counter the kettle stands on"
+    },
+    {
+     "id": "kettle",
+     "kind": "model",
+     "model": "vintage_electric_kettle",
+     "p": [
+      -7,
+      0.54,
+      3.6
+     ],
+     "h": 0.5,
+     "on": "counter",
+     "why": "kettle at hero size (mesh 0.305 m, drawn 0.5 m): lifted with two hands on its probe grips"
+    },
+    {
+     "id": "chair_0",
+     "kind": "model",
+     "model": "painted_wooden_chair_01",
+     "p": [
+      -3.0,
+      0,
+      5
+     ],
+     "ry": 1.5708,
+     "why": "seat height comes from the catalog probe (no seat field in the plan)"
+    },
+    {
+     "id": "desk_0",
+     "kind": "model",
+     "model": "metal_office_desk",
+     "p": [
+      -2.32,
+      0,
+      5
+     ],
+     "ry": 1.5708,
+     "why": "the desk the sitter faces"
+    },
+    {
+     "id": "chair_1",
+     "kind": "model",
+     "model": "GreenChair_01",
+     "p": [
+      0.2,
+      0,
+      5
+     ],
+     "ry": 1.5708,
+     "why": "seat height comes from the catalog probe (no seat field in the plan)"
+    },
+    {
+     "id": "desk_1",
+     "kind": "model",
+     "model": "metal_office_desk",
+     "p": [
+      0.8800000000000001,
+      0,
+      5
+     ],
+     "ry": 1.5708,
+     "why": "the desk the sitter faces"
+    },
+    {
+     "id": "chair_2",
+     "kind": "model",
+     "model": "SchoolChair_01",
+     "p": [
+      3.4,
+      0,
+      5
+     ],
+     "ry": 1.5708,
+     "why": "seat height comes from the catalog probe (no seat field in the plan)"
+    },
+    {
+     "id": "desk_2",
+     "kind": "model",
+     "model": "metal_office_desk",
+     "p": [
+      4.08,
+      0,
+      5
+     ],
+     "ry": 1.5708,
+     "why": "the desk the sitter faces"
+    },
+    {
+     "id": "crate_floor",
+     "kind": "model",
+     "model": "wooden_crate_01",
+     "p": [
+      -9.5,
+      0,
+      3.6
+     ],
+     "why": "a crate on the floor: below arm reach, so a plain carry (no reach2)"
+    },
+    {
+     "id": "lamp",
+     "kind": "kit",
+     "kit": "Practical",
+     "props": {
+      "i": 14,
+      "d": 10,
+      "r": 0.05
+     },
+     "p": [
+      0,
+      3.3,
+      4
+     ],
+     "on": "wall",
+     "why": "the ceiling light"
+    }
+   ]
+  }
+ }
+}

@@ -29,8 +29,8 @@ export {TAKES, PROPS, KICKS, WHIPS, FLASHES, oldF, realOf, span, shotEndReal, T}
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 const UPW = V(0, 1, 0);
 
-const HAT_TOP: Record<string, number> = {fedora: 0.34, boater: 0.3, cloche: 0.33, cap: 0.29};
-const HAT_W: Record<string, number> = {fedora: 1.4, boater: 1.32, cloche: 1.2, cap: 1.15};
+const HAT_TOP: Record<string, number> = {fedora: 0.34, boater: 0.3, cloche: 0.33, cap: 0.29, top: 0.47, bowler: 0.37, bonnet: 0.38, beanie: 0.36, bucket: 0.32, band: 0.25};   // CAST: wardrobe hats
+const HAT_W: Record<string, number> = {fedora: 1.4, boater: 1.32, cloche: 1.2, cap: 1.15, top: 1.25, bowler: 1.2, bonnet: 1.38, beanie: 1.12, bucket: 1.36, band: 1.04};
 export type CharPts = {head: THREE.Vector3; top: THREE.Vector3; chin: THREE.Vector3; cheekL: THREE.Vector3; cheekR: THREE.Vector3; eyes: THREE.Vector3; mouth: THREE.Vector3;
   shoulders: THREE.Vector3; hips: THREE.Vector3; feet: THREE.Vector3; footL: THREE.Vector3; footR: THREE.Vector3; handL: THREE.Vector3; handR: THREE.Vector3; basket?: THREE.Vector3; rx: number};
 /** same view / facing logic as Character in rig.tsx */
@@ -60,7 +60,7 @@ export function charPts(c: PersonP, f: number, cam: THREE.Vector3, vel?: THREE.V
   const neck = add(to, rot(0, SK.NECK * p.tsy + p.sh * 0.6 + p.hy, tr)), ha = tr + p.hd;
   const head = add(neck, rot(0, SK.HC * hk, ha)), rx = SK.RX * hk, ry = SK.RY * hk;
   const hp = (x: number, y: number) => add(head, rot(x, y, ha));
-  const hat = L.hat, hairTop = L.hairStyle === 'bun' ? ry + 0.09 * hk : ry + 0.02;
+  const hat = L.hat, hairTop = L.hairStyle === 'bun' ? ry + 0.09 * hk : L.hairStyle === 'curly' ? ry * 1.3 : ry + 0.02;   // CAST: curly hair is taller than the head
   const topL = hat ? Math.max(hairTop, HAT_TOP[hat] * hk + p.hat) : hairTop, wHalf = rx * Math.max(1.08, hat ? HAT_W[hat] : 1);
   const turn = side ? 1.15 : p.turn;
   const shx = side ? [-0.025, 0.02] : [-SK.SX, SK.SX];

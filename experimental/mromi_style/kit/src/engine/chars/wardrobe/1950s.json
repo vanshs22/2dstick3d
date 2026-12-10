@@ -1,0 +1,20 @@
+{
+  "era": "1950s", "from": 1950, "to": 1959,
+  "note": "Post-war: grey flannel suits, fedoras, shirt dresses with polka dots, circle skirts, leather jackets and jeans with rolled cuffs.",
+  "outfits": {
+    "businessman": {"shape": "suit", "main": "#f8f4ea", "second": "#f8f4ea", "accent": "#a32f2a", "pants": "#555a66", "shoe": "#1e1a1a", "hem": 0.02,
+      "hat": "fedora", "hatCol": "#6a6e78", "hatBand": "#2a2c34", "hair": ["part", "slick"], "mustache": 0.25, "glasses": 0.5,
+      "layers": [{"k": "shirt", "col": "#f8f4ea", "collar": "point"}, {"k": "trousers", "col": "#555a66", "from": -0.09}, {"k": "coat", "col": "#6e727e", "open": 0.07, "depth": 0.26, "lapel": true, "buttons": 2, "to": 0.1},
+        {"k": "tie", "style": "skinny", "col": "#a32f2a"}, {"k": "pocket", "col": "#f8f4ea"}]},
+    "housewife": {"shape": "dress", "main": "#f4ead6", "second": "#f4ead6", "accent": "#e8483a", "shoe": "#7a2f1c", "hem": 0.03,
+      "hat": null, "hair": ["wave", "bob", "bun"], "mustache": false, "glasses": 0.25,
+      "layers": [{"k": "dots", "col": "#e8483a", "r": 0.0105, "gap": 0.075, "from": -0.5}, {"k": "belt", "col": "#e8483a", "buckle": "#f4ead6"}, {"k": "collar", "style": "round", "col": "#ffffff"},
+        {"k": "apron", "col": "#fffaf0", "from": -0.2}, {"k": "beads", "col": "#fffaf0"}]},
+    "greaser": {"shape": "vest", "main": "#fdfaf2", "second": "#fdfaf2", "accent": "#b2391f", "pants": "#3a5a8a", "shoe": "#16161c",
+      "hat": null, "hair": ["slick"], "mustache": false, "glasses": false,
+      "layers": [{"k": "shirt", "col": "#fdfaf2", "collar": "band"}, {"k": "trousers", "col": "#3a5a8a", "from": -0.09, "belt": "#2a1d1a", "cuff": "#6a8ac0"}, {"k": "coat", "col": "#1e1c22", "open": 0.085, "depth": 0.3, "lapel": true, "zip": true, "to": -0.08}]},
+    "poodle_skirt": {"shape": "dress", "main": "#f4ead6", "second": "#f4ead6", "accent": "#e87a9a", "shoe": "#f4ead6", "hem": 0.05,
+      "hat": null, "hair": ["pigtails", "ponytail", "bob"], "mustache": false, "glasses": 0.2, "body": {"height": 0.95},
+      "layers": [{"k": "shirt", "col": "#f4ead6", "collar": "round"}, {"k": "scarf", "col": "#e87a9a"}, {"k": "skirt", "col": "#e87a9a", "from": -0.17, "pleats": true}, {"k": "belt", "col": "#2a2a30", "buckle": "#d8c070"}]}
+  }
+}

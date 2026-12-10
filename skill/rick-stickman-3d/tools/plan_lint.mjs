@@ -259,8 +259,12 @@ acting.forEach((a, i) => arr(a.contacts).forEach((c, j) => {
   if (c.hand !== 'seat') return;
   const o = objs[c.object];
   if (!o) fail('ref', 'acting.json', `[${i}].contacts[${j}] ${a.who}: object "${c.object}" not in world.json`);
-  else if (typeof o.seat !== 'number' || o.seat < 0.40 - EPS || o.seat > 0.50 + EPS)
-    fail('seat', 'world.json', `object "${c.object}" (seat contact of ${a.who}, acting [${i}]): seat ${o.seat ?? 'missing'}, need 0.40-0.50 m`);
+  else {   // no `seat` in the plan: a catalog model with a probe (tools/model_probe.py --fill) gives seat_y, scaled to the size it is placed at
+    const e = o.seat === undefined && o.kind === 'model' ? CAT.find(q => q.id === o.model && q.probe?.seat_y !== undefined) : null;
+    const seat = e ? e.probe.seat_y * (o.h ?? PH_V[o.model]) / e.h_m : o.seat;
+    if (typeof seat !== 'number' || seat < 0.40 - EPS || seat > 0.50 + EPS)
+      fail('seat', 'world.json', `object "${c.object}" (seat contact of ${a.who}, acting [${i}]): seat ${seat === undefined ? 'missing' : +seat.toFixed(3)}${e ? ' (catalog probe)' : ''}, need 0.40-0.50 m`);
+  }
 }));
 
 // ---- 7. nouns: a shot framing the object (sub or fg) must be on screen within 0.1 s (3 frames at 30 fps) of the word start
@@ -374,7 +378,31 @@ words.forEach(([w, t]) => {
   fail('keywords', 'story.json', `the voice says "${norm(w)}" at ${t} s and the world has ${OBJ_TOK.get(k)}, but "${norm(w)}" is not in story.nouns: add {word: "${norm(w)}", object: "${OBJ_TOK.get(k)}"} so it is checked on screen (or waive it)`);
 });
 
-// ---- 13. story (REALISM_PLAN 6): hook, TURN, JOKE, slideshow, scene want/obstacle/change live in story_lint.mjs; its failures count here
+// ---- 13. era (REALISM_PLAN 5.2): a character that declares an era (acting.json who: era / outfit / body) must be dressed for the story's year.
+// story.json `year` (a number, or a list when the story cuts between times) is required then; the era's span comes from the kit's
+// src/engine/chars/wardrobe/<era>.json (from..to). Also: the outfit must exist in the era, and a character's rows must not disagree.
+{
+  const wdir = path.join(kitDir, 'src/engine/chars/wardrobe'), wf = (e) => { try { return JSON.parse(fs.readFileSync(path.join(wdir, `${e}.json`), 'utf8')); } catch { return null; } };
+  const years = [].concat(story.year ?? []), seen = new Map(); let noYear = false;
+  const fits = (y) => (fs.existsSync(wdir) ? fs.readdirSync(wdir).filter((f) => f.endsWith('.json')).map((f) => wf(f.slice(0, -5))).filter((w) => w && y >= w.from && y <= w.to).map((w) => w.era) : []);
+  acting.forEach((a, i) => {
+    if (!(a.era || a.outfit || a.body)) return;
+    const sig = JSON.stringify([a.era, a.outfit, a.body]), prev = seen.get(a.who);
+    if (prev) { if (prev.sig !== sig) fail('era', 'acting.json', `[${i}] ${a.who}: era / outfit / body differ from row [${prev.i}]: one character is one person, give the same values on every row that has them`); return; }
+    seen.set(a.who, {sig, i});
+    if (a.outfit && !a.era) return fail('era', 'acting.json', `[${i}] ${a.who}: outfit "${a.outfit}" needs an era`);
+    if (!a.era) return;
+    const w = wf(a.era);
+    if (!w) return fail('era', 'acting.json', `[${i}] ${a.who}: no wardrobe file ${path.relative(process.cwd(), path.join(wdir, `${a.era}.json`))}`);
+    if (a.outfit && !(a.outfit in w.outfits)) return fail('era', 'acting.json', `[${i}] ${a.who}: era ${a.era} has no outfit "${a.outfit}" (${Object.keys(w.outfits).join(', ')})`);
+    if (!years.length) return noYear || (noYear = !!fail('era', 'story.json', `${a.who} declares era ${a.era}: story.json needs "year" (a number, or a list when the story cuts between times) so the era can be checked`) || 1);
+    if (!years.some((y) => y >= w.from && y <= w.to))
+      fail('era', 'acting.json', `[${i}] ${a.who}: era ${a.era} (${w.from}-${w.to}) does not cover the story year${years.length > 1 ? 's' : ''} ${years.join(', ')}; ` +
+        (years.map((y) => [y, fits(y)]).map(([y, f]) => (f.length ? `${y} is "${f.join('" / "')}"` : `${y} has no wardrobe: leave era out`)).join('; ')));
+  });
+}
+
+// ---- 14. story (REALISM_PLAN 6): hook, TURN, JOKE, slideshow, scene want/obstacle/change live in story_lint.mjs; its failures count here
 if (!noStory) { const r = spawnSync(process.execPath, [path.join(here, 'story_lint.mjs'), planDir, ...(wordsArg ? ['--words', wordsArg] : [])], {encoding: 'utf8'});
   for (const l of r.stdout.split('\n')) { const m = l.match(/^LINT FAIL (\S+) /); if (m && !lintWaived(m[1])) fails.push(l); } }
 

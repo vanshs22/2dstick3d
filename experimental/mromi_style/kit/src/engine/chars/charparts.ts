@@ -2,6 +2,7 @@
 // texture (cached by key) and mounted on an alpha-tested plane by rig.tsx. Units are metres; canvas drawings use a
 // y-DOWN frame whose origin is the part's pivot (anchor).
 import * as THREE from 'three';
+import {type Hair, type Garment, type CastSpec, type Host, resolveCast, castBehind, castHairFront, castHairSideBack, newHat, noseBump, paintNose, paintLayers} from './castparts';   // CAST (REALISM_PLAN 5.1/5.2)
 import {getInputProps} from 'remotion';
 export const INK = '#241726';
 
@@ -28,13 +29,14 @@ const LIMB_INK = 0.0105;                // limb/hand/foot outline (was 9 mm)
 
 export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngwoman' | 'shopper' | 'shopper2' | 'kid' | 'magee' | 'preacher' | 'rancher' | 'cop';
 export type View = 'front' | 'side' | 'back';
-type HairStyle = 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave';
-type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater';
+type HairStyle = Hair;   // CAST: 12 styles (castparts.ts HAIR12)
+type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater' | 'top' | 'bowler' | 'bonnet' | 'beanie' | 'bucket' | 'band';
 type Outfit = 'suit' | 'vest' | 'overalls' | 'dress' | 'kid';
 export type Look = {
   skin: string; hair: string; hairStyle: HairStyle; hat?: HatKind; hatCol?: string; hatBand?: string;
   outfit: Outfit; main: string; second: string; accent: string; pants?: string; apron?: boolean; dots?: string; lace?: boolean;
   glasses?: boolean; mustache?: boolean; bigArms?: boolean; scale?: number; headK?: number; wide?: number; shoe?: string;
+  face?: string; nose?: number; ears?: number; layers?: Garment[]; hem?: number;   // CAST: head fill (skin dial), nose / ears 0..1, wardrobe layers, coat / skirt length below the hips (m)
 };
 // 1930s Oklahoma cast, palette kept to the set's oranges / teals / creams
 export const LOOKS: Record<Who, Look> = {
@@ -73,6 +75,20 @@ export const SHAPES: Record<Who, Shape> = {   // FACES: all heads are balls now 
   rancher:    {w: 1.05, h: 0.97, jaw: 0.14, sq: 2.45, sk: 0.03, lean: 0.018, tilt: 0.16},    // wide square jaw
   cop:        {w: 1.03, h: 0.98, jaw: 0.1, sq: 2.35, sk: 0.0, lean: 0.0, tilt: 0.0},         // square jaw, upright
 };
+/** CAST: replace `who`'s Look and head Shape by a resolved person (acting.json who: era / outfit / body). Always resolved from the preset, so calling it twice is safe. */
+const PRESET = {look: {...LOOKS} as Record<string, Look>, shape: {...SHAPES} as Record<string, Shape>};
+const SIG: Record<string, string> = {};
+const lk = (who: string) => (SIG[who] ? '~' + SIG[who] : '');   // texture-cache key suffix: a changed person never reuses the preset's textures
+export function castLook(who: Who, spec: CastSpec | null) {
+  if (!spec || (!spec.era && !spec.outfit && !spec.body)) { LOOKS[who] = PRESET.look[who]; SHAPES[who] = PRESET.shape[who]; delete SIG[who]; return; }
+  const r = resolveCast(who, {look: PRESET.look[who], shape: PRESET.shape[who]}, spec); LOOKS[who] = r.look; SHAPES[who] = r.shape as Shape; SIG[who] = r.sig;
+}
+/** CAST: apply the era / outfit / body of acting.json rows: the first row of each `who` that declares any; a `who` without them is restored to its preset */
+export function castFromActing(rows: {who: string; era?: any; outfit?: string; body?: any}[]) {
+  const spec: Record<string, CastSpec | null> = {};
+  for (const r of rows) if (!(r.who in spec) || (!spec[r.who] && (r.era || r.outfit || r.body))) spec[r.who] = r.era || r.outfit || r.body ? {era: r.era, outfit: r.outfit, body: r.body} : null;
+  for (const [w, s] of Object.entries(spec)) castLook(w as Who, s);
+}
 type Pt = [number, number];
 /** filled brush stroke along a quadratic curve p0-c-p1 with width w0 -> wm (middle) -> w1 (pointed or blunt ends) */
 function brush(g: G, p0: Pt, c: Pt, p1: Pt, w0: number, wm: number, w1: number, col = INK) {
@@ -94,13 +110,14 @@ function inkUnder(g: G, path: () => void, k = 1) { g.save(); g.translate(INK_DX 
 function poly(g: G, pts: Pt[]) { g.moveTo(...pts[0]); for (const p of pts.slice(1)) g.lineTo(...p); g.closePath(); }
 /** head silhouette: superellipse with jaw widening, shear and (side view) a forward chin */
 function headPts(who: Who, view: View, rx: number, ry: number): Pt[] {
-  const S = SHAPES[who], out: Pt[] = [], n = S.sq, N = 72, sk = view === 'back' ? -S.sk : S.sk;
+  const S = SHAPES[who], out: Pt[] = [], n = S.sq, N = LOOKS[who].nose ? 144 : 72, sk = view === 'back' ? -S.sk : S.sk;
   for (let i = 0; i < N; i++) {
     const a = (i / N) * Math.PI * 2, c = Math.cos(a), s = Math.sin(a);
     let x = Math.sign(c) * Math.pow(Math.abs(c), 2 / n), y = Math.sign(s) * Math.pow(Math.abs(s), 2 / n);   // y down: +1 = chin
     x *= rx * S.w * (1 + S.jaw * y); y *= ry * S.h;
     x += sk * rx * (y / ry);
     if (view === 'side') x += 0.07 * rx * Math.max(0, y / ry) * Math.max(0, c) - 0.03 * rx * Math.max(0, -y / ry);   // chin forward, skull back
+    if (view === 'side') x += noseBump(LOOKS[who], x, y, c, rx, ry);   // CAST: nose
     out.push([x, y]);
   }
   return out;
@@ -241,6 +258,8 @@ function celBand(g: G, path: () => void, dx: number, dy: number, col = SHADE) {
   g.fillStyle = col; g.fill('evenodd'); g.restore();
 }
 const ell = (g: G, x: number, y: number, rx: number, ry: number, rot = 0) => g.ellipse(x, y, Math.max(rx, 1e-4), Math.max(ry, 1e-4), rot, 0, Math.PI * 2);
+/** CAST: this file's drawing helpers, handed to castparts.ts */
+const CH: Host = {INK, fillInk, inkS, ell, brush, inkUnder, celBand, hairFront: (g, L, rx, ry) => hairFront(g, L as Look, rx, ry), hairSideBack: (g, L, rx, ry, v) => hairSideBack(g, L as Look, rx, ry, v as View)};
 let rs = 1; const rnd = () => ((rs = (rs * 16807) % 2147483647) / 2147483647);
 
 // ---------- primitive shapes (limbs, hands, feet): ink layer = same shapes grown by the outline width ----------
@@ -342,9 +361,9 @@ export function sackFor(who: Who, view: View): Sack {
   }
 }
 export function bodyTex(who: Who, view: View): PartTex {
-  const L = LOOKS[who], {wt, wb} = bodyDims(L, view), top = -SK.TOP, bot = SK.BOT, W = Math.max(wt, wb) * 1.3 + 0.1;
+  const L = LOOKS[who], {wt, wb} = bodyDims(L, view), top = -SK.TOP, bot = SK.BOT + (L.hem ?? 0), W = Math.max(wt, wb) * 1.3 + 0.1;
   const pts = sackPts(top, bot, sackFor(who, view));
-  return mk(`body:${who}:${view}`, W, SK.TOP + SK.BOT + 0.1, W / 2, SK.TOP + 0.04, 900, (g) => {
+  return mk(`body:${who}${lk(who)}:${view}`, W, SK.TOP + bot + 0.1, W / 2, SK.TOP + 0.04, 900, (g) => {
     const P = () => poly(g, pts);
     inkUnder(g, P);
     const side = view === 'side', back = view === 'back', fx = side ? 1 : 0; // fx: details shift to the front edge in side view
@@ -353,7 +372,8 @@ export function bodyTex(who: Who, view: View): PartTex {
     const thin = 0.0075;
     const lineP = (pts: [number, number][], w = thin, col = INK) => { g.beginPath(); g.moveTo(...pts[0]); for (const p of pts.slice(1)) g.lineTo(...p); g.lineWidth = w; g.strokeStyle = col; g.stroke(); };
     const band = (y0: number, y1: number, col: string) => { g.fillStyle = col; g.fillRect(-0.5, y0, 1, y1 - y0); lineP([[-0.5, y0], [0.5, y0]]); };
-    if (L.outfit === 'suit') {
+    if (L.layers) paintLayers(g, CH, L, view, top, bot);   // CAST: wardrobe layers replace the preset's painted details
+    else if (L.outfit === 'suit') {
       band(bot - 0.085, bot + 0.1, L.pants!);
       if (!side && !back) lineP([[0, bot - 0.08], [0, bot]], 0.005, 'rgba(36,23,38,.5)');
       if (L.apron) { // grocer's apron over the suit
@@ -454,6 +474,7 @@ export function bodyTex(who: Who, view: View): PartTex {
 
 // ---------- head (anchor = head centre); hair painted into the head texture ----------
 function hairFront(g: G, L: Look, rx: number, ry: number) {
+  if (castHairFront(g, CH, L, rx, ry)) return;   // CAST: styles beyond the original six
   const st = L.hairStyle, col = L.hair;
   g.beginPath(); hairFront2(g, L, rx, ry); g.fillStyle = col; g.fill();
   const P = () => hairFront2(g, L, rx, ry);
@@ -498,6 +519,7 @@ function hairFront2(g: G, L: Look, rx: number, ry: number) {
 }
 /** side view: hair covers top + back (face points +x); back view: hair covers everything but the nape */
 function hairSideBack(g: G, L: Look, rx: number, ry: number, view: View) {
+  if (castHairSideBack(g, CH, L, rx, ry, view)) return;   // CAST
   const P = () => {
     if (view === 'back') {
       if (L.hairStyle === 'bob' || L.hairStyle === 'wave') { g.moveTo(-rx * 1.14, ry * 0.5); g.ellipse(0, -ry * 0.08, rx * 1.12, ry * 1.04, 0, Math.PI * 0.85, Math.PI * 2.15); g.lineTo(rx * 0.5, ry * 0.42); g.lineTo(0, ry * 0.56); g.lineTo(-rx * 0.5, ry * 0.42); g.closePath(); }
@@ -524,20 +546,21 @@ function hairSideBack(g: G, L: Look, rx: number, ry: number, view: View) {
   g.beginPath(); g.moveTo(-rx * 0.2, -ry * 0.8); g.quadraticCurveTo(-rx * 0.7, -ry * 0.6, -rx * 0.8, -ry * 0.1); g.stroke();
 }
 export function headTex(who: Who, view: View): PartTex {
-  const L = LOOKS[who], k = L.headK ?? 1, rx = SK.RX * k, ry = SK.RY * k;
-  return mk(`head:${who}:${view}`, rx * 2.8, ry * 3.0, rx * 1.4, ry * 1.6, 1150, (g) => {
+  const L = LOOKS[who], k = L.headK ?? 1, rx = SK.RX * k, ry = SK.RY * k, ek = L.ears === undefined ? 1 : 0.5 + 1.25 * L.ears;   // CAST: ear size 1 = preset
+  return mk(`head:${who}${lk(who)}:${view}`, rx * 2.8, ry * 3.0, rx * 1.4, ry * 1.6, 1150, (g) => {
     // hair behind the head (bun, bob volume)
     if (L.hairStyle === 'bun') { const bx = view === 'side' ? -rx * 0.75 : 0, by = view === 'side' ? -ry * 0.75 : -ry * 1.02; g.beginPath(); g.arc(bx, by, 0.075 * k, 0, 7); fillInk(g, L.hair);
       g.beginPath(); g.arc(bx, by, 0.045 * k, 0.5, 2.6); g.lineWidth = 0.005; g.strokeStyle = 'rgba(36,23,38,.5)'; g.stroke(); }
+    castBehind(g, CH, L, view, rx, ry);   // CAST: tails / curtains behind the head, front-view ears
     const hp = headPts(who, view, rx, ry), P = () => poly(g, hp);
     inkUnder(g, P);
-    g.beginPath(); P(); g.fillStyle = FACE; g.fill();   // FACES: near-white ball for everybody
+    g.beginPath(); P(); g.fillStyle = L.face ?? FACE; g.fill();   // FACES: near-white ball for everybody (CAST: unless the skin dial is set)
     celBand(g, P, 0.03, -0.035, '#ebe7ee');               // FACES: barely-there cel band (RC faces stay white)
     g.beginPath(); P(); inkS(g);
     if (view === 'front') hairFront(g, L, rx, ry);
     else hairSideBack(g, L, rx, ry, view);
-    if (view === 'side') { g.beginPath(); ell(g, -rx * 0.18, ry * 0.12, 0.03 * k, 0.042 * k); fillInk(g, L.skin, 0.009); g.beginPath(); g.arc(-rx * 0.18, ry * 0.12, 0.016 * k, -1.2, 1.2); g.lineWidth = 0.005; g.stroke(); }
-    if (view === 'back' && L.hairStyle !== 'bob' && L.hairStyle !== 'wave') for (const sx of [-1, 1]) { g.beginPath(); ell(g, sx * rx * 1.0, ry * 0.12, 0.028 * k, 0.04 * k); fillInk(g, FACE, 0.009); }   // FACES: ears = "back of the head" cue
+    if (view === 'side') { g.beginPath(); ell(g, -rx * 0.18, ry * 0.12, 0.03 * k * ek, 0.042 * k * ek); fillInk(g, L.skin, 0.009); g.beginPath(); g.arc(-rx * 0.18, ry * 0.12, 0.016 * k, -1.2, 1.2); g.lineWidth = 0.005; g.stroke(); }
+    if (view === 'back' && L.hairStyle !== 'bob' && L.hairStyle !== 'wave' && L.hairStyle !== 'long') for (const sx of [-1, 1]) { g.beginPath(); ell(g, sx * rx * 1.0, ry * 0.12, 0.028 * k * ek, 0.04 * k * ek); fillInk(g, L.face ?? FACE, 0.009); }   // FACES: ears = "back of the head" cue
     if (view === 'back') { g.beginPath(); g.moveTo(-0.05, ry * 0.86); g.quadraticCurveTo(0, ry * 0.68, 0.05, ry * 0.75); g.lineWidth = 0.005; g.strokeStyle = 'rgba(36,23,38,.4)'; g.stroke(); }
   });
 }
@@ -549,7 +572,7 @@ export function hatTex(who: Who, view: View): PartTex | null {
   // SHAPE: hats sit askew (front: per-character tilt; side: brim snapped down at the front), brims are lenses with pointed,
   // up-turned tips (was flat ellipses), crowns are tapered with a pinch (was rounded domes)
   const tilt = view === 'side' ? (L.hat === 'cloche' ? 0.04 : 0.07) : view === 'back' ? -SHAPES[who].tilt : SHAPES[who].tilt;
-  return mk(`hat:${who}:${view}`, rx * 3.2, ry * 2.6, rx * 1.6, ry * 1.85, 1100, (g) => {
+  return mk(`hat:${who}${lk(who)}:${view}`, rx * 3.2, ry * 2.6, rx * 1.6, ry * 1.85, 1100, (g) => {
     const by = L.hat === 'cloche' ? by0 - 0.025 : L.hat === 'cap' ? by0 + 0.01 : by0;
     g.translate(0, by); g.rotate(tilt); g.translate(0, -by);
     /** brim lens: pointed tips lifted by `up`; half = front (lower) half only */
@@ -601,7 +624,7 @@ export function hatTex(who: Who, view: View): PartTex | null {
       if (sd) { g.moveTo(rx * 0.2, by + 0.015); g.lineTo(rx * 1.5, by + 0.07); g.quadraticCurveTo(rx * 1.0, by + 0.075, rx * 0.25, by + 0.05); g.closePath(); }
       else { g.moveTo(-rx * 0.8, by + 0.02); g.quadraticCurveTo(0, by - 0.005, rx * 0.8, by + 0.02); g.lineTo(rx * 0.66, by + 0.06); g.quadraticCurveTo(0, by + 0.09, -rx * 0.66, by + 0.06); g.closePath(); }
       fillInk(g, col);
-    }
+    } else newHat(g, CH, L.hat, {rx, ry, by, sd, col, band});   // CAST: top, bowler, bonnet, beanie, bucket, band
   });
 }
 
@@ -662,7 +685,7 @@ export function browsTex(k: BrowK): PartTex {
     }
   });
 }
-export function mouthTex(m: MouthK, v: Vis): PartTex {
+export function mouthTex(m: MouthK, v: Vis | 'R' | 'F' | 'L' | 'I'): PartTex {   // VISEMES (chars/visemes.ts): R rest (the expression's mouth), M closed lips, A open, E wide, O round, F teeth on lip, L tongue, I ee
   return mk(`mouth2:${m}:${v}`, 0.28, 0.2, 0.14, 0.08, 1300, (g) => {
     const L = 0.0095; g.strokeStyle = INK; g.lineWidth = L;
     const openD = (w: number, h: number, teeth = true) => { // open "D" mouth with tongue + top teeth
@@ -682,7 +705,7 @@ export function mouthTex(m: MouthK, v: Vis): PartTex {
       g.beginPath(); g.moveTo(-w, gap > 0 ? -gap / 2 : 0); g.lineTo(w, gap > 0 ? -gap / 2 : 0); if (gap > 0) { g.moveTo(-w, gap / 2); g.lineTo(w, gap / 2); } g.stroke();
       g.restore(); g.beginPath(); P(); inkS(g, L);
     };
-    const talkOpen = v !== 'M';
+    const talkOpen = v !== 'R';
     if (m === 'teeth' || m === 'grit') {
       const w = m === 'teeth' ? 0.06 : 0.048;   // FACES: peak-only (rage / fake / shock)
       teethBox(w, v === 'A' ? 0.06 : v === 'O' ? 0.055 : 0.042, v === 'A' ? 0.022 : v === 'O' ? 0.016 : v === 'E' ? 0.008 : 0);
@@ -691,8 +714,12 @@ export function mouthTex(m: MouthK, v: Vis): PartTex {
     }
     if (talkOpen) {
       // FACES: talking shapes stay small (A ~14 % HW); only 'grin' opens wide
-      if (v === 'A') openD(m === 'grin' ? 0.058 : 0.036, m === 'grin' ? 0.065 : 0.045, m === 'grin');
+      if (v === 'M') brush(g, [-0.026, 0.006], [0.002, 0.009], [0.028, 0.004], 0.005, 0.0125, 0.005);   // M B P: lips pressed
+      else if (v === 'A') openD(m === 'grin' ? 0.058 : 0.036, m === 'grin' ? 0.065 : 0.045, m === 'grin');
       else if (v === 'E') openD(m === 'grin' ? 0.06 : 0.038, 0.026, m === 'grin');
+      else if (v === 'I') openD(m === 'grin' ? 0.062 : 0.046, 0.016, true);   // ee: wide and thin, teeth showing
+      else if (v === 'F') { brush(g, [-0.03, 0.012], [0, 0.021], [0.03, 0.012], 0.004, 0.011, 0.004); g.beginPath(); g.rect(-0.026, -0.008, 0.052, 0.016); fillInk(g, '#fff', 0.005); }   // F V: top teeth on the lower lip
+      else if (v === 'L') { openD(0.03, 0.022, true); g.beginPath(); ell(g, 0, -0.004, 0.015, 0.007); fillInk(g, '#e8737a', 0.004); }   // L TH: tongue tip between the teeth
       else { g.beginPath(); ell(g, 0.003, 0.01, 0.019, 0.025); g.fillStyle = '#6a1e2a'; g.fill(); inkS(g, L); }
       return;
     }
@@ -711,7 +738,8 @@ export function mouthTex(m: MouthK, v: Vis): PartTex {
 /** per-character face accessories that move with the face: glasses, mustache, blush (anchor = head centre) */
 export function accTex(who: Who): PartTex {
   const L = LOOKS[who];
-  return mk(`acc2:${who}`, 0.44, 0.32, 0.22, 0.16, 1200, (g) => {
+  return mk(`acc2:${who}${lk(who)}`, 0.44, 0.32, 0.22, 0.16, 1200, (g) => {
+    paintNose(g, CH, L);   // CAST
     g.fillStyle = 'rgba(232,110,100,.14)'; for (const s of [-1, 1]) { g.beginPath(); ell(g, s * 0.128, 0.058, 0.03, 0.018); g.fill(); }
     if (L.mustache) { const P = () => { g.moveTo(0, 0.045); g.bezierCurveTo(-0.02, 0.03, -0.065, 0.03, -0.07, 0.065); g.quadraticCurveTo(-0.035, 0.062, 0, 0.07); g.quadraticCurveTo(0.035, 0.062, 0.07, 0.065); g.bezierCurveTo(0.065, 0.03, 0.02, 0.03, 0, 0.045); g.closePath(); };
       g.beginPath(); P(); fillInk(g, L.hair === '#dedbe4' ? '#bfbac6' : L.hair, 0.007); }

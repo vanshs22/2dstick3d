@@ -1,0 +1,21 @@
+{
+  "era": "1970s", "from": 1970, "to": 1979,
+  "note": "Wide collars, flared trousers, polyester browns and oranges, headbands, big hair and beads.",
+  "outfits": {
+    "disco": {"shape": "suit", "main": "#e8c030", "second": "#e8c030", "accent": "#d8b040", "pants": "#f4ead6", "shoe": "#f4ead6", "hem": 0.0,
+      "hat": null, "hair": ["curly", "long"], "mustache": 0.4, "glasses": 0.2,
+      "layers": [{"k": "shirt", "col": "#e8c030", "collar": "none"}, {"k": "trousers", "col": "#f4ead6", "from": -0.08, "belt": "#2a1d1a"}, {"k": "coat", "col": "#f4ead6", "open": 0.11, "depth": 0.38, "lapel": true, "to": -0.08},
+        {"k": "collar", "style": "big", "col": "#e8c030"}, {"k": "beads", "col": "#d8a020"}]},
+    "hippie": {"shape": "vest", "main": "#d0532f", "second": "#f2b234", "accent": "#8a5a32", "pants": "#4a6a9a", "shoe": "#6a4a2a",
+      "hat": "band", "hatCol": "#d0532f", "hatBand": "#f2b234", "hair": ["long", "curly", "wave"], "mustache": 0.3, "glasses": 0.35,
+      "layers": [{"k": "shirt", "col": "#d0532f", "collar": "band"}, {"k": "stripes", "col": "#f2b234", "dir": "h", "gap": 0.07, "from": -0.45}, {"k": "stripes", "col": "#7a3b6a", "dir": "h", "gap": 0.07, "from": -0.415},
+        {"k": "trousers", "col": "#4a6a9a", "from": -0.08}, {"k": "coat", "col": "#8a5a32", "open": 0.1, "depth": 0.3, "to": -0.08}, {"k": "beads", "col": "#f4ead6"}]},
+    "office": {"shape": "suit", "main": "#e8d8a8", "second": "#e8d8a8", "accent": "#d0532f", "pants": "#6a4a30", "shoe": "#3a2418", "hem": 0.02,
+      "hat": null, "hair": ["part", "slick", "bald", "curly"], "mustache": 0.7, "glasses": 0.7,
+      "layers": [{"k": "shirt", "col": "#e8d8a8", "collar": "point"}, {"k": "trousers", "col": "#6a4a30", "from": -0.09}, {"k": "coat", "col": "#7a5a3a", "open": 0.1, "depth": 0.3, "lapel": true, "buttons": 2, "to": 0.1},
+        {"k": "collar", "style": "big", "col": "#e8d8a8"}, {"k": "tie", "style": "wide", "col": "#d0532f"}]},
+    "tracksuit": {"shape": "vest", "main": "#f4ead6", "second": "#2a4a9a", "accent": "#f4ead6", "pants": "#2a4a9a", "shoe": "#f4ead6",
+      "hat": "band", "hatCol": "#f4ead6", "hatBand": "#2a4a9a", "hair": ["buzz", "curly", "ponytail", "part"], "mustache": 0.4, "glasses": 0.1,
+      "layers": [{"k": "shirt", "col": "#f4ead6", "collar": "band"}, {"k": "trousers", "col": "#2a4a9a", "from": -0.09, "stripe": "#f4ead6"}, {"k": "coat", "col": "#2a4a9a", "open": 0.07, "depth": 0.26, "zip": true, "to": -0.09}, {"k": "stripes", "col": "#f4ead6", "dir": "h", "gap": 0.2, "from": -0.2, "to": -0.1}]}
+  }
+}

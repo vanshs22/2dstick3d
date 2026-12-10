@@ -1,0 +1,18 @@
+{
+  "era": "1990s", "from": 1990, "to": 1999,
+  "note": "Flannel and beanies, oversized tees, baggy jeans, polo shirts and caps, shoulder-padded power suits.",
+  "outfits": {
+    "grunge": {"shape": "vest", "main": "#3a3a40", "second": "#3a3a40", "accent": "#a8382a", "pants": "#3a4a6a", "shoe": "#241a14",
+      "hat": "beanie", "hatCol": "#4a4a54", "hatBand": "#4a4a54", "hair": ["long", "part", "curly"], "mustache": 0.2, "glasses": 0.2,
+      "layers": [{"k": "shirt", "col": "#3a3a40", "collar": "band"}, {"k": "trousers", "col": "#3a4a6a", "from": -0.09}, {"k": "coat", "col": "#a8382a", "open": 0.1, "depth": 0.36, "to": -0.02}, {"k": "plaid", "col": "#2a1a1c", "col2": "#e8d8c0"}]},
+    "preppy": {"shape": "suit", "main": "#7ac0d8", "second": "#7ac0d8", "accent": "#d0302a", "pants": "#c8b080", "shoe": "#f4ead6", "hem": 0.0,
+      "hat": "cap", "hatCol": "#d0302a", "hatBand": "#d0302a", "hair": ["part", "buzz", "ponytail", "bob"], "mustache": false, "glasses": 0.3,
+      "layers": [{"k": "shirt", "col": "#7ac0d8", "collar": "point"}, {"k": "trousers", "col": "#c8b080", "from": -0.09, "belt": "#5a3a24"}, {"k": "stripes", "col": "#f4ead6", "dir": "h", "gap": 0.12, "from": -0.3, "to": -0.1}, {"k": "pocket", "col": "#f4ead6"}]},
+    "hiphop": {"shape": "overalls", "main": "#f2b234", "second": "#2a4a8a", "accent": "#2a4a8a", "pants": "#2a4a8a", "shoe": "#f4ead6",
+      "hat": "bucket", "hatCol": "#7ad04a", "hatBand": "#2a2a30", "hair": ["buzz", "curly", "bald"], "mustache": 0.3, "glasses": 0.3,
+      "layers": [{"k": "shirt", "col": "#f2b234", "collar": "band"}, {"k": "trousers", "col": "#2a4a8a", "from": -0.12, "belt": "#2a2a30"}, {"k": "stripes", "col": "#2a2a30", "dir": "h", "gap": 0.18, "from": -0.4, "to": -0.13}, {"k": "beads", "col": "#d8c040"}]},
+    "power_suit": {"shape": "suit", "main": "#f4ead6", "second": "#f4ead6", "accent": "#2a2a40", "pants": "#2a2a40", "shoe": "#16161c", "hem": 0.02,
+      "hat": null, "hair": ["bob", "part", "ponytail", "wave"], "mustache": false, "glasses": 0.3,
+      "layers": [{"k": "shirt", "col": "#f4ead6", "collar": "round"}, {"k": "skirt", "col": "#2a2a40", "from": -0.08}, {"k": "coat", "col": "#2a2a40", "open": 0.08, "depth": 0.28, "lapel": true, "buttons": 2, "to": -0.06}, {"k": "beads", "col": "#fffaf0"}]}
+  }
+}

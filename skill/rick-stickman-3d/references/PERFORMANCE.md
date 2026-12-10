@@ -14,6 +14,9 @@ Kit code: `src/engine/chars/rig.tsx`.
 | `kneel` | the front foot stays planted (solved each frame), the back knee goes down; the back foot lifts first, then travels | side |
 | `sit_ground` | sits on the floor, legs out, leaning back on the hands | side, front |
 | `sit_chair` | sits on a seat: needs `sit: {y, k, id}` on a measured seat (SEATS), otherwise a 0.45 m chair is assumed; hands on the thighs | side, 3/4 |
+| `sit_desk` | like `sit_chair`, torso leans toward the desk, both forearms on its top; the seat height comes from the catalog probe (BODY_IK.md) | side |
+| `sit_lean_back` | back against the chair, head tipped back, one hand on the belly, one arm hanging back | side |
+| `sit_side` | sits sideways to the chair: one arm over the backrest, the other hand on the knee, head turned back | side |
 | `carry` | walks with both hands under a held object at chest height; the weight pulls the shoulders back | side, front |
 | `lean` | against a wall or rail on the `dir` side, ankles crossed, the free hand in front | front, side |
 | `step_up` | one foot onto a 0.10 m step, then the body rises over it, with a small settle bob | side |

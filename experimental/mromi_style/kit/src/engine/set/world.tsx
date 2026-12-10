@@ -3,6 +3,9 @@
 // shot or the camera). A story's set.tsx = <World> + only its animated extras (foot grass, flames, rain ...).
 // Units: p in kit units (the rig is about 1 m); h in REAL metres (scaled by RS here), like PH_H.
 import React from 'react';
+import * as SLOOK from '@story/look';
+import {sceneAt} from '../look/scene';
+import {NEWRIG} from '../look/look';
 import {Mdl, Pl, Bx, Scatter, Building, SeaReal, RS, type V3} from './kit';
 import {Pouch, Teacup, Sign, Shelves, ShopFront, Chair, CafeTable, Dust, Practical, Car, Stove, Pot, Plate, Tin, CoffeePot, Monitor, Spuds, Shaker, Ticket, Cam} from './props';
 export type WObj = {id: string; kind: 'model' | 'kit' | 'ground'; model?: string; kit?: 'Building' | 'SeaReal' | 'Bx' | 'Pl' | 'Scatter' | 'Cyl' | 'Pouch' | 'Teacup' | 'Sign' | 'Shelves' | 'ShopFront' | 'Chair' | 'CafeTable' | 'Dust' | 'Practical' | 'Car' | 'Stove' | 'Pot' | 'Plate' | 'Tin' | 'CoffeePot' | 'Monitor' | 'Spuds' | 'Shaker' | 'Ticket' | 'Cam';
@@ -28,13 +31,16 @@ const Obj: React.FC<{o: WObj; f: number}> = ({o, f}) => {
   if (o.path) { const q = pathAt(o, f / 30); o = {...o, p: [q.x, o.p[1], q.z], ry: q.ry}; }
   if (o.kind === 'model') return <Mdl src={o.model!} p={o.p} ry={o.ry ?? 0} h={o.h !== undefined ? o.h * RS : undefined} tint={o.tint} shade={o.shade ?? 0.5} wind={o.wind ?? 0} />;
   if (o.kind === 'ground') return <Pl p={o.p} rx={-Math.PI / 2} ry={o.ry ?? 0} s={o.s!} pbr={[o.pbr!, o.rep ?? 1, ...(o.tint ? [o.tint] : [])] as any} />;
+  // LIGHT RIG v6: a `*window*` Practical is a glow parked outside the pane. With the new rig an interior gets a window RectAreaLight instead (Lights in render/Video.tsx), so the
+  // glow is dropped there; elsewhere it stays but casts no shadow (the wall it sits behind would swallow it).
+  if (o.kit === 'Practical' && /window/i.test(o.id)) { if (NEWRIG && sceneAt(f, (SLOOK as any).SCENES)?.interior) return null; o = {...o, props: {...o.props, sh: false}}; }
   const C = KIT[o.kit!]; if (!C) throw new Error(`world: object ${o.id}: unknown kit "${o.kit}"`);
   return o.kit === 'SeaReal' ? <C {...o.props} f={f} /> : <C {...o.props} p={o.p} {...(o.ry !== undefined ? {ry: o.ry} : {})} />;
 };
 /** one place of the world (or every place, each at its origin, when place is omitted) */
-/** moved: place-local positions that replace an object's p this frame (carried objects) */
+/** moved: place-local positions that replace an object's p this frame (carried objects); a 4th value is its yaw (two-hand carries) */
 export const World: React.FC<{plan: WorldPlan; place?: string; f: number; moved?: Record<string, V3>}> = ({plan, place, f, moved}) => {
   const ids = place ? [place] : Object.keys(plan.places);
   return (<group>{ids.map((id) => { const pl = plan.places[id]; if (!pl) throw new Error(`world: no place "${id}"`);
-    return <group key={id} position={[pl.origin[0], 0, pl.origin[1]]}>{pl.objects.map((o) => <Obj key={o.id} o={moved?.[o.id] ? {...o, p: moved[o.id]} : o} f={f} />)}</group>; })}</group>);
+    return <group key={id} position={[pl.origin[0], 0, pl.origin[1]]}>{pl.objects.map((o) => <Obj key={o.id} o={moved?.[o.id] ? {...o, p: (moved[o.id] as number[]).slice(0, 3) as V3, ry: (moved[o.id] as number[])[3] ?? o.ry} : o} f={f} />)}</group>; })}</group>);
 };

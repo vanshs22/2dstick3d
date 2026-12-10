@@ -6,6 +6,7 @@ import type {PersonP} from '../chars/rig';
 import {LEG_DROP} from '../chars/charparts';
 import type {CarP, MeterP} from '../kits/downtown/street';
 import {stage} from '@story/stage';
+import {setRootTrack} from '../chars/secondary';
 
 /** car path: list of [frame, x, z] keys, smooth-stepped between keys; yaw follows the path tangent (front = (cos ry, -sin ry)) */
 export type Key = [number, number, number];
@@ -40,6 +41,9 @@ export function autoGaze(P: PersonP[], Mt: MeterP[]) {
 }
 export type Stage = ReturnType<typeof stage>;
 /** per-person velocity (m/frame) from the neighbouring frame of the same shot -> walk direction / view choice */
+const STAGES = new Map<number, Stage>();   // stage(g) is pure: a small cache makes the secondary-motion look-back (24 frames) cost one stage() per new frame
+setRootTrack((g, who, seed) => { g = Math.max(0, Math.min(TOTAL - 1, Math.round(g))); let s = STAGES.get(g); if (!s) { if (STAGES.size > 160) STAGES.clear(); s = stage(g); STAGES.set(g, s); }
+  const q = s.people.find((x) => x.who === who && x.seed === seed); return q ? q.p : null; });   // chars/secondary.ts: the position function of a person
 export function velocities(f: number, st: Stage) {
   const name = shotAt(f).name, nf = shotAt(f + 1).name === name && f + 1 < TOTAL ? f + 1 : f - 1, o = stage(nf), sgn = nf > f ? 1 : -1;
   return st.people.map((p, i) => { const q = o.people[i]; if (!q || q.who !== p.who) return null;

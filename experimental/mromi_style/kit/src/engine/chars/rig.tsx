@@ -5,11 +5,16 @@
 import React from 'react';
 import * as THREE from 'three';
 import {CART_K, SK, LOOKS, FACE, Who, View, Expr, Vis, HandK, EXPR, PartTex, InkFill, limbTex, handTex, footTex, bodyTex, headTex, hatTex, eyesTex, browsTex, mouthTex, accTex, basketTex, sweatTex} from './charparts';
+import {mouthAt, type Vis8} from './visemes';
+import {springFor, springStep, ANTICIP, OVERSHOOT, SETTLE, type SpringP} from './spring';
+import {secAngles, rootTrack, hairTex, hairIsLock, hairHides, tailTex, hasTails, tailPos, tieTex, tiePatchTex, hasTie, tiePos} from './secondary';
 
 type V3 = [number, number, number];
 export type ActName = 'idle' | 'walk' | 'talk' | 'push' | 'point' | 'cross' | 'flex' | 'shrug' | 'slump' | 'bounce' | 'cheer' | 'tired' | 'tiredWalk'
   | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave'
-  | 'run' | 'kneel' | 'crouch' | 'carry' | 'lean' | 'sit_chair' | 'sit_ground' | 'step_up';
+  | 'run' | 'kneel' | 'crouch' | 'carry' | 'lean' | 'sit_chair' | 'sit_ground' | 'step_up' | 'sit_desk' | 'sit_lean_back' | 'sit_side';
+/** the acts that sit on a seat (PersonP.sit): the legs and hips come from applySit, the act shapes the upper body */
+export const SIT_ACTS: ActName[] = ['sit_chair', 'sit_desk', 'sit_lean_back', 'sit_side'];
 export type PersonP = {
   who: Who; p: V3; act?: ActName; expr?: Expr;
   from?: {act: ActName; expr?: Expr}; k?: number;     // cross-fade from a previous action (k: 0 = from, 1 = act)
@@ -23,6 +28,9 @@ export type PersonP = {
   /** REACH / HOLD: the right hand goes to world point p (2-bone IK, same plane projection as the cart grip). k = weight 0..1.
    *  Use it to touch, pick up and hold props; the prop itself is placed at charPts().handR by the set (it follows the hand exactly). */
   reach?: {p: V3; k?: number; hand?: 'R' | 'L'; grip?: HandK};
+  /** REACH2: both hands on two grip points of one object (world points pA, pB; which hand takes which is assignGrips: the point further
+   *  right on screen goes to the right hand). Same solver as `reach` per hand, elbows kept open (interior angle >= ELBOW_MIN). */
+  reach2?: {pA: V3; pB: V3; k?: number; grip?: HandK};
   /** background extra (culled far from camera) / sitting inside a car (checker: exempt from person-car overlap) */
   bg?: boolean; inCar?: boolean;
   /** cart held with both hands: world cart centre p, yaw ry (handle at local x=-0.3), scale sc, id = index in carts[], k = grip weight 0..1 */
@@ -62,11 +70,11 @@ export type Pose = {
   x: number; y: number; sq: number; lean: number; tilt: number; tsy: number; sh: number;
   hd: number; hy: number; turn: number; look: number; lookY: number; brow: number; hat: number;
   aL: Arm; aR: Arm; lL: Leg; lR: Leg; stL: number; stR: number; hL: HandK; hR: HandK;
-  expr: Expr; vis: Vis; blink: boolean; sweat: number; swing: number;
+  expr: Expr; vis: Vis8; ms?: [number, number]; blink: boolean; sweat: number; swing: number;
 };
 const NUM: (keyof Pose)[] = ['x', 'y', 'sq', 'lean', 'tilt', 'tsy', 'sh', 'hd', 'hy', 'turn', 'look', 'lookY', 'brow', 'hat', 'stL', 'stR', 'sweat', 'swing'];
 const base = (): Pose => ({x: 0, y: 0, sq: 1, lean: 0, tilt: 0, tsy: 1, sh: 0, hd: 0, hy: 0, turn: 0, look: 0, lookY: 0, brow: 0, hat: 0,
-  aL: [0.08, 0.06, 0], aR: [0.08, 0.06, 0], lL: [0.03, 0, 0, 0], lR: [0.03, 0, 0, 0], stL: 1, stR: 1, hL: 'fist', hR: 'fist', expr: 'neutral', vis: 'M', blink: false, sweat: 0, swing: 0});
+  aL: [0.08, 0.06, 0], aR: [0.08, 0.06, 0], lL: [0.03, 0, 0, 0], lR: [0.03, 0, 0, 0], stL: 1, stR: 1, hL: 'fist', hR: 'fist', expr: 'neutral', vis: 'R', blink: false, sweat: 0, swing: 0});
 function blend(a: Pose, b: Pose, k: number): Pose {
   const o = {...(k < 0.5 ? a : b)} as Pose;
   for (const n of NUM) (o as any)[n] = lerp(a[n] as number, b[n] as number, k);
@@ -146,7 +154,7 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
     p.hd *= 0.6; p.hR = p.hL = 'fist'; return p;
   },
   point: (c) => {
-    const p = idle(c), e = backOut(c.lf / 9), jab = 0.07 * Math.pow(pos(Math.sin(c.f * 0.26 + c.s)), 6);
+    const p = idle(c), e = entry(c.lf).e, jab = 0.07 * Math.pow(pos(Math.sin(c.f * 0.26 + c.s)), 6);
     p.aR = c.pointUp ? [2.75 * e + jab, 0.05, 0] : [1.52 * e + jab, 0.04 + 0.1 * (1 - e), 0]; p.hR = 'point';
     p.aL = HIP_HAND; p.turn = 0.25 * e; p.look = 0.8 * e; p.tilt -= 0.03 * e; p.brow = 0.008;
     return p;
@@ -159,7 +167,7 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
     return p;
   },
   flex: (c) => {
-    const p = idle(c), e = backOut(c.lf / 8), pumpL = Math.pow(pos(Math.sin(c.f * 0.2)), 2), pumpR = Math.pow(pos(Math.sin(c.f * 0.2 + Math.PI)), 2);
+    const p = idle(c), e = entry(c.lf).e, pumpL = Math.pow(pos(Math.sin(c.f * 0.2)), 2), pumpR = Math.pow(pos(Math.sin(c.f * 0.2 + Math.PI)), 2);
     p.aL = blendArm(p.aL, [1.4 + 0.08 * pumpL, 1.9 - 0.25 * pumpL, 0], e); p.aR = blendArm(p.aR, [1.4 + 0.08 * pumpR, 1.9 - 0.25 * pumpR, 0], e);
     p.tilt = 0.04 * (pumpL - pumpR); p.tsy = 1.03 + 0.015 * (pumpL + pumpR); p.hd = -0.05 * (pumpL - pumpR);
     p.lL = [0.12, 0, 0, 0]; p.lR = [0.12, 0, 0, 0]; p.y = 0.008 * (pumpL + pumpR);
@@ -187,7 +195,7 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
     return p;
   },
   cheer: (c) => {
-    const p = idle(c), w = Math.sin(c.f * 0.4 + c.s), e = backOut(c.lf / 8);
+    const p = idle(c), w = Math.sin(c.f * 0.4 + c.s), e = entry(c.lf).e;
     p.aL = blendArm(p.aL, [2.5 + 0.12 * w, 0.3, 0], e); p.aR = blendArm(p.aR, [2.5 - 0.12 * w, 0.3, 0], e); p.hL = p.hR = 'open';
     p.y = 0.02 * pos(Math.sin(c.f * 0.4)); p.hd = 0.05 * w; return p;
   },
@@ -209,7 +217,7 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
     p.y *= 0.4; return p;
   },
   wink: (c) => {
-    const p = idle(c), e = backOut(c.lf / 7);
+    const p = idle(c), e = entry(c.lf).e;
     p.aR = blendArm(p.aR, [0.8, 1.55, 0], e); p.hR = e > 0.4 ? 'thumb' : 'fist'; p.aL = HIP_HAND;
     p.hd = 0.11 * sm(c.lf / 6) + 0.02 * Math.sin(c.t * 2); p.turn = 0.12; p.look = 0.25; p.tilt = 0.03;
     p.y = 0.03 * Math.sin(Math.PI * cl(c.lf / 7)) * (c.lf < 7 ? 1 : 0);
@@ -223,7 +231,7 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
     return p;
   },
   present: (c) => {
-    const p = idle(c), e = backOut(c.lf / 9), w = Math.sin(c.f * 0.18 + c.s);
+    const p = idle(c), e = entry(c.lf).e, w = Math.sin(c.f * 0.18 + c.s);
     p.aL = blendArm(p.aL, [1.05 + 0.08 * w, 0.5, 0.2], e); p.aR = blendArm(p.aR, [1.05 - 0.08 * w, 0.5, 0.2], e); p.hL = p.hR = 'open';
     p.tsy = 1.02; p.hd = 0.06 * w; p.y = 0.04 * Math.sin(Math.PI * cl(c.lf / 9)) * (c.lf < 9 ? 1 : 0);
     return p;
@@ -234,13 +242,13 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
     return p;
   },
   eureka: (c) => {
-    const p = idle(c), e = backOut(c.lf / 7);
+    const p = idle(c), e = entry(c.lf).e;
     p.aR = blendArm(p.aR, [2.95, 0.05, 0], e); p.hR = 'point'; p.aL = HIP_HAND;
     p.y = 0.09 * Math.sin(Math.PI * cl(c.lf / 9)) * (c.lf < 9 ? 1 : 0); p.sq = 1 + 0.06 * Math.sin(Math.PI * cl(c.lf / 9));
     p.lookY = 0.015; p.look = 0.4; p.brow = 0.015; p.hat = 0.03 * Math.sin(Math.PI * cl((c.lf - 4) / 8));
     return p;
   },
-  wave: (c) => { const p = idle(c), e = backOut(c.lf / 8); p.aR = blendArm(p.aR, [2.3, 0.35 + 0.4 * Math.sin(c.f * 0.55), 0], e); p.hR = 'open'; p.hd = 0.05; return p; },
+  wave: (c) => { const p = idle(c), e = entry(c.lf).e; p.aR = blendArm(p.aR, [2.3, 0.35 + 0.4 * Math.sin(c.f * 0.55), 0], e); p.hR = 'open'; p.hd = 0.05; return p; },
   // ---- pose library (T7): each starts with a wind-up the other way (entry().pre) and overshoots into place (entry().e)
   run: (c) => {
     const {pre, e} = entry(c.lf, 8), pace = c.pace * 1.7, p = walk(c, 1.35, pace), ph = TAU * pace * c.t + c.s * 2, k = cl(e);
@@ -290,6 +298,25 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
     p.aR = blendArm(p.aR, hand, cl(e)); p.aL = blendArm(p.aL, hand, cl(e)); p.hL = p.hR = 'open'; p.lean = -0.03 * cl(e);
     return p;
   },
+  // The three seated poses. Legs and hips come from applySit (seat height from the probe); these shape the upper body. Hand targets are
+  // world offsets from the hips (x forward, y up), turned into the leaning torso's frame by armW.
+  sit_desk: (c) => {   // leans toward the desk, both forearms on its top (0.30 m above the seat), head down a little: thighs point at the desk
+    const {e} = entry(c.lf, 12), p = idle(c), k = cl(e), side = c.view === 'side', lean = (side ? 0.16 : 0) * k;
+    p.aR = blendArm(p.aR, armW(side ? 0.3 : 0.12, 0.14, -1, lean, c.view), k); p.aL = blendArm(p.aL, armW(side ? 0.24 : 0.12, 0.14, -1, lean, c.view), k);
+    p.hL = p.hR = 'open'; p.lean = lean; p.hd = 0.06 * k; return p;
+  },
+  sit_lean_back: (c) => {   // back against the chair, head tipped back, one hand on the belly, the other arm hanging back over the chair
+    const {e} = entry(c.lf, 12), p = idle(c), k = cl(e), side = c.view === 'side', lean = (side ? -0.22 : 0) * k;
+    p.aR = blendArm(p.aR, armW(side ? 0.16 : 0.1, 0.06, -1, lean, c.view), k);
+    p.aL = blendArm(p.aL, side ? armW(-0.2, 0.0, 1, lean, c.view) : armIK(0.14, 0.1, 1), k);
+    p.hL = p.hR = 'open'; p.lean = lean; p.hd = -0.07 * k; return p;
+  },
+  sit_side: (c) => {   // sitting sideways to the chair: torso twisted to look back, the arm over the backrest, the other hand on the knee
+    const {e} = entry(c.lf, 12), p = idle(c), k = cl(e), side = c.view === 'side';
+    p.aL = blendArm(p.aL, side ? armW(-0.2, 0.2, 1, 0, c.view) : armIK(0.2, 0.2, 1), k);
+    p.aR = blendArm(p.aR, side ? armW(0.26, -0.02, -1, 0, c.view) : armIK(0.14, 0.0, 1), k);
+    p.hL = p.hR = 'open'; p.hd = 0.1 * k; p.tilt = 0.05 * k; return p;
+  },
   carry: (c) => {   // two hands under a held object at chest height; the weight pulls the shoulders back
     const {pre, e} = entry(c.lf, 8), p = walk(c, 0.8), k = cl(e);
     const hand = c.view === 'side' ? armIK(0.24, 0.24, -1, 'side') : armIK(0.11, 0.24, 1);
@@ -314,6 +341,10 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
   },
 };
 function blendArm(a: Arm, b: Arm, k: number): Arm { return [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)]; }
+/** armIK for a hand target given as an offset from the hips in WORLD axes (x forward, y up) when the torso leans by `lean` (the arm hangs from the torso) */
+function armW(wx: number, wy: number, bend: 1 | -1, lean: number, side: View): Arm {
+  return armIK(wx * Math.cos(lean) - wy * Math.sin(lean), wx * Math.sin(lean) + wy * Math.cos(lean), bend, side);
+}
 
 
 /** both hands on the cart handle bar (world), solved per view by 2-bone IK; weight c.hold.k blends from the action's own arms */
@@ -365,9 +396,21 @@ function applyCarry(p: Pose, c: PersonP, view: View, S: number) {
   p.aR = [u, e, 0];
 }
 
-/** REACH: one hand to a world point (projected onto the character's card plane along the camera ray, so hand and prop meet on screen) */
-function applyReach(p: Pose, c: PersonP, view: View, dir: number, cam: THREE.Vector3, S: number) {
-  const r = c.reach!, k = sm(r.k ?? 1); if (k <= 0) return;
+/** a reach never folds the elbow tighter than this interior angle (the legacy validator's zig-zag limit is 34 degrees) */
+export const ELBOW_MIN = (35 * Math.PI) / 180;
+/** which of two grip points the right hand takes: the one further right on screen (right of the card, seen from `cam`). Pure: the CONTACT gate uses it too */
+export function assignGrips(a: V3, b: V3, who: V3, cam: {x: number; z: number}): {L: V3; R: V3} {
+  const yaw = Math.atan2(cam.x - who[0], cam.z - who[2]), pr = (q: V3) => (q[0] - who[0]) * Math.cos(yaw) - (q[2] - who[2]) * Math.sin(yaw);
+  return pr(a) >= pr(b) ? {L: b, R: a} : {L: a, R: b};
+}
+/** interior elbow angle (radians, pi = straight arm) of an arm pose */
+export const elbowAngle = (a: Arm) => Math.PI - Math.abs(a[1]);
+
+/** REACH: one hand to a world point (projected onto the character's card plane along the camera ray, so hand and prop meet on screen).
+ *  The HAND centre lands on the point (the wrist is solved so the hand, which extends 0.035 along the forearm, ends there); minB = smallest
+ *  interior elbow angle allowed (a target nearer the shoulder than that is pushed out along the shoulder line). */
+function applyReach(p: Pose, c: PersonP, view: View, dir: number, cam: THREE.Vector3, S: number, r = c.reach!, minB = 0) {
+  const k = sm(r.k ?? 1); if (k <= 0) return;
   const yaw = Math.atan2(cam.x - c.p[0], cam.z - c.p[2]), side = view === 'side', sq = Math.sqrt(p.sq), sx = dir * S / sq, sy = S * p.sq;
   const drop = (l: Leg) => SK.T * (1 - l[3]) * Math.cos(l[0]) + SK.S * Math.cos(l[0] + l[1]) + SK.FH;
   const hipY = Math.max(drop(p.lL), drop(p.lR)) + p.y, tr = -p.lean + p.tilt;
@@ -377,12 +420,25 @@ function applyReach(p: Pose, c: PersonP, view: View, dir: number, cam: THREE.Vec
   const x = (wx * Math.cos(yaw) - wz * Math.sin(yaw)) / sx - p.x, y = (wy - c.p[1]) / sy - hipY;
   const t: [number, number] = [x * Math.cos(-tr) - y * Math.sin(-tr), x * Math.sin(-tr) + y * Math.cos(-tr)];
   const L = (r.hand ?? 'R') === 'L', s = L && !side ? -1 : 1, shx = side ? (L ? -0.025 : 0.02) : (L ? -SK.SX : SK.SX), st = L ? p.stL : p.stR;
-  // the target is the hand CENTRE: aim the wrist 0.035 short of it along the reach line
-  const sh: [number, number] = [shx, SK.SY * p.tsy + p.sh], dl = Math.hypot(t[0] - sh[0], t[1] - sh[1]) || 1, wt: [number, number] = [t[0] - (t[0] - sh[0]) / dl * 0.035, t[1] - (t[1] - sh[1]) / dl * 0.035];
+  // work in the arm's own mirrored frame (the limb's "+x side"): shoulder sh, hand target T
+  const sh: [number, number] = [s * shx, SK.SY * p.tsy + p.sh], T: [number, number] = [s * t[0], t[1]], L1 = SK.UA * st, L2 = SK.FA * st;
+  const dmin = minB > 0 ? Math.sqrt(L1 * L1 + L2 * L2 - 2 * L1 * L2 * Math.cos(minB)) : 0;
   // two IK solutions: keep the one with the LOWER elbow (an arm holding something near the body never wings up above the shoulder)
-  const sol = (b: 1 | -1) => { const [u, e] = ik(s * wt[0], wt[1], s * shx, sh[1], SK.UA * st, SK.FA * st, b); return {u, e, ey: sh[1] - SK.UA * st * Math.cos(u)}; };
-  const A1 = sol(1), A2 = sol(-1), best = side ? sol(-1) : (A1.ey <= A2.ey ? A1 : A2);
+  const sol = (w: [number, number], b: 1 | -1) => { const [u, e] = ik(w[0], w[1], sh[0], sh[1], L1, L2, b); return {u, e, ey: sh[1] - L1 * Math.cos(u)}; };
+  const dl = Math.hypot(T[0] - sh[0], T[1] - sh[1]) || 1; let d: [number, number] = [(T[0] - sh[0]) / dl, (T[1] - sh[1]) / dl], best = sol(T, -1), bend: 1 | -1 = -1;
+  for (let it = 0; it < 4; it++) {   // the hand extends 0.035 along the FOREARM: aim the wrist at target - 0.035 * forearm direction (fixed point, 3-4 passes)
+    let w: [number, number] = [T[0] - d[0] * 0.035, T[1] - d[1] * 0.035]; const dw = Math.hypot(w[0] - sh[0], w[1] - sh[1]);
+    if (dw < dmin) w = [sh[0] + (w[0] - sh[0]) / (dw || 1) * dmin, sh[1] + (w[1] - sh[1]) / (dw || 1) * dmin];
+    if (it === 0) { const A1 = sol(w, 1), A2 = sol(w, -1); bend = side ? -1 : (A1.ey <= A2.ey + (minB > 0 ? 0.1 : 0) ? 1 : -1); }   // pick the branch once (reach2: the elbow stays OUTWARD unless the other is 10 cm lower)
+    best = sol(w, bend); const ang = best.u + best.e; d = [Math.sin(ang), -Math.cos(ang)];
+  }
   const a: Arm = [best.u, best.e, 0]; if (L) { p.aL = blendArm(p.aL, a, k); p.hL = k > 0.6 ? (r.grip ?? 'fist') : p.hL; } else { p.aR = blendArm(p.aR, a, k); p.hR = k > 0.6 ? (r.grip ?? 'fist') : p.hR; }
+}
+/** REACH2: both hands to the two grip points of one object, elbows open (>= ELBOW_MIN) */
+function applyReach2(p: Pose, c: PersonP, view: View, dir: number, cam: THREE.Vector3, S: number) {
+  const r = c.reach2!, g = assignGrips(r.pA, r.pB, c.p, cam);
+  applyReach(p, c, view, dir, cam, S, {p: g.R, k: r.k, hand: 'R', grip: r.grip}, ELBOW_MIN);
+  applyReach(p, c, view, dir, cam, S, {p: g.L, k: r.k, hand: 'L', grip: r.grip}, ELBOW_MIN);
 }
 
 /** SIT on a seat of any height: feet stay on the floor, the hip lands on the seat top (+ body cushion). Front view: thighs
@@ -405,10 +461,16 @@ function legsFor(hip1: number, view: View): [Leg, Leg] {
   const ha = 0.3, kb = -0.22, lift = cl(1 - (hip1 - SK.S * Math.cos(ha + kb) - SK.FH) / (SK.T * Math.cos(ha)), 0, 0.95);
   return [[ha, kb, 0, lift], [ha, kb, 0, lift]];
 }
-const AN = 4;   // anticipation frames: a small move the other way before every pose change (3-6 frames)
-/** entry of a pose: pre = the wind-up (0..1..0 over AN frames), e = progress with overshoot (backOut, settles over `dur` frames) */
-const entry = (lf: number, dur = 10) => { const t = lf < AN ? 0 : (lf - AN) / dur;   // ease in (no jump), ~6 % overshoot near the end, settled at 1
-  return {pre: lf < AN ? Math.sin((Math.PI * lf) / AN) : 0, e: sm(t / 0.8) * (1 + 0.06 * Math.sin(Math.PI * cl((t - 0.5) / 0.5)))}; };
+const AN = ANTICIP;   // anticipation frames: a small move the other way before every pose change (spring.ts: 4 frames, 12 % overshoot, settled 6 frames after)
+const SPR = new Map<number, SpringP>(), spr = (d: number) => { let q = SPR.get(d); if (!q) SPR.set(d, q = springFor(OVERSHOOT, d)); return q; };
+/** entry of a pose: pre = the wind-up (0..1..0 over AN frames), e = progress (closed-form under-damped spring: overshoots by 12 %, within 2 % of 1 `dur` frames after the wind-up) */
+const entry = (lf: number, dur = SETTLE) => ({pre: lf < AN ? Math.sin((Math.PI * lf) / AN) : 0, e: springStep(lf - AN, spr(dur))});
+/** the gestures that pop in on their key (no entry() of their own): a wind-up before, the spring (entry().e) after */
+const GEST = new Set<ActName>(['point', 'wave', 'flex', 'cheer', 'wink', 'eureka', 'present']);
+function windUp(p: Pose, lf: number) {   // body dips and both arms swing back a little during the AN frames before the gesture
+  const {pre} = entry(lf); p.y -= 0.014 * pre; p.tsy -= 0.02 * pre; p.tilt -= 0.03 * pre;
+  p.aR = [p.aR[0] - 0.3 * pre, p.aR[1], p.aR[2]]; p.aL = [p.aL[0] - 0.3 * pre, p.aL[1], p.aL[2]];
+}
 /** horizontal foot position of a leg (body units; side view: + forward, front view: outward of its hip) */
 const footX = (l: Leg, view: View) => SK.T * Math.sin(l[0]) + SK.S * Math.sin(l[0] + l[1]);
 /** front-view legs for hips at `hip` with each foot straight under its hip (knees out, shins back in): nothing slides sideways */
@@ -434,32 +496,34 @@ function applySit(p: Pose, c: PersonP, view: View, S: number) {
     if (view === 'side') { p.lL = [-1.45, 1.4, 0, 0]; p.lR = [-1.4, 1.35, 0, 0]; } else { p.lL = [0.16, 0, 0, 0.82]; p.lR = [0.16, 0, 0, 0.82]; }
     p.y += SEAT_HIP - Math.max(drop(p.lL), drop(p.lR)); return; }
   const la = (x: Leg, y: Leg) => x.map((v, i) => lerp(v, y[i], k)) as Leg, set = () => { p.lL = la(p.lL, lL); p.lR = la(p.lR, lR); };
-  if (c.act === 'sit_chair') pinFeet(p, view, set); else set();   // the sit_chair act keeps its feet planted; older sits stay as they were
+  if (SIT_ACTS.includes(c.act!)) pinFeet(p, view, set); else set();   // the sit acts keep their feet planted; older sits stay as they were
   p.y = lerp(hip0, hip1, k) - Math.max(drop(p.lL), drop(p.lR));
   p.lean += 0.16 * Math.sin(Math.PI * cl(k)) * (view === 'side' ? 1 : 0);   // lean forward as the hips go down
   p.tsy *= 1 - 0.03 * Math.sin(Math.PI * cl(k));                                   // weight shifts onto the seat
 }
 
-function viseme(f: number, s: number): Vis {
+function viseme(f: number, s: number): Vis8 {   // the old random flapping: used only when the story has no viseme track (chars/visemes.ts)
   const k = Math.floor((f + s * 5) / 3), h = hash(k * 7.13 + s);
-  if (Math.floor((f + s * 11) / 3) % 6 === 5) return 'M';
-  return h < 0.12 ? 'M' : h < 0.55 ? 'A' : h < 0.8 ? 'E' : 'O';
+  if (Math.floor((f + s * 11) / 3) % 6 === 5) return 'R';
+  return h < 0.12 ? 'R' : h < 0.55 ? 'A' : h < 0.8 ? 'E' : 'O';
 }
 export function computePose(c: PersonP, f: number, view: View, dir: number, cam?: THREE.Vector3): Pose {
   const L = LOOKS[c.who], s = c.seed ?? (c.who.length * 1.37 + c.p[0] * 3.1 + c.p[2] * 1.7);
   const ctx: Ctx = {f, t: f / 30, lf: c.lf ?? f, s, view, pace: c.pace ?? 1.45, dir, pointUp: !!c.pointUp, scale: L.scale ?? 1};
   let p = ACTS[c.act ?? 'idle'](ctx); p.expr = c.expr ?? 'neutral';
+  if (c.act && GEST.has(c.act) && ctx.lf < AN) windUp(p, ctx.lf);
   if (c.from && (c.k ?? 1) < 1) {
     const q = ACTS[c.from.act]({...ctx, lf: 999}); q.expr = c.from.expr ?? p.expr;
     p = blend(q, p, sm(c.k ?? 1));
   }
-  if (c.talk) { p.vis = viseme(f, s); p.hd += 0.03 * Math.sin(f * 0.37 + s); p.hy += 0.005 * Math.abs(Math.sin(f * 0.5 + s)); p.brow += 0.012 * Math.pow(pos(Math.sin(f * 0.21 + s)), 3); }
+  if (c.talk) { const m = mouthAt(f); if (m) { p.vis = m.v; p.ms = [m.sx, m.sy]; } else p.vis = viseme(f, s); p.hd += 0.03 * Math.sin(f * 0.37 + s); p.hy += 0.005 * Math.abs(Math.sin(f * 0.5 + s)); p.brow += 0.012 * Math.pow(pos(Math.sin(f * 0.21 + s)), 3); }
   if (c.hold && cam) applyGrip(p, c, view, dir, cam, L.scale ?? 1);
   if (c.basket && !c.hold) applyCarry(p, c, view, L.scale ?? 1);
-  if (c.act === 'sit_chair' && !c.sit) c = {...c, sit: {y: c.p[1] + 0.45 * 0.6, k: cl(entry(c.lf ?? f, 12).e)}};   // a real 0.45 m chair (x RS)
-  else if (c.act === 'sit_chair' && typeof c.sit === 'object' && c.sit.k === undefined) c = {...c, sit: {...c.sit, k: cl(entry(c.lf ?? f, 12).e)}};   // a planned seat: same entry curve
+  if (SIT_ACTS.includes(c.act!) && !c.sit) c = {...c, sit: {y: c.p[1] + 0.45 * 0.6, k: cl(entry(c.lf ?? f, 12).e)}};   // a real 0.45 m chair (x RS)
+  else if (SIT_ACTS.includes(c.act!) && typeof c.sit === 'object' && c.sit.k === undefined) c = {...c, sit: {...c.sit, k: cl(entry(c.lf ?? f, 12).e)}};   // a planned seat: same entry curve
   if (c.sit) applySit(p, c, view, L.scale ?? 1);
   if (c.reach && cam) applyReach(p, c, view, dir, cam, L.scale ?? 1);
+  if (c.reach2 && cam) applyReach2(p, c, view, dir, cam, L.scale ?? 1);
   // FACES: gaze -> pupils + 3/4 turn + head roll (RC: 7/10 faces look off-lens toward the partner/object, heads tilt 5-15 deg)
   if (view !== 'side') {
     let g: number | null = null;
@@ -555,6 +619,8 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
   }
   if (view !== 'side' && c.dir === undefined) dir = 1;
   const p = computePose(c, f, view, dir, cam);
+  // SECONDARY MOTION (chars/secondary.ts): hair, tie and coat tails trail the root's velocity (position function at f-24 .. f+1, closed-form springs)
+  const roots = c.bg ? null : rootTrack(), sec = roots ? secAngles((g) => { const q = roots(g, c.who, c.seed) ?? c.p; return q[0] * Math.cos(yaw) - q[2] * Math.sin(yaw); }, f, dir) : null;
   const side = view === 'side', back = view === 'back', sg = side ? 1 : -1, Z = ZT[view];
   // ---- textures (cached)
   const thigh = limbTex('leg', SK.T), shin = limbTex('shin', SK.S),   /* SHAPE: tapered lower segments */ foot = footTex(side ? 'side' : 'front', L.shoe ?? '#2a1d1a', L.outfit === 'dress');
@@ -602,17 +668,22 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
           {leg(p.lL, sg, hipx[0], Z.lL, side)}
           {leg(p.lR, 1, hipx[1], Z.lR, false)}
           <group position={[p.x, 0, 0]} rotation={[0, 0, torsoRot]}>
+            {sec && hasTails(c.who) && (view === 'side' ? [-0.6] : [-1, 1]).map((k) => { const [tx, ty] = tailPos(c.who, view); return <group key={k} position={[tx * k, -ty * p.tsy, Z.body - 0.002]} rotation={[0, 0, sec.tail]}><Part p={tailTex(c.who)} /></group>; })}
             <Part p={bodyTex(c.who, view)} z={Z.body} sy={p.tsy} />
+            {sec && hasTie(c.who, view) && (() => { const [tx, ty] = tiePos(view); return <group position={[tx, -ty * p.tsy, 0]}><Part p={tiePatchTex(c.who, view)} z={Z.body + 0.0008} sy={p.tsy} /><group rotation={[0, 0, sec.tie]}><Part p={tieTex(c.who)} z={Z.body + 0.0014} /></group></group>; })()}
             {arm(p.aL, sg, shx[0], Z.aL, side, p.stL, p.hL, false)}
             {arm(p.aR, 1, shx[1], Z.aR, false, p.stR, p.hR, !!c.basket)}
             <group position={[0, SK.NECK * p.tsy + p.sh * 0.6 + p.hy, Z.head]} rotation={[0, 0, p.hd]}>
               <group position={[0, SK.HC * hk, 0]}>
                 <Part p={headTex(c.who, view)} />
+                {sec && !hairHides(c.who) && (hairIsLock(c.who)
+                  ? (side ? [-0.9] : [-1, 1]).map((k) => <group key={k} position={[rx * 0.98 * k, -ry * 0.1, -0.0025]} rotation={[0, 0, sec.hair]}><Part p={hairTex(c.who)} /></group>)
+                  : <group position={[side ? -rx * 0.3 : rx * 0.12, ry * 0.88, -0.0025]} rotation={[0, 0, -sec.hair]}><Part p={hairTex(c.who)} /></group>)}
                 {/* FACES: 3/4 turn - features slide up to ~0.16 m*turn toward the look side and compress; eyes sit low and close under the brows */}
                 {!back && <group position={[(side ? 0.12 : 0.16) * turn * hk, p.lookY * hk, 0.002]} scale={[hk * (1 - 0.22 * Math.min(1, Math.abs(turn))), hk, 1]}>
                   <Part p={eyesTex(eyeK, p.look * 2.2)} x={p.look * 0.024} y={-0.004} z={0.001} />
                   <Part p={browsTex(ex.b)} x={p.look * 0.014} y={0.066 + p.brow} z={0.0015} />
-                  <Part p={mouthTex(ex.m, p.vis)} x={p.look * 0.016 + (side ? 0.012 : 0)} y={-0.112} z={0.001} />
+                  <Part p={mouthTex(ex.m, p.vis)} x={p.look * 0.016 + (side ? 0.012 : 0)} y={-0.112} z={0.001} sx={p.ms?.[0]} sy={p.ms?.[1]} />
                   <Part p={accTex(c.who)} z={0.002} />
                 </group>}
                 {hat && <Part p={hat} y={p.hat} x={side ? 0.01 : 0} z={0.006} />}

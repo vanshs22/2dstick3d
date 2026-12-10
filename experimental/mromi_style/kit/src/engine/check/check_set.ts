@@ -94,7 +94,7 @@ export function setChecks(): I[] {
   for (let fr = 0; fr < TOTAL; fr += 2) {
     const rt = fr / 30, f = oldF(rt), held = HELD(f), cam = camAt(rt), people = ST.stage(f).people;
     for (const [id, q] of Object.entries(held)) {
-      if (q[1] < 0.05 || !box[id]) continue;   // on the floor: set down
+      if (q[1] < 0.05 || !box[id] || q.length > 3) continue;   // on the floor: set down. A 4th value (yaw) = held by reach2: the hands are put on the object's grips, the CONTACT gate checks them
       const y7 = (d: number) => HELD(oldF(Math.max(0, rt + d / 30)))[id]?.[1] ?? 0;
       if (Math.abs(y7(-7) - q[1]) > 0.03 || Math.abs(y7(7) - q[1]) > 0.03) continue;   // the 0.2 s lift / set-down: it moves between floor and hands
       const o = Object.values(W.places).find((pl) => pl.objects.some((x) => x.id === id))!, org = o.origin, w: number[] = [q[0] + org[0], q[1], q[2] + org[1]];

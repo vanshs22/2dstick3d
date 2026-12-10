@@ -54,7 +54,7 @@ head.forEach((w, i) => {
 if (first) {
   const who = parts(first.sub).filter((p) => WHO.has(p)), objs = parts(first.sub).filter((p) => !WHO.has(p));
   const mine = acting.filter((a) => who.includes(a.who));
-  const moves = !!first.move || mine.some((a) => (a.pose ?? []).some(([r, p]) => (resolve(r) ?? 99) < 1.5 && !/^(idle|sit_chair|sit_ground)$/.test(p)));
+  const moves = !!first.move || mine.some((a) => (a.pose ?? []).some(([r, p]) => (resolve(r) ?? 99) < 1.5 && !/^(idle|sit_chair|sit_desk|sit_lean_back|sit_side|sit_ground)$/.test(p)));
   const held = mine.some((a) => (a.contacts ?? []).some((c) => (resolve(c.from) ?? 99) < 1.5 && (resolve(c.to) ?? -1) > 0));
   if (!moves) fail('hook', 'shots.json', `first shot "${first.name}" has no moving subject in its first 1.5 s (no acting pose other than idle/sit, no camera move)`);
   if (!objs.length && !first.fg && !held) fail('hook', 'shots.json', `first shot "${first.name}" shows no object (put a prop in sub, set fg, or hold one in the first 1.5 s)`);

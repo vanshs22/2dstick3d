@@ -32,6 +32,25 @@
       "minLength": 1,
       "description": "What is invented around it."
     },
+    "year": {
+      "description": "Optional. The year (or years: a story that cuts between 1786 and today lists both) the picture shows. REQUIRED when any acting.json character declares an `era`: plan_lint rule `era` fails when an era does not cover one of these years.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 2200
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "integer",
+            "minimum": 1000,
+            "maximum": 2200
+          }
+        }
+      ]
+    },
     "types": {
       "type": "object",
       "description": "Beat id -> beat type.",

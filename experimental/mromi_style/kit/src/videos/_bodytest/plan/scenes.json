@@ -1,0 +1,23 @@
+[
+ {
+  "id": "studio_day",
+  "place": "studio",
+  "time": "indoor",
+  "weather": "clear",
+  "why": "body fixture: a kettle lift and three seated poses",
+  "layers": {
+   "fg": "desk_1",
+   "action": "floor",
+   "landmark": "counter"
+  },
+  "key_dir": [
+   -4,
+   5,
+   3
+  ],
+  "warm": "#ffd9a8",
+  "cool": "#7f9fc8",
+  "life": [],
+  "hero_prop": "kettle"
+ }
+]

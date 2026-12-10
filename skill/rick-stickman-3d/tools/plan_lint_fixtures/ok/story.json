@@ -1,3 +1,3 @@
-{"length": 30, "true": "Harbour lights were lit by hand until 1950.", "invented": "One grandma and one kid.",
+{"length": 30, "true": "Harbour lights were lit by hand until 1950.", "invented": "One grandma and one kid.", "year": 1953,
  "types": {"1": "HOOK", "2": "SETUP", "3": "TURN", "4": "BUTTON"},
  "nouns": [{"word": "lamp", "object": "lamp1"}, {"word": "bench", "object": "bench"}, {"word": "lamp#2", "object": "lamp1"}]}

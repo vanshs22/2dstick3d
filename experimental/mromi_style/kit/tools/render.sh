@@ -1,4 +1,6 @@
 #!/bin/bash
+# MB=1 = MOTION BLUR (REALISM_PLAN 1.9, final tier only): every chunk is rendered 4 times with composition prop subframe=0..3 (time f+(k-1.5)/4 frame, 180 deg shutter),
+#   as lossless PNG-frame/crf 0 intermediates, then tools/motion_blur.py averages the 4 in linear light. 4x the render time. Ignored (with a note) on LOOK_TIER=preview or --draft.
 # usage: tools/render.sh <video> <out.mp4> [--draft]   Final = composition "Video" (1080x1920). --draft = Preview (540x960, blurry - never ship).
 # Refuses when a hard gate fails. Muxes src/videos/<video>/audio/voice.wav when present (picture is timed to the natural-tempo voice).
 cd "$(dirname "$0")/.."; V=$1; OUT=$2; COMP=Video; [ "$3" = "--draft" ] && COMP=Preview
@@ -8,7 +10,10 @@ python3 tools/review.py ok $V || { echo "REVIEW not passed - look at every shot 
 # Speed: P separate render processes (concurrency 1 each) working through a queue of frame chunks, then a lossless concat. On 4 CPU cores with no GPU
 # this was 2.8x faster than one process at concurrency 3 (30 frames: 156 s vs 438 s): the tabs of one process share one software-GL
 # GPU process and wait on each other. P=1 = the old single-process path.
-P=${P:-3}; B=build/$V; mkdir -p $B.parts
+P=${P:-3}; B=build/$V; mkdir -p $B.parts; rm -f $B.parts/*_s?.mp4
+SUBS=""; if [ "$MB" = 1 ]; then if [ "$LOOK_TIER" = preview ] || [ "$COMP" = Preview ]; then echo "MB=1 ignored: motion blur is final tier only (LOOK_TIER unset, no --draft)"; else SUBS="0 1 2 3"; fi; fi
+# props for one job: PROPS plus the sub-frame when motion blur is on
+props_for() { if [ -z "$1" ]; then echo "${PROPS:+--props=$PROPS}"; elif [ -z "$PROPS" ]; then echo "--props={\"subframe\":$1}"; else echo "--props=$(echo "$PROPS" | sed "s/}\$/,\"subframe\":$1}/")"; fi; }
 VIDEO=$V npx remotion bundle src/index.ts --out-dir $B >$B.parts/bundle.log 2>&1 || { tail -5 $B.parts/bundle.log; exit 1; }
 printf "import {TOTAL} from './engine/core/clock';\nconsole.log(TOTAL);\n" > src/_total.ts
 N=$(npx tsx --tsconfig src/videos/$V/tsconfig.json src/_total.ts) || { rm -f src/_total.ts; echo "could not read TOTAL"; exit 1; }; rm -f src/_total.ts
@@ -17,11 +22,16 @@ N=$(npx tsx --tsconfig src/videos/$V/tsconfig.json src/_total.ts) || { rm -f src
 C=${CHUNK:-$(( (N + 3*P - 1) / (3*P) ))}; : > $B.parts/list.txt; i=0; fail=0
 for a in $(seq 0 $C $((N-1))); do b=$((a+C-1)); [ $b -ge $N ] && b=$((N-1))
   while [ $(jobs -rp | wc -l) -ge $P ]; do wait -n || fail=1; done
-  : > $B.parts/c$i.mp4; npx remotion render $B $COMP $B.parts/c$i.mp4 --frames=$a-$b --browser-executable=$CH --chrome-mode=headless-shell --gl=$GLF $SC ${PROPS:+--props=$PROPS} --concurrency=1 --timeout=300000 --crf=16 >$B.parts/c$i.log 2>&1 &
+  for sf in ${SUBS:-""}; do   # one job per chunk, or per chunk and sub-frame with MB=1
+    n=c$i${sf:+_s$sf}; q=; [ -n "$sf" ] && q="--image-format=png --crf=0" || q="--crf=16"
+    while [ $(jobs -rp | wc -l) -ge $P ]; do wait -n || fail=1; done
+    : > $B.parts/$n.mp4; npx remotion render $B $COMP $B.parts/$n.mp4 --frames=$a-$b --browser-executable=$CH --chrome-mode=headless-shell --gl=$GLF $SC $(props_for $sf) --concurrency=1 --timeout=300000 $q >$B.parts/$n.log 2>&1 &
+  done
   echo "file '$PWD/$B.parts/c$i.mp4'" >> $B.parts/list.txt; i=$((i+1)); done
 while [ $(jobs -rp | wc -l) -gt 0 ]; do wait -n || fail=1; done
-for k in $(seq 0 $((i-1))); do [ -s $B.parts/c$k.mp4 ] || fail=1; done   # a chunk reaped before wait -n saw it still counts
+for k in $(seq 0 $((i-1))); do for sf in ${SUBS:-""}; do [ -s $B.parts/c$k${sf:+_s$sf}.mp4 ] || fail=1; done; done   # a chunk reaped before wait -n saw it still counts
 [ $fail = 0 ] || { echo "render chunk failed: see $B.parts/c*.log"; exit 1; }
+if [ -n "$SUBS" ]; then for k in $(seq 0 $((i-1))); do python3 tools/motion_blur.py --video $B.parts/c$k.mp4 $B.parts/c${k}_s0.mp4 $B.parts/c${k}_s1.mp4 $B.parts/c${k}_s2.mp4 $B.parts/c${k}_s3.mp4 || exit 1; done; fi
 ffmpeg -y -loglevel error -f concat -safe 0 -i $B.parts/list.txt -c copy $OUT.silent.mp4 || exit 1
 # 4-frame dissolves (takes.ts DISSOLVES, from shots with transition dissolve4): a pass on the picture before the voice is muxed
 printf "import * as T from '@story/takes';\nconsole.log(((T as any).DISSOLVES ?? []).join(' '));\n" > src/_dissolves.ts

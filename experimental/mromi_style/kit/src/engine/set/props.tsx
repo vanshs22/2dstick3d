@@ -6,6 +6,7 @@ import React, {useMemo} from 'react';
 import * as THREE from 'three';
 import {useCurrentFrame} from 'remotion';
 import {cv, RS, Bx, type V3} from './kit';
+import {NEWRIG, LOOK_RIG, X} from '../look/look';
 
 const M = (c: string, r = 0.6, e?: string, ei = 0) => <meshStandardMaterial color={c} roughness={r} emissive={e ?? '#000000'} emissiveIntensity={ei} />;
 
@@ -86,11 +87,15 @@ export const Dust: React.FC<{p: V3; s: [number, number, number]; n?: number; c?:
 
 /** a practical light you can see: a small bulb or flame that blooms (colour above 1) and a real warm point light that pools on
  *  what is near it. p = the flame or bulb position. i = light intensity, d = reach (kit units) */
-export const Practical: React.FC<{p: V3; c?: string; i?: number; d?: number; r?: number}> = ({p, c = '#ffb36b', i = 3, d = 2.4, r = 0.018}) => (
-  <group position={p}>
+/** every Practical casts a 1024 shadow map in the final tier (REALISM_PLAN 1.3; none in preview, X('nopshadow') / X('oldrig') switch it off); sh=false for a light that sits
+ *  behind a wall on purpose (a window glow outside the pane) */
+export const Practical: React.FC<{p: V3; c?: string; i?: number; d?: number; r?: number; sh?: boolean}> = ({p, c = '#ffb36b', i = 3, d = 2.4, r = 0.018, sh = true}) => {
+  const MS = LOOK_RIG.practicalMap, on = NEWRIG && sh && !X('nopshadow');
+  return (<group position={p}>
     <mesh><sphereGeometry args={[r, 12, 8]} /><meshBasicMaterial color={new THREE.Color(c).multiplyScalar(3)} toneMapped={false} /></mesh>
-    <pointLight intensity={i} distance={d} decay={1.6} color={c} castShadow={false} />
+    <pointLight intensity={i} distance={d} decay={1.6} color={c} castShadow={on} shadow-mapSize={[MS, MS]} shadow-bias={-0.0006} shadow-normalBias={0.02} shadow-camera-near={0.08} />
   </group>);
+};
 
 /** a painted sign board (shop name) hung on a wall: p = centre, s = [w, h] (kit units). glow lights it from within at night */
 export const Sign: React.FC<{p: V3; s: [number, number]; text: string; ry?: number; bg?: string; fg?: string; glow?: number}> = ({p, s, text, ry = 0, bg = '#1f3b2c', fg = '#f2d58a', glow = 0}) => {

@@ -134,16 +134,16 @@ Legend: DONE = built and tested here. PARTIAL = built, with a gap named. TODO = 
 |---|---|---|
 | 1 LOOK_TIER, `GL`, `RES` env | DONE | `tools/env.sh`. Preview = 2048 shadow map and low-quality AO. GPU flag benchmark (`render_bench.sh`) not run: no GPU |
 | 2 HDRI / texture / model missing throws | DONE | `cancelRender` in all three loaders |
-| 3 soft shadows, 1024 maps for practicals | PARTIAL | sun map 4096 final; practical lights still cast no shadow |
-| 4 IBL via PMREM, delete gradient fallback | PARTIAL | HDRI throws; the canvas-gradient fallback environment is still in `Video.tsx` |
+| 3 soft shadows, 1024 maps for practicals | DONE | sun map 4096 final; every `Practical` casts a 1024 map in final, none in preview (`set/props.tsx`) |
+| 4 IBL via PMREM, delete gradient fallback | DONE | fallback environment deleted; missing HDRI throws |
 | 5 n8ao | DONE | `N8AO` from `@react-three/postprocessing` (no new dependency), black, radius 0.3. `halfRes` crashes with three 0.187, so it is off. Old AOPass kept behind `X('oldao')` |
 | 6 DOF from the lens | PARTIAL | physical lens drives the existing custom `LensBlur`, not pmndrs `DepthOfFieldEffect` |
-| 7 bloom on HDR values | TODO | |
-| 8 tone and grade | PARTIAL | AgX default, brown AO tint removed. Per-scene `.cube` LUT, chromatic aberration: TODO |
-| 9 motion blur, 4 sub-frames | TODO | |
+| 7 bloom on HDR values | DONE | half-float composer (`@react-three/postprocessing` default), bloom before tone mapping, threshold 1.0, mipmap blur 8 levels (`LOOK_REAL.bloom`, scene-kind stories only). Window / glass glints glow, sky and white clothes do not |
+| 8 tone and grade | DONE | AgX, then a 33^3 `.cube` per LUT family (`assets/lut`, `tools/make_lut.py`, `look/lut.ts`, blended across cuts), vignette 0.25, frame-seeded grain 0.03, CA only >= 85 mm, true black. Known: LUTs are fitted from few of our frames (see make_lut.py); golden lifts exposure |
+| 9 motion blur, 4 sub-frames | DONE | composition prop `subframe` 0..3; `MB=1 tools/render.sh` (final tier) renders 4 passes, `tools/motion_blur.py` averages in linear light. Proven on stills only; props that read `useCurrentFrame` directly (set/props.tsx) do not shift |
 | 10 delete FX fakes | PARTIAL | halo, lamp glow, light shafts off in the real look; contact blob kept |
-| 11 light rig per scene kind, no ambient/hemi in final | TODO | |
-| 12 baked LightProbe for interiors | TODO | |
+| 11 light rig per scene kind, no ambient/hemi in final | DONE | key from the HDRI sun direction (exteriors) or window `RectAreaLight` (interiors), fill from the environment only, rim opposite. Preview tier and `exp=oldrig` keep the old rig. All 12 kinds within +-15 % of the old mean luma. `references/LIGHT_RIG.md` |
+| 12 baked LightProbe for interiors | DONE | `look/probe.ts`: 64 px cube baked once per (place, kind) from a fixed pose, intensity 0.6. Effect is a subtle lift in shadowed areas (+3 to +5 levels). Determinism argued from the fixed pose, not logged |
 
 ### Section 2 Assets
 | Item | State | Note |
@@ -178,8 +178,16 @@ Legend: DONE = built and tested here. PARTIAL = built, with a gap named. TODO = 
 | 5 MOTIVATED, per-scene coverage plan | DONE | |
 | 6 anti-gaming VARIETY, `gate.sh` GAMING check, DIRECTING.md | DONE | |
 
-### Section 5 Characters: TODO (all of it)
-Body and head variety, era wardrobe, visemes, `reach2` both-hand IK, secondary motion, sit poses. Only the OTS back-view default was done.
+### Section 5 Characters: DONE (with gaps named)
+| Item | State | Note |
+|---|---|---|
+| 1 body and head variety | DONE | seeded height, torso, head, nose, ears, skin, 12 hair styles, 6 new hats (`chars/castparts.ts`). Stories use `chars/`; `chars_full/` got the same hooks but was not rendered |
+| 2 era wardrobe | DONE | `chars/wardrobe/{1890s,1950s,1970s,1990s,today}.json` (22 outfits); `acting.json` `who` takes `era`, `outfit`, `body`; lint `era` against `story.year`. `references/CHARACTERS.md`, `tools/cast_test.sh` |
+| 3 visemes | DONE | CMUdict phonemes to 8 mouth shapes, 2-frame minimum hold, generated at voice time (`tools/visemes.py`). Waveform correlation r = 0.56 on a real voice (0.25 without audio refinement). Existing stories need `visemes.py` + `plan_build` re-run to get the track. Rhubarb not used |
+| 4 anticipation, overshoot, settle | DONE | closed-form spring (overshoot 0.12), 4-frame wind-up on 7 gestures, group reactions staggered 2 to 4 frames. `references/ANIMATION.md` |
+| 5 two-hand IK `reach2` | DONE | grips from the catalog `probe`, hands within 0.03 cm of the grip in the test, elbows >= 35 deg, CONTACT gate checks both hands. Gaps: no crouch for floor objects; the 2D arm can flip elbow side for a few frames on an oblique moving shot |
+| 6 secondary motion | DONE | analytic follow-through springs for hair, tie, coat tails, driven from root velocity at f-1, f, f+1. Root translation only (not torso or head); plain strokes, not painted ribbon ink |
+| 7 sit poses | DONE | `sit_desk`, `sit_lean_back`, `sit_side` with probe seat heights (hips within 1 cm in the test). `sit_side` is a profile pose, not a torso turned to the camera. `references/BODY_IK.md` |
 
 ### Section 6 Story and hook: DONE
 `tools/story_lint.mjs` (run by `plan_lint`): hook, TURN, JOKE, slideshow, want/obstacle/change.
@@ -198,10 +206,10 @@ Body and head variety, era wardrobe, visemes, `reach2` both-hand IK, secondary m
 |---|---|
 | M0 loaders, `GL`, `LOOK_TIER` | DONE except the GPU benchmark |
 | M1 pilot shot of 18_coffee | PARTIAL: renderer verified on 18_coffee (neutral light, AO, real lamp glow). The story itself was not re-dressed or re-planned; no reference-frame comparison |
-| M2 renderer stack for all scene kinds | PARTIAL (see section 1) |
+| M2 renderer stack for all scene kinds | PARTIAL: bloom, grade/LUT, motion blur, light rig, probe, practical shadows done. Still open: swangle vs GPU luma check (needs a GPU), motion blur only proven on stills, the golden LUT lifts luma by about 0.08 (expose in the rig), overcast/dusk/night LUTs fitted on pooled frames |
 | M3 catalog, terrain, scatter, DRESS, kits | PARTIAL (see section 3) |
 | M4 camera system and gates | DONE |
-| M5 characters | TODO |
+| M5 characters | DONE (see section 5) |
 | M6 story lint, `ship.sh`, viewers | DONE except the `ship.sh` pass path |
 | M7 scale to stories 15 to 17 | TODO. 15_chip to 18_coffee fail the new gates (112, 224, 82 and 29 hard fails) |
 
@@ -216,6 +224,8 @@ Body and head variety, era wardrobe, visemes, `reach2` both-hand IK, secondary m
 | `PASSING EXAMPLE` in `SKILL.md` | none yet |
 
 ### Known limits
+- Round 2 additions are verified by unit fixtures and a few stills only; nothing has been through a full story render yet. `MB=1 render.sh` was never run end to end.
+- `tools/looktest.sh` and `tools/lighttest.sh` have no `--help` and fail when run without their arguments.
 - No GPU: the 1080 finals, GPU flag parity and the swangle vs GPU luma check (M2) wait for a GPU box.
 - Missing assets (item 2.5 list) are the main reason frames look empty; Sculta props (2.6) are the plan for them.
 - One black frame in round 1 (21_microwave s16) could not be reproduced. A guard now stops a render on a black frame or lost WebGL context, with the shot name.

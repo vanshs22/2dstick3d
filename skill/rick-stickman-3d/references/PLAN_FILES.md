@@ -100,11 +100,12 @@ An array with one entry per character per beat. Every field is required. A cue l
 
 - `beat`: a beat id from story.json `types`.
 - `who`: goldman, woman, grandma, youngman, youngwoman, shopper, shopper2, kid, magee, preacher, rancher or cop.
+- `era`, `outfit`, `body` (optional): who the person is: wardrobe era, outfit name, and `{height, torso, head, nose, ears, hair, skin}`. `CHARACTERS.md` has the ranges and the outfits. The same values on every row of a character.
 - `emotion`: string.
 - `energy`: number from 0 to 1.
 - `faces`: `[[wordRef, expr]]`. `expr` is one of neutral, happy, fake, sad, smirk, worried, surprised, closed, wink, angry, smug, tired, proud, rage, grin or shock.
 - `gaze`: `[[wordRef, target]]`. The target is a character, an object id or `cam`.
-- `pose`: `[[wordRef, act]]`. These acts exist: idle, walk, talk, push, point, cross, flex, shrug, slump, bounce, cheer, tired, tiredWalk, wink, lookSide, think, present, proud, eureka, pull and wave. These acts are being added to the engine: run, kneel, crouch, carry, lean, sit_chair, sit_ground and step_up. The schema and the lint accept them.
+- `pose`: `[[wordRef, act]]`. These acts exist: idle, walk, talk, push, point, cross, flex, shrug, slump, bounce, cheer, tired, tiredWalk, wink, lookSide, think, present, proud, eureka, pull and wave. These acts are being added to the engine: run, kneel, crouch, carry, lean, sit_chair, sit_desk, sit_lean_back, sit_side, sit_ground and step_up. The schema and the lint accept them.
 - `blocking`: `[[wordRef, target]]`. The target is an object id, a character id or `[x, z]`. Where the character stands, from that word on.
   A key belongs to the place on screen at its word. A character is drawn only while the place on screen is the place of their latest key, so someone waiting in the shop is not drawn in the street outside: give them their first shop key at the first shop shot. A seat key puts the hips on the seat's front edge, turned with the chair (`ry`): turn a chair toward the camera when the SEAT gate says the seat hides the legs.
   A carry (`both` contact) puts the object on the carrier's hands as drawn; the CARRY gate checks it from the shot camera.
@@ -217,6 +218,7 @@ Rules:
 - `cut_order`: a shot cuts at or before the previous shot's cut. A bare word is its FIRST use ("bag" in "tea bag" is not a later "bag"): use `bag#2`. `audio/words.txt` (written by `new_video.sh`) lists the ref of every word.
 - `start_cut`: a shot's `start` is earlier than its cut (`cut_word`, else `start`; the first shot cuts at 0). `engine/camera/direct.ts` throws "start .. is before its cut". For `shock` (4-8 frames) and `transition` (6-10 frames) the engine first moves `start` into that range; the lint does the same and fails `land` when the cut-to-land gap is shorter than the minimum.
 - `place_ref`: a `gaze`, `blocking` or contact target that is not an object of the place on screen. A blocking object key is looked up in the place on screen at its own time; a gaze or hand contact is looked up at every frame where the person is drawn (the place of their latest blocking key is on screen), as `engine/plan/plan.ts` does. A person is another cast member, `cam`, or an object id.
+- `era`: a character declares an `era` and the story has no `year` in story.json, or the era's years (wardrobe file `from`..`to`) cover none of the story's years; also an outfit not in the era, an outfit with no era, or rows of one character that disagree. `year` is a number or a list of numbers.
 - `script`: a word of the voice track contains a digit (`1945`). A numeral is not what the voice says ("nineteen forty five"), so it cannot be aligned and its time is wrong. Spell the number out in `script.txt` and run `new_video.sh` again (it refuses digits too).
 
 The lint runs `story_lint.mjs` (rules `hook`, `turn`, `joke`, `slideshow`, `change`; see `VIEWER_PANEL.md` and `SKILL.md`). `kit_story_lint.mjs` is the old `[beat]`-block format and is not used for plan-file videos. A `kind: "lookbook"` story skips the story lint.
@@ -243,10 +245,10 @@ How the plan becomes staging (`planPeople`, self-test, from the kit folder: `npx
   1.06, carry 0.33. Crossing 2 kit units takes 4 s or more on foot; for longer distances cut, or run.
   Moving mostly along x films in side view, mostly along z in front view.
 - The pose track gives the act (its frame count starts at its own key, so gestures pop in once); faces change only the expression.
-- `sit_chair` with a blocking key on a seat object sits on that seat (seat height from world.json, the rig's entry curve).
+- `sit_chair`, `sit_desk`, `sit_lean_back` and `sit_side` with a blocking key on a seat object sit on that seat (seat height from world.json `seat`, else the catalog probe `seat_y`; the rig's entry curve). Face the seat toward the desk with `ry`.
 - Gaze: another person (follows them), `cam`, or an object of the place.
-- Hand contacts reach for the object's top over 0.2 s at `from` and let go over 0.2 s at `to`. `both` reaches with the right hand
-  only (a shortcut: two-handed holds are not built yet).
+- Hand contacts reach for the object's top over 0.2 s at `from` and let go over 0.2 s at `to`. `both` on a model whose catalog entry has `probe.grip` is a two-hand
+  lift (`reach2`: each hand on one grip, the object follows the hands, the CONTACT gate checks both); on any other object it is a plain carry. See `BODY_IK.md`.
 - Light: each scene's `time` picks the time of day and the scene light kind (day: sunny_day, golden: golden_hour, indoor:
   warm_interior, workshop: office_day, night: night_city), switching at the cut into a scene of another time.
 - The set shows only the place of the scene on screen; camera PROPS for `prop:<id>` subjects come from each model's height.

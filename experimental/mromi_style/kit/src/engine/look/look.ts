@@ -90,6 +90,18 @@ export const LOOK_LIGHT = {
   workshop: V4 ? DAY_V4 : V5 ? DAY_PREM : DAY_C2,   // interior scaling + practical lamp: LOOK_PREM.interior (Cart.tsx Lights)
 };
 
+/** LIGHT RIG v6 (REALISM_PLAN 1.3 / 1.4 / 1.11 / 1.12), final tier only: key from the HDRI sun or a window RectAreaLight, fill from the environment only
+ *  (no ambient / hemisphere light), rim behind, world Practicals as shadow-casting point lights, a baked LightProbe in interiors. X('oldrig') brings the
+ *  previous rig back for A/B (also X('noprobe'), X('nopshadow') for one part). Preview keeps the old rig and casts no practical shadows. */
+export const NEWRIG = TIER === 'final' && !X('oldrig');
+export const LOOK_RIG = {
+  practicalMap: 1024,                 // shadow map size of every world Practical (point light), 0 in preview
+  sunMinElev: 10,                     // deg: the HDRI sun is lifted to at least this elevation
+  probe: {size: 64, y: 1.5, intensity: XV('probe', 0.6)},   // CubeCamera target size, bake height (kit units), diffuse GI multiplier
+  rimElev: 0.5, rimDist: 20,          // rim = opposite azimuth of the key, this much up per unit of horizontal distance
+  winDist: 0.06,                      // window rect light is pushed this far into the room
+};
+
 /** atmospheric perspective: pale blue haze (day) / peach-lavender haze (golden). fog is linear near..far (m).
  *  Colour v2: haze starts closer and is bluer so the far end of the street, towers and skyline recede (scale instead of a miniature) */
 export const LOOK_FOG = V5 ? {
@@ -193,6 +205,16 @@ export const LOOK_BLACK: [number, number, number] = [10 / 255, 9 / 255, 20 / 255
 /** premium: bloom only on real highlights (threshold .82 -> .92, intensity .55 -> .33). The old bloom was the largest single source of the milky veil. */
 export const LOOK_BLOOM = V4 ? {intensity: 0.55, threshold: 0.82, smoothing: 0.25, radius: 0.75} : {intensity: 0.33, threshold: 0.92, smoothing: 0.25, radius: 0.75};
 export const LOOK_NOISE = 0.035;            // overlay grain opacity
+/** REAL post (REALISM_PLAN 1.7 + 1.8), used when the story has scene kinds (SCENES): bloom on HDR values only (threshold 1.0, mipmap blur, before
+ *  tone mapping), tone map, then the per-kind LUT (look/lut.ts) carries tone + colour; the grade effect only adds the vignette (identity curve,
+ *  no tints, true black: the old LOOK_BLACK blue-violet lift and the sepia tints are gone); grain peak 0.03 (display units, frame-seeded);
+ *  chromatic aberration only on lenses >= minFocal mm, ramping to `max` (fraction of the image width) at maxFocal. */
+export const LOOK_REAL = {
+  bloom: {intensity: 0.9, threshold: 1.0, smoothing: 0.4, radius: 0.8, levels: 8},
+  grade: {ky: [0, 0.1, 0.25, 0.5, 0.75, 0.9, 1], sat: [1, 1, 1], tintS: [0, 0], tintM: [0, 0], tintH: [0, 0], vig: [0.25, 0.42]} as GradeParams,
+  grain: 0.03,
+  ca: {minFocal: 85, maxFocal: 135, max: 0.0008},
+};
 /** background blur relative to the camera solver's cInf. Colour v2: 0.6 -> 0.47 (the judge measured the background blur ~22 % above RC) */
 export const LOOK_DOF = {cInfScale: V5 ? 0.6 : XV('dof', 0.47)};
 export const LOOK_BG: Record<Tod, string> = <any>{day: '#c3d6ec', golden: '#f2c6a8', workshop: '#c3d6ec'};

@@ -6,16 +6,29 @@
 //            {id: {p, top, r}} measured with tools/model_probe.py (raycast seat top) - never a guessed height.
 //   CONTACT  on a grab frame the hand is more than 4 cm from the prop's grab point (on the character's card plane, as the camera sees it).
 //            Story: CONTACTS in solids.ts [{f, who, hand, p}]. Held props must be PLACED from charPts().hand (no drift by construction).
+//            hand 'both' = two hands on two grips {p, p2}: BOTH hands are checked (each grip goes to the hand assignGrips gives it).
+//            Every frame where a person's reach2 is fully on (k = 1) is checked the same way, no CONTACTS entry needed.
 import * as THREE from 'three';
 import {TOTAL} from '../core/clock';
 import {stage, velocities} from '../core/staging';
 import {camAt, oldF, charPts, viewOf, applyCam, ASPECT} from '../camera/camera';
-import {computePose, SEAT_CUSHION} from '../chars/rig';
+import {computePose, SEAT_CUSHION, assignGrips} from '../chars/rig';
 import {SK, LOOKS} from '../chars/charparts';
 import {pathAt} from '../set/world';
 import * as STORY from '@story/solids';
 type Seat = {p: [number, number, number]; top: number; r: number; path?: [number, number, number][]};
-type Contact = {f: number; who: string; hand: 'L' | 'R'; p: [number, number, number]};
+type V3 = [number, number, number];
+type Contact = {f: number; who: string; hand: 'L' | 'R' | 'both'; p: V3; p2?: V3};
+/** a world point as it lies on the character's card plane seen from the camera (the projection the REACH IK uses) */
+export function onCard(P: V3, cam: THREE.Vector3, t: V3): THREE.Vector3 {
+  const yaw = Math.atan2(cam.x - P[0], cam.z - P[2]), n = new THREE.Vector3(Math.sin(yaw), 0, Math.cos(yaw)), tv = new THREE.Vector3(...t);
+  const den = tv.clone().sub(cam).dot(n), k = new THREE.Vector3(P[0], 0, P[2]).sub(cam).dot(n) / den; return cam.clone().add(tv.sub(cam).multiplyScalar(k));
+}
+/** distance of each hand that has a grab point from its point (m, on the card plane). 'both': the two grips go to the hands assignGrips gives them */
+export function handMisses(q: {handL: THREE.Vector3; handR: THREE.Vector3}, P: V3, cam: THREE.Vector3, ct: {hand: 'L' | 'R' | 'both'; p: V3; p2?: V3}): {hand: 'L' | 'R'; d: number}[] {
+  const g = ct.hand === 'both' ? assignGrips(ct.p, ct.p2 ?? ct.p, P, cam) : null;
+  return (ct.hand === 'both' ? ['L', 'R'] as const : [ct.hand]).map((h) => ({hand: h, d: (h === 'L' ? q.handL : q.handR).distanceTo(onCard(P, cam, g ? g[h] : ct.p))}));
+}
 const SEATS: Record<string, Seat> = (STORY as any).SEATS ?? {};
 const CONTACTS: Contact[] = (STORY as any).CONTACTS ?? [];
 export type BodyIssue = {kind: 'SEAT' | 'CONTACT'; key: string; f: number; msg: string};
@@ -24,6 +37,10 @@ export function body(): BodyIssue[] {
   for (let fr = 0; fr < TOTAL; fr++) {
     const rt = fr / 30, f = oldF(rt), st = stage(f), vel = velocities(f, st), c = camAt(rt);
     st.people.forEach((p, i) => {
+      if (p.reach2 && (p.reach2.k ?? 1) >= 0.999 && fr % 2 === 0) {   // both hands fully on the grips: each must be there
+        const q = charPts(p, f, c.p, vel[i]);
+        for (const m of handMisses(q, p.p, c.p, {hand: 'both', p: p.reach2.pA, p2: p.reach2.pB})) if (m.d > 0.04) out.push({kind: 'CONTACT', key: c.key, f: fr, msg: `${p.who} ${m.hand === 'L' ? 'left' : 'right'} hand ${m.d.toFixed(3)} m from its grip (reach2)`});
+      }
       if (!p.sit || p.sit === true) return;
       const k = p.sit.k ?? 1, S = LOOKS[p.who].scale ?? 1, {view, dir} = viewOf(p, c.p, vel[i]), pose = computePose(p, f, view, dir, c.p);
       const feet = pose.y * S * pose.sq;   // ground solve: the lowest foot sits at p.y (rig units) above the floor
@@ -48,12 +65,9 @@ export function body(): BodyIssue[] {
   for (const ct of CONTACTS) {
     const rt = ct.f / 30, f = oldF(rt), st = stage(f), vel = velocities(f, st), c = camAt(rt), i = st.people.findIndex((q) => q.who === ct.who);
     if (i < 0) { out.push({kind: 'CONTACT', key: c.key, f: ct.f, msg: `${ct.who} not on stage`}); continue; }
-    const q = charPts(st.people[i], f, c.p, vel[i]), h = ct.hand === 'L' ? q.handL : q.handR, P = st.people[i].p;
+    const q = charPts(st.people[i], f, c.p, vel[i]);
     // the prop point as seen on the character's plane (same projection the REACH IK uses)
-    const yaw = Math.atan2(c.p.x - P[0], c.p.z - P[2]), n = new THREE.Vector3(Math.sin(yaw), 0, Math.cos(yaw)), t = new THREE.Vector3(...ct.p);
-    const den = t.clone().sub(c.p).dot(n), k = new THREE.Vector3(P[0], 0, P[2]).sub(c.p).dot(n) / den, tp = c.p.clone().add(t.clone().sub(c.p).multiplyScalar(k));
-    const d = h.distanceTo(tp);
-    if (d > 0.04) out.push({kind: 'CONTACT', key: c.key, f: ct.f, msg: `${ct.who} ${ct.hand} hand ${d.toFixed(3)} m from the grab point`});
+    for (const m of handMisses(q, st.people[i].p, c.p, ct)) if (m.d > 0.04) out.push({kind: 'CONTACT', key: c.key, f: ct.f, msg: `${ct.who} ${m.hand === 'L' ? 'left' : 'right'} hand ${m.d.toFixed(3)} m from the grab point`});
   }
   return out;
 }

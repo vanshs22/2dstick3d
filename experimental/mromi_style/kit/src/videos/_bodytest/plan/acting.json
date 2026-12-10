@@ -1,0 +1,7 @@
+[
+ {"beat": "1", "who": "goldman", "emotion": "effort", "energy": 0.3, "faces": [[0, "neutral"]], "gaze": [], "pose": [[0, "idle"]], "contacts": [{"hand": "both", "object": "kettle", "from": 1, "to": 6}], "blocking": [[0, "kettle"]]},
+ {"beat": "1", "who": "youngman", "emotion": "focused", "energy": 0.3, "faces": [[0, "neutral"]], "gaze": [], "pose": [[0, "idle"], [0.5, "sit_desk"]], "contacts": [{"hand": "seat", "object": "chair_0", "from": 0.5, "to": 12}], "blocking": [[0, "chair_0"]]},
+ {"beat": "1", "who": "youngwoman", "emotion": "relaxed", "energy": 0.3, "faces": [[0, "neutral"]], "gaze": [], "pose": [[0, "idle"], [0.5, "sit_lean_back"]], "contacts": [{"hand": "seat", "object": "chair_1", "from": 0.5, "to": 12}], "blocking": [[0, "chair_1"]]},
+ {"beat": "1", "who": "rancher", "emotion": "casual", "energy": 0.3, "faces": [[0, "neutral"]], "gaze": [], "pose": [[0, "idle"], [0.5, "sit_side"]], "contacts": [{"hand": "seat", "object": "chair_2", "from": 0.5, "to": 12}], "blocking": [[0, "chair_2"]]},
+{"beat": "1", "who": "woman", "emotion": "effort", "energy": 0.3, "faces": [[0, "neutral"]], "gaze": [], "pose": [[0, "idle"], [1, "carry"]], "contacts": [{"hand": "both", "object": "crate_floor", "from": 1, "to": 6}], "blocking": [[0, "crate_floor"]]}
+]
