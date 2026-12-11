@@ -81,7 +81,7 @@ export function direct(shots: Shot[], words: [string, number, number][], cuts: R
     if (ty && !td) throw new Error(`direct: shot ${sh.name}: unknown type "${ty}"`);
     if (ty === 'ots' && !sh.fg) throw new Error(`direct: shot ${sh.name}: type ots needs fg (the id of the near person whose shoulder frames the shot)`);
     if (ty === 'insert' && !/(^|\+)prop:/.test(sh.sub)) throw new Error(`direct: shot ${sh.name}: type insert needs a prop: subject`);
-    const focal = sh.focal ?? td?.focal ?? LENS_MM[sh.lens ?? def.lens], fstop = sh.fstop ?? 2.8;
+    const focal = sh.focal ?? td?.focal ?? LENS_MM[sh.lens ?? def.lens], fstop = sh.fstop ?? 8;   // references: deep focus in 139 of 164 shots (P181)
     if (!FOCALS.includes(focal)) throw new Error(`direct: shot ${sh.name}: focal ${focal} mm not one of ${FOCALS.join(', ')}`);
     if (!(fstop >= 1 && fstop <= 22)) throw new Error(`direct: shot ${sh.name}: fstop ${fstop} outside 1-22`);
     if (sh.rig !== undefined && sh.rig !== 'handheld') throw new Error(`direct: shot ${sh.name}: unknown rig "${sh.rig}"`);

@@ -2,10 +2,12 @@
 # MB=1 = MOTION BLUR (REALISM_PLAN 1.9, final tier only): every chunk is rendered 4 times with composition prop subframe=0..3 (time f+(k-1.5)/4 frame, 180 deg shutter),
 #   as lossless PNG-frame/crf 0 intermediates, then tools/motion_blur.py averages the 4 in linear light. 4x the render time. Ignored (with a note) on LOOK_TIER=preview or --draft.
 # usage: tools/render.sh <video> <out.mp4> [--draft]   Final = composition "Video" (1080x1920). --draft = Preview (540x960, blurry - never ship).
-# Refuses when a hard gate fails. Muxes src/videos/<video>/audio/voice.wav when present (picture is timed to the natural-tempo voice).
+# Refuses when a hard gate fails (TEST_DRAFT=1: renders anyway, for the GPU analysis rounds only). Muxes src/videos/<video>/audio/voice.wav when present (picture is timed to the natural-tempo voice).
 cd "$(dirname "$0")/.."; V=$1; OUT=$2; COMP=Video; [ "$3" = "--draft" ] && COMP=Preview
+if [ "$TEST_DRAFT" = 1 ]; then echo "TEST_DRAFT=1: gates and review NOT required (analysis draft only, never ship)"; tools/gate.sh $V; else
 tools/gate.sh $V || { echo "GATES FAIL - not rendering"; exit 1; }
 python3 tools/review.py ok $V || { echo "REVIEW not passed - look at every shot first (tools/review.sh $V), then render"; exit 1; }   # the eyes step: gates check numbers, not pictures
+fi
 . tools/env.sh || exit 1
 # Speed: P separate render processes (concurrency 1 each) working through a queue of frame chunks, then a lossless concat. On 4 CPU cores with no GPU
 # this was 2.8x faster than one process at concurrency 3 (30 frames: 156 s vs 438 s): the tabs of one process share one software-GL
