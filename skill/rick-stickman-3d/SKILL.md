@@ -1,6 +1,6 @@
 ---
 name: rick-stickman-3d
-description: Make a 30 s vertical story short in the Rick's Clips style with the Remotion + three.js kit (`experimental/mromi_style/kit`) - real CC0 models lit by one HDRI, 2D stickman cards on top, a camera that lands on every spoken noun, about 86 words of narration, word captions. Use for "Rick's Clips style", "stickman 3D short", "2D stickman in a 3D world", or a story/explainer short in that look. The older `stickworld/` engine is not for kit videos: references/LEGACY_STICKWORLD.md.
+description: Make a 30 s vertical story short in the Rick's Clips style with the Remotion + three.js kit (`experimental/mromi_style/kit`) - real CC0 models lit by one HDRI, 2D stickman cards on top, a camera that lands on every spoken noun, about 100 words of narration (3.5 words/s, like the references), word captions. Use for "Rick's Clips style", "stickman 3D short", "2D stickman in a 3D world", or a story/explainer short in that look. The older `stickworld/` engine is not for kit videos: references/LEGACY_STICKWORLD.md.
 ---
 
 # KIT-VIDEO QUICKSTART (the only pipeline for kit videos; follow it start to finish)
@@ -19,8 +19,8 @@ export SK=skill/rick-stickman-3d K=experimental/mromi_style/kit V=23_name   # V 
 ```
 If every still crashes with `Cannot read properties of undefined (reading 'length')` in N8AOPostPass, `LOOK_TIER=preview` is the cause (all four test authors hit it): `unset LOOK_TIER`.
 
-1. **Write `script.txt`** (any path). One sentence per line; a line starting with `|` gets a 0.7 s beat pause before it (normal gap 0.32 s). **28 to 30 s of voice is about 86 words**
-   (the voice speaks about 3.0 words/s; the 8 stories 15_chip..22_noon_cannon have 74 to 90 words and end at 26.4 to 29.7 s). Not 210-250 words, not 55-66 s: that is the old engine.
+1. **Write `script.txt`** (any path). One sentence per line; a line starting with `|` gets a 0.45 s beat pause before it (normal gap 0.2 s). **28 to 30 s of voice is about 100 words**
+   (the voice speaks about 3.5 words/s at piper length-scale 0.86, like the references' 3.5-3.9; pauses 0.2 s, a `|` beat 0.45 s, none 0.5 s or longer). Not 210-250 words, not 55-66 s: that is the old engine.
    **Spell numbers as words** ("nineteen forty five"): `new_video.sh` refuses digits and lint `script` fails them, because a numeral cannot be timed. A true story with a TURN
    (the line that reverses the first expectation) and one joke. First sentence 12 words or fewer, no year and no capitalised name in its first 3 words (lint `hook`, `story_lint.mjs`).
 2. **Voice and word times** (about 15 s): `bash $SK/tools/new_video.sh $K $V script.txt`. It copies the script to `$K/src/videos/$V/script.txt` and writes `audio/` (voice.wav, words.json,
@@ -34,7 +34,7 @@ If every still crashes with `Cannot read properties of undefined (reading 'lengt
 4. **Places from recipes:** `node $SK/tools/place_scaffold.mjs <office|lab|kitchen|diner|street|park> --id <place> --origin 0,0 --kit $K --merge $K/src/videos/$V/plan/world.json --check`
    (once per place; give a second place another `--origin`). Room sizes, gaps and what a recipe guarantees: `PLACE_RECIPES.md`. Then rename and add the objects the story names.
 5. **Write the plan files** in `$K/src/videos/$V/plan/` in this order, shapes in `PLAN_FILES.md`: `story.json` (+ `hook`, `turn`, `joke`, `waivers`), `world.json`, `scenes.json` (each scene `want`,
-   `obstacle`, `change`), `acting.json`, `shots.json`. Numbers the gates enforce: **every shot is 1.2 to 3.0 s** (gate LENGTH, so a 30 s story is 10 to 20 shots); the first shot is EWS, WS or FS;
+   `obstacle`, `change`), `acting.json`, `shots.json`. Numbers the gates enforce: **every shot is 1.2 to 8.0 s** (gate LENGTH). Like the references: 8 to 14 shots in 30 s, at least one travelling take of 5 s or more that moves through two or three framings with chained eased camera keys, most joins `transition:"dissolve4"` (113 of 154 reference joins are short dissolves), a cut only for a shock or a hard reveal; the first shot is EWS, WS or FS;
    `land` is at least 3 frames before the next cut; a `faces` key at least every 1.0 s and a body key (pose, gaze, blocking, contact) at least every 3.0 s for everyone on screen;
    a scene of 4 or more shots needs a wide, a two-shot or OTS, a single and an insert (hard VARIETY; a scene of 2 or 3 shots only gets the warning COVER); every cut falls on a word or an acting key (MOTIVATED).
 6. **Lint:** `node $SK/tools/plan_lint.mjs $K/src/videos/$V` (default `--kit` is `$K`; it also runs `story_lint.mjs`). Fix until `PLAN LINT: PASS`. Besides the content rules it fails what would make
@@ -69,7 +69,7 @@ Every frame is real assets lit by one HDRI, with the stickman cards on top.
    constants at the top of `$K/src/engine/check/check_dress.ts` and the gate message prints them. A foreground object must not block a face (SETBLOCK): see `bash $K/tools/cams.sh $V` for where cameras stand.
 3. **Story.** `story.json` needs `hook {picture, line}`, `turn {beat}`, `joke {setup, payoff}` (shot names, cuts at least 4 s apart); each scene `want`, `obstacle`, `change` (lint `story_lint.mjs`).
    The hook is in the picture in the first 1.5 s: a moving subject plus a thing that does not fit. At most 40 % of shots may just show the noun being spoken.
-4. **Camera.** Physical lens fields on shots: `focal` (18/24/35/50/85/100), `fstop`, `focus`, `pull`, `rig:"handheld"`, `type:"ots"|"insert"` (`LENS.md`). THIRDS, HEADROOM, LEADROOM, MOTIVATED and VARIETY measure the
+4. **Camera.** Physical lens fields on shots: `focal` (18/24/35/50/85/100), `fstop` (default 8: the references keep deep focus in 139 of 164 shots; open up only on a close-up), `focus`, `pull`, `type:"ots"|"insert"` (`LENS.md`). Do not use `rig:"handheld"`: the references never shake. The camera is almost never still (8 % rest): forward travel, eased in and out. THIRDS, HEADROOM, LEADROOM, MOTIVATED and VARIETY measure the
    picture, not the plan labels. THIRDS, HEADROOM and LEADROOM only look at shots whose `sub` is exactly one person; a deliberately centred single sets `symmetry: true` (it silences THIRDS only).
 5. **Rendering.** `GL` (`swangle` software default; `angle-egl|egl|vulkan` on a GPU box), `LOOK_TIER=preview|final`, `RES=720` (output width; unset = 1080), `CHROME=<chrome-headless-shell>`:
    read in `$K/tools/env.sh`. A missing HDRI, texture or model fails the render loudly.
@@ -89,7 +89,7 @@ Gates check numbers; the first tea-bag animatic passed all of them and still sho
 4. Direct every second (`DIRECTING.md`). `review.sh` writes `review/DIRECTION.md`: read it and fill `direction` in review.json with `read:` and what you checked. One decided move per shot, 0.45 s or more,
    landing on its word (MOTIVATED, MOVETIME, LANDING). Everyone on screen has a gaze and a pose (lint `direction`). Places have what a real one has (lint `realness`).
 5. Every keyword on screen (`DIRECTING.md` section 5): nouns are listed in `story.json`, in frame, in the right place, at least 4.5 % of the frame tall as said (lint `keywords`, `noun`; gate NOUNVIS).
-   A prop too small to read gets an insert, a tighter shot or a hero size with a `why`. Look at the frame with the noun in it, never at the plan.
+   A held or table prop is drawn at hero size, about one head tall (the references: median 0.94 head heights over 16 props), with `why: "reference hero scale"`; doors, vehicles and animals stay life-size. Frame singles and two-shots so a head is 0.15 to 0.25 of the frame width. Look at the frame with the noun in it, never at the plan.
 6. Send the user the review sheet before rendering the animatic.
 7. When your eyes see a fault a gate passed, fix the gate first (a fixture that fails on the faulty plan), then the plan.
 Engine traps found this way (keep them fixed): Building facades must be loaded (`worldModels`); the night HDRI's glow reads as a sunset, so night scenes use a plain dark sky; the place switches on the
