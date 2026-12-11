@@ -4,11 +4,12 @@
 #   -> commit the results to experimental/mromi_style/rounds/<ROUND>/ on BRANCH and push.
 # The instance is destroyed on every exit path (trap), and at MAX_MIN minutes at the latest. The account's instance list is printed at the end.
 # usage: VAST_API_KEY=... bash experimental/mromi_style/tools/vast_round.sh <branch> <round-name> "<video> <video> ..." [MODE=all|voice|stills]
-# env: MAX_PRICE ($/h, default 0.20), MAX_MIN (default 150), GPUS (default "RTX 3060,RTX 3070,RTX 3080,RTX 4060,RTX 4060 Ti,RTX 3060 Ti")
+# env: GL=<flag set> to skip the GL probe (an earlier round's working set), IMAGE (default the playwright image: Node 22 + Chrome libs, fast setup)
+#      MAX_PRICE ($/h, default 0.20), MAX_MIN (default 150), GPUS (default "RTX 3060,RTX 3070,RTX 3080,RTX 4060,RTX 4060 Ti,RTX 3060 Ti")
 set -u
 BRANCH=$1; ROUND=$2; VIDEOS=$3; MODE=${4:-all}
 : "${VAST_API_KEY:?set VAST_API_KEY}"
-MAX_PRICE=${MAX_PRICE:-0.20}; MAX_MIN=${MAX_MIN:-150}; GPUS=${GPUS:-"RTX 3060,RTX 3070,RTX 3080,RTX 4060,RTX 4060 Ti,RTX 3060 Ti"}
+IMAGE=${IMAGE:-mcr.microsoft.com/playwright:v1.49.1-noble}; MAX_PRICE=${MAX_PRICE:-0.20}; MAX_MIN=${MAX_MIN:-150}; GPUS=${GPUS:-"RTX 3060,RTX 3070,RTX 3080,RTX 4060,RTX 4060 Ti,RTX 3060 Ti"}
 API=https://console.vast.ai/api/v0; H="Authorization: Bearer $VAST_API_KEY"
 ROOT=$(git rev-parse --show-toplevel); OUT=$ROOT/experimental/mromi_style/rounds/$ROUND; mkdir -p $OUT; LOG=$OUT/instance.log
 ID=""
@@ -36,11 +37,12 @@ if not o: sys.exit('no offer under the price cap')
 x=o[0]; print(x['id'], x['gpu_name'], round(x['dph_total'],3), x.get('cpu_cores_effective'), x.get('geolocation'))") || { echo "offer search failed"; exit 1; }
 echo "offer: $OFFER"; OID=${OFFER%% *}
 # 2. create (the container's command is the box script, so its output is the instance log)
-BOX="curl -fsSL https://raw.githubusercontent.com/vanshs22/2dstick3d/$BRANCH/experimental/mromi_style/tools/vast_box.sh -o /root/box.sh && bash /root/box.sh"
+BOX="(command -v curl >/dev/null || (apt-get update -qq && apt-get install -y -qq curl ca-certificates)) >/dev/null 2>&1; curl -fsSL https://raw.githubusercontent.com/vanshs22/2dstick3d/$BRANCH/experimental/mromi_style/tools/vast_box.sh -o /root/box.sh && bash /root/box.sh"
 BODY=$(python3 -c "
 import json,sys
-print(json.dumps({'client_id':'me','image':'nvidia/cuda:12.4.1-runtime-ubuntu22.04','disk':50,'runtype':'args',
- 'args':['bash','-c',sys.argv[1]],'env':{'BRANCH':sys.argv[2],'VIDEOS':sys.argv[3],'MODE':sys.argv[4],'NVIDIA_DRIVER_CAPABILITIES':'all'}}))" "$BOX" "$BRANCH" "$VIDEOS" "$MODE")
+env={'BRANCH':sys.argv[2],'VIDEOS':sys.argv[3],'MODE':sys.argv[4],'NVIDIA_DRIVER_CAPABILITIES':'all'}
+if sys.argv[6]: env['GL']=sys.argv[6]
+print(json.dumps({'client_id':'me','image':sys.argv[5],'disk':50,'runtype':'args','args':['bash','-c',sys.argv[1]],'env':env}))" "$BOX" "$BRANCH" "$VIDEOS" "$MODE" "$IMAGE" "${GL:-}")
 R=$(curl -s -X PUT -H "$H" -H "Content-Type: application/json" -d "$BODY" $API/asks/$OID/); echo "create: $R"
 ID=$(echo "$R" | python3 -c "import sys,json;print(json.load(sys.stdin).get('new_contract') or '')"); [ -n "$ID" ] || { echo "create failed"; exit 1; }
 echo "instance $ID rented at $(date -u +%T)"
