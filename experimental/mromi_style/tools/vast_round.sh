@@ -4,15 +4,15 @@
 #   -> commit the results to experimental/mromi_style/rounds/<ROUND>/ on BRANCH and push.
 # The instance is destroyed on every exit path (trap, including a kill), and the run ends by itself MAX_MIN minutes after it starts.
 # Prints one status line a minute from the first minute. The account's instance list is printed at the end.
-# usage: VAST_API_KEY=... bash experimental/mromi_style/tools/vast_round.sh <branch> <round-name> "<video> <video> ..." [MODE=all|voice|stills]
+# usage: VAST_API_KEY=... bash experimental/mromi_style/tools/vast_round.sh <branch> <round-name> "<video> <video> ..." [MODE=all|voice|stills|render]
 # env: GL=<flag set> to skip the GL probe (an earlier round's working set), IMAGE (default the playwright image: Node 22 + Chrome libs, fast setup)
-#      MAX_PRICE ($/h, default 0.20), MAX_MIN (default 95: the whole run, rent to destroy, always ends itself before a 2-hour
-#      background limit), NOLOG_MIN (default 12: destroy and stop if the box has printed nothing by then), GPUS (default "RTX 3060,RTX 3070,RTX 3080,RTX 4060,RTX 4060 Ti,RTX 3060 Ti")
+#      BUDGET (default 0.10 USD: GPU + storage + network; the instance is destroyed before it is reached), DISK (GB, default 30)
+#      MAX_PRICE ($/h, default 0.10), MAX_MIN (default 95: the run never goes past this, so it ends before a 2-hour background limit), NOLOG_MIN (default 12: destroy and stop if the box has printed nothing by then), GPUS (default "RTX 3060,RTX 3070,RTX 3080,RTX 4060,RTX 4060 Ti,RTX 3060 Ti")
 set -u
 BRANCH=$1; ROUND=$2; VIDEOS=$3; MODE=${4:-all}
 : "${VAST_API_KEY:?set VAST_API_KEY}"
-START=$(date +%s); MAX_MIN=${MAX_MIN:-95}; END=$(( START + (MAX_MIN - 8) * 60 )); NOLOG_MIN=${NOLOG_MIN:-12}; BOX_MIN=$(( MAX_MIN - 22 ))
-TOKEN=$(head -c 12 /dev/urandom | od -An -tx1 | tr -d ' \n'); IMAGE=${IMAGE:-mcr.microsoft.com/playwright:v1.49.1-noble}; MAX_PRICE=${MAX_PRICE:-0.20}; GPUS=${GPUS:-"RTX 3060,RTX 3070,RTX 3080,RTX 4060,RTX 4060 Ti,RTX 3060 Ti"}
+START=$(date +%s); MAX_MIN=${MAX_MIN:-95}; NOLOG_MIN=${NOLOG_MIN:-12}; BUDGET=${BUDGET:-0.10}; DISK=${DISK:-30}
+TOKEN=$(head -c 12 /dev/urandom | od -An -tx1 | tr -d ' \n'); IMAGE=${IMAGE:-mcr.microsoft.com/playwright:v1.49.1-noble}; MAX_PRICE=${MAX_PRICE:-0.10}; GPUS=${GPUS:-"RTX 3060,RTX 3070,RTX 3080,RTX 4060,RTX 4060 Ti,RTX 3060 Ti"}
 API=${VAST_API:-https://console.vast.ai/api/v0}; H="Authorization: Bearer $VAST_API_KEY"
 ROOT=$(git rev-parse --show-toplevel); OUT=$ROOT/experimental/mromi_style/rounds/$ROUND; mkdir -p $OUT; LOG=$OUT/instance.log
 ID=""
@@ -30,25 +30,34 @@ Q=$(python3 - "$GPUS" "$MAX_PRICE" <<'E'
 import json, sys
 g=[x.strip() for x in sys.argv[1].split(',')]
 print(json.dumps({"verified":{"eq":True},"rentable":{"eq":True},"rented":{"eq":False},"num_gpus":{"eq":1},"gpu_name":{"in":g},
- "reliability2":{"gte":0.98},"inet_down":{"gte":300},"disk_space":{"gte":50},"cpu_cores_effective":{"gte":8},"cpu_ram":{"gte":16000},"direct_port_count":{"gte":1},
+ "reliability2":{"gte":0.98},"inet_down":{"gte":300},"disk_space":{"gte":30},"inet_down_cost":{"lte":0.005},"inet_up_cost":{"lte":0.01},"cpu_cores_effective":{"gte":8},"cpu_ram":{"gte":16000},"direct_port_count":{"gte":1},
  "dph_total":{"lte":float(sys.argv[2])},"type":"on-demand","order":[["dph_total","asc"]],"limit":5}))
 E
 )
 OFFER=$(curl -s -m 60 -G -H "$H" --data-urlencode "q=$Q" $API/bundles/ | python3 -c "
 import sys,json; o=json.load(sys.stdin).get('offers',[])
 if not o: sys.exit('no offer under the price cap')
-x=o[0]; print(x['id'], x['gpu_name'], round(x['dph_total'],3), x.get('cpu_cores_effective'), x.get('geolocation'))") || { echo "offer search failed"; exit 1; }
-echo "offer: $OFFER"; OID=${OFFER%% *}
+x=o[0]; print(x['id'], x['dph_total'], x.get('storage_cost') or 0, x.get('inet_down_cost') or 0, x.get('inet_up_cost') or 0, x['gpu_name'].replace(' ','_'), x.get('cpu_cores_effective'), (x.get('geolocation') or '').replace(' ','_'))") || { echo "offer search failed"; exit 1; }
+echo "offer: $OFFER"; read OID DPH STO IDN IUP GNAME _ <<<"$OFFER"
+# spend cap: price per hour = GPU price + storage for DISK GB (counted on top even if dph_total already has it), plus downloads
+# (image ~1 GB, source 0.4 GB, npm/models/textures ~1.5 GB: 3.5 GB counted) and uploads (0.1 GB). The run stops at BUDGET - $0.01.
+read RATE BW CAP_MIN WORST <<<"$(python3 -c "
+r=$DPH+$STO*$DISK/730; bw=3.5*$IDN+0.1*$IUP; cap=min(int(($BUDGET-0.01-bw)/r*60), $MAX_MIN); print(round(r,4), round(bw,4), cap, round(r*cap/60+bw,3))")"
+echo "price $RATE USD/h + about $BW USD network: hard stop after $CAP_MIN min, worst case $WORST USD (budget $BUDGET)"
+[ "$CAP_MIN" -ge 25 ] || { echo "no offer cheap enough for a useful run inside $BUDGET USD: nothing rented"; exit 1; }
+PRE=$(date +%s); BOX_END_EPOCH=$(( PRE + (CAP_MIN - 6) * 60 ))
 # 2. create (the container's command is the box script, so its output is the instance log)
 BOX="(command -v curl >/dev/null || (apt-get update -qq && apt-get install -y -qq curl ca-certificates)) >/dev/null 2>&1; curl -fsSL https://raw.githubusercontent.com/vanshs22/2dstick3d/$BRANCH/experimental/mromi_style/tools/vast_box.sh -o /root/box.sh && bash /root/box.sh"
 BODY=$(python3 -c "
 import json,sys
-env={'BRANCH':sys.argv[2],'VIDEOS':sys.argv[3],'MODE':sys.argv[4],'NVIDIA_DRIVER_CAPABILITIES':'all','TOKEN':sys.argv[7],'BOX_MIN':sys.argv[8],'-p 8000:8000':'1'}
+env={'BRANCH':sys.argv[2],'VIDEOS':sys.argv[3],'MODE':sys.argv[4],'NVIDIA_DRIVER_CAPABILITIES':'all','TOKEN':sys.argv[7],'BOX_END_EPOCH':sys.argv[8],'-p 8000:8000':'1'}
 if sys.argv[6]: env['GL']=sys.argv[6]
-print(json.dumps({'client_id':'me','image':sys.argv[5],'disk':50,'runtype':'args','args':['bash','-c',sys.argv[1]],'env':env}))" "$BOX" "$BRANCH" "$VIDEOS" "$MODE" "$IMAGE" "${GL:-}" "$TOKEN" "$BOX_MIN")
+print(json.dumps({'client_id':'me','image':sys.argv[5],'disk':int(sys.argv[9]),'runtype':'args','args':['bash','-c',sys.argv[1]],'env':env}))" "$BOX" "$BRANCH" "$VIDEOS" "$MODE" "$IMAGE" "${GL:-}" "$TOKEN" "$BOX_END_EPOCH" "$DISK")
 R=$(curl -s -m 60 -X PUT -H "$H" -H "Content-Type: application/json" -d "$BODY" $API/asks/$OID/); echo "create: $R"
 ID=$(echo "$R" | python3 -c "import sys,json;print(json.load(sys.stdin).get('new_contract') or '')"); [ -n "$ID" ] || { echo "create failed"; exit 1; }
-RENT=$(date +%s); echo "instance $ID rented at $(date -u +%T); the run ends by $(date -u -d @$END +%T) at the latest"
+RENT=$PRE; END=$(( RENT + (CAP_MIN - 3) * 60 )); HARD=$(( RENT + CAP_MIN * 60 - 40 ))
+echo "instance $ID rented at $(date -u +%T); polling stops at $(date -u -d @$END +%T), destroyed by $(date -u -d @$HARD +%T) at the latest"
+spent() { python3 -c "print(round($RATE*($(date +%s)-$RENT)/3600+$BW,3))"; }
 # 3. poll every 60 s: one status line per poll (instance state + last box ==LOG== line); small log tail for progress
 inst() { curl -s -m 30 -H "$H" $API/instances/$ID/ | python3 -c "
 import sys,json
@@ -68,7 +77,7 @@ while [ $(date +%s) -lt $END ]; do
   sleep ${POLL:-60}; read ST IP PORT MSG <<<"$(inst)"
   getlog 300 && L=$(grep -o '==LOG==.*' $LOG | tail -1) || L=""
   [ -n "$L" ] && SEEN=1
-  echo "[$(( ($(date +%s) - START) / 60 ))m] instance=$ST $MSG | ${L:-no box log yet}"
+  echo "[$(( ($(date +%s) - RENT) / 60 ))m spent~$(spent) USD] instance=$ST $MSG | ${L:-no box log yet}"
   [ -f $LOG ] && grep -q '==DONE==' $LOG && { DONE=1; break; }
   if [ $SEEN = 0 ] && [ $(date +%s) -gt $(( RENT + NOLOG_MIN * 60 )) ]; then echo "FAIL FAST: no box log after $NOLOG_MIN min (instance=$ST $MSG)"; break; fi
   case $ST in exited|offline|stopped) echo "instance $ST: stopping"; break;; esac
@@ -78,10 +87,11 @@ done
 read ST IP PORT MSG <<<"$(inst)"; getlog 5000 >/dev/null || true
 MISS=0
 for f in $( [ -f $LOG ] && grep -o '==OUT== [^ ]*' $LOG | awk '{print $2}' | sort -u ); do
-  if [ "$IP" != - ] && [ "$PORT" != - ] && curl -sf -m 300 -o $OUT/$f "http://$IP:$PORT/$TOKEN/$f"; then echo "got $f ($(stat -c %s $OUT/$f) bytes)"; else echo "http failed: $f"; rm -f $OUT/$f; MISS=1; fi
+  [ $(date +%s) -lt $HARD ] || { echo "spend cap reached: skipping $f"; MISS=1; continue; }
+  if [ "$IP" != - ] && [ "$PORT" != - ] && curl -sf -m 90 -o $OUT/$f "http://$IP:$PORT/$TOKEN/$f"; then echo "got $f ($(stat -c %s $OUT/$f) bytes)"; else echo "http failed: $f"; rm -f $OUT/$f; MISS=1; fi
 done
-if [ $MISS = 1 ] && [ $DONE = 1 ]; then
-  echo "fetching the base64 dump from the log"; for i in 1 2 3 4; do getlog 2000000 && grep -q '==DUMPED==' $LOG && break; sleep 30; done
+if [ $MISS = 1 ] && [ $DONE = 1 ] && [ $(( HARD - $(date +%s) )) -gt 100 ]; then
+  echo "fetching the base64 dump from the log"; for i in 1 2; do getlog 2000000 && grep -q '==DUMPED==' $LOG && break; sleep 30; done
   python3 - $LOG $OUT <<'E'
 import sys, base64, os, re
 L=open(sys.argv[1], errors='replace').read().splitlines(); out=sys.argv[2]; cur=None; buf=[]
@@ -94,7 +104,7 @@ for l in L:
     if cur: buf.append(l.strip().split(' ')[-1])
 E
 fi
-destroy
+destroy; echo "estimated spend: $(spent) USD (budget $BUDGET)"
 # keep the readable part of the log
 [ -f $LOG ] && python3 - $LOG $OUT <<'E'
 import sys, os
