@@ -2,7 +2,8 @@
 # One GPU round on Vast.ai, run from a machine that has VAST_API_KEY (HTTPS to console.vast.ai only, no SSH).
 #   rent the cheapest good single GPU -> it runs tools/vast_box.sh from BRANCH -> poll its log -> decode the result files -> DESTROY the instance
 #   -> commit the results to experimental/mromi_style/rounds/<ROUND>/ on BRANCH and push.
-# The instance is destroyed on every exit path (trap, including a kill), and the run ends by itself MAX_MIN minutes after it starts.
+# The instance is destroyed on every exit path: normal end, error, INT/TERM/HUP (handled at once, within ~30 s), and a separate
+# watchdog process destroys it at the hard stop even if this script is killed outright. The run ends by itself within MAX_MIN minutes.
 # Prints one status line a minute from the first minute. The account's instance list is printed at the end.
 # usage: VAST_API_KEY=... bash experimental/mromi_style/tools/vast_round.sh <branch> <round-name> "<video> <video> ..." [MODE=all|voice|stills|render|demo]
 # env: GL=<flag set> to skip the GL probe (an earlier round's working set), IMAGE (default the playwright image: Node 22 + Chrome libs, fast setup)
@@ -20,11 +21,16 @@ destroy() {
   [ -n "$ID" ] || return 0
   for i in 1 2 3 4 5; do
     curl -s -m 30 -X DELETE -H "$H" $API/instances/$ID/ >/dev/null
-    sleep 5; curl -s -m 30 -H "$H" "$API/instances/" | python3 -c "import sys,json;ids=[str(x['id']) for x in json.load(sys.stdin).get('instances',[])];sys.exit(1 if '$ID' in ids else 0)" && { echo "destroyed instance $ID"; ID=""; return 0; }
+    sleep 3; curl -s -m 20 -H "$H" "$API/instances/" | python3 -c "import sys,json;ids=[str(x['id']) for x in json.load(sys.stdin).get('instances',[])];sys.exit(1 if '$ID' in ids else 0)" && { echo "destroyed instance $ID"; ID=""; return 0; }
   done; echo "!!! instance $ID may still be running: destroy it in the Vast console NOW"
 }
 trap 'destroy; echo "instances on the account now:"; curl -s -m 30 -H "$H" "$API/instances/" | python3 -c "import sys,json;print([ (x[\"id\"],x.get(\"actual_status\")) for x in json.load(sys.stdin).get(\"instances\",[])])"' EXIT
-trap 'exit 130' INT TERM
+# A signal must destroy the instance at once. Bash runs a trap only after the foreground command ends, so every wait in this
+# script is a background sleep + wait (wait returns as soon as a signal comes), and curl calls are kept short.
+nap() { sleep "$1" & wait $!; }
+stop_watchdog() { [ -f "/tmp/vast_wd_$ROUND.pid" ] || return 0; W=$(cat /tmp/vast_wd_$ROUND.pid); pkill -P "$W" 2>/dev/null; kill "$W" 2>/dev/null; : > /tmp/vast_wd_$ROUND.pid; }
+on_sig() { trap '' INT TERM HUP; echo "signal: destroying instance ${ID:-none} now"; kill $(jobs -p) 2>/dev/null; destroy; [ -z "$ID" ] && stop_watchdog; exit 143; }
+trap on_sig INT TERM HUP
 # 1. cheapest verified offer
 Q=$(python3 - "$GPUS" "$MAX_PRICE" <<'E'
 import json, sys
@@ -57,6 +63,8 @@ R=$(curl -s -m 60 -X PUT -H "$H" -H "Content-Type: application/json" -d "$BODY" 
 ID=$(echo "$R" | python3 -c "import sys,json;print(json.load(sys.stdin).get('new_contract') or '')"); [ -n "$ID" ] || { echo "create failed"; exit 1; }
 RENT=$PRE; END=$(( RENT + (CAP_MIN - 3) * 60 )); HARD=$(( RENT + CAP_MIN * 60 - 40 ))
 echo "instance $ID rented at $(date -u +%T); polling stops at $(date -u -d @$END +%T), destroyed by $(date -u -d @$HARD +%T) at the latest"
+( setsid bash -c "sleep $(( HARD - $(date +%s) + 60 )); curl -s -m 20 -X DELETE -H '$H' $API/instances/$ID/ >/dev/null; echo watchdog destroyed $ID" </dev/null >>/tmp/vast_wd_$ROUND.log 2>&1 & echo $! > /tmp/vast_wd_$ROUND.pid )
+echo "watchdog: instance $ID is destroyed at $(date -u -d @$(( HARD + 60 )) +%T) even if this script is killed"
 spent() { python3 -c "print(round($RATE*($(date +%s)-$RENT)/3600+$BW,3))"; }
 # 3. poll every 60 s: one status line per poll (instance state + last box ==LOG== line); small log tail for progress
 inst() { curl -s -m 30 -H "$H" $API/instances/$ID/ | python3 -c "
@@ -70,11 +78,11 @@ getlog() { # $1 = tail lines; writes $LOG; never hangs (every curl has a time li
   local R U; R=$(curl -s -m 30 -X PUT -H "$H" -H "Content-Type: application/json" -d "{\"tail\":\"$1\"}" $API/instances/request_logs/$ID/)
   U=$(echo "$R" | python3 -c "import sys,json;print(json.load(sys.stdin).get('result_url',''))" 2>/dev/null)
   [ -n "$U" ] || { echo "  (log request: $(echo "$R" | head -c 200))"; return 1; }
-  for i in $(seq 1 15); do sleep 4; curl -sf -m 120 "$U" -o $LOG.tmp && [ -s $LOG.tmp ] && { mv $LOG.tmp $LOG; return 0; }; done
+  for i in $(seq 1 15); do nap 4; curl -sf -m 30 "$U" -o $LOG.tmp && [ -s $LOG.tmp ] && { mv $LOG.tmp $LOG; return 0; }; done
   echo "  (log not ready at result_url after 60 s)"; return 1; }
 SEEN=0; DONE=0
 while [ $(date +%s) -lt $END ]; do
-  sleep ${POLL:-60}; read ST IP PORT MSG <<<"$(inst)"
+  nap ${POLL:-60}; read ST IP PORT MSG <<<"$(inst)"
   getlog 300 && L=$(grep -o '==LOG==.*' $LOG | tail -1) || L=""
   [ -n "$L" ] && SEEN=1
   echo "[$(( ($(date +%s) - RENT) / 60 ))m spent~$(spent) USD] instance=$ST $MSG | ${L:-no box log yet}"
@@ -88,10 +96,10 @@ read ST IP PORT MSG <<<"$(inst)"; getlog 5000 >/dev/null || true
 MISS=0
 for f in $( [ -f $LOG ] && grep -o '==OUT== [^ ]*' $LOG | awk '{print $2}' | sort -u ); do
   [ $(date +%s) -lt $HARD ] || { echo "spend cap reached: skipping $f"; MISS=1; continue; }
-  if [ "$IP" != - ] && [ "$PORT" != - ] && curl -sf -m 90 -o $OUT/$f "http://$IP:$PORT/$TOKEN/$f"; then echo "got $f ($(stat -c %s $OUT/$f) bytes)"; else echo "http failed: $f"; rm -f $OUT/$f; MISS=1; fi
+  if [ "$IP" != - ] && [ "$PORT" != - ] && curl -sf -m 60 -o $OUT/$f "http://$IP:$PORT/$TOKEN/$f"; then echo "got $f ($(stat -c %s $OUT/$f) bytes)"; else echo "http failed: $f"; rm -f $OUT/$f; MISS=1; fi
 done
 if [ $MISS = 1 ] && [ $DONE = 1 ] && [ $(( HARD - $(date +%s) )) -gt 100 ]; then
-  echo "fetching the base64 dump from the log"; for i in 1 2; do getlog 2000000 && grep -q '==DUMPED==' $LOG && break; sleep 30; done
+  echo "fetching the base64 dump from the log"; for i in 1 2; do getlog 2000000 && grep -q '==DUMPED==' $LOG && break; nap 30; done
   python3 - $LOG $OUT <<'E'
 import sys, base64, os, re
 L=open(sys.argv[1], errors='replace').read().splitlines(); out=sys.argv[2]; cur=None; buf=[]
@@ -104,7 +112,7 @@ for l in L:
     if cur: buf.append(l.strip().split(' ')[-1])
 E
 fi
-destroy; echo "estimated spend: $(spent) USD (budget $BUDGET)"
+destroy; echo "estimated spend: $(spent) USD (budget $BUDGET)"; [ -z "$ID" ] && stop_watchdog
 # keep the readable part of the log
 [ -f $LOG ] && python3 - $LOG $OUT <<'E'
 import sys, os
