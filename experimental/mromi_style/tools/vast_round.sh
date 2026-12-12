@@ -4,7 +4,7 @@
 #   -> commit the results to experimental/mromi_style/rounds/<ROUND>/ on BRANCH and push.
 # The instance is destroyed on every exit path (trap, including a kill), and the run ends by itself MAX_MIN minutes after it starts.
 # Prints one status line a minute from the first minute. The account's instance list is printed at the end.
-# usage: VAST_API_KEY=... bash experimental/mromi_style/tools/vast_round.sh <branch> <round-name> "<video> <video> ..." [MODE=all|voice|stills|render]
+# usage: VAST_API_KEY=... bash experimental/mromi_style/tools/vast_round.sh <branch> <round-name> "<video> <video> ..." [MODE=all|voice|stills|render|demo]
 # env: GL=<flag set> to skip the GL probe (an earlier round's working set), IMAGE (default the playwright image: Node 22 + Chrome libs, fast setup)
 #      BUDGET (default 0.10 USD: GPU + storage + network; the instance is destroyed before it is reached), DISK (GB, default 30)
 #      MAX_PRICE ($/h, default 0.10), MAX_MIN (default 95: the run never goes past this, so it ends before a 2-hour background limit), NOLOG_MIN (default 12: destroy and stop if the box has printed nothing by then), GPUS (default "RTX 3060,RTX 3070,RTX 3080,RTX 4060,RTX 4060 Ti,RTX 3060 Ti")

@@ -1,7 +1,7 @@
 #!/bin/bash
 # MB=1 = MOTION BLUR (REALISM_PLAN 1.9, final tier only): every chunk is rendered 4 times with composition prop subframe=0..3 (time f+(k-1.5)/4 frame, 180 deg shutter),
 #   as lossless PNG-frame/crf 0 intermediates, then tools/motion_blur.py averages the 4 in linear light. 4x the render time. Ignored (with a note) on LOOK_TIER=preview or --draft.
-# usage: tools/render.sh <video> <out.mp4> [--draft]   Final = composition "Video" (1080x1920). --draft = Preview (540x960, blurry - never ship).
+# usage: [FRAMES=150] tools/render.sh <video> <out.mp4> [--draft]   FRAMES = render only the first N frames (a short demo/test clip).   Final = composition "Video" (1080x1920). --draft = Preview (540x960, blurry - never ship).
 # Refuses when a hard gate fails (TEST_DRAFT=1: renders anyway, for the GPU analysis rounds only). Muxes src/videos/<video>/audio/voice.wav when present (picture is timed to the natural-tempo voice).
 cd "$(dirname "$0")/.."; V=$1; OUT=$2; COMP=Video; [ "$3" = "--draft" ] && COMP=Preview
 if [ "$TEST_DRAFT" = 1 ]; then echo "TEST_DRAFT=1: gates and review NOT required (analysis draft only, never ship)"; tools/gate.sh $V; else
@@ -20,6 +20,7 @@ VIDEO=$V npx remotion bundle src/index.ts --out-dir $B >$B.parts/bundle.log 2>&1
 printf "import {TOTAL} from './engine/core/clock';\nconsole.log(TOTAL);\n" > src/_total.ts
 N=$(npx tsx --tsconfig src/videos/$V/tsconfig.json src/_total.ts) || { rm -f src/_total.ts; echo "could not read TOTAL"; exit 1; }; rm -f src/_total.ts
 [ -n "$N" ] || { echo "could not read TOTAL"; exit 1; }
+[ -n "$FRAMES" ] && [ "$FRAMES" -lt "$N" ] && { echo "FRAMES=$FRAMES: first $FRAMES of $N frames only (demo / test)"; N=$FRAMES; }
 # chunks: about 3 per worker (heavy scenes no longer hold one worker back); each worker takes the next chunk when it is free
 C=${CHUNK:-$(( (N + 3*P - 1) / (3*P) ))}; : > $B.parts/list.txt; i=0; fail=0
 for a in $(seq 0 $C $((N-1))); do b=$((a+C-1)); [ $b -ge $N ] && b=$((N-1))

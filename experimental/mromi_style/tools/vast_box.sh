@@ -7,7 +7,8 @@
 # base64 (==FILE <name>== ... ==END==, then ==DUMPED==) as a fallback when HTTP does not work.
 # Time: everything stops at BOX_MIN minutes after start (default 75); a step that cannot finish in the time left is skipped.
 # env: BRANCH (git branch), VIDEOS (space separated folder names under kit/src/videos), MODE=all|voice|stills|render (default all;
-#      render = checks + draft only, no review stills, LOOK_TIER=preview: the cheap proof run), BOX_END_EPOCH (stop time, unix seconds)
+#      render = checks + draft only, no review stills, LOOK_TIER=preview: the cheap proof run;
+#      demo = like render but only the first FRAMES frames (default 150 = 5 s) at the final look), BOX_END_EPOCH (stop time, unix seconds)
 #      TOKEN (random path part for the HTTP server), BOX_MIN (default 75)
 #      GL=<flag set> skips the GL probe (use the one an earlier round found working)
 # Fast setup (round 2+): the image is mcr.microsoft.com/playwright (Node 22, Chromium system libs, fonts already in it), so there is
@@ -15,7 +16,7 @@
 # Python venv (voice packages only when a video needs a voice), the voice model, PBR maps and the ~105 models (12 downloads at once).
 set -u; exec 2>&1
 T0=$(date +%s); log() { echo "==LOG== [$(( $(date +%s) - T0 ))s] $*"; }
-MODE=${MODE:-all}; [ "$MODE" = render ] && export LOOK_TIER=${LOOK_TIER:-preview}; GH=vanshs22/2dstick3d
+MODE=${MODE:-all}; [ "$MODE" = render ] && export LOOK_TIER=${LOOK_TIER:-preview}; [ "$MODE" = demo ] && export FRAMES=${FRAMES:-150}; GH=vanshs22/2dstick3d
 log "start branch=$BRANCH videos=$VIDEOS mode=$MODE"; nvidia-smi --query-gpu=name,driver_version --format=csv,noheader || log "no nvidia-smi"
 export DEBIAN_FRONTEND=noninteractive
 # 1. small apt step in the background (ffmpeg; xz for the static fallback); the playwright image has the Chrome libraries and fonts
@@ -84,7 +85,7 @@ export RES=720 P=${P:-$(( $(nproc) / 3 > 1 ? $(nproc) / 3 : 2 ))}
 V1=; for V in $VIDEOS; do [ -f $K/src/videos/$V/plan/shots.json ] && { V1=$V; break; }; done; GLOK=${GL:-}
 if [ -z "$GLOK" ] && [ -n "$V1" ]; then
   for g in angle-egl egl vulkan; do
-    s=$(date +%s); (cd $K && NOGATE=1 GL=$g timeout 200 bash tools/stills.sh $V1 /tmp/gl_$g 30 >/tmp/gl_$g.log 2>&1); cp /tmp/gl_$g/f30.png /tmp/gl_$g.png 2>/dev/null
+    s=$(date +%s); (cd $K && NOGATE=1 GL=$g timeout $([ "$MODE" = demo ] && echo 120 || echo 200) bash tools/stills.sh $V1 /tmp/gl_$g 30 >/tmp/gl_$g.log 2>&1); cp /tmp/gl_$g/f30.png /tmp/gl_$g.png 2>/dev/null
     if [ -s /tmp/gl_$g.png ] && python3 -c "import sys;from PIL import Image;import numpy as n;a=n.asarray(Image.open('/tmp/gl_$g.png').convert('L'));sys.exit(0 if a.mean()>8 else 1)"; then
       GLOK=$g; cp /tmp/gl_$g.png /out/$V1.glstill.png 2>/dev/null && echo "==OUT== $V1.glstill.png $(stat -c %s /out/$V1.glstill.png)"; log "GL $g works ($(( $(date +%s) - s ))s for one still)"; break; else log "GL $g failed: $(grep -i -m1 'error' /tmp/gl_$g/log30.txt /tmp/gl_$g.log 2>/dev/null | cut -c1-200)"; fi
   done
@@ -103,7 +104,7 @@ for V in $VIDEOS; do
   node $SK/tools/plan_build.mjs $K $V --check > /tmp/$V.build.log 2>&1; log "$V: $(grep -m1 'PLAN BUILD' /tmp/$V.build.log)"
   (cd $K && GATE_WARN=1 bash tools/gate.sh $V > /tmp/$V.gate.log 2>&1); log "$V: $(tail -1 /tmp/$V.gate.log)"
   cat /tmp/$V.build.log /tmp/$V.gate.log > /tmp/$V.checks.txt; emit /tmp/$V.checks.txt $V.checks.txt
-  if [ "$MODE" != render ]; then s=$(date +%s); (cd $K && NOGATE=1 timeout $(tmo 2400) bash tools/review.sh $V > /tmp/$V.review.log 2>&1); log "$V: review stills $(( $(date +%s) - s ))s"
+  if [ "$MODE" != render ] && [ "$MODE" != demo ]; then s=$(date +%s); (cd $K && NOGATE=1 timeout $(tmo 2400) bash tools/review.sh $V > /tmp/$V.review.log 2>&1); log "$V: review stills $(( $(date +%s) - s ))s"
   [ -f $D/review/sheet.jpg ] && python3 -c "from PIL import Image;i=Image.open('$D/review/sheet.jpg');i.thumbnail((1400,4000));i.save('/tmp/$V.sheet.jpg',quality=80)" && emit /tmp/$V.sheet.jpg $V.sheet.jpg; fi
   [ "$MODE" = stills ] && continue
   [ $(left) -lt 600 ] && { log "$V: render skipped, out of time ($(left)s left)"; continue; }
