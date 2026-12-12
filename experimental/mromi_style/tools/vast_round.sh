@@ -34,10 +34,10 @@ on_sig() { trap '' INT TERM HUP; echo "signal: destroying instance ${ID:-none} n
 trap on_sig INT TERM HUP
 # 1. cheapest verified offer
 Q=$(python3 - "$GPUS" "$MAX_PRICE" <<'E'
-import json, sys
+import json, sys, os
 g=[x.strip() for x in sys.argv[1].split(',')]
 print(json.dumps({"verified":{"eq":True},"rentable":{"eq":True},"rented":{"eq":False},"num_gpus":{"eq":1},"gpu_name":{"in":g},
- "reliability2":{"gte":0.98},"inet_down":{"gte":500},"disk_space":{"gte":30},"inet_down_cost":{"lte":0.005},"inet_up_cost":{"lte":0.01},"cpu_cores_effective":{"gte":8},"cpu_ram":{"gte":16000},"direct_port_count":{"gte":1},
+ "reliability2":{"gte":float(os.environ.get('MIN_REL','0.99'))},"inet_down":{"gte":float(os.environ.get('MIN_DOWN','800'))},"inet_up":{"gte":float(os.environ.get('MIN_UP','200'))},"disk_space":{"gte":30},"inet_down_cost":{"lte":0.005},"inet_up_cost":{"lte":0.01},"cpu_cores_effective":{"gte":8},"cpu_ram":{"gte":16000},"direct_port_count":{"gte":1},
  "dph_total":{"lte":float(sys.argv[2])},"type":"on-demand","order":[["dph_total","asc"]],"limit":64}))
 E
 )
