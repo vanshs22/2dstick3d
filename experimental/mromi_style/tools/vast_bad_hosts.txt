@@ -1,0 +1,3 @@
+# machine_id  then notes. vast_round.sh skips these hosts and adds a host here when its image pull fails.
+# Demo 1 (offer 61536953) and demo 3 (offer 61536960, instance 65410864) both failed the pull in Poland with unexpected_eof_while_reading;
+# their machine ids were not logged, so AVOID_GEO skips Poland instead.

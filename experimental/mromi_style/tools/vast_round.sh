@@ -8,12 +8,12 @@
 # usage: VAST_API_KEY=... bash experimental/mromi_style/tools/vast_round.sh <branch> <round-name> "<video> <video> ..." [MODE=all|voice|stills|render|demo]
 # env: GL=<flag set> to skip the GL probe (an earlier round's working set), IMAGE (default nvidia/cuda:12.4.1-base-ubuntu22.04: small, quick to pull)
 #      BUDGET (default 0.10 USD: GPU + storage + network; the instance is destroyed before it is reached), DISK (GB, default 30)
-#      MAX_PRICE ($/h, default 0.10), MAX_MIN (default 95: the run never goes past this, so it ends before a 2-hour background limit), PULL_MIN (default 8: destroy if the instance is not running by then, i.e. a slow image pull), NOLOG_MIN (default 6: destroy if the box has printed nothing that long after it started running), GPUS (default "RTX 3060,RTX 3070,RTX 3080,RTX 4060,RTX 4060 Ti,RTX 3060 Ti")
+#      MAX_PRICE ($/h, default 0.10), MAX_MIN (default 95: the run never goes past this, so it ends before a 2-hour background limit), PULL_MIN (default 4: destroy if the instance is not running by then, i.e. a slow image pull), NOLOG_MIN (default 6: destroy if the box has printed nothing that long after it started running), GPUS (default "RTX 3060,RTX 3070,RTX 3080,RTX 4060,RTX 4060 Ti,RTX 3060 Ti")
 set -u
 BRANCH=$1; ROUND=$2; VIDEOS=$3; MODE=${4:-all}
 : "${VAST_API_KEY:?set VAST_API_KEY}"
 START=$(date +%s); MAX_MIN=${MAX_MIN:-95}; NOLOG_MIN=${NOLOG_MIN:-6}; BUDGET=${BUDGET:-0.10}; DISK=${DISK:-30}
-TOKEN=$(head -c 12 /dev/urandom | od -An -tx1 | tr -d ' \n'); IMAGE=${IMAGE:-nvidia/cuda:12.4.1-base-ubuntu22.04}; PULL_MIN=${PULL_MIN:-8}; MAX_PRICE=${MAX_PRICE:-0.10}; GPUS=${GPUS:-"RTX 3060,RTX 3070,RTX 3080,RTX 4060,RTX 4060 Ti,RTX 3060 Ti,RTX 2060,RTX 2070,RTX 2080,RTX 3050,GTX 1080 Ti"}
+TOKEN=$(head -c 12 /dev/urandom | od -An -tx1 | tr -d ' \n'); IMAGE=${IMAGE:-nvidia/cuda:12.4.1-base-ubuntu22.04}; PULL_MIN=${PULL_MIN:-4}; MAX_PRICE=${MAX_PRICE:-0.10}; GPUS=${GPUS:-"RTX 3060,RTX 3070,RTX 3080,RTX 4060,RTX 4060 Ti,RTX 3060 Ti,RTX 2060,RTX 2070,RTX 2080,RTX 3050,GTX 1080 Ti"}
 MARGIN=${MARGIN:-0.01}; BWGB=${BWGB:-3.5}; MIN_CAP=${MIN_CAP:-25}   # small budgets: MARGIN=0.004 BWGB=1.5 MIN_CAP=15
 API=${VAST_API:-https://console.vast.ai/api/v0}; H="Authorization: Bearer $VAST_API_KEY"
 ROOT=$(git rev-parse --show-toplevel); OUT=$ROOT/experimental/mromi_style/rounds/$ROUND; mkdir -p $OUT; LOG=$OUT/instance.log
@@ -38,14 +38,24 @@ import json, sys
 g=[x.strip() for x in sys.argv[1].split(',')]
 print(json.dumps({"verified":{"eq":True},"rentable":{"eq":True},"rented":{"eq":False},"num_gpus":{"eq":1},"gpu_name":{"in":g},
  "reliability2":{"gte":0.98},"inet_down":{"gte":500},"disk_space":{"gte":30},"inet_down_cost":{"lte":0.005},"inet_up_cost":{"lte":0.01},"cpu_cores_effective":{"gte":8},"cpu_ram":{"gte":16000},"direct_port_count":{"gte":1},
- "dph_total":{"lte":float(sys.argv[2])},"type":"on-demand","order":[["dph_total","asc"]],"limit":5}))
+ "dph_total":{"lte":float(sys.argv[2])},"type":"on-demand","order":[["dph_total","asc"]],"limit":64}))
 E
 )
-OFFER=$(curl -s -m 60 -G -H "$H" --data-urlencode "q=$Q" $API/bundles/ | python3 -c "
-import sys,json; o=json.load(sys.stdin).get('offers',[])
-if not o: sys.exit('no offer under the price cap')
-x=o[0]; print(x['id'], x['dph_total'], x.get('storage_cost') or 0, x.get('inet_down_cost') or 0, x.get('inet_up_cost') or 0, x['gpu_name'].replace(' ','_'), x.get('cpu_cores_effective'), (x.get('geolocation') or '').replace(' ','_'))") || { echo "offer search failed"; exit 1; }
-echo "offer: $OFFER"; read OID DPH STO IDN IUP GNAME _ <<<"$OFFER"
+# hosts: skip countries in AVOID_GEO and machines in tools/vast_bad_hosts.txt (hosts whose image pull failed before);
+# among the rest take the cheapest in PREFER_GEO if any, else the cheapest overall
+BAD=$(dirname "$0")/vast_bad_hosts.txt; AVOID_GEO=${AVOID_GEO:-"Poland, PL"}; PREFER_GEO=${PREFER_GEO:-"US,CA"}
+OFFER=$(curl -s -m 60 -G -H "$H" --data-urlencode "q=$Q" $API/bundles/ | AVOID_GEO="$AVOID_GEO" PREFER_GEO="$PREFER_GEO" BAD="$BAD" python3 -c "
+import sys,json,os; o=json.load(sys.stdin).get('offers',[])
+bad=set(l.split()[0] for l in open(os.environ['BAD']) if l.strip() and not l.startswith('#')) if os.path.exists(os.environ['BAD']) else set()
+geo=lambda x: (x.get('geolocation') or '')
+cc=lambda x: geo(x).split(',')[-1].strip()
+av=[a.strip() for a in os.environ['AVOID_GEO'].split(';') if a.strip()] + [a.strip() for a in os.environ['AVOID_GEO'].split(',') if len(a.strip())==2]
+ok=[x for x in o if str(x.get('machine_id')) not in bad and str(x.get('host_id')) not in bad and not any(a and (a==geo(x) or a==cc(x) or a in geo(x)) for a in av)]
+print(f'{len(o)} offers, {len(o)-len(ok)} skipped (avoided country or bad host)', file=sys.stderr)
+if not ok: sys.exit('no offer under the price cap outside the avoided hosts')
+pref=[x for x in ok if cc(x) in [p.strip() for p in os.environ['PREFER_GEO'].split(',')]]
+x=(pref or ok)[0]; print(x['id'], x['dph_total'], x.get('storage_cost') or 0, x.get('inet_down_cost') or 0, x.get('inet_up_cost') or 0, x['gpu_name'].replace(' ','_'), x.get('cpu_cores_effective'), (x.get('geolocation') or '').replace(' ','_'), x.get('machine_id'), x.get('host_id'))") || { echo "offer search failed"; exit 1; }
+echo "offer: $OFFER"; read OID DPH STO IDN IUP GNAME _ OGEO MID HID <<<"$OFFER"
 # spend cap: price per hour = GPU price + storage for DISK GB (counted on top even if dph_total already has it), plus downloads
 # (image ~1 GB, source 0.4 GB, npm/models/textures ~1.5 GB: 3.5 GB counted) and uploads (0.1 GB). The run stops at BUDGET - $0.01.
 read RATE BW CAP_MIN WORST <<<"$(python3 -c "
@@ -89,7 +99,7 @@ while [ $(date +%s) -lt $END ]; do
   echo "[$(( ($(date +%s) - RENT) / 60 ))m spent~$(spent) USD] instance=$ST $MSG | ${L:-no box log yet}"
   [ -f $LOG ] && grep -q '==DONE==' $LOG && { DONE=1; break; }
   [ $RUNAT = 0 ] && [ "$ST" = running ] && { RUNAT=$(date +%s); echo "box running after $(( (RUNAT - RENT) / 60 )) min (image pulled)"; }
-  if [ $RUNAT = 0 ] && [ $(date +%s) -gt $(( RENT + PULL_MIN * 60 )) ]; then echo "FAIL FAST: instance not running after $PULL_MIN min (image pull too slow: $ST $MSG)"; break; fi
+  if [ $RUNAT = 0 ] && [ $(date +%s) -gt $(( RENT + PULL_MIN * 60 )) ]; then echo "FAIL FAST: instance not running after $PULL_MIN min (image pull too slow: $ST $MSG)"; echo "$MID host=$HID $OGEO pull failed $(date -u +%F) round=$ROUND" >> "$BAD"; break; fi
   if [ $RUNAT != 0 ] && [ $SEEN = 0 ] && [ $(date +%s) -gt $(( RUNAT + NOLOG_MIN * 60 )) ]; then echo "FAIL FAST: no box log $NOLOG_MIN min after it started running ($ST $MSG)"; break; fi
   case $ST in exited|offline|stopped) echo "instance $ST: stopping"; break;; esac
 done
@@ -123,4 +133,4 @@ L=open(sys.argv[1], errors='replace').read().split('==DONE==')[0].splitlines()
 open(os.path.join(sys.argv[2], 'box.log'), 'w').write('\n'.join(L)[-200000:])
 E
 rm -f $LOG
-cd $ROOT && git add experimental/mromi_style/rounds/$ROUND && git commit -qm "GPU round $ROUND results ($VIDEOS)" && git pull -q --rebase origin $BRANCH && git push -q origin HEAD:$BRANCH && echo "pushed results to $BRANCH"
+cd $ROOT && git add experimental/mromi_style/rounds/$ROUND experimental/mromi_style/tools/vast_bad_hosts.txt 2>/dev/null; git add experimental/mromi_style/rounds/$ROUND && git commit -qm "GPU round $ROUND results ($VIDEOS)" && git pull -q --rebase origin $BRANCH && git push -q origin HEAD:$BRANCH && echo "pushed results to $BRANCH"
