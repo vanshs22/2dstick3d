@@ -21,15 +21,22 @@ log "start branch=$BRANCH videos=$VIDEOS mode=$MODE"; nvidia-smi --query-gpu=nam
 export DEBIAN_FRONTEND=noninteractive
 # 1. small apt step in the background (ffmpeg; xz for the static fallback); the playwright image has the Chrome libraries and fonts
 # (small base image: Chrome's system libraries and fonts come from here; --no-install-recommends keeps it short)
-( apt-get update -qq && apt-get install -y -qq --no-install-recommends ca-certificates ffmpeg xz-utils fonts-dejavu-core libnss3 libatk1.0-0 \
+( timeout 400 bash -c 'apt-get update -qq && apt-get install -y -qq --no-install-recommends ca-certificates ffmpeg xz-utils fonts-dejavu-core libnss3 libatk1.0-0 \
   libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxrandr2 libxfixes3 libgbm1 libpango-1.0-0 libcairo2 \
-  libasound2 libegl1 libgl1 libgles2 libvulkan1 mesa-vulkan-drivers ) >/tmp/apt.log 2>&1 & P_APT=$!
+  libasound2 libegl1 libgl1 libgles2 libvulkan1 mesa-vulkan-drivers'; r=$?; touch /tmp/st.apt; exit $r ) >/tmp/apt.log 2>&1 & P_APT=$!
+# heartbeat: every 40 s during setup, which steps are still running and how far they are (a stall shows within a minute)
+hb() { while [ -f /tmp/setup.running ]; do sleep 40; [ -f /tmp/setup.running ] || break
+  R=""; for n in $(cat /tmp/setup.running); do [ -f /tmp/st.$n ] || R="$R $n"; done
+  log "still running:${R:- none} | node_modules $(du -sm /w/$K/node_modules 2>/dev/null | cut -f1)MB, chrome $(du -sm /root/.cache/chrome /w/$K/node_modules/.remotion 2>/dev/null | awk '{s+=$1}END{print s+0}')MB, models $(ls /w/$K/public/models 2>/dev/null | wc -l), pbr $(ls /w/$K/public/pbr 2>/dev/null | wc -l), last npm: $(tail -c 120 /tmp/npm.log 2>/dev/null | tr '\n' ' ')"; done; }
+step() { touch /tmp/st.$1; }   # marks a background step finished
+echo "apt node npm chrome python assets" > /tmp/setup.running; K=experimental/mromi_style/kit
+( timeout 240 bash -c 'command -v node >/dev/null || curl -fsSL -m 200 https://nodejs.org/dist/v22.12.0/node-v22.12.0-linux-x64.tar.gz | tar xz -C /usr/local --strip-components=1' ) >/tmp/node.log 2>&1 & P_NODE=$!
 # 2. source: a tarball from codeload (no git needed)
-mkdir -p /w && curl -fsSL "https://codeload.github.com/$GH/tar.gz/refs/heads/$BRANCH" | tar xz -C /w --strip-components=1 \
+log "source download"; mkdir -p /w && curl -fsSL -m 240 "https://codeload.github.com/$GH/tar.gz/refs/heads/$BRANCH" | tar xz -C /w --strip-components=1 \
   || { log "source download failed"; echo "==DONE=="; sleep infinity; }
-log "source ok ($(curl -fsS https://api.github.com/repos/$GH/commits/$BRANCH 2>/dev/null | grep -m1 '"sha"' | cut -c13-19))"
-cd /w; K=experimental/mromi_style/kit; SK=skill/rick-stickman-3d
-command -v node >/dev/null || { curl -fsSL https://nodejs.org/dist/v22.12.0/node-v22.12.0-linux-x64.tar.gz | tar xz -C /usr/local --strip-components=1; log "node $(node -v) (nodejs.org tarball)"; }
+log "source ok ($(curl -fsS -m 15 https://api.github.com/repos/$GH/commits/$BRANCH 2>/dev/null | grep -m1 '"sha"' | cut -c13-19))"
+cd /w; SK=skill/rick-stickman-3d; hb & P_HB=$!
+wait $P_NODE; step node; log "node $(node -v 2>/dev/null || echo MISSING: $(tail -2 /tmp/node.log))"
 # result server: only /<TOKEN>/<file> from /out, nothing else
 mkdir -p /out; TOKEN=${TOKEN:-t$RANDOM$RANDOM}
 node -e "const h=require('http'),f=require('fs'),p=require('path');h.createServer((q,r)=>{const m=q.url.match(/^\/([^/]+)\/([A-Za-z0-9._-]+)\$/);
@@ -40,23 +47,26 @@ tmo() { local l=$(( $(left) - 120 )); [ $l -gt $1 ] && echo $1 || echo $(( l > 0
 # does any video in the batch need a voice?
 NV=0; for V in $VIDEOS; do D=$K/src/videos/$V; [ -f $D/script.txt ] && [ ! -f $D/audio/words.json ] && [ "$MODE" != stills ] && NV=1; done
 # 3. node deps + the remotion headless shell
-( cd $K && (npm ci --no-audit --no-fund || npm install --no-audit --no-fund) && npx remotion browser ensure ) >/tmp/npm.log 2>&1 & P_NPM=$!
+( cd $K && timeout 480 npm ci --no-audit --no-fund --fetch-timeout=60000 --fetch-retries=2 --loglevel=http; r=$?; touch /tmp/st.npm; exit $r ) >/tmp/npm.log 2>&1 & P_NPM=$!
 # 4. python: uv (fast installer) makes a venv with its own python 3.10 (the image's python is not needed); packages install in the background
-curl -LsSf https://astral.sh/uv/install.sh 2>/dev/null | sh >/tmp/uv.log 2>&1; export PATH=/opt/py/bin:/root/.local/bin:$PATH
+curl -LsSf -m 60 https://astral.sh/uv/install.sh 2>/dev/null | timeout 90 sh >/tmp/uv.log 2>&1; export PATH=/opt/py/bin:/root/.local/bin:$PATH
 PK="numpy pillow opencv-python-headless pandas"; [ $NV = 1 ] && PK="$PK cmudict piper-tts faster-whisper"
-if uv venv -q --python 3.10 /opt/py >>/tmp/uv.log 2>&1; then log "venv ok (uv)"; ( VIRTUAL_ENV=/opt/py uv pip install -q $PK ) >/tmp/pip.log 2>&1 & P_PY=$!
+if timeout 120 uv venv -q --python 3.10 /opt/py >>/tmp/uv.log 2>&1; then log "venv ok (uv)"; ( VIRTUAL_ENV=/opt/py timeout 400 uv pip install -q $PK; r=$?; touch /tmp/st.python; exit $r ) >/tmp/pip.log 2>&1 & P_PY=$!
 else log "uv failed ($(tail -1 /tmp/uv.log)), falling back to apt python + pip"; while kill -0 $P_APT 2>/dev/null; do sleep 2; done; apt-get install -y -qq python3-venv python3-pip >/dev/null 2>&1
-  python3 -m venv /opt/py; ( /opt/py/bin/pip install -q $PK ) >/tmp/pip.log 2>&1 & P_PY=$!; fi
+  python3 -m venv /opt/py; ( timeout 400 /opt/py/bin/pip install -q $PK; r=$?; touch /tmp/st.python; exit $r ) >/tmp/pip.log 2>&1 & P_PY=$!; fi
 # 5. voice model (only when needed)
 export PIPER_MODEL=/root/.cache/toolchain/voices/en_US-ryan-high.onnx HF_HOME=/root/.cache/hf
 if [ $NV = 1 ]; then ( mkdir -p /root/.cache/toolchain/voices && cd /root/.cache/toolchain/voices && for f in en_US-ryan-high.onnx en_US-ryan-high.onnx.json; do
-  curl -fsSL -o $f https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/ryan/high/$f & done; wait ) >/tmp/voice.log 2>&1 & P_VO=$!; else P_VO=; fi
-# 6. assets: PBR sets and models, 12 downloads at once (fetch_assets.py then only checks sha256 and writes ph_dims)
-( cd $K && python3 - <<'PY'
+  curl -fsSL -m 180 -o $f https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/ryan/high/$f & done; wait ) >/tmp/voice.log 2>&1 & P_VO=$!; else P_VO=; fi
+# 6. assets: the models the batch's videos name, plus PBR sets, 12 downloads at once, every curl time-limited
+( export VIDEOS; cd $K && timeout 600 python3 - <<'PY'
 import json, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 cat = json.load(open('assets/catalog.json'))
-ids = [e['id'] for e in cat if e['src'] == 'polyhaven']
+import os, re
+txt = ''.join(open(os.path.join(r, f), errors='ignore').read() for v in os.environ['VIDEOS'].split() for r, _, fs in os.walk('src/videos/' + v) for f in fs if f.endswith(('.json', '.ts', '.tsx')))
+ids = [e['id'] for e in cat if e['src'] == 'polyhaven' and re.search(r'\b' + re.escape(e['id']) + r'\b', txt)]
+print('models used by the batch:', len(ids), flush=True)
 def one(i): return subprocess.run([sys.executable, '../fetch_models.py', 'public/models', i], capture_output=True, text=True).stdout.strip()
 with ThreadPoolExecutor(12) as ex: out = list(ex.map(one, ids))
 print(sum(o.startswith('ok') for o in out), 'of', len(ids), 'models ok'); [print(o) for o in out if not o.startswith('ok')]
@@ -75,20 +85,26 @@ for k, a in ns['HDR'].items():
 with ThreadPoolExecutor(12) as ex: list(ex.map(lambda j: curl(*j), jobs))
 print(len(jobs), 'pbr files')
 PY
-) >/tmp/assets.log 2>&1 & P_AS=$!
+touch /tmp/st.assets ) >/tmp/assets.log 2>&1 & P_AS=$!
 w() { wait $2 && log "$1 ok" || { log "$1 FAILED: $(tail -3 $3 | tr '\n' ' ' | cut -c1-300)"; }; }
-w apt $P_APT /tmp/apt.log; w npm $P_NPM /tmp/npm.log; w python $P_PY /tmp/pip.log; [ -n "$P_VO" ] && w voice-model $P_VO /tmp/voice.log; w assets $P_AS /tmp/assets.log
+w npm $P_NPM /tmp/npm.log
+# chrome headless shell: remotion's own download (2 min limit), else straight from Chrome for Testing (3 min limit)
+log "chrome download"; (cd $K && timeout 120 npx remotion browser ensure) >/tmp/chrome.log 2>&1 || {
+  log "remotion browser ensure failed or slow, trying Chrome for Testing"; U=$(curl -fsS -m 30 https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions-with-downloads.json | \
+  python3 -c "import sys,json;print([d['url'] for d in json.load(sys.stdin)['channels']['Stable']['downloads']['chrome-headless-shell'] if d['platform']=='linux64'][0])")
+  mkdir -p /root/.cache/chrome && curl -fsSL -m 180 -o /tmp/chs.zip "$U" && python3 -c "import zipfile;zipfile.ZipFile('/tmp/chs.zip').extractall('/root/.cache/chrome')" && chmod +x /root/.cache/chrome/*/chrome-headless-shell; } >>/tmp/chrome.log 2>&1
+step chrome; w apt $P_APT /tmp/apt.log; w python $P_PY /tmp/pip.log; [ -n "$P_VO" ] && w voice-model $P_VO /tmp/voice.log; w assets $P_AS /tmp/assets.log
 export VIRTUAL_ENV=/opt/py; grep -m1 'models ok' /tmp/assets.log | sed 's/^/==LOG== /'
-(cd $K && python3 tools/fetch_assets.py > /tmp/assets2.log 2>&1) && log "asset check ok ($(du -sh $K/public | cut -f1))" || log "asset check: $(tail -3 /tmp/assets2.log | tr '\n' ' ' | cut -c1-300)"
+log "assets: $(ls $K/public/models | wc -l) models, $(ls $K/public/pbr | wc -l) pbr files ($(du -sh $K/public | cut -f1))"
 export CHROME=$(find /w/$K/node_modules/.remotion /root/.cache -name chrome-headless-shell -type f 2>/dev/null | head -1)
 [ -x "$CHROME" ] || export CHROME=$(ls -d /ms-playwright/chromium_headless_shell-*/chrome-linux/headless_shell 2>/dev/null | head -1)
-log "setup done: chrome=$CHROME"
+rm -f /tmp/setup.running; kill $P_HB 2>/dev/null; log "setup done: chrome=${CHROME:-MISSING}"
 # GL: the first flag set that renders a non-black still on the GPU wins; else software (swangle). GL=<set> in the env skips this.
 export RES=720 P=${P:-$(( $(nproc) / 3 > 1 ? $(nproc) / 3 : 2 ))}
 V1=; for V in $VIDEOS; do [ -f $K/src/videos/$V/plan/shots.json ] && { V1=$V; break; }; done; GLOK=${GL:-}
 if [ -z "$GLOK" ] && [ -n "$V1" ]; then
-  for g in angle-egl egl vulkan; do
-    s=$(date +%s); (cd $K && NOGATE=1 GL=$g timeout $([ "$MODE" = demo ] && echo 120 || echo 200) bash tools/stills.sh $V1 /tmp/gl_$g 30 >/tmp/gl_$g.log 2>&1); cp /tmp/gl_$g/f30.png /tmp/gl_$g.png 2>/dev/null
+  for g in angle-egl egl $([ "$MODE" = demo ] || echo vulkan); do log "GL probe $g";
+    s=$(date +%s); (cd $K && NOGATE=1 GL=$g timeout $([ "$MODE" = demo ] && echo 90 || echo 200) bash tools/stills.sh $V1 /tmp/gl_$g 30 >/tmp/gl_$g.log 2>&1); cp /tmp/gl_$g/f30.png /tmp/gl_$g.png 2>/dev/null
     if [ -s /tmp/gl_$g.png ] && python3 -c "import sys;from PIL import Image;import numpy as n;a=n.asarray(Image.open('/tmp/gl_$g.png').convert('L'));sys.exit(0 if a.mean()>8 else 1)"; then
       GLOK=$g; cp /tmp/gl_$g.png /out/$V1.glstill.png 2>/dev/null && echo "==OUT== $V1.glstill.png $(stat -c %s /out/$V1.glstill.png)"; log "GL $g works ($(( $(date +%s) - s ))s for one still)"; break; else log "GL $g failed: $(grep -i -m1 'error' /tmp/gl_$g/log30.txt /tmp/gl_$g.log 2>/dev/null | cut -c1-200)"; fi
   done
@@ -110,7 +126,7 @@ for V in $VIDEOS; do
   if [ "$MODE" != render ] && [ "$MODE" != demo ]; then s=$(date +%s); (cd $K && NOGATE=1 timeout $(tmo 2400) bash tools/review.sh $V > /tmp/$V.review.log 2>&1); log "$V: review stills $(( $(date +%s) - s ))s"
   [ -f $D/review/sheet.jpg ] && python3 -c "from PIL import Image;i=Image.open('$D/review/sheet.jpg');i.thumbnail((1400,4000));i.save('/tmp/$V.sheet.jpg',quality=80)" && emit /tmp/$V.sheet.jpg $V.sheet.jpg; fi
   [ "$MODE" = stills ] && continue
-  [ $(left) -lt 600 ] && { log "$V: render skipped, out of time ($(left)s left)"; continue; }
+  [ $(left) -lt $([ "$MODE" = demo ] && echo 120 || echo 600) ] && { log "$V: render skipped, out of time ($(left)s left)"; continue; }
   s=$(date +%s); (cd $K && TEST_DRAFT=1 timeout $(tmo 3600) bash tools/render.sh $V /tmp/$V.full.mp4 > /tmp/$V.render.log 2>&1); log "$V: render $(( $(date +%s) - s ))s: $(tail -1 /tmp/$V.render.log)"
   if [ -f /tmp/$V.full.mp4 ]; then ffmpeg -y -loglevel error -i /tmp/$V.full.mp4 -c:v libx264 -crf 30 -preset medium -c:a aac -b:a 64k /tmp/$V.mp4; emit /tmp/$V.mp4 $V.mp4
   else tail -20 /tmp/$V.render.log; ls $K/build/$V.parts/*.log 2>/dev/null | head -1 | xargs -r tail -15; fi

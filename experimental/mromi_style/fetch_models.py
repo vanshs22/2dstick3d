@@ -7,10 +7,10 @@ fire_hydrant street_lamp_01 painted_wooden_bench metal_trash_can planter_box_01 
 wooden_bookshelf_worn Shelf_01 WoodenTable_01 WoodenChair_01 book_encyclopedia_set_01 decorative_book_set_01 vintage_oil_lamp potted_plant_01 Rockingchair_01""".split()
 def get(u, p):
     os.makedirs(os.path.dirname(p), exist_ok=True)
-    subprocess.run(["curl", "-sfL", "-o", p, u], check=True)
+    subprocess.run(["curl", "-sfL", "-m", "120", "--retry", "2", "-o", p, u], check=True)
 for n in NAMES:
     try:
-        g = json.loads(subprocess.check_output(["curl", "-sf", f"https://api.polyhaven.com/files/{n}"]))["gltf"]["1k"]["gltf"]
+        g = json.loads(subprocess.check_output(["curl", "-sf", "-m", "30", "--retry", "2", f"https://api.polyhaven.com/files/{n}"]))["gltf"]["1k"]["gltf"]
         d = f"{OUT}/{n}"
         get(g["url"], f"{d}/{n}.gltf")
         for rel, v in g.get("include", {}).items(): get(v["url"], f"{d}/{rel}")

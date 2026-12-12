@@ -13,7 +13,8 @@ set -u
 BRANCH=$1; ROUND=$2; VIDEOS=$3; MODE=${4:-all}
 : "${VAST_API_KEY:?set VAST_API_KEY}"
 START=$(date +%s); MAX_MIN=${MAX_MIN:-95}; NOLOG_MIN=${NOLOG_MIN:-6}; BUDGET=${BUDGET:-0.10}; DISK=${DISK:-30}
-TOKEN=$(head -c 12 /dev/urandom | od -An -tx1 | tr -d ' \n'); IMAGE=${IMAGE:-nvidia/cuda:12.4.1-base-ubuntu22.04}; PULL_MIN=${PULL_MIN:-8}; MAX_PRICE=${MAX_PRICE:-0.10}; GPUS=${GPUS:-"RTX 3060,RTX 3070,RTX 3080,RTX 4060,RTX 4060 Ti,RTX 3060 Ti"}
+TOKEN=$(head -c 12 /dev/urandom | od -An -tx1 | tr -d ' \n'); IMAGE=${IMAGE:-nvidia/cuda:12.4.1-base-ubuntu22.04}; PULL_MIN=${PULL_MIN:-8}; MAX_PRICE=${MAX_PRICE:-0.10}; GPUS=${GPUS:-"RTX 3060,RTX 3070,RTX 3080,RTX 4060,RTX 4060 Ti,RTX 3060 Ti,RTX 2060,RTX 2070,RTX 2080,RTX 3050,GTX 1080 Ti"}
+MARGIN=${MARGIN:-0.01}; BWGB=${BWGB:-3.5}; MIN_CAP=${MIN_CAP:-25}   # small budgets: MARGIN=0.004 BWGB=1.5 MIN_CAP=15
 API=${VAST_API:-https://console.vast.ai/api/v0}; H="Authorization: Bearer $VAST_API_KEY"
 ROOT=$(git rev-parse --show-toplevel); OUT=$ROOT/experimental/mromi_style/rounds/$ROUND; mkdir -p $OUT; LOG=$OUT/instance.log
 ID=""
@@ -48,9 +49,9 @@ echo "offer: $OFFER"; read OID DPH STO IDN IUP GNAME _ <<<"$OFFER"
 # spend cap: price per hour = GPU price + storage for DISK GB (counted on top even if dph_total already has it), plus downloads
 # (image ~1 GB, source 0.4 GB, npm/models/textures ~1.5 GB: 3.5 GB counted) and uploads (0.1 GB). The run stops at BUDGET - $0.01.
 read RATE BW CAP_MIN WORST <<<"$(python3 -c "
-r=$DPH+$STO*$DISK/730; bw=3.5*$IDN+0.1*$IUP; cap=min(int(($BUDGET-0.01-bw)/r*60), $MAX_MIN); print(round(r,4), round(bw,4), cap, round(r*cap/60+bw,3))")"
+r=$DPH+$STO*$DISK/730; bw=$BWGB*$IDN+0.1*$IUP; cap=min(int(($BUDGET-$MARGIN-bw)/r*60), $MAX_MIN); print(round(r,4), round(bw,4), cap, round(r*cap/60+bw,3))")"
 echo "price $RATE USD/h + about $BW USD network: hard stop after $CAP_MIN min, worst case $WORST USD (budget $BUDGET)"
-[ "$CAP_MIN" -ge 25 ] || { echo "no offer cheap enough for a useful run inside $BUDGET USD: nothing rented"; exit 1; }
+[ "$CAP_MIN" -ge "$MIN_CAP" ] || { echo "no offer cheap enough for a useful run inside $BUDGET USD: nothing rented"; exit 1; }
 PRE=$(date +%s); BOX_END_EPOCH=$(( PRE + (CAP_MIN - 6) * 60 ))
 # 2. create (the container's command is the box script, so its output is the instance log)
 BOX="(command -v curl >/dev/null || (apt-get update -qq && apt-get install -y -qq curl ca-certificates)) >/dev/null 2>&1; curl -fsSL https://raw.githubusercontent.com/vanshs22/2dstick3d/$BRANCH/experimental/mromi_style/tools/vast_box.sh -o /root/box.sh && bash /root/box.sh"
