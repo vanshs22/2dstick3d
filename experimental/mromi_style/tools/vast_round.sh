@@ -112,7 +112,7 @@ for f in $( [ -f $LOG ] && grep -o '==OUT== [^ ]*' $LOG | awk '{print $2}' | sor
   if [ "$IP" != - ] && [ "$PORT" != - ] && curl -sf -m 60 -o $OUT/$f "http://$IP:$PORT/$TOKEN/$f"; then echo "got $f ($(stat -c %s $OUT/$f) bytes)"; else echo "http failed: $f"; rm -f $OUT/$f; MISS=1; fi
 done
 if [ $MISS = 1 ] && [ $DONE = 1 ] && [ $(( HARD - $(date +%s) )) -gt 100 ]; then
-  echo "fetching the base64 dump from the log"; for i in 1 2; do getlog 2000000 && grep -q '==DUMPED==' $LOG && break; nap 30; done
+  echo "fetching the base64 dump from the log"; for i in 1 2; do getlog 20000 && grep -q '==DUMPED==' $LOG && break; nap 30; done
   python3 - $LOG $OUT <<'E'
 import sys, base64, os, re
 L=open(sys.argv[1], errors='replace').read().splitlines(); out=sys.argv[2]; cur=None; buf=[]

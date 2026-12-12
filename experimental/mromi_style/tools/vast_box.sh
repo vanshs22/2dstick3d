@@ -50,7 +50,7 @@ NV=0; for V in $VIDEOS; do D=$K/src/videos/$V; [ -f $D/script.txt ] && [ ! -f $D
 ( cd $K && timeout 480 npm ci --no-audit --no-fund --fetch-timeout=60000 --fetch-retries=2 --loglevel=http; r=$?; touch /tmp/st.npm; exit $r ) >/tmp/npm.log 2>&1 & P_NPM=$!
 # 4. python: uv (fast installer) makes a venv with its own python 3.10 (the image's python is not needed); packages install in the background
 curl -LsSf -m 60 https://astral.sh/uv/install.sh 2>/dev/null | timeout 90 sh >/tmp/uv.log 2>&1; export PATH=/opt/py/bin:/root/.local/bin:$PATH
-PK="numpy pillow opencv-python-headless pandas"; [ $NV = 1 ] && PK="$PK cmudict piper-tts faster-whisper"
+PK="numpy pillow opencv-python-headless pandas jsonschema"; [ $NV = 1 ] && PK="$PK cmudict piper-tts faster-whisper"
 if timeout 120 uv venv -q --python 3.10 /opt/py >>/tmp/uv.log 2>&1; then log "venv ok (uv)"; ( VIRTUAL_ENV=/opt/py timeout 400 uv pip install -q $PK; r=$?; touch /tmp/st.python; exit $r ) >/tmp/pip.log 2>&1 & P_PY=$!
 else log "uv failed ($(tail -1 /tmp/uv.log)), falling back to apt python + pip"; while kill -0 $P_APT 2>/dev/null; do sleep 2; done; apt-get install -y -qq python3-venv python3-pip >/dev/null 2>&1
   python3 -m venv /opt/py; ( timeout 400 /opt/py/bin/pip install -q $PK; r=$?; touch /tmp/st.python; exit $r ) >/tmp/pip.log 2>&1 & P_PY=$!; fi
@@ -102,14 +102,17 @@ rm -f /tmp/setup.running; kill $P_HB 2>/dev/null; log "setup done: chrome=${CHRO
 # GL: the first flag set that renders a non-black still on the GPU wins; else software (swangle). GL=<set> in the env skips this.
 export RES=720 P=${P:-$(( $(nproc) / 3 > 1 ? $(nproc) / 3 : 2 ))}
 V1=; for V in $VIDEOS; do [ -f $K/src/videos/$V/plan/shots.json ] && { V1=$V; break; }; done; GLOK=${GL:-}
+log "nvidia graphics libs: egl vendor files: $(ls /usr/share/glvnd/egl_vendor.d /etc/glvnd/egl_vendor.d 2>/dev/null | tr '\n' ' ') | $(ls /usr/lib/x86_64-linux-gnu 2>/dev/null | grep -E 'libEGL_nvidia|libGLX_nvidia|libnvidia-glcore' | tr '\n' ' ') | vulkan icd: $(ls /usr/share/vulkan/icd.d /etc/vulkan/icd.d 2>/dev/null | tr '\n' ' ')"
 if [ -z "$GLOK" ] && [ -n "$V1" ]; then
-  for g in angle-egl egl $([ "$MODE" = demo ] || echo vulkan); do log "GL probe $g";
-    s=$(date +%s); (cd $K && NOGATE=1 GL=$g timeout $([ "$MODE" = demo ] && echo 90 || echo 200) bash tools/stills.sh $V1 /tmp/gl_$g 30 >/tmp/gl_$g.log 2>&1); cp /tmp/gl_$g/f30.png /tmp/gl_$g.png 2>/dev/null
+  s=$(date +%s); log "GL probe: bundle $V1"; (cd $K && VIDEO=$V1 timeout 240 npx remotion bundle src/index.ts --out-dir build/$V1 >/tmp/gl_bundle.log 2>&1) && log "bundle $(( $(date +%s) - s ))s" || log "bundle FAILED: $(tail -3 /tmp/gl_bundle.log | tr '\n' ' ' | cut -c1-300)"
+  for g in angle-egl egl vulkan; do log "GL probe $g"; s=$(date +%s)
+    (cd $K && timeout 100 npx remotion still build/$V1 Preview /tmp/gl_$g.png --frame=30 --browser-executable=$CHROME --chrome-mode=headless-shell --gl=$g --timeout=90000 --log=verbose >/tmp/gl_$g.log 2>&1); r=$?
     if [ -s /tmp/gl_$g.png ] && python3 -c "import sys;from PIL import Image;import numpy as n;a=n.asarray(Image.open('/tmp/gl_$g.png').convert('L'));sys.exit(0 if a.mean()>8 else 1)"; then
-      GLOK=$g; cp /tmp/gl_$g.png /out/$V1.glstill.png 2>/dev/null && echo "==OUT== $V1.glstill.png $(stat -c %s /out/$V1.glstill.png)"; log "GL $g works ($(( $(date +%s) - s ))s for one still)"; break; else log "GL $g failed: $(grep -i -m1 'error' /tmp/gl_$g/log30.txt /tmp/gl_$g.log 2>/dev/null | cut -c1-200)"; fi
+      GLOK=$g; cp /tmp/gl_$g.png /out/$V1.glstill.png && echo "==OUT== $V1.glstill.png $(stat -c %s /out/$V1.glstill.png)"; log "GL $g works ($(( $(date +%s) - s ))s for one still)"; break
+    else log "GL $g failed (exit $r, $(( $(date +%s) - s ))s): $(grep -iE 'error|fail|gpu|webgl|egl|vulkan' /tmp/gl_$g.log | tail -4 | tr '\n' ' ' | cut -c1-500)"; cp /tmp/gl_$g.log /out/gl_$g.log; echo "==OUT== gl_$g.log $(stat -c %s /out/gl_$g.log)"; fi
   done
 fi
-export GL=${GLOK:-swangle}; log "using GL=$GL P=$P"
+export GL=${GLOK:-swangle}; [ "$GL" = swangle ] && [ "$MODE" = demo ] && { export FRAMES=60 LOOK_TIER=preview; log "software GL in a demo: 60 frames at preview look"; }; log "using GL=$GL P=$P"
 emit() { [ -f "$1" ] || return; cp "$1" /out/$2; echo "==OUT== $2 $(stat -c %s /out/$2)"; }
 for V in $VIDEOS; do
   D=$K/src/videos/$V; [ -d $D ] || { log "$V: no folder"; continue; }
@@ -121,7 +124,7 @@ for V in $VIDEOS; do
   [ $(left) -lt 400 ] && { log "$V: skipped, out of time"; continue; }
   [ -f $D/plan/shots.json ] || { log "$V: no plan yet"; continue; }
   node $SK/tools/plan_build.mjs $K $V --check > /tmp/$V.build.log 2>&1; log "$V: $(grep -m1 'PLAN BUILD' /tmp/$V.build.log)"
-  (cd $K && GATE_WARN=1 bash tools/gate.sh $V > /tmp/$V.gate.log 2>&1); log "$V: $(tail -1 /tmp/$V.gate.log)"
+  if [ "$MODE" = demo ]; then : > /tmp/$V.gate.log; else (cd $K && GATE_WARN=1 bash tools/gate.sh $V > /tmp/$V.gate.log 2>&1); log "$V: $(tail -1 /tmp/$V.gate.log)"; fi   # demo: render.sh runs the gates itself
   cat /tmp/$V.build.log /tmp/$V.gate.log > /tmp/$V.checks.txt; emit /tmp/$V.checks.txt $V.checks.txt
   if [ "$MODE" != render ] && [ "$MODE" != demo ]; then s=$(date +%s); (cd $K && NOGATE=1 timeout $(tmo 2400) bash tools/review.sh $V > /tmp/$V.review.log 2>&1); log "$V: review stills $(( $(date +%s) - s ))s"
   [ -f $D/review/sheet.jpg ] && python3 -c "from PIL import Image;i=Image.open('$D/review/sheet.jpg');i.thumbnail((1400,4000));i.save('/tmp/$V.sheet.jpg',quality=80)" && emit /tmp/$V.sheet.jpg $V.sheet.jpg; fi
@@ -129,7 +132,9 @@ for V in $VIDEOS; do
   [ $(left) -lt $([ "$MODE" = demo ] && echo 120 || echo 600) ] && { log "$V: render skipped, out of time ($(left)s left)"; continue; }
   s=$(date +%s); (cd $K && TEST_DRAFT=1 timeout $(tmo 3600) bash tools/render.sh $V /tmp/$V.full.mp4 > /tmp/$V.render.log 2>&1); log "$V: render $(( $(date +%s) - s ))s: $(tail -1 /tmp/$V.render.log)"
   if [ -f /tmp/$V.full.mp4 ]; then ffmpeg -y -loglevel error -i /tmp/$V.full.mp4 -c:v libx264 -crf 30 -preset medium -c:a aac -b:a 64k /tmp/$V.mp4; emit /tmp/$V.mp4 $V.mp4
-  else tail -20 /tmp/$V.render.log; ls $K/build/$V.parts/*.log 2>/dev/null | head -1 | xargs -r tail -15; fi
+  else log "$V: no video from render.sh; render.log tail and first chunk log follow"; tail -30 /tmp/$V.render.log; ls $K/build/$V.parts/*.log 2>/dev/null | head -1 | xargs -r tail -20
+    : > /tmp/$V.plist; for p in $(ls /w/$K/build/$V.parts/*.mp4 2>/dev/null | sort -V); do ffprobe -v error "$p" >/dev/null 2>&1 && [ -s "$p" ] && echo "file '$p'" >> /tmp/$V.plist; done
+    if [ -s /tmp/$V.plist ]; then ffmpeg -y -loglevel error -f concat -safe 0 -i /tmp/$V.plist -c:v libx264 -crf 30 -preset veryfast -an /tmp/$V.partial.mp4 && emit /tmp/$V.partial.mp4 $V.partial.mp4; log "$V: partial video from $(wc -l < /tmp/$V.plist) finished chunks"; fi; fi
 done
 log "all done"; echo "==DONE=="
 sleep 30; for f in /out/*; do [ -f "$f" ] && { echo "==FILE $(basename $f)=="; base64 -w 120 "$f"; echo "==END=="; }; done; echo "==DUMPED=="; sleep infinity
