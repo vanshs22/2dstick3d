@@ -11,8 +11,8 @@
 #      demo = like render but only the first FRAMES frames (default 150 = 5 s) at the final look), BOX_END_EPOCH (stop time, unix seconds)
 #      TOKEN (random path part for the HTTP server), BOX_MIN (default 75)
 #      GL=<flag set> skips the GL probe (use the one an earlier round found working)
-# Fast setup (round 2+): the image is mcr.microsoft.com/playwright (Node 22, Chromium system libs, fonts already in it), so there is
-# no nodesource and no big apt step. Everything else runs side by side: npm ci + the remotion browser, ffmpeg (apt, small), uv for the
+# Fast setup: a small base image (nvidia/cuda base, ~100 MB, pulls in seconds); Node comes as the nodejs.org tarball, Chrome's
+# libraries from one short apt step. Everything else runs side by side: npm ci + the remotion browser, ffmpeg (apt, small), uv for the
 # Python venv (voice packages only when a video needs a voice), the voice model, PBR maps and the ~105 models (12 downloads at once).
 set -u; exec 2>&1
 T0=$(date +%s); log() { echo "==LOG== [$(( $(date +%s) - T0 ))s] $*"; }
@@ -20,13 +20,16 @@ MODE=${MODE:-all}; [ "$MODE" = render ] && export LOOK_TIER=${LOOK_TIER:-preview
 log "start branch=$BRANCH videos=$VIDEOS mode=$MODE"; nvidia-smi --query-gpu=name,driver_version --format=csv,noheader || log "no nvidia-smi"
 export DEBIAN_FRONTEND=noninteractive
 # 1. small apt step in the background (ffmpeg; xz for the static fallback); the playwright image has the Chrome libraries and fonts
-( apt-get update -qq && apt-get install -y -qq --no-install-recommends ffmpeg xz-utils libvulkan1 mesa-vulkan-drivers ) >/tmp/apt.log 2>&1 & P_APT=$!
+# (small base image: Chrome's system libraries and fonts come from here; --no-install-recommends keeps it short)
+( apt-get update -qq && apt-get install -y -qq --no-install-recommends ca-certificates ffmpeg xz-utils fonts-dejavu-core libnss3 libatk1.0-0 \
+  libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxrandr2 libxfixes3 libgbm1 libpango-1.0-0 libcairo2 \
+  libasound2 libegl1 libgl1 libgles2 libvulkan1 mesa-vulkan-drivers ) >/tmp/apt.log 2>&1 & P_APT=$!
 # 2. source: a tarball from codeload (no git needed)
 mkdir -p /w && curl -fsSL "https://codeload.github.com/$GH/tar.gz/refs/heads/$BRANCH" | tar xz -C /w --strip-components=1 \
   || { log "source download failed"; echo "==DONE=="; sleep infinity; }
 log "source ok ($(curl -fsS https://api.github.com/repos/$GH/commits/$BRANCH 2>/dev/null | grep -m1 '"sha"' | cut -c13-19))"
 cd /w; K=experimental/mromi_style/kit; SK=skill/rick-stickman-3d
-command -v node >/dev/null || { log "node missing in image, installing"; curl -fsSL https://deb.nodesource.com/setup_22.x | bash - >/dev/null 2>&1; apt-get install -y -qq nodejs >/dev/null 2>&1; }
+command -v node >/dev/null || { curl -fsSL https://nodejs.org/dist/v22.12.0/node-v22.12.0-linux-x64.tar.gz | tar xz -C /usr/local --strip-components=1; log "node $(node -v) (nodejs.org tarball)"; }
 # result server: only /<TOKEN>/<file> from /out, nothing else
 mkdir -p /out; TOKEN=${TOKEN:-t$RANDOM$RANDOM}
 node -e "const h=require('http'),f=require('fs'),p=require('path');h.createServer((q,r)=>{const m=q.url.match(/^\/([^/]+)\/([A-Za-z0-9._-]+)\$/);

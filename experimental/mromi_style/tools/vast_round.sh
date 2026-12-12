@@ -6,14 +6,14 @@
 # watchdog process destroys it at the hard stop even if this script is killed outright. The run ends by itself within MAX_MIN minutes.
 # Prints one status line a minute from the first minute. The account's instance list is printed at the end.
 # usage: VAST_API_KEY=... bash experimental/mromi_style/tools/vast_round.sh <branch> <round-name> "<video> <video> ..." [MODE=all|voice|stills|render|demo]
-# env: GL=<flag set> to skip the GL probe (an earlier round's working set), IMAGE (default the playwright image: Node 22 + Chrome libs, fast setup)
+# env: GL=<flag set> to skip the GL probe (an earlier round's working set), IMAGE (default nvidia/cuda:12.4.1-base-ubuntu22.04: small, quick to pull)
 #      BUDGET (default 0.10 USD: GPU + storage + network; the instance is destroyed before it is reached), DISK (GB, default 30)
-#      MAX_PRICE ($/h, default 0.10), MAX_MIN (default 95: the run never goes past this, so it ends before a 2-hour background limit), NOLOG_MIN (default 12: destroy and stop if the box has printed nothing by then), GPUS (default "RTX 3060,RTX 3070,RTX 3080,RTX 4060,RTX 4060 Ti,RTX 3060 Ti")
+#      MAX_PRICE ($/h, default 0.10), MAX_MIN (default 95: the run never goes past this, so it ends before a 2-hour background limit), PULL_MIN (default 8: destroy if the instance is not running by then, i.e. a slow image pull), NOLOG_MIN (default 6: destroy if the box has printed nothing that long after it started running), GPUS (default "RTX 3060,RTX 3070,RTX 3080,RTX 4060,RTX 4060 Ti,RTX 3060 Ti")
 set -u
 BRANCH=$1; ROUND=$2; VIDEOS=$3; MODE=${4:-all}
 : "${VAST_API_KEY:?set VAST_API_KEY}"
-START=$(date +%s); MAX_MIN=${MAX_MIN:-95}; NOLOG_MIN=${NOLOG_MIN:-12}; BUDGET=${BUDGET:-0.10}; DISK=${DISK:-30}
-TOKEN=$(head -c 12 /dev/urandom | od -An -tx1 | tr -d ' \n'); IMAGE=${IMAGE:-mcr.microsoft.com/playwright:v1.49.1-noble}; MAX_PRICE=${MAX_PRICE:-0.10}; GPUS=${GPUS:-"RTX 3060,RTX 3070,RTX 3080,RTX 4060,RTX 4060 Ti,RTX 3060 Ti"}
+START=$(date +%s); MAX_MIN=${MAX_MIN:-95}; NOLOG_MIN=${NOLOG_MIN:-6}; BUDGET=${BUDGET:-0.10}; DISK=${DISK:-30}
+TOKEN=$(head -c 12 /dev/urandom | od -An -tx1 | tr -d ' \n'); IMAGE=${IMAGE:-nvidia/cuda:12.4.1-base-ubuntu22.04}; PULL_MIN=${PULL_MIN:-8}; MAX_PRICE=${MAX_PRICE:-0.10}; GPUS=${GPUS:-"RTX 3060,RTX 3070,RTX 3080,RTX 4060,RTX 4060 Ti,RTX 3060 Ti"}
 API=${VAST_API:-https://console.vast.ai/api/v0}; H="Authorization: Bearer $VAST_API_KEY"
 ROOT=$(git rev-parse --show-toplevel); OUT=$ROOT/experimental/mromi_style/rounds/$ROUND; mkdir -p $OUT; LOG=$OUT/instance.log
 ID=""
@@ -36,7 +36,7 @@ Q=$(python3 - "$GPUS" "$MAX_PRICE" <<'E'
 import json, sys
 g=[x.strip() for x in sys.argv[1].split(',')]
 print(json.dumps({"verified":{"eq":True},"rentable":{"eq":True},"rented":{"eq":False},"num_gpus":{"eq":1},"gpu_name":{"in":g},
- "reliability2":{"gte":0.98},"inet_down":{"gte":300},"disk_space":{"gte":30},"inet_down_cost":{"lte":0.005},"inet_up_cost":{"lte":0.01},"cpu_cores_effective":{"gte":8},"cpu_ram":{"gte":16000},"direct_port_count":{"gte":1},
+ "reliability2":{"gte":0.98},"inet_down":{"gte":500},"disk_space":{"gte":30},"inet_down_cost":{"lte":0.005},"inet_up_cost":{"lte":0.01},"cpu_cores_effective":{"gte":8},"cpu_ram":{"gte":16000},"direct_port_count":{"gte":1},
  "dph_total":{"lte":float(sys.argv[2])},"type":"on-demand","order":[["dph_total","asc"]],"limit":5}))
 E
 )
@@ -80,14 +80,16 @@ getlog() { # $1 = tail lines; writes $LOG; never hangs (every curl has a time li
   [ -n "$U" ] || { echo "  (log request: $(echo "$R" | head -c 200))"; return 1; }
   for i in $(seq 1 15); do nap 4; curl -sf -m 30 "$U" -o $LOG.tmp && [ -s $LOG.tmp ] && { mv $LOG.tmp $LOG; return 0; }; done
   echo "  (log not ready at result_url after 60 s)"; return 1; }
-SEEN=0; DONE=0
+SEEN=0; DONE=0; RUNAT=0
 while [ $(date +%s) -lt $END ]; do
   nap ${POLL:-60}; read ST IP PORT MSG <<<"$(inst)"
   getlog 300 && L=$(grep -o '==LOG==.*' $LOG | tail -1) || L=""
   [ -n "$L" ] && SEEN=1
   echo "[$(( ($(date +%s) - RENT) / 60 ))m spent~$(spent) USD] instance=$ST $MSG | ${L:-no box log yet}"
   [ -f $LOG ] && grep -q '==DONE==' $LOG && { DONE=1; break; }
-  if [ $SEEN = 0 ] && [ $(date +%s) -gt $(( RENT + NOLOG_MIN * 60 )) ]; then echo "FAIL FAST: no box log after $NOLOG_MIN min (instance=$ST $MSG)"; break; fi
+  [ $RUNAT = 0 ] && [ "$ST" = running ] && { RUNAT=$(date +%s); echo "box running after $(( (RUNAT - RENT) / 60 )) min (image pulled)"; }
+  if [ $RUNAT = 0 ] && [ $(date +%s) -gt $(( RENT + PULL_MIN * 60 )) ]; then echo "FAIL FAST: instance not running after $PULL_MIN min (image pull too slow: $ST $MSG)"; break; fi
+  if [ $RUNAT != 0 ] && [ $SEEN = 0 ] && [ $(date +%s) -gt $(( RUNAT + NOLOG_MIN * 60 )) ]; then echo "FAIL FAST: no box log $NOLOG_MIN min after it started running ($ST $MSG)"; break; fi
   case $ST in exited|offline|stopped) echo "instance $ST: stopping"; break;; esac
 done
 [ $DONE = 1 ] || echo "no ==DONE== (time limit, fail fast or instance stopped): collecting what exists, then destroying"
