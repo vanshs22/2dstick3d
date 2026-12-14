@@ -138,8 +138,8 @@
    "dur": 0.4
   },
   "side": -20,
-  "angle": "eye",
-  "amount": 1.0,
+  "angle": "high",
+  "amount": 0.4,
   "why": "snails ate his potato starch: a snail crawls up to a potato with a bite taken out"
  },
  {
