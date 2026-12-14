@@ -1,0 +1,27 @@
+==LOG== [0s] start branch=claude/peaceful-maxwell-y030s6 videos=22_noon_cannon mode=demo
+NVIDIA GeForce RTX 3060, 570.211.01
+==LOG== [0s] source download
+==LOG== [33s] source ok ()
+==LOG== [33s] node v22.12.0
+==LOG== [34s] venv ok (uv)
+==LOG== [55s] npm ok
+==LOG== [55s] chrome download
+==LOG== [59s] apt ok
+==LOG== [59s] python ok
+==LOG== [73s] still running: assets | node_modules 703MB, chrome 243MB, models 21, pbr 0, last npm: og  npm http fetch GET 200 https://registry.npmjs.org/zod/-/zod-4.6.7.tgz 2506ms (cache miss)  added 285 packages in 4s 
+==LOG== [113s] still running: assets | node_modules 703MB, chrome 243MB, models 21, pbr 0, last npm: og  npm http fetch GET 200 https://registry.npmjs.org/zod/-/zod-4.6.7.tgz 2506ms (cache miss)  added 285 packages in 4s 
+==LOG== [153s] still running: assets | node_modules 703MB, chrome 243MB, models 21, pbr 0, last npm: og  npm http fetch GET 200 https://registry.npmjs.org/zod/-/zod-4.6.7.tgz 2506ms (cache miss)  added 285 packages in 4s 
+==LOG== [193s] still running: assets | node_modules 703MB, chrome 243MB, models 21, pbr 55, last npm: og  npm http fetch GET 200 https://registry.npmjs.org/zod/-/zod-4.6.7.tgz 2506ms (cache miss)  added 285 packages in 4s 
+==LOG== [234s] still running: assets | node_modules 703MB, chrome 243MB, models 21, pbr 56, last npm: og  npm http fetch GET 200 https://registry.npmjs.org/zod/-/zod-4.6.7.tgz 2506ms (cache miss)  added 285 packages in 4s 
+==LOG== [274s] still running: assets | node_modules 703MB, chrome 243MB, models 21, pbr 57, last npm: og  npm http fetch GET 200 https://registry.npmjs.org/zod/-/zod-4.6.7.tgz 2506ms (cache miss)  added 285 packages in 4s 
+==LOG== [311s] assets ok
+==LOG== 17 of 17 models ok
+==LOG== [311s] assets: 21 models, 57 pbr files (416M)
+==LOG== [311s] setup done: chrome=/w/experimental/mromi_style/kit/node_modules/.remotion/chrome-headless-shell/158.0.8127.2-remotion-v3/linux64/chrome-headless-shell-linux64/chrome-headless-shell
+==LOG== [311s] nvidia graphics libs: egl vendor files: /etc/glvnd/egl_vendor.d:  /usr/share/glvnd/egl_vendor.d: 10_nvidia.json 50_mesa.json  | libEGL_nvidia.so.0 libEGL_nvidia.so.570.211.01 libGLX_nvidia.so.0 libGLX_nvidia.so.570.211.01 libnvidia-glcore.so.570.211.01  | vulkan icd: /etc/vulkan/icd.d: nvidia_icd.json  /usr/share/vulkan/icd.d: intel_hasvk_icd.x86_64.json intel_icd.x86_64.json lvp_icd.x86_64.json radeon_icd.x86_64.json virtio_icd.x86_64.json 
+==LOG== [311s] using GL=angle-egl P=4
+==LOG== [359s] 22_noon_cannon: PLAN BUILD: FAIL
+==OUT== 22_noon_cannon.checks.txt 1905
+==LOG== [488s] 22_noon_cannon: render 129s: Saved /tmp/22_noon_cannon.full.mp4
+==OUT== 22_noon_cannon.mp4 1208330
+==LOG== [490s] all done

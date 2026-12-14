@@ -1,0 +1,22 @@
+plan_build: wrote 9 files to src/videos/22_noon_cannon
+PLAN LINT: PASS
+type check: 0 error(s) in src/videos/22_noon_cannon
+FAIL   HEADFILL s12           x  1  f611-611  s12: HEADFILL - goldman's head is 56 % of the frame width in a MS (want 15-25 %): pull back
+FAIL   HEADFILL s14           x  2  f719-719  s14: HEADFILL - goldman's head is 32 % of the frame width in a MS (want 15-25 %): pull back
+FAIL   HEADFILL s15           x  1  f764-764  s15: HEADFILL - goldman's head is 33 % of the frame width in a MS (want 15-25 %): pull back
+FAIL   LONGTAKE all           x  1  f0-0  LONGTAKE - no take of 5 s or more with a travelling camera (references: one long travelling take of 5-12 s in about half of the stories): chain 2-4 eased keys over one beat
+FAIL   PACE all               x  1  f0-0  PACE - 2.84 words/s (86 words in 30.3 s); references 3.4-3.8: write more words or shorten the story
+warn   COVER s18              x  1  f861-861  s18: VARIETY - scene garden_now (2 shots) has no two / single shot (needs a wide, a two-shot or OTS, a single and an insert)
+warn   EDGE s101              x  6  f486-496  goldman face cut by the frame edge
+warn   EDGE s130              x  1  f636-636  goldman face cut by the frame edge
+warn   EDGE s131              x 16  f664-694  goldman face cut by the frame edge
+warn   EDGE s61               x  8  f304-318  grandma face cut by the frame edge
+warn   SHOTLEN s16            x  1  f786-786  s16: 1.23 s (aim 1.5-2.5 s)
+warn   SHOTLEN s17            x  1  f823-823  s17: 1.27 s (aim 1.5-2.5 s)
+warn   SHOTLEN s9             x  1  f422-422  s9: 1.45 s (aim 1.5-2.5 s)
+
+GATES: FAIL  hard=6  waived=0  warnings=35
+Called `getInputProps()` on the server. This function is not available server-side and has returned an empty object.
+To hide this warning, don't call this function on the server:
+  typeof window === 'undefined' ? {} : getInputProps()
+PLAN BUILD: FAIL
