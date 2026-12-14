@@ -7,5 +7,6 @@
 GLF=${GL:-swangle}
 CH=${CHROME:-$(ls -d /opt/pw-browsers/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell /root/.cache/pw-browsers/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell 2>/dev/null | head -1)}
 [ -x "$CH" ] || { echo "no chrome-headless-shell: set CHROME=<path>"; exit 1; }
-SC=; [ -n "$RES" ] && SC=--scale=$(awk "BEGIN{printf \"%.4f\", $RES/1080}")
+# the scale is passed at full precision: %.4f turned 720/1080 into 0.6667 and 0.6667 x 1920 = 1280.06, which Remotion rejects as a non-integer height (gpu4)
+SC=; [ -n "$RES" ] && SC=--scale=$(awk "BEGIN{printf \"%.17g\", $RES/1080}")
 if [ "$LOOK_TIER" = preview ]; then PROPS=${PROPS:-'{"exp":"preview"}'}; fi
