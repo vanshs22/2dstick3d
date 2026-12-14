@@ -36,6 +36,12 @@ for a in $(seq 0 $C $((N-1))); do b=$((a+C-1)); [ $b -ge $N ] && b=$((N-1))
   echo "file '$PWD/$B.parts/c$i.mp4'" >> $B.parts/list.txt; i=$((i+1)); done
 while [ $(jobs -rp | wc -l) -gt 0 ]; do wait -n || fail=1; done
 for k in $(seq 0 $((i-1))); do for sf in ${SUBS:-""}; do [ -s $B.parts/c$k${sf:+_s$sf}.mp4 ] || fail=1; done; done   # a chunk reaped before wait -n saw it still counts
+# RETRY: a chunk can fail for a reason that is not the plan (a lost WebGL context or a black-frame guard trip when 6 browsers share one 12 GB GPU: gpu11 lost chunk 13 once and the
+# same frame rendered fine in the run before). Each failed chunk is rendered again, alone, up to twice, before the render is called failed.
+if [ $fail = 1 ]; then for k in $(seq 0 $((i-1))); do for sf in ${SUBS:-""}; do n=c$k${sf:+_s$sf}
+  if [ ! -s $B.parts/$n.mp4 ]; then a=$((k*C)); b=$((a+C-1)); [ $b -ge $N ] && b=$((N-1)); [ -n "$sf" ] && q="--image-format=png --crf=0" || q="--crf=16"
+    for try in 1 2; do echo "RETRY $n (frames $a-$b) attempt $try"; npx remotion render $B $COMP $B.parts/$n.mp4 --frames=$a-$b --browser-executable=$CH --chrome-mode=headless-shell --gl=$GLF $SC $(props_for $sf) --concurrency=1 --timeout=300000 $q >$B.parts/$n.retry$try.log 2>&1 && [ -s $B.parts/$n.mp4 ] && break; done; fi; done; done
+  fail=0; for k in $(seq 0 $((i-1))); do for sf in ${SUBS:-""}; do [ -s $B.parts/c$k${sf:+_s$sf}.mp4 ] || fail=1; done; done; fi
 [ $fail = 0 ] || { echo "render chunk failed: see $B.parts/c*.log"; exit 1; }
 if [ -n "$SUBS" ]; then for k in $(seq 0 $((i-1))); do python3 tools/motion_blur.py --video $B.parts/c$k.mp4 $B.parts/c${k}_s0.mp4 $B.parts/c${k}_s1.mp4 $B.parts/c${k}_s2.mp4 $B.parts/c${k}_s3.mp4 || exit 1; done; fi
 ffmpeg -y -loglevel error -f concat -safe 0 -i $B.parts/list.txt -c copy $OUT.silent.mp4 || exit 1
