@@ -73,6 +73,10 @@ print('sculta props copied:', len(sc), flush=True)
 print('models used by the batch:', len(ids), flush=True)
 def one(i): return subprocess.run([sys.executable, '../fetch_models.py', 'public/models', i], capture_output=True, text=True).stdout.strip()
 with ThreadPoolExecutor(12) as ex: out = list(ex.map(one, ids))
+for attempt in range(3):   # a download that failed (12 at once, flaky hosts: shrub_01 in gpu10) is retried one by one before the count is printed
+    bad = [i for i, o in zip(ids, out) if not o.startswith('ok')]
+    if not bad: break
+    out = [o if o.startswith('ok') else one(i) for i, o in zip(ids, out)]
 print(sum(o.startswith('ok') for o in out), 'of', len(ids), 'models ok'); [print(o) for o in out if not o.startswith('ok')]
 PY
   python3 - public/pbr <<'PY'
