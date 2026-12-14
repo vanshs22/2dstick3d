@@ -145,4 +145,7 @@ for V in $VIDEOS; do
     if [ -s /tmp/$V.plist ]; then ffmpeg -y -loglevel error -f concat -safe 0 -i /tmp/$V.plist -c:v libx264 -crf 30 -preset veryfast -an /tmp/$V.partial.mp4 && emit /tmp/$V.partial.mp4 $V.partial.mp4; log "$V: partial video from $(wc -l < /tmp/$V.plist) finished chunks"; fi; fi
 done
 log "all done"; echo "==DONE=="
-sleep 30; for f in /out/*; do [ -f "$f" ] && { echo "==FILE $(basename $f)=="; base64 -w 120 "$f"; echo "==END=="; }; done; echo "==DUMPED=="; sleep infinity
+sleep 30; for f in /out/*; do [ -f "$f" ] && { echo "==FILE $(basename $f)=="; base64 -w 120 "$f"; echo "==END=="; }; done; echo "==DUMPED=="
+# keep printing the marker: vast_round.sh polls the last 300 log lines once a minute, and the base64 dump above is longer than that (gpu6: the single ==DONE== scrolled out
+# of the window, the poller never saw it, waited out the clock and destroyed the box with a finished video on it)
+while true; do echo "==DONE== (files are in /out, port 8000)"; sleep 15; done
