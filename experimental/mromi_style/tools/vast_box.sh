@@ -47,7 +47,7 @@ tmo() { local l=$(( $(left) - 120 )); [ $l -gt $1 ] && echo $1 || echo $(( l > 0
 # does any video in the batch need a voice?
 NV=0; for V in $VIDEOS; do D=$K/src/videos/$V; [ -f $D/script.txt ] && [ ! -f $D/audio/words.json ] && [ "$MODE" != stills ] && NV=1; done
 # 3. node deps + the remotion headless shell
-( cd $K && timeout 480 npm ci --no-audit --no-fund --fetch-timeout=60000 --fetch-retries=2 --loglevel=http; r=$?; touch /tmp/st.npm; exit $r ) >/tmp/npm.log 2>&1 & P_NPM=$!
+( cd $K && for try in 1 2 3; do timeout 480 npm ci --no-audit --no-fund --fetch-timeout=60000 --fetch-retries=3 --loglevel=http; r=$?; [ $r = 0 ] && break; echo "npm ci attempt $try failed ($r); log: $(tail -c 600 $(ls -t /root/.npm/_logs/*.log 2>/dev/null | head -1) 2>/dev/null | tr '\n' ' ')"; rm -rf node_modules; sleep 5; done; touch /tmp/st.npm; exit $r ) >/tmp/npm.log 2>&1 & P_NPM=$!
 # 4. python: uv (fast installer) makes a venv with its own python 3.10 (the image's python is not needed); packages install in the background
 curl -LsSf -m 60 https://astral.sh/uv/install.sh 2>/dev/null | timeout 90 sh >/tmp/uv.log 2>&1; export PATH=/opt/py/bin:/root/.local/bin:$PATH
 PK="numpy pillow opencv-python-headless pandas jsonschema"; [ $NV = 1 ] && PK="$PK cmudict piper-tts faster-whisper"
