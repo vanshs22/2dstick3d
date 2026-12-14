@@ -1,0 +1,360 @@
+=== c0.log
+Getting composition
+[http://localhost:3000/public/models/shrub_01/shrub_01.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3000/public/models/toaster/toaster.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3000/public/models/toast/toast.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3000/public/models/shrub_01/shrub_01.glb] Failed to load resource: the server responded with a status of 404 (Not Found)
+
+An error occurred:
+ Error  missing model public/models/shrub_01/shrub_01.gltf or shrub_01.glb (run tools/fetch_assets.py)
+
+at src/engine/set/kit.tsx:142
+140 │ import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+141 │ export const GLB: Record<string, THREE.Object3D> = {};
+142 │ export const loadModels = (names: string[]): Promise<void> => { const h = delayRender('models', {timeoutInMilliseconds: 300000}), L = new GLTFLoader(); return Promise.all(names.map((n) => new Promise<void>((res) => L.load(staticFile(`models/${n}/${n}.gltf`), (g) => { GLB[n] = g.scene; res();
+143 │ // h = height in rig metres (real object height x 0.6); sits on y=0, centred on x/z
+144 │ // wind: vertex sway grows with height^2 (trunk still, crown moves), gusts by position, fast leaf flutter; driven by WIND_T (set per frame by setWind) so every frame is deterministic
+145 │ export const WIND_T = {value: 0};
+
+at _onError (node_modules/three/examples/jsm/loaders/GLTFLoader.js:306)
+at (node_modules/three/build/three.core.js:45790)
+=== c1.log
+Getting composition
+[http://localhost:3005/public/models/shrub_01/shrub_01.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3005/public/models/toaster/toaster.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3005/public/models/toast/toast.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3005/public/models/shrub_01/shrub_01.glb] Failed to load resource: the server responded with a status of 404 (Not Found)
+
+An error occurred:
+ Error  missing model public/models/shrub_01/shrub_01.gltf or shrub_01.glb (run tools/fetch_assets.py)
+
+at src/engine/set/kit.tsx:142
+140 │ import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+141 │ export const GLB: Record<string, THREE.Object3D> = {};
+142 │ export const loadModels = (names: string[]): Promise<void> => { const h = delayRender('models', {timeoutInMilliseconds: 300000}), L = new GLTFLoader(); return Promise.all(names.map((n) => new Promise<void>((res) => L.load(staticFile(`models/${n}/${n}.gltf`), (g) => { GLB[n] = g.scene; res();
+143 │ // h = height in rig metres (real object height x 0.6); sits on y=0, centred on x/z
+144 │ // wind: vertex sway grows with height^2 (trunk still, crown moves), gusts by position, fast leaf flutter; driven by WIND_T (set per frame by setWind) so every frame is deterministic
+145 │ export const WIND_T = {value: 0};
+
+at _onError (node_modules/three/examples/jsm/loaders/GLTFLoader.js:306)
+at (node_modules/three/build/three.core.js:45790)
+=== c10.log
+Getting composition
+[http://localhost:3000/public/models/shrub_01/shrub_01.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3000/public/models/toaster/toaster.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3000/public/models/toast/toast.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3000/public/models/shrub_01/shrub_01.glb] Failed to load resource: the server responded with a status of 404 (Not Found)
+
+An error occurred:
+ Error  missing model public/models/shrub_01/shrub_01.gltf or shrub_01.glb (run tools/fetch_assets.py)
+
+at src/engine/set/kit.tsx:142
+140 │ import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+141 │ export const GLB: Record<string, THREE.Object3D> = {};
+142 │ export const loadModels = (names: string[]): Promise<void> => { const h = delayRender('models', {timeoutInMilliseconds: 300000}), L = new GLTFLoader(); return Promise.all(names.map((n) => new Promise<void>((res) => L.load(staticFile(`models/${n}/${n}.gltf`), (g) => { GLB[n] = g.scene; res();
+143 │ // h = height in rig metres (real object height x 0.6); sits on y=0, centred on x/z
+144 │ // wind: vertex sway grows with height^2 (trunk still, crown moves), gusts by position, fast leaf flutter; driven by WIND_T (set per frame by setWind) so every frame is deterministic
+145 │ export const WIND_T = {value: 0};
+
+at _onError (node_modules/three/examples/jsm/loaders/GLTFLoader.js:306)
+at (node_modules/three/build/three.core.js:45790)
+=== c11.log
+Getting composition
+[http://localhost:3001/public/models/shrub_01/shrub_01.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3001/public/models/toaster/toaster.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3001/public/models/toast/toast.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3001/public/models/shrub_01/shrub_01.glb] Failed to load resource: the server responded with a status of 404 (Not Found)
+
+An error occurred:
+ Error  missing model public/models/shrub_01/shrub_01.gltf or shrub_01.glb (run tools/fetch_assets.py)
+
+at src/engine/set/kit.tsx:142
+140 │ import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+141 │ export const GLB: Record<string, THREE.Object3D> = {};
+142 │ export const loadModels = (names: string[]): Promise<void> => { const h = delayRender('models', {timeoutInMilliseconds: 300000}), L = new GLTFLoader(); return Promise.all(names.map((n) => new Promise<void>((res) => L.load(staticFile(`models/${n}/${n}.gltf`), (g) => { GLB[n] = g.scene; res();
+143 │ // h = height in rig metres (real object height x 0.6); sits on y=0, centred on x/z
+144 │ // wind: vertex sway grows with height^2 (trunk still, crown moves), gusts by position, fast leaf flutter; driven by WIND_T (set per frame by setWind) so every frame is deterministic
+145 │ export const WIND_T = {value: 0};
+
+at _onError (node_modules/three/examples/jsm/loaders/GLTFLoader.js:306)
+at (node_modules/three/build/three.core.js:45790)
+=== c12.log
+Getting composition
+[http://localhost:3002/public/models/shrub_01/shrub_01.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3002/public/models/toaster/toaster.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3002/public/models/toast/toast.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3002/public/models/shrub_01/shrub_01.glb] Failed to load resource: the server responded with a status of 404 (Not Found)
+
+An error occurred:
+ Error  missing model public/models/shrub_01/shrub_01.gltf or shrub_01.glb (run tools/fetch_assets.py)
+
+at src/engine/set/kit.tsx:142
+140 │ import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+141 │ export const GLB: Record<string, THREE.Object3D> = {};
+142 │ export const loadModels = (names: string[]): Promise<void> => { const h = delayRender('models', {timeoutInMilliseconds: 300000}), L = new GLTFLoader(); return Promise.all(names.map((n) => new Promise<void>((res) => L.load(staticFile(`models/${n}/${n}.gltf`), (g) => { GLB[n] = g.scene; res();
+143 │ // h = height in rig metres (real object height x 0.6); sits on y=0, centred on x/z
+144 │ // wind: vertex sway grows with height^2 (trunk still, crown moves), gusts by position, fast leaf flutter; driven by WIND_T (set per frame by setWind) so every frame is deterministic
+145 │ export const WIND_T = {value: 0};
+
+at _onError (node_modules/three/examples/jsm/loaders/GLTFLoader.js:306)
+at (node_modules/three/build/three.core.js:45790)
+=== c13.log
+Getting composition
+[http://localhost:3003/public/models/shrub_01/shrub_01.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3003/public/models/toaster/toaster.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3003/public/models/toast/toast.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3003/public/models/shrub_01/shrub_01.glb] Failed to load resource: the server responded with a status of 404 (Not Found)
+
+An error occurred:
+ Error  missing model public/models/shrub_01/shrub_01.gltf or shrub_01.glb (run tools/fetch_assets.py)
+
+at src/engine/set/kit.tsx:142
+140 │ import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+141 │ export const GLB: Record<string, THREE.Object3D> = {};
+142 │ export const loadModels = (names: string[]): Promise<void> => { const h = delayRender('models', {timeoutInMilliseconds: 300000}), L = new GLTFLoader(); return Promise.all(names.map((n) => new Promise<void>((res) => L.load(staticFile(`models/${n}/${n}.gltf`), (g) => { GLB[n] = g.scene; res();
+143 │ // h = height in rig metres (real object height x 0.6); sits on y=0, centred on x/z
+144 │ // wind: vertex sway grows with height^2 (trunk still, crown moves), gusts by position, fast leaf flutter; driven by WIND_T (set per frame by setWind) so every frame is deterministic
+145 │ export const WIND_T = {value: 0};
+
+at _onError (node_modules/three/examples/jsm/loaders/GLTFLoader.js:306)
+at (node_modules/three/build/three.core.js:45790)
+=== c14.log
+Getting composition
+[http://localhost:3000/public/models/shrub_01/shrub_01.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3000/public/models/toaster/toaster.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3000/public/models/toast/toast.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3000/public/models/shrub_01/shrub_01.glb] Failed to load resource: the server responded with a status of 404 (Not Found)
+
+An error occurred:
+ Error  missing model public/models/shrub_01/shrub_01.gltf or shrub_01.glb (run tools/fetch_assets.py)
+
+at src/engine/set/kit.tsx:142
+140 │ import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+141 │ export const GLB: Record<string, THREE.Object3D> = {};
+142 │ export const loadModels = (names: string[]): Promise<void> => { const h = delayRender('models', {timeoutInMilliseconds: 300000}), L = new GLTFLoader(); return Promise.all(names.map((n) => new Promise<void>((res) => L.load(staticFile(`models/${n}/${n}.gltf`), (g) => { GLB[n] = g.scene; res();
+143 │ // h = height in rig metres (real object height x 0.6); sits on y=0, centred on x/z
+144 │ // wind: vertex sway grows with height^2 (trunk still, crown moves), gusts by position, fast leaf flutter; driven by WIND_T (set per frame by setWind) so every frame is deterministic
+145 │ export const WIND_T = {value: 0};
+
+at _onError (node_modules/three/examples/jsm/loaders/GLTFLoader.js:306)
+at (node_modules/three/build/three.core.js:45790)
+=== c15.log
+Getting composition
+[http://localhost:3001/public/models/shrub_01/shrub_01.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3001/public/models/toaster/toaster.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3001/public/models/toast/toast.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3001/public/models/shrub_01/shrub_01.glb] Failed to load resource: the server responded with a status of 404 (Not Found)
+
+An error occurred:
+ Error  missing model public/models/shrub_01/shrub_01.gltf or shrub_01.glb (run tools/fetch_assets.py)
+
+at src/engine/set/kit.tsx:142
+140 │ import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+141 │ export const GLB: Record<string, THREE.Object3D> = {};
+142 │ export const loadModels = (names: string[]): Promise<void> => { const h = delayRender('models', {timeoutInMilliseconds: 300000}), L = new GLTFLoader(); return Promise.all(names.map((n) => new Promise<void>((res) => L.load(staticFile(`models/${n}/${n}.gltf`), (g) => { GLB[n] = g.scene; res();
+143 │ // h = height in rig metres (real object height x 0.6); sits on y=0, centred on x/z
+144 │ // wind: vertex sway grows with height^2 (trunk still, crown moves), gusts by position, fast leaf flutter; driven by WIND_T (set per frame by setWind) so every frame is deterministic
+145 │ export const WIND_T = {value: 0};
+
+at _onError (node_modules/three/examples/jsm/loaders/GLTFLoader.js:306)
+at (node_modules/three/build/three.core.js:45790)
+=== c16.log
+Getting composition
+[http://localhost:3003/public/models/shrub_01/shrub_01.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3003/public/models/toaster/toaster.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3003/public/models/toast/toast.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3003/public/models/shrub_01/shrub_01.glb] Failed to load resource: the server responded with a status of 404 (Not Found)
+
+An error occurred:
+ Error  missing model public/models/shrub_01/shrub_01.gltf or shrub_01.glb (run tools/fetch_assets.py)
+
+at src/engine/set/kit.tsx:142
+140 │ import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+141 │ export const GLB: Record<string, THREE.Object3D> = {};
+142 │ export const loadModels = (names: string[]): Promise<void> => { const h = delayRender('models', {timeoutInMilliseconds: 300000}), L = new GLTFLoader(); return Promise.all(names.map((n) => new Promise<void>((res) => L.load(staticFile(`models/${n}/${n}.gltf`), (g) => { GLB[n] = g.scene; res();
+143 │ // h = height in rig metres (real object height x 0.6); sits on y=0, centred on x/z
+144 │ // wind: vertex sway grows with height^2 (trunk still, crown moves), gusts by position, fast leaf flutter; driven by WIND_T (set per frame by setWind) so every frame is deterministic
+145 │ export const WIND_T = {value: 0};
+
+at _onError (node_modules/three/examples/jsm/loaders/GLTFLoader.js:306)
+at (node_modules/three/build/three.core.js:45790)
+=== c17.log
+Getting composition
+[http://localhost:3004/public/models/shrub_01/shrub_01.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3004/public/models/toaster/toaster.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3004/public/models/toast/toast.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3004/public/models/shrub_01/shrub_01.glb] Failed to load resource: the server responded with a status of 404 (Not Found)
+
+An error occurred:
+ Error  missing model public/models/shrub_01/shrub_01.gltf or shrub_01.glb (run tools/fetch_assets.py)
+
+at src/engine/set/kit.tsx:142
+140 │ import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+141 │ export const GLB: Record<string, THREE.Object3D> = {};
+142 │ export const loadModels = (names: string[]): Promise<void> => { const h = delayRender('models', {timeoutInMilliseconds: 300000}), L = new GLTFLoader(); return Promise.all(names.map((n) => new Promise<void>((res) => L.load(staticFile(`models/${n}/${n}.gltf`), (g) => { GLB[n] = g.scene; res();
+143 │ // h = height in rig metres (real object height x 0.6); sits on y=0, centred on x/z
+144 │ // wind: vertex sway grows with height^2 (trunk still, crown moves), gusts by position, fast leaf flutter; driven by WIND_T (set per frame by setWind) so every frame is deterministic
+145 │ export const WIND_T = {value: 0};
+
+at _onError (node_modules/three/examples/jsm/loaders/GLTFLoader.js:306)
+at (node_modules/three/build/three.core.js:45790)
+=== c2.log
+Getting composition
+[http://localhost:3003/public/models/shrub_01/shrub_01.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3003/public/models/toaster/toaster.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3003/public/models/toast/toast.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3003/public/models/shrub_01/shrub_01.glb] Failed to load resource: the server responded with a status of 404 (Not Found)
+
+An error occurred:
+ Error  missing model public/models/shrub_01/shrub_01.gltf or shrub_01.glb (run tools/fetch_assets.py)
+
+at src/engine/set/kit.tsx:142
+140 │ import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+141 │ export const GLB: Record<string, THREE.Object3D> = {};
+142 │ export const loadModels = (names: string[]): Promise<void> => { const h = delayRender('models', {timeoutInMilliseconds: 300000}), L = new GLTFLoader(); return Promise.all(names.map((n) => new Promise<void>((res) => L.load(staticFile(`models/${n}/${n}.gltf`), (g) => { GLB[n] = g.scene; res();
+143 │ // h = height in rig metres (real object height x 0.6); sits on y=0, centred on x/z
+144 │ // wind: vertex sway grows with height^2 (trunk still, crown moves), gusts by position, fast leaf flutter; driven by WIND_T (set per frame by setWind) so every frame is deterministic
+145 │ export const WIND_T = {value: 0};
+
+at _onError (node_modules/three/examples/jsm/loaders/GLTFLoader.js:306)
+at (node_modules/three/build/three.core.js:45790)
+=== c3.log
+Getting composition
+[http://localhost:3004/public/models/shrub_01/shrub_01.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3004/public/models/toaster/toaster.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3004/public/models/toast/toast.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3004/public/models/shrub_01/shrub_01.glb] Failed to load resource: the server responded with a status of 404 (Not Found)
+
+An error occurred:
+ Error  missing model public/models/shrub_01/shrub_01.gltf or shrub_01.glb (run tools/fetch_assets.py)
+
+at src/engine/set/kit.tsx:142
+140 │ import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+141 │ export const GLB: Record<string, THREE.Object3D> = {};
+142 │ export const loadModels = (names: string[]): Promise<void> => { const h = delayRender('models', {timeoutInMilliseconds: 300000}), L = new GLTFLoader(); return Promise.all(names.map((n) => new Promise<void>((res) => L.load(staticFile(`models/${n}/${n}.gltf`), (g) => { GLB[n] = g.scene; res();
+143 │ // h = height in rig metres (real object height x 0.6); sits on y=0, centred on x/z
+144 │ // wind: vertex sway grows with height^2 (trunk still, crown moves), gusts by position, fast leaf flutter; driven by WIND_T (set per frame by setWind) so every frame is deterministic
+145 │ export const WIND_T = {value: 0};
+
+at _onError (node_modules/three/examples/jsm/loaders/GLTFLoader.js:306)
+at (node_modules/three/build/three.core.js:45790)
+=== c4.log
+Getting composition
+[http://localhost:3002/public/models/shrub_01/shrub_01.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3002/public/models/toaster/toaster.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3002/public/models/toast/toast.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3002/public/models/shrub_01/shrub_01.glb] Failed to load resource: the server responded with a status of 404 (Not Found)
+
+An error occurred:
+ Error  missing model public/models/shrub_01/shrub_01.gltf or shrub_01.glb (run tools/fetch_assets.py)
+
+at src/engine/set/kit.tsx:142
+140 │ import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+141 │ export const GLB: Record<string, THREE.Object3D> = {};
+142 │ export const loadModels = (names: string[]): Promise<void> => { const h = delayRender('models', {timeoutInMilliseconds: 300000}), L = new GLTFLoader(); return Promise.all(names.map((n) => new Promise<void>((res) => L.load(staticFile(`models/${n}/${n}.gltf`), (g) => { GLB[n] = g.scene; res();
+143 │ // h = height in rig metres (real object height x 0.6); sits on y=0, centred on x/z
+144 │ // wind: vertex sway grows with height^2 (trunk still, crown moves), gusts by position, fast leaf flutter; driven by WIND_T (set per frame by setWind) so every frame is deterministic
+145 │ export const WIND_T = {value: 0};
+
+at _onError (node_modules/three/examples/jsm/loaders/GLTFLoader.js:306)
+at (node_modules/three/build/three.core.js:45790)
+=== c5.log
+Getting composition
+[http://localhost:3001/public/models/shrub_01/shrub_01.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3001/public/models/toaster/toaster.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3001/public/models/toast/toast.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3001/public/models/shrub_01/shrub_01.glb] Failed to load resource: the server responded with a status of 404 (Not Found)
+
+An error occurred:
+ Error  missing model public/models/shrub_01/shrub_01.gltf or shrub_01.glb (run tools/fetch_assets.py)
+
+at src/engine/set/kit.tsx:142
+140 │ import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+141 │ export const GLB: Record<string, THREE.Object3D> = {};
+142 │ export const loadModels = (names: string[]): Promise<void> => { const h = delayRender('models', {timeoutInMilliseconds: 300000}), L = new GLTFLoader(); return Promise.all(names.map((n) => new Promise<void>((res) => L.load(staticFile(`models/${n}/${n}.gltf`), (g) => { GLB[n] = g.scene; res();
+143 │ // h = height in rig metres (real object height x 0.6); sits on y=0, centred on x/z
+144 │ // wind: vertex sway grows with height^2 (trunk still, crown moves), gusts by position, fast leaf flutter; driven by WIND_T (set per frame by setWind) so every frame is deterministic
+145 │ export const WIND_T = {value: 0};
+
+at _onError (node_modules/three/examples/jsm/loaders/GLTFLoader.js:306)
+at (node_modules/three/build/three.core.js:45790)
+=== c6.log
+Getting composition
+[http://localhost:3001/public/models/shrub_01/shrub_01.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3001/public/models/toaster/toaster.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3001/public/models/toast/toast.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3001/public/models/shrub_01/shrub_01.glb] Failed to load resource: the server responded with a status of 404 (Not Found)
+
+An error occurred:
+ Error  missing model public/models/shrub_01/shrub_01.gltf or shrub_01.glb (run tools/fetch_assets.py)
+
+at src/engine/set/kit.tsx:142
+140 │ import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+141 │ export const GLB: Record<string, THREE.Object3D> = {};
+142 │ export const loadModels = (names: string[]): Promise<void> => { const h = delayRender('models', {timeoutInMilliseconds: 300000}), L = new GLTFLoader(); return Promise.all(names.map((n) => new Promise<void>((res) => L.load(staticFile(`models/${n}/${n}.gltf`), (g) => { GLB[n] = g.scene; res();
+143 │ // h = height in rig metres (real object height x 0.6); sits on y=0, centred on x/z
+144 │ // wind: vertex sway grows with height^2 (trunk still, crown moves), gusts by position, fast leaf flutter; driven by WIND_T (set per frame by setWind) so every frame is deterministic
+145 │ export const WIND_T = {value: 0};
+
+at _onError (node_modules/three/examples/jsm/loaders/GLTFLoader.js:306)
+at (node_modules/three/build/three.core.js:45790)
+=== c7.log
+Getting composition
+[http://localhost:3000/public/models/shrub_01/shrub_01.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3000/public/models/toaster/toaster.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3000/public/models/toast/toast.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3000/public/models/shrub_01/shrub_01.glb] Failed to load resource: the server responded with a status of 404 (Not Found)
+
+An error occurred:
+ Error  missing model public/models/shrub_01/shrub_01.gltf or shrub_01.glb (run tools/fetch_assets.py)
+
+at src/engine/set/kit.tsx:142
+140 │ import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+141 │ export const GLB: Record<string, THREE.Object3D> = {};
+142 │ export const loadModels = (names: string[]): Promise<void> => { const h = delayRender('models', {timeoutInMilliseconds: 300000}), L = new GLTFLoader(); return Promise.all(names.map((n) => new Promise<void>((res) => L.load(staticFile(`models/${n}/${n}.gltf`), (g) => { GLB[n] = g.scene; res();
+143 │ // h = height in rig metres (real object height x 0.6); sits on y=0, centred on x/z
+144 │ // wind: vertex sway grows with height^2 (trunk still, crown moves), gusts by position, fast leaf flutter; driven by WIND_T (set per frame by setWind) so every frame is deterministic
+145 │ export const WIND_T = {value: 0};
+
+at _onError (node_modules/three/examples/jsm/loaders/GLTFLoader.js:306)
+at (node_modules/three/build/three.core.js:45790)
+=== c8.log
+Getting composition
+[http://localhost:3003/public/models/shrub_01/shrub_01.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3003/public/models/toaster/toaster.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3003/public/models/toast/toast.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3003/public/models/shrub_01/shrub_01.glb] Failed to load resource: the server responded with a status of 404 (Not Found)
+
+An error occurred:
+ Error  missing model public/models/shrub_01/shrub_01.gltf or shrub_01.glb (run tools/fetch_assets.py)
+
+at src/engine/set/kit.tsx:142
+140 │ import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+141 │ export const GLB: Record<string, THREE.Object3D> = {};
+142 │ export const loadModels = (names: string[]): Promise<void> => { const h = delayRender('models', {timeoutInMilliseconds: 300000}), L = new GLTFLoader(); return Promise.all(names.map((n) => new Promise<void>((res) => L.load(staticFile(`models/${n}/${n}.gltf`), (g) => { GLB[n] = g.scene; res();
+143 │ // h = height in rig metres (real object height x 0.6); sits on y=0, centred on x/z
+144 │ // wind: vertex sway grows with height^2 (trunk still, crown moves), gusts by position, fast leaf flutter; driven by WIND_T (set per frame by setWind) so every frame is deterministic
+145 │ export const WIND_T = {value: 0};
+
+at _onError (node_modules/three/examples/jsm/loaders/GLTFLoader.js:306)
+at (node_modules/three/build/three.core.js:45790)
+=== c9.log
+Getting composition
+[http://localhost:3004/public/models/shrub_01/shrub_01.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3004/public/models/toaster/toaster.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3004/public/models/toast/toast.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3004/public/models/shrub_01/shrub_01.glb] Failed to load resource: the server responded with a status of 404 (Not Found)
+
+An error occurred:
+ Error  missing model public/models/shrub_01/shrub_01.gltf or shrub_01.glb (run tools/fetch_assets.py)
+
+at src/engine/set/kit.tsx:142
+140 │ import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+141 │ export const GLB: Record<string, THREE.Object3D> = {};
+142 │ export const loadModels = (names: string[]): Promise<void> => { const h = delayRender('models', {timeoutInMilliseconds: 300000}), L = new GLTFLoader(); return Promise.all(names.map((n) => new Promise<void>((res) => L.load(staticFile(`models/${n}/${n}.gltf`), (g) => { GLB[n] = g.scene; res();
+143 │ // h = height in rig metres (real object height x 0.6); sits on y=0, centred on x/z
+144 │ // wind: vertex sway grows with height^2 (trunk still, crown moves), gusts by position, fast leaf flutter; driven by WIND_T (set per frame by setWind) so every frame is deterministic
+145 │ export const WIND_T = {value: 0};
+
+at _onError (node_modules/three/examples/jsm/loaders/GLTFLoader.js:306)
+at (node_modules/three/build/three.core.js:45790)

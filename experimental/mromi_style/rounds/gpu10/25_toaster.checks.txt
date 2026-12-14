@@ -1,0 +1,4 @@
+plan_build: wrote 9 files to src/videos/25_toaster
+LINT FAIL scale world.json: model "shrub_01": its files in public/models are missing or incomplete
+PLAN LINT: FAIL (1)
+PLAN BUILD: FAIL (plan_lint first; fix these, or --no-lint to go on to the gates anyway)
