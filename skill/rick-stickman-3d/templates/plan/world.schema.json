@@ -114,7 +114,20 @@
             "Chair",
             "CafeTable",
             "Dust",
-            "Practical", "Car", "Stove", "Pot", "Plate", "Tin", "CoffeePot", "Monitor", "Spuds", "Shaker", "Ticket", "Cam"
+            "Practical",
+            "Car",
+            "Stove",
+            "Pot",
+            "Plate",
+            "Tin",
+            "CoffeePot",
+            "Monitor",
+            "Spuds",
+            "Shaker",
+            "Ticket",
+            "Cam",
+            "Glint",
+            "Burst"
           ]
         },
         "props": {
@@ -163,8 +176,15 @@
           "type": "string",
           "description": "The id of the object this one rests on (a cup on a table, a bag on a crate). Required for every object above the floor: the SUPPORT gate checks its bottom sits on that object's top and inside its footprint. 'wall' = hung on a wall, 'air' = thrown or flying (no support check)."
         },
-        "path": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/vec3"}, "description": "A moving object (a car): keys [t seconds, x, z], place-local, linear between keys. The first key is the start; p is the start position (the SUPPORT, CAMROOM and seat gates read p). A seat contact on it rides the path."},
-          "seat": {
+        "path": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/vec3"
+          },
+          "description": "A moving object (a car): keys [t seconds, x, z], place-local, linear between keys. The first key is the start; p is the start position (the SUPPORT, CAMROOM and seat gates read p). A seat contact on it rides the path."
+        },
+        "seat": {
           "type": "number",
           "exclusiveMinimum": 0,
           "description": "Seat-top height m; required when a seat contact uses this object."
@@ -191,8 +211,35 @@
           "description": "The reason for an h that is not the real size."
         },
         "layer": {
-          "enum": ["fg", "mid", "bg"],
+          "enum": [
+            "fg",
+            "mid",
+            "bg"
+          ],
           "description": "Depth layer for the DRESS gate (section 3.1): fg = within ~1.5 m of the camera path, bg = far/structural. Optional; omitted objects are not counted toward a layer's minimum."
+        },
+        "hero": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 3,
+          "description": "HERO SCALE: draw this model `hero` head heights tall (kit engine/set/hero.ts), whatever its real size. Hand and table props are 0.8-1.2 (references: median 0.94). Overrides h. The PROPSCALE gate checks every prop an insert shows."
+        },
+        "vis": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "items": false,
+            "minItems": 2
+          },
+          "description": "Seconds windows [[t0, t1], ...] in which a model is drawn (omitted = always). Kit props take `vis` inside props."
         }
       },
       "allOf": [

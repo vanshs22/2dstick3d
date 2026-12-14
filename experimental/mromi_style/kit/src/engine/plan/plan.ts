@@ -2,6 +2,7 @@
 // wrappers around these functions (tools/plan_build.mjs writes them), so the plan is the only place a story is written down.
 // Units: positions in kit units (the rig is about 1 m), place-local (the place's origin is added here); seat and h in REAL metres.
 // Times: a word ref ("lantern", "key#2") or seconds, resolved against the voice's words (camera/direct timeOf).
+import {heroH, longestKit} from '../set/hero';
 import {timeOf, cutsOf, type Shot} from '../camera/direct';
 export {cutsOf};
 import {type PersonP, type ActName, seq, sitK, SIT_ACTS} from '../chars/rig';
@@ -45,7 +46,7 @@ export function objectAt(w: WorldPlan, place: string, id: string): {p: V3; o: WO
   return {p: [pl.origin[0] + o.p[0], o.p[1], pl.origin[1] + o.p[2]], o};
 }
 /** model height in kit units (h from the plan, else the measured mesh height) */
-function hOf(o: WObj) { return (o.h ?? (o.model ? PH_H[o.model] : undefined) ?? 0.5) * RS; }
+function hOf(o: WObj) { return o.hero !== undefined && o.model ? heroH(o.model, o.hero) : (o.h ?? (o.model ? PH_H[o.model] : undefined) ?? 0.5) * RS; }   // hero: head heights (engine/set/hero.ts)
 
 // ---- catalog probes (tools/model_probe.py --fill): measured seat height and two hand grips of a model, in metres in its local space ----
 type Probe = {top_y: number; seat_y?: number; grip?: [V3, V3]};
@@ -92,7 +93,8 @@ export function propsOf(w: WorldPlan): Record<string, [V3, V3]> {
   const out: Record<string, [V3, V3]> = {};
   for (const [pid, pl] of Object.entries(w.places)) for (const o of pl.objects) {
     const {p} = objectAt(w, pid, o.id)!, P = o.props ?? {};
-    if (o.kind === 'model') { const h = hOf(o); out[o.id] = [[p[0], p[1] + h / 2, p[2]], [h * 0.8, h, h * 0.8]]; }
+    if (o.kind === 'model') { const h = hOf(o), L = o.hero !== undefined ? longestKit(o)! : 0;   // a hero prop is boxed by its longest side (a flat coin is wide, not tall)
+      out[o.id] = [[p[0], p[1] + h / 2, p[2]], o.hero !== undefined ? [Math.max(L, h * 0.8), h, Math.max(L, h * 0.8)] : [h * 0.8, h, h * 0.8]]; }
     else if (o.kit === 'Bx' && P.s) out[o.id] = [p, P.s];                                  // a box is centred on p
     else if (o.kit === 'Cyl') out[o.id] = [[p[0], p[1] + P.h / 2, p[2]], [2 * P.r, P.h, 2 * P.r]];
     else if (o.kit) { const b = boxOf(o.kit, p, {...P, ry: o.path ? pathAt(o, 0).ry : o.ry}); if (b) out[o.id] = b; }

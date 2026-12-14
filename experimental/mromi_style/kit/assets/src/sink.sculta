@@ -1,0 +1,6 @@
+# A kitchen sink unit, 800 x 600 x 900 mm: cupboard, steel worktop with a basin, tap.
+# Author: this repo (CC0). Built with Sculta (GPL-3.0, external tool): only this script and the exported GLB are committed. Z-up, metres, real size; the engine scales it (hero scale).
+_c = box(0.80, 0.60, 0.84) | mat("cupboard", color=(0.30, 0.50, 0.58), metallic=0.0, roughness=0.5) | smooth(40) | align_z0(0)
+_t = box(0.82, 0.62, 0.04) | move(0, 0, 0.84) | cut(box(0.46, 0.36, 0.14), at=(0, 0, 0.90)) | mat("steel", color=(0.78, 0.80, 0.84), metallic=1.0, roughness=0.3)
+_tap = tube([(0, 0.24, 0.88), (0, 0.24, 1.08), (0, 0.10, 1.12), (0, 0.06, 1.08)], r=0.014) | mat("steel", color=(0.78, 0.80, 0.84), metallic=1.0, roughness=0.2)
+sink = _c | add(_t) | add(_tap)

@@ -66,6 +66,10 @@ cat = json.load(open('assets/catalog.json'))
 import os, re
 txt = ''.join(open(os.path.join(r, f), errors='ignore').read() for v in os.environ['VIDEOS'].split() for r, _, fs in os.walk('src/videos/' + v) for f in fs if f.endswith(('.json', '.ts', '.tsx')))
 ids = [e['id'] for e in cat if e['src'] == 'polyhaven' and re.search(r'\b' + re.escape(e['id']) + r'\b', txt)]
+sc = [e for e in cat if e['src'] == 'sculta' and re.search(r'\b' + re.escape(e['id']) + r'\b', txt)]   # in-house Sculta props: committed GLBs, copied, not downloaded
+import shutil
+for e in sc: os.makedirs('public/models/' + e['id'], exist_ok=True); shutil.copy(e['file'], 'public/models/%s/%s.glb' % (e['id'], e['id']))
+print('sculta props copied:', len(sc), flush=True)
 print('models used by the batch:', len(ids), flush=True)
 def one(i): return subprocess.run([sys.executable, '../fetch_models.py', 'public/models', i], capture_output=True, text=True).stdout.strip()
 with ThreadPoolExecutor(12) as ex: out = list(ex.map(one, ids))

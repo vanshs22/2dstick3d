@@ -23,7 +23,8 @@ A word reference (`wordRef`) is either a word of the script or a time in seconds
 What is said and why it works: `length`, `true`, `invented`, `types`, `nouns`, the `hook`/`turn`/`joke` that `story_lint.mjs` checks, `waivers`, and an optional `kind`.
 
 - `kind`: `story` (default) or `lookbook`. A lookbook has no narration and no performance, so the story lint and the `face_gap` rule are skipped. `true` and `invented` are then optional, and `length` may be any positive integer.
-- `length`: integer seconds. For a story it must be 30, 45 or 60. A 30 s story is 28 to 30 s of voice, about 86 words (the voice speaks about 3.0 words/s).
+- `length`: integer seconds. 30 by default; 45 to 65 is allowed (the ten references run 39-67 s, median 61 s). Words per second must land 3.3-3.9 (gate PACE; references 3.4-3.8), so a 30 s story needs about 105 words and a 60 s story about 215.
+- `joins`: `dissolve4` (default) or `cut`. The default join between shots: a 6-frame dissolve at every cut (113 of 154 reference joins are dissolves). A shot's own `transition` (`cut` for a shock or a hard reveal, `whip`) overrides it.
 - `true`: string. The true fact the story stands on. Required for a story.
 - `invented`: string. What is invented around the fact. Required for a story.
 - `types`: object, beat id to one of HOOK, SETUP, DOUBT, ESCALATE, TURN, REVEAL or BUTTON.
@@ -46,7 +47,7 @@ What is said and why it works: `length`, `true`, `invented`, `types`, `nouns`, t
 - `objects`: array of objects, at least one.
 - `landmark`: object id. The thing that tells the viewer where they are.
 
-An object has `id`, `kind` and `p: [x, y, z]` (kit units: the rig is about 1 m tall). These fields are optional: `ry` (radians), `h` (real height in m; the kit scales it by RS), `why` (the reason for an `h` that is not the real size), `tint`, `text`, `seat`, `shade` (0-1, shadow-side darkness of a model) and `wind` (sway amount of a model). The `kind` decides the rest:
+An object has `id`, `kind` and `p: [x, y, z]` (kit units: the rig is about 1 m tall). Models can set `hero` (head heights, longest side: **hero scale**, the references draw a hand/table prop about 1 head tall; overrides `h`; gate PROPSCALE checks every prop an insert shows) and `vis` (`[[t0, t1], ...]` seconds when it is drawn). Effects are kit objects (`engine/set/effects.tsx`): `Glint` (twinkling HDR star: `size`, `period`, `phase`, `on`, `gain`) and `Burst` (`kind` spark / puff / drop, `at` seconds, `every`, `n`, `scale`); give them `on: "air"`. These fields are optional: `ry` (radians), `h` (real height in m; the kit scales it by RS), `why` (the reason for an `h` that is not the real size), `tint`, `text`, `seat`, `shade` (0-1, shadow-side darkness of a model) and `wind` (sway amount of a model). The `kind` decides the rest:
 
 - `model`: requires `model`, a Poly Haven name that must exist in `PH_H`. If `h` is omitted, the real size from `PH_H` is used. `PH_H` is measured from each model's own mesh (`tools/ph_dims.py` in the kit).
 - `model` must not carry `kit` or `props`, and `kit` must not carry `model`.
@@ -87,6 +88,7 @@ An array of scenes. Every field is required.
 - `warm`, `cool`: `#rrggbb` key and fill colours.
 - `life`: array of strings. The small motions that keep the frame alive.
 - `hero_prop`: an object id.
+- `setPieces`: 3 different object ids of the scene's place that define it (not ground, not Scatter). `sign`: the id of its one piece of legible lettering (a `Sign` kit, or an object with `text`). Optional until any scene sets one; then every scene needs both (lint `setpieces`; before that a LINT WARN).
 
 ```json scenes
 [{"id": "dusk", "place": "harbour", "time": "golden", "weather": "clear", "why": "the lamp is still dark",
@@ -135,14 +137,14 @@ Optional fields:
 
 - `angle`: low, eye, high, ots or top. Omitted: the intent's default angle (see `CAMERA_DIRECTION.md`).
 - `move`: push, pull, swing, track, crane_up, crane_down, tilt_up, zoom, macro_slide, drift or whip. Omitted: the intent's default move (see `CAMERA_DIRECTION.md`).
-- `transition`: cut, dissolve4 or whip. How this shot enters. Omitted: `cut`.
+- `transition`: cut, dissolve4 or whip. How this shot enters. Omitted: the story's `joins` (dissolve4 unless set to `cut`).
 - `cut_word`: a wordRef, where the cut happens. Omitted: the shot's start.
 - `to`: a size.
 - `side`: the camera's azimuth round the subject in degrees (default 20); for `swing` and `type: "ots"` only its sign is used (which side).
 - `lens`: wide, normal, long or macro. Omitted: the intent's default lens (see `CAMERA_DIRECTION.md`).
 - `hold`: seconds. Accepted by the schema and not read by the engine; it changes nothing.
 - `symmetry`: true exempts the shot from THIRDS only (LEADROOM and HEADROOM still apply).
-- `focal`, `fstop`, `focus`, `pull`, `rig`, `type`: physical lens, focus pull, handheld, shot type; see `LENS.md`.
+- `focal`, `fstop`, `focus`, `pull`, `rig`, `type`: physical lens, focus pull, shot type; see `LENS.md`. `rig: "handheld"` is removed (lint `handheld` rejects it: the references are never shaken).
 - `curve`: io, out, in, snap or lin.
 - `amount`: a number from 0 to 1.
 - `fg`: an object id.
@@ -172,6 +174,10 @@ The lint fails, and names the rule, on any of these:
 11. direction: a person on screen with no `gaze` or no `pose` entry, or more than 3.0 s on screen with no new body key (a `pose`, `gaze` or `blocking` time, or a contact's `from` or `to`). The face alone changing while the body stands frozen is not directed.
 12. realness: a place whose `kind` names a real kind of place (cafe, restaurant, tea shop, shop, kitchen, office, classroom, bedroom, street, harbour, beach) but lacks a fitting a real one has. The groups are listed below. An interior also needs a floor, walls, a ceiling and a light. A vehicle (car, bus, van, boat, ship, cart, ...) built as a bare Bx, Cyl or Pl fails too. Waive one place or object with `{kind: "LINT", rule: "realness", key: "<place or object id>", why}`.
 13. keywords: the voice says a word that names an object built in the world and that word is not in `story.nouns` (so nothing checks it is on screen). A noun counts as framed when its object is in the shot's `sub`, is its `fg`, is carried (a `both` contact) by someone in `sub`, or is the scene's `landmark`. The engine gate NOUNVIS then checks the real camera: in frame, 4.5 % of the frame height, in the right place, not behind a kit box. A contact `from` may be negative: already holding it at the first frame.
+
+14. handheld: a shot with `rig: "handheld"`.
+15. setpieces: a scene's `setPieces` (3 different ids, in its place, not ground / Scatter) or `sign` (an id with lettering) is missing or wrong, once any scene opts in (LINT WARN before). Waive with `{kind: "LINT", rule: "setpieces", key: "<scene id>", why}`.
+16. hero: `hero` on something that is not a model, `hero` above 1.5 with no `why`, or both `hero` and `h`.
 
 Dangling references also fail: a scene `place` missing from world, a shot `scene` missing from scenes, an acting `beat` missing from story `types`, or a word reference that is not in the script. A `kind: "lookbook"` story skips `kit_story_lint.mjs`.
 

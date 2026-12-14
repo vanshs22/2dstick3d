@@ -21,6 +21,10 @@
 //   THIRDS    single CU / MCU / MS: eyes not on a vertical third (shots.json `symmetry: true` exempts)  (check_framing)
 //   HEADROOM  single MCU / MS: head-top gap outside 5-12 % of the frame height (check_framing; was a soft warning)
 //   LEADROOM  single head turned: space in front of the face < 1.5x the space behind (check_framing)
+//   PACE      words per second outside 3.3-3.9 (check_reference; references 3.4-3.8)
+//   LONGTAKE  a story of 25 s+ with no travelling take of 5 s+ (check_reference)
+//   HEADFILL  single / two-shot MS-FS with the head outside 15-25 % of the frame width (check_reference)
+//   PROPSCALE an insert's hand/table prop not 0.8-1.2 head heights tall: set `hero` on it (check_reference, engine/set/hero.ts)
 // Soft warnings (printed, never block): EDGE, OFFC, SIZE, HANDS, FEET, COVER, CAPT, SIGN, MISS, SCREENDIR, RHYTHM, SHOTLEN, MOVING, MEDIAN
 import * as THREE from 'three';
 import {TOTAL} from '../core/clock';
@@ -33,9 +37,10 @@ import {direction} from './check_direction';
 import {cards} from './check_cards';
 import {setChecks} from './check_set';
 import {dress} from './check_dress';
+import {reference} from './check_reference';
 import {GATE_WAIVERS} from '@story/solids';
 
-const HARD = ['LOGIC', 'FLOOR', 'CAMIN', 'CAMFACE', 'CROP', 'OCCL', 'FGBLOCK', 'SEAT', 'CONTACT', 'DIRECT', 'CARD', 'SUPPORT', 'CARRY', 'SETBLOCK', 'CAMROOM', 'NOUNVIS', 'DRESS', 'THIRDS', 'HEADROOM', 'LEADROOM'];
+const HARD = ['LOGIC', 'FLOOR', 'CAMIN', 'CAMFACE', 'CROP', 'OCCL', 'FGBLOCK', 'SEAT', 'CONTACT', 'DIRECT', 'CARD', 'SUPPORT', 'CARRY', 'SETBLOCK', 'CAMROOM', 'NOUNVIS', 'DRESS', 'THIRDS', 'HEADROOM', 'LEADROOM', 'PACE', 'LONGTAKE', 'HEADFILL', 'PROPSCALE'];
 type G = {kind: string; key: string; f: number; msg: string};
 const out: G[] = [];
 
@@ -47,6 +52,7 @@ for (const i of direction()) out.push(i);
 for (const i of cards()) out.push(i);
 for (const i of setChecks()) out.push(i);
 for (const i of dress()) out.push(i);
+for (const i of reference()) out.push(i);
 
 // ---- FLOOR + CAMFACE (every real frame) ----
 const cam = new THREE.PerspectiveCamera(40, ASPECT, 0.05, 80);

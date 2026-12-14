@@ -1,0 +1,3 @@
+# A drinking tumbler, 110 mm tall, clear glass with a thick base.
+# Author: this repo (CC0). Built with Sculta (GPL-3.0, external tool): only this script and the exported GLB are committed. Z-up, metres, real size; the engine scales it (hero scale).
+glass = revolve([(0.0,0.0),(0.030,0.0),(0.032,0.003),(0.039,0.110),(0.036,0.110),(0.0295,0.011),(0.0,0.011)], segs=48) | mat("glass", color=(0.82, 0.93, 1.0, 0.32), metallic=0.0, roughness=0.04, alpha=0.32, double_sided=true) | smooth(40)

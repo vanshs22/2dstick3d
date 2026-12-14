@@ -215,6 +215,9 @@ export const LOOK_REAL = {
   grain: 0,   // references: no grain (research P119-P123)
   ca: {minFocal: 85, maxFocal: 135, max: 0},   // references: no lens artefacts
 };
+/** Stylise-on-import for models (set/kit.tsx stylise): albedo saturation multiplier. 1 = photographic. The references are saturated and graphic (two colour
+ *  families per shot, sunlit exteriors 40 %): 1.22 until a GPU round tunes it against the reference sheet. */
+export const LOOK_STYLE = {sat: XV('stylesat', 1.22)};
 /** background blur relative to the camera solver's cInf. Colour v2: 0.6 -> 0.47 (the judge measured the background blur ~22 % above RC) */
 export const LOOK_DOF = {cInfScale: V5 ? 0.6 : XV('dof', 0.47)};
 export const LOOK_BG: Record<Tod, string> = <any>{day: '#c3d6ec', golden: '#f2c6a8', workshop: '#c3d6ec'};

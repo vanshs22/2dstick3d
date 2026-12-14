@@ -402,6 +402,33 @@ words.forEach(([w, t]) => {
   });
 }
 
+// ---- 13a. handheld (REFERENCE_QUALITY_PLAN section 0): the references are never shaken (camera rest 8 %, no added shake). rig:"handheld" is rejected.
+shots.forEach((sh, i) => { if (sh.rig === 'handheld' && !lintWaived('handheld', sh.name)) fail('handheld', 'shots.json', `[${i}] ${sh.name}: rig "handheld" is removed (references are never shaken): drop it, and chain 2-4 eased keys for movement`); });
+
+// ---- 13b. setpieces: each scene names its 3 defining set pieces and one piece of legible lettering (the references' sets are detailed and
+// story-specific). The ids must exist in the scene's place. A plan that gives ANY scene setPieces / sign opts in: every scene then needs both (FAIL).
+// Before that it is only a LINT WARN, so the older stories (15-24) keep building. Waive with story.waivers {kind:"LINT", rule:"setpieces", key:"<scene id>", why}.
+{ const optIn = scenes.some(sc => sc.setPieces || sc.sign), warn = [];
+  for (const sc of scenes) {
+    if (lintWaived('setpieces', sc.id)) continue;
+    const ids = new Set(arr(world[sc.place]?.objects).map(o => o.id)), bad = [];
+    if (!sc.setPieces) bad.push('no setPieces[3]'); else {
+      if (new Set(sc.setPieces).size !== 3) bad.push('setPieces must be 3 different ids');
+      for (const id of sc.setPieces) if (!ids.has(id)) bad.push(`setPieces "${id}" is not an object of place "${sc.place}"`);
+      for (const id of sc.setPieces) { const o = arr(world[sc.place]?.objects).find(q => q.id === id); if (o && (o.kind === 'ground' || o.kit === 'Scatter')) bad.push(`setPieces "${id}" is ground / scatter filler, not a set piece`); } }
+    if (!sc.sign) bad.push('no sign'); else { const o = arr(world[sc.place]?.objects).find(q => q.id === sc.sign);
+      if (!o) bad.push(`sign "${sc.sign}" is not an object of place "${sc.place}"`); else if (!(o.kit === 'Sign' || o.text)) bad.push(`sign "${sc.sign}" has no lettering (a Sign kit or an object with "text")`); }
+    if (bad.length) (optIn ? (x) => fail('setpieces', 'scenes.json', x) : (x) => warn.push(x))(`scene "${sc.id}": ${bad.join('; ')}`);
+  }
+  for (const w of warn) console.log(`LINT WARN setpieces scenes.json: ${w}`); }
+
+// ---- 13c. hero: `hero` (head heights) is for a model; hand/table props are 0.8-1.2; a bigger value is for a deliberate giant and needs a why.
+for (const [pid, pl] of Object.entries(world)) for (const o of arr(pl.objects)) if (o.hero !== undefined) {
+  if (o.kind !== 'model') fail('hero', 'world.json', `places.${pid} object "${o.id}": hero applies to a model, not a ${o.kind}`);
+  else if (o.hero > 1.5 && !(o.why && String(o.why).trim())) fail('hero', 'world.json', `places.${pid} object "${o.id}": hero ${o.hero} head heights is more than a hand/table prop (0.8-1.2) and has no why`);
+  if (o.h !== undefined) fail('hero', 'world.json', `places.${pid} object "${o.id}": has both hero and h: hero wins, delete h`);
+}
+
 // ---- 14. story (REALISM_PLAN 6): hook, TURN, JOKE, slideshow, scene want/obstacle/change live in story_lint.mjs; its failures count here
 if (!noStory) { const r = spawnSync(process.execPath, [path.join(here, 'story_lint.mjs'), planDir, ...(wordsArg ? ['--words', wordsArg] : [])], {encoding: 'utf8'});
   for (const l of r.stdout.split('\n')) { const m = l.match(/^LINT FAIL (\S+) /); if (m && !lintWaived(m[1])) fails.push(l); } }

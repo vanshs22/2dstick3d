@@ -27,7 +27,7 @@ ok(cInfPx(50, 2.8, 1.2) > cInfPx(50, 5.6, 1.2) && cInfPx(85, 2.8, 1.2) > cInfPx(
 const W: [string, number, number][] = [['The', 0.1, 0.3], ['old', 0.3, 0.6], ['lantern', 0.6, 1.2], ['was', 1.3, 1.5], ['the', 1.5, 1.6], ['key', 1.6, 2.0]];
 const sh = (o: Partial<Shot>): Shot => ({name: 's1', intent: 'tension', sub: 'woman', from: 'MS', start: 'old', land: 'key', why: 'she sees it', ...o});
 const key = (o: Partial<Shot>, i = 0) => direct([sh(o)], W, {s1: 0})[0].keys[i] as SetupX;
-ok(Math.abs(key({focal: 50}, 1).fov - fovOf(50)) < 1e-9 && key({focal: 50}, 1).lx!.fstop === 2.8, 'direct: focal 50 sets the fov, fstop defaults to 2.8');
+ok(Math.abs(key({focal: 50}, 1).fov - fovOf(50)) < 1e-9 && key({focal: 50}, 1).lx!.fstop === 8, 'direct: focal 50 sets the fov, fstop defaults to 8 (deep focus, REFERENCE_GAP R0-5)');
 ok(Math.abs(key({lens: 'long'}, 0).fov - fovOf(85)) < 1e-9, 'direct: old lens "long" = 85 mm');
 ok(key({rig: 'handheld', fstop: 8}, 1).lx!.rig === 'handheld' && key({fstop: 8}, 1).lx!.fstop === 8, 'direct: rig and fstop reach the key');
 { const p = key({pull: {to: 'man', at_word: 'was', dur: 0.4}}, 1).lx!.pull!; ok(p.to === 'man' && p.t0 === 1.3 && p.dur === 0.4, 'direct: pull at_word resolves to seconds'); }
@@ -37,7 +37,7 @@ throws(() => key({pull: {to: 3, dur: 1}}), /pull needs at_word or at_s/, 'direct
 throws(() => key({type: 'ots'}), /ots needs fg/, 'direct: ots without fg');
 throws(() => key({type: 'insert'}), /insert needs a prop/, 'direct: insert on a person');
 { const k = key({type: 'ots', fg: 'man', side: -1}, 1); ok(k.lx!.ots!.fg === 'man' && k.lx!.ots!.side === -1 && Math.abs(k.fov - fovOf(85)) < 1e-9 && k.el === 6, 'direct: ots = 85 mm, el 6, fg and side on the key'); }
-{ const k = key({type: 'insert', sub: 'prop:lamp', from: 'CU'}, 1); ok(Math.abs(k.fov - fovOf(100)) < 1e-9 && k.lx!.fstop === 2.8, 'direct: insert = 100 mm f/2.8'); }
+{ const k = key({type: 'insert', sub: 'prop:lamp', from: 'CU'}, 1); ok(Math.abs(k.fov - fovOf(100)) < 1e-9 && k.lx!.fstop === 8, 'direct: insert = 100 mm, fstop defaults to 8 (a shot asks for a shallow insert with fstop)'); }
 // ---- guards (camera/guard.ts): a non-finite camera throws with its shot (it rendered BLACK); an insert camera is clear of the neighbouring props
 { const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z), cam = (o: object = {}) => ({p: V(1, 1, 5), l: V(1, 1, -5), fov: 40, fd: 3, cInf: 2, roll: 0, yaw: 0, pitch: 0, shot: 's16', key: 's161', ...o});
   let n = 0; try { assertFiniteCam(cam(), 1.5); n++; } catch { /* must not throw */ }

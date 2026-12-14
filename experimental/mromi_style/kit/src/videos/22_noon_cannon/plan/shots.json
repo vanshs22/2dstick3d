@@ -10,7 +10,7 @@
   "why": "hook: she walks up to the cannon and jumps as it fires with nobody near it",
   "cut_word": 0,
   "focal": 35,
-  "fstop": 4,
+  "fstop": 8,
   "curve": "lin"
  },
  {
@@ -24,7 +24,7 @@
   "why": "nobody near it: she looks around, alone",
   "cut_word": 2.35,
   "focal": 24,
-  "fstop": 2.8,
+  "fstop": 8,
   "curve": "lin"
  },
  {
@@ -38,7 +38,7 @@
   "why": "a watchmaker beside his cannon, hand on the glass",
   "cut_word": 4.1,
   "focal": 24,
-  "fstop": 2.8
+  "fstop": 8
  },
  {
   "name": "s4",
@@ -66,7 +66,7 @@
   "why": "the neighbour laughs at him",
   "cut_word": 7.4,
   "focal": 24,
-  "fstop": 4
+  "fstop": 8
  },
  {
   "name": "s6",
@@ -81,7 +81,7 @@
   "type": "ots",
   "fg": "grandma",
   "focal": 85,
-  "fstop": 2.8,
+  "fstop": 8,
   "side": -1,
   "curve": "lin"
  },
@@ -137,7 +137,7 @@
   "why": "she sets her watch by it",
   "cut_word": 15.5,
   "focal": 85,
-  "fstop": 2.8
+  "fstop": 8
  },
  {
   "name": "s11",
@@ -164,7 +164,7 @@
   "why": "he points at the plinth: carved on its base",
   "cut_word": 19.5,
   "focal": 24,
-  "fstop": 2.8
+  "fstop": 8
  },
  {
   "name": "s13",
@@ -191,7 +191,7 @@
   "why": "never late: she smirks, he sags",
   "cut_word": 23.2,
   "focal": 24,
-  "fstop": 2.8
+  "fstop": 8
  },
  {
   "name": "s15",
@@ -204,7 +204,7 @@
   "why": "it just did not show up",
   "cut_word": 24.7,
   "focal": 24,
-  "fstop": 4
+  "fstop": 8
  },
  {
   "name": "s16",
@@ -217,7 +217,7 @@
   "why": "thieves stole it: the empty plinth",
   "cut_word": 26.2,
   "focal": 24,
-  "fstop": 4
+  "fstop": 8
  },
  {
   "name": "s17",

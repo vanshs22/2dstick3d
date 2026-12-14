@@ -6,6 +6,6 @@ import WORLD_J from './plan/world.json';
 type Box = [number, number, number, number, number, number, string];
 export const LOGIC_SOLIDS: Box[] = [];
 export const SOLIDS: Box[] = [];
-export const GATE_WAIVERS: {key: string; kind: string; rule?: string; why: string}[] = [];
+export const GATE_WAIVERS: {key: string; kind: string; rule?: string; why: string}[] = [{"key":"magnifying","kind":"LINT","rule":"keywords","why":"the voice says 'magnifying glass' and 'glass' is the checked noun (lens_glass is framed on 'glass'); 'magnifying' is its adjective"}];
 export const SEATS = seatsOf(WORLD_J as unknown as WorldPlan);
 export const CONTACTS: {f: number; who: string; hand: 'L' | 'R'; p: [number, number, number]}[] = [];

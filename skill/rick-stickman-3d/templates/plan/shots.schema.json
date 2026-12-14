@@ -175,7 +175,7 @@
           "type": "number",
           "minimum": 1,
           "maximum": 22,
-          "description": "aperture; default 2.8"
+          "description": "aperture; default 8 (deep focus: 139 of 164 reference shots). Shallow (2.8-4) only on a close-up that asks for it."
         },
         "focus": {
           "oneOf": [
@@ -228,7 +228,7 @@
           "enum": [
             "handheld"
           ],
-          "description": "operator shake (0.4-1.2 deg, 1-3 cm); omit for a tripod"
+          "description": "REMOVED: handheld is not used (references are never shaken). plan_lint rule handheld rejects it."
         },
         "type": {
           "enum": [

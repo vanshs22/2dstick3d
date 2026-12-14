@@ -134,6 +134,7 @@ export function direct(shots: Shot[], words: [string, number, number][], cuts: R
 export const whipsOf = (shots: Shot[], words: [string, number, number][], side = 1): Whip[] =>
   shots.filter((s) => (s.move ?? INTENTS[s.intent]?.move) === 'whip').map((s) => ({t: timeOf(s.land, words), s: side}));
 
-/** the cuts that dissolve (transition 'dissolve4' on the incoming shot): cut times in seconds, for tools/dissolve.py (DISSOLVES) */
-export const dissolvesOf = (shots: Shot[], cuts: Record<string, number>): number[] =>
-  shots.filter((s) => s.transition === 'dissolve4' && cuts[s.name] !== undefined && cuts[s.name] > 0).map((s) => cuts[s.name]);
+/** the cuts that dissolve (transition 'dissolve4' on the incoming shot, or story.json `joins` when the shot names none): cut times in seconds, for tools/dissolve.py (DISSOLVES).
+ *  References: 113 of 154 joins are ~6-frame dissolves, so a plan's default join is dissolve4 (plan_build passes story.joins); `transition: 'cut'` opts a shot out (shock, hard reveal). */
+export const dissolvesOf = (shots: Shot[], cuts: Record<string, number>, join: 'cut' | 'dissolve4' = 'cut'): number[] =>
+  shots.filter((s) => (s.transition ?? join) === 'dissolve4' && cuts[s.name] !== undefined && cuts[s.name] > 0).map((s) => cuts[s.name]);

@@ -6,7 +6,7 @@ import {staticFile, delayRender, continueRender, cancelRender} from 'remotion';
 import * as THREE from 'three';
 import {NOINK} from '../look/ink';
 import {REAL} from '../look/real';
-import {XV} from '../look/look';
+import {XV, LOOK_STYLE} from '../look/look';
 import {PH_H} from './ph_dims';
 export type V3 = [number, number, number];
 export const S = 0.6;   // Forma assumes a 1.75 m person; the rig is about 1.0 m, so every prop is scaled by this
@@ -139,7 +139,7 @@ export const Books = ({p, w, n, seed = 1}: {p: V3; w: number; n: number; seed?: 
 // ---- real CC0 models (Poly Haven glTF, fetched by experimental/mromi_style/fetch_models.py into public/models)
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 export const GLB: Record<string, THREE.Object3D> = {};
-export const loadModels = (names: string[]): Promise<void> => { const h = delayRender('models', {timeoutInMilliseconds: 300000}), L = new GLTFLoader(); return Promise.all(names.map((n) => new Promise<void>((res) => L.load(staticFile(`models/${n}/${n}.gltf`), (g) => { GLB[n] = g.scene; res(); }, undefined, () => cancelRender(new Error(`missing model public/models/${n}/${n}.gltf (run fetch_models.py)`)))))).then(() => { setTimeout(() => continueRender(h), 1000); }); };
+export const loadModels = (names: string[]): Promise<void> => { const h = delayRender('models', {timeoutInMilliseconds: 300000}), L = new GLTFLoader(); return Promise.all(names.map((n) => new Promise<void>((res) => L.load(staticFile(`models/${n}/${n}.gltf`), (g) => { GLB[n] = g.scene; res(); }, undefined, () => L.load(staticFile(`models/${n}/${n}.glb`), (g) => { GLB[n] = g.scene; res(); }, undefined, () => cancelRender(new Error(`missing model public/models/${n}/${n}.gltf or ${n}.glb (run tools/fetch_assets.py)`))))))).then(() => { setTimeout(() => continueRender(h), 1000); }); };
 // h = height in rig metres (real object height x 0.6); sits on y=0, centred on x/z
 // wind: vertex sway grows with height^2 (trunk still, crown moves), gusts by position, fast leaf flutter; driven by WIND_T (set per frame by setWind) so every frame is deterministic
 export const WIND_T = {value: 0};
@@ -163,6 +163,15 @@ const windify = (mm: THREE.Material, ht: number, amp: number, leaf: number, shad
       vec3 dW = vec3(1., 0., 0.35) * (0.5 + 0.5 * sin(uWT * 1.9 + ph + wp0.y * 0.6) + 0.6 * gust) * uAmp * uHt * hh + vec3(0.6, 0.3, 0.6) * sin(uWT * 9. + wp0.x * 5. + wp0.y * 7.) * 0.012 * uHt * hh * uLeaf;
       transformed += inverse(mat3(modelMatrix)) * dW;`); };
   m.customProgramCacheKey = () => 'wind' + (shade > 0 ? 'o' : ''); return m; };
+/** STYLISE ON IMPORT (REFERENCE_QUALITY_PLAN phase D/E): the references are saturated and graphic, real models come in photographic. Every model's albedo
+ *  (texture x colour) is pulled away from its grey by LOOK_STYLE.sat before lighting. Real look only; X('nostyle') switches it off. Models share one program per
+ *  cache key, so this costs nothing per instance. */
+const stylise = (mm: THREE.Material) => {
+  if (!REAL || !LOOK_STYLE.sat || LOOK_STYLE.sat === 1) return mm;
+  const prev = mm.onBeforeCompile, key = mm.customProgramCacheKey?.bind(mm);
+  mm.onBeforeCompile = (sh, r) => { prev?.call(mm, sh, r); sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+      { float ly = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722)); diffuseColor.rgb = clamp(mix(vec3(ly), diffuseColor.rgb, ${LOOK_STYLE.sat.toFixed(3)}), 0., 1.); }`); };
+  mm.customProgramCacheKey = () => (key ? key() : '') + 'sty' + LOOK_STYLE.sat; return mm; };
 /** shade: baked occlusion strength (0 = off). Use ~0.8 on trees, ~0.5 on rocks, stumps and crates (dark where they meet the ground). */
 /** world units per real metre (= S, the Forma prop scale: rig ~1.0 for a 1.75 m person) */
 export const RS = S;
@@ -170,7 +179,7 @@ export const RS = S;
 export const Mdl: React.FC<{src: string; p: V3; h?: number; ry?: number; tint?: string; wind?: number; leaf?: number; shade?: number}> = ({src, p, h: h0, ry = 0, tint, wind = 0, leaf = 1, shade = 0}) => {
   const h = h0 ?? (PH_H[src] ?? 1) * RS;
   const g = useMemo(() => { const o = GLB[src]; if (!o) throw new Error(`model ${src} is not loaded (missing from loadModels, or no public/models/${src}): it would silently vanish`); const c = o.clone(true), bb = new THREE.Box3().setFromObject(c), sz = bb.getSize(new THREE.Vector3()), k = h / sz.y, w = new THREE.Group();
-    c.traverse((m) => { const q = m as THREE.Mesh; if (q.isMesh) { q.castShadow = q.receiveShadow = true; const ms = (Array.isArray(q.material) ? q.material : [q.material]) as THREE.MeshStandardMaterial[]; const nm = ms.map((mm) => { const w = wind || shade ? windify(mm, h, wind, leaf, shade, new THREE.Vector3(...p), Math.max(sz.x, sz.z) * k / 2) as THREE.MeshStandardMaterial : mm; w.envMapIntensity = 0.9; if (tint) w.color = new THREE.Color(tint); return w; }); q.material = Array.isArray(q.material) ? nm : nm[0]; } });
+    c.traverse((m) => { const q = m as THREE.Mesh; if (q.isMesh) { q.castShadow = q.receiveShadow = true; const ms = (Array.isArray(q.material) ? q.material : [q.material]) as THREE.MeshStandardMaterial[]; const nm = ms.map((mm) => { const w = wind || shade ? windify(mm, h, wind, leaf, shade, new THREE.Vector3(...p), Math.max(sz.x, sz.z) * k / 2) as THREE.MeshStandardMaterial : mm; w.envMapIntensity = 0.9; if (tint) w.color = new THREE.Color(tint); return stylise(w); }); q.material = Array.isArray(q.material) ? nm : nm[0]; } });
     c.position.set(-(bb.min.x + bb.max.x) / 2, -bb.min.y, -(bb.min.z + bb.max.z) / 2); w.add(c); w.scale.setScalar(k); return w; }, [src, h, shade, p[0], p[1], p[2]]);
   return g ? <primitive object={g} position={p} rotation={[0, ry, 0]} /> : null;
 };

@@ -1,6 +1,20 @@
 # Plan: reference-like quality with the skill, Sculta and three.js
 
-Status: plan only. Nothing here is built or rendered yet. No GPU frame has ever been produced.
+Status (14 Dec 2026): phases C, D and E are built and checked on CPU (`rounds/cpu1/`, 8 s of story 22 with voice). No GPU frame has ever been produced; the GPU rounds (phase A, tuning in B and E) are still to do.
+
+| Item | State | Note |
+|---|---|---|
+| C gates PACE, LONGTAKE, HEADFILL, PROPSCALE | DONE | `check/check_reference.ts`, hard, waivable. They fail story 22 today (PACE 2.84 w/s, LONGTAKE, HEADFILL x3): the story needs rewriting. HEADFILL is limited to MS and MW (a wide opener cannot have a 15 % head) |
+| C `joins` default, 6-frame dissolve | DONE | `story.joins` (default dissolve4), `dissolve.py` DISSOLVE_FRAMES=6. Seen in the CPU clip. The outgoing shot is held, not running |
+| C `setPieces[3]` + `sign`, `hero`, handheld removal | DONE | schemas + lint rules `setpieces` (WARN until a story opts in), `hero`, `handheld`; docs in SKILL.md and PLAN_FILES.md. fstop default 8 fixture fixed |
+| C effects kit | DONE | `set/effects.tsx`: Glint, Burst (spark, puff, drop). Glint and sparks seen on CPU. Sweat stays the rig's own drop |
+| D Sculta pipeline | DONE | `tools/build_sculta.py`, `assets/src/*.sculta`, `assets/models/*.glb`, loader reads .glb, catalog `src: sculta`. Coin pilot passes as a watertight GLB; "reads as metal under the stage light" is NOT yet judged in a rendered frame |
+| D 16 missing props | DONE as shapes | egg, glass, jar, frisbee, chip, toaster, fridge, sink, keyboard, door, window, plate, tin, ticket, coin, pocket_watch. Flat PBR colours only, no ambientCG textures yet. Only the pocket watch and the magnifier are in a rendered frame |
+| D hero scale + stylise on import | DONE | `hero` (longest side, in head heights), `stylise()` in `Mdl` (albedo saturation x1.22) |
+| E sunlit saturated grade | PARTIAL | sunny_day: sun 1.5 to 1.9, fill 1.33 to 1.05, sat 0.95 to 1.14, contrast 1.05 to 1.14. Measured effect on CPU stills: +3 to +4 % saturation. Not compared with the reference sheet; needs the GPU loop |
+| E faces brightest, two colour families | TODO | not started |
+
+Not done: ambientCG textures for Sculta props; re-dressing stories 15 to 21 and 23, 24; one full 45 to 65 s story.
 
 ## 0. The main correction
 
@@ -84,6 +98,8 @@ Order of preference, one rule per object: Poly Haven CC0 model, then Kenney or Q
 - Phase A is the gate: until it passes, extra rented time buys nothing.
 
 ## 8. Not verified
+
+- (14 Dec) The CPU round proves the pipeline and the new effects draw. It does not prove the look matches the references.
 
 - Whether the 3060 is usable from chromium in the rented container.
 - Whether Duet's rule changes make frames better. Nothing was rendered after them.

@@ -21,7 +21,13 @@
   "hero_prop": "cannon",
   "want": "to tell Paris the time with sunlight alone",
   "obstacle": "the neighbour laughs and the clouds hide the sun",
-  "change": "the glass works at noon, and on grey days the cannon never shows up"
+  "change": "the glass works at noon, and on grey days the cannon never shows up",
+  "setPieces": [
+   "cannon",
+   "pedestal",
+   "lens_glass"
+  ],
+  "sign": "motto_sign"
  },
  {
   "id": "garden_now",
@@ -45,6 +51,12 @@
   "hero_prop": "n_cannon",
   "want": "to keep the old noon custom alive",
   "obstacle": "the original was stolen and the glass is gone",
-  "change": "a man fires the copy by hand"
+  "change": "a man fires the copy by hand",
+  "setPieces": [
+   "n_cannon",
+   "n_pedestal",
+   "n_garden_bench_1"
+  ],
+  "sign": "n_motto_sign"
  }
 ]

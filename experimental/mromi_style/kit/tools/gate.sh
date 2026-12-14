@@ -24,7 +24,7 @@ rm -f $E
 echo "$O" | node -e '
 const f=require("fs"),L=f.readFileSync(0,"utf8").split("\n");
 let names=[]; try{names=JSON.parse(f.readFileSync(process.argv[1])).map((s)=>s.name)}catch(e){}
-const SHOTKEY=new Set(["DRESS","DIRECT","COVER","SHOTLEN","SCREENDIR","LOGIC","SUPPORT","NOUNVIS","CARD","MOVING","MEDIAN","RHYTHM"]);   // keyed by shot name / place / word; the rest by camera key
+const SHOTKEY=new Set(["DRESS","DIRECT","COVER","SHOTLEN","SCREENDIR","LOGIC","SUPPORT","NOUNVIS","CARD","MOVING","MEDIAN","RHYTHM","PACE","LONGTAKE","HEADFILL","PROPSCALE"]);   // keyed by shot name / place / word; the rest by camera key
 const lab=(kind,key)=>{ if(SHOTKEY.has(kind)) return key; const m=key.match(/^(.+)(\d)(~?)$/); if(!m||!names.includes(m[1])) return key; return `${key} (shot ${m[1]}, ${m[3]?"travelling to key ":"key "}${m[2]})`; };
 const re=/^(FAIL|WAIVED|warn)\s+(\S+)\s+(.*?)\s+x\s*(\d+)\s+(f\d+-\d+)\s+(.*)$/, G={}, W=[]; let nw=0, nwv=0, tail="", mapped=false;
 for(const l of L){ if(l.startsWith("GATES:")){tail=l;continue;} const m=l.match(re); if(!m) continue; const [,t,kind,key,n,fr,msg]=m;

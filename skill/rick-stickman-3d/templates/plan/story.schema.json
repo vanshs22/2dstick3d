@@ -20,7 +20,7 @@
     "length": {
       "type": "integer",
       "minimum": 1,
-      "description": "Seconds. 30, 45 or 60 for a story."
+      "description": "Seconds. 30 default; 45-65 allowed (the ten references run 39-67 s, median 61 s). Words per second must land 3.3-3.9 (gate PACE)."
     },
     "true": {
       "type": "string",
@@ -176,6 +176,13 @@
           "description": "Shot name."
         }
       }
+    },
+    "joins": {
+      "enum": [
+        "dissolve4",
+        "cut"
+      ],
+      "description": "Default join between shots. dissolve4 (default): a 6-frame dissolve at every cut (113 of 154 reference joins). A shot's own `transition` ('cut' for a shock or hard reveal, 'whip') overrides it."
     }
   },
   "if": {

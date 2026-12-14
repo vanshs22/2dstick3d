@@ -270,7 +270,7 @@ export const clearCamCache = () => { cache.clear(); INSERT.clear(); };
  *  neighbouring prop (a huge out-of-focus wedge of its wall) or has one across the lens. The other props of the subject's place and the
  *  people are obstacles (boxes); the take's cameras swing round the subject, rise and back off (longer lens, same framing) until no obstacle in front of
  *  the subject covers over a quarter of the frame in any key (camera/guard.ts). One decision per take, so its keys move together. */
-const BARE = new Set(['Bx', 'Pl', 'Cyl', 'Building', 'SeaReal', 'Scatter', 'Dust', 'Practical']);
+const BARE = new Set(['Bx', 'Pl', 'Cyl', 'Building', 'SeaReal', 'Scatter', 'Dust', 'Practical', 'Glint', 'Burst']);
 function obstacles(sub: string[]): Box[] {
   const W = (ST as any).WORLD as WorldPlan | undefined, ids = sub.map((x) => x.split(':')[1]); if (!W) return [];
   const pl = Object.values(W.places).find((q) => q.objects.some((o) => ids.includes(o.id))); if (!pl) return [];

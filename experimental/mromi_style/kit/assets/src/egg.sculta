@@ -1,0 +1,3 @@
+# A hen's egg, 57 mm tall, cream shell.
+# Author: this repo (CC0). Built with Sculta (GPL-3.0, external tool): only this script and the exported GLB are committed. Z-up, metres, real size; the engine scales it (hero scale).
+egg = sphere(0.0215, segs=48, rings=32) | scale(1, 1, 1.32) | mat("shell", color=(0.93, 0.84, 0.68), metallic=0.0, roughness=0.42) | smooth(80) | align_z0(0)

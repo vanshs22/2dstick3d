@@ -109,6 +109,21 @@
         "minLength": 1,
         "pattern": "\\S",
         "description": "What is different at the end of the scene. Optional here, required non-empty by story_lint.mjs."
+      },
+      "setPieces": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 3,
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": "The 3 world.json object ids that define this scene's place (the references' sets are detailed and story-specific). Each must exist in the scene's place. plan_lint rule setpieces."
+      },
+      "sign": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The world.json object id of the scene's one piece of legible lettering (a Sign kit or model with `text`). plan_lint rule setpieces."
       }
     }
   },

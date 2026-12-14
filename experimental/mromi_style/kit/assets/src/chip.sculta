@@ -1,0 +1,4 @@
+# A potato crisp (chip), 55 mm across, 2 mm thick, ruffled edge.
+# Author: this repo (CC0). Built with Sculta (GPL-3.0, external tool): only this script and the exported GLB are committed. Z-up, metres, real size; the engine scales it (hero scale).
+_o = [((0.026 + 0.0022*sin(7*2*pi*k/48) + 0.004*sin(2*2*pi*k/48))*cos(2*pi*k/48), (0.019 + 0.0016*sin(5*2*pi*k/48))*sin(2*pi*k/48)) for k in range(48)]
+chip = extrude2d(_o, 0.0, 0.002) | mat("crisp", color=(0.95, 0.76, 0.30), metallic=0.0, roughness=0.6) | smooth(30)

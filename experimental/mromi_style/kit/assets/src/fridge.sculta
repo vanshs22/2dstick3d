@@ -1,0 +1,7 @@
+# A tall kitchen fridge, 700 x 700 x 1700 mm, cream enamel, two doors, steel handles.
+# Author: this repo (CC0). Built with Sculta (GPL-3.0, external tool): only this script and the exported GLB are committed. Z-up, metres, real size; the engine scales it (hero scale).
+_b = box(0.70, 0.70, 1.70) | bevel(vertical, 0.04, 3) | bevel(top_rim, 0.03, 3) | mat("enamel", color=(0.92, 0.90, 0.82), metallic=0.1, roughness=0.3) | smooth(40) | align_z0(0)
+_g = box(0.62, 0.006, 0.006) | move(0, -0.351, 1.15) | mat("groove", color=(0.30, 0.30, 0.30), metallic=0.0, roughness=0.7)
+_h1 = box(0.022, 0.03, 0.30) | move(0.29, -0.375, 1.38) | mat("handle", color=(0.80, 0.82, 0.86), metallic=1.0, roughness=0.25)
+_h2 = box(0.022, 0.03, 0.40) | move(0.29, -0.375, 0.72) | mat("handle", color=(0.80, 0.82, 0.86), metallic=1.0, roughness=0.25)
+fridge = _b | add(_g) | add(_h1) | add(_h2)

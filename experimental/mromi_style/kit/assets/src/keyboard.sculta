@@ -1,0 +1,10 @@
+# A computer keyboard, 440 x 140 x 25 mm, 4 rows of keys.
+# Author: this repo (CC0). Built with Sculta (GPL-3.0, external tool): only this script and the exported GLB are committed. Z-up, metres, real size; the engine scales it (hero scale).
+_b = box(0.44, 0.14, 0.02) | bevel(top_rim, 0.004, 2) | mat("board", color=(0.78, 0.76, 0.70), metallic=0.0, roughness=0.5) | smooth(40) | align_z0(0)
+_row = [box(0.026, 0.026, 0.008) | move(-0.19 + 0.0285*i, 0, 0.022) for i in range(14)]
+_r1 = _row | move(0, 0.045, 0)
+_r2 = _row | move(0, 0.015, 0)
+_r3 = _row | move(0, -0.015, 0)
+_r4 = box(0.20, 0.026, 0.008) | move(0, -0.045, 0.022)
+_keys = [_r1, _r2, _r3, _r4]
+keyboard = _b | add(_keys) | mat("board", color=(0.78, 0.76, 0.70), metallic=0.0, roughness=0.5)

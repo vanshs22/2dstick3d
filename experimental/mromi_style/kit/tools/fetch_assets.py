@@ -8,12 +8,17 @@ CAT = 'assets/catalog.json'
 cat = json.load(open(CAT))
 bad = [e['id'] for e in cat if e['licence'] != 'CC0' and not (e['licence'] == 'CC-BY' and e.get('attribution'))]
 if bad: sys.exit(f'REFUSED: licence is not CC0 (or CC-BY with an attribution) for: {", ".join(bad)}')
-miss = [e['id'] for e in cat if e['src'] == 'polyhaven' and not os.path.exists(e['file'])]
+miss = [e['id'] for e in cat if e['src'] == 'polyhaven' and not os.path.exists(e['file'])]   # sculta entries are copied below
 if miss: subprocess.run([sys.executable, os.path.join(K, '..', 'fetch_models.py'), 'public/models', *miss], check=True)
+# in-house props (src "sculta"): the committed GLB in assets/models is the source of truth; copy it where the renderer loads it (tools/build_sculta.py rebuilds the GLBs)
+import shutil
+for e in cat:
+    if e['src'] == 'sculta':
+        os.makedirs(f'public/models/{e["id"]}', exist_ok=True); shutil.copy(e['file'], f'public/models/{e["id"]}/{e["id"]}.glb')
 sha = lambda f: hashlib.sha256(open(f, 'rb').read()).hexdigest() if os.path.exists(f) else None
 fails = []
 for e in cat:
-    got = sha(e['file'])
+    got = sha(e['file'])   # sculta: the committed GLB in assets/models
     if got is None: fails.append(f'{e["id"]}: {e["file"]} missing')
     elif '--lock' in sys.argv: e['sha256'] = got
     elif got != e.get('sha256'): fails.append(f'{e["id"]}: sha256 {got} != catalog {e.get("sha256")}')

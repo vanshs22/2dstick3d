@@ -439,8 +439,7 @@
      ],
      "layer": "fg",
      "model": "cannon_01",
-     "h": 0.5,
-     "why": "the Palais-Royal cannon is small and bronze; the catalog field gun is 2.3 m long, scaled down to a plinth piece",
+     "why": "the small bronze Palais-Royal cannon, drawn big so it reads (hero scale: references show the story's prop larger than life-size); it rides off with the thieves on its path",
      "on": "air",
      "path": [
       [
@@ -458,46 +457,23 @@
        -81.2,
        8.0
       ]
-     ]
-    },
-    {
-     "id": "lens_post",
-     "kind": "kit",
-     "p": [
-      -1.15,
-      0.7,
-      7.95
      ],
-     "layer": "mid",
-     "kit": "Bx",
-     "props": {
-      "s": [
-       0.03,
-       0.2,
-       0.03
-      ],
-      "c": "#3b3b3b"
-     },
-     "on": "pedestal",
-     "why": "the iron arm that holds the glass over the touch hole"
+     "hero": 1.7
     },
     {
      "id": "lens_glass",
-     "kind": "kit",
+     "kind": "model",
+     "model": "magnifying_glass_01",
      "p": [
-      -1.15,
-      0.8,
+      -1.12,
+      0.6,
       7.95
      ],
+     "ry": 0.3,
+     "hero": 1.0,
      "layer": "mid",
-     "kit": "Tin",
-     "props": {
-      "r": 0.14,
-      "c": "#bfe3f2",
-      "rx": 1.5708
-     },
-     "on": "lens_post",
-     "why": "the magnifying glass, a lens-sized disc on its arm; no lens model in the catalog"
+     "on": "pedestal",
+     "why": "the Palais-Royal magnifying glass over the touch hole, hero scale (references: a prop is about one head tall)"
     },
     {
      "id": "motto_sign",
@@ -523,25 +499,22 @@
     },
     {
      "id": "pocket_watch",
-     "kind": "kit",
+     "kind": "model",
+     "model": "pocket_watch",
      "p": [
       0,
       0,
       0
      ],
+     "hero": 1.0,
      "layer": "mid",
-     "kit": "Tin",
-     "props": {
-      "r": 0.15,
-      "c": "#d9b35a",
-      "vis": [
-       [
-        14.6,
-        17.6
-       ]
+     "vis": [
+      [
+       14.6,
+       17.6
       ]
-     },
-     "why": "a brass pocket watch, hero size; no watch model in the catalog"
+     ],
+     "why": "the watchmakers pocket watch at hero scale"
     },
     {
      "id": "planter_a",
@@ -1118,6 +1091,86 @@
      ],
      "layer": "fg",
      "model": "potted_plant_01"
+    },
+    {
+     "id": "fx_sparks",
+     "kind": "kit",
+     "kit": "Burst",
+     "props": {
+      "kind": "spark",
+      "at": 1.34,
+      "n": 46,
+      "scale": 1.0
+     },
+     "p": [
+      -1.2,
+      1.0,
+      8.0
+     ],
+     "on": "air",
+     "layer": "fg",
+     "why": "sparks at the lit fuse as the cannon fires itself"
+    },
+    {
+     "id": "fx_muzzle_puff",
+     "kind": "kit",
+     "kit": "Burst",
+     "props": {
+      "kind": "puff",
+      "at": 1.46,
+      "n": 34,
+      "scale": 1.4
+     },
+     "p": [
+      -1.2,
+      0.95,
+      7.6
+     ],
+     "on": "air",
+     "layer": "fg",
+     "why": "smoke puff at the muzzle on the shot"
+    },
+    {
+     "id": "fx_lens_glint",
+     "kind": "kit",
+     "kit": "Glint",
+     "props": {
+      "size": 0.17,
+      "period": 1.3,
+      "phase": 0.48,
+      "gain": 4.5
+     },
+     "p": [
+      -1.12,
+      1.0,
+      7.9
+     ],
+     "on": "air",
+     "layer": "fg",
+     "why": "the sun flashing off the magnifying glass"
+    },
+    {
+     "id": "fx_garden_motes",
+     "kind": "kit",
+     "kit": "Dust",
+     "props": {
+      "s": [
+       3.0,
+       2.0,
+       3.0
+      ],
+      "n": 120,
+      "size": 0.014,
+      "o": 0.5
+     },
+     "p": [
+      -1.2,
+      1.3,
+      7.5
+     ],
+     "on": "air",
+     "layer": "fg",
+     "why": "dust motes in the noon sun over the plinth"
     }
    ]
   },
@@ -1560,9 +1613,9 @@
      ],
      "layer": "fg",
      "model": "cannon_01",
-     "h": 0.5,
-     "why": "the copy of the cannon: same small piece on the same plinth",
-     "on": "n_pedestal"
+     "why": "the copy of the cannon, same hero scale as the original",
+     "on": "n_pedestal",
+     "hero": 1.7
     },
     {
      "id": "n_planter_a",
@@ -2062,6 +2115,28 @@
       16.0,
       1.0
      ]
+    },
+    {
+     "id": "n_motto_sign",
+     "kind": "kit",
+     "p": [
+      -1.2,
+      0.3,
+      8.26
+     ],
+     "layer": "mid",
+     "kit": "Sign",
+     "props": {
+      "s": [
+       0.62,
+       0.16
+      ],
+      "text": "HORAS NON NUMERO NISI SERENAS",
+      "bg": "#2a2a2a",
+      "fg": "#e8e2d0"
+     },
+     "on": "wall",
+     "why": "the same Latin motto on the copy's plinth"
     }
    ]
   }

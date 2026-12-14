@@ -1,0 +1,8 @@
+# A panelled wooden door in its frame, 900 x 2100 mm, brass knob.
+# Author: this repo (CC0). Built with Sculta (GPL-3.0, external tool): only this script and the exported GLB are committed. Z-up, metres, real size; the engine scales it (hero scale).
+_f = box(1.0, 0.1, 2.15) | align_z0(0) | cut(box(0.9, 0.2, 2.10), at=(0, 0, 1.05)) | mat("frame", color=(0.88, 0.84, 0.76), metallic=0.0, roughness=0.55)
+_leaf = box(0.88, 0.04, 2.08) | align_z0(0) | mat("leaf", color=(0.40, 0.22, 0.12), metallic=0.0, roughness=0.5)
+_p1 = box(0.60, 0.012, 0.70) | move(0, -0.026, 1.50) | mat("leaf", color=(0.46, 0.27, 0.15), metallic=0.0, roughness=0.5)
+_p2 = box(0.60, 0.012, 0.70) | move(0, -0.026, 0.60) | mat("leaf", color=(0.46, 0.27, 0.15), metallic=0.0, roughness=0.5)
+_k = sphere(0.032, segs=24) | move(0.34, -0.06, 1.0) | mat("brass", color=(0.95, 0.74, 0.28), metallic=1.0, roughness=0.25)
+door = _f | add(_leaf) | add(_p1) | add(_p2) | add(_k)

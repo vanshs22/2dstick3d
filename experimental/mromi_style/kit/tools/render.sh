@@ -1,6 +1,7 @@
 #!/bin/bash
 # MB=1 = MOTION BLUR (REALISM_PLAN 1.9, final tier only): every chunk is rendered 4 times with composition prop subframe=0..3 (time f+(k-1.5)/4 frame, 180 deg shutter),
 #   as lossless PNG-frame/crf 0 intermediates, then tools/motion_blur.py averages the 4 in linear light. 4x the render time. Ignored (with a note) on LOOK_TIER=preview or --draft.
+# RESUME=1 keeps finished chunks (set CHUNK=<n> so the chunk edges stay the same when P changes).
 # usage: [FRAMES=150] tools/render.sh <video> <out.mp4> [--draft]   FRAMES = render only the first N frames (a short demo/test clip).   Final = composition "Video" (1080x1920). --draft = Preview (540x960, blurry - never ship).
 # Refuses when a hard gate fails (TEST_DRAFT=1: renders anyway, for the GPU analysis rounds only). Muxes src/videos/<video>/audio/voice.wav when present (picture is timed to the natural-tempo voice).
 cd "$(dirname "$0")/.."; V=$1; OUT=$2; COMP=Video; [ "$3" = "--draft" ] && COMP=Preview
@@ -28,6 +29,8 @@ for a in $(seq 0 $C $((N-1))); do b=$((a+C-1)); [ $b -ge $N ] && b=$((N-1))
   for sf in ${SUBS:-""}; do   # one job per chunk, or per chunk and sub-frame with MB=1
     n=c$i${sf:+_s$sf}; q=; [ -n "$sf" ] && q="--image-format=png --crf=0" || q="--crf=16"
     while [ $(jobs -rp | wc -l) -ge $P ]; do wait -n || fail=1; done
+    # RESUME=1: a chunk that already decodes to its full frame count is kept (a CPU render takes longer than one tool call / session; re-run the same command with the same FRAMES, P-independent CHUNK)
+    if [ "$RESUME" = 1 ] && [ "$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 $B.parts/$n.mp4 2>/dev/null | tr -d ,)" = "$((b-a+1))" ]; then echo "RESUME: $n kept (frames $a-$b)"; continue; fi
     : > $B.parts/$n.mp4; npx remotion render $B $COMP $B.parts/$n.mp4 --frames=$a-$b --browser-executable=$CH --chrome-mode=headless-shell --gl=$GLF $SC $(props_for $sf) --concurrency=1 --timeout=300000 $q >$B.parts/$n.log 2>&1 &
   done
   echo "file '$PWD/$B.parts/c$i.mp4'" >> $B.parts/list.txt; i=$((i+1)); done
@@ -36,7 +39,7 @@ for k in $(seq 0 $((i-1))); do for sf in ${SUBS:-""}; do [ -s $B.parts/c$k${sf:+
 [ $fail = 0 ] || { echo "render chunk failed: see $B.parts/c*.log"; exit 1; }
 if [ -n "$SUBS" ]; then for k in $(seq 0 $((i-1))); do python3 tools/motion_blur.py --video $B.parts/c$k.mp4 $B.parts/c${k}_s0.mp4 $B.parts/c${k}_s1.mp4 $B.parts/c${k}_s2.mp4 $B.parts/c${k}_s3.mp4 || exit 1; done; fi
 ffmpeg -y -loglevel error -f concat -safe 0 -i $B.parts/list.txt -c copy $OUT.silent.mp4 || exit 1
-# 4-frame dissolves (takes.ts DISSOLVES, from shots with transition dissolve4): a pass on the picture before the voice is muxed
+# 6-frame dissolves (takes.ts DISSOLVES: shots with transition dissolve4, or every join when story.json joins is dissolve4, the default): a pass on the picture before the voice is muxed
 printf "import * as T from '@story/takes';\nconsole.log(((T as any).DISSOLVES ?? []).join(' '));\n" > src/_dissolves.ts
 DS=$(npx tsx --tsconfig src/videos/$V/tsconfig.json src/_dissolves.ts) || { rm -f src/_dissolves.ts; echo "could not read DISSOLVES"; exit 1; }; rm -f src/_dissolves.ts
 if [ -n "$DS" ]; then python3 tools/dissolve.py $OUT.silent.mp4 $OUT.dis.mp4 $DS && mv $OUT.dis.mp4 $OUT.silent.mp4 || exit 1; fi

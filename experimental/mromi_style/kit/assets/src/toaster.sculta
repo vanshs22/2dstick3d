@@ -1,0 +1,7 @@
+# A two-slice chrome toaster, 190 x 300 x 190 mm.
+# Author: this repo (CC0). Built with Sculta (GPL-3.0, external tool): only this script and the exported GLB are committed. Z-up, metres, real size; the engine scales it (hero scale).
+_b = box(0.30, 0.19, 0.17) | bevel(vertical, 0.03, 3) | bevel(top_rim, 0.012, 2) | mat("chrome", color=(0.82, 0.84, 0.88), metallic=1.0, roughness=0.22) | smooth(40)
+_s1 = box(0.19, 0.012, 0.03) | move(0, 0.03, 0.155)
+_s2 = box(0.19, 0.012, 0.03) | move(0, -0.03, 0.155)
+_lev = box(0.012, 0.035, 0.03) | move(0.17, 0.0, 0.07) | mat("knob", color=(0.1, 0.1, 0.1), metallic=0.0, roughness=0.5)
+toaster = _b | cut(_s1) | cut(_s2) | add(_lev) | align_z0(0)

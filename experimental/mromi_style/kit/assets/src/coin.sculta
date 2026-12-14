@@ -1,0 +1,5 @@
+# A gold coin, 24 mm across, 2.4 mm thick: raised rim, recessed field, a five-point star embossed in the field.
+# Author: this repo (CC0). Built with Sculta (GPL-3.0, external tool: only this script and the exported GLB are committed).
+STAR = [((0.0062-0.0034*(k%2))*sin(2*pi*k/10), (0.0062-0.0034*(k%2))*cos(2*pi*k/10)) for k in range(10)]
+_star = extrude2d(STAR, 0.0003, 0.0011)
+coin = revolve([(0,0.0004),(0.0090,0.0004),(0.0100,0.0010),(0.0108,0.0018),(0.0120,0.0018),(0.0124,0.0010),(0.0124,-0.0010),(0.0120,-0.0018),(0.0108,-0.0018),(0.0100,-0.0010),(0.0090,-0.0004),(0,-0.0004)], segs=64) | add(_star) | mat("gold", color=(1.0, 0.78, 0.30), metallic=1.0, roughness=0.28) | smooth(40)

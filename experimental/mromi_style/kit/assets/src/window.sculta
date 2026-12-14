@@ -1,0 +1,8 @@
+# A sash window with glass, 900 x 1300 mm, white frame, sill.
+# Author: this repo (CC0). Built with Sculta (GPL-3.0, external tool): only this script and the exported GLB are committed. Z-up, metres, real size; the engine scales it (hero scale).
+_f = box(0.9, 0.08, 1.3) | cut(box(0.78, 0.2, 1.18)) | mat("frame", color=(0.94, 0.93, 0.90), metallic=0.0, roughness=0.5)
+_m = box(0.78, 0.04, 0.03) | move(0, 0, 0) | mat("frame", color=(0.94, 0.93, 0.90), metallic=0.0, roughness=0.5)
+_v = box(0.03, 0.04, 1.18) | move(0, 0, 0) | mat("frame", color=(0.94, 0.93, 0.90), metallic=0.0, roughness=0.5)
+_g = box(0.78, 0.008, 1.18) | move(0, 0, 0) | mat("pane", color=(0.78, 0.90, 0.98, 0.30), metallic=0.0, roughness=0.05, alpha=0.30, double_sided=true)
+_s = box(1.0, 0.16, 0.04) | move(0, -0.04, -0.67) | mat("frame", color=(0.94, 0.93, 0.90), metallic=0.0, roughness=0.5)
+window = _f | add(_m) | add(_v) | add(_g) | add(_s) | align_z0(0)

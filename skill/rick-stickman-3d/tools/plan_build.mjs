@@ -80,7 +80,7 @@ export const PROPS: Props = propsOf(WORLD_J as unknown as WorldPlan) as unknown 
 export const TAKES = direct(SHOTS, WORDS_REAL, R);
 export const KICKS: Kick[] = []; export const FLASHES: Flash[] = [];
 export const WHIPS = whipsOf(SHOTS, WORDS_REAL);
-export const DISSOLVES = dissolvesOf(SHOTS, R);
+export const DISSOLVES = dissolvesOf(SHOTS, R, ${JSON.stringify(story.joins ?? 'dissolve4')});
 /** graphic cards (plan/cards.json): t0 / t1 may be word refs */
 export const CARDS: CardSpec[] = ${hasCards ? `(CARDS_J as any[]).map((c) => ({...c, t0: timeOf(c.t0, WORDS_REAL), t1: timeOf(c.t1, WORDS_REAL)}))` : '[]'};
 `,

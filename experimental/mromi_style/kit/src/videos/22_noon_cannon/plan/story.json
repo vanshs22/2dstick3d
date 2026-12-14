@@ -43,7 +43,14 @@
    "object": "n_cannon"
   }
  ],
- "waivers": [],
+ "waivers": [
+  {
+   "key": "magnifying",
+   "kind": "LINT",
+   "rule": "keywords",
+   "why": "the voice says 'magnifying glass' and 'glass' is the checked noun (lens_glass is framed on 'glass'); 'magnifying' is its adjective"
+  }
+ ],
  "hook": {
   "picture": "an old woman jumps back from a small bronze cannon on a stone plinth while the voice says it fired itself with nobody near it",
   "line": "A cannon in Paris fired itself at noon, with nobody near it."
@@ -54,5 +61,6 @@
  "joke": {
   "setup": "s11",
   "payoff": "s14"
- }
+ },
+ "joins": "dissolve4"
 }

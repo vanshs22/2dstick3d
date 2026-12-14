@@ -1,0 +1,6 @@
+# A cardboard admission ticket, 140 x 60 mm, notched at both ends, red.
+# Author: this repo (CC0). Built with Sculta (GPL-3.0, external tool): only this script and the exported GLB are committed. Z-up, metres, real size; the engine scales it (hero scale).
+_o = [(-0.07,-0.030),(0.07,-0.030),(0.07,-0.006),(0.064,0.0),(0.07,0.006),(0.07,0.030),(-0.07,0.030),(-0.07,0.006),(-0.064,0.0),(-0.07,-0.006)]
+_t = extrude2d(_o, 0.0, 0.0012) | mat("card", color=(0.90, 0.20, 0.16), metallic=0.0, roughness=0.7) | align_z0(0)
+_band = box(0.100, 0.016, 0.0006) | move(0.0, 0.0, 0.0014) | mat("band", color=(0.98, 0.92, 0.72), metallic=0.0, roughness=0.7)
+ticket = _t | add(_band)
