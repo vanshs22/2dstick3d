@@ -1,0 +1,47 @@
+==LOG== [0s] start branch=claude/peaceful-maxwell-y030s6 videos=22_noon_cannon mode=demo
+NVIDIA GeForce RTX 3060, 570.211.01
+==LOG== [0s] source download
+==LOG== [16s] source ok (ac4dbd2)
+==LOG== [16s] node v22.12.0
+==LOG== [17s] venv ok (uv)
+==LOG== [32s] npm FAILED: npm notice To update run: npm install -g npm@12.2.3 npm notice npm error A complete log of this run can be found in: /root/.npm/_logs/2026-12-14T12_45_52_716Z-debug-0.log 
+==LOG== [32s] chrome download
+==LOG== [35s] apt ok
+==LOG== [35s] python ok
+==LOG== [56s] still running: assets | node_modules MB, chrome 282MB, models 21, pbr 0, last npm:  npm notice npm error A complete log of this run can be found in: /root/.npm/_logs/2026-12-14T12_45_52_716Z-debug-0.log 
+==LOG== [96s] still running: assets | node_modules MB, chrome 282MB, models 21, pbr 0, last npm:  npm notice npm error A complete log of this run can be found in: /root/.npm/_logs/2026-12-14T12_45_52_716Z-debug-0.log 
+==LOG== [136s] still running: assets | node_modules MB, chrome 282MB, models 21, pbr 0, last npm:  npm notice npm error A complete log of this run can be found in: /root/.npm/_logs/2026-12-14T12_45_52_716Z-debug-0.log 
+==LOG== [176s] still running: assets | node_modules MB, chrome 282MB, models 21, pbr 0, last npm:  npm notice npm error A complete log of this run can be found in: /root/.npm/_logs/2026-12-14T12_45_52_716Z-debug-0.log 
+==LOG== [216s] still running: assets | node_modules MB, chrome 282MB, models 21, pbr 0, last npm:  npm notice npm error A complete log of this run can be found in: /root/.npm/_logs/2026-12-14T12_45_52_716Z-debug-0.log 
+==LOG== [219s] assets ok
+==LOG== 17 of 17 models ok
+==LOG== [219s] assets: 21 models, 57 pbr files (417M)
+==LOG== [219s] setup done: chrome=/root/.cache/chrome/chrome-headless-shell-linux64/chrome-headless-shell
+==LOG== [219s] nvidia graphics libs: egl vendor files: /etc/glvnd/egl_vendor.d:  /usr/share/glvnd/egl_vendor.d: 10_nvidia.json 50_mesa.json  | libEGL_nvidia.so.0 libEGL_nvidia.so.570.211.01 libGLX_nvidia.so.0 libGLX_nvidia.so.570.211.01 libnvidia-glcore.so.570.211.01  | vulkan icd: /etc/vulkan/icd.d: nvidia_icd.json  /usr/share/vulkan/icd.d: intel_hasvk_icd.x86_64.json intel_icd.x86_64.json lvp_icd.x86_64.json radeon_icd.x86_64.json virtio_icd.x86_64.json 
+==LOG== [219s] using GL=angle-egl P=4
+==LOG== [227s] 22_noon_cannon: PLAN BUILD: FAIL
+==OUT== 22_noon_cannon.checks.txt 1412
+==LOG== [228s] 22_noon_cannon: render 1s: npm error A complete log of this run can be found in: /root/.npm/_logs/2026-12-14T12_49_24_204Z-debug-0.log
+==LOG== [228s] 22_noon_cannon: no video from render.sh; render.log tail and first chunk log follow
+TEST_DRAFT=1: gates and review NOT required (analysis draft only, never ship)
+GATES CRASHED (no result line); stderr:
+    at node:internal/modules/cjs/loader:1249:15
+    at nextResolveSimple (/root/.npm/_npx/fd45a72a545557e9/node_modules/tsx/dist/register-DMa41sX9.cjs:23:1046)
+    at /root/.npm/_npx/fd45a72a545557e9/node_modules/tsx/dist/register-DMa41sX9.cjs:22:4616
+    at /root/.npm/_npx/fd45a72a545557e9/node_modules/tsx/dist/register-DMa41sX9.cjs:22:2934
+    at resolveTsPaths (/root/.npm/_npx/fd45a72a545557e9/node_modules/tsx/dist/register-DMa41sX9.cjs:23:798)
+    at /root/.npm/_npx/fd45a72a545557e9/node_modules/tsx/dist/register-DMa41sX9.cjs:23:1287
+    at L._resolveFilename (file:///root/.npm/_npx/fd45a72a545557e9/node_modules/tsx/dist/register-BhlKhLvV.mjs:2:19343)
+    at Function._load (node:internal/modules/cjs/loader:1075:27)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:219:24) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [ '/w/experimental/mromi_style/kit/src/engine/check/gates.ts' ]
+}
+
+Node.js v22.12.0
+
+npm error could not determine executable to run
+npm error A complete log of this run can be found in: /root/.npm/_logs/2026-12-14T12_49_24_204Z-debug-0.log
+==OUT== 22_noon_cannon.chunk_errors.txt 11
+==LOG== [228s] all done
