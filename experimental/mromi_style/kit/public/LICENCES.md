@@ -107,3 +107,19 @@
 | vintage_pocket_watch | CC0 | https://api.polyhaven.com/files/vintage_pocket_watch |
 | painted_wooden_chair_01 | CC0 | https://api.polyhaven.com/files/painted_wooden_chair_01 |
 | korean_public_payphone_01 | CC0 | https://api.polyhaven.com/files/korean_public_payphone_01 |
+| chip | CC0 | in-house: built with Sculta from assets/src |
+| coin | CC0 | in-house: built with Sculta from assets/src |
+| door | CC0 | in-house: built with Sculta from assets/src |
+| egg | CC0 | in-house: built with Sculta from assets/src |
+| fridge | CC0 | in-house: built with Sculta from assets/src |
+| frisbee | CC0 | in-house: built with Sculta from assets/src |
+| glass | CC0 | in-house: built with Sculta from assets/src |
+| jar | CC0 | in-house: built with Sculta from assets/src |
+| keyboard | CC0 | in-house: built with Sculta from assets/src |
+| plate | CC0 | in-house: built with Sculta from assets/src |
+| sink | CC0 | in-house: built with Sculta from assets/src |
+| ticket | CC0 | in-house: built with Sculta from assets/src |
+| tin | CC0 | in-house: built with Sculta from assets/src |
+| toaster | CC0 | in-house: built with Sculta from assets/src |
+| window | CC0 | in-house: built with Sculta from assets/src |
+| pocket_watch | CC0 | in-house: built with Sculta from assets/src |

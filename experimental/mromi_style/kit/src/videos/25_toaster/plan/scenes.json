@@ -1,0 +1,62 @@
+[
+ {
+  "id": "garden_day",
+  "place": "garden",
+  "time": "day",
+  "weather": "clear",
+  "why": "the home foundry in his mother's garden: the fire, the table with two toasters, the ore and the dump",
+  "layers": {
+   "fg": "trash_pile",
+   "action": "fire_pit",
+   "landmark": "fire_pit"
+  },
+  "key_dir": [
+   -1.5,
+   9,
+   2
+  ],
+  "warm": "#fff1d6",
+  "cool": "#6f8fb8",
+  "life": [],
+  "hero_prop": "home_toaster",
+  "want": "to build a toaster with nobody's help",
+  "obstacle": "every part has to be dug, melted or scavenged",
+  "change": "his neighbour says to just buy one",
+  "setPieces": [
+   "fire_pit",
+   "work_table",
+   "iron_ore"
+  ],
+  "sign": "project_sign"
+ },
+ {
+  "id": "kitchen_morning",
+  "place": "kitchen",
+  "time": "indoor",
+  "weather": "clear morning",
+  "why": "the kitchen where his toaster dies and the shop one makes breakfast",
+  "layers": {
+   "fg": "kitchen_chair_1",
+   "action": "kitchen_table",
+   "landmark": "kitchen_table"
+  },
+  "key_dir": [
+   -3,
+   6,
+   4
+  ],
+  "warm": "#fff0dc",
+  "cool": "#7fa0ff",
+  "life": [],
+  "hero_prop": "home_toaster_k",
+  "want": "to see his toaster work",
+  "obstacle": "it works for only a few seconds",
+  "change": "the cheap toaster keeps making breakfast",
+  "setPieces": [
+   "kitchen_table",
+   "kitchen_stove_1",
+   "shop_toaster_k"
+  ],
+  "sign": "kitchen_sign"
+ }
+]

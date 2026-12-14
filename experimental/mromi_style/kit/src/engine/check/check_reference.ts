@@ -1,8 +1,9 @@
 // REFERENCE gates (REFERENCE_QUALITY_PLAN section 0 / phase C): the numbers measured on the ten Rick's Clips references (164 shots, REFERENCE_GAP.md).
 //   PACE      words per second of the whole story 3.3-3.9 (references 3.4-3.8; 0.1 slack). Skipped for a story with no narration.
 //   LONGTAKE  a story of 25 s or more has at least one take of 5 s or longer whose camera travels (moves in >= 70 % of its frames).
-//   HEADFILL  single / two-shot MS and MW: head width is 0.15-0.25 of the frame width (0.02 slack either side). Close-ups are exempt (bigger by design) and so are
-//             WS / FS / EWS (an establishing shot cannot have a big head): only the small-figure-in-a-medium-shot failure is gated.
+//   HEADFILL  single / two-shot MS, FS and WS: head width (the skull ellipse, hat brim excluded) is 0.15-0.25 of the frame width (0.02 slack either side). Measured on story 22 and 25: the engine's MS gives a head
+//             28-49 % of the width, 2x the references (~1/5), so a two-shot is framed FS or WS; a single is an MCU (exempt) because camrules.variety only calls a shot a `single` when the head is >= 18 % of the frame height. Close-ups are exempt (bigger by design), so are EWS and the story's
+//             first shot (it establishes geography).
 //   PROPSCALE a prop that is the subject of an insert and is hand / table sized (real height <= 0.8 m) is drawn 0.8-1.2 head heights tall
 //             (references: median 0.94 of the head). Set `hero: <head heights>` on its model in world.json (engine/set/hero.ts), or waive the
 //             prop id with a reason when it must stay life-size. Doors, vehicles, animals and furniture (> 0.8 m) are not gated.
@@ -36,13 +37,14 @@ export function reference(): RefIssue[] {
   // HEADFILL: mid-shot head width as a fraction of the frame width
   starts.forEach(([name, t0], i) => {
     const d = (i + 1 < starts.length ? starts[i + 1][1] : end) - t0, rt = t0 + d / 2, s = setupAt(rt).s;
-    if (!['MS', 'MW'].includes(s.size)) return;
+    if (!['MS', 'FS', 'WS'].includes(s.size) || i === 0) return;
     const f = oldF(rt), st = stage(f), vel = velocities(f, st), c = camAt(rt); applyCam(cam, c);
     const who = s.sub.map((x: string) => (x.includes(':') ? x.split(':') : ['char', x])).filter(([k]: string[]) => ['char', 'arms'].includes(k)).map(([, a]: string[]) => findPerson(st, a)).filter((j: number) => j >= 0);
     if (!who.length || who.length > 2) return;   // inserts and group shots are not gated
     const P = (v: THREE.Vector3) => v.clone().project(cam);
     for (const j of who) { const q = charPts(st.people[j], f, c.p, vel[j]), n = P(q.head); if (n.z >= 1 || Math.abs(n.x) > 1.2) continue;
-      const w = Math.abs(P(q.cheekR).x - P(q.cheekL).x) / 2;
+      // the skull, not the hat: cheekL / cheekR sit at the hat brim's half-width (1.4 x a head for a fedora), so the width is taken from the head ellipse (head to chin = its height; rx / ry = 0.258 / 0.252)
+      const dir = q.cheekR.clone().sub(q.cheekL).normalize(), rx = (q.head.distanceTo(q.chin) - 0.01) * (0.258 / 0.252), w = Math.abs(P(q.head.clone().addScaledVector(dir, rx)).x - P(q.head.clone().addScaledVector(dir, -rx)).x) / 2;
       if (w < HEAD_BAND[0] || w > HEAD_BAND[1]) out.push({kind: 'HEADFILL', key: name, f: Math.round(rt * 30), msg: `${name}: HEADFILL - ${st.people[j].who}'s head is ${(w * 100).toFixed(0)} % of the frame width in a ${s.size} (want 15-25 %): ${w < HEAD_BAND[0] ? 'move in or pick a closer size' : 'pull back'}`}); }
   });
   // PROPSCALE: props that are the subject of an insert shot. A model object is measured on its longest side (hero, else h / real size); a kit object by its box.

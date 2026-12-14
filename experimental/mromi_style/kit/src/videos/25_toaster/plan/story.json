@@ -1,0 +1,59 @@
+{
+ "kind": "story",
+ "length": 30,
+ "true": "Thomas Thwaites built a toaster from scratch for his 2009 Royal College of Art graduation show. A shop toaster of about four pounds has about four hundred parts; he kept five materials (steel, copper, nickel, mica, plastic). He dug iron ore in an abandoned mine, smelted it in his mother's garden, and took his plastic from a dump after snails ate his potato starch. It took nine months, cost about 1,187 pounds, about 250 times the shop price, and toasted bread for a few seconds before it died. The project showed how much a toaster hides.",
+ "invented": "The neighbour's line, the two characters, the staging, the garden and kitchen dressing, and the price tags.",
+ "types": {
+  "hook": "HOOK",
+  "cost": "SETUP",
+  "parts": "SETUP",
+  "dig": "ESCALATE",
+  "dump": "ESCALATE",
+  "buy": "DOUBT",
+  "plug": "ESCALATE",
+  "died": "TURN",
+  "hides": "REVEAL",
+  "morning": "BUTTON"
+ },
+ "nouns": [
+  {
+   "word": "toaster",
+   "object": "home_toaster"
+  },
+  {
+   "word": "shop",
+   "object": "shop_toaster"
+  },
+  {
+   "word": "iron",
+   "object": "iron_ore"
+  },
+  {
+   "word": "ore",
+   "object": "iron_ore"
+  },
+  {
+   "word": "dump",
+   "object": "trash_pile"
+  }
+ ],
+ "waivers": [
+  {
+   "key": "garden",
+   "kind": "LINT",
+   "rule": "keywords",
+   "why": "'garden' names the place (his mother's garden, the whole scene), not an object; the recipe's garden_stump_1 only shares the word in its id"
+  }
+ ],
+ "hook": {
+  "picture": "a man at a fire pit in a garden, beside a table with two toasters and a red 1000 POUNDS tag",
+  "line": "A man spent nine months building a toaster from scratch."
+ },
+ "turn": {
+  "beat": "died"
+ },
+ "joke": {
+  "setup": "s3",
+  "payoff": "s11"
+ }
+}

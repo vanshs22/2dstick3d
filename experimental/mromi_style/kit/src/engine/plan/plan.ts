@@ -10,7 +10,7 @@ import {staggerFrames} from '../chars/spring';
 import {castFromActing} from '../chars/charparts';
 import {RS} from '../set/kit';
 import {boxOf} from '../set/props';
-import {PH_H} from '../set/ph_dims';
+import {PH_H, PH_EXT} from '../set/ph_dims';
 import {pathAt, type WorldPlan, type WObj} from '../set/world';
 // @ts-ignore json import
 import CATALOG from '../../../assets/catalog.json';
@@ -94,7 +94,12 @@ export function propsOf(w: WorldPlan): Record<string, [V3, V3]> {
   for (const [pid, pl] of Object.entries(w.places)) for (const o of pl.objects) {
     const {p} = objectAt(w, pid, o.id)!, P = o.props ?? {};
     if (o.kind === 'model') { const h = hOf(o), L = o.hero !== undefined ? longestKit(o)! : 0;   // a hero prop is boxed by its longest side (a flat coin is wide, not tall)
-      out[o.id] = [[p[0], p[1] + h / 2, p[2]], o.hero !== undefined ? [Math.max(L, h * 0.8), h, Math.max(L, h * 0.8)] : [h * 0.8, h, h * 0.8]]; }
+      // SUPPORT footprint of a WIDE model (a table 1.8 x 0.55 m, a counter): its measured x / z extents (PH_EXT, ry applied), so an object on it is not "off its footprint".
+      // Every other model keeps the old 0.8 x height box (framing and the other gates are tuned to it). Only a footprint wider than that box changes.
+      const e = o.model ? PH_EXT[o.model] : undefined, k = e && PH_H[o.model!] ? h / PH_H[o.model!] : 0, ry = o.ry ?? 0, c = Math.abs(Math.cos(ry)), sn = Math.abs(Math.sin(ry));   // k: kit units per metre as placed
+      const wx = e ? (e[0] * c + e[2] * sn) * k : 0, wz = e ? (e[0] * sn + e[2] * c) * k : 0;
+      const bx = o.hero !== undefined ? Math.max(L, h * 0.8) : h * 0.8;
+      out[o.id] = [[p[0], p[1] + h / 2, p[2]], [Math.max(bx, wx), h, Math.max(bx, wz)]]; }
     else if (o.kit === 'Bx' && P.s) out[o.id] = [p, P.s];                                  // a box is centred on p
     else if (o.kit === 'Cyl') out[o.id] = [[p[0], p[1] + P.h / 2, p[2]], [2 * P.r, P.h, 2 * P.r]];
     else if (o.kit) { const b = boxOf(o.kit, p, {...P, ry: o.path ? pathAt(o, 0).ry : o.ry}); if (b) out[o.id] = b; }
