@@ -1,0 +1,7 @@
+# A slice of bread, 100 x 12 x 110 mm, golden-brown crust edge: the shape has a flat bottom and two rounded shoulders. Lies in the XZ plane (stands up like a slice in a toaster).
+# Author: this repo (CC0). Built with Sculta (GPL-3.0, external tool): only this script and the exported GLB are committed. Z-up, metres, real size.
+_o = [(-0.045,0.0),(0.045,0.0),(0.050,0.020),(0.052,0.060),(0.046,0.082),(0.030,0.096),(0.012,0.100),(-0.012,0.100),(-0.030,0.096),(-0.046,0.082),(-0.052,0.060),(-0.050,0.020)]
+_crust = extrude2d(_o, -0.006, 0.006) | mat("crust", color=(0.62, 0.34, 0.12), metallic=0.0, roughness=0.8) | smooth(30)
+_in = [(x*0.86, 0.004 + y*0.93) for (x, y) in _o]
+_crumb = extrude2d(_in, -0.0075, 0.0075) | mat("crumb", color=(0.88, 0.66, 0.34), metallic=0.0, roughness=0.9) | smooth(30)
+toast = _crust | add(_crumb) | rot(90, 0, 0) | align_z0(0.0)

@@ -1,7 +1,11 @@
-# A two-slice brushed-steel toaster, 190 x 300 x 190 mm.
+# A two-slice toaster, 300 x 190 x 170 mm: brushed-steel body with bevelled corners, two deep bread slots, a lever on the right end, a browning dial on the front, four feet.
 # Author: this repo (CC0). Built with Sculta (GPL-3.0, external tool): only this script and the exported GLB are committed. Z-up, metres, real size; the engine scales it (hero scale).
 _b = box(0.30, 0.19, 0.17) | bevel(vertical, 0.03, 3) | bevel(top_rim, 0.012, 2) | mat("steel", color=(0.80, 0.77, 0.70), metallic=0.75, roughness=0.38) | smooth(40)
-_s1 = box(0.19, 0.012, 0.03) | move(0, 0.03, 0.155)
-_s2 = box(0.19, 0.012, 0.03) | move(0, -0.03, 0.155)
-_lev = box(0.012, 0.035, 0.03) | move(0.17, 0.0, 0.07) | mat("knob", color=(0.1, 0.1, 0.1), metallic=0.0, roughness=0.5)
-toaster = _b | cut(_s1) | cut(_s2) | add(_lev) | align_z0(0)
+_s1 = box(0.21, 0.016, 0.12) | move(0, 0.038, 0.13)
+_s2 = box(0.21, 0.016, 0.12) | move(0, -0.038, 0.13)
+_lev = box(0.014, 0.034, 0.022) | move(0.157, 0.0, 0.10) | mat("knob", color=(0.08, 0.08, 0.09), metallic=0.0, roughness=0.5)
+_slot = box(0.006, 0.02, 0.09) | move(0.150, 0.0, 0.10) | mat("trim", color=(0.12, 0.12, 0.13), metallic=0.0, roughness=0.6)
+_dial = cyl(0.016, 0.012, segs=32) | rot(90, 0, 0) | move(0.085, -0.098, 0.10) | mat("knob", color=(0.08, 0.08, 0.09), metallic=0.0, roughness=0.5)
+_band = box(0.26, 0.004, 0.02) | move(0, -0.096, 0.055) | mat("trim", color=(0.12, 0.12, 0.13), metallic=0.0, roughness=0.6)
+_feet = [cyl(0.012, 0.012, segs=16) | move(0.115*fx, 0.065*fy, -0.006) | mat("knob", color=(0.08, 0.08, 0.09), metallic=0.0, roughness=0.5) for (fx,fy) in [(-1,-1),(-1,1),(1,-1),(1,1)]]
+toaster = _b | cut(_s1) | cut(_s2) | add(_lev) | add(_slot) | add(_dial) | add(_band) | add(_feet) | align_z0(0.0)

@@ -1949,10 +1949,50 @@
      "p": [
       -0.4,
       0.007,
-      6.2
+      4.6
      ],
      "layer": "mid",
      "why": "a blue-grey rug under the table's front, covering the planks (the references use two colour families: warm wood against a cool floor)"
+    },
+    {
+     "id": "toast_1",
+     "kind": "model",
+     "model": "toast",
+     "p": [
+      0.49,
+      0.682611464968153,
+      3.4890063694267512
+     ],
+     "h": 0.2675,
+     "vis": [
+      [
+       28.3,
+       31
+      ]
+     ],
+     "on": "air",
+     "layer": "mid",
+     "why": "slice 1 popping up from the shop toaster after 'breakfast': the cheap toaster still works"
+    },
+    {
+     "id": "toast_2",
+     "kind": "model",
+     "model": "toast",
+     "p": [
+      0.49,
+      0.682611464968153,
+      3.6109936305732484
+     ],
+     "h": 0.2675,
+     "vis": [
+      [
+       28.3,
+       31
+      ]
+     ],
+     "on": "air",
+     "layer": "mid",
+     "why": "slice 2 popping up from the shop toaster after 'breakfast': the cheap toaster still works"
     }
    ]
   }
