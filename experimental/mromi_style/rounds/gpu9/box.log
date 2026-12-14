@@ -1,0 +1,25 @@
+==LOG== [0s] start branch=claude/peaceful-maxwell-y030s6 videos=25_toaster mode=demo
+NVIDIA GeForce RTX 3060, 580.173.02
+==LOG== [0s] source download
+==LOG== [19s] source ok (2e1c392)
+==LOG== [19s] node v22.12.0
+==LOG== [21s] venv ok (uv)
+==LOG== [28s] npm ok
+==LOG== [28s] chrome download
+==LOG== [35s] apt ok
+==LOG== [35s] python ok
+==LOG== [59s] still running: assets | node_modules 703MB, chrome 243MB, models 51, pbr 0, last npm: angelog: https://github.com/npm/cli/releases/tag/v12.2.3 npm notice To update run: npm install -g npm@12.2.3 npm notice 
+==LOG== [99s] still running: assets | node_modules 703MB, chrome 243MB, models 51, pbr 0, last npm: angelog: https://github.com/npm/cli/releases/tag/v12.2.3 npm notice To update run: npm install -g npm@12.2.3 npm notice 
+==LOG== [140s] still running: assets | node_modules 703MB, chrome 243MB, models 51, pbr 0, last npm: angelog: https://github.com/npm/cli/releases/tag/v12.2.3 npm notice To update run: npm install -g npm@12.2.3 npm notice 
+==LOG== [180s] still running: assets | node_modules 703MB, chrome 243MB, models 51, pbr 57, last npm: angelog: https://github.com/npm/cli/releases/tag/v12.2.3 npm notice To update run: npm install -g npm@12.2.3 npm notice 
+==LOG== [187s] assets ok
+==LOG== 45 of 45 models ok
+==LOG== [187s] assets: 51 models, 57 pbr files (484M)
+==LOG== [187s] setup done: chrome=/w/experimental/mromi_style/kit/node_modules/.remotion/chrome-headless-shell/158.0.8127.2-remotion-v3/linux64/chrome-headless-shell-linux64/chrome-headless-shell
+==LOG== [187s] nvidia graphics libs: egl vendor files: /etc/glvnd/egl_vendor.d:  /usr/share/glvnd/egl_vendor.d: 10_nvidia.json 50_mesa.json  | libEGL_nvidia.so.0 libEGL_nvidia.so.580.173.02 libGLX_nvidia.so.0 libGLX_nvidia.so.580.173.02 libnvidia-glcore.so.580.173.02  | vulkan icd: /etc/vulkan/icd.d: nvidia_icd.json  /usr/share/vulkan/icd.d: intel_hasvk_icd.x86_64.json intel_icd.x86_64.json lvp_icd.x86_64.json radeon_icd.x86_64.json virtio_icd.x86_64.json 
+==LOG== [187s] using GL=angle-egl P=6
+==LOG== [275s] 25_toaster: PLAN BUILD: PASS
+==OUT== 25_toaster.checks.txt 1289
+==LOG== [522s] 25_toaster: render 247s: Saved /tmp/25_toaster.full.mp4
+==OUT== 25_toaster.mp4 4177352
+==LOG== [530s] all done
