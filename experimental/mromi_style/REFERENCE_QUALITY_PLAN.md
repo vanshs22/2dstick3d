@@ -1,6 +1,6 @@
 # Plan: reference-like quality with the skill, Sculta and three.js
 
-Status (14 Dec 2026): phases C, D and E are built and checked on CPU (`rounds/cpu1/`, 8 s of story 22 with voice). No GPU frame has ever been produced; the GPU rounds (phase A, tuning in B and E) are still to do.
+Status (14 Dec 2026): phases C, D and E are built and checked on CPU (`rounds/cpu1/`, 8 s of story 22 with voice). **Phase A passed**: a 5 s, 720x1280 clip with voice rendered on a rented RTX 3060 in 129 s with GL `angle-egl` (`rounds/gpu8/`, about $0.17 in total for the eight rounds it took to get the box script right). Phase B (reference distance numbers with `ricks-clips-check`) and the tuning half of phase E are still to do.
 
 | Item | State | Note |
 |---|---|---|
