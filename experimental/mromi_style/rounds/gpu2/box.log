@@ -1,0 +1,52 @@
+==LOG== [0s] start branch=claude/peaceful-maxwell-y030s6 videos=22_noon_cannon mode=demo
+NVIDIA GeForce RTX 3060, 580.82.09
+==LOG== [0s] source download
+==LOG== [30s] source ok (e13e2f0)
+==LOG== [30s] node v22.12.0
+==LOG== [31s] venv ok (uv)
+==LOG== [40s] npm ok
+==LOG== [40s] chrome download
+==LOG== [48s] apt ok
+==LOG== [48s] python ok
+==LOG== [50s] assets ok
+==LOG== 17 of 17 models ok
+==LOG== [50s] assets: 21 models, 57 pbr files (417M)
+==LOG== [50s] setup done: chrome=/w/experimental/mromi_style/kit/node_modules/.remotion/chrome-headless-shell/158.0.8127.2-remotion-v3/linux64/chrome-headless-shell-linux64/chrome-headless-shell
+==LOG== [50s] nvidia graphics libs: egl vendor files: /etc/glvnd/egl_vendor.d:  /usr/share/glvnd/egl_vendor.d: 10_nvidia.json 50_mesa.json  | libEGL_nvidia.so.0 libEGL_nvidia.so.580.82.09 libGLX_nvidia.so.0 libGLX_nvidia.so.580.82.09 libnvidia-glcore.so.580.82.09  | vulkan icd: /etc/vulkan/icd.d: nvidia_icd.json  /usr/share/vulkan/icd.d: intel_hasvk_icd.x86_64.json intel_icd.x86_64.json lvp_icd.x86_64.json radeon_icd.x86_64.json virtio_icd.x86_64.json 
+==LOG== [50s] using GL=angle-egl P=4
+==LOG== [156s] 22_noon_cannon: PLAN BUILD: FAIL
+==OUT== 22_noon_cannon.checks.txt 1905
+==LOG== [347s] 22_noon_cannon: render 191s: render chunk failed: see build/22_noon_cannon.parts/c*.log
+==LOG== [347s] 22_noon_cannon: no video from render.sh; render.log tail and first chunk log follow
+TEST_DRAFT=1: gates and review NOT required (analysis draft only, never ship)
+FAIL by gate: HEADFILL 3 groups (x4), LONGTAKE 1 groups (x1), PACE 1 groups (x1)
+== HEADFILL: 3 groups, 4 frame hits
+FAIL   HEADFILL s12  x1  f611-611  s12: HEADFILL - goldman's head is 56 % of the frame width in a MS (want 15-25 %): pull back
+FAIL   HEADFILL s14  x2  f719-719  s14: HEADFILL - goldman's head is 32 % of the frame width in a MS (want 15-25 %): pull back
+FAIL   HEADFILL s15  x1  f764-764  s15: HEADFILL - goldman's head is 33 % of the frame width in a MS (want 15-25 %): pull back
+== LONGTAKE: 1 groups, 1 frame hits
+FAIL   LONGTAKE all  x1  f0-0  LONGTAKE - no take of 5 s or more with a travelling camera (references: one long travelling take of 5-12 s in about half of the stories): chain 2-4 eased keys over one beat
+== PACE: 1 groups, 1 frame hits
+FAIL   PACE all  x1  f0-0  PACE - 2.84 words/s (86 words in 30.3 s); references 3.4-3.8: write more words or shorten the story
+warnings: 35 frame hits in 8 groups (GATE_WARN=1 tools/gate.sh <video> to list)
+GATES: FAIL  hard=6  waived=0  warnings=35
+(node:7690) [THREE_CJS_DEPRECATED] DeprecationWarning: `require("three")` is deprecated and will be removed.
+Replace `const THREE = require("three")` with `import * as THREE from "three"`.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+FRAMES=150: first 150 of 909 frames only (demo / test)
+render chunk failed: see build/22_noon_cannon.parts/c*.log
+Bundling 6%
+Bundling 21%
+Bundling 32%
+Bundling 43%
+Bundling 54%
+Bundling 65%
+Bundling 70%
+Bundling 75%
+Bundling 80%
+Bundling 85%
+Bundling 91%
+Bundling 98%
+⚡️ Cached bundle. Subsequent renders will be faster.
++ /w/experimental/mromi_style/kit/build/22_noon_cannon
+==LOG== [348s] all done
