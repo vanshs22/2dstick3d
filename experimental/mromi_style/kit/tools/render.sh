@@ -39,10 +39,11 @@ for k in $(seq 0 $((i-1))); do for sf in ${SUBS:-""}; do [ -s $B.parts/c$k${sf:+
 [ $fail = 0 ] || { echo "render chunk failed: see $B.parts/c*.log"; exit 1; }
 if [ -n "$SUBS" ]; then for k in $(seq 0 $((i-1))); do python3 tools/motion_blur.py --video $B.parts/c$k.mp4 $B.parts/c${k}_s0.mp4 $B.parts/c${k}_s1.mp4 $B.parts/c${k}_s2.mp4 $B.parts/c${k}_s3.mp4 || exit 1; done; fi
 ffmpeg -y -loglevel error -f concat -safe 0 -i $B.parts/list.txt -c copy $OUT.silent.mp4 || exit 1
+# the mux normalises loudness to -14 LUFS / -1.5 dBTP, stereo 48 kHz (references: -15.6..-14 LUFS, stereo; the raw voice measured -16.6)
 # 6-frame dissolves (takes.ts DISSOLVES: shots with transition dissolve4, or every join when story.json joins is dissolve4, the default): a pass on the picture before the voice is muxed
 printf "import * as T from '@story/takes';\nconsole.log(((T as any).DISSOLVES ?? []).join(' '));\n" > src/_dissolves.ts
 DS=$(npx tsx --tsconfig src/videos/$V/tsconfig.json src/_dissolves.ts) || { rm -f src/_dissolves.ts; echo "could not read DISSOLVES"; exit 1; }; rm -f src/_dissolves.ts
 if [ -n "$DS" ]; then python3 tools/dissolve.py $OUT.silent.mp4 $OUT.dis.mp4 $DS && mv $OUT.dis.mp4 $OUT.silent.mp4 || exit 1; fi
 A=src/videos/$V/audio/voice.wav
-if [ -f $A ]; then ffmpeg -y -loglevel error -i $OUT.silent.mp4 -i $A -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest $OUT && rm $OUT.silent.mp4; else mv $OUT.silent.mp4 $OUT; fi
+if [ -f $A ]; then ffmpeg -y -loglevel error -i $OUT.silent.mp4 -i $A -map 0:v -map 1:a -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=3 -ac 2 -ar 48000 -c:a aac -b:a 192k -shortest $OUT && rm $OUT.silent.mp4; else mv $OUT.silent.mp4 $OUT; fi
 echo "Saved $OUT"

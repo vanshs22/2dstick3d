@@ -207,7 +207,7 @@ export const LOOK_BLOOM = V4 ? {intensity: 0.55, threshold: 0.82, smoothing: 0.2
 export const LOOK_NOISE = 0.035;            // overlay grain opacity
 /** The real-look tone curve (display-referred, after tone mapping + LUT): black point `gblack` (references: p5 luma 2-39 of 255, so true blacks), gamma `ggam` (>1 darkens
  *  the mids: references' mean luma 60-129), contrast `gcon` about the mid grey. Identity at gblack 0, ggam 1, gcon 1. Defaults 0.04 / 1.15 / 1.1 with saturation x1.4 were picked by a CPU sweep (3 stills of story 22, the checker's own metrics): sat 0.27 -> 0.47 (refs median 0.47), mean luma 125 -> 111 (107), p5 41 -> 13 (30), contrast 169 -> 199 (171); 0.06 / 1.25 / 1.18 / x1.6 went garish (sat 0.58). exp flags (gblack, ggam, gcon, gsat) sweep them. */
-function REAL_KY(): number[] { const b = XV('gblack', 0.04), g = XV('ggam', 1.15), c = XV('gcon', 1.1);
+function REAL_KY(): number[] { const b = XV('gblack', 0.04), g = XV('ggam', 1.2), c = XV('gcon', 1.04);
   return [0, 0.1, 0.25, 0.5, 0.75, 0.9, 1].map((x) => { let y = Math.min(1, Math.max(0, (x - b) / (1 - b))); y = Math.pow(y, g); y = 0.5 + (y - 0.5) * c; return Math.min(1, Math.max(0, y)); }); }
 /** REAL post (REALISM_PLAN 1.7 + 1.8), used when the story has scene kinds (SCENES): bloom on HDR values only (threshold 1.0, mipmap blur, before
  *  tone mapping), tone map, then the per-kind LUT (look/lut.ts) carries tone + colour; the grade effect only adds the vignette (identity curve,

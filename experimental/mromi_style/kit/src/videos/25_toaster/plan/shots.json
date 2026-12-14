@@ -29,7 +29,8 @@
   "focal": 100,
   "fstop": 8,
   "side": -25,
-  "angle": "high"
+  "angle": "high",
+  "amount": 1.0
  },
  {
   "name": "s3",
@@ -45,7 +46,8 @@
   "focal": 100,
   "fstop": 8,
   "side": 25,
-  "angle": "high"
+  "angle": "high",
+  "amount": 1.0
  },
  {
   "name": "s4",
@@ -77,7 +79,8 @@
   "cut_word": "he#2",
   "type": "insert",
   "focal": 100,
-  "fstop": 8
+  "fstop": 8,
+  "amount": 1.0
  },
  {
   "name": "s6",
@@ -89,12 +92,12 @@
   "land": "starch",
   "why": "he melts the iron, then walks to the dump for plastic: one long take",
   "cut_word": "melted",
-  "move": "track",
+  "move": "crane_up",
   "focal": 35,
   "fstop": 8,
   "curve": "lin",
-  "side": -20,
-  "angle": "eye"
+  "angle": "eye",
+  "amount": 1.0
  },
  {
   "name": "s7",
@@ -142,7 +145,8 @@
   "focal": 100,
   "fstop": 8,
   "side": -20,
-  "angle": "high"
+  "angle": "high",
+  "amount": 1.0
  },
  {
   "name": "s10",
@@ -165,17 +169,33 @@
  {
   "name": "s11",
   "scene": "kitchen_morning",
+  "intent": "detail",
+  "sub": "prop:shop_toaster_k",
+  "from": "CU",
+  "start": "cheap",
+  "land": "breakfast",
+  "why": "the cheap toaster pops two slices on 'breakfast': the payoff, shown",
+  "cut_word": "nine#2",
+  "focal": 100,
+  "fstop": 8,
+  "type": "insert",
+  "angle": "high",
+  "side": 25
+ },
+ {
+  "name": "s12",
+  "scene": "kitchen_morning",
   "intent": "relation",
   "sub": "goldman+grandma",
-  "from": "FS",
-  "start": "cheap",
-  "land": "morning",
-  "why": "the cheap toaster still makes breakfast: pull back on the kitchen table",
-  "cut_word": "nine#2",
-  "to": "FS",
+  "from": "WS",
+  "to": "WS",
   "move": "drift",
+  "curve": "lin",
+  "start": "every",
+  "land": "morning",
+  "why": "back to the two of them at the table: the cheap one still makes breakfast every morning",
+  "cut_word": "every",
   "focal": 35,
-  "fstop": 8,
-  "curve": "lin"
+  "fstop": 8
  }
 ]
