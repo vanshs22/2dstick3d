@@ -1,0 +1,468 @@
+=== c0.log
+Rendered 39/51, time remaining: 6s
+Rendered 39/51, time remaining: 6s
+Rendered 40/51, time remaining: 6s
+Rendered 40/51, time remaining: 6s
+Rendered 41/51, time remaining: 5s
+Rendered 42/51, time remaining: 4s
+Rendered 42/51, time remaining: 4s
+Rendered 43/51, time remaining: 4s
+Rendered 44/51, time remaining: 3s
+Rendered 44/51, time remaining: 3s
+Rendered 45/51, time remaining: 3s
+Rendered 46/51, time remaining: 2s
+Rendered 47/51, time remaining: 2s
+Rendered 47/51, time remaining: 2s
+Rendered 48/51, time remaining: 1s
+Rendered 49/51, time remaining: 0s
+Rendered 49/51, time remaining: 0s
+Rendered 50/51, time remaining: 0s
+Rendered 51/51
+Rendered 51/51
+Encoded 4/51
+Encoded 30/51
+Encoded 41/51
+Encoded 51/51
+○                    build/25_toaster.parts/c0.mp4 2.2 MB
+=== c1.log
+Rendered 38/51, time remaining: 7s
+Rendered 39/51, time remaining: 6s
+Rendered 40/51, time remaining: 5s
+Rendered 41/51, time remaining: 5s
+Rendered 42/51, time remaining: 4s
+Rendered 42/51, time remaining: 4s
+Rendered 43/51, time remaining: 4s
+Rendered 44/51, time remaining: 3s
+Rendered 44/51, time remaining: 3s
+Rendered 45/51, time remaining: 2s
+Rendered 46/51, time remaining: 2s
+Rendered 46/51, time remaining: 2s
+Rendered 47/51, time remaining: 1s
+Rendered 47/51, time remaining: 1s
+Rendered 48/51, time remaining: 1s
+Rendered 49/51, time remaining: 0s
+Rendered 49/51, time remaining: 0s
+Rendered 50/51, time remaining: 0s
+Rendered 50/51, time remaining: 0s
+Rendered 51/51
+Encoded 4/51
+Encoded 13/51
+Encoded 41/51
+Encoded 51/51
+○                    build/25_toaster.parts/c1.mp4 2.6 MB
+=== c10.log
+Rendered 38/51, time remaining: 6s
+Rendered 38/51, time remaining: 6s
+Rendered 39/51, time remaining: 5s
+Rendered 40/51, time remaining: 4s
+Rendered 41/51, time remaining: 4s
+Rendered 41/51, time remaining: 4s
+Rendered 42/51, time remaining: 3s
+Rendered 43/51, time remaining: 3s
+Rendered 43/51, time remaining: 3s
+Rendered 44/51, time remaining: 3s
+Rendered 45/51, time remaining: 2s
+Rendered 46/51, time remaining: 2s
+Rendered 46/51, time remaining: 2s
+Rendered 47/51, time remaining: 1s
+Rendered 47/51, time remaining: 1s
+Rendered 48/51, time remaining: 1s
+Rendered 49/51, time remaining: 0s
+Rendered 49/51, time remaining: 0s
+Rendered 50/51, time remaining: 0s
+Rendered 51/51
+Rendered 51/51
+Encoded 17/51
+Encoded 41/51
+Encoded 51/51
+○                    build/25_toaster.parts/c10.mp4 2.3 MB
+=== c11.log
+Rendered 35/51, time remaining: 20s
+Rendered 36/51, time remaining: 18s
+Rendered 36/51, time remaining: 18s
+Rendered 37/51, time remaining: 17s
+Rendered 38/51, time remaining: 15s
+Rendered 39/51, time remaining: 13s
+Rendered 40/51, time remaining: 12s
+Rendered 41/51, time remaining: 11s
+Rendered 41/51, time remaining: 11s
+Rendered 42/51, time remaining: 9s
+Rendered 43/51, time remaining: 8s
+Rendered 44/51, time remaining: 7s
+Rendered 45/51, time remaining: 6s
+Rendered 46/51, time remaining: 5s
+Rendered 46/51, time remaining: 5s
+Rendered 47/51, time remaining: 3s
+Rendered 48/51, time remaining: 2s
+Rendered 49/51, time remaining: 1s
+Rendered 50/51, time remaining: 0s
+Rendered 51/51
+Rendered 51/51
+Encoded 30/51
+Encoded 41/51
+Encoded 51/51
+○                    build/25_toaster.parts/c11.mp4 1.5 MB
+=== c12.log
+Rendered 34/51, time remaining: 16s
+Rendered 35/51, time remaining: 14s
+Rendered 36/51, time remaining: 13s
+Rendered 37/51, time remaining: 12s
+Rendered 38/51, time remaining: 11s
+Rendered 38/51, time remaining: 11s
+Rendered 39/51, time remaining: 10s
+Rendered 40/51, time remaining: 9s
+Rendered 41/51, time remaining: 8s
+Rendered 42/51, time remaining: 7s
+Rendered 43/51, time remaining: 6s
+Rendered 43/51, time remaining: 6s
+Rendered 44/51, time remaining: 5s
+Rendered 45/51, time remaining: 4s
+Rendered 46/51, time remaining: 3s
+Rendered 47/51, time remaining: 2s
+Rendered 47/51, time remaining: 2s
+Rendered 48/51, time remaining: 2s
+Rendered 49/51, time remaining: 1s
+Rendered 50/51, time remaining: 0s
+Rendered 51/51
+Encoded 5/51
+Encoded 41/51
+Encoded 51/51
+○                    build/25_toaster.parts/c12.mp4 695.4 kB
+=== c13.log
+[http://localhost:3001/public/models/toast/toast.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[Tab 0, node_modules/three/build/three.core.js:2014] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+
+An error occurred while rendering frame 663:
+ Error  render: black frame at shot s9 key s90 frame 663: the canvas has nothing drawn (camera inside geometry, NaN, lost context or a failed pass)
+
+at src/engine/render/Video.tsx:235
+233 │ useFrame(() => {
+234 │   if (X('noguard')) return; const g = gl.getContext(), w = g.drawingBufferWidth, h = g.drawingBufferHeight, px = new Uint8Array(w * 4); let m = 0;
+235 │   for (const y of [0.25, 0.5, 0.75]) { g.readPixels(0, Math.floor(h * y), w, 1, g.RGBA, g.UNSIGNED_BYTE, px); for (let i = 0; i < px.length; i++) if (i % 4 < 3 && px[i] > m) m = px[i]; }
+236 │   if (m <= 2) cancelRender(new Error(`render: black frame at ${tag}: the canvas has nothing drawn (camera inside geometry, NaN, lost context or a failed pass)`));
+237 │ }, 2);
+238 │ return null;
+
+at render$1 (node_modules/@react-three/fiber/dist/events-776716bd.esm.js:1542)
+at advance (node_modules/@react-three/fiber/dist/events-776716bd.esm.js:1615)
+at advance (node_modules/@react-three/fiber/dist/events-776716bd.esm.js:1302)
+
+at src/engine/render/Video.tsx:91
+89 │ const [envs, setEnvs] = useState<Record<string, THREE.Texture>>({});
+90 │ useEffect(() => {   // real HDRIs: raw maps loaded at module level, prefiltered here once
+91 │   if (!S) return; HDR_READY.then(() => { const pm = new THREE.PMREMGenerator(gl), out: Record<string, THREE.Texture> = {}; for (const n in HDR_RAW) out[n] = pm.fromEquirectangular(HDR_RAW[n]).texture; pm.dispose(); setEnvs(out); setTimeout(() => advance(performance.now() / 1000, true), 300); 
+92 │ }, []);
+93 │ if (S) { const e = envs[S.hdri]; if (e) { scn.environment = e; scn.background = S.bg ? (HDR_RAW[S.hdri] || e) : null; } scn.environmentIntensity = NR ? S.env * XV('envx', 1) : S.env0; scn.backgroundIntensity = 1; }
+94 │ // Video re-creates <color attach="background"> every frame (a new THREE.Color each render) and R3F re-attaches it in the commit,
+=== c14.log
+Rendered 35/51, time remaining: 15s
+Rendered 35/51, time remaining: 15s
+Rendered 36/51, time remaining: 14s
+Rendered 37/51, time remaining: 13s
+Rendered 38/51, time remaining: 11s
+Rendered 39/51, time remaining: 10s
+Rendered 40/51, time remaining: 9s
+Rendered 40/51, time remaining: 9s
+Rendered 41/51, time remaining: 8s
+Rendered 42/51, time remaining: 7s
+Rendered 43/51, time remaining: 6s
+Rendered 44/51, time remaining: 5s
+Rendered 44/51, time remaining: 5s
+Rendered 45/51, time remaining: 4s
+Rendered 46/51, time remaining: 3s
+Rendered 47/51, time remaining: 3s
+Rendered 48/51, time remaining: 2s
+Rendered 49/51, time remaining: 1s
+Rendered 49/51, time remaining: 1s
+Rendered 50/51, time remaining: 0s
+Rendered 51/51
+Encoded 12/51
+Encoded 41/51
+Encoded 51/51
+○                    build/25_toaster.parts/c14.mp4 1.4 MB
+=== c15.log
+Rendered 34/51, time remaining: 18s
+Rendered 35/51, time remaining: 16s
+Rendered 36/51, time remaining: 15s
+Rendered 37/51, time remaining: 13s
+Rendered 38/51, time remaining: 12s
+Rendered 39/51, time remaining: 11s
+Rendered 39/51, time remaining: 11s
+Rendered 40/51, time remaining: 10s
+Rendered 41/51, time remaining: 8s
+Rendered 42/51, time remaining: 7s
+Rendered 42/51, time remaining: 7s
+Rendered 43/51, time remaining: 6s
+Rendered 44/51, time remaining: 5s
+Rendered 45/51, time remaining: 4s
+Rendered 46/51, time remaining: 4s
+Rendered 47/51, time remaining: 3s
+Rendered 47/51, time remaining: 3s
+Rendered 48/51, time remaining: 2s
+Rendered 49/51, time remaining: 1s
+Rendered 50/51, time remaining: 0s
+Rendered 51/51
+Encoded 5/51
+Encoded 41/51
+Encoded 51/51
+○                    build/25_toaster.parts/c15.mp4 676.8 kB
+=== c16.log
+Rendered 40/51, time remaining: 8s
+Rendered 40/51, time remaining: 8s
+Rendered 40/51, time remaining: 8s
+Rendered 40/51, time remaining: 8s
+Rendered 40/51, time remaining: 8s
+Rendered 40/51, time remaining: 8s
+Rendered 40/51, time remaining: 8s
+Rendered 41/51, time remaining: 9s
+Rendered 42/51, time remaining: 7s
+Rendered 42/51, time remaining: 7s
+Rendered 43/51, time remaining: 6s
+Rendered 44/51, time remaining: 5s
+Rendered 45/51, time remaining: 5s
+Rendered 45/51, time remaining: 5s
+Rendered 46/51, time remaining: 4s
+Rendered 47/51, time remaining: 3s
+Rendered 48/51, time remaining: 2s
+Rendered 49/51, time remaining: 1s
+Rendered 50/51, time remaining: 0s
+Rendered 50/51, time remaining: 0s
+Rendered 51/51
+Encoded 18/51
+Encoded 41/51
+Encoded 51/51
+○                    build/25_toaster.parts/c16.mp4 894.8 kB
+=== c17.log
+Rendered 24/41, time remaining: 21s
+Rendered 25/41, time remaining: 19s
+Rendered 26/41, time remaining: 17s
+Rendered 27/41, time remaining: 16s
+Rendered 28/41, time remaining: 14s
+Rendered 28/41, time remaining: 14s
+Rendered 29/41, time remaining: 12s
+Rendered 30/41, time remaining: 11s
+Rendered 31/41, time remaining: 10s
+Rendered 32/41, time remaining: 8s
+Rendered 32/41, time remaining: 8s
+Rendered 33/41, time remaining: 7s
+Rendered 34/41, time remaining: 6s
+Rendered 35/41, time remaining: 5s
+Rendered 36/41, time remaining: 4s
+Rendered 37/41, time remaining: 3s
+Rendered 37/41, time remaining: 3s
+Rendered 38/41, time remaining: 2s
+Rendered 39/41, time remaining: 1s
+Rendered 40/41, time remaining: 0s
+Rendered 41/41
+Rendered 41/41
+Encoded 33/41
+Encoded 41/41
+○                    build/25_toaster.parts/c17.mp4 804 kB
+=== c2.log
+Rendered 38/51, time remaining: 6s
+Rendered 38/51, time remaining: 6s
+Rendered 39/51, time remaining: 5s
+Rendered 40/51, time remaining: 5s
+Rendered 41/51, time remaining: 4s
+Rendered 42/51, time remaining: 4s
+Rendered 42/51, time remaining: 4s
+Rendered 43/51, time remaining: 3s
+Rendered 44/51, time remaining: 3s
+Rendered 45/51, time remaining: 2s
+Rendered 46/51, time remaining: 2s
+Rendered 46/51, time remaining: 2s
+Rendered 47/51, time remaining: 1s
+Rendered 48/51, time remaining: 1s
+Rendered 48/51, time remaining: 1s
+Rendered 49/51, time remaining: 0s
+Rendered 50/51, time remaining: 0s
+Rendered 50/51, time remaining: 0s
+Rendered 51/51
+Encoded 4/51
+Encoded 19/51
+Encoded 34/51
+Encoded 41/51
+Encoded 51/51
+○                    build/25_toaster.parts/c2.mp4 2.1 MB
+=== c3.log
+Rendered 37/51, time remaining: 7s
+Rendered 38/51, time remaining: 7s
+Rendered 38/51, time remaining: 7s
+Rendered 39/51, time remaining: 6s
+Rendered 40/51, time remaining: 5s
+Rendered 41/51, time remaining: 5s
+Rendered 42/51, time remaining: 4s
+Rendered 42/51, time remaining: 4s
+Rendered 43/51, time remaining: 3s
+Rendered 44/51, time remaining: 3s
+Rendered 45/51, time remaining: 2s
+Rendered 45/51, time remaining: 2s
+Rendered 46/51, time remaining: 2s
+Rendered 47/51, time remaining: 1s
+Rendered 48/51, time remaining: 1s
+Rendered 48/51, time remaining: 1s
+Rendered 49/51, time remaining: 0s
+Rendered 50/51, time remaining: 0s
+Rendered 50/51, time remaining: 0s
+Rendered 51/51
+Encoded 4/51
+Encoded 17/51
+Encoded 41/51
+Encoded 51/51
+○                    build/25_toaster.parts/c3.mp4 2 MB
+=== c4.log
+Rendered 38/51, time remaining: 7s
+Rendered 39/51, time remaining: 6s
+Rendered 40/51, time remaining: 5s
+Rendered 40/51, time remaining: 5s
+Rendered 41/51, time remaining: 5s
+Rendered 42/51, time remaining: 4s
+Rendered 42/51, time remaining: 4s
+Rendered 43/51, time remaining: 4s
+Rendered 44/51, time remaining: 3s
+Rendered 44/51, time remaining: 3s
+Rendered 45/51, time remaining: 3s
+Rendered 46/51, time remaining: 2s
+Rendered 46/51, time remaining: 2s
+Rendered 47/51, time remaining: 1s
+Rendered 48/51, time remaining: 1s
+Rendered 48/51, time remaining: 1s
+Rendered 49/51, time remaining: 0s
+Rendered 50/51, time remaining: 0s
+Rendered 51/51
+Encoded 4/51
+Encoded 9/51
+Encoded 30/51
+Encoded 41/51
+Encoded 51/51
+○                    build/25_toaster.parts/c4.mp4 1.8 MB
+=== c5.log
+Rendered 35/51, time remaining: 8s
+Rendered 36/51, time remaining: 8s
+Rendered 37/51, time remaining: 7s
+Rendered 38/51, time remaining: 6s
+Rendered 38/51, time remaining: 6s
+Rendered 39/51, time remaining: 6s
+Rendered 40/51, time remaining: 5s
+Rendered 41/51, time remaining: 4s
+Rendered 42/51, time remaining: 4s
+Rendered 42/51, time remaining: 4s
+Rendered 43/51, time remaining: 3s
+Rendered 44/51, time remaining: 3s
+Rendered 45/51, time remaining: 2s
+Rendered 46/51, time remaining: 2s
+Rendered 46/51, time remaining: 2s
+Rendered 47/51, time remaining: 1s
+Rendered 48/51, time remaining: 1s
+Rendered 49/51, time remaining: 0s
+Rendered 50/51, time remaining: 0s
+Rendered 51/51
+Encoded 4/51
+Encoded 14/51
+Encoded 41/51
+Encoded 51/51
+○                    build/25_toaster.parts/c5.mp4 1.7 MB
+=== c6.log
+Rendered 35/51, time remaining: 7s
+Rendered 36/51, time remaining: 6s
+Rendered 37/51, time remaining: 6s
+Rendered 37/51, time remaining: 6s
+Rendered 38/51, time remaining: 5s
+Rendered 39/51, time remaining: 5s
+Rendered 40/51, time remaining: 4s
+Rendered 41/51, time remaining: 4s
+Rendered 42/51, time remaining: 3s
+Rendered 43/51, time remaining: 3s
+Rendered 43/51, time remaining: 3s
+Rendered 44/51, time remaining: 2s
+Rendered 45/51, time remaining: 2s
+Rendered 46/51, time remaining: 1s
+Rendered 47/51, time remaining: 1s
+Rendered 47/51, time remaining: 1s
+Rendered 48/51, time remaining: 1s
+Rendered 49/51, time remaining: 0s
+Rendered 50/51, time remaining: 0s
+Rendered 51/51
+Encoded 4/51
+Encoded 15/51
+Encoded 41/51
+Encoded 51/51
+○                    build/25_toaster.parts/c6.mp4 1.8 MB
+=== c7.log
+Rendered 38/51, time remaining: 5s
+Rendered 39/51, time remaining: 5s
+Rendered 39/51, time remaining: 5s
+Rendered 40/51, time remaining: 4s
+Rendered 41/51, time remaining: 4s
+Rendered 41/51, time remaining: 4s
+Rendered 42/51, time remaining: 3s
+Rendered 43/51, time remaining: 3s
+Rendered 44/51, time remaining: 2s
+Rendered 45/51, time remaining: 2s
+Rendered 46/51, time remaining: 2s
+Rendered 46/51, time remaining: 2s
+Rendered 47/51, time remaining: 1s
+Rendered 48/51, time remaining: 1s
+Rendered 49/51, time remaining: 0s
+Rendered 49/51, time remaining: 0s
+Rendered 50/51, time remaining: 0s
+Rendered 50/51, time remaining: 0s
+Rendered 51/51
+Encoded 6/51
+Encoded 18/51
+Encoded 31/51
+Encoded 41/51
+Encoded 51/51
+○                    build/25_toaster.parts/c7.mp4 2.2 MB
+=== c8.log
+Rendered 36/51, time remaining: 6s
+Rendered 37/51, time remaining: 6s
+Rendered 38/51, time remaining: 5s
+Rendered 38/51, time remaining: 5s
+Rendered 39/51, time remaining: 5s
+Rendered 40/51, time remaining: 4s
+Rendered 41/51, time remaining: 4s
+Rendered 42/51, time remaining: 3s
+Rendered 42/51, time remaining: 3s
+Rendered 43/51, time remaining: 3s
+Rendered 44/51, time remaining: 2s
+Rendered 44/51, time remaining: 2s
+Rendered 45/51, time remaining: 2s
+Rendered 46/51, time remaining: 2s
+Rendered 47/51, time remaining: 1s
+Rendered 47/51, time remaining: 1s
+Rendered 48/51, time remaining: 1s
+Rendered 49/51, time remaining: 0s
+Rendered 50/51, time remaining: 0s
+Rendered 51/51
+Encoded 4/51
+Encoded 12/51
+Encoded 41/51
+Encoded 51/51
+○                    build/25_toaster.parts/c8.mp4 2.3 MB
+=== c9.log
+Rendered 37/51, time remaining: 6s
+Rendered 37/51, time remaining: 6s
+Rendered 38/51, time remaining: 5s
+Rendered 39/51, time remaining: 5s
+Rendered 40/51, time remaining: 4s
+Rendered 41/51, time remaining: 4s
+Rendered 41/51, time remaining: 4s
+Rendered 42/51, time remaining: 3s
+Rendered 43/51, time remaining: 3s
+Rendered 44/51, time remaining: 2s
+Rendered 45/51, time remaining: 2s
+Rendered 45/51, time remaining: 2s
+Rendered 46/51, time remaining: 1s
+Rendered 47/51, time remaining: 1s
+Rendered 47/51, time remaining: 1s
+Rendered 48/51, time remaining: 1s
+Rendered 49/51, time remaining: 0s
+Rendered 50/51, time remaining: 0s
+Rendered 50/51, time remaining: 0s
+Rendered 51/51
+Encoded 4/51
+Encoded 10/51
+Encoded 41/51
+Encoded 51/51
+○                    build/25_toaster.parts/c9.mp4 2.3 MB

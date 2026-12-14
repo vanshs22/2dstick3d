@@ -1,0 +1,34 @@
+==LOG== [0s] start branch=claude/peaceful-maxwell-y030s6 videos=25_toaster mode=demo
+NVIDIA GeForce RTX 3060, 580.82.09
+==LOG== [0s] source download
+==LOG== [20s] source ok (5a5c14e)
+==LOG== [20s] node v22.12.0
+==LOG== [22s] venv ok (uv)
+==LOG== [32s] npm ok
+==LOG== [32s] chrome download
+==LOG== [39s] apt ok
+==LOG== [39s] python ok
+==LOG== [41s] assets ok
+==LOG== 45 of 45 models ok
+==LOG== [41s] assets: 51 models, 57 pbr files (484M)
+==LOG== [41s] setup done: chrome=/w/experimental/mromi_style/kit/node_modules/.remotion/chrome-headless-shell/158.0.8127.2-remotion-v3/linux64/chrome-headless-shell-linux64/chrome-headless-shell
+==LOG== [41s] nvidia graphics libs: egl vendor files: /etc/glvnd/egl_vendor.d:  /usr/share/glvnd/egl_vendor.d: 10_nvidia.json 50_mesa.json  | libEGL_nvidia.so.0 libEGL_nvidia.so.580.82.09 libGLX_nvidia.so.0 libGLX_nvidia.so.580.82.09 libnvidia-glcore.so.580.82.09  | vulkan icd: /etc/vulkan/icd.d: nvidia_icd.json  /usr/share/vulkan/icd.d: intel_hasvk_icd.x86_64.json intel_icd.x86_64.json lvp_icd.x86_64.json radeon_icd.x86_64.json virtio_icd.x86_64.json 
+==LOG== [41s] using GL=angle-egl P=6
+==LOG== [142s] 25_toaster: PLAN BUILD: PASS
+==OUT== 25_toaster.checks.txt 1003
+==LOG== [406s] 25_toaster: render 264s: render chunk failed: see build/25_toaster.parts/c*.log
+==LOG== [406s] 25_toaster: no video from render.sh; render.log tail and first chunk log follow
+TEST_DRAFT=1: gates and review NOT required (analysis draft only, never ship)
+warnings: 11 frame hits in 8 groups (GATE_WARN=1 tools/gate.sh <video> to list)
+GATES: PASS  hard=0  waived=0  warnings=11
+(node:9410) [THREE_CJS_DEPRECATED] DeprecationWarning: `require("three")` is deprecated and will be removed.
+Replace `const THREE = require("three")` with `import * as THREE from "three"`.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+render chunk failed: see build/25_toaster.parts/c*.log
+      1 c13.log: An error occurred while rendering frame 663:
+      1 c13.log: 236 │   if (m <= 2) cancelRender(new Error(`render: black frame at ${tag}: the canvas has nothing drawn (camera inside geometry, NaN, lost context or a failed pass)`));
+      1 c13.log:  Error  render: black frame at shot s9 key s90 frame 663: the canvas has nothing drawn (camera inside geometry, NaN, lost context or a failed pass)
+==OUT== 25_toaster.chunk_errors.txt 15996
+==OUT== 25_toaster.partial.mp4 3322352
+==LOG== [411s] 25_toaster: partial video from 17 finished chunks
+==LOG== [411s] all done
