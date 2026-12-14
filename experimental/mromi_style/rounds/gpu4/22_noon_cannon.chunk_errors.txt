@@ -1,0 +1,216 @@
+=== c0.log
+Getting composition
+[http://localhost:3001/public/models/pocket_watch/pocket_watch.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+Composition          Video
+Codec                h264
+Output               build/22_noon_cannon.parts/c0.mp4
+Concurrency          1x
+Rendered 0/13
+[http://localhost:3001/public/models/pocket_watch/pocket_watch.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[Tab 0, node_modules/three/build/three.core.js:2014] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+
+TypeError: The "height" prop passed to `stitchFramesToVideo()` must be an integer, but is 1280.0639999999999.
+    at validateDimension (/w/experimental/mromi_style/kit/node_modules/remotion/dist/cjs/validation/validate-dimensions.js:15:15)
+    at prespawnFfmpeg (/w/experimental/mromi_style/kit/node_modules/@remotion/renderer/dist/prespawn-ffmpeg.js:77:38)
+    at createPrestitcherIfNecessary (/w/experimental/mromi_style/kit/node_modules/@remotion/renderer/dist/render-media.js:255:64)
+    at renderFramesProc.onFrame (/w/experimental/mromi_style/kit/node_modules/@remotion/renderer/dist/render-media.js:450:29)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async renderFrameWithOptionToReject (/w/experimental/mromi_style/kit/node_modules/@remotion/renderer/dist/render-frame-with-option-to-reject.js:166:17)
+=== c1.log
+Getting composition
+[http://localhost:3003/public/models/pocket_watch/pocket_watch.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+Composition          Video
+Codec                h264
+Output               build/22_noon_cannon.parts/c1.mp4
+Concurrency          1x
+Rendered 0/13
+[http://localhost:3003/public/models/pocket_watch/pocket_watch.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[Tab 0, node_modules/three/build/three.core.js:2014] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+
+TypeError: The "height" prop passed to `stitchFramesToVideo()` must be an integer, but is 1280.0639999999999.
+    at validateDimension (/w/experimental/mromi_style/kit/node_modules/remotion/dist/cjs/validation/validate-dimensions.js:15:15)
+    at prespawnFfmpeg (/w/experimental/mromi_style/kit/node_modules/@remotion/renderer/dist/prespawn-ffmpeg.js:77:38)
+    at createPrestitcherIfNecessary (/w/experimental/mromi_style/kit/node_modules/@remotion/renderer/dist/render-media.js:255:64)
+    at renderFramesProc.onFrame (/w/experimental/mromi_style/kit/node_modules/@remotion/renderer/dist/render-media.js:450:29)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async renderFrameWithOptionToReject (/w/experimental/mromi_style/kit/node_modules/@remotion/renderer/dist/render-frame-with-option-to-reject.js:166:17)
+=== c10.log
+Getting composition
+[http://localhost:3003/public/models/pocket_watch/pocket_watch.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+Composition          Video
+Codec                h264
+Output               build/22_noon_cannon.parts/c10.mp4
+Concurrency          1x
+Rendered 0/13
+[http://localhost:3003/public/models/pocket_watch/pocket_watch.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[Tab 0, node_modules/three/build/three.core.js:2014] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+
+TypeError: The "height" prop passed to `stitchFramesToVideo()` must be an integer, but is 1280.0639999999999.
+    at validateDimension (/w/experimental/mromi_style/kit/node_modules/remotion/dist/cjs/validation/validate-dimensions.js:15:15)
+    at prespawnFfmpeg (/w/experimental/mromi_style/kit/node_modules/@remotion/renderer/dist/prespawn-ffmpeg.js:77:38)
+    at createPrestitcherIfNecessary (/w/experimental/mromi_style/kit/node_modules/@remotion/renderer/dist/render-media.js:255:64)
+    at renderFramesProc.onFrame (/w/experimental/mromi_style/kit/node_modules/@remotion/renderer/dist/render-media.js:450:29)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async renderFrameWithOptionToReject (/w/experimental/mromi_style/kit/node_modules/@remotion/renderer/dist/render-frame-with-option-to-reject.js:166:17)
+=== c11.log
+Getting composition
+[http://localhost:3002/public/models/pocket_watch/pocket_watch.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+Composition          Video
+Codec                h264
+Output               build/22_noon_cannon.parts/c11.mp4
+Concurrency          1x
+Rendered 0/7
+[http://localhost:3002/public/models/pocket_watch/pocket_watch.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[Tab 0, node_modules/three/build/three.core.js:2014] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+
+TypeError: The "height" prop passed to `stitchFramesToVideo()` must be an integer, but is 1280.0639999999999.
+    at validateDimension (/w/experimental/mromi_style/kit/node_modules/remotion/dist/cjs/validation/validate-dimensions.js:15:15)
+    at prespawnFfmpeg (/w/experimental/mromi_style/kit/node_modules/@remotion/renderer/dist/prespawn-ffmpeg.js:77:38)
+    at createPrestitcherIfNecessary (/w/experimental/mromi_style/kit/node_modules/@remotion/renderer/dist/render-media.js:255:64)
+    at renderFramesProc.onFrame (/w/experimental/mromi_style/kit/node_modules/@remotion/renderer/dist/render-media.js:450:29)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async renderFrameWithOptionToReject (/w/experimental/mromi_style/kit/node_modules/@remotion/renderer/dist/render-frame-with-option-to-reject.js:166:17)
+=== c2.log
+Getting composition
+[http://localhost:3000/public/models/pocket_watch/pocket_watch.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+Composition          Video
+Codec                h264
+Output               build/22_noon_cannon.parts/c2.mp4
+Concurrency          1x
+Rendered 0/13
+[http://localhost:3000/public/models/pocket_watch/pocket_watch.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[Tab 0, node_modules/three/build/three.core.js:2014] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+
+TypeError: The "height" prop passed to `stitchFramesToVideo()` must be an integer, but is 1280.0639999999999.
+    at validateDimension (/w/experimental/mromi_style/kit/node_modules/remotion/dist/cjs/validation/validate-dimensions.js:15:15)
+    at prespawnFfmpeg (/w/experimental/mromi_style/kit/node_modules/@remotion/renderer/dist/prespawn-ffmpeg.js:77:38)
+    at createPrestitcherIfNecessary (/w/experimental/mromi_style/kit/node_modules/@remotion/renderer/dist/render-media.js:255:64)
+    at renderFramesProc.onFrame (/w/experimental/mromi_style/kit/node_modules/@remotion/renderer/dist/render-media.js:450:29)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async renderFrameWithOptionToReject (/w/experimental/mromi_style/kit/node_modules/@remotion/renderer/dist/render-frame-with-option-to-reject.js:166:17)
+=== c3.log
+Getting composition
+[http://localhost:3002/public/models/pocket_watch/pocket_watch.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+Composition          Video
+Codec                h264
+Output               build/22_noon_cannon.parts/c3.mp4
+Concurrency          1x
+Rendered 0/13
+[http://localhost:3002/public/models/pocket_watch/pocket_watch.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[Tab 0, node_modules/three/build/three.core.js:2014] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+
+TypeError: The "height" prop passed to `stitchFramesToVideo()` must be an integer, but is 1280.0639999999999.
+    at validateDimension (/w/experimental/mromi_style/kit/node_modules/remotion/dist/cjs/validation/validate-dimensions.js:15:15)
+    at prespawnFfmpeg (/w/experimental/mromi_style/kit/node_modules/@remotion/renderer/dist/prespawn-ffmpeg.js:77:38)
+    at createPrestitcherIfNecessary (/w/experimental/mromi_style/kit/node_modules/@remotion/renderer/dist/render-media.js:255:64)
+    at renderFramesProc.onFrame (/w/experimental/mromi_style/kit/node_modules/@remotion/renderer/dist/render-media.js:450:29)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async renderFrameWithOptionToReject (/w/experimental/mromi_style/kit/node_modules/@remotion/renderer/dist/render-frame-with-option-to-reject.js:166:17)
+=== c4.log
+Getting composition
+[http://localhost:3000/public/models/pocket_watch/pocket_watch.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+Composition          Video
+Codec                h264
+Output               build/22_noon_cannon.parts/c4.mp4
+Concurrency          1x
+Rendered 0/13
+[http://localhost:3000/public/models/pocket_watch/pocket_watch.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[Tab 0, node_modules/three/build/three.core.js:2014] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+
+TypeError: The "height" prop passed to `stitchFramesToVideo()` must be an integer, but is 1280.0639999999999.
+    at validateDimension (/w/experimental/mromi_style/kit/node_modules/remotion/dist/cjs/validation/validate-dimensions.js:15:15)
+    at prespawnFfmpeg (/w/experimental/mromi_style/kit/node_modules/@remotion/renderer/dist/prespawn-ffmpeg.js:77:38)
+    at createPrestitcherIfNecessary (/w/experimental/mromi_style/kit/node_modules/@remotion/renderer/dist/render-media.js:255:64)
+    at renderFramesProc.onFrame (/w/experimental/mromi_style/kit/node_modules/@remotion/renderer/dist/render-media.js:450:29)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async renderFrameWithOptionToReject (/w/experimental/mromi_style/kit/node_modules/@remotion/renderer/dist/render-frame-with-option-to-reject.js:166:17)
+=== c5.log
+Getting composition
+[http://localhost:3002/public/models/pocket_watch/pocket_watch.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+Composition          Video
+Codec                h264
+Output               build/22_noon_cannon.parts/c5.mp4
+Concurrency          1x
+Rendered 0/13
+[http://localhost:3002/public/models/pocket_watch/pocket_watch.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[Tab 0, node_modules/three/build/three.core.js:2014] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+
+TypeError: The "height" prop passed to `stitchFramesToVideo()` must be an integer, but is 1280.0639999999999.
+    at validateDimension (/w/experimental/mromi_style/kit/node_modules/remotion/dist/cjs/validation/validate-dimensions.js:15:15)
+    at prespawnFfmpeg (/w/experimental/mromi_style/kit/node_modules/@remotion/renderer/dist/prespawn-ffmpeg.js:77:38)
+    at createPrestitcherIfNecessary (/w/experimental/mromi_style/kit/node_modules/@remotion/renderer/dist/render-media.js:255:64)
+    at renderFramesProc.onFrame (/w/experimental/mromi_style/kit/node_modules/@remotion/renderer/dist/render-media.js:450:29)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async renderFrameWithOptionToReject (/w/experimental/mromi_style/kit/node_modules/@remotion/renderer/dist/render-frame-with-option-to-reject.js:166:17)
+=== c6.log
+Getting composition
+[http://localhost:3001/public/models/pocket_watch/pocket_watch.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+Composition          Video
+Codec                h264
+Output               build/22_noon_cannon.parts/c6.mp4
+Concurrency          1x
+Rendered 0/13
+[http://localhost:3001/public/models/pocket_watch/pocket_watch.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[Tab 0, node_modules/three/build/three.core.js:2014] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+
+TypeError: The "height" prop passed to `stitchFramesToVideo()` must be an integer, but is 1280.0639999999999.
+    at validateDimension (/w/experimental/mromi_style/kit/node_modules/remotion/dist/cjs/validation/validate-dimensions.js:15:15)
+    at prespawnFfmpeg (/w/experimental/mromi_style/kit/node_modules/@remotion/renderer/dist/prespawn-ffmpeg.js:77:38)
+    at createPrestitcherIfNecessary (/w/experimental/mromi_style/kit/node_modules/@remotion/renderer/dist/render-media.js:255:64)
+    at renderFramesProc.onFrame (/w/experimental/mromi_style/kit/node_modules/@remotion/renderer/dist/render-media.js:450:29)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async renderFrameWithOptionToReject (/w/experimental/mromi_style/kit/node_modules/@remotion/renderer/dist/render-frame-with-option-to-reject.js:166:17)
+=== c7.log
+Getting composition
+[http://localhost:3003/public/models/pocket_watch/pocket_watch.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+Composition          Video
+Codec                h264
+Output               build/22_noon_cannon.parts/c7.mp4
+Concurrency          1x
+Rendered 0/13
+[http://localhost:3003/public/models/pocket_watch/pocket_watch.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[Tab 0, node_modules/three/build/three.core.js:2014] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+
+TypeError: The "height" prop passed to `stitchFramesToVideo()` must be an integer, but is 1280.0639999999999.
+    at validateDimension (/w/experimental/mromi_style/kit/node_modules/remotion/dist/cjs/validation/validate-dimensions.js:15:15)
+    at prespawnFfmpeg (/w/experimental/mromi_style/kit/node_modules/@remotion/renderer/dist/prespawn-ffmpeg.js:77:38)
+    at createPrestitcherIfNecessary (/w/experimental/mromi_style/kit/node_modules/@remotion/renderer/dist/render-media.js:255:64)
+    at renderFramesProc.onFrame (/w/experimental/mromi_style/kit/node_modules/@remotion/renderer/dist/render-media.js:450:29)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async renderFrameWithOptionToReject (/w/experimental/mromi_style/kit/node_modules/@remotion/renderer/dist/render-frame-with-option-to-reject.js:166:17)
+=== c8.log
+Getting composition
+[http://localhost:3000/public/models/pocket_watch/pocket_watch.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+Composition          Video
+Codec                h264
+Output               build/22_noon_cannon.parts/c8.mp4
+Concurrency          1x
+Rendered 0/13
+[http://localhost:3000/public/models/pocket_watch/pocket_watch.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[Tab 0, node_modules/three/build/three.core.js:2014] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+
+TypeError: The "height" prop passed to `stitchFramesToVideo()` must be an integer, but is 1280.0639999999999.
+    at validateDimension (/w/experimental/mromi_style/kit/node_modules/remotion/dist/cjs/validation/validate-dimensions.js:15:15)
+    at prespawnFfmpeg (/w/experimental/mromi_style/kit/node_modules/@remotion/renderer/dist/prespawn-ffmpeg.js:77:38)
+    at createPrestitcherIfNecessary (/w/experimental/mromi_style/kit/node_modules/@remotion/renderer/dist/render-media.js:255:64)
+    at renderFramesProc.onFrame (/w/experimental/mromi_style/kit/node_modules/@remotion/renderer/dist/render-media.js:450:29)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async renderFrameWithOptionToReject (/w/experimental/mromi_style/kit/node_modules/@remotion/renderer/dist/render-frame-with-option-to-reject.js:166:17)
+=== c9.log
+Getting composition
+[http://localhost:3001/public/models/pocket_watch/pocket_watch.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+Composition          Video
+Codec                h264
+Output               build/22_noon_cannon.parts/c9.mp4
+Concurrency          1x
+Rendered 0/13
+[http://localhost:3001/public/models/pocket_watch/pocket_watch.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[Tab 0, node_modules/three/build/three.core.js:2014] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+
+TypeError: The "height" prop passed to `stitchFramesToVideo()` must be an integer, but is 1280.0639999999999.
+    at validateDimension (/w/experimental/mromi_style/kit/node_modules/remotion/dist/cjs/validation/validate-dimensions.js:15:15)
+    at prespawnFfmpeg (/w/experimental/mromi_style/kit/node_modules/@remotion/renderer/dist/prespawn-ffmpeg.js:77:38)
+    at createPrestitcherIfNecessary (/w/experimental/mromi_style/kit/node_modules/@remotion/renderer/dist/render-media.js:255:64)
+    at renderFramesProc.onFrame (/w/experimental/mromi_style/kit/node_modules/@remotion/renderer/dist/render-media.js:450:29)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async renderFrameWithOptionToReject (/w/experimental/mromi_style/kit/node_modules/@remotion/renderer/dist/render-frame-with-option-to-reject.js:166:17)
