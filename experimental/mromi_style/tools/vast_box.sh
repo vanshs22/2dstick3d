@@ -118,7 +118,7 @@ if [ -z "$GLOK" ] && [ -n "$V1" ]; then
   done
 fi
 export GL=${GLOK:-swangle}; [ "$GL" = swangle ] && [ "$MODE" = demo ] && { export FRAMES=60 LOOK_TIER=preview; log "software GL in a demo: 60 frames at preview look"; }; log "using GL=$GL P=$P"
-emit() { [ -f "$1" ] || return; cp "$1" /out/$2; echo "==OUT== $2 $(stat -c %s /out/$2)"; }
+emit() { [ -f "$1" ] || return; cp "$1" /out/$2; echo "==OUT== $2 $(stat -c %s /out/$2)"; echo "==OUT== $2 $(stat -c %s /out/$2)" >> /tmp/outs.txt; }
 for V in $VIDEOS; do
   D=$K/src/videos/$V; [ -d $D ] || { log "$V: no folder"; continue; }
   if [ -f $D/script.txt ] && [ ! -f $D/audio/words.json ] && [ "$MODE" != stills ]; then
@@ -145,7 +145,8 @@ for V in $VIDEOS; do
     if [ -s /tmp/$V.plist ]; then ffmpeg -y -loglevel error -f concat -safe 0 -i /tmp/$V.plist -c:v libx264 -crf 30 -preset veryfast -an /tmp/$V.partial.mp4 && emit /tmp/$V.partial.mp4 $V.partial.mp4; log "$V: partial video from $(wc -l < /tmp/$V.plist) finished chunks"; fi; fi
 done
 log "all done"; echo "==DONE=="
-sleep 30; for f in /out/*; do [ -f "$f" ] && { echo "==FILE $(basename $f)=="; base64 -w 120 "$f"; echo "==END=="; }; done; echo "==DUMPED=="
-# keep printing the marker: vast_round.sh polls the last 300 log lines once a minute, and the base64 dump above is longer than that (gpu6: the single ==DONE== scrolled out
-# of the window, the poller never saw it, waited out the clock and destroyed the box with a finished video on it)
-while true; do echo "==DONE== (files are in /out, port 8000)"; sleep 15; done
+sleep 20
+# base64 dump (fallback when HTTP fails): only small files. A video is megabytes of base64: far longer than any log window, and useless there (gpu6, gpu7)
+for f in /out/*; do [ -f "$f" ] && [ $(stat -c %s "$f") -lt 300000 ] && { echo "==FILE $(basename $f)=="; base64 -w 120 "$f"; echo "==END=="; }; done; echo "==DUMPED=="
+# keep printing the marker and the file list: vast_round.sh reads the LAST lines of the log once a minute, so both must stay inside that window
+while true; do echo "==DONE== (files are in /out, port 8000)"; cat /tmp/outs.txt 2>/dev/null; sleep 15; done
