@@ -104,7 +104,8 @@ export CHROME=$(find /w/$K/node_modules/.remotion /root/.cache -name chrome-head
 [ -x "$CHROME" ] || export CHROME=$(ls -d /ms-playwright/chromium_headless_shell-*/chrome-linux/headless_shell 2>/dev/null | head -1)
 rm -f /tmp/setup.running; kill $P_HB 2>/dev/null; log "setup done: chrome=${CHROME:-MISSING}"
 # GL: the first flag set that renders a non-black still on the GPU wins; else software (swangle). GL=<set> in the env skips this.
-export RES=720 P=${P:-$(( $(nproc) / 3 > 1 ? $(nproc) / 3 : 2 ))}
+# P = render workers. nproc is the HOST's core count in a container (72 on gpu1: P=24 hit the process limit, 'fork: Resource temporarily unavailable', and hung the render for 14 min), so cap it at 4
+export RES=720 P=${P:-4}
 V1=; for V in $VIDEOS; do [ -f $K/src/videos/$V/plan/shots.json ] && { V1=$V; break; }; done; GLOK=${GL:-}
 log "nvidia graphics libs: egl vendor files: $(ls /usr/share/glvnd/egl_vendor.d /etc/glvnd/egl_vendor.d 2>/dev/null | tr '\n' ' ') | $(ls /usr/lib/x86_64-linux-gnu 2>/dev/null | grep -E 'libEGL_nvidia|libGLX_nvidia|libnvidia-glcore' | tr '\n' ' ') | vulkan icd: $(ls /usr/share/vulkan/icd.d /etc/vulkan/icd.d 2>/dev/null | tr '\n' ' ')"
 if [ -z "$GLOK" ] && [ -n "$V1" ]; then
@@ -134,7 +135,7 @@ for V in $VIDEOS; do
   [ -f $D/review/sheet.jpg ] && python3 -c "from PIL import Image;i=Image.open('$D/review/sheet.jpg');i.thumbnail((1400,4000));i.save('/tmp/$V.sheet.jpg',quality=80)" && emit /tmp/$V.sheet.jpg $V.sheet.jpg; fi
   [ "$MODE" = stills ] && continue
   [ $(left) -lt $([ "$MODE" = demo ] && echo 120 || echo 600) ] && { log "$V: render skipped, out of time ($(left)s left)"; continue; }
-  s=$(date +%s); (cd $K && TEST_DRAFT=1 timeout $(tmo 3600) bash tools/render.sh $V /tmp/$V.full.mp4 > /tmp/$V.render.log 2>&1); log "$V: render $(( $(date +%s) - s ))s: $(tail -1 /tmp/$V.render.log)"
+  s=$(date +%s); (cd $K && TEST_DRAFT=1 timeout $(tmo $([ "$MODE" = demo ] && echo 900 || echo 3600)) bash tools/render.sh $V /tmp/$V.full.mp4 > /tmp/$V.render.log 2>&1); log "$V: render $(( $(date +%s) - s ))s: $(tail -1 /tmp/$V.render.log)"
   if [ -f /tmp/$V.full.mp4 ]; then ffmpeg -y -loglevel error -i /tmp/$V.full.mp4 -c:v libx264 -crf 30 -preset medium -c:a aac -b:a 64k /tmp/$V.mp4; emit /tmp/$V.mp4 $V.mp4
   else log "$V: no video from render.sh; render.log tail and first chunk log follow"; tail -30 /tmp/$V.render.log; ls $K/build/$V.parts/*.log 2>/dev/null | head -1 | xargs -r tail -20
     : > /tmp/$V.plist; for p in $(ls /w/$K/build/$V.parts/*.mp4 2>/dev/null | sort -V); do ffprobe -v error "$p" >/dev/null 2>&1 && [ -s "$p" ] && echo "file '$p'" >> /tmp/$V.plist; done
