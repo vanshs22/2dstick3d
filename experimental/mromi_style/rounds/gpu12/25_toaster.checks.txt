@@ -1,0 +1,17 @@
+plan_build: wrote 9 files to src/videos/25_toaster
+PLAN LINT: PASS
+type check: 0 error(s) in src/videos/25_toaster
+warn   EDGE s90               x  3  f656-680  goldman face cut by the frame edge
+warn   MISS s80               x  1  f586-586  subject goldman not in staging
+warn   SHOTLEN s1             x  1  f0-0  s1: 3.33 s (aim 1.5-2.5 s)
+warn   SHOTLEN s10            x  1  f706-706  s10: 2.62 s (aim 1.5-2.5 s)
+warn   SHOTLEN s4             x  1  f209-209  s4: 3.33 s (aim 1.5-2.5 s)
+warn   SHOTLEN s6             x  1  f361-361  s6: 5.46 s (aim 1.5-2.5 s)
+warn   SHOTLEN s8             x  1  f586-586  s8: 1.32 s (aim 1.5-2.5 s)
+warn   SHOTLEN s9             x  1  f625-625  s9: 2.71 s (aim 1.5-2.5 s)
+
+GATES: PASS  hard=0  waived=0  warnings=10
+Called `getInputProps()` on the server. This function is not available server-side and has returned an empty object.
+To hide this warning, don't call this function on the server:
+  typeof window === 'undefined' ? {} : getInputProps()
+PLAN BUILD: PASS
