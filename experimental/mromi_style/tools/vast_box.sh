@@ -135,7 +135,7 @@ for V in $VIDEOS; do
   [ -f $D/review/sheet.jpg ] && python3 -c "from PIL import Image;i=Image.open('$D/review/sheet.jpg');i.thumbnail((1400,4000));i.save('/tmp/$V.sheet.jpg',quality=80)" && emit /tmp/$V.sheet.jpg $V.sheet.jpg; fi
   [ "$MODE" = stills ] && continue
   [ $(left) -lt $([ "$MODE" = demo ] && echo 120 || echo 600) ] && { log "$V: render skipped, out of time ($(left)s left)"; continue; }
-  s=$(date +%s); (cd $K && TEST_DRAFT=1 timeout $(tmo $([ "$MODE" = demo ] && echo 900 || echo 3600)) bash tools/render.sh $V /tmp/$V.full.mp4 > /tmp/$V.render.log 2>&1); log "$V: render $(( $(date +%s) - s ))s: $(tail -1 /tmp/$V.render.log)"
+  s=$(date +%s); (cd $K && TEST_DRAFT=1 timeout $(tmo $([ "$MODE" = demo ] && echo 1500 || echo 3600)) bash tools/render.sh $V /tmp/$V.full.mp4 > /tmp/$V.render.log 2>&1); log "$V: render $(( $(date +%s) - s ))s: $(tail -1 /tmp/$V.render.log)"
   if [ -f /tmp/$V.full.mp4 ]; then ffmpeg -y -loglevel error -i /tmp/$V.full.mp4 -c:v libx264 -crf 30 -preset medium -c:a aac -b:a 64k /tmp/$V.mp4; emit /tmp/$V.mp4 $V.mp4
   else log "$V: no video from render.sh; render.log tail and first chunk log follow"; tail -30 /tmp/$V.render.log
     # the chunk logs hold the real error (bundle.log sorts first and says nothing): print each distinct error line, and ship the logs as one file

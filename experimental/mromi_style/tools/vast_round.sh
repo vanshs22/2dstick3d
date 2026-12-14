@@ -69,6 +69,8 @@ BODY=$(python3 -c "
 import json,sys
 env={'BRANCH':sys.argv[2],'VIDEOS':sys.argv[3],'MODE':sys.argv[4],'NVIDIA_DRIVER_CAPABILITIES':'all','TOKEN':sys.argv[7],'BOX_END_EPOCH':sys.argv[8],'-p 8000:8000':'1'}
 if sys.argv[6]: env['GL']=sys.argv[6]
+import os
+if os.environ.get('FRAMES'): env['FRAMES']=os.environ['FRAMES']   # FRAMES=<n>: a demo renders n frames (default 150); a full 30 s story is 910+
 print(json.dumps({'client_id':'me','image':sys.argv[5],'disk':int(sys.argv[9]),'runtype':'args','args':['bash','-c',sys.argv[1]],'env':env}))" "$BOX" "$BRANCH" "$VIDEOS" "$MODE" "$IMAGE" "${GL:-}" "$TOKEN" "$BOX_END_EPOCH" "$DISK")
 R=$(curl -s -m 60 -X PUT -H "$H" -H "Content-Type: application/json" -d "$BODY" $API/asks/$OID/); echo "create: $R"
 ID=$(echo "$R" | python3 -c "import sys,json;print(json.load(sys.stdin).get('new_contract') or '')"); [ -n "$ID" ] || { echo "create failed"; exit 1; }
