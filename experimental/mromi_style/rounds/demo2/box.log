@@ -1,0 +1,6 @@
+==LOG== [0s] start branch=duet/ricks-quality videos=22_noon_cannon mode=demo
+NVIDIA GeForce RTX 3060, 595.84
+==LOG== [42s] source ok (d9dcde9)
+==LOG== [115s] node v22.12.0 (nodejs.org tarball)
+==LOG== [120s] venv ok (uv)
+==LOG== [120s] apt ok

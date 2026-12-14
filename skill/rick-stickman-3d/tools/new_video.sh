@@ -5,7 +5,7 @@
 # Needs on PATH/env: piper, ffmpeg, python3 with faster-whisper; PIPER_MODEL=<voice.onnx>; HF_HOME for the whisper model.
 # script.txt: one sentence per line, numbers spelled out ("nineteen forty five", never 1945: a digit token cannot be timed);
 # a line that starts with "|" gets a long beat pause before it. The voice is piper at its natural tempo (never sped up),
-# about 3.0 words/s: 28-30 s of story is about 86 words. Writes src/videos/<id>/{audio/*,words.gen.ts,plan/,script.txt};
+# about 3.5 words/s: 28-30 s of story is about 100 words. Writes src/videos/<id>/{audio/*,words.gen.ts,plan/,script.txt};
 # audio/words.txt lists every word with its time and the `word#n` ref that picks it (use it to write start / land / cut_word).
 # Also adds GEN_VIS (mouth shapes per frame from CMUdict phonemes, visemes.py; needs `pip install cmudict`) to words.gen.ts: plan_build registers it.
 # Next: write plan/{story,world,scenes,acting,shots}.json, then `node SK/tools/plan_lint.mjs <kitDir>/src/videos/<id>` and
@@ -41,7 +41,7 @@ with open(V + '/audio/words.txt', 'w') as f:
         f.write(f'{st:7.2f}  {i:3d}  {k}#{seen[k]}\n')
 end = w[-1][2]
 print(f'words.gen.ts: {len(w)} words, {len(n)} sentences, ends {end:.2f} s ({len(w) / end:.2f} words/s)')
-if not 27.0 <= end <= 31.0: print(f'WARNING: voice ends at {end:.1f} s; a 30 s story wants 28-30 s (about 86 words at 3.0 words/s): edit the script and run again')
+if not 27.0 <= end <= 31.0: print(f'WARNING: voice ends at {end:.1f} s; a 30 s story wants 28-30 s (about 100 words at 3.5 words/s): edit the script and run again')
 PY
 # mouth shapes for the talking character: CMUdict phonemes -> 8 shapes per frame (references/ANIMATION.md). Optional: without it the mouth flaps at random.
 python3 "$T/visemes.py" "$V/audio/words.json" "$V/words.gen.ts" "$V/audio/voice.wav" --report || echo "new_video: WARNING no visemes (pip install cmudict): the talking mouth will flap at random" >&2

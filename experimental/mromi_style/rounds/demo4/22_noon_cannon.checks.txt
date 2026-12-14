@@ -1,0 +1,58 @@
+plan_build: wrote 9 files to src/videos/22_noon_cannon
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+ModuleNotFoundError: No module named 'jsonschema'
+node:internal/errors:983
+  const err = new Error(message);
+              ^
+
+Error: Command failed: python3 -c 
+import json, sys
+from jsonschema import Draft202012Validator as V
+d, plan = sys.argv[1], sys.argv[2]
+out = []
+for n in ["story","world","scenes","acting","shots"]:
+    v = V(json.load(open(f"{d}/{n}.schema.json")))
+    for e in v.iter_errors(json.load(open(f"{plan}/{n}.json"))):
+        out.append([n + ".json", ".".join(map(str, e.absolute_path)), e.message])
+print(json.dumps(out)) /w/skill/rick-stickman-3d/templates/plan /w/experimental/mromi_style/kit/src/videos/22_noon_cannon/plan
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+ModuleNotFoundError: No module named 'jsonschema'
+
+    at genericNodeError (node:internal/errors:983:15)
+    at wrappedFn (node:internal/errors:537:14)
+    at checkExecSyncError (node:child_process:882:11)
+    at execFileSync (node:child_process:918:15)
+    at file:///w/skill/rick-stickman-3d/tools/plan_lint.mjs:67:41
+    at ModuleJob.run (node:internal/modules/esm/module_job:271:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:547:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:116:5) {
+  status: 1,
+  signal: null,
+  output: [
+    null,
+    '',
+    'Traceback (most recent call last):\n' +
+      '  File "<string>", line 3, in <module>\n' +
+      "ModuleNotFoundError: No module named 'jsonschema'\n"
+  ],
+  pid: 7517,
+  stdout: '',
+  stderr: 'Traceback (most recent call last):\n' +
+    '  File "<string>", line 3, in <module>\n' +
+    "ModuleNotFoundError: No module named 'jsonschema'\n"
+}
+
+Node.js v22.12.0
+PLAN BUILD: FAIL (plan_lint first; fix these, or --no-lint to go on to the gates anyway)
+== warnings
+warn   COVER s18              x  1  f861-861  s18: VARIETY - scene garden_now (2 shots) has no two / single shot (needs a wide, a two-shot or OTS, a single and an insert)
+warn   EDGE s130              x  1  f636-636  goldman face cut by the frame edge
+warn   EDGE s131              x 16  f664-694  goldman face cut by the frame edge
+warn   EDGE s181              x 13  f884-908  youngman face cut by the frame edge
+warn   EDGE s61               x  8  f304-318  grandma face cut by the frame edge
+warn   SHOTLEN s16            x  1  f786-786  s16: 1.23 s (aim 1.5-2.5 s)
+warn   SHOTLEN s17            x  1  f823-823  s17: 1.27 s (aim 1.5-2.5 s)
+warn   SHOTLEN s9             x  1  f422-422  s9: 1.45 s (aim 1.5-2.5 s)
+GATES: PASS  hard=0  waived=0  warnings=42

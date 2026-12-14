@@ -212,8 +212,8 @@ export const LOOK_NOISE = 0.035;            // overlay grain opacity
 export const LOOK_REAL = {
   bloom: {intensity: 0.9, threshold: 1.0, smoothing: 0.4, radius: 0.8, levels: 8},
   grade: {ky: [0, 0.1, 0.25, 0.5, 0.75, 0.9, 1], sat: [1, 1, 1], tintS: [0, 0], tintM: [0, 0], tintH: [0, 0], vig: [0.25, 0.42]} as GradeParams,
-  grain: 0.03,
-  ca: {minFocal: 85, maxFocal: 135, max: 0.0008},
+  grain: 0,   // references: no grain (research P119-P123)
+  ca: {minFocal: 85, maxFocal: 135, max: 0},   // references: no lens artefacts
 };
 /** background blur relative to the camera solver's cInf. Colour v2: 0.6 -> 0.47 (the judge measured the background blur ~22 % above RC) */
 export const LOOK_DOF = {cInfScale: V5 ? 0.6 : XV('dof', 0.47)};

@@ -8,7 +8,7 @@
 //   LANDING  the move lands on its word: camera speed falls below 20 % of its peak (or to creep speed) within 3 frames of `land`
 //            (snap moves: 95 % of the travel done by then)
 //   STILL    a near-still camera for > 1 s, unless the intent is calm / shock
-//   LENGTH   shots 1.2-3.0 s (reference median 1.4-2.5 s)
+//   LENGTH   shots 1.2-8.0 s (ten measured references: median 1.8-5.5 s, long travels 5-12 s)
 //   OPENER   the first shot establishes geography (EWS / WS / FS)
 //   MOVETIME a move (not a snap) that lasts under 0.45 s from start to land: s10's 21 deg swing in 7 frames read as a jolt.
 //   MOTIVATED a camera move (speed above LANDING's creep floor) starts or stops within 3 frames of a subject act / gaze change, a person
@@ -75,7 +75,7 @@ export function direction(): DirIssue[] {
   const L: number[] = []; let moving = 0, frames = 0;
   starts.forEach(([name, t0], i) => {
     const d = len(i); L.push(d); const tk = TAKES.find((t) => t.name === name), calm = !!tk?.dir && ['calm', 'shock'].includes(tk.dir.intent);
-    if (d < 1.2 || d > 3.0) D(name, t0, `${name}: LENGTH - ${d.toFixed(2)} s (shots are 1.2-3.0 s; aim 1.5-2.5 s)`);
+    if (d < 1.2 || d > 8.0) D(name, t0, `${name}: LENGTH - ${d.toFixed(2)} s (shots are 1.2-8.0 s; references: median 1.8-5.5 s, long travelling takes 5-8 s)`);
     else if (d < 1.5 || d > 2.5) out.push({kind: 'SHOTLEN', key: name, f: Math.round(t0 * 30), msg: `${name}: ${d.toFixed(2)} s (aim 1.5-2.5 s)`});
     let run = 0;
     for (let rt = t0; rt < t0 + d - 1 / 30; rt += 1 / 30) { frames++;

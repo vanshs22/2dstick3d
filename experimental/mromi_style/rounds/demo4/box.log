@@ -1,0 +1,45 @@
+==LOG== [0s] start branch=duet/ricks-quality videos=22_noon_cannon mode=demo
+NVIDIA GeForce RTX 3060, 595.71.05
+==LOG== [0s] source download
+==LOG== [15s] source ok (2ee2093)
+==LOG== [15s] node v22.12.0
+==LOG== [17s] venv ok (uv)
+==LOG== [24s] npm ok
+==LOG== [24s] chrome download
+==LOG== [36s] apt ok
+==LOG== [36s] python ok
+==LOG== [36s] assets ok
+==LOG== 16 of 16 models ok
+==LOG== [36s] assets: 16 models, 57 pbr files (417M)
+==LOG== [36s] setup done: chrome=/w/experimental/mromi_style/kit/node_modules/.remotion/chrome-headless-shell/158.0.8127.2-remotion-v3/linux64/chrome-headless-shell-linux64/chrome-headless-shell
+==LOG== [36s] GL probe angle-egl
+==LOG== [126s] GL angle-egl failed: 
+==LOG== [126s] GL probe egl
+==LOG== [216s] GL egl failed: 
+==LOG== [216s] using GL=swangle P=18
+==LOG== [217s] 22_noon_cannon: PLAN BUILD: FAIL (plan_lint first; fix these, or --no-lint to go on to the gates anyway)
+==LOG== [305s] 22_noon_cannon: GATES: PASS  hard=0  waived=0  warnings=42
+==OUT== 22_noon_cannon.checks.txt 2699
+==LOG== [695s] 22_noon_cannon: render 389s: FRAMES=150: first 150 of 909 frames only (demo / test)
+TEST_DRAFT=1: gates and review NOT required (analysis draft only, never ship)
+warnings: 42 frame hits in 8 groups (GATE_WARN=1 tools/gate.sh <video> to list)
+GATES: PASS  hard=0  waived=0  warnings=42
+(node:7781) [THREE_CJS_DEPRECATED] DeprecationWarning: `require("three")` is deprecated and will be removed.
+Replace `const THREE = require("three")` with `import * as THREE from "three"`.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+FRAMES=150: first 150 of 909 frames only (demo / test)
+Bundling 6%
+Bundling 21%
+Bundling 32%
+Bundling 43%
+Bundling 54%
+Bundling 65%
+Bundling 70%
+Bundling 75%
+Bundling 80%
+Bundling 85%
+Bundling 91%
+Bundling 98%
+⚡️ Cached bundle. Subsequent renders will be faster.
++ /w/experimental/mromi_style/kit/build/22_noon_cannon
+==LOG== [695s] all done
