@@ -1,0 +1,59 @@
+==LOG== [0s] start branch=claude/peaceful-maxwell-y030s6 videos=22_noon_cannon mode=demo
+NVIDIA GeForce RTX 3060, 580.173.02
+==LOG== [0s] source download
+==LOG== [16s] source ok (5b1fed3)
+==LOG== [16s] node v22.12.0
+==LOG== [17s] venv ok (uv)
+==LOG== [48s] npm ok
+==LOG== [48s] chrome download
+==LOG== [54s] apt ok
+==LOG== [54s] python ok
+==LOG== [56s] still running: assets | node_modules 703MB, chrome 243MB, models 21, pbr 0, last npm: angelog: https://github.com/npm/cli/releases/tag/v12.2.3 npm notice To update run: npm install -g npm@12.2.3 npm notice 
+==LOG== [77s] assets ok
+==LOG== 17 of 17 models ok
+==LOG== [77s] assets: 21 models, 57 pbr files (417M)
+==LOG== [77s] setup done: chrome=/w/experimental/mromi_style/kit/node_modules/.remotion/chrome-headless-shell/158.0.8127.2-remotion-v3/linux64/chrome-headless-shell-linux64/chrome-headless-shell
+==LOG== [77s] nvidia graphics libs: egl vendor files: /etc/glvnd/egl_vendor.d:  /usr/share/glvnd/egl_vendor.d: 10_nvidia.json 50_mesa.json  | libEGL_nvidia.so.0 libEGL_nvidia.so.580.173.02 libGLX_nvidia.so.0 libGLX_nvidia.so.580.173.02 libnvidia-glcore.so.580.173.02  | vulkan icd: /etc/vulkan/icd.d: nvidia_icd.json  /usr/share/vulkan/icd.d: intel_hasvk_icd.x86_64.json intel_icd.x86_64.json lvp_icd.x86_64.json radeon_icd.x86_64.json virtio_icd.x86_64.json 
+==LOG== [77s] GL probe: bundle 22_noon_cannon
+==LOG== [102s] bundle 25s
+==LOG== [102s] GL probe angle-egl
+==OUT== 22_noon_cannon.glstill.png 1051110
+==LOG== [120s] GL angle-egl works (18s for one still)
+==LOG== [120s] using GL=angle-egl P=24
+==LOG== [207s] 22_noon_cannon: PLAN BUILD: FAIL
+==OUT== 22_noon_cannon.checks.txt 1905
+==LOG== [1056s] 22_noon_cannon: render 849s: tools/render.sh: fork: retry: Resource temporarily unavailable
+==LOG== [1056s] 22_noon_cannon: no video from render.sh; render.log tail and first chunk log follow
+TEST_DRAFT=1: gates and review NOT required (analysis draft only, never ship)
+FAIL by gate: HEADFILL 3 groups (x4), LONGTAKE 1 groups (x1), PACE 1 groups (x1)
+== HEADFILL: 3 groups, 4 frame hits
+FAIL   HEADFILL s12  x1  f611-611  s12: HEADFILL - goldman's head is 56 % of the frame width in a MS (want 15-25 %): pull back
+FAIL   HEADFILL s14  x2  f719-719  s14: HEADFILL - goldman's head is 32 % of the frame width in a MS (want 15-25 %): pull back
+FAIL   HEADFILL s15  x1  f764-764  s15: HEADFILL - goldman's head is 33 % of the frame width in a MS (want 15-25 %): pull back
+== LONGTAKE: 1 groups, 1 frame hits
+FAIL   LONGTAKE all  x1  f0-0  LONGTAKE - no take of 5 s or more with a travelling camera (references: one long travelling take of 5-12 s in about half of the stories): chain 2-4 eased keys over one beat
+== PACE: 1 groups, 1 frame hits
+FAIL   PACE all  x1  f0-0  PACE - 2.84 words/s (86 words in 30.3 s); references 3.4-3.8: write more words or shorten the story
+warnings: 35 frame hits in 8 groups (GATE_WARN=1 tools/gate.sh <video> to list)
+GATES: FAIL  hard=6  waived=0  warnings=35
+(node:8149) [THREE_CJS_DEPRECATED] DeprecationWarning: `require("three")` is deprecated and will be removed.
+Replace `const THREE = require("three")` with `import * as THREE from "three"`.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+FRAMES=150: first 150 of 909 frames only (demo / test)
+tools/render.sh: line 28: 13843 Aborted                 npx remotion render $B $COMP $B.parts/$n.mp4 --frames=$a-$b --browser-executable=$CH --chrome-mode=headless-shell --gl=$GLF $SC $(props_for $sf) --concurrency=1 --timeout=300000 $q > $B.parts/$n.log 2>&1
+tools/render.sh: fork: retry: Resource temporarily unavailable
+tools/render.sh: fork: retry: Resource temporarily unavailable
+tools/render.sh: fork: retry: Resource temporarily unavailable
+tools/render.sh: fork: retry: Resource temporarily unavailable
+Bundling 6%
+Bundling 25%
+Bundling 49%
+Bundling 65%
+Bundling 71%
+Bundling 76%
+Bundling 81%
+Bundling 87%
+Bundling 92%
+Bundling 98%
+○ /w/experimental/mromi_style/kit/build/22_noon_cannon
+==LOG== [1060s] all done
