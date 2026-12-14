@@ -3,7 +3,7 @@
 music = 50 % of the voice's gated RMS (-6 dB), SFX = 50 % with peaks capped at 0.7 x the voice peak, music stops dead before the twist and a sting hits,
 one linear gain + peak limiter on the whole mix. Synthesised with numpy only.
   python3 tools/kit_sound.py voice.wav cues.json out.wav     cues.json = {"dur": s, "musicStop": s|null, "sfx": [{"t": s, "kind": "coin|thunk|scribble|whoosh|sting|ting|car"}]}"""
-import json, sys, wave
+import json, os, sys, wave
 import numpy as np
 def rd(p):
     w = wave.open(p, 'rb'); n, ch, sr, sw = w.getnframes(), w.getnchannels(), w.getframerate(), w.getsampwidth(); a = np.frombuffer(w.readframes(n), dtype={1: np.uint8, 2: np.int16, 4: np.int32}[sw]).astype(np.float64)
@@ -39,7 +39,7 @@ if __name__ == '__main__':
         x = sfx(c['kind'], sr, rng); o = int(c['t'] * sr); e = min(n, o + len(x));
         if o < n: s[o:e] += x[:e - o]
     vr = gated_rms(v, sr); vp = np.abs(v).max()
-    if np.abs(m).max() > 0: m *= 0.5 * vr / max(1e-9, gated_rms(m, sr))
+    if np.abs(m).max() > 0: m *= float(os.environ.get('MUSIC_GAIN', '0.5')) * vr / max(1e-9, gated_rms(m, sr))
     if np.abs(s).max() > 0: s *= 0.5 * vr / max(1e-9, gated_rms(s[s != 0] if np.any(s != 0) else s, sr)); s = np.clip(s, -0.7 * vp, 0.7 * vp)
     mix = v + m + s; pk = np.abs(mix).max(); mix = mix * (0.95 / pk if pk > 0.95 else 1.0)
     wr(sys.argv[3], mix, sr); print(f'sound: voice rms {vr:.3f} peak {vp:.2f}; music {20*np.log10(max(1e-9, gated_rms(m, sr)) / vr):.1f} dB vs voice; sfx peak {np.abs(s).max():.2f} (cap {0.7*vp:.2f}); mix peak {np.abs(mix).max():.2f}')

@@ -127,6 +127,8 @@
             "Ticket",
             "Cam",
             "Glint",
+            "Land",
+            "Fire",
             "Burst"
           ]
         },
@@ -160,6 +162,10 @@
         },
         "ry": {
           "type": "number"
+        },
+        "rya": {
+          "type": "number",
+          "description": "Yaw offset (radians) added to the heading of a moving object (`path`), for a model whose nose is not +z."
         },
         "h": {
           "type": "number",

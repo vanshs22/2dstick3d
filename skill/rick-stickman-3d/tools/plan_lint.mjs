@@ -429,6 +429,57 @@ for (const [pid, pl] of Object.entries(world)) for (const o of arr(pl.objects)) 
   if (o.h !== undefined) fail('hero', 'world.json', `places.${pid} object "${o.id}": has both hero and h: hero wins, delete h`);
 }
 
+// ---- 13d. lexicon (WORD TO PICTURE): a verb or noun the voice says must be SEEN as it is said. references/lexicon.json lists the words the engine can
+// show (dug -> a person in pose dig beside a pit, melted -> a furnace with a fire, plugged -> plug + socket, died -> sparks ...) and what must be on screen:
+// every need must hold at the word's time, in the place of the shot on screen, near the shot's subject (its id is in `sub`, or it stands within 2.6 units of a
+// person / prop / pos the shot frames), and, for an object with `vis`, a Burst or a Fire window, it must be active then. Second part: a spoken word that a catalog
+// model names (assets/catalog.json `nouns`: snail, potato, plug...) needs an object of that model somewhere in the world. Waive a word with
+// {kind: "LINT", rule: "lexicon", key: "<word>", why}. Without this, a script that says "snails ate his potato" could ship with no snail in the world.
+{
+  const lexFile = path.join(here, '../references/lexicon.json');
+  const LEX = fs.existsSync(lexFile) ? JSON.parse(fs.readFileSync(lexFile, 'utf8')) : [];
+  const allObjs = Object.entries(world).flatMap(([pid, pl]) => arr(pl.objects).map(o => ({ ...o, pid })));
+  const placeAt = t => sceneById[spans.find(x => x.a <= t + EPS && x.b > t + EPS)?.s.scene]?.place;
+  const keyT = (who) => arr(acting).filter(a => a.who === who).flatMap(a => arr(a.blocking).map(([r, v]) => ({ t: resolve(r), v }))).filter(k => k.t != null).sort((a, b) => a.t - b.t);
+  const personAt = (who, t) => { const k = keyT(who).filter(k => k.t <= t + EPS).pop(); if (!k) return null;
+    const pl = placeAt(k.t); if (Array.isArray(k.v)) return { p: k.v, pl };
+    const o = allObjs.find(q => q.id === k.v && q.pid === pl); return o ? { p: [o.p[0], o.p[2]], pl } : null; };
+  const people = new Set(acting.map(a => a.who));
+  const subjectPts = (shot, t) => String(shot.sub ?? '').split('+').flatMap(tok => {
+    if (tok.startsWith('pos:')) { const [x, , z] = tok.slice(4).split(',').map(Number); return [[x, z]]; }
+    const id = tok.replace(/^(who|arms|prop|hand):/, '');
+    if (people.has(id)) { const q = personAt(id, t); return q && q.pl === placeAt(t) ? [q.p] : []; }
+    const o = allObjs.find(q => q.id === id && q.pid === placeAt(t)); return o ? [[o.p[0], o.p[2]]] : []; });
+  const active = (o, t) => {
+    const near = [t - 0.3, t, t + 0.4];
+    if (o.vis) return near.some(q => o.vis.some(([a, b]) => q >= a && q < b));
+    if (o.kit === 'Burst') { const P = o.props ?? {}, at = P.at ?? 0; return near.some(q => { let age = q - at; if (age < 0) return false; if (P.every) age %= P.every; return age <= 1.8; }); }
+    if (o.kit === 'Fire') { const on = o.props?.on; return !on || near.some(q => q >= on[0] && q < on[1]); }
+    return true; };
+  const posed = (act, t, shot) => acting.some(a => arr(a.pose).some(([r, v], i, L) => { const t0 = resolve(r), t1 = i + 1 < L.length ? resolve(L[i + 1][0]) : 1e9;
+    return v === act && t0 != null && t0 - 0.3 <= t && t < t1 + 0.3 && (shot ? true : true); }));
+  const seen = new Set();
+  words.forEach(([w, t]) => {
+    const word = norm(w), ent = LEX.find(e => e.words.includes(word)); if (!ent || lintWaived('lexicon', word)) return;
+    const on = spans.find(x => x.a <= t + EPS && x.b > t + EPS); if (!on) return;
+    const pid = sceneById[on.s.scene]?.place, pts = subjectPts(on.s, t), ids = subIds(on.s), miss = [];
+    for (const need of ent.needs) {
+      if (need.pose) { if (!posed(need.pose, t, on.s)) miss.push(`a person in pose "${need.pose}" (acting.json pose)`); continue; }
+      const hit = allObjs.some(o => o.pid === pid && (need.model ? o.model === need.model : o.kit === need.kit) && (!need.kind || o.props?.kind === need.kind) && active(o, t)
+        && (ids.includes(o.id) || pts.some(([x, z]) => Math.hypot(x - o.p[0], z - o.p[2]) <= 2.6)));
+      if (!hit) miss.push(need.model ? `an object of model "${need.model}"` : `a "${need.kit}" kit object${need.kind ? ` of kind "${need.kind}"` : ''}`);
+    }
+    if (miss.length && !seen.has(`${ent.words[0]}@${on.s.name}`)) { seen.add(`${ent.words[0]}@${on.s.name}`);
+      fail('lexicon', 'story.json', `the voice says "${word}" at ${t} s over shot ${on.s.name}, which must show ${ent.show}: missing ${miss.join(' and ')} active at ${t} s in place "${pid}" and near the shot's subject`); }
+  });
+  // catalog nouns: the voice names a thing the catalog has a model for; the world must build it
+  const STOPN = new Set(['building', 'wall', 'power', 'one', 'five', 'main', 'mains', 'part', 'bit', 'piece', 'pieces', 'bits', 'hole', 'ground', 'steel', 'copper', 'nickel', 'mica', 'litter', 'junk', 'rubbish', 'cord', 'cable', 'outlet', 'socket', 'samples', 'sample', 'dig', 'pit']);
+  const wm = new Set(allObjs.map(o => o.model).filter(Boolean)), doneN = new Set();
+  words.forEach(([w, t]) => { const k = sing(norm(w)); if (k.length < 4 || STOPN.has(k) || doneN.has(k) || lintWaived('lexicon', k)) return;
+    const ents = CAT.filter(e => arr(e.nouns).includes(k) || arr(e.nouns).includes(norm(w))); if (!ents.length) return; doneN.add(k);
+    if (!ents.some(e => wm.has(e.id))) fail('lexicon', 'world.json', `the voice says "${norm(w)}" at ${t} s and the catalog has ${ents.map(e => e.id).join(' / ')} for it, but no object of that model is in the world: build it (or waive "${k}" with a reason)`); });
+}
+
 // ---- 14. story (REALISM_PLAN 6): hook, TURN, JOKE, slideshow, scene want/obstacle/change live in story_lint.mjs; its failures count here
 if (!noStory) { const r = spawnSync(process.execPath, [path.join(here, 'story_lint.mjs'), planDir, ...(wordsArg ? ['--words', wordsArg] : [])], {encoding: 'utf8'});
   for (const l of r.stdout.split('\n')) { const m = l.match(/^LINT FAIL (\S+) /); if (m && !lintWaived(m[1])) fails.push(l); } }

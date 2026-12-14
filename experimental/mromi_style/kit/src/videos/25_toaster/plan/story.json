@@ -8,7 +8,9 @@
   "cost": "SETUP",
   "parts": "SETUP",
   "dig": "ESCALATE",
+  "melt": "ESCALATE",
   "dump": "ESCALATE",
+  "snail": "ESCALATE",
   "buy": "DOUBT",
   "plug": "ESCALATE",
   "died": "TURN",
@@ -25,16 +27,52 @@
    "object": "shop_toaster"
   },
   {
+   "word": "parts",
+   "object": "toaster_parts"
+  },
+  {
+   "word": "materials",
+   "object": "five_materials"
+  },
+  {
    "word": "iron",
-   "object": "iron_ore"
+   "object": "ore_pit"
   },
   {
    "word": "ore",
-   "object": "iron_ore"
+   "object": "ore_pit"
+  },
+  {
+   "word": "plastic",
+   "object": "dump_pile"
   },
   {
    "word": "dump",
-   "object": "trash_pile"
+   "object": "dump_pile"
+  },
+  {
+   "word": "snails",
+   "object": "snail_1"
+  },
+  {
+   "word": "potato",
+   "object": "potato_1"
+  },
+  {
+   "word": "plugged",
+   "object": "plug"
+  },
+  {
+   "word": "bread",
+   "object": "home_toaster_k"
+  },
+  {
+   "word": "breakfast",
+   "object": "shop_toaster_k"
+  },
+  {
+   "word": "five",
+   "object": "five_materials"
   }
  ],
  "waivers": [
@@ -46,14 +84,14 @@
   }
  ],
  "hook": {
-  "picture": "a man at a fire pit in a garden, beside a table with two toasters and a red 1000 POUNDS tag",
+  "picture": "a man at his home furnace in a garden, beside a table with two toasters and a red 1000 POUNDS tag",
   "line": "A man spent nine months building a toaster from scratch."
  },
  "turn": {
   "beat": "died"
  },
  "joke": {
-  "setup": "s3",
-  "payoff": "s11"
+  "setup": "s2",
+  "payoff": "s10"
  }
 }

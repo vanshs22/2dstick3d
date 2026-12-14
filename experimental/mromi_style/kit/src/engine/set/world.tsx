@@ -7,18 +7,19 @@ import * as SLOOK from '@story/look';
 import {sceneAt} from '../look/scene';
 import {NEWRIG} from '../look/look';
 import {heroH} from './hero';
-import {Glint, Burst} from './effects';
+import {Glint, Burst, Fire} from './effects';
+import {Land} from './sky';
 import {Mdl, Pl, Bx, Scatter, Building, SeaReal, RS, type V3} from './kit';
 import {Pouch, Teacup, Sign, Shelves, ShopFront, Chair, CafeTable, Dust, Practical, Car, Stove, Pot, Plate, Tin, CoffeePot, Monitor, Spuds, Shaker, Ticket, Cam} from './props';
-export type WObj = {id: string; kind: 'model' | 'kit' | 'ground'; model?: string; kit?: 'Building' | 'SeaReal' | 'Bx' | 'Pl' | 'Scatter' | 'Cyl' | 'Pouch' | 'Teacup' | 'Sign' | 'Shelves' | 'ShopFront' | 'Chair' | 'CafeTable' | 'Dust' | 'Practical' | 'Car' | 'Stove' | 'Pot' | 'Plate' | 'Tin' | 'CoffeePot' | 'Monitor' | 'Spuds' | 'Shaker' | 'Ticket' | 'Cam' | 'Glint' | 'Burst';
+export type WObj = {id: string; kind: 'model' | 'kit' | 'ground'; model?: string; kit?: 'Building' | 'SeaReal' | 'Bx' | 'Pl' | 'Scatter' | 'Cyl' | 'Pouch' | 'Teacup' | 'Sign' | 'Shelves' | 'ShopFront' | 'Chair' | 'CafeTable' | 'Dust' | 'Practical' | 'Car' | 'Stove' | 'Pot' | 'Plate' | 'Tin' | 'CoffeePot' | 'Monitor' | 'Spuds' | 'Shaker' | 'Ticket' | 'Cam' | 'Glint' | 'Burst' | 'Fire' | 'Land';
   props?: Record<string, any>; pbr?: string; rep?: number; s?: [number, number]; p: V3; ry?: number; h?: number; hero?: number; vis?: [number, number][]; tint?: string;
-  shade?: number; wind?: number; seat?: number; why?: string; text?: string; on?: string; path?: [number, number, number][]};
+  shade?: number; wind?: number; seat?: number; why?: string; text?: string; on?: string; path?: [number, number, number][]; rya?: number};
 export type WPlace = {origin: [number, number]; kind: string; landmark: string; objects: WObj[]};
 export type WorldPlan = {places: Record<string, WPlace>};
 /** a plain cylinder standing on p (cups, posts): r radius, h height, c colour */
 const Cyl: React.FC<{p: V3; r: number; h: number; c: string}> = ({p, r, h, c}) => (
   <mesh position={[p[0], p[1] + h / 2, p[2]]} castShadow receiveShadow><cylinderGeometry args={[r, r * 0.9, h, 32]} /><meshStandardMaterial color={c} roughness={0.45} /></mesh>);
-const KIT: Record<string, React.FC<any>> = {Building, SeaReal, Bx, Pl, Scatter, Cyl, Pouch, Teacup, Sign, Shelves, ShopFront, Chair, CafeTable, Dust, Practical, Car, Stove, Pot, Plate, Tin, CoffeePot, Monitor, Spuds, Shaker, Ticket, Cam, Glint, Burst};
+const KIT: Record<string, React.FC<any>> = {Building, SeaReal, Bx, Pl, Scatter, Cyl, Pouch, Teacup, Sign, Shelves, ShopFront, Chair, CafeTable, Dust, Practical, Car, Stove, Pot, Plate, Tin, CoffeePot, Monitor, Spuds, Shaker, Ticket, Cam, Glint, Burst, Fire, Land};
 /** every model a plan uses (for loadModels) */
 export const worldModels = (w: WorldPlan) => [...new Set(Object.values(w.places).flatMap((pl) => pl.objects.flatMap((o) =>
   o.kind === 'model' ? [o.model!] : o.kit === 'Building' ? [o.props!.kit] : [])))];   // a Building's facade kit is a model too: unloaded, it drew a bare black core box
@@ -30,7 +31,7 @@ export function pathAt(o: WObj, t: number): {x: number; z: number; ry: number} {
   return {x: a[1] + (b[1] - a[1]) * k, z: a[2] + (b[2] - a[2]) * k, ry: Math.atan2(b[1] - a[1], b[2] - a[2])};
 }
 const Obj: React.FC<{o: WObj; f: number}> = ({o, f}) => {
-  if (o.path) { const q = pathAt(o, f / 30); o = {...o, p: [q.x, o.p[1], q.z], ry: q.ry}; }
+  if (o.path) { const q = pathAt(o, f / 30); o = {...o, p: [q.x, o.p[1], q.z], ry: q.ry + (o.rya ?? 0)}; }
   if (o.vis && !o.vis.some(([a, b]) => f / 30 >= a && f / 30 < b)) return null;   // a model shown only in these windows (seconds), as the kit props' `vis`
   if (o.kind === 'model') return <Mdl src={o.model!} p={o.p} ry={o.ry ?? 0} h={o.hero !== undefined ? heroH(o.model!, o.hero) : o.h !== undefined ? o.h * RS : undefined} tint={o.tint} shade={o.shade ?? 0.5} wind={o.wind ?? 0} />;
   if (o.kind === 'ground') return <Pl p={o.p} rx={-Math.PI / 2} ry={o.ry ?? 0} s={o.s!} pbr={[o.pbr!, o.rep ?? 1, ...(o.tint ? [o.tint] : [])] as any} />;

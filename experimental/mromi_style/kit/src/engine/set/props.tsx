@@ -307,7 +307,7 @@ export function boxOf(kit: string, p: V3, P: Record<string, any>): [V3, V3] | nu
   if (kit === 'Pouch') { const h = P.h ?? 0.05; return [[p[0], p[1] + h / 2, p[2]], [h * 0.8, h, h * 0.56]]; }
   if (kit === 'Teacup') { const r = P.r ?? 0.035, h = (P.h ?? 0.055) * 1.08; return [[p[0], p[1] + h / 2, p[2]], [r * 3.2, h, r * 3.2]]; }
   if (kit === 'Sign') return [p, [P.s[0], P.s[1], 0.03]];
-  if (kit === 'Dust' || kit === 'Practical' || kit === 'Glint' || kit === 'Burst') return null;   // air and light: nothing to frame, stand on or bump into
+  if (kit === 'Dust' || kit === 'Practical' || kit === 'Glint' || kit === 'Burst' || kit === 'Fire' || kit === 'Land') return null;   // air and light: nothing to frame, stand on or bump into
   if (kit === 'Chair') { const h = (P.back ?? 0.9) * RS; return [[p[0], p[1] + h / 2, p[2]], [0.42 * RS, h, 0.4 * RS]]; }
   if (kit === 'CafeTable') { const s = P.s ?? [0.7, 0.7], h = (P.h ?? 0.75) * RS; return [[p[0], p[1] + h / 2, p[2]], [s[0] * RS, h, s[1] * RS]]; }
   if (kit === 'Car') { const o = P.style === 'old', L = (o ? 2.6 : 4.2) * RS, W = (o ? 1.3 : 1.8) * RS, side = Math.abs(Math.sin(P.ry ?? 0)) > 0.5; return [[p[0], p[1] + 0.7 * RS, p[2]], side ? [L, 1.4 * RS, W] : [W, 1.4 * RS, L]]; }

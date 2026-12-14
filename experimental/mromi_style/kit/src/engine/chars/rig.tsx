@@ -7,12 +7,14 @@ import * as THREE from 'three';
 import {CART_K, SK, LOOKS, FACE, Who, View, Expr, Vis, HandK, EXPR, PartTex, InkFill, limbTex, handTex, footTex, bodyTex, headTex, hatTex, eyesTex, browsTex, mouthTex, accTex, basketTex, sweatTex} from './charparts';
 import {mouthAt, type Vis8} from './visemes';
 import {springFor, springStep, ANTICIP, OVERSHOOT, SETTLE, type SpringP} from './spring';
+import {cardMaterial} from './cardLight';
+import {Mdl} from '../set/kit';
 import {secAngles, rootTrack, hairTex, hairIsLock, hairHides, tailTex, hasTails, tailPos, tieTex, tiePatchTex, hasTie, tiePos} from './secondary';
 
 type V3 = [number, number, number];
 export type ActName = 'idle' | 'walk' | 'talk' | 'push' | 'point' | 'cross' | 'flex' | 'shrug' | 'slump' | 'bounce' | 'cheer' | 'tired' | 'tiredWalk'
   | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave'
-  | 'run' | 'kneel' | 'crouch' | 'carry' | 'lean' | 'sit_chair' | 'sit_ground' | 'step_up' | 'sit_desk' | 'sit_lean_back' | 'sit_side';
+  | 'dig' | 'run' | 'kneel' | 'crouch' | 'carry' | 'lean' | 'sit_chair' | 'sit_ground' | 'step_up' | 'sit_desk' | 'sit_lean_back' | 'sit_side';
 /** the acts that sit on a seat (PersonP.sit): the legs and hips come from applySit, the act shapes the upper body */
 export const SIT_ACTS: ActName[] = ['sit_chair', 'sit_desk', 'sit_lean_back', 'sit_side'];
 export type PersonP = {
@@ -133,9 +135,29 @@ function walk(c: Ctx, amp = 1, pace = c.pace): Pose {
   p.tsy = 1 + 0.018 * Math.cos(2 * ph + 0.4);
   return p;
 }
+/** DIG: one shovel stroke = DIG_T seconds, a closed loop through six keys (ready, plant, push, lever, lift, toss) as a periodic Catmull-Rom spline, so the blade and both hands
+ *  move continuously (no rest between strokes). Coordinates: card plane, x forward, y up, relative to the hips; `hip` = hip height above the floor (the blade tip is planted ON
+ *  the floor). The pose (arms) and the shovel drawn in the hands both read this, so the hands stay on the shaft. */
+export const DIG_T = 1.2, DIG_L = 0.9;
+const DK: [number, number, number][] = [[0.5, 0.22, 0.55], [0.4, 0, 0.22], [0.38, 0, 0.18], [0.55, 0.15, 0.6], [0.66, 0.3, 0.85], [0.74, 0.4, 1.1]];   // blade tip x, tip height above the floor, shaft angle from vertical (blade forward)
+export function digKin(t: number, hip: number) {
+  const u = ((t / DIG_T) % 1 + 1) % 1, n = DK.length, i = Math.floor(u * n), f = u * n - i, g = (k: number) => DK[(k + n) % n];
+  const q = [0, 1, 2].map((d) => { const p0 = g(i - 1)[d], p1 = g(i)[d], p2 = g(i + 1)[d], p3 = g(i + 2)[d]; return 0.5 * (2 * p1 + (-p0 + p2) * f + (2 * p0 - 5 * p1 + 4 * p2 - p3) * f * f + (-p0 + 3 * p1 - 3 * p2 + p3) * f * f * f); });
+  const th = q[2], dir: [number, number] = [Math.sin(th), -Math.cos(th)], tip: [number, number] = [q[0], -hip + Math.max(0, q[1])], T: [number, number] = [tip[0] - dir[0] * DIG_L, tip[1] - dir[1] * DIG_L];
+  return {u, th, dir, tip, T, R: [T[0] + dir[0] * 0.08, T[1] + dir[1] * 0.08] as [number, number], Lh: [T[0] + dir[0] * 0.3, T[1] + dir[1] * 0.3] as [number, number]};
+}
 const ACTS: Record<ActName, (c: Ctx) => Pose> = {
   idle,
   walk: (c) => walk(c),
+  dig: (c) => {   // side view: knees bent, torso leaning into the stroke, both hands on the shovel shaft (digKin)
+    const p = idle(c), side: View = 'side', t = c.lf / 30, hip = 0.335;
+    lowerTo(p, side, hip, 1);
+    const hipNow = Math.max(drop(p.lL), drop(p.lR)) + p.y, d = digKin(t, hipNow);
+    p.lean = 0.1 + 0.13 * Math.max(0, Math.cos(TAU * (d.u - 0.25)));
+    p.aR = armW(d.R[0] - p.x, d.R[1], -1, p.lean, side); p.aL = armW(d.Lh[0] - p.x, d.Lh[1], -1, p.lean, side); p.hR = p.hL = 'fist';
+    p.hd = -0.05 + 0.03 * Math.sin(TAU * d.u); p.look = 0; p.lookY = -0.01; p.tsy = 1 - 0.015 * Math.cos(TAU * d.u);
+    return p;
+  },
   pull: (c) => { const p = walk(c); if (c.view !== 'side') { p.aR = [0.42, -0.08, 0]; p.hR = 'fist'; } else p.aL = [-0.7, 0.1, 0]; return p; },
   talk: (c) => {
     const p = idle(c), B = 16, q = c.f + c.s * 7, bi = Math.floor(q / B), bt = (q % B) / B;
@@ -545,20 +567,24 @@ const SEAT_HIP = 0.5;   // chair seat (street.tsx: top at 0.47) + cushion of the
 // ---------- rendering ----------
 const NOINK = 3;
 const unit = new THREE.PlaneGeometry(1, 1);
-const blobGeo = new THREE.CircleGeometry(1, 28);
-const blobMat = new THREE.MeshBasicMaterial({color: '#000', transparent: true, opacity: 0.26, depthWrite: false});
-const mats = new Map<string, THREE.MeshBasicMaterial>();
+const blobGeo = new THREE.PlaneGeometry(1, 1);
+/** CONTACT SHADOW: a soft radial falloff (no hard circle edge), tinted dark toward the ground colour */
+let _blobMat: THREE.MeshBasicMaterial | null = null;
+const blobMat = () => _blobMat ?? (_blobMat = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d')!, r = g.createRadialGradient(64, 64, 4, 64, 64, 62);
+  r.addColorStop(0, 'rgba(0,0,0,0.85)'); r.addColorStop(0.35, 'rgba(0,0,0,0.5)'); r.addColorStop(0.7, 'rgba(0,0,0,0.14)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return new THREE.MeshBasicMaterial({color: '#1a1410', map: t, transparent: true, opacity: 0.62, depthWrite: false}); })());
+const mats = new Map<string, THREE.MeshLambertMaterial>();
 const TINT = new THREE.Color('#ffffff');
 const FAR = 0.74;
 /** FACES: heads + face layers take only FACE_LIT of the scene tint (RC faces stay white in every light) */
 const FACE_LIT = 0.2, WHITE = new THREE.Color('#ffffff');
 const isFace = (k: string) => /^(head|eyes|brows|mouth|acc)/.test(k);
-const tintOf = (m: THREE.MeshBasicMaterial, k: string) => { const far = k.endsWith('#far'); if (isFace(k)) m.color.copy(WHITE).lerp(TINT, FACE_LIT).multiplyScalar(far ? 0.93 : 1); else m.color.copy(TINT).multiplyScalar(far ? FAR : 1); };
+const tintOf = (m: THREE.MeshLambertMaterial, k: string) => { const far = k.endsWith('#far'); if (isFace(k)) m.color.copy(WHITE).lerp(TINT, FACE_LIT).multiplyScalar(far ? 0.93 : 1); else m.color.copy(TINT).multiplyScalar(far ? FAR : 1); };
 /** global light tint of all characters (mood: warm store -> blue night) */
 export function setCharTint(c: THREE.Color) { TINT.copy(c); mats.forEach((m, k) => tintOf(m, k)); }
 function mat(p: PartTex, far = false, add?: string) {
   const k = p.key + (far ? '#far' : '') + (add ? '+' + add : ''); let m = mats.get(k);
-  if (!m) { m = new THREE.MeshBasicMaterial({map: p.tex, alphaTest: 0.5, alphaToCoverage: true, side: THREE.DoubleSide, toneMapped: !isFace(k)}); tintOf(m, k); if (add) m.color.add(new THREE.Color(add).multiplyScalar(isFace(k) ? FACE_LIT * 2 : 1)); mats.set(k, m); }   // FACES: toneMapped off -> no tone-map grey on white faces
+  if (!m) { m = cardMaterial(p.tex, !isFace(k), /^head:/.test(p.key) && !far ? {w: p.w, h: p.h, ax: p.ax, ay: p.ay, rx: p.w / 2.8, ry: p.h / 3.0} : undefined); tintOf(m, k); if (add) m.color.add(new THREE.Color(add).multiplyScalar(isFace(k) ? FACE_LIT * 2 : 1)); mats.set(k, m); }   // FACES: toneMapped off -> no tone-map grey on white faces
   return m;
 }
 /** BLEND - LOCAL LIGHT: practical lights (a lantern, a lamp, a fire) add their colour to cards near them, so a character lit by a lamp
@@ -567,6 +593,9 @@ function mat(p: PartTex, far = false, add?: string) {
 export type LocalLight = {p: [number, number, number]; c: string; i: number; r: number};
 let LOCAL: LocalLight[] = [];
 export const setLocalLights = (l: LocalLight[]) => { LOCAL = l; };
+/** a fire / lamp registers itself for this frame (Fire in set/effects.tsx): the list restarts on the first call of each frame */
+let LOCAL_F = -1;
+export const addLocalLight = (f: number, l: LocalLight) => { if (f !== LOCAL_F) { LOCAL = []; LOCAL_F = f; } LOCAL.push(l); };
 export function localLightAt(q: [number, number, number]): string | undefined {
   const acc = new THREE.Color(0, 0, 0); let any = false;
   for (const L of LOCAL) { const d = Math.hypot(L.p[0] - q[0], L.p[1] - q[1], L.p[2] - q[2]), w = L.i * Math.pow(cl(1 - d / L.r), 2); if (w > 0.01) { acc.add(new THREE.Color(L.c).multiplyScalar(w)); any = true; } }
@@ -583,11 +612,13 @@ const Part: React.FC<{p: PartTex; x?: number; y?: number; z?: number; sx?: numbe
  *  shadow onto grass, stumps and props, like the hidden shadow casters of HD-2D games. The blob stays as the contact shadow. */
 const proxyMat = new THREE.MeshBasicMaterial({colorWrite: false, depthWrite: false});
 const capGeo = new THREE.CapsuleGeometry(1, 1, 4, 10), ballGeo = new THREE.SphereGeometry(1, 12, 8);
-const ShadowProxy: React.FC<{p: V3; hip: number; S: number; head: number; seated: boolean}> = ({p, hip, S, head, seated}) => (
+const discGeo = new THREE.CylinderGeometry(1, 1, 1, 18);
+const ShadowProxy: React.FC<{p: V3; hip: number; S: number; head: number; seated: boolean; hat?: boolean}> = ({p, hip, S, head, seated, hat}) => (
   <group position={p}>
-    <mesh geometry={capGeo} material={proxyMat} castShadow position={[0, hip / 2, seated ? 0.12 * S : 0]} scale={[0.07 * S, Math.max(0.01, hip / 2 - 0.07 * S), 0.07 * S]} />
-    <mesh geometry={capGeo} material={proxyMat} castShadow position={[0, hip + 0.24 * S, 0]} scale={[0.13 * S, 0.14 * S, 0.1 * S]} />
+    {[-1, 1].map((sx) => <mesh key={sx} geometry={capGeo} material={proxyMat} castShadow position={[sx * 0.05 * S, hip / 2, seated ? 0.12 * S : 0]} scale={[0.038 * S, Math.max(0.01, hip / 2 - 0.038 * S), 0.038 * S]} />)}
+    <mesh geometry={capGeo} material={proxyMat} castShadow position={[0, hip + 0.24 * S, 0]} scale={[0.16 * S, 0.14 * S, 0.1 * S]} />
     <mesh geometry={ballGeo} material={proxyMat} castShadow position={[0, head, 0]} scale={[0.24 * S, 0.24 * S, 0.2 * S]} />
+    {hat && <mesh geometry={discGeo} material={proxyMat} castShadow position={[0, head + 0.1 * S, 0]} scale={[0.34 * S, 0.02 * S, 0.34 * S]} />}
   </group>);
 const IF: React.FC<{t: InkFill; sy?: number; far?: boolean; z?: number}> = ({t, sy = 1, far, z = 0}) => <><Part p={t.ink} sy={sy} far={far} z={z} /><Part p={t.fill} sy={sy} far={far} z={z + 0.0015} /></>;
 
@@ -606,6 +637,11 @@ export function cardScreenSlide(c: PersonP, cam: THREE.Vector3): number {
   const d = Math.hypot(c.p[0] - cam.x, c.p[1] - cam.y, c.p[2] - cam.z); return Math.max(0.5, 1 - (SEAT_FRONT * k) / Math.max(0.5, d));
 }
 export const slidePoint = (q: THREE.Vector3, cam: THREE.Vector3, s: number) => cam.clone().add(q.clone().sub(cam).multiplyScalar(s));
+/** the shovel in the hands of a digging character: tip on the floor, shaft through both hands (same digKin as the pose). The world's own `shovel` object is hidden (vis) while it is in the hands. */
+const DigTool: React.FC<{f: number; hip: number}> = ({f, hip}) => {
+  const d = digKin(f / 30, hip);
+  return <group position={[d.tip[0], d.tip[1], 0]} rotation={[0, 0, d.th]}><group scale={[1.8, 1, 1.8]}><Mdl src="shovel" p={[0, 0, 0]} h={DIG_L} ry={0} /></group></group>;
+};
 export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel?: THREE.Vector3 | null}> = ({c, f, cam, vel}) => {
   const L = LOOKS[c.who], S = L.scale ?? 1, hk = L.headK ?? 1, big = !!L.bigArms;
   const yaw = Math.atan2(cam.x - c.p[0], cam.z - c.p[2]);
@@ -660,13 +696,14 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
   const sy0 = S * p.sq, hipW = hipY * sy0, headW = (hipY + SK.NECK * p.tsy + SK.HC * hk) * sy0;
   const add = localLightAt([c.p[0], c.p[1] + headW * 0.6, c.p[2]]);
   return (<AddCtx.Provider value={add}>
-    {!c.bg && <ShadowProxy p={c.p} hip={hipW} S={S} head={headW} seated={!!c.sit} />}
+    {!c.bg && <ShadowProxy p={c.p} hip={hipW} S={S} head={headW} seated={!!c.sit} hat={!!hat} />}
     <group position={gp} rotation={[0, yaw, 0]} scale={sl}>
-      <mesh geometry={blobGeo} material={blobMat} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.006, 0]} scale={[0.27 * S, 0.15 * S, 1]} />
+      <mesh geometry={blobGeo} material={blobMat()} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.006, 0]} scale={[0.62 * S, 0.34 * S, 1]} renderOrder={1} />
       <group scale={[dir * S / Math.sqrt(p.sq), S * p.sq, S]}>
         <group position={[0, hipY, 0]}>
           {leg(p.lL, sg, hipx[0], Z.lL, side)}
           {leg(p.lR, 1, hipx[1], Z.lR, false)}
+          {c.act === 'dig' && <group position={[0, 0, 0.015]}><DigTool f={c.lf ?? f} hip={hipY} /></group>}
           <group position={[p.x, 0, 0]} rotation={[0, 0, torsoRot]}>
             {sec && hasTails(c.who) && (view === 'side' ? [-0.6] : [-1, 1]).map((k) => { const [tx, ty] = tailPos(c.who, view); return <group key={k} position={[tx * k, -ty * p.tsy, Z.body - 0.002]} rotation={[0, 0, sec.tail]}><Part p={tailTex(c.who)} /></group>; })}
             <Part p={bodyTex(c.who, view)} z={Z.body} sy={p.tsy} />

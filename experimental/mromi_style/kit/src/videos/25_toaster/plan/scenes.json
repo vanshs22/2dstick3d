@@ -4,11 +4,11 @@
   "place": "garden",
   "time": "day",
   "weather": "clear",
-  "why": "the home foundry in his mother's garden: the fire, the table with two toasters, the ore and the dump",
+  "why": "the home foundry in his mother's garden: the furnace, the pit where he dug the ore, the dump, the table with two toasters",
   "layers": {
-   "fg": "trash_pile",
-   "action": "fire_pit",
-   "landmark": "fire_pit"
+   "fg": "dump_pile",
+   "action": "furnace",
+   "landmark": "furnace"
   },
   "key_dir": [
    -1.5,
@@ -23,16 +23,16 @@
   "obstacle": "every part has to be dug, melted or scavenged",
   "change": "his neighbour says to just buy one",
   "setPieces": [
-   "fire_pit",
+   "furnace",
    "work_table",
-   "iron_ore"
+   "ore_pit"
   ],
   "sign": "project_sign"
  },
  {
   "id": "kitchen_morning",
   "place": "kitchen",
-  "time": "indoor",
+  "time": "morning",
   "weather": "clear morning",
   "why": "the kitchen where his toaster dies and the shop one makes breakfast",
   "layers": {

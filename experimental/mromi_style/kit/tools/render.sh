@@ -50,6 +50,6 @@ ffmpeg -y -loglevel error -f concat -safe 0 -i $B.parts/list.txt -c copy $OUT.si
 printf "import * as T from '@story/takes';\nconsole.log(((T as any).DISSOLVES ?? []).join(' '));\n" > src/_dissolves.ts
 DS=$(npx tsx --tsconfig src/videos/$V/tsconfig.json src/_dissolves.ts) || { rm -f src/_dissolves.ts; echo "could not read DISSOLVES"; exit 1; }; rm -f src/_dissolves.ts
 if [ -n "$DS" ]; then python3 tools/dissolve.py $OUT.silent.mp4 $OUT.dis.mp4 $DS && mv $OUT.dis.mp4 $OUT.silent.mp4 || exit 1; fi
-A=src/videos/$V/audio/voice.wav
+A=src/videos/$V/audio/voice.wav; [ -f src/videos/$V/audio/mix.wav ] && A=src/videos/$V/audio/mix.wav   # mix.wav = the untouched voice + a quiet music bed + action sounds (skill tools/kit_sound.py)
 if [ -f $A ]; then ffmpeg -y -loglevel error -i $OUT.silent.mp4 -i $A -map 0:v -map 1:a -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=3 -ac 2 -ar 48000 -c:a aac -b:a 192k -shortest $OUT && rm $OUT.silent.mp4; else mv $OUT.silent.mp4 $OUT; fi
 echo "Saved $OUT"

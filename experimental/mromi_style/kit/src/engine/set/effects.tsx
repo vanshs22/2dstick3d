@@ -8,6 +8,7 @@ import React, {useMemo} from 'react';
 import * as THREE from 'three';
 import {useCurrentFrame} from 'remotion';
 import {RS, type V3} from './kit';
+import {addLocalLight} from '../chars/rig';
 
 const hs = (n: number) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };   // deterministic hash 0..1
 const fract = (x: number) => x - Math.floor(x);
@@ -37,11 +38,13 @@ const KINDS = {
   spark: {v: [1.4, 3.6], g: -3.2, life: [0.5, 1.0], c: '#ffb04a', gain: 6, size: 0.075, add: true, cone: 1.0},
   puff:  {v: [0.25, 0.7], g: 0.05, life: [1.0, 1.7], c: '#d9cdb4', gain: 0.6, size: 0.42, add: true, cone: 1.4},
   drop:  {v: [0.6, 1.5], g: -3.6, life: [0.5, 0.9], c: '#d6ecff', gain: 2.2, size: 0.06, add: true, cone: 0.8},
+  dirt:  {v: [0.9, 2.3], g: -4.4, life: [0.45, 0.9], c: '#6b4a2e', gain: 1, size: 0.1, add: false, cone: 0.9},   // clods of soil thrown off a shovel: normal blending, they fall back
+  ember: {v: [0.2, 0.7], g: 0.9, life: [0.8, 1.6], c: '#ff8a2a', gain: 4, size: 0.05, add: true, cone: 0.7},   // slow rising embers over a furnace
 } as const;
 /** a burst of particles from p: spark (hot, bloomy, falls), puff (soft dust that rises and fades), drop (sweat / water, falls).
  *  at = seconds it fires; every = repeat period (omit = once); n = particle count (default 40); up = bias direction y (default 0.6 sparks/drops, 1 puff); spread = cone half-width 0..2.
  *  Nothing is drawn before `at` or after the longest life. */
-export const Burst: React.FC<{p: V3; kind?: 'spark' | 'puff' | 'drop'; at?: number; every?: number; n?: number; up?: number; spread?: number; scale?: number; c?: string}> = ({p, kind = 'spark', at = 0, every, n = 40, up, spread, scale = 1, c}) => {
+export const Burst: React.FC<{p: V3; kind?: 'spark' | 'puff' | 'drop' | 'dirt' | 'ember'; at?: number; every?: number; n?: number; up?: number; spread?: number; scale?: number; c?: string}> = ({p, kind = 'spark', at = 0, every, n = 40, up, spread, scale = 1, c}) => {
   const f = useCurrentFrame(), t = f / 30, K = KINDS[kind], tex = useMemo(dot, []);
   let age = t - at; if (every && age >= 0) age = age % every;
   const maxLife = K.life[1];
@@ -54,11 +57,30 @@ export const Burst: React.FC<{p: V3; kind?: 'spark' | 'puff' | 'drop'; at?: numb
     const a = hs(i * 3.1 + seed) * 6.2832, e = (hs(i * 5.7 + seed) - 0.3) * cone, sp = (K.v[0] + (K.v[1] - K.v[0]) * hs(i * 7.9 + seed)) * RS * scale, life = K.life[0] + (K.life[1] - K.life[0]) * hs(i * 9.3 + seed);
     const vx = Math.cos(a) * Math.cos(e) * sp, vz = Math.sin(a) * Math.cos(e) * sp, vy = (Math.sin(e) * 0.5 + ub) * sp, g = K.g * RS * scale;
     pos[i * 3] = vx * age; pos[i * 3 + 1] = vy * age + 0.5 * g * age * age; pos[i * 3 + 2] = vz * age;
-    const fade = age > life ? 0 : Math.pow(1 - age / life, 1.3), v = fade * K.gain * (K.add ? 1 : 0.5 + 0.5 * fade);
+    const fade = age > life ? 0 : Math.pow(1 - age / life, 1.3), v = fade * K.gain * (K.add ? 1 : 1);
+    if (!K.add && age > life) pos[i * 3 + 1] = -100;   // normal blending cannot fade to clear: a dead clod leaves the scene
     col[i * 3] = base.r * v; col[i * 3 + 1] = base.g * v; col[i * 3 + 2] = base.b * v;
   }
   geo.setAttribute('position', new THREE.BufferAttribute(pos.slice(), 3)); geo.setAttribute('color', new THREE.BufferAttribute(col.slice(), 3));
   return (<points position={p} geometry={geo} frustumCulled={false}>
     <pointsMaterial map={tex} vertexColors size={K.size * scale} sizeAttenuation transparent depthWrite={false} blending={K.add ? THREE.AdditiveBlending : THREE.NormalBlending} toneMapped={!K.add} opacity={K.add ? 1 : 0.85} alphaTest={0.01} />
   </points>);
+};
+
+const glow = () => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d')!, r = g.createRadialGradient(64, 64, 0, 64, 64, 62);
+  r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.25, 'rgba(255,255,255,0.55)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
+/** a fire / furnace mouth: a flickering point light that lights the set AND the cards near it (rig.tsx addLocalLight), plus a soft HDR glow sprite for the bloom pass.
+ *  p = the flame; c = colour; i = light strength (candela, default 60); r = reach in kit units (default 4); on = [t0, t1] seconds it burns (default always); size = glow sprite width.
+ *  A pure function of the frame (a sum of sines, no random). Draws no solid. */
+export const Fire: React.FC<{p: V3; c?: string; i?: number; r?: number; on?: [number, number]; size?: number; gain?: number}> = ({p, c = '#ff9a3c', i = 60, r = 4, on, size = 0.5, gain = 2.4}) => {
+  const f = useCurrentFrame(), t = f / 30, tex = useMemo(glow, []), col = useMemo(() => new THREE.Color(c), [c]);
+  const win = !on || (t >= on[0] && t < on[1]);
+  if (!win) return null;
+  const k = 0.82 + 0.1 * Math.sin(t * 19.3) + 0.06 * Math.sin(t * 31.7 + 1.3) + 0.05 * Math.sin(t * 7.1);
+  addLocalLight(f, {p: [p[0], p[1], p[2]], c, i: Math.min(1, 0.9 * k), r});
+  return (<group position={p}>
+    <pointLight color={c} intensity={i * k} distance={r * 2.2} decay={1.6} />
+    <sprite scale={[size * (0.8 + 0.4 * k), size * (0.8 + 0.4 * k), 1]}><spriteMaterial map={tex} color={col.clone().multiplyScalar(gain * k)} transparent depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} /></sprite>
+  </group>);
 };

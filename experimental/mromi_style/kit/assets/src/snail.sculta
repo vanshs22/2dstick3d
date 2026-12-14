@@ -1,0 +1,18 @@
+# A garden snail, 50 mm long, ~42 mm tall: orange-brown spiral shell (35 mm across: a chain of ever smaller spheres wound 2.4 turns, with a dark band following the spiral on each side), soft grey-beige body with a raised head and two eye stalks.
+# Author: this repo (CC0). Built with Sculta (GPL-3.0, external tool): only this script and the exported GLB are committed. Z-up, metres, real size; the engine scales it (hero scale). The snail looks toward +X.
+_shell = [sphere(0.0052*pow(0.933,k), segs=20, rings=14) | scale(1, 1.5, 1) | move(-0.004+0.0123*pow(0.933,k)*cos((-40+20*k)*pi/180), 0, 0.0230+0.0123*pow(0.933,k)*sin((-40+20*k)*pi/180)) | mat("shell", color=(0.80, 0.42, 0.13), metallic=0.0, roughness=0.35) for k in range(0, 42)]
+_apert = sphere(0.0060, segs=20, rings=14) | scale(1, 1.5, 1) | move(-0.004+0.0123*cos(-40*pi/180), 0, 0.0230+0.0123*sin(-40*pi/180)) | mat("shell", color=(0.80, 0.42, 0.13), metallic=0.0, roughness=0.35)
+_bandL = [sphere(0.0052*pow(0.933,0.4*k)*0.50, segs=12, rings=8) | move(-0.004+0.0123*pow(0.933,0.4*k)*cos((-40+8*k)*pi/180), 0.0052*pow(0.933,0.4*k)*1.22, 0.0230+0.0123*pow(0.933,0.4*k)*sin((-40+8*k)*pi/180)) | mat("band", color=(0.36, 0.16, 0.06), metallic=0.0, roughness=0.4) for k in range(6, 100)]
+_bandR = [sphere(0.0052*pow(0.933,0.4*k)*0.50, segs=12, rings=8) | move(-0.004+0.0123*pow(0.933,0.4*k)*cos((-40+8*k)*pi/180), -0.0052*pow(0.933,0.4*k)*1.22, 0.0230+0.0123*pow(0.933,0.4*k)*sin((-40+8*k)*pi/180)) | mat("band", color=(0.36, 0.16, 0.06), metallic=0.0, roughness=0.4) for k in range(6, 100)]
+_foot = sphere(0.010, segs=32, rings=16) | scale(2.4, 0.95, 0.75) | move(0.0, 0, 0.0075) | mat("body", color=(0.64, 0.58, 0.48), metallic=0.0, roughness=0.3) | smooth(60)
+_tail = sphere(0.007, segs=24, rings=12) | scale(2.1, 0.7, 0.6) | move(-0.019, 0, 0.0055) | mat("body", color=(0.64, 0.58, 0.48), metallic=0.0, roughness=0.3) | smooth(60)
+_neck = sphere(0.0072, segs=24, rings=14) | scale(1.5, 0.95, 1.5) | move(0.0165, 0, 0.0105) | mat("body", color=(0.60, 0.54, 0.45), metallic=0.0, roughness=0.3) | smooth(60)
+_head = sphere(0.0066, segs=24, rings=14) | scale(1.15, 1.0, 1.0) | move(0.0200, 0, 0.0158) | mat("body", color=(0.60, 0.54, 0.45), metallic=0.0, roughness=0.3) | smooth(60)
+_front = sphere(0.0050, segs=24, rings=12) | scale(1.2, 1.0, 0.85) | move(0.0215, 0, 0.0060) | mat("body", color=(0.64, 0.58, 0.48), metallic=0.0, roughness=0.3) | smooth(60)
+_stL = tube([(0.0195, 0.0030, 0.0190), (0.0215, 0.0048, 0.0250), (0.0232, 0.0058, 0.0305)], r=0.0011) | mat("stalk", color=(0.54, 0.49, 0.41), metallic=0.0, roughness=0.35) | smooth(60)
+_stR = tube([(0.0195, -0.0030, 0.0190), (0.0215, -0.0048, 0.0250), (0.0232, -0.0058, 0.0305)], r=0.0011) | mat("stalk", color=(0.54, 0.49, 0.41), metallic=0.0, roughness=0.35) | smooth(60)
+_eyeL = sphere(0.0016, segs=16, rings=10) | move(0.0236, 0.0060, 0.0314) | mat("eye", color=(0.07, 0.06, 0.05), metallic=0.0, roughness=0.2)
+_eyeR = sphere(0.0016, segs=16, rings=10) | move(0.0236, -0.0060, 0.0314) | mat("eye", color=(0.07, 0.06, 0.05), metallic=0.0, roughness=0.2)
+_tentL = tube([(0.0255, 0.0022, 0.0112), (0.0285, 0.0034, 0.0072)], r=0.0010) | mat("stalk", color=(0.54, 0.49, 0.41), metallic=0.0, roughness=0.35)
+_tentR = tube([(0.0255, -0.0022, 0.0112), (0.0285, -0.0034, 0.0072)], r=0.0010) | mat("stalk", color=(0.54, 0.49, 0.41), metallic=0.0, roughness=0.35)
+snail = _foot | add(_tail) | add(_neck) | add(_head) | add(_front) | add(_shell) | add(_apert) | add(_bandL) | add(_bandR) | add(_stL) | add(_stR) | add(_eyeL) | add(_eyeR) | add(_tentL) | add(_tentR) | align_z0(0.0)

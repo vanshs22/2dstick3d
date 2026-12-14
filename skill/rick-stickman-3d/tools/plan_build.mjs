@@ -97,7 +97,7 @@ export const CONTACTS: {f: number; who: string; hand: 'L' | 'R'; p: [number, num
 import type {Shot} from '../../engine/camera/direct';
 import {SHOT_REAL} from './timeline';
 ${J('shots')}${J('scenes')}/** plan scene time -> [time of day, scene light kind] */
-const LIGHT: Record<string, [Tod, string]> = {day: ['day', 'sunny_day'], golden: ['golden', 'golden_hour'], indoor: ['indoor', 'warm_interior'], workshop: ['workshop', 'office_day'], night: ['day', 'night_city']};
+const LIGHT: Record<string, [Tod, string]> = {day: ['day', 'sunny_day'], golden: ['golden', 'golden_hour'], indoor: ['indoor', 'warm_interior'], morning: ['indoor', 'kitchen_morning'], workshop: ['workshop', 'office_day'], night: ['day', 'night_city']};
 const timeOfScene = (id: string) => { const sc = (SCENES_J as any[]).find((q) => q.id === id); const t = Array.isArray(sc.time) ? sc.time[0] : sc.time; if (!LIGHT[t]) throw new Error('look: scene time ' + t); return LIGHT[t]; };
 const CUES = (SHOTS_J as unknown as Shot[]).map((s: any) => [SHOT_REAL[s.name], timeOfScene(s.scene)] as [number, [Tod, string]]).filter((c, i, A) => i === 0 || c[1][1] !== A[i - 1][1][1]);
 export const TOD: [number, Tod][] = CUES.map(([t, l]) => [t, l[0]]);

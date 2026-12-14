@@ -1,0 +1,16 @@
+# A garden shovel (spade), 1.1 m long, standing blade-down: wooden shaft with a D-grip, steel blade with a turned top edge, worn, with brown soil caked on the lower blade.
+# Author: this repo (CC0). Built with Sculta (GPL-3.0, external tool): only this script and the exported GLB are committed. Z-up, metres, real size; the engine scales it (hero scale).
+_bp = [(0.0,0.0),(0.055,0.045),(0.095,0.130),(0.105,0.220),(0.100,0.290),(-0.100,0.290),(-0.105,0.220),(-0.095,0.130),(-0.055,0.045)]
+_blade = extrude2d(_bp, -0.004, 0.004) | rot(90, 0, 0) | mat("steel", color=(0.60, 0.63, 0.66), metallic=0.85, roughness=0.42) | smooth(30)
+_rib = box(0.050, 0.014, 0.17) | move(0, 0, 0.215) | mat("steel", color=(0.60, 0.63, 0.66), metallic=0.85, roughness=0.42)
+_rim = box(0.212, 0.016, 0.022) | move(0, 0.004, 0.282) | mat("steel", color=(0.56, 0.59, 0.62), metallic=0.85, roughness=0.42) | bevel(all, 0.004, 2)
+_socket = cone(0.030, 0.021, 0.13, segs=24) | move(0, 0, 0.335) | mat("steel", color=(0.56, 0.59, 0.62), metallic=0.85, roughness=0.42) | smooth(40)
+_shaft = cyl(0.0185, 0.60, segs=24) | move(0, 0, 0.67) | mat("wood", color=(0.66, 0.42, 0.18), metallic=0.0, roughness=0.65) | smooth(40)
+_dgrip = tube(nurbs([(0,0,0.94),(-0.09,0,0.945),(-0.115,0,1.00),(-0.085,0,1.07),(0,0,1.078),(0.085,0,1.07),(0.115,0,1.00),(0.09,0,0.945),(0,0,0.94)], degree=3, segs=48), r=0.019) | mat("wood", color=(0.66, 0.42, 0.18), metallic=0.0, roughness=0.65) | smooth(40)
+_bar = cyl(0.023, 0.17, segs=24, axis=x) | move(0, 0, 1.074) | mat("wood", color=(0.58, 0.36, 0.15), metallic=0.0, roughness=0.65) | smooth(40)
+_soil1 = sphere(0.05, segs=16, rings=12) | scale(1.5, 0.20, 1.2) | move(-0.01, 0.007, 0.075) | mat("soil", color=(0.33, 0.20, 0.10), metallic=0.0, roughness=0.95)
+_soil2 = sphere(0.035, segs=16, rings=12) | scale(1.3, 0.22, 1.0) | move(0.055, -0.007, 0.14) | mat("soil", color=(0.40, 0.25, 0.12), metallic=0.0, roughness=0.95)
+_soil3 = sphere(0.03, segs=16, rings=12) | scale(1.4, 0.22, 0.9) | move(-0.06, -0.007, 0.185) | mat("soil", color=(0.30, 0.18, 0.09), metallic=0.0, roughness=0.95)
+_soil4 = sphere(0.022, segs=12, rings=8) | scale(1.2, 0.3, 1.0) | move(0.02, 0.008, 0.20) | mat("soil", color=(0.42, 0.27, 0.13), metallic=0.0, roughness=0.95)
+_soil5 = sphere(0.03, segs=16, rings=12) | scale(1.6, 0.25, 0.8) | move(0.0, -0.007, 0.035) | mat("soil", color=(0.36, 0.22, 0.11), metallic=0.0, roughness=0.95)
+shovel = _blade | add(_rib) | add(_rim) | add(_socket) | add(_shaft) | add(_dgrip) | add(_bar) | add(_soil1) | add(_soil2) | add(_soil3) | add(_soil4) | add(_soil5) | align_z0(0.0)

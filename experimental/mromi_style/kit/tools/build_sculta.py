@@ -6,7 +6,11 @@
 import hashlib, json, os, re, shutil, subprocess, sys
 K = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(K)
 NOUNS = {'coin': ['coin'], 'egg': ['egg'], 'glass': ['glass', 'tumbler'], 'jar': ['jar'], 'frisbee': ['frisbee', 'disc'], 'chip': ['chip', 'crisp'], 'toaster': ['toaster'], 'fridge': ['fridge', 'refrigerator'],
-         'sink': ['sink'], 'keyboard': ['keyboard'], 'door': ['door'], 'window': ['window'], 'plate': ['plate'], 'tin': ['tin'], 'ticket': ['ticket'], 'pocket_watch': ['watch', 'watches', 'pocket watch'], 'toast': ['toast', 'bread']}
+         'sink': ['sink'], 'keyboard': ['keyboard'], 'door': ['door'], 'window': ['window'], 'plate': ['plate'], 'tin': ['tin'], 'ticket': ['ticket'], 'pocket_watch': ['watch', 'watches', 'pocket watch'], 'toast': ['toast', 'bread'],
+         'shovel': ['shovel', 'spade', 'dig'], 'snail': ['snail', 'snails'], 'crucible_furnace': ['furnace', 'crucible', 'melt', 'molten', 'forge', 'smelt'],
+         'potato': ['potato', 'potatoes', 'starch'], 'dirt_pit': ['pit', 'hole', 'mine', 'dig', 'ore', 'ground'], 'plastic_pile': ['dump', 'plastic', 'rubbish', 'junk', 'litter'],
+         'wall_socket': ['socket', 'outlet', 'wall', 'mains', 'power'], 'plug': ['plug', 'cable', 'cord', 'plugged'],
+         'five_materials': ['materials', 'steel', 'copper', 'nickel', 'mica', 'plastic', 'five', 'samples'], 'toaster_parts': ['parts', 'screws', 'springs', 'components', 'pieces', 'bits']}
 cat = json.load(open('assets/catalog.json')); by = {e['id']: e for e in cat}
 ids = sys.argv[1:] or sorted(f[:-7] for f in os.listdir('assets/src') if f.endswith('.sculta'))
 os.makedirs('assets/models', exist_ok=True)

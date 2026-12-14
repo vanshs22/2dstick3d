@@ -1,0 +1,8 @@
+[
+  {"words": ["dig", "digs", "dug", "digging"], "show": "a person digging (pose dig, shovel in the hands) next to a pit", "needs": [{"pose": "dig"}, {"model": "dirt_pit"}]},
+  {"words": ["melt", "melted", "melts", "smelt", "smelted", "forge", "forged"], "show": "a furnace with a burning fire (kit Fire) in the picture", "needs": [{"model": "crucible_furnace"}, {"kit": "Fire"}]},
+  {"words": ["plug", "plugged", "plugs"], "show": "a plug and a wall socket", "needs": [{"model": "plug"}, {"model": "wall_socket"}]},
+  {"words": ["toast", "toasted", "toasting", "toasts"], "show": "bread or toast in a toaster", "needs": [{"model": "toast"}]},
+  {"words": ["died", "dies", "exploded", "exploding", "broke", "broken", "sparks", "sparked", "burned", "burnt"], "show": "sparks (kit Burst kind spark) at the moment it is said", "needs": [{"kit": "Burst", "kind": "spark"}]},
+  {"words": ["ate", "eat", "eating", "eaten", "bite", "bitten", "nibbled"], "show": "the creature that eats and the food", "needs": [{"model": "snail"}, {"model": "potato"}]}
+]

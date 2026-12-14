@@ -1,0 +1,13 @@
+# A UK-style white square wall socket (switched, single gang), 86 x 86 mm plate: thin raised frame, three dark recessed holes in a T layout (earth on top, live and neutral below), a rocker switch top-right, two slotted screws.
+# Author: this repo (CC0). Built with Sculta (GPL-3.0, external tool): only this script and the exported GLB are committed. Z-up, metres, real size; the engine scales it (hero scale).
+# Orientation: the plate stands in the XZ plane, its FRONT faces script -Y, which the tool exports as +Z in the final glTF (like toaster/window). Mount: back of the plate at script y=+0.007, front face at y=-0.007.
+_plate = box(0.086, 0.010, 0.086) | bevel(vertical, 0.0049, 3) | mat("plate", color=(0.94, 0.94, 0.91), metallic=0.0, roughness=0.35)
+_frame = box(0.086, 0.014, 0.086) | bevel(vertical, 0.006, 3) | cut(box(0.074, 0.2, 0.074)) | mat("plate", color=(0.94, 0.94, 0.91), metallic=0.0, roughness=0.35)
+_holes = box(0.008, 0.03, 0.012) | move(0, -0.0135, 0.0145) | add(box(0.008, 0.03, 0.012) | move(-0.0145, -0.0135, -0.0105)) | add(box(0.008, 0.03, 0.012) | move(0.0145, -0.0135, -0.0105))
+_dk = box(0.008, 0.004, 0.012) | move(0, -0.0005, 0.0145) | mat("hole", color=(0.03, 0.03, 0.035), metallic=0.0, roughness=0.8) | add(box(0.008, 0.004, 0.012) | move(-0.0145, -0.0005, -0.0105) | mat("hole", color=(0.03, 0.03, 0.035), metallic=0.0, roughness=0.8)) | add(box(0.008, 0.004, 0.012) | move(0.0145, -0.0005, -0.0105) | mat("hole", color=(0.03, 0.03, 0.035), metallic=0.0, roughness=0.8))
+_well = box(0.058, 0.004, 0.040) | bevel(vertical, 0.0019, 2) | move(0, -0.0035, -0.004) | mat("plate", color=(0.88, 0.88, 0.85), metallic=0.0, roughness=0.4)
+_swbase = box(0.020, 0.003, 0.028) | bevel(vertical, 0.0014, 2) | move(0.026, -0.0075, 0.026) | mat("sw_dark", color=(0.55, 0.55, 0.53), metallic=0.0, roughness=0.5)
+_rocker = box(0.016, 0.006, 0.022) | bevel(all, 0.0015, 2) | rot(14, 0, 0) | move(0.026, -0.0105, 0.026) | mat("rocker", color=(0.97, 0.97, 0.94), metallic=0.0, roughness=0.3)
+_scr1 = cyl(0.0042, 0.003, segs=20, axis=y) | move(0, -0.0072, 0.0365) | mat("screw", color=(0.7, 0.7, 0.72), metallic=0.8, roughness=0.35)
+_scr2 = cyl(0.0042, 0.003, segs=20, axis=y) | move(0, -0.0072, -0.0365) | mat("screw", color=(0.7, 0.7, 0.72), metallic=0.8, roughness=0.35)
+wall_socket = _plate | add(_frame) | add(_well) | cut(_holes) | add(_dk) | add(_swbase) | add(_rocker) | add(_scr1) | add(_scr2) | align_z0(0)

@@ -22,6 +22,9 @@ export type SceneKind = {
    *  (starts at 22-30 m) leaves every row at the same contrast and the trees read as pasted cut-outs. Haze from ~12 m, colour = the
    *  sky at the horizon, so each row back is lighter, bluer and flatter. */
   fog?: string; fogNear?: number; fogFar?: number;
+  /** SKY DOME (optional, outdoor kinds): the picture of the sky (set/sky.tsx SkyDome): zenith / mid / horizon colours + cloud cover 0..1. The horizon colour must equal `fog`, so haze, hills and sky meet without a seam.
+   *  The HDRI still lights the scene; with a dome set `bg:false` (the HDRI picture is not shown). */
+  dome?: {top: string; mid: string; hor: string; cloud?: number; cloudCol?: string};
   /** REAL LOOK (optional): the world renders as photographed, the cards stay drawn. Turns off every toon device on the WORLD:
    *  world ink, flattened textures, painted macro variation, sun cookies, the subject light pool; lens blur is fixed per scene,
    *  so a wide and a medium of the same place show the same colours and shapes (engine/look/real.ts). */
@@ -35,9 +38,10 @@ export const SCENE_KINDS: Record<string, SceneKind> = {
   office_day:    {real: true, env0: 0.55, interior: true, win: 40, hdri: 'inside', bg: false, key: '#fff1dc', keyI: 1.0, rim: '#cfe0ff', rimI: 0.8, sky: '#bcd0f0', ground: '#d8c4a8', hemi: 0.9, amb: 0.75, env: 1.0, accent: '#ffe2b0', accentI: 0,  sat: 0.92, contrast: 1.0,  bloom: 1.0, depth: 1.0, shadow: 1.0, room: 'office'},
   overcast:      {real: true, env0: 0.85, hdri: 'day', bg: true, key: '#e4ecff', keyI: 0.55, rim: '#ffffff', rimI: 0.5, sky: '#c8d2e8', ground: '#a8a8b0', hemi: 1.3, amb: 1.1, env: 1.78, accent: '#ffffff', accentI: 0,  sat: 0.8,  contrast: 0.92, bloom: 0.8, depth: 0.8, shadow: 2.0, room: 'wind'},
   harsh_noon:    {real: true, env0: 0.3, hdri: 'day', bg: true, key: '#fff4e4', keyI: 0.85, rim: '#dfe8ff', rimI: 0.4, sky: '#a8c4f0', ground: '#a09080', hemi: 1.0, amb: 0.7, env: 0.97,  accent: '#ffffff', accentI: 0,  sat: 1.0,  contrast: 1.18, bloom: 1.0, depth: 0.9, shadow: 0.6, room: 'street'},
-  sunny_day:     {real: true, env0: 0.6, hdri: 'day', bg: true, fog: '#cfe0f2', fogNear: 30, fogFar: 220, key: '#fff1d8', keyI: 1.9, rim: '#ffffff', rimI: 0.6, sky: '#9cc4f4', ground: '#b0a080', hemi: 0.9, amb: 0.55, env: 1.05, accent: '#ffffff', accentI: 0, sat: 1.14, contrast: 1.14, bloom: 0.6, depth: 0.8, shadow: 0.7, room: 'wind'},   // bright reference look: high-key day, crisp shadows
+  sunny_day:     {real: true, env0: 0.6, hdri: 'day', bg: false, fog: '#bcd3ee', fogNear: 14, fogFar: 230, dome: {top: '#2a64cf', mid: '#5f9be6', hor: '#bcd3ee', cloud: 1, cloudCol: '#ffffff'}, key: '#fff1d8', keyI: 1.9, rim: '#ffffff', rimI: 0.6, sky: '#9cc4f4', ground: '#b0a080', hemi: 0.9, amb: 0.55, env: 1.05, accent: '#ffffff', accentI: 0, sat: 1.14, contrast: 1.14, bloom: 0.6, depth: 0.8, shadow: 0.7, room: 'wind'},   // bright reference look: high-key day, crisp shadows; sky dome (not the HDRI picture) so the horizon is ours
   golden_hour:   {real: true, env0: 0.4, hdri: 'sunset', bg: true, key: '#ffc890', keyI: 0.85, rim: '#ffa880', rimI: 1.0, sky: '#f0b890', ground: '#a07860', hemi: 0.8, amb: 0.6, env: 0.95,  accent: '#ffa860', accentI: 0,  sat: 0.85, contrast: 1.08, bloom: 1.0, depth: 1.1, shadow: 1.3, room: 'street'},
   warm_interior: {real: true, env0: 0.3, interior: true, win: 40, hdri: 'day', bg: false, key: '#fff0dc', keyI: 0.6, rim: '#7fa0ff', rimI: 1.2, sky: '#b8b0a8', ground: '#605850', hemi: 0.7, amb: 0.55, env: 0.65, accent: '#ffe0b0', accentI: 6, sat: 0.9, contrast: 1.08,  bloom: 0.9, depth: 1.2, shadow: 1.5, room: 'interior'},
+  kitchen_morning: {real: true, env0: 0.3, interior: true, win: 70, hdri: 'day', bg: false, key: '#fff3e0', keyI: 0.7, rim: '#ffe6c4', rimI: 0.5, sky: '#d6cdbc', ground: '#8a7a68', hemi: 0.8, amb: 0.6, env: 0.75, accent: '#ffe0b0', accentI: 4, sat: 1.05, contrast: 1.08, bloom: 0.9, depth: 1.0, shadow: 1.5, room: 'interior'},   // a bright warm morning kitchen: warm rim (warm_interior's blue rim turned the floor blue)
   dusk_window:   {real: true, env0: 0.35, interior: true, win: 60, hdri: 'sunset', bg: false, key: '#9c90e0', keyI: 0.75, rim: '#ffa070', rimI: 1.0, sky: '#8a78c8', ground: '#403048', hemi: 0.8, amb: 0.6, env: 0.95, accent: '#ffcf8a', accentI: 14, sat: 1.0,  contrast: 1.12, bloom: 1.35, depth: 1.1, shadow: 1.2, room: 'interior'},
   night_city:    {real: true, env0: 0.25, hdri: 'night', bg: false, key: '#6d86e8', keyI: 0.45, rim: '#7fa0ff', rimI: 1.6, sky: '#4a62c0', ground: '#141c40', hemi: 0.9, amb: 0.6, env: 1.2, accent: '#ffb35e', accentI: 30, sat: 1.1,  contrast: 1.2,  bloom: 1.5, depth: 1.15, shadow: 1.0, room: 'night'},
   dusk_outdoor:  {real: true, env0: 0.45, hdri: 'sunset', bg: true, key: '#ffb070', keyI: 0.55, rim: '#6f90ff', rimI: 1.1, sky: '#7a6ab8', ground: '#2a2a20', hemi: 0.8, amb: 0.55, env: 1.1, accent: '#ff9a4a', accentI: 0, sat: 1.0, contrast: 1.12, bloom: 1.2, depth: 1.0, shadow: 1.2, room: 'wind'},
@@ -55,6 +59,7 @@ const _c = new THREE.Color();
 export function mixKinds(a: SceneKind, b: SceneKind, t: number): SceneKind {
   if (t <= 0) return a; if (t >= 1) return b;
   const o: any = {room: t < 0.5 ? a.room : b.room, hdri: t < 0.5 ? a.hdri : b.hdri, bg: t < 0.5 ? a.bg : b.bg, interior: t < 0.5 ? a.interior : b.interior, win: (a.win ?? 0) + ((b.win ?? 0) - (a.win ?? 0)) * t};
+  o.dome = t < 0.5 ? a.dome : b.dome;
   if (a.fog && b.fog) { o.fog = '#' + _c.set(a.fog).lerp(new THREE.Color(b.fog), t).getHexString(); o.fogNear = a.fogNear! + (b.fogNear! - a.fogNear!) * t; o.fogFar = a.fogFar! + (b.fogFar! - a.fogFar!) * t; }
   else { const k = t < 0.5 ? a : b; o.fog = k.fog; o.fogNear = k.fogNear; o.fogFar = k.fogFar; }
   for (const n of NUM) o[n] = (a[n] as number) + ((b[n] as number) - (a[n] as number)) * t;

@@ -179,6 +179,9 @@ export function planPeople(acting: ActRow[], words: Words, w: WorldPlan, shots: 
         c.act = mv.g; c.pace = mv.pace; c.from = undefined; c.k = 1; c.lf = Math.round((t - mv.a.t) * 30);
         c.view = Math.abs(dx) >= Math.abs(dz) ? 'side' : 'front'; c.dir = dx >= 0 ? 1 : -1;
       } else c.view = 'front';
+      if (c.act === 'dig') {   // the stroke is drawn in profile, facing what it digs (the gaze object): screen right = +x for the camera that films from +z
+        const gz = at(tr.gaze, t), ob = gz && gz !== 'cam' && !tracks.find((q) => q.who === gz) ? objectAt(w, placeAtT(t), gz) : null;
+        c.view = 'side'; c.dir = ob && ob.p[0] < p[0] ? -1 : 1; }
       c.talk = c.act === 'talk';
       // seated: on the seat the blocking named; k comes from the rig's sit_chair entry curve
       const sitKey = at(tr.block.map((b) => ({t: b.t, v: b.seat})), t);

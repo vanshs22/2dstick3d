@@ -1,0 +1,14 @@
+# A white UK 3-pin mains plug, body 50 x 40 x 50 mm (x wide, y deep, z tall), three brass pins (earth on top, live and neutral below, with white insulating sleeves) sticking 20 mm out of the front, finger-grip ribs on both sides, and a thick white cable (~0.12 m) leaving the back through a strain relief and bending down.
+# Author: this repo (CC0). Built with Sculta (GPL-3.0, external tool): only this script and the exported GLB are committed. Z-up, metres, real size; the engine scales it (hero scale).
+# Orientation: the PINS point to script -Y, which the tool exports as +Z in the final glTF (same as the front of toaster/window/wall_socket). The cable leaves toward -Z in glTF. Plug it into wall_socket by moving it toward -Z in glTF.
+_body = box(0.05, 0.04, 0.05) | bevel(all, 0.004, 2) | mat("plugbody", color=(0.94, 0.94, 0.91), metallic=0.0, roughness=0.35)
+_face = box(0.044, 0.004, 0.044) | bevel(vertical, 0.003, 2) | move(0, -0.019, 0) | mat("plugbody", color=(0.90, 0.90, 0.87), metallic=0.0, roughness=0.4)
+_pin_e = box(0.0065, 0.026, 0.0105) | move(0, -0.028, 0.0145) | mat("brass", color=(0.84, 0.64, 0.26), metallic=0.9, roughness=0.3)
+_pin_l = box(0.0065, 0.026, 0.0105) | move(-0.0145, -0.028, -0.0105) | mat("brass", color=(0.84, 0.64, 0.26), metallic=0.9, roughness=0.3)
+_pin_n = box(0.0065, 0.026, 0.0105) | move(0.0145, -0.028, -0.0105) | mat("brass", color=(0.84, 0.64, 0.26), metallic=0.9, roughness=0.3)
+_sl_l = box(0.0085, 0.009, 0.0125) | move(-0.0145, -0.0245, -0.0105) | mat("sleeve", color=(0.12, 0.12, 0.13), metallic=0.0, roughness=0.5)
+_sl_n = box(0.0085, 0.009, 0.0125) | move(0.0145, -0.0245, -0.0105) | mat("sleeve", color=(0.12, 0.12, 0.13), metallic=0.0, roughness=0.5)
+_ribs = [box(0.0025, 0.03, 0.0035) | move(0.0255*sx, 0, 0.0095*k) | mat("plugbody", color=(0.94, 0.94, 0.91), metallic=0.0, roughness=0.35) for (sx, k) in [(-1,-2),(-1,-1),(-1,0),(-1,1),(-1,2),(1,-2),(1,-1),(1,0),(1,1),(1,2)]]
+_gland = cone(0.012, 0.0062, 0.022, segs=24) | rot(-90, 0, 0) | move(0, 0.027, 0) | mat("plugbody", color=(0.94, 0.94, 0.91), metallic=0.0, roughness=0.35)
+_cable = tube(nurbs([(0, 0.03, 0), (0, 0.055, 0), (0, 0.077, -0.012), (0, 0.086, -0.04), (0, 0.086, -0.078)], degree=3, segs=32), r=0.0052) | mat("cable", color=(0.93, 0.93, 0.90), metallic=0.0, roughness=0.4)
+plug = _body | add(_face) | add(_pin_e) | add(_pin_l) | add(_pin_n) | add(_sl_l) | add(_sl_n) | add(_ribs) | add(_gland) | add(_cable) | align_z0(0)

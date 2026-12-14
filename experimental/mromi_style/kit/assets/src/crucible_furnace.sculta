@@ -1,0 +1,25 @@
+# A small DIY backyard crucible furnace, 600 mm high: a rounded bucket of stacked clay-brick courses on a dark foot, a sooty rim, an open top with glowing orange-yellow molten metal inside (emissive), and a short steel air pipe feeding in from the side near the bottom.
+# Author: this repo (CC0). Built with Sculta (GPL-3.0, external tool): only this script and the exported GLB are committed. Z-up, metres, real size; the engine scales it (hero scale). The air pipe points to +X.
+_foot = revolve([(0.0,0.0),(0.212,0.0),(0.218,0.006),(0.218,0.026),(0.205,0.034),(0.0,0.034)], segs=48) | mat("footclay", color=(0.30, 0.22, 0.18), metallic=0.0, roughness=0.9) | smooth(40)
+_c0 = revolve([(0.0, 0.03), (0.1885, 0.03), (0.1995, 0.04), (0.2073, 0.112), (0.1983, 0.124), (0.0, 0.124)], segs=48) | mat("brick", color=(0.74, 0.36, 0.2), metallic=0.0, roughness=0.85) | smooth(40)
+_c1 = revolve([(0.0, 0.12), (0.196, 0.12), (0.207, 0.13), (0.2148, 0.202), (0.2058, 0.214), (0.0, 0.214)], segs=48) | mat("brick", color=(0.48, 0.24, 0.16), metallic=0.0, roughness=0.85) | smooth(40)
+_c2 = revolve([(0.0, 0.21), (0.2035, 0.21), (0.2145, 0.22), (0.2223, 0.292), (0.2133, 0.304), (0.0, 0.304)], segs=48) | mat("brick", color=(0.74, 0.36, 0.2), metallic=0.0, roughness=0.85) | smooth(40)
+_c3 = revolve([(0.0, 0.3), (0.211, 0.3), (0.222, 0.31), (0.2298, 0.382), (0.2208, 0.394), (0.0, 0.394)], segs=48) | mat("brick", color=(0.48, 0.24, 0.16), metallic=0.0, roughness=0.85) | smooth(40)
+_c4 = revolve([(0.0, 0.39), (0.2185, 0.39), (0.2295, 0.4), (0.2373, 0.472), (0.2283, 0.484), (0.0, 0.484)], segs=48) | mat("brick", color=(0.74, 0.36, 0.2), metallic=0.0, roughness=0.85) | smooth(40)
+_c5 = revolve([(0.0, 0.48), (0.226, 0.48), (0.237, 0.49), (0.2448, 0.562), (0.2358, 0.574), (0.0, 0.574)], segs=48) | mat("brick", color=(0.48, 0.24, 0.16), metallic=0.0, roughness=0.85) | smooth(40)
+# brick faces: 18 per course, staggered by half a brick on odd courses
+_b0 = [box(0.020, 0.056, 0.074) | move(0.1994, 0, 0.0770) | rot(0, 0, 20*i+0) | mat("brick2", color=(0.80, 0.40, 0.21), metallic=0.0, roughness=0.8) for i in range(18)]
+_b1 = [box(0.020, 0.056, 0.074) | move(0.2069, 0, 0.1670) | rot(0, 0, 20*i+10) | mat("brick2", color=(0.72, 0.34, 0.19), metallic=0.0, roughness=0.8) for i in range(18)]
+_b2 = [box(0.020, 0.056, 0.074) | move(0.2144, 0, 0.2570) | rot(0, 0, 20*i+0) | mat("brick2", color=(0.80, 0.40, 0.21), metallic=0.0, roughness=0.8) for i in range(18)]
+_b3 = [box(0.020, 0.056, 0.074) | move(0.2219, 0, 0.3470) | rot(0, 0, 20*i+10) | mat("brick2", color=(0.72, 0.34, 0.19), metallic=0.0, roughness=0.8) for i in range(18)]
+_b4 = [box(0.020, 0.056, 0.074) | move(0.2294, 0, 0.4370) | rot(0, 0, 20*i+0) | mat("brick2", color=(0.80, 0.40, 0.21), metallic=0.0, roughness=0.8) for i in range(18)]
+_b5 = [box(0.020, 0.056, 0.074) | move(0.2369, 0, 0.5270) | rot(0, 0, 20*i+10) | mat("brick2", color=(0.72, 0.34, 0.19), metallic=0.0, roughness=0.8) for i in range(18)]
+_rim = revolve([(0.0, 0.566), (0.2432, 0.566), (0.262, 0.58), (0.266, 0.585), (0.256, 0.6), (0.0, 0.6)], segs=48) | mat("sootclay", color=(0.34, 0.24, 0.19), metallic=0.0, roughness=0.9) | smooth(40)
+_hole = cyl(0.155, 0.2, segs=48) | move(0, 0, 0.595)
+_melt = cyl(0.152, 0.018, segs=48) | move(0, 0, 0.50) | mat("molten", color=(1.0, 0.62, 0.10), metallic=0.0, roughness=0.3, emissive=(1.0, 0.50, 0.06)) | smooth(40)
+_glow = pipe(0.158, 0.150, 0.07, segs=48) | move(0, 0, 0.53) | mat("hotwall", color=(0.95, 0.30, 0.06), metallic=0.0, roughness=0.5, emissive=(0.85, 0.25, 0.03))
+_pipe = cyl(0.026, 0.26, segs=24, axis=x) | move(0.25, 0, 0.14) | mat("steel", color=(0.50, 0.52, 0.56), metallic=0.9, roughness=0.4) | smooth(40)
+_flange = cyl(0.037, 0.016, segs=24, axis=x) | move(0.215, 0, 0.14) | mat("steel", color=(0.44, 0.46, 0.50), metallic=0.9, roughness=0.4)
+_clamp = cyl(0.031, 0.018, segs=24, axis=x) | move(0.32, 0, 0.14) | mat("steel", color=(0.62, 0.64, 0.68), metallic=0.9, roughness=0.35)
+_collar = cyl(0.05, 0.05, segs=24, axis=x) | move(0.2, 0, 0.14) | mat("brick", color=(0.58, 0.28, 0.17), metallic=0.0, roughness=0.9)
+crucible_furnace = _foot | add(_c0) | add(_c1) | add(_c2) | add(_c3) | add(_c4) | add(_c5) | add(_rim) | add(_b0) | add(_b1) | add(_b2) | add(_b3) | add(_b4) | add(_b5) | cut(_hole) | add(_collar) | add(_pipe) | add(_flange) | add(_clamp) | add(_melt) | add(_glow) | align_z0(0.0)

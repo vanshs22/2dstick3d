@@ -10,7 +10,7 @@ export const LUT_SIZE = 33;
 /** scene kind (look/scene.ts SCENE_KINDS) -> LUT family. A new kind must be listed here (lutAt throws otherwise). */
 export const LUT_OF: Record<string, string> = {
   sunny_day: 'day', harsh_noon: 'day', overcast: 'overcast', golden_hour: 'golden', forest_lantern: 'golden',
-  office_day: 'interior', warm_interior: 'interior', dusk_window: 'dusk', dusk_outdoor: 'dusk', forest_dusk: 'dusk', night_city: 'night', tense_dark: 'night',
+  office_day: 'interior', warm_interior: 'interior', kitchen_morning: 'interior', dusk_window: 'dusk', dusk_outdoor: 'dusk', forest_dusk: 'dusk', night_city: 'night', tense_dark: 'night',
 };
 const fam = (k: string) => { const f = LUT_OF[k]; if (!f) throw new Error(`lut: scene kind ${k} has no LUT family (look/lut.ts LUT_OF)`); return f; };
 

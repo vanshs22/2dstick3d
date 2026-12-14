@@ -17,6 +17,8 @@ import {newLutTexture, fillLut, lutAt, initLuts, GrainEffect} from '../look/lut'
 import {focalOf} from '../camera/direct';
 import {LOOK_REAL, LOOK_LIGHT, LOOK_FOG, LOOK_CHAR_TINT, LOOK_HALO, LOOK_GRADE, LOOK_BLACK, LOOK_BLOOM, LOOK_NOISE, LOOK_DOF, LOOK_BG, LOOK_PREM, LOOK_COLOUR, todAt, X, XV, TIER} from '../look/look';
 import {AOPass, PREM, ColourEffect} from '../look/premium';
+import {setCardLight} from '../chars/cardLight';
+import {SkyDome} from '../set/sky';
 import {TOTAL, shotAt, type V3, warp} from '../core/clock';
 import {stage, velocities} from '../core/staging';
 import {camAt, applyCam, flashAt, Cam} from '../camera/camera';
@@ -272,7 +274,7 @@ export const Video: React.FC = () => {
 const Inner: React.FC<{f: number; rt: number; fc: number; rf: number; width: number; height: number}> = ({f, rt, fc, rf, width, height}) => {
   const d = useSetData(), st = stage(f), cc = camAt(rt), cam = cc.p, k = moodAt(f), fl = flashAt(rt), vel = velocities(f, st);
   const tod = todAt(f), SK = sceneAt(f, SCENES), FG = SK?.fog ? {color: SK.fog, near: SK.fogNear!, far: SK.fogFar!} : LOOK_FOG[tod];   // LOOK; a scene kind may set its own aerial-perspective fog
-  setCharTint(new THREE.Color(LOOK_CHAR_TINT[tod]).lerp(new THREE.Color('#a3aedb'), k));
+  setCharTint(new THREE.Color(LOOK_CHAR_TINT[tod]).lerp(new THREE.Color('#a3aedb'), k)); setCardLight(SK);   // cards take the scene's sky / ground / key colours and the sun shadow map
   { const sh = shotAt(f), sw = st.extra.includes('sunsweep') ? (sh.t - 0.5) * 2 : 0; setFaceLight(tod, k, sunOffset(LOOK_LIGHT[tod].sunOff, sw)); }   // engine v2
   const bg = new THREE.Color(LOOK_BG[tod]).lerp(new THREE.Color('#1a2350'), k), fogC = new THREE.Color(FG.color).lerp(new THREE.Color('#1a2350'), k);
   const voice = (getInputProps() as any).voice !== false, ots = (cc.setup as any).lx?.ots?.fg as string | undefined;   // the near person of an over-the-shoulder shot shows her back unless staging sets view
@@ -285,6 +287,7 @@ const Inner: React.FC<{f: number; rt: number; fc: number; rf: number; width: num
         <color attach="background" args={[bg]} />
         {!X('nofog') && <fog attach="fog" args={[fogC, FG.near, FG.far]} />}
         <Rig c={cc} />
+        {SK?.dome && <SkyDome dome={SK.dome} pos={cam} t={f / 30} />}
         <Lights f={f} extra={st.extra} at={cc.anchor} />
         <SetBefore d={d} f={f} st={st} cam={cam} vel={vel} tod={tod} />
         <group name="dyn">{st.people.map((p, i) => (!p.bg || Math.abs(p.p[0] - cam.x) < 32) && <Character key={i} c={ots === p.who && (!p.view || p.view === 'auto') ? {...p, view: 'back'} : p} f={f} cam={cam} vel={vel[i]} />)}</group>

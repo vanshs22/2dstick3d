@@ -123,3 +123,14 @@
 | toaster | CC0 | in-house: built with Sculta from assets/src |
 | window | CC0 | in-house: built with Sculta from assets/src |
 | pocket_watch | CC0 | in-house: built with Sculta from assets/src |
+| toast | CC0 | in-house: built with Sculta from assets/src |
+| shovel | CC0 | in-house: built with Sculta from assets/src |
+| snail | CC0 | in-house: built with Sculta from assets/src |
+| crucible_furnace | CC0 | in-house: built with Sculta from assets/src |
+| potato | CC0 | in-house: built with Sculta from assets/src |
+| dirt_pit | CC0 | in-house: built with Sculta from assets/src |
+| plastic_pile | CC0 | in-house: built with Sculta from assets/src |
+| wall_socket | CC0 | in-house: built with Sculta from assets/src |
+| plug | CC0 | in-house: built with Sculta from assets/src |
+| five_materials | CC0 | in-house: built with Sculta from assets/src |
+| toaster_parts | CC0 | in-house: built with Sculta from assets/src |
