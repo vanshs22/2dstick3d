@@ -6,6 +6,6 @@ import WORLD_J from './plan/world.json';
 type Box = [number, number, number, number, number, number, string];
 export const LOGIC_SOLIDS: Box[] = [];
 export const SOLIDS: Box[] = [];
-export const GATE_WAIVERS: {key: string; kind: string; rule?: string; why: string}[] = [{"key":"garden","kind":"LINT","rule":"keywords","why":"'garden' names the place (his mother's garden, the whole scene), not an object; the recipe's garden_stump_1 only shares the word in its id"}];
+export const GATE_WAIVERS: {key: string; kind: string; rule?: string; why: string}[] = [{"key":"garden","kind":"LINT","rule":"keywords","why":"'garden' names the place (his mother's garden, the whole scene), not an object; the recipe's garden_stump_1 only shares the word in its id"},{"kind":"DIRECT","key":"s8","why":"the garden has two two-shots, a wide, four inserts and no single: every Goldman single at MS or closer fills 35 % of the portrait width (HEADFILL wants 15-25 %), and a mid single drops the bench with the price tags that the numbers need"}];
 export const SEATS = seatsOf(WORLD_J as unknown as WorldPlan);
 export const CONTACTS: {f: number; who: string; hand: 'L' | 'R'; p: [number, number, number]}[] = [];

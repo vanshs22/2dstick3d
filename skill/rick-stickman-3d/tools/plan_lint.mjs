@@ -10,7 +10,7 @@ import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { loadPlan } from './lib/planctx.mjs';
-import { directionRules } from './lib/direction.mjs';
+import { directionRules, viewerRules } from './lib/direction.mjs';
 
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf(k); return i < 0 ? d : args.splice(i, 2)[1]; };
@@ -486,7 +486,7 @@ for (const [pid, pl] of Object.entries(world)) for (const o of arr(pl.objects)) 
 // where people stand, whether the set has depth, and whether the plan does what beats.json (the written storyboard) says.
 if (!noStory) {
   const warns = [];
-  try { directionRules(loadPlan(planDir, kitDir, wordsFile), fail, (rule, file, msg) => warns.push(`LINT WARN ${rule} ${file}: ${msg}`)); }
+  try { const C = loadPlan(planDir, kitDir, wordsFile), wn = (rule, file, msg) => warns.push(`LINT WARN ${rule} ${file}: ${msg}`); directionRules(C, fail, wn); viewerRules(C, fail, wn); }
   catch (e) { fail('direction', 'plan', `the direction rules crashed: ${String(e.stack).split('\n').slice(0, 3).join(' | ')}`); }
   for (const w of warns) console.log(w);
 }

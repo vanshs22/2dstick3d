@@ -571,8 +571,8 @@ const blobGeo = new THREE.PlaneGeometry(1, 1);
 /** CONTACT SHADOW: a soft radial falloff (no hard circle edge), tinted dark toward the ground colour */
 let _blobMat: THREE.MeshBasicMaterial | null = null;
 const blobMat = () => _blobMat ?? (_blobMat = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d')!, r = g.createRadialGradient(64, 64, 4, 64, 64, 62);
-  r.addColorStop(0, 'rgba(0,0,0,0.85)'); r.addColorStop(0.35, 'rgba(0,0,0,0.5)'); r.addColorStop(0.7, 'rgba(0,0,0,0.14)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return new THREE.MeshBasicMaterial({color: '#1a1410', map: t, transparent: true, opacity: 0.62, depthWrite: false}); })());
+  r.addColorStop(0, 'rgba(0,0,0,0.95)'); r.addColorStop(0.4, 'rgba(0,0,0,0.7)'); r.addColorStop(0.75, 'rgba(0,0,0,0.25)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return new THREE.MeshBasicMaterial({color: '#1a1410', map: t, transparent: true, opacity: 0.8, depthWrite: false}); })());
 const mats = new Map<string, THREE.MeshLambertMaterial>();
 const TINT = new THREE.Color('#ffffff');
 const FAR = 0.74;
@@ -698,7 +698,7 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
   return (<AddCtx.Provider value={add}>
     {!c.bg && <ShadowProxy p={c.p} hip={hipW} S={S} head={headW} seated={!!c.sit} hat={!!hat} />}
     <group position={gp} rotation={[0, yaw, 0]} scale={sl}>
-      <mesh geometry={blobGeo} material={blobMat()} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.006, 0]} scale={[0.62 * S, 0.34 * S, 1]} renderOrder={1} />
+      <mesh geometry={blobGeo} material={blobMat()} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.006, 0]} scale={[0.78 * S, 0.42 * S, 1]} renderOrder={1} />
       <group scale={[dir * S / Math.sqrt(p.sq), S * p.sq, S]}>
         <group position={[0, hipY, 0]}>
           {leg(p.lL, sg, hipx[0], Z.lL, side)}

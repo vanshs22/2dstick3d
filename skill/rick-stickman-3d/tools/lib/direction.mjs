@@ -170,3 +170,75 @@ export function directionRules(C, fail, warn) {
     });
   }
 }
+
+// ---------------------------------------------------------------------------------------------------------------------------------------------------
+// Rules added after the first viewer panel (scroll test) of 25_toaster: five blind viewers all swiped at 7-8 s and named the same faults.
+//  roles   : "mother's garden" then "his neighbour said" over the SAME woman: nobody could tell who she was. A relation word needs its own character, on screen near the word.
+//  numbers : "four pounds", "four hundred parts" read aloud over bare props: no viewer saw a price. A spoken amount needs lettering on screen (a Sign or a card).
+//  empty   : seven seconds with no person on screen read as a dead game level. No run of shots without a person longer than 4.5 s.
+//  join    : a dissolve between two pictures of one place shows as a ghost double (warning only: the references use short dissolves).
+export function viewerRules(C, fail, warn) {
+  const { story, words, spans, shots, sceneById, cast, subIds, subjectPts, posAt, placeAt, allObjs, shotAt, waived, active } = C;
+  const rf = path.join(HERE, '../../references/roles.json');
+  const ROLES = fs.existsSync(rf) ? JSON.parse(fs.readFileSync(rf, 'utf8')) : {};
+  const roleOf = w => Object.entries(ROLES).find(([, list]) => list.includes(norm(w).replace(/'s$/, '').replace(/’s$/, '')) || list.includes(norm(w)))?.[0];
+
+  // ---- roles
+  const roles = story.roles ?? {}, said = new Map();
+  words.forEach(([w, t]) => { const r = roleOf(w); if (r && !said.has(r)) said.set(r, t); });
+  const byRole = {};
+  for (const [who, r] of Object.entries(roles)) {
+    if (!cast.has(who)) fail('roles', 'story.json', `roles: "${who}" is not a character of acting.json`);
+    (byRole[r] ??= []).push(who);
+  }
+  for (const [r, ids] of Object.entries(byRole)) if (ids.length > 1) fail('roles', 'story.json', `roles: ${ids.join(' and ')} are both the "${r}": one character per relation`);
+  for (const [r, t] of said) {
+    if (waived('roles', r)) continue;
+    const who = byRole[r]?.[0];
+    if (!who) { fail('roles', 'story.json', `the voice says "${r}" at ${fmt(t)} s but story.json roles has no character for it: add "roles": {"<character>": "${r}"} (a different character for each relation: the first viewer panel could not tell a mother from a neighbour)`); continue; }
+    // the character is framed as the word is said (0.4 s before to 0.8 s after: a viewer cannot place a face seen a second later)
+    const framed = [t - 0.4, t, t + 0.4, t + 0.8].some(q => { const on = shotAt(q); if (!on) return false;
+      if (subIds(on.s).includes(who)) { const p = posAt(who, q); return !!p && p.pl === placeAt(q); }
+      const p = posAt(who, q); return !!p && p.pl === placeAt(q) && subjectPts(on.s, q).some(([x, z]) => Math.hypot(x - p.p[0], z - p.p[1]) <= 2.6); });
+    if (!framed) fail('roles', 'story.json', `the voice says "${r}" at ${fmt(t)} s but "${who}" (the ${r}) is not on screen from 0.4 s before to 0.8 s after it: show them, or the viewer cannot tell who the ${r} is`);
+  }
+  // the character who is a relation must not be reused for another relation a few seconds later (two words, one face): covered by 'one character per relation'.
+
+  // ---- numbers: a spoken amount needs lettering on screen
+  const NUM = new Set('two three four five six seven eight nine ten eleven twelve twenty thirty forty fifty sixty seventy eighty ninety hundred thousand million billion'.split(' '));
+  const UNIT = new Set('pounds pound dollars dollar euros euro cents percent parts pieces materials items miles kilos tonnes years'.split(' '));
+  const numWord = w => NUM.has(norm(w)) || /^\d/.test(norm(w));
+  const UNITS = {one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90};
+  // 'four hundred' -> 400, 'one thousand' -> 1000, 'twenty five' -> 25, 'over one thousand' -> 1000
+  const valueOf = ws => { let total = 0, cur = 0; for (const w of ws.map(norm)) { if (/^\d+$/.test(w)) cur += +w; else if (w in UNITS) cur += UNITS[w]; else if (w === 'hundred') cur = (cur || 1) * 100; else if (w === 'thousand') { total += (cur || 1) * 1000; cur = 0; } else if (w === 'million') { total += (cur || 1) * 1e6; cur = 0; } } return total + cur; };
+  const signHas = (o, v) => { const txt = String(o.props?.text ?? '').toLowerCase().replace(/,/g, ''); return (txt.match(/\d+/g) ?? []).some(d => +d === v) || new RegExp(`\\b${Object.entries(UNITS).find(([, n]) => n === v)?.[0] ?? '@@'}\\b`).test(txt); };
+  const shown = (o, t, v) => o.kit === 'Sign' && signHas(o, v) && active(o, t);
+  const doneN = new Set();
+  words.forEach(([w, t], i) => {
+    if (!numWord(w)) return;
+    let j = i; while (j + 1 < words.length && numWord(words[j + 1][0])) j++;
+    const unit = norm(words[j + 1]?.[0] ?? ''), tail = norm(words[j][0]);
+    if (!(UNIT.has(unit) || tail === 'thousand' || tail === 'million' || tail === 'billion') || waived('numbers', unit || tail) || waived('numbers', String(fmt(t)))) return;
+    const k = `${unit}@${Math.round(t)}`; if (doneN.has(k)) return; doneN.add(k);
+    const on = shotAt(t); if (!on) return;
+    const pts = subjectPts(on.s, t), pid = placeAt(t), ids = subIds(on.s);
+    const val = valueOf(words.slice(i, j + 1).map(x => x[0])), ok = allObjs.some(o => o.pid === pid && shown(o, t, val) && (ids.includes(o.id) || pts.some(([x, z]) => Math.hypot(x - o.p[0], z - o.p[2]) <= 2.6)));
+    if (!ok) fail('numbers', 'world.json', `the voice says "${words.slice(i, j + 2).map(x => x[0]).join(' ')}" at ${fmt(t)} s over shot ${on.s.name} with no lettering to read (a Sign showing ${val}): put a Sign (kit Sign, text with the number ${val}) within 2.6 m of the subject, visible then (the first viewer panel saw no price)`);
+    if (j > i) { /* skip the rest of this number phrase */ }
+  });
+
+  // ---- empty: runs of shots with no person
+  {
+    let run = null; const out = [];
+    for (const sp of spans) {
+      const has = subIds(sp.s).some(id => cast.has(id));
+      if (has) { if (run) out.push(run); run = null; } else if (!run) run = { a: sp.a, b: sp.b, names: [sp.s.name] }; else { run.b = sp.b; run.names.push(sp.s.name); }
+    }
+    if (run) out.push(run);
+    for (const r of out) if (r.b - r.a > 4.5 && !waived('empty', r.names[0])) fail('empty', 'shots.json', `${r.names.join(', ')} (${fmt(r.a)}-${fmt(r.b)} s, ${(r.b - r.a).toFixed(1)} s) show no person: more than 4.5 s of props reads as a dead level. Put a person in frame, or cut back to one`);
+  }
+
+  // ---- join: a dissolve inside one place ghosts
+  shots.forEach((s, i) => { if (!i) return; const eff = s.transition ?? story.joins ?? 'dissolve4';
+    if (eff === 'dissolve4' && shots[i - 1].scene === s.scene && !waived('join', s.name)) warn('join', 'shots.json', `${shots[i - 1].name} -> ${s.name}: a dissolve inside "${s.scene}" shows a ghost double of two compositions. Use transition "cut" (a dissolve is for a change of place or time)`); });
+}

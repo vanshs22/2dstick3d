@@ -1,229 +1,237 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "plan/story.schema.json",
-  "title": "story.json: the narration plan (kit_story_lint.mjs format plus nouns)",
-  "type": "object",
-  "additionalProperties": false,
-  "required": [
-    "length",
-    "types",
-    "nouns"
-  ],
-  "properties": {
-    "kind": {
-      "enum": [
-        "story",
-        "lookbook"
-      ],
-      "description": "lookbook = no narration; story lint is skipped. Default story."
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "plan/story.schema.json",
+ "title": "story.json: the narration plan (kit_story_lint.mjs format plus nouns)",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "length",
+  "types",
+  "nouns"
+ ],
+ "properties": {
+  "kind": {
+   "enum": [
+    "story",
+    "lookbook"
+   ],
+   "description": "lookbook = no narration; story lint is skipped. Default story."
+  },
+  "length": {
+   "type": "integer",
+   "minimum": 1,
+   "description": "Seconds. 30 default; 45-65 allowed (the ten references run 39-67 s, median 61 s). Words per second must land 3.3-3.9 (gate PACE)."
+  },
+  "true": {
+   "type": "string",
+   "minLength": 1,
+   "description": "The true fact the story stands on."
+  },
+  "invented": {
+   "type": "string",
+   "minLength": 1,
+   "description": "What is invented around it."
+  },
+  "year": {
+   "description": "Optional. The year (or years: a story that cuts between 1786 and today lists both) the picture shows. REQUIRED when any acting.json character declares an `era`: plan_lint rule `era` fails when an era does not cover one of these years.",
+   "anyOf": [
+    {
+     "type": "integer",
+     "minimum": 1000,
+     "maximum": 2200
     },
-    "length": {
+    {
+     "type": "array",
+     "minItems": 1,
+     "items": {
       "type": "integer",
-      "minimum": 1,
-      "description": "Seconds. 30 default; 45-65 allowed (the ten references run 39-67 s, median 61 s). Words per second must land 3.3-3.9 (gate PACE)."
-    },
-    "true": {
-      "type": "string",
-      "minLength": 1,
-      "description": "The true fact the story stands on."
-    },
-    "invented": {
-      "type": "string",
-      "minLength": 1,
-      "description": "What is invented around it."
-    },
-    "year": {
-      "description": "Optional. The year (or years: a story that cuts between 1786 and today lists both) the picture shows. REQUIRED when any acting.json character declares an `era`: plan_lint rule `era` fails when an era does not cover one of these years.",
-      "anyOf": [
-        {
-          "type": "integer",
-          "minimum": 1000,
-          "maximum": 2200
-        },
-        {
-          "type": "array",
-          "minItems": 1,
-          "items": {
-            "type": "integer",
-            "minimum": 1000,
-            "maximum": 2200
-          }
-        }
-      ]
-    },
-    "types": {
-      "type": "object",
-      "description": "Beat id -> beat type.",
-      "additionalProperties": {
-        "enum": [
-          "HOOK",
-          "SETUP",
-          "DOUBT",
-          "ESCALATE",
-          "TURN",
-          "REVEAL",
-          "BUTTON"
-        ]
-      }
-    },
-    "nouns": {
-      "type": "array",
-      "description": "World object ids the narration names. Each must be framed by a shot within 3 frames of its word.",
-      "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "word",
-          "object"
-        ],
-        "properties": {
-          "word": {
-            "$ref": "#/$defs/wordRef"
-          },
-          "object": {
-            "type": "string",
-            "minLength": 1
-          }
-        }
-      }
-    },
-    "waivers": {
-      "type": "array",
-      "description": "Gate waivers copied into the generated solids.ts GATE_WAIVERS. Each needs a why.",
-      "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "key",
-          "kind",
-          "why"
-        ],
-        "properties": {
-          "key": {
-            "type": "string"
-          },
-          "kind": {
-            "type": "string"
-          },
-          "rule": {
-            "type": "string"
-          },
-          "why": {
-            "type": "string",
-            "minLength": 1,
-            "pattern": "\\S"
-          }
-        }
-      }
-    },
-    "hook": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "picture",
-        "line"
-      ],
-      "description": "Optional here, required by story_lint.mjs.",
-      "properties": {
-        "picture": {
-          "type": "string",
-          "minLength": 1,
-          "pattern": "\\S",
-          "description": "One sentence: what is visibly odd in the first 1.5 s."
-        },
-        "line": {
-          "type": "string",
-          "minLength": 1,
-          "pattern": "\\S",
-          "description": "The first spoken line: the expectation the TURN reverses."
-        }
-      }
-    },
-    "turn": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "beat"
-      ],
-      "properties": {
-        "beat": {
-          "type": "string",
-          "minLength": 1,
-          "pattern": "\\S",
-          "description": "The beat id typed TURN."
-        }
-      }
-    },
-    "joke": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "setup",
-        "payoff"
-      ],
-      "description": "Shot names; their cuts must be at least 4 s apart.",
-      "properties": {
-        "setup": {
-          "type": "string",
-          "minLength": 1,
-          "pattern": "\\S",
-          "description": "Shot name."
-        },
-        "payoff": {
-          "type": "string",
-          "minLength": 1,
-          "pattern": "\\S",
-          "description": "Shot name."
-        }
-      }
-    },
-    "joins": {
-      "enum": [
-        "dissolve4",
-        "cut"
-      ],
-      "description": "Default join between shots. dissolve4 (default): a 6-frame dissolve at every cut (113 of 154 reference joins). A shot's own `transition` ('cut' for a shock or hard reveal, 'whip') overrides it."
+      "minimum": 1000,
+      "maximum": 2200
+     }
     }
+   ]
   },
-  "if": {
-    "properties": {
-      "kind": {
-        "const": "lookbook"
-      }
-    },
-    "required": [
-      "kind"
+  "types": {
+   "type": "object",
+   "description": "Beat id -> beat type.",
+   "additionalProperties": {
+    "enum": [
+     "HOOK",
+     "SETUP",
+     "DOUBT",
+     "ESCALATE",
+     "TURN",
+     "REVEAL",
+     "BUTTON"
     ]
+   }
   },
-  "then": {},
-  "else": {
+  "nouns": {
+   "type": "array",
+   "description": "World object ids the narration names. Each must be framed by a shot within 3 frames of its word.",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
     "required": [
-      "true",
-      "invented"
+     "word",
+     "object"
     ],
     "properties": {
-      "length": {
-        "enum": [
-          30,
-          45,
-          60
-        ]
-      }
+     "word": {
+      "$ref": "#/$defs/wordRef"
+     },
+     "object": {
+      "type": "string",
+      "minLength": 1
+     }
     }
+   }
   },
-  "$defs": {
-    "wordRef": {
-      "description": "A word of the script (case-insensitive, word#n = n-th occurrence) or a time in seconds.",
-      "oneOf": [
-        {
-          "type": "string",
-          "pattern": "^[^#\\s]+(#[1-9][0-9]*)?$"
-        },
-        {
-          "type": "number",
-          "minimum": 0
-        }
-      ]
+  "waivers": {
+   "type": "array",
+   "description": "Gate waivers copied into the generated solids.ts GATE_WAIVERS. Each needs a why.",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "key",
+     "kind",
+     "why"
+    ],
+    "properties": {
+     "key": {
+      "type": "string"
+     },
+     "kind": {
+      "type": "string"
+     },
+     "rule": {
+      "type": "string"
+     },
+     "why": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+     }
     }
+   }
+  },
+  "hook": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "picture",
+    "line"
+   ],
+   "description": "Optional here, required by story_lint.mjs.",
+   "properties": {
+    "picture": {
+     "type": "string",
+     "minLength": 1,
+     "pattern": "\\S",
+     "description": "One sentence: what is visibly odd in the first 1.5 s."
+    },
+    "line": {
+     "type": "string",
+     "minLength": 1,
+     "pattern": "\\S",
+     "description": "The first spoken line: the expectation the TURN reverses."
+    }
+   }
+  },
+  "turn": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "beat"
+   ],
+   "properties": {
+    "beat": {
+     "type": "string",
+     "minLength": 1,
+     "pattern": "\\S",
+     "description": "The beat id typed TURN."
+    }
+   }
+  },
+  "joke": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "setup",
+    "payoff"
+   ],
+   "description": "Shot names; their cuts must be at least 4 s apart.",
+   "properties": {
+    "setup": {
+     "type": "string",
+     "minLength": 1,
+     "pattern": "\\S",
+     "description": "Shot name."
+    },
+    "payoff": {
+     "type": "string",
+     "minLength": 1,
+     "pattern": "\\S",
+     "description": "Shot name."
+    }
+   }
+  },
+  "joins": {
+   "enum": [
+    "dissolve4",
+    "cut"
+   ],
+   "description": "Default join between shots. dissolve4 (default): a 6-frame dissolve at every cut (113 of 154 reference joins). A shot's own `transition` ('cut' for a shock or hard reveal, 'whip') overrides it."
+  },
+  "roles": {
+   "type": "object",
+   "description": "character id -> the one relation word the voice calls them (mother, neighbour, boss...). Lint rule roles: every relation word the voice says maps to one character who is on screen near the word; one character, one role.",
+   "additionalProperties": {
+    "type": "string",
+    "minLength": 2
+   }
   }
+ },
+ "if": {
+  "properties": {
+   "kind": {
+    "const": "lookbook"
+   }
+  },
+  "required": [
+   "kind"
+  ]
+ },
+ "then": {},
+ "else": {
+  "required": [
+   "true",
+   "invented"
+  ],
+  "properties": {
+   "length": {
+    "enum": [
+     30,
+     45,
+     60
+    ]
+   }
+  }
+ },
+ "$defs": {
+  "wordRef": {
+   "description": "A word of the script (case-insensitive, word#n = n-th occurrence) or a time in seconds.",
+   "oneOf": [
+    {
+     "type": "string",
+     "pattern": "^[^#\\s]+(#[1-9][0-9]*)?$"
+    },
+    {
+     "type": "number",
+     "minimum": 0
+    }
+   ]
+  }
+ }
 }

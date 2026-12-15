@@ -81,6 +81,11 @@
    "kind": "LINT",
    "rule": "keywords",
    "why": "'garden' names the place (his mother's garden, the whole scene), not an object; the recipe's garden_stump_1 only shares the word in its id"
+  },
+  {
+   "kind": "DIRECT",
+   "key": "s8",
+   "why": "the garden has two two-shots, a wide, four inserts and no single: every Goldman single at MS or closer fills 35 % of the portrait width (HEADFILL wants 15-25 %), and a mid single drops the bench with the price tags that the numbers need"
   }
  ],
  "hook": {
@@ -93,5 +98,10 @@
  "joke": {
   "setup": "s2",
   "payoff": "s10"
+ },
+ "joins": "cut",
+ "roles": {
+  "grandma": "mother",
+  "woman": "neighbour"
  }
 }

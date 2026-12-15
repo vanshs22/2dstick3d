@@ -10,6 +10,9 @@
 //            word, the object's box is in front of the camera, inside the frame, at least 4.5 % of the frame height tall, in the place on
 //            screen and not behind another set box. The first teabag animatic said "tea bag", "tins", "bags" and "wrapper" over shots with
 //            no such thing in them.
+//   ROLEVIS  every story.json `roles` entry ({character: relation word}: grandma = mother, woman = neighbour) must be seen as the voice says that word: from 0.4 s before to 0.8 s after
+//            the character's head is inside the frame, at least 3 % of the frame height tall, and no other person's head is in front of it. The first viewer panel
+//            could not tell the mother from the neighbour: she was out of frame at "mother's garden" and hidden behind the other woman at "his neighbour".
 import * as THREE from 'three';
 import {execFileSync} from 'node:child_process';
 import * as ST from '@story/stage';
@@ -21,7 +24,7 @@ import {timeOf} from '../camera/direct';
 // @ts-ignore json import
 import STORY_J from '@story/plan/story.json';
 import {pathAt, type WorldPlan} from '../set/world';
-type I = {kind: 'SUPPORT' | 'CARRY' | 'SETBLOCK' | 'CAMROOM' | 'NOUNVIS'; key: string; f: number; msg: string};
+type I = {kind: 'SUPPORT' | 'CARRY' | 'SETBLOCK' | 'CAMROOM' | 'NOUNVIS' | 'ROLEVIS'; key: string; f: number; msg: string};
 export function setChecks(): I[] {
   const W = (ST as any).WORLD as WorldPlan | undefined, HELD = (ST as any).HELD as ((f: number) => Record<string, number[]>) | undefined, out: I[] = [];
   if (!W) return out;   // hand-written videos have no world plan
@@ -65,6 +68,24 @@ export function setChecks(): I[] {
         const hit = ray.intersectBox(B, new THREE.Vector3());
         if (hit && hit.distanceTo(c.p) < d - 0.05) { out.push({kind: 'SETBLOCK', key: c.key, f: fr, msg: `${me.who}'s face is behind ${o.id}`}); break; } }
     }
+  }
+  // ROLEVIS
+  if (PL) for (const [who, role] of Object.entries(((STORY_J as any).roles ?? {}) as Record<string, string>)) {
+    const hit = (WORDS_REAL as any as [string, number, number][]).find((w) => w[0].toLowerCase().replace(/[^a-z]/g, '').replace(/s$/, '').startsWith(role.toLowerCase()));
+    if (!hit) continue;
+    const t0 = hit[1]; let ok = false, why = `${who} is never in the shot`;
+    for (let fr = Math.max(0, Math.round((t0 - 0.4) * 30)); fr <= Math.round((t0 + 0.8) * 30) && !ok; fr += 2) {
+      const rt = fr / 30, f = oldF(rt), c = camAt(rt); applyCam(pc, c);
+      const ppl = ST.stage(f).people, me = ppl.find((q) => q.who === who); if (!me || PL(f) !== (Object.keys(W.places).find((k) => Math.hypot(me.p[0] - W.places[k].origin[0], me.p[2] - W.places[k].origin[1]) < 40) ?? PL(f))) continue;
+      const h = charPts(me, f, c.p).head, n = h.clone().project(pc);
+      if (n.z > 1 || Math.abs(n.x) > 0.85 || Math.abs(n.y) > 0.85) { why = `${who} is outside the frame`; continue; }
+      const d = h.distanceTo(c.p); let blocked = '';
+      for (const o of ppl) { if (o === me) continue; const oh = charPts(o, f, c.p).head, on = oh.clone().project(pc);
+        if (oh.distanceTo(c.p) < d && Math.abs(on.x - n.x) < 0.09 && Math.abs(on.y - n.y) < 0.13) blocked = o.who; }
+      if (blocked) { why = `${who} is hidden behind ${blocked}`; continue; }
+      ok = true;
+    }
+    if (!ok) out.push({kind: 'ROLEVIS', key: role, f: Math.round(t0 * 30), msg: `"${role}" (${t0.toFixed(2)} s): ${why} from 0.4 s before to 0.8 s after the word (the viewer must see who the ${role} is)`});
   }
   // NOUNVIS
   if (PL) for (const n of ((STORY_J as any).nouns ?? []) as {word: string; object: string}[]) {

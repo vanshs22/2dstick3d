@@ -13,57 +13,91 @@
   "cut_word": 0,
   "focal": 35,
   "fstop": 8,
-  "why": "hook: a man at his home furnace, the toaster he built beside him; the camera pushes in on him"
+  "why": "hook: a man at his home furnace, the toaster he built beside him; the camera pushes in on him",
+  "transition": "cut",
+  "side": -20.0
  },
  {
   "name": "s2",
   "scene": "garden_day",
   "intent": "detail",
-  "sub": "prop:shop_toaster+prop:home_toaster",
+  "sub": "prop:shop_toaster",
   "from": "CU",
   "move": "macro_slide",
   "curve": "lin",
   "start": "shop",
-  "land": 6.8,
+  "land": "pounds",
   "cut_word": "shop",
   "focal": 100,
   "fstop": 2.8,
   "focus": "shop_toaster",
-  "pull": {
-   "to": "home_toaster",
-   "at_word": "his#1",
-   "dur": 0.45
-  },
   "side": -20,
   "angle": "eye",
   "amount": 0.0,
-  "why": "the shop toaster (four pounds) then his own, lumpy (one thousand): focus pulls from one to the other on 'his'",
-  "type": "insert"
+  "why": "the shop toaster with its big four-pound tag, close and clear",
+  "type": "insert",
+  "transition": "cut"
+ },
+ {
+  "name": "s2b",
+  "scene": "garden_day",
+  "intent": "detail",
+  "sub": "goldman+prop:home_toaster",
+  "from": "FS",
+  "move": "drift",
+  "curve": "lin",
+  "start": "his#1",
+  "land": "thousand",
+  "cut_word": "his#1",
+  "focal": 35,
+  "fstop": 8,
+  "side": 22,
+  "angle": "eye",
+  "amount": 0.4,
+  "why": "his own lumpy toaster with its 1000+ POUNDS tag on the bench, and Goldman proud beside it, seen from the other side",
+  "transition": "cut"
  },
  {
   "name": "s3",
   "scene": "garden_day",
   "intent": "detail",
-  "sub": "prop:toaster_parts+prop:five_materials",
+  "sub": "prop:toaster_parts",
   "from": "CU",
   "type": "insert",
   "move": "macro_slide",
   "curve": "lin",
   "start": "it#1",
-  "land": 9.8,
+  "land": "parts",
   "cut_word": "it#1",
   "focal": 100,
   "fstop": 2.8,
   "side": 25,
-  "angle": "high",
+  "angle": "eye",
   "amount": 0.0,
-  "why": "four hundred parts spilled at the back of the bench, then the five materials he kept in front (focus pulls on \"five\")",
+  "why": "a heap of about four hundred parts on the bench",
   "focus": "toaster_parts",
-  "pull": {
-   "to": "five_materials",
-   "at_word": "five",
-   "dur": 0.45
-  }
+  "transition": "cut"
+ },
+ {
+  "name": "s3b",
+  "scene": "garden_day",
+  "intent": "detail",
+  "sub": "prop:five_materials",
+  "from": "CU",
+  "type": "insert",
+  "move": "macro_slide",
+  "curve": "lin",
+  "start": "and",
+  "land": "materials",
+  "cut_word": "and",
+  "focal": 100,
+  "fstop": 2.8,
+  "side": -20,
+  "angle": "high",
+  "amount": 0.4,
+  "focus": "five_materials",
+  "why": "the five materials he kept: steel, copper, nickel, mica and plastic, in a tray",
+  "transition": "cut"
  },
  {
   "name": "s4",
@@ -81,13 +115,14 @@
   "side": -12,
   "amount": 0.0,
   "why": "he digs the iron ore out of the ground with a shovel: the camera tracks along the stroke",
-  "angle": "high"
+  "angle": "high",
+  "transition": "cut"
  },
  {
   "name": "s5",
   "scene": "garden_day",
   "intent": "tension",
-  "sub": "goldman+pos:1.0,0.7,5.4,0.05",
+  "sub": "goldman+grandma",
   "from": "MCU",
   "move": "crane_up",
   "curve": "lin",
@@ -98,7 +133,8 @@
   "fstop": 8,
   "side": 15,
   "amount": 0.8,
-  "why": "he melts it in his mother's garden: the furnace glows behind him and throws sparks while the camera rises"
+  "why": "he melts it in his mother's garden: the furnace glows behind him and throws sparks while the camera rises; his mother stands watching beside the furnace",
+  "transition": "cut"
  },
  {
   "name": "s6",
@@ -115,7 +151,8 @@
   "fstop": 8,
   "side": -25,
   "amount": 1.0,
-  "why": "his plastic came from a dump: he stands by a heap of old bottles, buckets and crates"
+  "why": "his plastic came from a dump: he stands by a heap of old bottles, buckets and crates",
+  "transition": "cut"
  },
  {
   "name": "s7",
@@ -140,13 +177,14 @@
   "side": -20,
   "angle": "high",
   "amount": 0.4,
-  "why": "snails ate his potato starch: a snail crawls up to a potato with a bite taken out"
+  "why": "snails ate his potato starch: a snail crawls up to a potato with a bite taken out",
+  "transition": "cut"
  },
  {
   "name": "s8",
   "scene": "garden_day",
   "intent": "relation",
-  "sub": "goldman+grandma",
+  "sub": "goldman+woman",
   "from": "WS",
   "move": "swing",
   "curve": "lin",
@@ -156,31 +194,27 @@
   "focal": 35,
   "fstop": 8,
   "amount": 0.0,
-  "why": "the neighbour says just buy one; he stands there stubborn"
+  "why": "the neighbour says just buy one; he stands there stubborn",
+  "transition": "cut"
  },
  {
   "name": "s9",
   "scene": "kitchen_morning",
   "intent": "detail",
-  "sub": "prop:wall_socket+prop:plug+prop:home_toaster_k",
-  "from": "CU",
-  "move": "drift",
+  "sub": "goldman+prop:wall_socket+prop:plug+prop:home_toaster_k",
+  "from": "MS",
+  "move": "track",
   "curve": "lin",
   "start": "he#3",
   "land": "died",
   "cut_word": "he#3",
-  "focal": 100,
-  "fstop": 2.8,
-  "side": 15,
-  "amount": 0.8,
-  "why": "he plugged it in anyway; it toasted bread for a few seconds, then it died: the plug goes into the socket, the toaster toasts, sparks and smoke",
-  "focus": "wall_socket",
-  "pull": {
-   "to": "home_toaster_k",
-   "at_word": "toasted",
-   "dur": 0.5
-  },
-  "angle": "eye"
+  "focal": 50,
+  "fstop": 5.6,
+  "side": -38,
+  "amount": 1.0,
+  "why": "he plugs it in at the end of the counter; the toaster toasts, sparks and smokes, and his face falls: the plug goes into the socket, bread browns, then it dies",
+  "angle": "eye",
+  "transition": "dissolve4"
  },
  {
   "name": "s10",
@@ -203,6 +237,7 @@
   },
   "side": -15,
   "amount": 0.8,
-  "why": "one long take: he thinks about what a toaster hides, then the cheap toaster pops breakfast and the camera pulls back on the two of them"
+  "why": "one long take: he thinks about what a toaster hides, then the cheap toaster pops breakfast and the camera pulls back on the two of them",
+  "transition": "cut"
  }
 ]

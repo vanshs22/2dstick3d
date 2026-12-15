@@ -14,6 +14,7 @@
 //   CARRY     a carried object not on the carrier's hands (check_set)
 //   CAMROOM   the camera of an interior shot outside the room's floor (check_set)
 //   NOUNVIS   a story noun the voice names is on screen, in the frame and big enough as it is said (check_set)
+//   ROLEVIS   a story.json role (mother, neighbour) is seen on screen, not hidden behind another person, as the voice says the word (check_set)
 //   SETBLOCK  a wall, counter or other set object between the camera and an on-screen face (check_set)
 //   DRESS     a shot showing < 6 dressing objects or > 35 % of one wall material; < 40 % of shots with a foreground object (check_dress)
 //   DIRECT    camera direction: MOTIVE VARIETY MOTIVATED LANDING STILL LENGTH (check_direction). MOTIVATED replaces ONEMOVE (renamed: a move
@@ -40,7 +41,7 @@ import {dress} from './check_dress';
 import {reference} from './check_reference';
 import {GATE_WAIVERS} from '@story/solids';
 
-const HARD = ['LOGIC', 'FLOOR', 'CAMIN', 'CAMFACE', 'CROP', 'OCCL', 'FGBLOCK', 'SEAT', 'CONTACT', 'DIRECT', 'CARD', 'SUPPORT', 'CARRY', 'SETBLOCK', 'CAMROOM', 'NOUNVIS', 'DRESS', 'THIRDS', 'HEADROOM', 'LEADROOM', 'PACE', 'LONGTAKE', 'HEADFILL', 'PROPSCALE'];
+const HARD = ['LOGIC', 'FLOOR', 'CAMIN', 'CAMFACE', 'CROP', 'OCCL', 'FGBLOCK', 'SEAT', 'CONTACT', 'DIRECT', 'CARD', 'SUPPORT', 'CARRY', 'SETBLOCK', 'CAMROOM', 'NOUNVIS', 'ROLEVIS', 'DRESS', 'THIRDS', 'HEADROOM', 'LEADROOM', 'PACE', 'LONGTAKE', 'HEADFILL', 'PROPSCALE'];
 type G = {kind: string; key: string; f: number; msg: string};
 const out: G[] = [];
 

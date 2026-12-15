@@ -589,17 +589,17 @@
      "kit": "Sign",
      "props": {
       "s": [
-       0.46,
-       0.13
+       0.52,
+       0.18
       ],
-      "text": "ABOUT 4 POUNDS",
+      "text": "4 POUNDS",
       "bg": "#f3ead2",
       "fg": "#1a1a1a"
      },
      "p": [
       -3.47,
-      0.47,
-      5.62
+      0.82,
+      6.0
      ],
      "on": "air",
      "layer": "mid",
@@ -611,17 +611,17 @@
      "kit": "Sign",
      "props": {
       "s": [
-       0.46,
-       0.13
+       0.62,
+       0.18
       ],
-      "text": "OVER 1000 POUNDS",
+      "text": "1000+ POUNDS",
       "bg": "#e63b2e",
       "fg": "#fff6df"
      },
      "p": [
       -2.93,
-      0.47,
-      5.62
+      0.82,
+      6.0
      ],
      "on": "air",
      "layer": "mid",
@@ -1176,6 +1176,128 @@
      "rep": 5,
      "tint": "#9a8a78",
      "layer": "bg"
+    },
+    {
+     "id": "fg_plant_h",
+     "kind": "model",
+     "model": "potted_plant_01",
+     "p": [
+      3.3,
+      0,
+      10.0
+     ],
+     "ry": 2.1,
+     "layer": "fg",
+     "why": "foreground plant at the edge of the neighbour shot (near depth)"
+    },
+    {
+     "id": "fg_planter_i",
+     "kind": "model",
+     "model": "planter_box_01",
+     "p": [
+      -4.9,
+      0,
+      11.7
+     ],
+     "ry": 0.2,
+     "layer": "fg",
+     "why": "foreground planter at the edge of the toaster shot (near depth)"
+    },
+    {
+     "id": "fg_crate_j",
+     "kind": "model",
+     "model": "wooden_crate_02",
+     "p": [
+      -2.35,
+      0,
+      8.7
+     ],
+     "ry": 0.5,
+     "layer": "fg",
+     "why": "foreground crate at the edge of the digging shot (near depth)"
+    },
+    {
+     "id": "work_deck",
+     "kind": "kit",
+     "kit": "Bx",
+     "props": {
+      "s": [
+       4.4,
+       0.04,
+       3.4
+      ],
+      "c": "#d8c8a8",
+      "pbr": [
+       "planks",
+       0.5
+      ]
+     },
+     "p": [
+      -3.3,
+      0.02,
+      6.7
+     ],
+     "layer": "mid",
+     "why": "a plank deck under the work table, so the ground in the toaster shots is not one flat texture"
+    },
+    {
+     "id": "fg_plant_l",
+     "kind": "model",
+     "model": "potted_plant_01",
+     "p": [
+      -2.0,
+      0,
+      9.8
+     ],
+     "ry": 0.9,
+     "layer": "fg",
+     "why": "foreground plant at the edge of the opening shot (near depth)"
+    },
+    {
+     "id": "tag_parts",
+     "kind": "kit",
+     "kit": "Sign",
+     "props": {
+      "s": [
+       0.62,
+       0.18
+      ],
+      "text": "400 PARTS",
+      "bg": "#f3ead2",
+      "fg": "#1a1a1a"
+     },
+     "p": [
+      -5.4,
+      0.98,
+      7.05
+     ],
+     "ry": 0,
+     "on": "air",
+     "layer": "mid",
+     "why": "the label of the heap: about four hundred parts"
+    },
+    {
+     "id": "tag_mats",
+     "kind": "kit",
+     "kit": "Sign",
+     "props": {
+      "s": [
+       0.74,
+       0.18
+      ],
+      "text": "5 MATERIALS",
+      "bg": "#e63b2e",
+      "fg": "#fff6df"
+     },
+     "p": [
+      -5.4,
+      0.7,
+      8.25
+     ],
+     "ry": 0,
+     "on": "air",
+     "layer": "mid",
+     "why": "the label of the tray: the five materials he kept"
     }
    ]
   },
@@ -1604,7 +1726,7 @@
      "kind": "model",
      "model": "carved_wooden_plate",
      "p": [
-      2.0,
+      0.3,
       0.54,
       0.75
      ],
@@ -2129,7 +2251,7 @@
      "kind": "model",
      "model": "toaster",
      "p": [
-      0.7,
+      1.5,
       0.54,
       0.75
      ],
@@ -2233,7 +2355,7 @@
      "kind": "model",
      "model": "wall_socket",
      "p": [
-      1.45,
+      2.05,
       0.55,
       0.14
      ],
@@ -2246,7 +2368,7 @@
      "kind": "model",
      "model": "plug",
      "p": [
-      1.45,
+      2.05,
       0.42,
       0.9
      ],
@@ -2255,17 +2377,17 @@
      "path": [
       [
        19.52,
-       1.45,
-       1.3
+       2.4,
+       0.8
       ],
       [
-       19.78,
-       1.45,
-       1.3
+       19.9,
+       2.4,
+       0.8
       ],
       [
-       20.2,
-       1.45,
+       20.25,
+       2.05,
        0.42
       ]
      ],
@@ -2276,7 +2398,7 @@
      "kind": "model",
      "model": "toast",
      "p": [
-      0.69,
+      1.49,
       0.74,
       0.6890000000000001
      ],
@@ -2296,7 +2418,7 @@
      "kind": "model",
      "model": "toast",
      "p": [
-      0.69,
+      1.49,
       0.74,
       0.8109999999999999
      ],
@@ -2316,7 +2438,7 @@
      "kind": "model",
      "model": "toast",
      "p": [
-      0.69,
+      1.49,
       0.81,
       0.6890000000000001
      ],
@@ -2336,7 +2458,7 @@
      "kind": "model",
      "model": "toast",
      "p": [
-      0.69,
+      1.49,
       0.81,
       0.8109999999999999
      ],
@@ -2400,7 +2522,7 @@
       "scale": 1.0
      },
      "p": [
-      0.7,
+      1.5,
       0.9,
       0.75
      ],
@@ -2418,7 +2540,7 @@
       "scale": 1.0
      },
      "p": [
-      0.7,
+      1.5,
       0.95,
       0.75
      ],
@@ -2483,7 +2605,7 @@
       ]
      },
      "p": [
-      0.7,
+      1.5,
       0.8,
       0.8
      ],

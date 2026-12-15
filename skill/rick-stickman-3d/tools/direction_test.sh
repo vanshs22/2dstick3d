@@ -29,6 +29,12 @@ run "stand in a prop"   placement  'a=L("acting"); r=[r for r in a if r["who"]==
 run "people overlap"    placement  'a=L("acting"); g=[r for r in a if r["who"]=="goldman"][0]; w=[r for r in a if r["who"]=="grandma"][0]; w["blocking"]=[[0,[g["blocking"][0][1][0]+0.2,g["blocking"][0][1][1]]]]; S("acting",a)'
 run "flat set"          depth      'w=L("world"); [o.pop("layer",None) for p in w["places"].values() for o in p["objects"]]; S("world",w)'
 run "no horizon"        depth      'w=L("world"); p=w["places"]["garden"]; p["objects"]=[o for o in p["objects"] if o.get("kit")!="Land" and not any(k in (o["id"]+" "+str(o.get("model",""))).lower() for k in ("hill","tree","building","mountain","forest","sea","facade","skyline"))]; S("world",w)'
+run "no role mapped"    roles      's=L("story"); s.pop("roles",None); S("story",s)'
+run "one role two people" roles    's=L("story"); s["roles"]={"grandma":"mother","woman":"mother"}; S("story",s)'
+run "mother not on screen" roles   'a=L("acting"); a=[r for r in a if not (r["who"]=="grandma" and r["beat"]=="melt")]; S("acting",a)'
+run "price with no sign" numbers   'w=L("world"); [p.__setitem__("objects",[o for o in p["objects"] if o["id"] not in ("tag_shop","tag_home")]) for p in w["places"].values()]; S("world",w)'
+run "parts with wrong sign" numbers 'w=L("world"); [o["props"].__setitem__("text","700 PARTS") for p in w["places"].values() for o in p["objects"] if o["id"]=="tag_parts"]; S("world",w)'
+run "seven empty seconds" empty    's=L("shots"); [x.update({"sub":"prop:shop_toaster"}) for x in s if x["name"] in ("s2b","s4","s5")]; S("shots",s)'
 # beats: a full valid beats.json, then one lie
 BEATS=$(mktemp); node $SK/plan_beats.mjs --derive $V --print > $BEATS 2>/dev/null
 if [ -s $BEATS ]; then

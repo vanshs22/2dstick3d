@@ -50,7 +50,7 @@
    [
     0,
     [
-     -2.0,
+     -2.4,
      6.5
     ]
    ]
@@ -90,8 +90,8 @@
     "shop_toaster"
    ],
    [
-    5.4,
-    "home_toaster"
+    4.9,
+    "cam"
    ]
   ],
   "pose": [
@@ -101,7 +101,7 @@
    ],
    [
     4.9,
-    "point"
+    "proud"
    ],
    [
     6.3,
@@ -112,7 +112,7 @@
    [
     3.0,
     [
-     -2.0,
+     -2.4,
      6.5
     ]
    ]
@@ -313,7 +313,7 @@
   "gaze": [
    [
     15.3,
-    "grandma"
+    "woman"
    ]
   ],
   "pose": [
@@ -355,7 +355,7 @@
   "gaze": [
    [
     17.5,
-    "grandma"
+    "woman"
    ],
    [
     18.9,
@@ -393,25 +393,40 @@
   "gaze": [
    [
     19.55,
+    "plug"
+   ],
+   [
+    20.45,
     "wall_socket"
    ]
   ],
   "pose": [
    [
-    19.6,
-    "push"
+    19.52,
+    "point"
+   ],
+   [
+    20.45,
+    "present"
    ]
   ],
   "blocking": [
    [
-    19.52,
+    19.54,
     [
-     0.4,
-     4.5
+     2.65,
+     0.95
     ]
    ]
   ],
-  "contacts": []
+  "contacts": [
+   {
+    "hand": "right",
+    "object": "plug",
+    "from": 19.55,
+    "to": 20.4
+   }
+  ]
  },
  {
   "beat": "died",
@@ -498,7 +513,22 @@
     "present"
    ]
   ],
-  "blocking": [],
+  "blocking": [
+   [
+    23.5,
+    [
+     2.3,
+     2.9
+    ]
+   ],
+   [
+    26.6,
+    [
+     1.9,
+     3.5
+    ]
+   ]
+  ],
   "contacts": []
  },
  {
@@ -561,7 +591,7 @@
  },
  {
   "beat": "buy",
-  "who": "grandma",
+  "who": "woman",
   "emotion": "blunt",
   "energy": 0.6,
   "faces": [
@@ -747,8 +777,86 @@
    [
     23.5,
     [
-     -1.2,
-     4.5
+     -1.0,
+     4.4
+    ]
+   ]
+  ],
+  "contacts": []
+ },
+ {
+  "beat": "melt",
+  "who": "grandma",
+  "emotion": "watchful",
+  "energy": 0.4,
+  "faces": [
+   [
+    11.62,
+    "worried"
+   ],
+   [
+    12.5,
+    "neutral"
+   ],
+   [
+    13.4,
+    "worried"
+   ],
+   [
+    14.3,
+    "neutral"
+   ],
+   [
+    15.2,
+    "worried"
+   ],
+   [
+    16.1,
+    "neutral"
+   ],
+   [
+    17.0,
+    "worried"
+   ],
+   [
+    17.9,
+    "neutral"
+   ],
+   [
+    18.8,
+    "worried"
+   ]
+  ],
+  "gaze": [
+   [
+    11.62,
+    "goldman"
+   ],
+   [
+    16.0,
+    "woman"
+   ]
+  ],
+  "pose": [
+   [
+    11.62,
+    "cross"
+   ],
+   [
+    14.5,
+    "shrug"
+   ],
+   [
+    16.5,
+    "cross"
+   ]
+  ],
+  "blocking": [
+   [
+    11.62,
+    [
+     1.95,
+     5.55
     ]
    ]
   ],

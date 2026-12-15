@@ -19,10 +19,11 @@
   "sentence": "A man spent nine months building a toaster from scratch."
  },
  {
-  "show": "Close-up of the clean shop toaster with a four-pound tag, then the focus pulls to his lumpy home toaster with a thousand-pound tag.",
+  "show": "The shop toaster with a big 4 POUNDS tag; then Goldman proud beside his own lumpy toaster with a 1000+ POUNDS tag.",
   "subjects": [
    "shop_toaster",
-   "home_toaster"
+   "home_toaster",
+   "goldman"
   ],
   "action": [
    "none"
@@ -33,12 +34,12 @@
   "camera": "macro_slide",
   "link": {
    "kind": "contrast",
-   "why": "same shape, one clean and cheap, one lumpy and dear; the next shot swaps the pair for a pile of parts"
+   "why": "clean and cheap against lumpy and dear; the next shot swaps the pair for a heap of parts"
   },
   "sentence": "A shop one costs four pounds, his cost over one thousand."
  },
  {
-  "show": "A pile of about four hundred parts on a bench, the focus pulls to the five materials he kept in front.",
+  "show": "A heap of about four hundred parts on a bench; then a tray of the five materials he kept.",
   "subjects": [
    "toaster_parts",
    "five_materials"
@@ -100,10 +101,10 @@
   "sentence": "His plastic came from a dump, after snails ate his potato starch."
  },
  {
-  "show": "The neighbour talks to him, hand out: just buy one; he stands there stubborn.",
+  "show": "A neighbour (not his mother) talks to him, hand out: just buy one; he stands there stubborn.",
   "subjects": [
    "goldman",
-   "grandma"
+   "woman"
   ],
   "action": [
    "talk"
@@ -119,19 +120,20 @@
   "sentence": "His neighbour said, just buy one."
  },
  {
-  "show": "Close-up on the wall socket and the plug sliding into it, his home toaster beside.",
+  "show": "Goldman at the end of the counter pushes the plug into the wall socket; the toaster is beside it.",
   "subjects": [
+   "goldman",
    "wall_socket",
    "plug",
    "home_toaster_k"
   ],
   "action": [
-   "none"
+   "point"
   ],
   "face": [
-   "none"
+   "grin"
   ],
-  "camera": "drift",
+  "camera": "track",
   "link": {
    "kind": "action",
    "why": "the plug goes in and the toaster starts working in the same unbroken shot"
@@ -139,8 +141,9 @@
   "sentence": "He plugged it in anyway."
  },
  {
-  "show": "The bread toasts for a few seconds, then sparks and smoke: the toaster dies.",
+  "show": "The bread toasts for a few seconds, then sparks and smoke, and his face falls: the toaster dies.",
   "subjects": [
+   "goldman",
    "home_toaster_k",
    "wall_socket"
   ],
@@ -148,9 +151,9 @@
    "none"
   ],
   "face": [
-   "none"
+   "surprised"
   ],
-  "camera": "drift",
+  "camera": "track",
   "link": {
    "kind": "reveal",
    "why": "the smoke clears to show the two of them in the kitchen"
@@ -158,7 +161,7 @@
   "sentence": "It toasted bread for a few seconds, then it died."
  },
  {
-  "show": "Goldman in the kitchen, thoughtful, with his neighbour beside him and the cheap toaster on the table.",
+  "show": "In the kitchen, his mother beside him, Goldman thinks about what a toaster hides; the cheap toaster is on the table.",
   "subjects": [
    "goldman",
    "grandma",

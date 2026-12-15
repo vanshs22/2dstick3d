@@ -1,0 +1,74 @@
+{
+ "mother": [
+  "mother",
+  "mothers",
+  "mum",
+  "mom",
+  "mama"
+ ],
+ "father": [
+  "father",
+  "fathers",
+  "dad",
+  "papa"
+ ],
+ "neighbour": [
+  "neighbour",
+  "neighbours",
+  "neighbor",
+  "neighbors"
+ ],
+ "boss": [
+  "boss",
+  "manager"
+ ],
+ "wife": [
+  "wife"
+ ],
+ "husband": [
+  "husband"
+ ],
+ "teacher": [
+  "teacher"
+ ],
+ "friend": [
+  "friend",
+  "friends"
+ ],
+ "brother": [
+  "brother"
+ ],
+ "sister": [
+  "sister"
+ ],
+ "grandmother": [
+  "grandmother",
+  "grandma",
+  "granny",
+  "nan"
+ ],
+ "grandfather": [
+  "grandfather",
+  "grandpa"
+ ],
+ "son": [
+  "son"
+ ],
+ "daughter": [
+  "daughter"
+ ],
+ "cop": [
+  "cop",
+  "policeman",
+  "officer"
+ ],
+ "doctor": [
+  "doctor"
+ ],
+ "customer": [
+  "customer"
+ ],
+ "stranger": [
+  "stranger"
+ ]
+}
