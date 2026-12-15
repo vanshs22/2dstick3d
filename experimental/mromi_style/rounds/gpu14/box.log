@@ -1,0 +1,21 @@
+==LOG== [0s] start branch=claude/peaceful-maxwell-y030s6 videos=25_toaster mode=demo
+NVIDIA GeForce RTX 3060, 615.71.09
+==LOG== [0s] source download
+==LOG== [16s] source ok (f84f6fc)
+==LOG== [16s] node v22.12.0
+==LOG== [17s] venv ok (uv)
+==LOG== [24s] npm ok
+==LOG== [24s] chrome download
+==LOG== [36s] apt ok
+==LOG== [36s] python ok
+==LOG== [36s] assets ok
+==LOG== 46 of 46 models ok
+==LOG== [36s] assets: 62 models, 57 pbr files (495M)
+==LOG== [36s] setup done: chrome=/w/experimental/mromi_style/kit/node_modules/.remotion/chrome-headless-shell/158.0.8127.2-remotion-v3/linux64/chrome-headless-shell-linux64/chrome-headless-shell
+==LOG== [36s] nvidia graphics libs: egl vendor files: /etc/glvnd/egl_vendor.d:  /usr/share/glvnd/egl_vendor.d: 10_nvidia.json 50_mesa.json  | libEGL_nvidia.so.0 libEGL_nvidia.so.615.71.09 libGLX_nvidia.so.0 libGLX_nvidia.so.615.71.09 libnvidia-glcore.so.615.71.09  | vulkan icd: /etc/vulkan/icd.d: nvidia_icd.json  /usr/share/vulkan/icd.d: intel_hasvk_icd.x86_64.json intel_icd.x86_64.json lvp_icd.x86_64.json radeon_icd.x86_64.json virtio_icd.x86_64.json 
+==LOG== [36s] using GL=angle-egl P=5
+==LOG== [114s] 25_toaster: PLAN BUILD: PASS
+==OUT== 25_toaster.checks.txt 1032
+==LOG== [389s] 25_toaster: render 275s: Saved /tmp/25_toaster.full.mp4
+==OUT== 25_toaster.mp4 4842305
+==LOG== [397s] all done
