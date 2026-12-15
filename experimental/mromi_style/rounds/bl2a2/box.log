@@ -1,0 +1,44 @@
+==LOG== [0s] start branch=claude/peaceful-maxwell-y030s6 part=1-90 tag=a res=720x1280 samples=40
+==LOG== [29s] source ok
+==LOG== [62s] apt Processing triggers for libc-bin (2.35-0ubuntu3.6) ...
+==LOG== [62s] blender: /opt/blender-4.2.3-linux-x64/blender 
+==LOG== [62s] render 1-90, 1123 s allowed
+==LOG== [93s] frames 0/90 | [t    5.0s] character [t    5.0s] cameras  | Time:00:15.54 
+==LOG== [123s] frames 1/90 | [t    5.0s] character [t    5.0s] cameras  | Time:00:11.38 
+==LOG== [153s] frames 2/90 | [t    5.0s] character [t    5.0s] cameras  | Time:00:08.01 
+==LOG== [183s] frames 3/90 | [t    5.0s] character [t    5.0s] cameras  | Time:00:07.98 
+==LOG== [213s] frames 4/90 | [t    5.0s] character [t    5.0s] cameras  | Time:00:07.09 
+==LOG== [243s] frames 5/90 | [t    5.0s] character [t    5.0s] cameras  | Time:00:06.13 
+==LOG== [273s] frames 6/90 | [t    5.0s] character [t    5.0s] cameras  | Time:00:08.48 
+==LOG== [303s] frames 7/90 | [t    5.0s] character [t    5.0s] cameras  | Time:00:08.46 
+==LOG== [333s] frames 8/90 | [t    5.0s] character [t    5.0s] cameras  | Time:00:05.90 
+==LOG== [363s] frames 9/90 | [t    5.0s] character [t    5.0s] cameras  | Time: 
+==LOG== [394s] frames 9/90 | [t    5.0s] character [t    5.0s] cameras  | Time:00:10.70 
+==LOG== [425s] frames 10/90 | [t    5.0s] character [t    5.0s] cameras  | Time:00:10.64 
+==LOG== [456s] frames 11/90 | [t    5.0s] character [t    5.0s] cameras  | Time:00:11.25 
+==LOG== [487s] frames 12/90 | [t    5.0s] character [t    5.0s] cameras  | Time:00:10.48 
+==LOG== [517s] frames 13/90 | [t    5.0s] character [t    5.0s] cameras  | Time:00:10.49 
+==LOG== [548s] frames 14/90 | [t    5.0s] character [t    5.0s] cameras  | Time:00:10.73 
+==LOG== [579s] frames 15/90 | [t    5.0s] character [t    5.0s] cameras  | Time:00:07.95 
+==LOG== [610s] frames 16/90 | [t    5.0s] character [t    5.0s] cameras  | Time:00:10.91 
+==LOG== [640s] frames 17/90 | [t    5.0s] character [t    5.0s] cameras  | Time:00:10.73 
+==LOG== [670s] frames 19/90 | [t    5.0s] character [t    5.0s] cameras  | Time:00:01.61 
+==LOG== [700s] frames 20/90 | [t    5.0s] character [t    5.0s] cameras  | Time:00:03.14 
+==LOG== [730s] frames 21/90 | [t    5.0s] character [t    5.0s] cameras  | Time:00:05.45 
+==LOG== [760s] frames 22/90 | [t    5.0s] character [t    5.0s] cameras  | Time:00:07.05 
+==LOG== [792s] frames 23/90 | [t    5.0s] character [t    5.0s] cameras  | Time:00:05.83 
+==LOG== [822s] frames 24/90 | [t    5.0s] character [t    5.0s] cameras  | Time:00:01.12 
+==LOG== [852s] frames 24/90 | [t    5.0s] character [t    5.0s] cameras  | Time:00:31.26 
+==LOG== [883s] frames 25/90 | [t    5.0s] character [t    5.0s] cameras  | Time:00:09.49 
+==LOG== [914s] frames 26/90 | [t    5.0s] character [t    5.0s] cameras  | Time:00:10.56 
+==LOG== [944s] frames 27/90 | [t    5.0s] character [t    5.0s] cameras  | Time:00:10.83 
+==LOG== [975s] frames 28/90 | [t    5.0s] character [t    5.0s] cameras  | Time:00:10.74 
+==LOG== [1005s] frames 29/90 | [t    5.0s] character [t    5.0s] cameras  | Time:00:26.92 
+==LOG== [1035s] frames 30/90 | [t    5.0s] character [t    5.0s] cameras  | Time:00:10.64 
+==LOG== [1066s] frames 31/90 | [t    5.0s] character [t    5.0s] cameras  | Time:00:10.98 
+==LOG== [1098s] frames 32/90 | [t    5.0s] character [t    5.0s] cameras  | Time:00:10.70 
+==LOG== [1129s] frames 33/90 | [t    5.0s] character [t    5.0s] cameras  | Time:00:10.14 
+==LOG== [1161s] frames 34/90 | [t    5.0s] character [t    5.0s] cameras  | Time:00:10.83 
+==LOG== [1191s] frames 35/90 | [t    5.0s] character [t    5.0s] cameras  | Time:00:10.65 
+==LOG== [1191s] blender done: 35 frames; 
+==LOG== [1193s] all done

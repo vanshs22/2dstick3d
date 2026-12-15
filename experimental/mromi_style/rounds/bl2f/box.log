@@ -1,0 +1,19 @@
+==LOG== [0s] start branch=claude/peaceful-maxwell-y030s6 part=64-90 tag=f res=720x1280 samples=40
+==LOG== [25s] source ok
+==LOG== [40s] apt Processing triggers for libc-bin (2.35-0ubuntu3.6) ...
+==LOG== [53s] blender: /opt/blender-4.2.3-linux-x64/blender 
+==LOG== [53s] render 64-90, 1149 s allowed
+==LOG== [83s] frames 1/27 | [t    4.9s] character [t    4.9s] cameras  | Time:00:03.44 
+==LOG== [113s] frames 4/27 | [t    4.9s] character [t    4.9s] cameras  | Time:00:01.83 
+==LOG== [144s] frames 6/27 | [t    4.9s] character [t    4.9s] cameras  | Time:00:03.25 
+==LOG== [174s] frames 8/27 | [t    4.9s] character [t    4.9s] cameras  | Time:00:12.05 
+==LOG== [204s] frames 11/27 | [t    4.9s] character [t    4.9s] cameras  | Time:00:03.22 
+==LOG== [234s] frames 13/27 | [t    4.9s] character [t    4.9s] cameras  | Time:00:03.24 
+==LOG== [264s] frames 16/27 | [t    4.9s] character [t    4.9s] cameras  | Time:00:00.61 
+==LOG== [294s] frames 18/27 | [t    4.9s] character [t    4.9s] cameras  | Time:00:03.28 
+==LOG== [324s] frames 20/27 | [t    4.9s] character [t    4.9s] cameras  | Time:00:11.62 
+==LOG== [354s] frames 23/27 | [t    4.9s] character [t    4.9s] cameras  | Time:00:03.33 
+==LOG== [385s] frames 25/27 | [t    4.9s] character [t    4.9s] cameras  | Time:00:04.08 
+==LOG== [415s] frames 27/27 | [t    4.9s] character [t    4.9s] cameras  | Time: 
+==LOG== [415s] blender done: 27 frames; 
+==LOG== [416s] all done

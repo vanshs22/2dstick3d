@@ -1,0 +1,32 @@
+==LOG== [0s] start branch=claude/peaceful-maxwell-y030s6 part=36-63 tag=e res=720x1280 samples=40
+==LOG== [37s] source ok
+==LOG== [59s] apt Processing triggers for libc-bin (2.35-0ubuntu3.6) ...
+==LOG== [64s] blender: /opt/blender-4.2.3-linux-x64/blender 
+==LOG== [64s] render 36-63, 1141 s allowed
+==LOG== [94s] frames 0/28 | [t    4.1s] character [t    4.1s] cameras  | Time:00:08.91 
+==LOG== [124s] frames 1/28 | [t    4.1s] character [t    4.1s] cameras  | Time:00:04.72 
+==LOG== [154s] frames 3/28 | [t    4.1s] character [t    4.1s] cameras  | Time: 
+==LOG== [184s] frames 4/28 | [t    4.1s] character [t    4.1s] cameras  | Time:00:03.94 
+==LOG== [214s] frames 5/28 | [t    4.1s] character [t    4.1s] cameras  | Time:00:03.97 
+==LOG== [244s] frames 6/28 | [t    4.1s] character [t    4.1s] cameras  | Time:00:03.94 
+==LOG== [274s] frames 7/28 | [t    4.1s] character [t    4.1s] cameras  | Time:00:04.01 
+==LOG== [304s] frames 8/28 | [t    4.1s] character [t    4.1s] cameras  | Time:00:03.95 
+==LOG== [334s] frames 10/28 | [t    4.1s] character [t    4.1s] cameras  | Time:00:00.78 
+==LOG== [364s] frames 11/28 | [t    4.1s] character [t    4.1s] cameras  | Time:00:03.94 
+==LOG== [394s] frames 12/28 | [t    4.1s] character [t    4.1s] cameras  | Time:00:03.99 
+==LOG== [424s] frames 13/28 | [t    4.1s] character [t    4.1s] cameras  | Time:00:03.94 
+==LOG== [454s] frames 14/28 | [t    4.1s] character [t    4.1s] cameras  | Time:00:03.97 
+==LOG== [484s] frames 15/28 | [t    4.1s] character [t    4.1s] cameras  | Time:00:03.99 
+==LOG== [514s] frames 17/28 | [t    4.1s] character [t    4.1s] cameras  | Time:00:02.43 
+==LOG== [544s] frames 18/28 | [t    4.1s] character [t    4.1s] cameras  | Time:00:03.97 
+==LOG== [574s] frames 19/28 | [t    4.1s] character [t    4.1s] cameras  | Time:00:03.95 
+==LOG== [604s] frames 20/28 | [t    4.1s] character [t    4.1s] cameras  | Time:00:03.96 
+==LOG== [634s] frames 21/28 | [t    4.1s] character [t    4.1s] cameras  | Time:00:03.96 
+==LOG== [664s] frames 22/28 | [t    4.1s] character [t    4.1s] cameras  | Time:00:03.95 
+==LOG== [694s] frames 24/28 | [t    4.1s] character [t    4.1s] cameras  | Time:00:03.63 
+==LOG== [724s] frames 25/28 | [t    4.1s] character [t    4.1s] cameras  | Time:00:03.95 
+==LOG== [755s] frames 26/28 | [t    4.1s] character [t    4.1s] cameras  | Time:00:03.99 
+==LOG== [785s] frames 27/28 | [t    4.1s] character [t    4.1s] cameras  | Time:00:04.03 
+==LOG== [815s] frames 28/28 | [t    4.1s] character [t    4.1s] cameras  | Time: 
+==LOG== [815s] blender done: 28 frames; 
+==LOG== [816s] all done

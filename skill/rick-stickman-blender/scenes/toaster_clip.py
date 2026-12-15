@@ -115,8 +115,8 @@ furn = glb('crucible_furnace/crucible_furnace.glb', 'furnace', (5.9, 4.4, 0), sc
 fire = sbl.cylinder('furnace_glow', r=0.22, h=0.01, loc=(5.9, 4.4, 0.6 * 1.5 - 0.02), mat=sbl.principled('glow', '#ff7a1c', emit='#ff6a10', emit_strength=14.0), col=C['SET'])
 fl = bpy.data.lights.new('furnace_light', 'POINT'); fl.energy = 450; fl.color = hexlin('#ff8a3c')[:3]; fl.shadow_soft_size = 0.25; flo = bpy.data.objects.new('furnace_light', fl); sbl.link(flo, C['SET']); flo.location = (5.9, 4.1, 1.2)
 for i, (x, y) in enumerate([(3.0, 2.9), (4.9, 2.3), (5.2, 3.2)]): sbl.sphere(f'mound{i}', r=(0.5, 0.4, 0.2), loc=(x, y, 0.02), mat=dm, col=C['SET'])
-glb('planter_box_01/planter_box_01.gltf', 'planter', (2.4, 0.8, 0), scale=1.2, rz=0.3, col=C['SET'])
-glb('potted_plant_01/potted_plant_01.gltf', 'plant_fg', (1.1, 0.7, 0), scale=1.1, col=C['SET'])
+glb('planter_box_01/planter_box_01.gltf', 'planter', (-3.9, 0.6, 0), scale=1.2, rz=0.3, col=C['SET'])
+glb('potted_plant_01/potted_plant_01.gltf', 'plant_fg', (3.3, 0.9, 0), scale=1.1, col=C['SET'])
 glb('wooden_crate_02/wooden_crate_02.gltf', 'crate', (-2.6, 1.0, 0), scale=1.1, rz=0.5, col=C['SET'])
 shovel = glb('shovel/shovel.glb', 'shovel', (3.2, 3.0, 0), scale=1.3, col=C['SET'])
 glb('shovel/shovel.glb', 'shovel_stuck', (-3.2, 1.6, 0), scale=1.3, rz=0.0, col=C['SET']).rotation_euler = (math.radians(12), 0, 0.4)
@@ -169,11 +169,11 @@ def shot(name, f0, f1, a, b, ta, tb, focal, fstop, foc_a=None, foc_b=None):
     sbl.key_focus(cam, foc_a or (Vector(ta) - Vector(a)).length, f0); sbl.key_focus(cam, foc_b or (Vector(tb) - Vector(b)).length, f1 - 1)
     C['CAMERA'].objects.link(cam) if cam.name not in C['CAMERA'].objects else None; sc.collection.objects.unlink(cam) if cam.name in sc.collection.objects else None
     sbl.ease_all(cam, 'BEZIER'); sbl.cut_to(sc, cam, f0); return cam
-c1 = shot('s1', fr(0), fr(3.33), (1.9, -3.6, 1.15), (0.9, -0.9, 1.0), (-0.3, 3.0, 0.75), (0.1, 2.6, 0.85), 35, 8.0)
-c2 = shot('s2', fr(3.33), fr(4.95), (-2.55, 1.15, 1.18), (-1.9, 1.15, 1.18), (-1.75, 3.0, 0.98), (-1.55, 3.0, 1.0), 35, 2.8)
+c1 = shot('s1', fr(0), fr(3.33), (1.6, -2.6, 1.2), (0.65, 0.3, 1.0), (-0.3, 3.0, 0.8), (-0.05, 2.6, 0.85), 35, 8.0)
+c2 = shot('s2', fr(3.33), fr(4.95), (-1.6, 0.1, 1.15), (-0.9, 0.1, 1.15), (-1.55, 3.0, 0.98), (-0.85, 3.0, 0.98), 24, 4.0)
 c2b = shot('s2b', fr(4.95), fr(6.96), (4.4, -1.6, 1.3), (4.1, -1.5, 1.3), (-0.45, 3.0, 0.85), (-0.35, 3.0, 0.85), 35, 8.0)
 c3 = shot('s3', fr(6.96), fr(9.95), (-5.7, 1.2, 1.5), (-4.7, 1.2, 1.35), (-5.15, 3.1, 0.85), (-4.8, 2.85, 0.8), 28, 2.8)
-c4 = shot('s4', fr(9.95), fr(12.0) + 1, (1.6, -1.0, 1.25), (2.4, -0.7, 1.2), (3.9, 3.0, 0.7), (4.2, 3.2, 0.75), 35, 5.6)
+c4 = shot('s4', fr(9.95), fr(12.0) + 1, (2.3, -1.0, 1.25), (3.0, -0.7, 1.2), (3.75, 3.0, 0.7), (4.05, 3.2, 0.75), 35, 5.6)
 sc.camera = c1
 T('cameras')
 

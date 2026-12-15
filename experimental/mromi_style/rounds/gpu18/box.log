@@ -1,0 +1,21 @@
+==LOG== [0s] start branch=claude/peaceful-maxwell-y030s6 videos=25_toaster mode=demo
+==LOG== [0s] source download
+==LOG== [72s] source ok (1d4fae8)
+==LOG== [72s] node v22.12.0
+==LOG== [73s] venv ok (uv)
+==LOG== [77s] npm ok
+==LOG== [77s] chrome download
+==LOG== [82s] apt ok
+==LOG== [82s] python ok
+==LOG== [112s] still running: assets | node_modules 703MB, chrome 243MB, models 62, pbr 0, last npm: angelog: https://github.com/npm/cli/releases/tag/v12.2.3 npm notice To update run: npm install -g n
+==LOG== [152s] still running: assets | node_modules 703MB, chrome 243MB, models 62, pbr 0, last npm: angelog: https://github.com/npm/cli/releases/tag/v12.2.3 npm notice To update run: npm install -g n
+==LOG== [193s] still running: assets | node_modules 703MB, chrome 243MB, models 62, pbr 0, last npm: angelog: https://github.com/npm/cli/releases/tag/v12.2.3 npm notice To update run: npm install -g n
+==LOG== [205s] assets ok
+==LOG== 46 of 46 models ok
+==LOG== [205s] assets: 62 models, 57 pbr files (495M)
+==LOG== [205s] setup done: chrome=/w/experimental/mromi_style/kit/node_modules/.remotion/chrome-headless-shell/158.0.8127.2-remotion-v3/linux64/chrome-headless-shell-linux64/chrome-headless-shell
+==LOG== [205s] nvidia graphics libs: egl vendor files: /etc/glvnd/egl_vendor.d:  /usr/share/glvnd/egl_vendor.d: 10_nvidia.json 50_mesa.json  | libEGL_nvidia.so.0 libEGL_nvidia.so.570.211.01 libGLX_nvi
+==LOG== [205s] using GL=angle-egl P=5
+==LOG== [281s] 25_toaster: PLAN BUILD: PASS
+==LOG== [512s] 25_toaster: render 231s: Saved /tmp/25_toaster.full.mp4
+==LOG== [519s] all done
