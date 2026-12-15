@@ -1,12 +1,124 @@
 [
-  {"name": "loss", "words": ["died", "dies", "dead", "broke", "broken", "failed", "fails", "lost", "ruined", "crashed", "burned", "burnt", "exploded", "destroyed", "gone", "stolen", "vanished"],
-   "ok": ["sad", "worried", "shock", "surprised", "tired", "angry", "rage"], "why": "something is lost or breaks: the face must register it, not stay neutral or smiling"},
-  {"name": "win", "words": ["won", "wins", "winner", "best", "finished", "succeeded", "proud", "perfect", "love", "loved", "cheered", "saved"],
-   "ok": ["happy", "proud", "grin", "smug", "wink"], "why": "a win or a joy: the face is pleased"},
-  {"name": "shock", "words": ["suddenly", "shocked", "screamed", "gasped", "impossible", "disaster", "exploded", "thousand"],
-   "ok": ["shock", "surprised", "worried", "angry", "rage"], "why": "a number or event that is meant to land hard: the face reacts"},
-  {"name": "doubt", "words": ["doubted", "doubt", "worried", "afraid", "nervous", "scared", "careful", "warned", "refused"],
-   "ok": ["worried", "sad", "tired", "shock", "angry", "fake"], "why": "fear or doubt on the face"},
-  {"name": "smug", "words": ["clever", "tricked", "fooled", "secret", "plan", "anyway", "stubborn"],
-   "ok": ["smug", "smirk", "grin", "wink", "proud", "fake", "angry"], "why": "a sly or stubborn beat"}
+ {
+  "name": "loss",
+  "words": [
+   "died",
+   "dies",
+   "dead",
+   "broke",
+   "broken",
+   "failed",
+   "fails",
+   "lost",
+   "ruined",
+   "crashed",
+   "burned",
+   "burnt",
+   "exploded",
+   "destroyed",
+   "gone",
+   "stolen",
+   "vanished"
+  ],
+  "ok": [
+   "sad",
+   "worried",
+   "shock",
+   "surprised",
+   "tired",
+   "angry",
+   "rage"
+  ],
+  "why": "something is lost or breaks: the face must register it, not stay neutral or smiling"
+ },
+ {
+  "name": "win",
+  "words": [
+   "won",
+   "wins",
+   "winner",
+   "best",
+   "finished",
+   "succeeded",
+   "proud",
+   "perfect",
+   "love",
+   "loved",
+   "cheered",
+   "saved"
+  ],
+  "ok": [
+   "happy",
+   "proud",
+   "grin",
+   "smug",
+   "wink"
+  ],
+  "why": "a win or a joy: the face is pleased"
+ },
+ {
+  "name": "shock",
+  "words": [
+   "suddenly",
+   "shocked",
+   "screamed",
+   "gasped",
+   "impossible",
+   "disaster",
+   "exploded"
+  ],
+  "ok": [
+   "shock",
+   "surprised",
+   "worried",
+   "angry",
+   "rage"
+  ],
+  "why": "a number or event that is meant to land hard: the face reacts"
+ },
+ {
+  "name": "doubt",
+  "words": [
+   "doubted",
+   "doubt",
+   "worried",
+   "afraid",
+   "nervous",
+   "scared",
+   "careful",
+   "warned",
+   "refused"
+  ],
+  "ok": [
+   "worried",
+   "sad",
+   "tired",
+   "shock",
+   "angry",
+   "fake"
+  ],
+  "why": "fear or doubt on the face"
+ },
+ {
+  "name": "smug",
+  "words": [
+   "clever",
+   "tricked",
+   "fooled",
+   "secret",
+   "plan",
+   "anyway",
+   "stubborn"
+  ],
+  "ok": [
+   "smug",
+   "smirk",
+   "grin",
+   "wink",
+   "proud",
+   "fake",
+   "angry"
+  ],
+  "why": "a sly or stubborn beat"
+ }
 ]

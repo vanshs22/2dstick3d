@@ -232,7 +232,11 @@
      "id": "garden_lamp_1",
      "kind": "model",
      "model": "street_lamp_01",
-     "p": [2.6, 0, 3.2],
+     "p": [
+      2.6,
+      0,
+      3.2
+     ],
      "why": "a park lamp by the path",
      "layer": "mid"
     },
@@ -2463,6 +2467,29 @@
      ],
      "layer": "mid",
      "why": "a second warm rug in front of the counter so the planks are not the whole frame"
+    },
+    {
+     "id": "fx_toaster_glow",
+     "kind": "kit",
+     "kit": "Fire",
+     "props": {
+      "c": "#ff7a2a",
+      "i": 7,
+      "r": 1.0,
+      "size": 0.12,
+      "on": [
+       20.3,
+       23.0
+      ]
+     },
+     "p": [
+      0.7,
+      0.8,
+      0.8
+     ],
+     "on": "air",
+     "layer": "mid",
+     "why": "the toaster's elements glow while the bread toasts (flicker, and the light reaches the nearby faces)"
     }
    ]
   }

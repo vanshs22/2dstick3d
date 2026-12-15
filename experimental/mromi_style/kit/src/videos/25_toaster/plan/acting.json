@@ -87,12 +87,24 @@
   "gaze": [
    [
     3.3,
+    "shop_toaster"
+   ],
+   [
+    5.4,
     "home_toaster"
    ]
   ],
   "pose": [
    [
     3.3,
+    "present"
+   ],
+   [
+    4.9,
+    "point"
+   ],
+   [
+    6.3,
     "present"
    ]
   ],
@@ -447,7 +459,7 @@
   "beat": "hides",
   "who": "goldman",
   "emotion": "thoughtful",
-  "energy": 0.4,
+  "energy": 0.8,
   "faces": [
    [
     23.55,
@@ -478,6 +490,10 @@
     "think"
    ],
    [
+    24.45,
+    "shrug"
+   ],
+   [
     25.15,
     "present"
    ]
@@ -489,7 +505,7 @@
   "beat": "morning",
   "who": "goldman",
   "emotion": "calm",
-  "energy": 0.4,
+  "energy": 0.8,
   "faces": [
    [
     26.2,
@@ -528,8 +544,16 @@
     "proud"
    ],
    [
+    27.15,
+    "bounce"
+   ],
+   [
+    27.95,
+    "proud"
+   ],
+   [
     28.8,
-    "idle"
+    "wave"
    ]
   ],
   "blocking": [],
@@ -616,7 +640,7 @@
   "beat": "morning",
   "who": "grandma",
   "emotion": "warm",
-  "energy": 0.4,
+  "energy": 0.8,
   "faces": [
    [
     19.9,
@@ -703,17 +727,25 @@
     "idle"
    ],
    [
+    26.4,
+    "point"
+   ],
+   [
     27.2,
     "talk"
    ],
    [
-    28.8,
+    28.2,
+    "bounce"
+   ],
+   [
+    28.9,
     "idle"
    ]
   ],
   "blocking": [
    [
-    23.54,
+    23.5,
     [
      -1.2,
      4.5

@@ -21,7 +21,6 @@
   "intent": "detail",
   "sub": "prop:shop_toaster+prop:home_toaster",
   "from": "CU",
-  "type": "insert",
   "move": "macro_slide",
   "curve": "lin",
   "start": "shop",
@@ -38,7 +37,8 @@
   "side": -20,
   "angle": "eye",
   "amount": 0.0,
-  "why": "the shop toaster (four pounds) then his own, lumpy (one thousand): focus pulls from one to the other on 'his'"
+  "why": "the shop toaster (four pounds) then his own, lumpy (one thousand): focus pulls from one to the other on 'his'",
+  "type": "insert"
  },
  {
   "name": "s3",
