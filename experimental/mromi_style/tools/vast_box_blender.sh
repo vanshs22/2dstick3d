@@ -7,7 +7,8 @@ T0=$(date +%s); log() { echo "==LOG== [$(( $(date +%s) - T0 ))s] $*"; }
 GH=vanshs22/2dstick3d; PART=${PART:-1-180}; TAG=${TAG:-part}; RES=${RES:-720x1280}; SAMPLES=${SAMPLES:-48}; SCENE=${SCENE:-toaster_clip.py}; GRASS=${GRASS:-1.0}; TOKEN=${TOKEN:-t$RANDOM}
 export DEBIAN_FRONTEND=noninteractive
 log "start branch=$BRANCH part=$PART tag=$TAG res=$RES samples=$SAMPLES"; nvidia-smi --query-gpu=name,driver_version --format=csv,noheader || log "no nvidia-smi"
-( apt-get update -qq && apt-get install -y -qq --no-install-recommends ca-certificates curl ffmpeg xz-utils python3 libxxf86vm1 libsm6 libice6 libxi6 libxkbcommon0 libgl1 libxrender1 libxfixes3 libegl1 libx11-6 libxext6 fonts-dejavu-core ) >/tmp/apt.log 2>&1 & PA=$!
+( apt-get update -qq && apt-get install -y -qq --no-install-recommends ca-certificates curl xz-utils ) >/tmp/apt0.log 2>&1   # xz first: the Blender tarball is piped into tar xJ
+( apt-get install -y -qq --no-install-recommends ffmpeg python3 libxxf86vm1 libsm6 libice6 libxi6 libxkbcommon0 libgl1 libxrender1 libxfixes3 libegl1 libx11-6 libxext6 fonts-dejavu-core ) >/tmp/apt.log 2>&1 & PA=$!
 mkdir -p /w /out /srv/$TOKEN /opt
 ( for U in https://mirrors.ocf.berkeley.edu/blender/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz https://ftp.nluug.nl/pub/graphics/blender/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz; do curl -fsSL -m 420 "$U" | tar xJ -C /opt && break; done ) >/tmp/blender_dl.log 2>&1 & PB=$!
 command -v curl >/dev/null || { wait $PA; }
