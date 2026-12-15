@@ -1,247 +1,253 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "plan/shots.schema.json",
-  "title": "shots.json: the Shot list (Task 2 Shot + scene, transition, cut_word)",
-  "type": "array",
-  "minItems": 1,
-  "items": {
-    "$ref": "#/$defs/shot"
-  },
-  "$defs": {
-    "wordRef": {
-      "oneOf": [
-        {
-          "type": "string",
-          "pattern": "^[^#\\s]+(#[1-9][0-9]*)?$"
-        },
-        {
-          "type": "number",
-          "minimum": 0
-        }
-      ]
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "plan/shots.schema.json",
+ "title": "shots.json: the Shot list (Task 2 Shot + scene, transition, cut_word)",
+ "type": "array",
+ "minItems": 1,
+ "items": {
+  "$ref": "#/$defs/shot"
+ },
+ "$defs": {
+  "wordRef": {
+   "oneOf": [
+    {
+     "type": "string",
+     "pattern": "^[^#\\s]+(#[1-9][0-9]*)?$"
     },
-    "size": {
-      "enum": [
-        "ECU",
-        "CU",
-        "MCU",
-        "MS",
-        "FS",
-        "WS",
-        "EWS"
-      ]
-    },
-    "shot": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "name",
-        "scene",
-        "intent",
-        "sub",
-        "from",
-        "start",
-        "land",
-        "why"
-      ],
-      "properties": {
-        "name": {
-          "type": "string",
-          "minLength": 1
-        },
-        "scene": {
-          "type": "string",
-          "minLength": 1
-        },
-        "intent": {
-          "enum": [
-            "establish",
-            "tension",
-            "reveal",
-            "relation",
-            "follow",
-            "awe",
-            "shock",
-            "detail",
-            "calm",
-            "transition"
-          ]
-        },
-        "sub": {
-          "type": "string",
-          "minLength": 1,
-          "description": "who | arms:who | prop:name | pos:x,y,z,r; object ids joined by +"
-        },
-        "from": {
-          "$ref": "#/$defs/size"
-        },
-        "to": {
-          "$ref": "#/$defs/size"
-        },
-        "angle": {
-          "enum": [
-            "low",
-            "eye",
-            "high",
-            "ots",
-            "top"
-          ]
-        },
-        "side": {
-          "type": "number"
-        },
-        "lens": {
-          "enum": [
-            "wide",
-            "normal",
-            "long",
-            "macro"
-          ]
-        },
-        "move": {
-          "enum": [
-            "push",
-            "pull",
-            "swing",
-            "track",
-            "crane_up",
-            "crane_down",
-            "tilt_up",
-            "zoom",
-            "macro_slide",
-            "drift",
-            "whip"
-          ]
-        },
-        "start": {
-          "$ref": "#/$defs/wordRef"
-        },
-        "land": {
-          "$ref": "#/$defs/wordRef"
-        },
-        "hold": {
-          "type": "number",
-          "minimum": 0
-        },
-        "curve": {
-          "enum": [
-            "io",
-            "out",
-            "in",
-            "snap",
-            "lin"
-          ]
-        },
-        "amount": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 1
-        },
-        "fg": {
-          "type": "string",
-          "minLength": 1
-        },
-        "why": {
-          "type": "string",
-          "minLength": 1,
-          "pattern": "\\S"
-        },
-        "transition": {
-          "enum": [
-            "cut",
-            "dissolve4",
-            "whip"
-          ]
-        },
-        "cut_word": {
-          "$ref": "#/$defs/wordRef"
-        },
-        "symmetry": {
-          "type": "boolean",
-          "description": "deliberately centred, symmetric framing: exempts the shot from the THIRDS gate"
-        },
-        "focal": {
-          "enum": [
-            18,
-            24,
-            35,
-            50,
-            85,
-            100
-          ],
-          "description": "focal length in mm (Super35, see references/LENS.md); overrides `lens`"
-        },
-        "fstop": {
-          "type": "number",
-          "minimum": 1,
-          "maximum": 22,
-          "description": "aperture; default 8 (deep focus: 139 of 164 reference shots). Shallow (2.8-4) only on a close-up that asks for it."
-        },
-        "focus": {
-          "oneOf": [
-            {
-              "type": "number",
-              "exclusiveMinimum": 0
-            },
-            {
-              "type": "string",
-              "minLength": 1
-            }
-          ],
-          "description": "focus distance in real metres, or a subject id; default = the framed subject"
-        },
-        "pull": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "to",
-            "dur"
-          ],
-          "properties": {
-            "to": {
-              "oneOf": [
-                {
-                  "type": "number",
-                  "exclusiveMinimum": 0
-                },
-                {
-                  "type": "string",
-                  "minLength": 1
-                }
-              ]
-            },
-            "at_word": {
-              "$ref": "#/$defs/wordRef"
-            },
-            "at_s": {
-              "type": "number",
-              "minimum": 0
-            },
-            "dur": {
-              "type": "number",
-              "exclusiveMinimum": 0
-            }
-          },
-          "description": "focus pull: from at_word / at_s the focus travels to `to` (metres or subject id) in dur seconds"
-        },
-        "rig": {
-          "enum": [
-            "handheld"
-          ],
-          "description": "REMOVED: handheld is not used (references are never shaken). plan_lint rule handheld rejects it."
-        },
-        "type": {
-          "enum": [
-            "ots",
-            "two",
-            "single",
-            "insert",
-            "pov",
-            "wide"
-          ],
-          "description": "shot type; ots needs fg, insert needs a prop: sub (see references/LENS.md)"
-        }
-      }
+    {
+     "type": "number",
+     "minimum": 0
     }
+   ]
+  },
+  "size": {
+   "enum": [
+    "ECU",
+    "CU",
+    "MCU",
+    "MS",
+    "FS",
+    "WS",
+    "EWS"
+   ]
+  },
+  "shot": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "name",
+    "scene",
+    "intent",
+    "sub",
+    "from",
+    "start",
+    "land",
+    "why"
+   ],
+   "properties": {
+    "name": {
+     "type": "string",
+     "minLength": 1
+    },
+    "scene": {
+     "type": "string",
+     "minLength": 1
+    },
+    "intent": {
+     "enum": [
+      "establish",
+      "tension",
+      "reveal",
+      "relation",
+      "follow",
+      "awe",
+      "shock",
+      "detail",
+      "calm",
+      "transition"
+     ]
+    },
+    "sub": {
+     "type": "string",
+     "minLength": 1,
+     "description": "who | arms:who | prop:name | pos:x,y,z,r; object ids joined by +"
+    },
+    "from": {
+     "$ref": "#/$defs/size"
+    },
+    "to": {
+     "$ref": "#/$defs/size"
+    },
+    "angle": {
+     "enum": [
+      "low",
+      "eye",
+      "high",
+      "ots",
+      "top"
+     ]
+    },
+    "side": {
+     "type": "number"
+    },
+    "lens": {
+     "enum": [
+      "wide",
+      "normal",
+      "long",
+      "macro"
+     ]
+    },
+    "move": {
+     "enum": [
+      "push",
+      "pull",
+      "swing",
+      "track",
+      "crane_up",
+      "crane_down",
+      "tilt_up",
+      "zoom",
+      "macro_slide",
+      "drift",
+      "whip"
+     ]
+    },
+    "start": {
+     "$ref": "#/$defs/wordRef"
+    },
+    "land": {
+     "$ref": "#/$defs/wordRef"
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0
+    },
+    "curve": {
+     "enum": [
+      "io",
+      "out",
+      "in",
+      "snap",
+      "lin"
+     ]
+    },
+    "amount": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "fg": {
+     "type": "string",
+     "minLength": 1
+    },
+    "why": {
+     "type": "string",
+     "minLength": 1,
+     "pattern": "\\S"
+    },
+    "transition": {
+     "enum": [
+      "cut",
+      "dissolve4",
+      "whip"
+     ]
+    },
+    "cut_word": {
+     "$ref": "#/$defs/wordRef"
+    },
+    "symmetry": {
+     "type": "boolean",
+     "description": "deliberately centred, symmetric framing: exempts the shot from the THIRDS gate"
+    },
+    "focal": {
+     "enum": [
+      18,
+      24,
+      35,
+      50,
+      85,
+      100
+     ],
+     "description": "focal length in mm (Super35, see references/LENS.md); overrides `lens`"
+    },
+    "fstop": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 22,
+     "description": "aperture; default 8 (deep focus: 139 of 164 reference shots). Shallow (2.8-4) only on a close-up that asks for it."
+    },
+    "focus": {
+     "oneOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "string",
+       "minLength": 1
+      }
+     ],
+     "description": "focus distance in real metres, or a subject id; default = the framed subject"
+    },
+    "pull": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "to",
+      "dur"
+     ],
+     "properties": {
+      "to": {
+       "oneOf": [
+        {
+         "type": "number",
+         "exclusiveMinimum": 0
+        },
+        {
+         "type": "string",
+         "minLength": 1
+        }
+       ]
+      },
+      "at_word": {
+       "$ref": "#/$defs/wordRef"
+      },
+      "at_s": {
+       "type": "number",
+       "minimum": 0
+      },
+      "dur": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      }
+     },
+     "description": "focus pull: from at_word / at_s the focus travels to `to` (metres or subject id) in dur seconds"
+    },
+    "rig": {
+     "enum": [
+      "handheld"
+     ],
+     "description": "REMOVED: handheld is not used (references are never shaken). plan_lint rule handheld rejects it."
+    },
+    "type": {
+     "enum": [
+      "ots",
+      "two",
+      "single",
+      "insert",
+      "pov",
+      "wide"
+     ],
+     "description": "shot type; ots needs fg, insert needs a prop: sub (see references/LENS.md)"
+    },
+    "roll": {
+     "type": "number",
+     "minimum": -12,
+     "maximum": 12,
+     "description": "Dutch tilt in degrees (comedy or unease): at most 12, only for intent tension, shock or awe; the same on the whole shot"
+    }
+   }
   }
+ }
 }

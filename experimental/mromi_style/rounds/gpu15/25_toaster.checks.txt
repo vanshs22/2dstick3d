@@ -1,0 +1,18 @@
+plan_build: wrote 9 files to src/videos/25_toaster
+PLAN LINT: PASS
+type check: 0 error(s) in src/videos/25_toaster
+WAIVED DIRECT s8 VARIETY      x  1  f525-525  s8: VARIETY - scene garden_day (10 shots) has no single shot (needs a wide, a two-shot or OTS, a single and an insert)
+warn   COVER s10              x  1  f706-706  s10: VARIETY - scene kitchen_morning (2 shots) has no single / insert shot (needs a wide, a two-shot or OTS, a single and an insert)
+warn   EDGE s81               x  2  f582-584  grandma face cut by the frame edge
+warn   MISS s90               x  1  f586-586  subject goldman not in staging
+warn   RHYTHM all             x  1  f0-0  second-half shots (2.38 s) longer than first-half (1.94 s): tighten toward the climax
+warn   SHOTLEN s1             x  1  f0-0  s1: 3.33 s (aim 1.5-2.5 s)
+warn   SHOTLEN s10            x  1  f706-706  s10: 6.72 s (aim 1.5-2.5 s)
+warn   SHOTLEN s3             x  1  f209-209  s3: 1.22 s (aim 1.5-2.5 s)
+warn   SHOTLEN s9             x  1  f586-586  s9: 4.03 s (aim 1.5-2.5 s)
+
+GATES: PASS  hard=0  waived=1  warnings=9
+Called `getInputProps()` on the server. This function is not available server-side and has returned an empty object.
+To hide this warning, don't call this function on the server:
+  typeof window === 'undefined' ? {} : getInputProps()
+PLAN BUILD: PASS

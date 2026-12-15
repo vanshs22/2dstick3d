@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Music bed + SFX for a kit film, mixed under the UNTOUCHED voice (rules from the Drive cartoon-audio-short skill):
-music = 50 % of the voice's gated RMS (-6 dB), SFX = 50 % with peaks capped at 0.7 x the voice peak, music stops dead before the twist and a sting hits,
+music = 14 % of the voice's gated RMS (-17 dB, the references sit 15-19 LU under the voice) as a sparse music-box bed over a quiet pad that never stops, SFX = 22 % with peaks capped at 0.7 x the voice peak, the plucks thin out before the twist and a sting hits,
 one linear gain + peak limiter on the whole mix. Synthesised with numpy only.
   python3 tools/kit_sound.py voice.wav cues.json out.wav     cues.json = {"dur": s, "musicStop": s|null, "sfx": [{"t": s, "kind": "coin|thunk|scribble|whoosh|sting|ting|car"}]}"""
 import json, os, sys, wave
@@ -23,13 +23,19 @@ def sfx(kind, sr, rng):
     if kind == 'sting': n = int(sr * 1.3); return (tone(65.4, n, sr) + 0.8 * tone(130.8, n, sr) + 0.5 * tone(196, n, sr) + 0.4 * tone(233, n, sr)) * env(n, 0.003, 0.5, sr) * 0.5
     return np.zeros(int(sr * 0.1))
 def music(dur, sr, stop):
-    n = int(dur * sr); t = np.arange(n) / sr; bpm = 104; beat = 60 / bpm; out = np.zeros(n); chords = [(261.6, 329.6, 392), (220, 261.6, 329.6), (174.6, 220, 261.6), (196, 246.9, 293.7)]
-    for i in range(int(dur / beat) + 1):
-        t0 = int(i * beat * sr); ch = chords[(i // 4) % 4]
-        for f in ch[:1]: seg = int(sr * beat * 0.9); b = (np.sin(2 * np.pi * (f / 2) * np.arange(seg) / sr)) * env(seg, 0.004, 0.25, sr) * 0.5; out[t0:t0 + seg] += b[:max(0, min(seg, n - t0))] if t0 < n else 0
-        if i % 2 == 0: seg = int(sr * 0.2); k = np.sin(2 * np.pi * (110 * np.exp(-np.arange(seg) / sr * 25) + 45) * np.arange(seg) / sr) * env(seg, 0.001, 0.06, sr) * 0.6; out[t0:t0 + seg] += k[:max(0, min(seg, n - t0))] if t0 < n else 0
-        for j, f in enumerate(ch): seg = int(sr * beat * 0.5); p = (np.sin(2 * np.pi * f * np.arange(seg) / sr) + 0.4 * np.sin(2 * np.pi * 2 * f * np.arange(seg) / sr)) * env(seg, 0.003, 0.18, sr) * 0.12; o = t0 + int(j * beat * sr / 3); out[o:o + seg] += p[:max(0, min(seg, n - o))] if o < n else 0
-    if stop is not None: s = int(stop * sr); fade = int(0.04 * sr); out[s:] = 0; out[max(0, s - fade):s] *= np.linspace(1, 0, min(fade, s))
+    """Sparse, tinkly bed (Master animated shorts section 10): music-box plucks on a pentatonic scale over a very quiet low pad, no beat and no kick.
+    The pad never stops, so a pause between words is never silent (references: the pause floor sits 15-19 dB under the voice). Around `stop` (the twist) the plucks
+    thin out to a third of their level instead of cutting dead."""
+    n = int(dur * sr); t = np.arange(n) / sr; out = np.zeros(n); rng = np.random.default_rng(11)
+    scale = [523.3, 587.3, 659.3, 784.0, 880.0, 1046.5]; pad = [(130.8, 0.5), (196.0, 0.35), (261.6, 0.25)]
+    for f, a in pad: out += a * 0.13 * np.sin(2 * np.pi * f * t + rng.uniform(0, 6.28)) * (0.85 + 0.15 * np.sin(2 * np.pi * t / 7.3 + f))
+    k, i = 0, 0.0
+    while i < dur - 0.2:
+        f = scale[(k * 2 + int(rng.integers(0, 3))) % len(scale)] * (0.5 if rng.random() < 0.18 else 1.0); seg = int(sr * 1.1); x = np.arange(seg) / sr
+        note = (np.sin(2 * np.pi * f * x) + 0.45 * np.sin(2 * np.pi * f * 2.76 * x) * np.exp(-x * 9) + 0.2 * np.sin(2 * np.pi * f * 5.4 * x) * np.exp(-x * 16)) * np.exp(-x * 4.2) * np.minimum(1, x / 0.002)
+        g = 0.33 if (stop is not None and i >= stop - 0.5) else 1.0
+        o = int(i * sr); e = min(n, o + seg); out[o:e] += g * 0.5 * note[:e - o]
+        i += float(rng.choice([0.34, 0.5, 0.68, 0.84])); k += 1
     return out
 def gated_rms(a, sr): w = int(0.4 * sr); fr = [a[i:i + w] for i in range(0, len(a) - w, w // 2)]; r = np.array([np.sqrt(np.mean(f ** 2)) for f in fr]); g = r[r > r.max() * 0.1]; return float(np.sqrt(np.mean(g ** 2)))
 if __name__ == '__main__':
@@ -39,7 +45,7 @@ if __name__ == '__main__':
         x = sfx(c['kind'], sr, rng); o = int(c['t'] * sr); e = min(n, o + len(x));
         if o < n: s[o:e] += x[:e - o]
     vr = gated_rms(v, sr); vp = np.abs(v).max()
-    if np.abs(m).max() > 0: m *= float(os.environ.get('MUSIC_GAIN', '0.5')) * vr / max(1e-9, gated_rms(m, sr))
-    if np.abs(s).max() > 0: s *= 0.5 * vr / max(1e-9, gated_rms(s[s != 0] if np.any(s != 0) else s, sr)); s = np.clip(s, -0.7 * vp, 0.7 * vp)
+    if np.abs(m).max() > 0: m *= float(os.environ.get('MUSIC_GAIN', '0.14')) * vr / max(1e-9, gated_rms(m, sr))
+    if np.abs(s).max() > 0: s *= 0.22 * vr / max(1e-9, gated_rms(s[s != 0] if np.any(s != 0) else s, sr)); s = np.clip(s, -0.7 * vp, 0.7 * vp)
     mix = v + m + s; pk = np.abs(mix).max(); mix = mix * (0.95 / pk if pk > 0.95 else 1.0)
     wr(sys.argv[3], mix, sr); print(f'sound: voice rms {vr:.3f} peak {vp:.2f}; music {20*np.log10(max(1e-9, gated_rms(m, sr)) / vr):.1f} dB vs voice; sfx peak {np.abs(s).max():.2f} (cap {0.7*vp:.2f}); mix peak {np.abs(mix).max():.2f}')

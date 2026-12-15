@@ -18,7 +18,7 @@ export type Pull = {to: number | string; at_word?: When; at_s?: number; dur: num
 export type When = string | number;
 export type Shot = {
   name: string; scene?: string; intent: Intent; sub: string; from: Size; to?: Size; angle?: Angle; side?: number; lens?: Lens;
-  move?: Move2; start: When; land: When; hold?: number; curve?: Curve; amount?: number; fg?: string; why: string;
+  move?: Move2; start: When; land: When; hold?: number; curve?: Curve; amount?: number; roll?: number; fg?: string; why: string;
   transition?: 'cut' | 'dissolve4' | 'whip'; cut_word?: When;
   focal?: number; fstop?: number; focus?: number | string; pull?: Pull; rig?: 'handheld'; type?: ShotType;   // physical lens, handheld, shot type (LENS.md)
 };
@@ -84,6 +84,7 @@ export function direct(shots: Shot[], words: [string, number, number][], cuts: R
     const focal = sh.focal ?? td?.focal ?? LENS_MM[sh.lens ?? def.lens], fstop = sh.fstop ?? 8;   // references: deep focus in 139 of 164 shots (P181)
     if (!FOCALS.includes(focal)) throw new Error(`direct: shot ${sh.name}: focal ${focal} mm not one of ${FOCALS.join(', ')}`);
     if (!(fstop >= 1 && fstop <= 22)) throw new Error(`direct: shot ${sh.name}: fstop ${fstop} outside 1-22`);
+    if (sh.roll !== undefined && !(Math.abs(sh.roll) <= 12 && ['tension', 'shock', 'awe'].includes(sh.intent))) throw new Error(`direct: shot ${sh.name}: roll ${sh.roll} deg: a Dutch tilt is at most 12 degrees and only for intent tension, shock or awe (comedy or unease)`);
     if (sh.rig !== undefined && sh.rig !== 'handheld') throw new Error(`direct: shot ${sh.name}: unknown rig "${sh.rig}"`);
     const el0 = ANGLE_EL[sh.angle ?? td?.angle ?? def.angle], fov0 = fovOf(focal), az0 = sh.side ?? 20;
     const pl = sh.pull, lx: LensX = {fstop, focus: sh.focus, rig: sh.rig, pull: pl && {to: pl.to, t0: pl.at_s ?? (pl.at_word !== undefined ? timeOf(pl.at_word, words) : NaN), dur: pl.dur},
@@ -117,7 +118,7 @@ export function direct(shots: Shot[], words: [string, number, number][], cuts: R
     }
     const swing = Math.abs(azB - azA);
     if (km === 'arc' && swing > 40) throw new Error(`direct: shot ${sh.name}: swing ${swing.toFixed(0)} deg > 40 within one shot (cut instead)`);
-    const base = {arc: 0, push: 1} as const;
+    const base = {arc: 0, push: 1, ...(sh.roll ? {roll: sh.roll} : {})} as const;   // Dutch tilt: the same roll on both keys
     const k1 = K(cut, sh.sub.split('+'), sA, azA, elA, fovA, {...base, sy: syA || undefined, why: sh.why, lx} as Partial<Setup>);
     // after landing: a slow creep until the next cut (never a dead frame; none after a snap). Sized for ~0.25 % of the subject distance
     // per frame over the key's span (start .. next cut), above the STILL gate's 0.15 %; engine push creep = (push - 1) * 2.5 over the span.

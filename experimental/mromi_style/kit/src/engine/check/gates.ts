@@ -26,7 +26,7 @@
 //   LONGTAKE  a story of 25 s+ with no travelling take of 5 s+ (check_reference)
 //   HEADFILL  single / two-shot MS-FS with the head outside 15-25 % of the frame width (check_reference)
 //   PROPSCALE an insert's hand/table prop not 0.8-1.2 head heights tall: set `hero` on it (check_reference, engine/set/hero.ts)
-// Soft warnings (printed, never block): EDGE, OFFC, SIZE, HANDS, FEET, COVER, CAPT, SIGN, MISS, SCREENDIR, RHYTHM, SHOTLEN, MOVING, MEDIAN
+// Soft warnings (printed, never block): HOLD (a story noun leaves the picture before its word ends + 0.3 s), EDGE, OFFC, SIZE, HANDS, FEET, COVER, CAPT, SIGN, MISS, SCREENDIR, RHYTHM, SHOTLEN, MOVING, MEDIAN
 import * as THREE from 'three';
 import {TOTAL} from '../core/clock';
 import {stage, velocities} from '../core/staging';

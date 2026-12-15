@@ -89,3 +89,12 @@ Use one only for a test video (the lookbook's 1 s look-test shots), never to pas
 
 Proof that each gate catches its mistake: `K/tools/dirtest.sh` runs the `_dirtest` fixture, which breaks each rule once, and
 prints DIRTEST PASS only when all five fail by name. Videos made before these gates fail MOTIVE (their shots have no intent).
+
+## Camera grammar additions (Master animated shorts skill, section 8; references/MASTER_SKILL_COMPARE.md)
+- **Hold the proof.** A story noun stays on screen until its word has ended plus 0.3 s. Soft gate HOLD (`check_set.ts`): the same on-screen test as NOUNVIS, run at word end + 0.3 s. Cut on the next word, or move the cut later.
+- **Dutch tilt.** Shot field `roll` (degrees, at most 12, only for intent tension, shock or awe): the whole shot is rolled. Comedy or unease, not a default.
+- **Tie moves to words, not seconds**, show the lit side of the subject, hold a macro on the proof, never park the lens behind a dark foreground object: already enforced (LANDING, MOTIVATED, SETBLOCK, NOUNVIS).
+- **Joins.** The references use the 6-frame dissolve as the default (14-100 % of joins) and cut for a shock; a cut-only film fails checker P037. Use a dissolve where the picture changes by place or time, a cut where a hard reveal lands.
+- **Shots per minute:** 10.7-21.6 (P023). A 30 s film wants 5-11 shots; 12 was too many. Merge two inserts that share a frame (the parts heap and the materials tray) into one macro slide.
+- **Restless idle.** Standing people move on mismatched 0.9-2.1 s periods (`rig.tsx` idle), so every frame is a new drawing: the checker's new pictures per second was 13.9 with a still idle and 17.5 after the panel fixes (references 18.7-25.5).
+- **Not built yet:** foreground wipe (a head or pole crossing the lens), shape-match dissolve, screen dive. The engine has cut, dissolve4 and whip only.

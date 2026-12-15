@@ -107,6 +107,10 @@ function idle(c: Ctx): Pose {
   const br = Math.sin((TAU * t) / 3.3 + s), ws = Math.sin((TAU * t) / 6.4 + s * 2.3);
   p.tsy = 1 + 0.014 * br; p.sh = 0.005 * br; p.hy = 0.004 * br;
   p.x = 0.01 * ws; p.tilt = -0.02 * ws; p.hd = 0.03 * Math.sin((TAU * t) / 4.7 + s * 1.7) + 0.02 * ws;
+  // restless idle (Master animated shorts section 7, "animate on 1s"): hips, rock and head move on mismatched periods (0.9 to 2.1 s) so the weight never settles
+  // and every frame is a new drawing; the breath above is too slow to change a frame. The references run 18.7-25.5 new pictures per second; ours measured 13.9 with this off.
+  const r1 = Math.sin((TAU * t) / 1.3 + s * 3.1), r2 = Math.sin((TAU * t) / 1.9 + s * 1.3), r3 = Math.sin((TAU * t) / 0.9 + s * 5.7), r4 = Math.sin((TAU * t) / 2.1 + s * 0.7);
+  p.x += 0.008 * r1 + 0.004 * r3; p.lean += 0.014 * r2 + 0.006 * r3; p.tilt += 0.014 * r4; p.hd += 0.018 * r3 + 0.012 * r1; p.sh += 0.004 * r3; p.hy += 0.003 * r1;
   const la = Math.sin((TAU * t) / 3.3 + s - 0.7);           // arms follow the breath with a lag
   p.aL = [0.09 + 0.02 * la, 0.08 + 0.02 * la, 0]; p.aR = [0.09 + 0.02 * la, 0.08 + 0.02 * la, 0];
   p.lL = [0.035, 0, 0, 0.035 * pos(ws)]; p.lR = [0.035, 0, 0, 0.035 * pos(-ws)];
