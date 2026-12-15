@@ -9,6 +9,8 @@
 //   joke      story.joke.setup and .payoff are shot names; their cuts are >= 4 s apart
 //   slideshow a shot is literal when its `sub` is only objects, all of them nouns spoken during that shot; > 40 % literal or 3 in a row fails
 //   change    every scene has non-empty want, obstacle, change
+//   voice     the spoken text (master-animated-shorts section 4): no filler or call-to-action phrase ("did you know", "in this video", "dive in", "fascinating", "subscribe",
+//             "like and", "comment below"), no sentence over 26 words, the last sentence under 15 words
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -78,6 +80,15 @@ const lit = T.map((s) => { const p = parts(s.sub), said = nouns.filter((n) => n.
 const run = lit.map(Number).join('').match(/1{3,}/);
 if (lit.filter(Boolean).length > 0.4 * T.length) fail('slideshow', 'shots.json', `${lit.filter(Boolean).length} of ${T.length} shots just show the noun being spoken (max 40 %)`);
 if (run) fail('slideshow', 'shots.json', `3 consecutive shots just show the noun spoken: ${T.slice(run.index, run.index + run[0].length).map((s) => s.name).join(', ')}`);
+
+// ---- voice
+{ const spoken = words.map((w) => norm(w[0])).join(' ');
+  for (const [re, label] of [[/\bdid you know\b/, 'did you know'], [/\bin this video\b/, 'in this video'], [/\bdive in(to)?\b/, 'dive in'], [/\bfascinating\b/, 'fascinating'], [/\bsubscribe\b/, 'subscribe'], [/\blike and\b/, 'like and ...'], [/\bcomment below\b/, 'comment below'], [/\blink in\b/, 'link in ...']])
+    if (re.test(spoken)) fail('voice', 'words.json', `the voice says "${label}": filler or a call to action (no intro, no "did you know", no ask for likes or follows)`);
+  const sents = []; let cur = []; for (const w of words) { cur.push(w[0]); if (/[.!?]["')]*$/.test(w[0])) { sents.push(cur); cur = []; } } if (cur.length) sents.push(cur);
+  for (const x of sents) if (x.length > 26) fail('voice', 'words.json', `a sentence of ${x.length} words (max 26): "${x.slice(0, 8).join(' ')} ..."`);
+  const lastS = sents[sents.length - 1] ?? [];
+  if (lastS.length >= 15) fail('voice', 'words.json', `the last sentence is ${lastS.length} words (max 14): the closer is short and quotable: "${lastS.join(' ')}"`); }
 
 // ---- change
 scenes.forEach((s) => { for (const k of ['want', 'obstacle', 'change']) if (!text(s[k])) fail('change', 'scenes.json', `scene "${s.id}" has no ${k}`); });

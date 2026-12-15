@@ -8,6 +8,7 @@
 # about 3.5 words/s: 28-30 s of story is about 100 words. Writes src/videos/<id>/{audio/*,words.gen.ts,plan/,script.txt};
 # audio/words.txt lists every word with its time and the `word#n` ref that picks it (use it to write start / land / cut_word).
 # Also adds GEN_VIS (mouth shapes per frame from CMUdict phonemes, visemes.py; needs `pip install cmudict`) to words.gen.ts: plan_build registers it.
+#   VOICE_FILE=<mp3|wav> bash new_video.sh ...   uses a recorded voice instead of piper (tools/voice_from_file.py matches the script to it; the script must be what is said).
 # Next: write plan/{story,world,scenes,acting,shots}.json, then `node SK/tools/plan_lint.mjs <kitDir>/src/videos/<id>` and
 # `node SK/tools/plan_build.mjs <kitDir> <id> --check`.
 set -euo pipefail
@@ -22,7 +23,12 @@ import json, sys
 L = [l.rstrip('\n') for l in open(sys.argv[1]) if l.strip()]
 json.dump([[0, l] for l in L], open(sys.argv[2], 'w'), indent=0)
 PY
-python3 "$T/make_voice.py" "$V/audio/script.json" "$V/audio"
+if [ -n "${VOICE_FILE:-}" ]; then   # a recorded voice (your own, ElevenLabs, any TTS): the picture is timed to it, it is never stretched
+  [ -f "$VOICE_FILE" ] || { echo "new_video: no VOICE_FILE $VOICE_FILE" >&2; exit 2; }
+  python3 "$T/voice_from_file.py" "$VOICE_FILE" "$V/audio/script.json" "$V/audio"
+else
+  python3 "$T/make_voice.py" "$V/audio/script.json" "$V/audio"
+fi
 python3 "$T/align_words.py" "$V/audio/voice.wav" "$V/audio/words.json" "$V/audio/sentences.json"
 python3 - "$V" <<'PY'
 import json, sys, re

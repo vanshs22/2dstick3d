@@ -52,3 +52,21 @@ true / disputed / myth; dramatise dialogue only, never dates, numbers or outcome
 Script: hook line first (no "So"/"But"), numbers that can be pictured ("enough steel for 40 trains"), the hero never
 explains (the narrator gives the reason near the end), last line is a complete payoff, ~3.4 words/s, a new visual every
 2-3 sentences, scenes <= 6 s. Offer two versions: natural storytelling and a punchier hook version.
+
+## Master skill additions (references/MASTER_SKILL_COMPARE.md; timings halved for 30 s, about 100 words)
+**Three story types.** Choose one before writing.
+| Type | Voice | Beats (seconds in a 30 s story) |
+|---|---|---|
+| Ridiculed Genius | "he", past tense | hook 0-2.5, ridicule to 3.5, rules to 5.5, opposition to 7, false result (it "fails" in public) to 9, worse ridicule / nickname to 12.5, exile to 14.5, trigger with a time cue to 16.5, warning ignored (one mocking line) to 20, payoff to 22, mechanism to 27.5, closer to 30 |
+| Inside the System | "you", present tense | hook (a flat contradiction) 0-2, "Imagine" you enter to 6, offer or attempt to 9.5, false good to 11.5, three-item evidence list to 17.5, a clue from another person to 21, turn with a time cue to 23.5, reveal of the rule or loophole to 28.5, one dry quotable line to 30 |
+| Weird Recipe | "you", present tense | hook (do this odd thing, get a big result) 0-2, two or three steps to 6, the weird part to 9.5, a famous name with honest wording to 11.5, the science in one simple term to 15.5, a pun on the hook's own words to 19 (a 20 s story) |
+Rules for every type: something moves the wrong way at 25-50 % (a false alarm, a lost race, a fake paradise); the turn lands at 50-70 % and opens with a calm time cue (a night, a season, a day of the week);
+one rule of three in objects (coin, paper, closed); the technical term is withheld or left out; the promised answer is delivered in words or in pictures; the last line is under 15 words and quotable (lint `voice`).
+
+**Hooks.** Write three, keep the shortest that still makes a stranger ask "wait, why?". One sentence, 12 words or fewer here (20 in the 60 s skill). Formulas: A strange act plus stakes ("[someone] did [odd physical thing] and [huge consequence]"),
+B flat contradiction ("[thing] is impossible in [place], yet [its opposite] is everywhere"), C status mismatch ("[person with almost nothing, exact number] demands the most expensive thing").
+It holds one strangely specific detail (a number, a material, a body part), no technical term and no answer. Line 2 re-grounds the viewer ("You see," or "Imagine"). The first frame shows the strange thing, already moving; best of all it secretly shows where the story ends.
+
+**Imagined scenarios.** A "what if" does not need the fact check. Take the topic as given, frame it in the script ("What if...", "Imagine..."), keep every real fact in it correct, and list the invented parts in `story.json` `invented`. A legend is told as one ("the story goes").
+
+**Voice.** Direct each line for its emotion. A flat free TTS is the weakest part of our output: record the voice, or generate it elsewhere with line-by-line direction, and run `VOICE_FILE=<audio> bash $SK/tools/new_video.sh $K $V script.txt` (the script must be what is said, with numbers spelled out).

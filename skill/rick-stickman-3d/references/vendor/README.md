@@ -24,3 +24,7 @@ From a list of animation repos the user shared. Blender tools are left for later
 | godotengine/godot | A game engine; no use in a Remotion pipeline. |
 | mrdoob/three.js | Already the renderer. |
 | Blender ones (mcp-blender-agent, GameRig, BlenRig, Rokoko, jiggle physics, glTF-Blender-IO, VRM add-on) | Deferred: Blender is not used for now. |
+
+## master-animated-shorts (the user's own skill, Google Drive "Master Animation skill", 2026-12-08)
+`master-animated-shorts/SKILL.md`: a writing and direction skill for 40-65 s vertical shorts (Remotion + three.js, 2D painted characters in 3D sets).
+Read for its story types, hook formulas, script voice and checklists; its look rules are for another renderer. What we took and what we did not: `../MASTER_SKILL_COMPARE.md`.
