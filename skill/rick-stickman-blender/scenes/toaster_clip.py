@@ -22,7 +22,7 @@ def T(m): print(f'[t {time.time() - _T0:6.1f}s] {m}', flush=True)
 GRASS = float(arg('--grass', '1.0'))
 FPS = 30; N = 360; fr = lambda s: int(round(1 + s * FPS))
 
-sc = sbl.reset(fps=FPS, frames=N, res=(RES[0], RES[1])); sbl.render_settings(sc, samples=SAMPLES, gpu=GPU, motion_blur=True)
+sc = sbl.reset(fps=FPS, frames=N, res=(RES[0], RES[1])); sbl.render_settings(sc, samples=SAMPLES, gpu=GPU, motion_blur='--nomb' not in argv)
 sc.frame_start, sc.frame_end = FR[0], FR[1]
 C = {k: sbl.collection(k) for k in ('SKY', 'TERRAIN', 'FLORA', 'SET', 'CHARACTER', 'FX', 'CAMERA')}
 

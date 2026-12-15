@@ -12,14 +12,14 @@ log "start branch=$BRANCH part=$PART tag=$TAG res=$RES samples=$SAMPLES"; nvidia
 mkdir -p /w /out /srv/$TOKEN /opt
 ( for U in https://mirrors.ocf.berkeley.edu/blender/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz https://ftp.nluug.nl/pub/graphics/blender/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz; do curl -fsSL -m 420 "$U" | tar xJ -C /opt && break; done ) >/tmp/blender_dl.log 2>&1 & PB=$!
 command -v curl >/dev/null || { wait $PA; }
-curl -fsSL -m 240 "https://codeload.github.com/$GH/tar.gz/refs/heads/$BRANCH" | tar xz -C /w --strip-components=1 || { log "source download failed"; echo "==DONE=="; sleep infinity; }
+for try in 1 2 3; do curl -fsSL -m 150 "https://codeload.github.com/$GH/tar.gz/refs/heads/$BRANCH" | tar xz -C /w --strip-components=1 && break; log "source download try $try failed"; done; [ -f /w/skill/rick-stickman-blender/SKILL.md ] || { log "source download failed"; echo "==DONE=="; sleep infinity; }
 log "source ok"; wait $PA; log "apt $(tail -1 /tmp/apt.log | cut -c1-80)"; wait $PB; BL=$(ls -d /opt/blender-*/blender 2>/dev/null | head -1); log "blender: ${BL:-MISSING} $(cat /tmp/blender_dl.log | tail -1)"
 [ -n "$BL" ] || { echo "==DONE=="; sleep infinity; }
 ( cd /srv && python3 -m http.server 8000 >/tmp/srv.log 2>&1 & )
 export MODELS=/w/skill/rick-stickman-blender/assets LD_LIBRARY_PATH=${LD_LIBRARY_PATH:-}
 mkdir -p /out/fr_$TAG; A=${PART%-*}; B=${PART#*-}
 LEFT=$(( ${BOX_END_EPOCH:-$(( $(date +%s) + 1500 ))} - $(date +%s) - 150 )); log "render $PART, $LEFT s allowed"
-( timeout $LEFT $BL -b -noaudio -P /w/skill/rick-stickman-blender/scenes/$SCENE -- --out /out/fr_$TAG --gpu --frames $PART --res $RES --samples $SAMPLES --grass $GRASS ) >/tmp/bl.log 2>&1 &
+( timeout $LEFT $BL -b -noaudio -P /w/skill/rick-stickman-blender/scenes/$SCENE -- --out /out/fr_$TAG --gpu --frames $PART --res $RES --samples $SAMPLES --grass $GRASS ${NOMB:+--nomb} ) >/tmp/bl.log 2>&1 &
 PR=$!
 while kill -0 $PR 2>/dev/null; do sleep 30; log "frames $(ls /out/fr_$TAG 2>/dev/null | wc -l)/$(( B - A + 1 )) | $(grep -a -E '^\[t |cycles device|Error|Traceback' /tmp/bl.log | tail -2 | tr '\n' ' ' | cut -c1-200) | $(grep -a -o 'Time:[0-9:.]* ' /tmp/bl.log | tail -1)"; done
 log "blender done: $(ls /out/fr_$TAG | wc -l) frames; $(grep -a -E 'Error|Traceback' /tmp/bl.log | head -3 | tr '\n' ' ' | cut -c1-300)"
