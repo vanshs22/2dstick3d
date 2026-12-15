@@ -9,6 +9,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { loadPlan } from './lib/planctx.mjs';
+import { directionRules } from './lib/direction.mjs';
 
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf(k); return i < 0 ? d : args.splice(i, 2)[1]; };
@@ -478,6 +480,15 @@ for (const [pid, pl] of Object.entries(world)) for (const o of arr(pl.objects)) 
   words.forEach(([w, t]) => { const k = sing(norm(w)); if (k.length < 4 || STOPN.has(k) || doneN.has(k) || lintWaived('lexicon', k)) return;
     const ents = CAT.filter(e => arr(e.nouns).includes(k) || arr(e.nouns).includes(norm(w))); if (!ents.length) return; doneN.add(k);
     if (!ents.some(e => wm.has(e.id))) fail('lexicon', 'world.json', `the voice says "${norm(w)}" at ${t} s and the catalog has ${ents.map(e => e.id).join(' / ')} for it, but no object of that model is in the world: build it (or waive "${k}" with a reason)`); });
+}
+
+// ---- 13e. DIRECTION (references/DIRECTION_CHECKLIST.md): cut, emotion, placement, depth, beats. How a picture follows the one before, what the faces show,
+// where people stand, whether the set has depth, and whether the plan does what beats.json (the written storyboard) says.
+if (!noStory) {
+  const warns = [];
+  try { directionRules(loadPlan(planDir, kitDir, wordsFile), fail, (rule, file, msg) => warns.push(`LINT WARN ${rule} ${file}: ${msg}`)); }
+  catch (e) { fail('direction', 'plan', `the direction rules crashed: ${String(e.stack).split('\n').slice(0, 3).join(' | ')}`); }
+  for (const w of warns) console.log(w);
 }
 
 // ---- 14. story (REALISM_PLAN 6): hook, TURN, JOKE, slideshow, scene want/obstacle/change live in story_lint.mjs; its failures count here

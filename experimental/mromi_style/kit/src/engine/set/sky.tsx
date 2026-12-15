@@ -57,7 +57,7 @@ export const landH = (x: number, z: number, flat: number, far: number, hill: num
  *  belt of low-poly trees `trees` strong between `treeIn` and `treeOut` and on the lower hills. p = centre of the flat part. Draws no solid. */
 export const Land: React.FC<{p: V3; size?: number; flat?: number; far?: number; hill?: number; pbr?: [string, number]; tint?: string; seed?: number;
   trees?: number; treeIn?: number; treeOut?: number; leaf?: string[]}> = ({p, size = 1400, flat = 48, far = 340, hill = 34, pbr = ['meadow', 16], tint = '#ffffff', seed = 3,
-  trees = 380, treeIn = 52, treeOut = 190, leaf = ['#2f5a2a', '#3d6b30', '#2a4f2c', '#4a7a35', '#355f3a', '#44703a']}) => {
+  trees = 380, treeIn = 52, treeOut = 190, leaf = ['#55802a', '#648f32', '#4b742a', '#729a3a', '#5a8636', '#7c9c3a']}) => {
   const geo = useMemo(() => { const N = 200, g = new THREE.PlaneGeometry(size, size, N, N); g.rotateX(-Math.PI / 2); const P = g.attributes.position;
     for (let i = 0; i < P.count; i++) P.setY(i, landH(P.getX(i), P.getZ(i), flat, far, hill, seed)); g.computeVertexNormals();
     const uv = g.attributes.uv, k = size / pbr[1]; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * k, uv.getY(i) * k);
@@ -81,7 +81,7 @@ export const Land: React.FC<{p: V3; size?: number; flat?: number; far?: number; 
       if (hash(i * 15.9 + seed) > 0.25 + 0.6 * sstep(treeIn, treeIn * 2, r)) continue;
       const k = (0.55 + 0.7 * hash(i * 11.1 + seed)) * (1 + 0.45 * sstep(80, 190, r)), y = landH(x, z, flat, far, hill, seed);
       o.position.set(x, y - 0.1, z); o.rotation.set(0, hash(i * 17.3) * 6.28, 0); o.scale.set(k, k * (0.9 + 0.5 * hash(i * 19.7)), k); o.updateMatrix(); m.setMatrixAt(placed, o.matrix);
-      c.set(['#2c5a3a', '#26503a', '#35633f', '#2f5a36'][Math.floor(hash(i * 23.1 + seed) * 4)]).offsetHSL(0, 0, (hash(i * 29.3) - 0.5) * 0.06); m.setColorAt(placed, c); placed++; }
+      c.set(['#3d6a30', '#35602f', '#46763a', '#3f6e34'][Math.floor(hash(i * 23.1 + seed) * 4)]).offsetHSL(0, 0, (hash(i * 29.3) - 0.5) * 0.06); m.setColorAt(placed, c); placed++; }
     m.count = placed; m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; }, []);
   const ref = React.useRef<THREE.InstancedMesh>(null);
   React.useLayoutEffect(() => { const m = ref.current!, o = new THREE.Object3D(), c = new THREE.Color(); let placed = 0;

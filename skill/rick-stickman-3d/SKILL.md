@@ -7,7 +7,7 @@ description: Make a 30 s vertical story short in the Rick's Clips style with the
 Two tool folders exist and the text always names the one it means: `$SK/tools` (plan tools: new_video.sh, catalog_coverage.mjs, place_scaffold.mjs,
 plan_lint.mjs, plan_build.mjs, story_lint.mjs) and `$K/tools` (gate.sh, cams.sh, stills.sh, review.sh, render.sh, ship.sh). Run everything from the repo root.
 
-**Read these 6 in `$SK/references/`, in this order:** `DIRECTING.md` (what is decided every second; the gates), `PLAN_FILES.md` (the five plan files and every lint rule),
+**Read these 7 in `$SK/references/`, in this order:** `DIRECTION_CHECKLIST.md` (every decision for every frame, and which check owns it), `DIRECTING.md` (what is decided every second; the gates), `PLAN_FILES.md` (the five plan files and every lint rule),
 `PLACE_RECIPES.md` (start every place from a recipe; room sizes live there), `LENS.md` (focal, ots, insert), `SCENE_BUILD.md` (think, plan, light a place), `VIEWER_PANEL.md` (the review panel).
 Look up only when a gate names it: `CAMERA_DIRECTION.md` (intents, moves, LANDING, MOTIVATED, LENGTH), `KIT_DIRECTING_AND_BODY.md` sections 2 to 5 (sit, reach, carry, sharpness).
 
@@ -27,6 +27,8 @@ If every still crashes with `Cannot read properties of undefined (reading 'lengt
    sentences.json, **words.txt**), `words.gen.ts` and an empty `plan/`. Check its last lines: `matched n / n`, the words that had to be interpolated, `ends X s`, and the WARNING when the voice is
    outside 27 to 31 s (edit the script, run again). Word times are held to the sentence starts (the first word of every sentence is within 0.15 s of it). **Open `audio/words.txt`**: it lists
    every word with its time and the exact ref (`the#3`) to put in `start`, `land`, `cut_word` and acting keys. A bare word means its first use; a number means seconds.
+2b. **Write `plan/beats.json` now** (`node $SK/tools/plan_beats.mjs --init $K/src/videos/$V` writes the skeleton): one beat per sentence with `show`, `subjects`, `action`, `face`, `camera`, `link {kind, why}`.
+   This is the storyboard; the other plan files are made to satisfy it, and lint rule `beats` fails when they do not (`DIRECTION_CHECKLIST.md` section 1).
 3. **Catalog first.** Write `$K/src/videos/$V/plan/story.json` with `nouns` (every concrete thing the voice names: `{"word": "cannon", "object": "cannon"}`) and a stub
    `plan/world.json` = `{"places": {}}`, then `node $SK/tools/catalog_coverage.mjs $K/src/videos/$V --kit $K`. Each noun prints the catalog model(s) that cover it or `NO ASSET`.
    A noun with NO ASSET: change the script line, or build it from a kit prop (Teacup, Plate, Tin, Pot, Cam, Sign..., never a bare Bx/Cyl/Pl) and record a waiver in `story.json` `waivers` with a real `why`.
@@ -44,6 +46,9 @@ If every still crashes with `Cannot read properties of undefined (reading 'lengt
 7. **Build and gates:** `node $SK/tools/plan_build.mjs $K $V --check` (args: kit folder, then video id). It writes the generated code files (never edit them), runs plan_lint, the type check and all gates,
    and prints `PLAN BUILD: PASS` or the failing gates (about 30 s a run). Expect 8 to 20 rounds. `bash $K/tools/gate.sh $V` lists every failing group; `bash $K/tools/cams.sh $V` prints each shot's
    camera (position, lens, distance); `GATE_WARN=1` lists warnings. Fix the staging or the coverage, not the labels (gate.sh prints GAMING when only `angle`/`amount` changed).
+7b. **Read the film before drawing it:** `node $SK/tools/plan_beats.mjs $K/src/videos/$V` writes `review/BEATS.md` (every sentence with its shots, who stands where, pose, face, gaze, what is near the subject,
+   the lexicon words and the size change at each cut, plus quiet stretches). Fix what it shows. The direction lint rules are `cut`, `emotion`, `placement`, `depth`, `beats` (`PLAN_FILES.md`); their negative tests:
+   `bash $SK/tools/direction_test.sh $K/src/videos/<a passing video>`.
 8. **Look while gates still fail:** `NOGATE=1 bash $K/tools/review.sh $V` renders stills and the sheet although hard gates fail (look mode; `review.py ok` will not accept it). Gates measure boxes, not pixels:
    a black frame, a hidden noun or a floating prop passes them. Look before spending more rounds on numbers.
 9. **Review (the eyes step, below):** `bash $K/tools/review.sh $V` once gates pass. Run it in the foreground (a background job dies when the call ends; 10 to 30 min at RES=720). Open

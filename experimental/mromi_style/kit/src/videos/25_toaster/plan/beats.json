@@ -1,0 +1,200 @@
+[
+ {
+  "show": "Goldman stands proud at his home furnace with the toaster he built on the work table beside him; the camera pushes in on him.",
+  "subjects": [
+   "goldman",
+   "home_toaster"
+  ],
+  "action": [
+   "present"
+  ],
+  "face": [
+   "proud"
+  ],
+  "camera": "push",
+  "link": {
+   "kind": "match",
+   "why": "the toaster is in both pictures: the push ends on his face, the next shot is the same toaster in close-up"
+  },
+  "sentence": "A man spent nine months building a toaster from scratch."
+ },
+ {
+  "show": "Close-up of the clean shop toaster with a four-pound tag, then the focus pulls to his lumpy home toaster with a thousand-pound tag.",
+  "subjects": [
+   "shop_toaster",
+   "home_toaster"
+  ],
+  "action": [
+   "none"
+  ],
+  "face": [
+   "none"
+  ],
+  "camera": "macro_slide",
+  "link": {
+   "kind": "contrast",
+   "why": "same shape, one clean and cheap, one lumpy and dear; the next shot swaps the pair for a pile of parts"
+  },
+  "sentence": "A shop one costs four pounds, his cost over one thousand."
+ },
+ {
+  "show": "A pile of about four hundred parts on a bench, the focus pulls to the five materials he kept in front.",
+  "subjects": [
+   "toaster_parts",
+   "five_materials"
+  ],
+  "action": [
+   "none"
+  ],
+  "face": [
+   "none"
+  ],
+  "camera": "macro_slide",
+  "link": {
+   "kind": "reveal",
+   "why": "the five materials start with iron; the cut shows where the iron comes from"
+  },
+  "sentence": "It has about four hundred parts, and he kept just five materials."
+ },
+ {
+  "show": "He digs iron ore out of a pit with a shovel, then melts it in a glowing furnace that throws sparks, in his mother's garden.",
+  "subjects": [
+   "goldman",
+   "ore_pit",
+   "shovel",
+   "furnace"
+  ],
+  "action": [
+   "dig"
+  ],
+  "face": [
+   "angry",
+   "proud"
+  ],
+  "camera": "swing",
+  "link": {
+   "kind": "place",
+   "why": "same garden: the camera leaves the furnace and swings to the heap of plastic behind him"
+  },
+  "sentence": "He dug iron ore out of the ground, and melted it in his mother's garden."
+ },
+ {
+  "show": "He stands by a dump heap of bottles and buckets; then a snail crawls up to a potato with a bite taken out.",
+  "subjects": [
+   "goldman",
+   "dump_pile",
+   "snail_1",
+   "potato_1"
+  ],
+  "action": [
+   "think"
+  ],
+  "face": [
+   "worried"
+  ],
+  "camera": "drift",
+  "link": {
+   "kind": "contrast",
+   "why": "the macro snail on its potato against the wide two-shot of a man and his neighbour"
+  },
+  "sentence": "His plastic came from a dump, after snails ate his potato starch."
+ },
+ {
+  "show": "The neighbour talks to him, hand out: just buy one; he stands there stubborn.",
+  "subjects": [
+   "goldman",
+   "grandma"
+  ],
+  "action": [
+   "talk"
+  ],
+  "face": [
+   "smirk"
+  ],
+  "camera": "swing",
+  "link": {
+   "kind": "place",
+   "why": "the argument ends and the story moves indoors, to the kitchen where he does it anyway"
+  },
+  "sentence": "His neighbour said, just buy one."
+ },
+ {
+  "show": "Close-up on the wall socket and the plug sliding into it, his home toaster beside.",
+  "subjects": [
+   "wall_socket",
+   "plug",
+   "home_toaster_k"
+  ],
+  "action": [
+   "none"
+  ],
+  "face": [
+   "none"
+  ],
+  "camera": "drift",
+  "link": {
+   "kind": "action",
+   "why": "the plug goes in and the toaster starts working in the same unbroken shot"
+  },
+  "sentence": "He plugged it in anyway."
+ },
+ {
+  "show": "The bread toasts for a few seconds, then sparks and smoke: the toaster dies.",
+  "subjects": [
+   "home_toaster_k",
+   "wall_socket"
+  ],
+  "action": [
+   "none"
+  ],
+  "face": [
+   "none"
+  ],
+  "camera": "drift",
+  "link": {
+   "kind": "reveal",
+   "why": "the smoke clears to show the two of them in the kitchen"
+  },
+  "sentence": "It toasted bread for a few seconds, then it died."
+ },
+ {
+  "show": "Goldman in the kitchen, thoughtful, with his neighbour beside him and the cheap toaster on the table.",
+  "subjects": [
+   "goldman",
+   "grandma",
+   "shop_toaster_k"
+  ],
+  "action": [
+   "think"
+  ],
+  "face": [
+   "sad"
+  ],
+  "camera": "swing",
+  "link": {
+   "kind": "action",
+   "why": "one long take: the thought turns into the smile, no cut"
+  },
+  "sentence": "He only wanted to show how much a toaster hides."
+ },
+ {
+  "show": "The cheap toaster pops breakfast; both smile; the camera pulls back on the two of them.",
+  "subjects": [
+   "goldman",
+   "grandma",
+   "shop_toaster_k"
+  ],
+  "action": [
+   "proud"
+  ],
+  "face": [
+   "happy"
+  ],
+  "camera": "swing",
+  "link": {
+   "kind": "none",
+   "why": "the last picture"
+  },
+  "sentence": "Nine months on, the cheap one still makes breakfast every single morning."
+ }
+]
