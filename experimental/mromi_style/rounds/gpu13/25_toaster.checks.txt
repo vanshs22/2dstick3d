@@ -1,0 +1,17 @@
+plan_build: wrote 9 files to src/videos/25_toaster
+PLAN LINT: PASS
+type check: 0 error(s) in src/videos/25_toaster
+warn   COVER s10              x  1  f706-706  s10: VARIETY - scene kitchen_morning (2 shots) has no wide / single shot (needs a wide, a two-shot or OTS, a single and an insert)
+warn   MEDIAN all             x  1  f0-0  median shot 2.99 s (references 1.4-2.5 s)
+warn   MISS s100              x  1  f706-706  subject grandma not in staging
+warn   SHOTLEN s1             x  1  f0-0  s1: 3.33 s (aim 1.5-2.5 s)
+warn   SHOTLEN s10            x  1  f706-706  s10: 6.72 s (aim 1.5-2.5 s)
+warn   SHOTLEN s2             x  1  f100-100  s2: 3.63 s (aim 1.5-2.5 s)
+warn   SHOTLEN s3             x  1  f209-209  s3: 2.99 s (aim 1.5-2.5 s)
+warn   SHOTLEN s9             x  1  f586-586  s9: 4.03 s (aim 1.5-2.5 s)
+
+GATES: PASS  hard=0  waived=0  warnings=8
+Called `getInputProps()` on the server. This function is not available server-side and has returned an empty object.
+To hide this warning, don't call this function on the server:
+  typeof window === 'undefined' ? {} : getInputProps()
+PLAN BUILD: PASS
