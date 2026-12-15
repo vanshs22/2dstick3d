@@ -1,0 +1,34 @@
+==LOG== [0s] start branch=claude/peaceful-maxwell-y030s6 part=181-270 tag=c res=720x1280 samples=40
+==LOG== [33s] source ok
+==LOG== [34s] apt Processing triggers for libc-bin (2.35-0ubuntu3.6) ...
+==LOG== [34s] blender: /opt/blender-4.2.3-linux-x64/blender 
+==LOG== [34s] render 181-270, 1166 s allowed
+==LOG== [64s] frames 2/90 | [t    3.7s] character [t    3.7s] cameras  | Time:00:03.79 
+==LOG== [94s] frames 6/90 | [t    3.7s] character [t    3.7s] cameras  | Time: 
+==LOG== [124s] frames 9/90 | [t    3.7s] character [t    3.7s] cameras  | Time:00:03.43 
+==LOG== [154s] frames 12/90 | [t    3.7s] character [t    3.7s] cameras  | Time:00:03.53 
+==LOG== [184s] frames 16/90 | [t    3.7s] character [t    3.7s] cameras  | Time:00:03.17 
+==LOG== [214s] frames 19/90 | [t    3.7s] character [t    3.7s] cameras  | Time:00:03.42 
+==LOG== [244s] frames 23/90 | [t    3.7s] character [t    3.7s] cameras  | Time:00:02.45 
+==LOG== [274s] frames 26/90 | [t    3.7s] character [t    3.7s] cameras  | Time:00:03.44 
+==LOG== [304s] frames 30/90 | [t    3.7s] character [t    3.7s] cameras  | Time:00:00.65 
+==LOG== [334s] frames 33/90 | [t    3.7s] character [t    3.7s] cameras  | Time:00:03.29 
+==LOG== [364s] frames 37/90 | [t    3.7s] character [t    3.7s] cameras  | Time: 
+==LOG== [394s] frames 40/90 | [t    3.7s] character [t    3.7s] cameras  | Time:00:03.43 
+==LOG== [424s] frames 43/90 | [t    3.7s] character [t    3.7s] cameras  | Time:00:08.01 
+==LOG== [455s] frames 47/90 | [t    3.7s] character [t    3.7s] cameras  | Time:00:03.35 
+==LOG== [485s] frames 50/90 | [t    3.7s] character [t    3.7s] cameras  | Time:00:03.41 
+==LOG== [515s] frames 54/90 | [t    3.7s] character [t    3.7s] cameras  | Time:00:02.37 
+==LOG== [545s] frames 57/90 | [t    3.7s] character [t    3.7s] cameras  | Time:00:03.33 
+==LOG== [575s] frames 61/90 | [t    3.7s] character [t    3.7s] cameras  | Time:00:00.70 
+==LOG== [605s] frames 64/90 | [t    3.7s] character [t    3.7s] cameras  | Time:00:03.35 
+==LOG== [635s] frames 68/90 | [t    3.7s] character [t    3.7s] cameras  | Time:00:00.70 
+==LOG== [665s] frames 71/90 | [t    3.7s] character [t    3.7s] cameras  | Time:00:03.39 
+==LOG== [695s] frames 75/90 | [t    3.7s] character [t    3.7s] cameras  | Time: 
+==LOG== [725s] frames 78/90 | [t    3.7s] character [t    3.7s] cameras  | Time:00:03.47 
+==LOG== [755s] frames 81/90 | [t    3.7s] character [t    3.7s] cameras  | Time:00:03.37 
+==LOG== [785s] frames 85/90 | [t    3.7s] character [t    3.7s] cameras  | Time:00:03.14 
+==LOG== [816s] frames 88/90 | [t    3.7s] character [t    3.7s] cameras  | Time:00:03.43 
+==LOG== [846s] frames 90/90 | [t    3.7s] character [t    3.7s] cameras  | Time: 
+==LOG== [846s] blender done: 90 frames; 
+==LOG== [848s] all done

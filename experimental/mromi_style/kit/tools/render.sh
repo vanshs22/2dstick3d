@@ -45,6 +45,11 @@ if [ $fail = 1 ]; then for k in $(seq 0 $((i-1))); do for sf in ${SUBS:-""}; do 
 [ $fail = 0 ] || { echo "render chunk failed: see $B.parts/c*.log"; exit 1; }
 if [ -n "$SUBS" ]; then for k in $(seq 0 $((i-1))); do python3 tools/motion_blur.py --video $B.parts/c$k.mp4 $B.parts/c${k}_s0.mp4 $B.parts/c${k}_s1.mp4 $B.parts/c${k}_s2.mp4 $B.parts/c${k}_s3.mp4 || exit 1; done; fi
 ffmpeg -y -loglevel error -f concat -safe 0 -i $B.parts/list.txt -c copy $OUT.silent.mp4 || exit 1
+# first-frame guard: a chunk's first frame is sometimes captured before the scene has loaded (gpu17: a blank blue frame 0 with one tiny character; checker P025 saw 64.7 luma levels between frame 0 and 1).
+# When frame 0 differs from frame 1 by more than a camera move can explain, frame 1 is written over it (same length, so the voice stays in sync).
+D0=$(ffmpeg -loglevel error -i $OUT.silent.mp4 -vf "select='lt(n,2)',scale=90:160,format=gray" -frames:v 2 -f rawvideo - 2>/dev/null | python3 -c "import sys;b=sys.stdin.buffer.read();n=90*160;print(0 if len(b)<2*n else sum(abs(b[i]-b[n+i]) for i in range(n))/n)")
+if python3 -c "import sys;sys.exit(0 if float('${D0:-0}')>25 else 1)"; then echo "first frame glitch (frame 0 vs 1 differ by $D0 levels): frame 1 is written over frame 0"
+  ffmpeg -y -loglevel error -i $OUT.silent.mp4 -filter_complex "[0:v]trim=start_frame=1:end_frame=2,setpts=PTS-STARTPTS[a];[0:v]trim=start_frame=1,setpts=PTS-STARTPTS[b];[a][b]concat=n=2:v=1:a=0[v]" -map "[v]" -c:v libx264 -crf 16 -pix_fmt yuv420p $OUT.fix.mp4 && mv $OUT.fix.mp4 $OUT.silent.mp4; fi
 # the mux normalises loudness to -14 LUFS / -1.5 dBTP, stereo 48 kHz (references: -15.6..-14 LUFS, stereo; the raw voice measured -16.6)
 # 6-frame dissolves (takes.ts DISSOLVES: shots with transition dissolve4, or every join when story.json joins is dissolve4, the default): a pass on the picture before the voice is muxed
 printf "import * as T from '@story/takes';\nconsole.log(((T as any).DISSOLVES ?? []).join(' '));\n" > src/_dissolves.ts

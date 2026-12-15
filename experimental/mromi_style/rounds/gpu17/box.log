@@ -1,0 +1,18 @@
+==LOG== [0s] start branch=claude/peaceful-maxwell-y030s6 videos=25_toaster mode=demo
+==LOG== [0s] source download
+==LOG== [17s] source ok (d941fdf)
+==LOG== [17s] node v22.12.0
+==LOG== [18s] venv ok (uv)
+==LOG== [23s] npm ok
+==LOG== [23s] chrome download
+==LOG== [28s] apt ok
+==LOG== [34s] python ok
+==LOG== [37s] assets ok
+==LOG== 46 of 46 models ok
+==LOG== [37s] assets: 62 models, 57 pbr files (495M)
+==LOG== [37s] setup done: chrome=/w/experimental/mromi_style/kit/node_modules/.remotion/chrome-headless-shell/158.0.8127.2-remotion-v3/linux64/chrome-headless-shell-linux64/chrome-headless-shell
+==LOG== [37s] nvidia graphics libs: egl vendor files: /etc/glvnd/egl_vendor.d:  /usr/share/glvnd/egl_vendor.d: 10_nvidia.json 50_mesa.json  | libEGL_nvidia.so.0 libEGL_nvidia.so.595.99.02 libGLX_nvidi
+==LOG== [37s] using GL=angle-egl P=5
+==LOG== [114s] 25_toaster: PLAN BUILD: PASS
+==LOG== [329s] 25_toaster: render 215s: Saved /tmp/25_toaster.full.mp4
+==LOG== [335s] all done

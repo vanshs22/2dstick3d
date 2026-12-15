@@ -246,6 +246,12 @@
      "minimum": -12,
      "maximum": 12,
      "description": "Dutch tilt in degrees (comedy or unease): at most 12, only for intent tension, shock or awe; the same on the whole shot"
+    },
+    "shift": {
+     "type": "number",
+     "minimum": -0.3,
+     "maximum": 0.3,
+     "description": "moves the framed subject down (+) or up (-) in the frame, in frame heights; +0.15 fills an empty floor under standing people"
     }
    }
   }

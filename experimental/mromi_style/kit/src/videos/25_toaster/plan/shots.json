@@ -193,7 +193,8 @@
   "amount": 1.0,
   "why": "he plugs it in at the end of the counter; the toaster toasts, sparks and smokes, and his face falls: the plug goes into the socket, bread browns, then it dies",
   "angle": "eye",
-  "transition": "dissolve4"
+  "transition": "dissolve4",
+  "shift": -0.2
  },
  {
   "name": "s10",
@@ -215,8 +216,9 @@
    "dur": 0.6
   },
   "side": -15,
-  "amount": 0.8,
+  "amount": 0.55,
   "why": "one long take: he thinks about what a toaster hides, then the cheap toaster pops breakfast and the camera pulls back on the two of them",
-  "transition": "cut"
+  "transition": "cut",
+  "shift": -0.2
  }
 ]
