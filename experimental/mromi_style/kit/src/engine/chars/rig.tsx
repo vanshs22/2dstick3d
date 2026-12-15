@@ -111,6 +111,8 @@ function idle(c: Ctx): Pose {
   // and every frame is a new drawing; the breath above is too slow to change a frame. The references run 18.7-25.5 new pictures per second; ours measured 13.9 with this off.
   const r1 = Math.sin((TAU * t) / 1.3 + s * 3.1), r2 = Math.sin((TAU * t) / 1.9 + s * 1.3), r3 = Math.sin((TAU * t) / 0.9 + s * 5.7), r4 = Math.sin((TAU * t) / 2.1 + s * 0.7);
   p.x += 0.008 * r1 + 0.004 * r3; p.lean += 0.014 * r2 + 0.006 * r3; p.tilt += 0.014 * r4; p.hd += 0.018 * r3 + 0.012 * r1; p.sh += 0.004 * r3; p.hy += 0.003 * r1;
+  // line boil: a new drawing every frame (the references redraw the character on 1s, so no two frames match even when he stands still). A stepped +-0.5 degree / +-0.4 % jitter, never smoothed.
+  const jb = (k: number) => 2 * hash(c.f * k + s * 13.7) - 1; p.tilt += 0.009 * jb(1.31); p.hd += 0.012 * jb(2.17); p.x += 0.0035 * jb(3.43); p.lean += 0.006 * jb(4.71); p.sh += 0.0012 * jb(5.9);
   const la = Math.sin((TAU * t) / 3.3 + s - 0.7);           // arms follow the breath with a lag
   p.aL = [0.09 + 0.02 * la, 0.08 + 0.02 * la, 0]; p.aR = [0.09 + 0.02 * la, 0.08 + 0.02 * la, 0];
   p.lL = [0.035, 0, 0, 0.035 * pos(ws)]; p.lR = [0.035, 0, 0, 0.035 * pos(-ws)];

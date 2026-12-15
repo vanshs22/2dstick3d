@@ -28,7 +28,8 @@ def music(dur, sr, stop):
     thin out to a third of their level instead of cutting dead."""
     n = int(dur * sr); t = np.arange(n) / sr; out = np.zeros(n); rng = np.random.default_rng(11)
     scale = [523.3, 587.3, 659.3, 784.0, 880.0, 1046.5]; pad = [(130.8, 0.5), (196.0, 0.35), (261.6, 0.25)]
-    for f, a in pad: out += a * 0.13 * np.sin(2 * np.pi * f * t + rng.uniform(0, 6.28)) * (0.85 + 0.15 * np.sin(2 * np.pi * t / 7.3 + f))
+    for f, a in pad: out += a * 0.2 * np.sin(2 * np.pi * f * t + rng.uniform(0, 6.28)) * (0.85 + 0.15 * np.sin(2 * np.pi * t / 7.3 + f))
+    out += 0.06 * np.convolve(rng.standard_normal(n), np.ones(24) / 24, 'same')   # room tone: the floor never reaches digital silence
     k, i = 0, 0.0
     while i < dur - 0.2:
         f = scale[(k * 2 + int(rng.integers(0, 3))) % len(scale)] * (0.5 if rng.random() < 0.18 else 1.0); seg = int(sr * 1.1); x = np.arange(seg) / sr
@@ -46,6 +47,6 @@ if __name__ == '__main__':
         if o < n: s[o:e] += x[:e - o]
     vr = gated_rms(v, sr); vp = np.abs(v).max()
     if np.abs(m).max() > 0: m *= float(os.environ.get('MUSIC_GAIN', '0.14')) * vr / max(1e-9, gated_rms(m, sr))
-    if np.abs(s).max() > 0: s *= 0.22 * vr / max(1e-9, gated_rms(s[s != 0] if np.any(s != 0) else s, sr)); s = np.clip(s, -0.7 * vp, 0.7 * vp)
+    if np.abs(s).max() > 0: s *= 0.15 * vr / max(1e-9, gated_rms(s[s != 0] if np.any(s != 0) else s, sr)); s = np.clip(s, -0.7 * vp, 0.7 * vp)
     mix = v + m + s; pk = np.abs(mix).max(); mix = mix * (0.95 / pk if pk > 0.95 else 1.0)
     wr(sys.argv[3], mix, sr); print(f'sound: voice rms {vr:.3f} peak {vp:.2f}; music {20*np.log10(max(1e-9, gated_rms(m, sr)) / vr):.1f} dB vs voice; sfx peak {np.abs(s).max():.2f} (cap {0.7*vp:.2f}); mix peak {np.abs(mix).max():.2f}')

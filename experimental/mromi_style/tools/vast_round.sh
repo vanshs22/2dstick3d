@@ -64,11 +64,13 @@ echo "price $RATE USD/h + about $BW USD network: hard stop after $CAP_MIN min, w
 [ "$CAP_MIN" -ge "$MIN_CAP" ] || { echo "no offer cheap enough for a useful run inside $BUDGET USD: nothing rented"; exit 1; }
 PRE=$(date +%s); BOX_END_EPOCH=$(( PRE + (CAP_MIN - 6) * 60 ))
 # 2. create (the container's command is the box script, so its output is the instance log)
-BOX="(command -v curl >/dev/null || (apt-get update -qq && apt-get install -y -qq curl ca-certificates)) >/dev/null 2>&1; curl -fsSL https://raw.githubusercontent.com/vanshs22/2dstick3d/$BRANCH/experimental/mromi_style/tools/vast_box.sh -o /root/box.sh && bash /root/box.sh"
+BOX="(command -v curl >/dev/null || (apt-get update -qq && apt-get install -y -qq curl ca-certificates)) >/dev/null 2>&1; curl -fsSL https://raw.githubusercontent.com/vanshs22/2dstick3d/$BRANCH/experimental/mromi_style/tools/${BOX_SCRIPT:-vast_box.sh} -o /root/box.sh && bash /root/box.sh"
 BODY=$(python3 -c "
 import json,sys
 env={'BRANCH':sys.argv[2],'VIDEOS':sys.argv[3],'MODE':sys.argv[4],'NVIDIA_DRIVER_CAPABILITIES':'all','TOKEN':sys.argv[7],'BOX_END_EPOCH':sys.argv[8],'-p 8000:8000':'1'}
 if sys.argv[6]: env['GL']=sys.argv[6]
+import os as _o, json as _j
+if _o.environ.get('EXTRA_ENV'): env.update(_j.loads(_o.environ['EXTRA_ENV']))   # EXTRA_ENV='{"PART":"1-180"}': more env for a custom BOX_SCRIPT
 import os
 if os.environ.get('P'): env['P']=os.environ['P']
 if os.environ.get('FRAMES'): env['FRAMES']=os.environ['FRAMES']   # FRAMES=<n>: a demo renders n frames (default 150); a full 30 s story is 910+

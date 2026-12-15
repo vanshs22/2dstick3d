@@ -1,0 +1,30 @@
+#!/bin/bash
+# Runs ON a rented Vast box (started by vast_round.sh with BOX_SCRIPT=vast_box_blender.sh): renders a frame range of a Blender scene with Cycles on the GPU,
+# encodes it to <TAG>.mp4 and serves /out over HTTP on port 8000 at /<TOKEN>/<name> (vast_collect.sh downloads it). Progress: ==LOG== lines, files: ==OUT== name bytes.
+# env: BRANCH, TOKEN, BOX_END_EPOCH, PART=<first>-<last> frames, TAG (output name), RES (720x1280), SAMPLES (48), SCENE (toaster_clip.py), GRASS (1.0)
+set -u; exec 2>&1
+T0=$(date +%s); log() { echo "==LOG== [$(( $(date +%s) - T0 ))s] $*"; }
+GH=vanshs22/2dstick3d; PART=${PART:-1-180}; TAG=${TAG:-part}; RES=${RES:-720x1280}; SAMPLES=${SAMPLES:-48}; SCENE=${SCENE:-toaster_clip.py}; GRASS=${GRASS:-1.0}; TOKEN=${TOKEN:-t$RANDOM}
+export DEBIAN_FRONTEND=noninteractive
+log "start branch=$BRANCH part=$PART tag=$TAG res=$RES samples=$SAMPLES"; nvidia-smi --query-gpu=name,driver_version --format=csv,noheader || log "no nvidia-smi"
+( apt-get update -qq && apt-get install -y -qq --no-install-recommends ca-certificates curl ffmpeg xz-utils python3 libxxf86vm1 libsm6 libice6 libxi6 libxkbcommon0 libgl1 libxrender1 libxfixes3 libegl1 libx11-6 libxext6 fonts-dejavu-core ) >/tmp/apt.log 2>&1 & PA=$!
+mkdir -p /w /out /srv/$TOKEN /opt
+( for U in https://mirrors.ocf.berkeley.edu/blender/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz https://ftp.nluug.nl/pub/graphics/blender/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz; do curl -fsSL -m 420 "$U" | tar xJ -C /opt && break; done ) >/tmp/blender_dl.log 2>&1 & PB=$!
+command -v curl >/dev/null || { wait $PA; }
+curl -fsSL -m 240 "https://codeload.github.com/$GH/tar.gz/refs/heads/$BRANCH" | tar xz -C /w --strip-components=1 || { log "source download failed"; echo "==DONE=="; sleep infinity; }
+log "source ok"; wait $PA; log "apt $(tail -1 /tmp/apt.log | cut -c1-80)"; wait $PB; BL=$(ls -d /opt/blender-*/blender 2>/dev/null | head -1); log "blender: ${BL:-MISSING} $(cat /tmp/blender_dl.log | tail -1)"
+[ -n "$BL" ] || { echo "==DONE=="; sleep infinity; }
+( cd /srv && python3 -m http.server 8000 >/tmp/srv.log 2>&1 & )
+export MODELS=/w/skill/rick-stickman-blender/assets LD_LIBRARY_PATH=${LD_LIBRARY_PATH:-}
+mkdir -p /out/fr_$TAG; A=${PART%-*}; B=${PART#*-}
+LEFT=$(( ${BOX_END_EPOCH:-$(( $(date +%s) + 1500 ))} - $(date +%s) - 150 )); log "render $PART, $LEFT s allowed"
+( timeout $LEFT $BL -b -noaudio -P /w/skill/rick-stickman-blender/scenes/$SCENE -- --out /out/fr_$TAG --gpu --frames $PART --res $RES --samples $SAMPLES --grass $GRASS ) >/tmp/bl.log 2>&1 &
+PR=$!
+while kill -0 $PR 2>/dev/null; do sleep 30; log "frames $(ls /out/fr_$TAG 2>/dev/null | wc -l)/$(( B - A + 1 )) | $(grep -a -E '^\[t |cycles device|Error|Traceback' /tmp/bl.log | tail -2 | tr '\n' ' ' | cut -c1-200) | $(grep -a -o 'Time:[0-9:.]* ' /tmp/bl.log | tail -1)"; done
+log "blender done: $(ls /out/fr_$TAG | wc -l) frames; $(grep -a -E 'Error|Traceback' /tmp/bl.log | head -3 | tr '\n' ' ' | cut -c1-300)"
+grep -a -E "^\[t |cycles device|Saved:|Time:" /tmp/bl.log | tail -30 > /out/$TAG.render.log
+N=$(ls /out/fr_$TAG/f_*.png 2>/dev/null | wc -l)
+if [ "$N" -gt 0 ]; then ffmpeg -y -loglevel error -framerate 30 -start_number $A -i /out/fr_$TAG/f_%04d.png -c:v libx264 -crf 16 -preset medium -pix_fmt yuv420p /out/$TAG.mp4; fi
+for f in $TAG.mp4 $TAG.render.log; do [ -f /out/$f ] && { ln -sf /out/$f /srv/$TOKEN/$f; echo "==OUT== $f $(stat -c %s /out/$f)"; echo "==OUT== $f $(stat -c %s /out/$f)" >> /tmp/outs.txt; }; done
+log "all done"; echo "==DONE=="
+while true; do echo "==DONE== (files are in /out, port 8000)"; cat /tmp/outs.txt 2>/dev/null; sleep 15; done
