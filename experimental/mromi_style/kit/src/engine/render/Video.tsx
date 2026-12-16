@@ -282,8 +282,7 @@ const Inner: React.FC<{f: number; rt: number; fc: number; rf: number; width: num
     <AbsoluteFill style={{backgroundColor: '#000'}}>
       {voice && AUDIO.voice && <Audio src={staticFile(AUDIO.voice)} />}
       {AUDIO.bed && <Audio src={staticFile(AUDIO.bed)} />}
-      {/* light drift (a cloud passing): the references' brightness moves 6-13 Y' inside a shot, ours 3. exp=nodrift switches it off */}
-      <div style={{position: 'absolute', inset: 0, filter: [cc.blur > 0.5 ? `blur(${cc.blur}px)` : '', X('nodrift') ? '' : `brightness(${(1 + 0.05 * Math.sin(2 * Math.PI * f / 30 / 3.1 + 0.7) + 0.03 * Math.sin(2 * Math.PI * f / 30 / 1.7)).toFixed(4)})`].filter(Boolean).join(' ') || undefined, transform: cc.blur > 0.5 ? `scale(${1 + cc.blur * 0.004})` : undefined}}>
+      <div style={{position: 'absolute', inset: 0, filter: cc.blur > 0.5 ? `blur(${cc.blur}px)` : undefined, transform: cc.blur > 0.5 ? `scale(${1 + cc.blur * 0.004})` : undefined}}>
       <ThreeCanvas width={width} height={height} shadows="percentage" gl={{antialias: false}} camera={{fov: 38, near: 0.05, far: 450}}>
         <color attach="background" args={[bg]} />
         {!X('nofog') && <fog attach="fog" args={[fogC, FG.near, FG.far]} />}

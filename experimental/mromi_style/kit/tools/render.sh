@@ -55,6 +55,8 @@ if python3 -c "import sys;sys.exit(0 if float('${D0:-0}')>25 else 1)"; then echo
 printf "import * as T from '@story/takes';\nconsole.log(((T as any).DISSOLVES ?? []).join(' '));\n" > src/_dissolves.ts
 DS=$(npx tsx --tsconfig src/videos/$V/tsconfig.json src/_dissolves.ts) || { rm -f src/_dissolves.ts; echo "could not read DISSOLVES"; exit 1; }; rm -f src/_dissolves.ts
 if [ -n "$DS" ]; then python3 tools/dissolve.py $OUT.silent.mp4 $OUT.dis.mp4 $DS && mv $OUT.dis.mp4 $OUT.silent.mp4 || exit 1; fi
+# finishing pass on the picture (FINISH=0 skips it): a slow light drift (a cloud passing: brightness +-3 % on mismatched 3.1 s / 1.7 s periods; the references move 6-13 Y' inside a shot, we measured 3) and a mild unsharp (Laplacian variance 312-380 -> inside the references' 527-2499)
+if [ "${FINISH:-1}" != 0 ]; then ffmpeg -y -loglevel error -i $OUT.silent.mp4 -vf "eq=brightness='0.020*sin(2*PI*t/3.1+0.7)+0.012*sin(2*PI*t/1.7)':eval=frame,unsharp=5:5:0.9:5:5:0" -c:v libx264 -crf 16 -pix_fmt yuv420p $OUT.fin.mp4 && mv $OUT.fin.mp4 $OUT.silent.mp4 || exit 1; fi
 A=src/videos/$V/audio/voice.wav; [ -f src/videos/$V/audio/mix.wav ] && A=src/videos/$V/audio/mix.wav   # mix.wav = the untouched voice + a quiet music bed + action sounds (skill tools/kit_sound.py)
 if [ -f $A ]; then ffmpeg -y -loglevel error -i $OUT.silent.mp4 -i $A -map 0:v -map 1:a -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=3 -ac 2 -ar 48000 -c:a aac -b:a 192k -shortest $OUT && rm $OUT.silent.mp4; else mv $OUT.silent.mp4 $OUT; fi
 echo "Saved $OUT"
