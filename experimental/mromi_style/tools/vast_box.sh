@@ -140,7 +140,7 @@ for V in $VIDEOS; do
   [ "$MODE" = stills ] && continue
   [ $(left) -lt $([ "$MODE" = demo ] && echo 120 || echo 600) ] && { log "$V: render skipped, out of time ($(left)s left)"; continue; }
   s=$(date +%s); (cd $K && TEST_DRAFT=1 timeout $(tmo $([ "$MODE" = demo ] && echo 1500 || echo 3600)) bash tools/render.sh $V /tmp/$V.full.mp4 > /tmp/$V.render.log 2>&1); log "$V: render $(( $(date +%s) - s ))s: $(tail -1 /tmp/$V.render.log)"
-  if [ -f /tmp/$V.full.mp4 ]; then ffmpeg -y -loglevel error -i /tmp/$V.full.mp4 -c:v libx264 -crf 30 -preset medium -c:a aac -b:a 64k /tmp/$V.mp4; emit /tmp/$V.mp4 $V.mp4
+  if [ -f /tmp/$V.full.mp4 ]; then ffmpeg -y -loglevel error -i /tmp/$V.full.mp4 -c:v libx264 -crf 18 -preset medium -c:a aac -b:a 128k /tmp/$V.mp4; emit /tmp/$V.mp4 $V.mp4
   else log "$V: no video from render.sh; render.log tail and first chunk log follow"; tail -30 /tmp/$V.render.log
     # the chunk logs hold the real error (bundle.log sorts first and says nothing): print each distinct error line, and ship the logs as one file
     for L in $K/build/$V.parts/c*.log; do [ -f "$L" ] && grep -m3 -E "Error|error|Timeout|abort|Aborted|WebGL|GPU|context" "$L" | cut -c1-300 | sed "s#^#$(basename $L): #"; done | sort | uniq -c | sort -rn | head -12

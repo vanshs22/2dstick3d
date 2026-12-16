@@ -1,0 +1,9 @@
+==LOG== [0s] start branch=claude/peaceful-maxwell-y030s6 part=96-100 tag=l res=720x1280 samples=40
+==LOG== [43s] source ok
+==LOG== [43s] apt Processing triggers for libc-bin (2.35-0ubuntu3.6) ...
+==LOG== [43s] blender: /opt/blender-4.2.3-linux-x64/blender 
+==LOG== [43s] render 96-100, 3409 s allowed
+==LOG== [73s] frames 3/5 | [t    3.3s] character [t    3.3s] cameras  | Time:00:01.89 
+==LOG== [103s] frames 5/5 | [t    3.3s] character [t    3.3s] cameras  | Time: 
+==LOG== [103s] blender done: 5 frames; 
+==LOG== [104s] all done
