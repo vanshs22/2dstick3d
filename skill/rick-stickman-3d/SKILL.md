@@ -104,3 +104,12 @@ camera's cut FRAME, not the second; a character appears only in the place of the
 ## Rules
 - Original stories, characters and sets. The voice is never edited: the picture is timed to it, and every visual lands 0-3 frames before its word.
 - Captions are on. Show the user the review sheet before any video render.
+
+## Added 2026-12-16 (Drive master skill, camera grammar, finishing pass)
+- **Recorded voice:** `VOICE_FILE=take.mp3` with `tools/new_video.sh` aligns a real voice to the script (`tools/voice_from_file.py`). Story lint rule `voice`: filler and call-to-action phrases, sentences over 26 words, a closer of 15 words or more.
+- **Camera grammar:** soft gate HOLD (noun still on screen 0.3 s after its word), shot fields `roll` (Dutch tilt, at most 12 degrees, tension/shock/awe only) and `shift` (frame heights, -0.3..0.3), restless idle and per-frame line boil on the characters, first-frame guard in `render.sh`. Details in `references/CAMERA_DIRECTION.md`.
+- **Sound bed:** sparse music box, music 14 % of the voice RMS, SFX 22 %, room tone 0.06 (`tools/kit_sound.py`).
+- **Finishing pass:** `kit/tools/render.sh` ends with a light drift (brightness +-3 %, periods 3.1 s and 1.7 s) and a mild unsharp. `FINISH=0` skips it. The Remotion-side CSS filter did not reach the GPU render, so the pass is in ffmpeg. Delivery from the box is crf 18 (it was 30 and flattened the picture).
+- **Checker on the toaster (30 s):** gpu14 21 of 24, gpu18 19, gpu19 19, gpu19 with the finishing pass 22 of 24 (misses: shots per minute 21.8 against 10.7-21.6; camera moving 100 % against 92-100 %).
+- **Master skill look rules not adopted** (no bloom, no grade, no DOF): the A/B test showed saturation falling to 0.23-0.37, below the references' 0.41-0.55, and sharpness unchanged. See `references/MASTER_SKILL_COMPARE.md`.
+- Blender version of the pipeline: `skill/rick-stickman-blender`.
