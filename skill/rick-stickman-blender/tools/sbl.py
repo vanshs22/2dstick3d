@@ -3,7 +3,7 @@ Layers it builds (see ../references/LAYERS.md): sky + sun + air (mist/haze), ter
 characters (procedural stickman, inverted-hull ink outline, keyframed every frame), floating air specks, camera with real depth of field, and a compositor stack.
 Nothing here needs a display: `blender -b -P scene.py` or `import bpy` in a venv. Units: metres, +Y away from the camera, +Z up, characters face -Y.
 """
-import bpy, bmesh, math, os, random, addon_utils
+import bpy, bmesh, math, os, json, random, addon_utils
 from mathutils import Vector, Matrix, Euler, Quaternion
 
 TAU = math.tau
@@ -327,75 +327,135 @@ def compositor(sc, haze='#bcd4ee', haze_amount=0.62, lift=(0.985, 0.99, 1.03), g
 
 
 # ------------------------------------------------------------------ stickman
+# canonical proportions: shared/character-specs/goldman.json (kit units). Falls back to these numbers when the file is missing.
+CANON = {'head_r': (0.258, 0.245, 0.252), 'hip_h': 0.395, 'torso_h': 0.49, 'torso_r': (0.135, 0.1, 0.245), 'sh_x': 0.135, 'sh_z': 0.375, 'hip_x': 0.06, 'ua': 0.215, 'fa': 0.2, 'ul': 0.2, 'fl': 0.195, 'limb_r': 0.021, 'hand_r': 0.05, 'foot_r': (0.062, 0.1, 0.036)}
+def load_canon(path=None):
+    path = path or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'shared', 'character-specs', 'goldman.json')
+    try:
+        CANON.update({k: (tuple(v) if isinstance(v, list) else v) for k, v in json.load(open(path)).items() if k in CANON})
+    except OSError: pass
+    return CANON
 class Stick:
     """one stickman: head (a bean), brimmed hat, round glasses, face marks, narrow body, noodle arms and legs, mitten hands. Every part is an object whose transform is keyframed
     each frame from a pose function, so nothing needs an armature. The head is about 38 % of the height; faces change on single frames."""
-    def __init__(self, name, col, hat=True, glasses=True, body='#1d3557', apron='#e8d9b0', tie='#d62828', hat_color='#5a3320', hair='#1a0d0b', head_r=(0.185, 0.165, 0.2)):
-        self.name = name; self.col = col; self.hr = head_r
+    def __init__(self, name, col, hat=True, glasses=True, body='#1d3557', apron='#e8d9b0', tie='#d62828', hat_color='#5a3320', hair='#1a0d0b', head_r=None, spec=None):
+        sp = dict(CANON); sp.update(spec or {}); self.sp = sp; head_r = tuple(head_r or sp['head_r'])
+        self.name = name; self.col = col; self.hr = head_r; hk = head_r[0] / 0.185   # head-local details (hat, face marks) were drawn for a 0.185 head: scale them with it
         skin = principled(name + '_skin', '#f6efe4', rough=0.85, emit='#f6efe4', emit_strength=0.28, spec=0.1)
         blk = flat_ink(name + '_ink')
         self.head = sphere(name + '_head', r=head_r, mat=skin, col=col); self.parts = {'head': self.head}
         ink(self.head, 0.010)
         self.hair = sphere(name + '_hair', r=(head_r[0] * 1.02, head_r[1] * 0.93, head_r[2] * 0.86), loc=(0, head_r[1] * 0.14, head_r[2] * 0.16), mat=principled(name + '_hair', hair, rough=0.8), col=col); self.hair.parent = self.head
         if hat:
-            crown = cylinder(name + '_crown', r=0.115, r2=0.095, h=0.095, loc=(0, 0.005, head_r[2] * 0.95 + 0.035), mat=principled(name + '_hat', hat_color, rough=0.7), col=col)
-            brim = cylinder(name + '_brim', r=0.235, h=0.012, loc=(0, -0.012, head_r[2] * 0.95 - 0.008), mat=crown.active_material, col=col)
-            band = cylinder(name + '_band', r=0.118, r2=0.115, h=0.022, loc=(0, 0.005, head_r[2] * 0.95 + 0.0), mat=principled(name + '_band', '#1b1210', rough=0.6), col=col)
+            crown = cylinder(name + '_crown', r=0.115 * hk, r2=0.095 * hk, h=0.095 * hk, loc=(0, 0.005 * hk, head_r[2] * 0.95 + 0.035 * hk), mat=principled(name + '_hat', hat_color, rough=0.7), col=col)
+            brim = cylinder(name + '_brim', r=0.235 * hk, h=0.012 * hk, loc=(0, -0.012 * hk, head_r[2] * 0.95 - 0.008 * hk), mat=crown.active_material, col=col)
+            band = cylinder(name + '_band', r=0.118 * hk, r2=0.115 * hk, h=0.022 * hk, loc=(0, 0.005 * hk, head_r[2] * 0.95), mat=principled(name + '_band', '#1b1210', rough=0.6), col=col)
             for p in (crown, brim, band): p.parent = self.head; ink(p, 0.007)
         self.faces = {}
         self._face_marks(blk, glasses)
-        self.torso = sphere(name + '_torso', r=(0.115, 0.085, 0.185), mat=principled(name + '_jacket', body, rough=0.7, spec=0.2), col=col); ink(self.torso, 0.009)
-        self.apron = sphere(name + '_apron', r=(0.092, 0.02, 0.15), loc=(0, -0.082, -0.03), mat=principled(name + '_apron', apron, rough=0.8), col=col); self.apron.parent = self.torso
-        self.tie = cylinder(name + '_tie', r=0.012, r2=0.026, h=0.1, loc=(0, -0.085, 0.12), mat=principled(name + '_tie', tie, rough=0.5), col=col); self.tie.parent = self.torso; self.tie.rotation_euler = (math.radians(180), 0, 0)
+        self.torso = sphere(name + '_torso', r=sp['torso_r'], mat=principled(name + '_jacket', body, rough=0.7, spec=0.2), col=col); ink(self.torso, 0.009)
+        tr = sp['torso_r']; self.apron = sphere(name + '_apron', r=(tr[0] * 0.8, 0.02, tr[2] * 0.8), loc=(0, -tr[1] * 0.96, -tr[2] * 0.16), mat=principled(name + '_apron', apron, rough=0.8), col=col); self.apron.parent = self.torso
+        self.tie = cylinder(name + '_tie', r=0.014, r2=0.03, h=0.12, loc=(0, -tr[1] * 1.0, tr[2] * 0.62), mat=principled(name + '_tie', tie, rough=0.5), col=col); self.tie.parent = self.torso; self.tie.rotation_euler = (math.radians(180), 0, 0)
         ink_m = flat_ink(name + '_limb')
-        self.limb = {k: cylinder(f'{name}_{k}', r=0.017, h=1.0, mat=ink_m, col=col, seg=10) for k in ('uaL', 'faL', 'uaR', 'faR', 'ulL', 'flL', 'ulR', 'flR')}
-        self.hand = {k: sphere(f'{name}_h{k}', r=(0.034,) * 3, mat=ink_m, col=col, seg=14, rings=8) for k in 'LR'}
-        self.foot = {k: sphere(f'{name}_f{k}', r=(0.05, 0.085, 0.032), mat=ink_m, col=col, seg=14, rings=8) for k in 'LR'}
-        self.L = {'ua': 0.20, 'fa': 0.20, 'ul': 0.22, 'fl': 0.22}
-        self.sh_off = Vector((0.112, 0.0, 0.14)); self.hip_off = Vector((0.045, 0.0, -0.20))   # in torso space
-        self.height_torso = 0.39
+        self.limb = {k: cylinder(f'{name}_{k}', r=sp['limb_r'], h=1.0, mat=ink_m, col=col, seg=10) for k in ('uaL', 'faL', 'uaR', 'faR', 'ulL', 'flL', 'ulR', 'flR')}
+        self.hand = {k: sphere(f'{name}_h{k}', r=(sp['hand_r'],) * 3, mat=ink_m, col=col, seg=14, rings=8) for k in 'LR'}
+        self.foot = {k: sphere(f'{name}_f{k}', r=sp['foot_r'], mat=ink_m, col=col, seg=14, rings=8) for k in 'LR'}
+        self.L = {'ua': sp['ua'], 'fa': sp['fa'], 'ul': sp['ul'], 'fl': sp['fl']}
+        self.height_torso = sp['torso_h']
+
+    # 12 expressions + blink variants. Everything is a flat mark on the head ellipsoid; one expression is visible per frame (show_face).
+    # eye kinds: ring (white ring + pupil), half (flat top, tired or angry), arc_up (happy ^), arc_down (tired), line (closed), dot.
+    # mouth kinds: smile, frown, flat, smirk, o, grin, wavy. brow = (height, tilt, asym): tilt > 0 raises the inner end (sad, worried), tilt < 0 lowers it (angry).
+    EXPR = {
+        'neutral':   dict(eye='ring', er=1.0, brow=(0.0, 0.0, 0.0), mouth='flat', mw=0.7, mc=0.0),
+        'happy':     dict(eye='ring', er=1.0, brow=(0.2, 0.0, 0.0), mouth='smile', mw=1.0, mc=0.5),
+        'sad':       dict(eye='ring', er=0.95, brow=(0.0, 0.9, 0.0), mouth='frown', mw=0.8, mc=0.5, pupil=(0, -0.25)),
+        'angry':     dict(eye='half', er=1.0, brow=(-0.1, -1.0, 0.0), mouth='frown', mw=0.9, mc=0.25),
+        'confused':  dict(eye='ring', er=1.0, brow=(0.2, 0.0, 0.8), mouth='wavy', mw=0.7, mc=0.35, pupil=(0.3, 0.1)),
+        'surprised': dict(eye='ring', er=1.35, brow=(0.9, 0.0, 0.0), mouth='o', mw=0.55, mc=1.0, pupil=(0, 0), pr=0.55),
+        'worried':   dict(eye='ring', er=1.05, brow=(0.3, 1.2, 0.0), mouth='wavy', mw=0.8, mc=0.5),
+        'excited':   dict(eye='ring', er=1.3, brow=(0.7, 0.0, 0.0), mouth='grin', mw=1.2, mc=1.0),
+        'fearful':   dict(eye='ring', er=1.4, brow=(0.8, 1.0, 0.0), mouth='o', mw=0.7, mc=1.0, pupil=(0, 0), pr=0.4),
+        'thinking':  dict(eye='half', er=1.0, brow=(0.2, 0.0, 0.7), mouth='flat', mw=0.6, mc=0.0, pupil=(0.4, 0.35)),
+        'tired':     dict(eye='arc_down', er=1.0, brow=(-0.15, 0.4, 0.0), mouth='frown', mw=0.55, mc=0.2),
+        'disgusted': dict(eye='half', er=0.95, brow=(-0.1, -0.7, 0.0), mouth='wavy', mw=0.9, mc=0.6),
+        'proud':     dict(eye='half', er=1.0, brow=(0.25, 0.0, 0.0), mouth='smirk', mw=0.9, mc=0.45),
+        'smug':      dict(eye='half', er=1.0, brow=(0.15, -0.3, 0.3), mouth='smirk', mw=1.0, mc=0.6),
+    }
+    ALIAS = {'smirk': 'smug', 'grin': 'excited', 'wide': 'surprised', 'calm': 'neutral', 'none': 'neutral', 'smile': 'happy', 'cry': 'sad', 'shock': 'surprised', 'scared': 'fearful', 'think': 'thinking', 'bored': 'tired', 'doubt': 'confused', 'tense': 'worried', 'mad': 'angry', 'gross': 'disgusted'}
 
     def _face_marks(self, blk, glasses):
-        hx, hy, hz = self.hr
+        hx, hy, hz = self.hr; hk = hx / 0.185
         def on_head(x, z, off=0.003):   # point on the front of the ellipsoid
             y = -hy * math.sqrt(max(0.0, 1 - (x / hx) ** 2 - (z / hz) ** 2)); return Vector((x, y - off, z))
-        def poly(name, pts2, z0=0.0, mat=blk):
-            vs = [on_head(x, z + z0) for x, z in pts2]; fs = [tuple(range(len(vs)))]; o = mesh_obj(name, vs, fs, mat=mat, smooth=False); o.parent = self.head; return o
-        def eye_halfoval(cx, cz, w, h):   # flat top, round bottom
-            n = 10; pts = [(cx - w / 2, cz), (cx + w / 2, cz)] + [(cx + (w / 2) * math.cos(math.pi * i / n), cz - h * math.sin(math.pi * i / n)) for i in range(1, n)][::-1]
-            return [(cx + (w / 2) * math.cos(math.pi * i / n), cz - h * math.sin(math.pi * i / n)) for i in range(0, n + 1)]
-        def brow(cx, cz, w, th, tilt):
-            return [(cx - w / 2, cz - th * 0.2 + tilt), (cx, cz + th * 0.6), (cx + w / 2, cz - th * 0.2 - tilt), (cx, cz - th * 0.5)]
-        def leaf(cx, cz, w, h, lean=0.0):
-            n = 8; up = [(cx - w / 2 + w * i / n, cz + lean * (i / n) + h * 0.35 * math.sin(math.pi * i / n)) for i in range(n + 1)]; dn = [(cx + w / 2 - w * i / n, cz + lean * (1 - i / n) - h * math.sin(math.pi * (n - i) / n)) for i in range(n + 1)]
-            return up + dn[1:-1]
-        sx = hx * 0.36
-        def eyes_default(f):
-            return [poly(f'{self.name}_eL_{f}', eye_halfoval(-sx, hz * 0.16, 0.055, 0.03)), poly(f'{self.name}_eR_{f}', eye_halfoval(sx, hz * 0.16, 0.055, 0.03)),
-                    poly(f'{self.name}_bL_{f}', brow(-sx, hz * 0.26, 0.085, 0.022, -0.004)), poly(f'{self.name}_bR_{f}', brow(sx, hz * 0.26, 0.085, 0.022, 0.004))]
-        self.faces['proud'] = eyes_default('proud') + [poly(f'{self.name}_m_proud', leaf(0.01, -hz * 0.36, 0.07, 0.016, 0.01))]
-        self.faces['smug'] = eyes_default('smug') + [poly(f'{self.name}_m_smug', leaf(0.025, -hz * 0.36, 0.085, 0.02, 0.018))]
-        self.faces['grin'] = [poly(f'{self.name}_eL_g', eye_halfoval(-sx, hz * 0.17, 0.05, 0.045)), poly(f'{self.name}_eR_g', eye_halfoval(sx, hz * 0.17, 0.05, 0.045)),
-                              poly(f'{self.name}_bL_g', brow(-sx, hz * 0.3, 0.08, 0.02, 0.006)), poly(f'{self.name}_bR_g', brow(sx, hz * 0.3, 0.08, 0.02, -0.006)),
-                              poly(f'{self.name}_m_g', [(-0.06, -hz * 0.3), (0.06, -hz * 0.3), (0.045, -hz * 0.4), (0.0, -hz * 0.44), (-0.045, -hz * 0.4)])]
-        self.faces['wide'] = [poly(f'{self.name}_eL_w', [(-sx + 0.03 * math.cos(a), hz * 0.17 + 0.03 * math.sin(a)) for a in [TAU * i / 14 for i in range(14)]]),
-                              poly(f'{self.name}_eR_w', [(sx + 0.03 * math.cos(a), hz * 0.17 + 0.03 * math.sin(a)) for a in [TAU * i / 14 for i in range(14)]]),
-                              poly(f'{self.name}_bL_w', brow(-sx, hz * 0.34, 0.085, 0.02, 0.01)), poly(f'{self.name}_bR_w', brow(sx, hz * 0.34, 0.085, 0.02, -0.01)),
-                              poly(f'{self.name}_m_w', [(0.0 + 0.02 * math.cos(a), -hz * 0.4 + 0.026 * math.sin(a)) for a in [TAU * i / 12 for i in range(12)]])]
+        white = principled(self.name + '_eyewhite', '#ffffff', rough=0.6, emit='#ffffff', emit_strength=0.25, spec=0.1)
+        def poly(name, pts2, mat=blk, off=0.003):
+            vs = [on_head(x, z, off) for x, z in pts2]; o = mesh_obj(name, vs, [tuple(range(len(vs)))], mat=mat, smooth=False); o.parent = self.head; return o
+        def stroke(name, pts, w, mat=blk, off=0.003):   # ribbon along a polyline
+            L, R = [], []
+            for i, (x, z) in enumerate(pts):
+                x0, z0 = pts[max(0, i - 1)]; x1, z1 = pts[min(len(pts) - 1, i + 1)]; dx, dz = x1 - x0, z1 - z0; n = math.hypot(dx, dz) or 1.0; nx, nz = -dz / n, dx / n
+                L.append((x + nx * w / 2, z + nz * w / 2)); R.append((x - nx * w / 2, z - nz * w / 2))
+            vs = [on_head(x, z, off) for x, z in L + R[::-1]]; o = mesh_obj(name, vs, [tuple(range(len(vs)))], mat=mat, smooth=False); o.parent = self.head; return o
+        def disc(name, cx, cz, r, mat=blk, n=18, off=0.003, sq=1.0):
+            return poly(name, [(cx + r * math.cos(TAU * i / n), cz + r * sq * math.sin(TAU * i / n)) for i in range(n)], mat, off)
+        sx = hx * 0.40; ez = hz * 0.12; R0 = 0.041 * hk   # eye ring radius at er = 1
+        def eyes(e, nm, blink):
+            out = []; k = e['er']; r = R0 * k; px, pz = (e.get('pupil') or (0, 0)); pr = r * e.get('pr', 0.42)
+            for sg in (-1, 1):
+                cx = sg * sx
+                if blink or e['eye'] == 'line':
+                    out.append(stroke(f'{nm}_e{sg}', [(cx - r, ez), (cx, ez - r * 0.12), (cx + r, ez)], 0.012 * hk)); continue
+                if e['eye'] == 'ring':
+                    out.append(disc(f'{nm}_eo{sg}', cx, ez, r * 1.18, blk, off=0.003)); out.append(disc(f'{nm}_ei{sg}', cx, ez, r * 0.9, white, off=0.0045))
+                    out.append(disc(f'{nm}_ep{sg}', cx + px * r * 0.45, ez + pz * r * 0.45, pr, blk, n=12, off=0.006))
+                elif e['eye'] == 'half':   # flat top: lid half down
+                    top = ez + r * 0.1; pts = [(cx - r * 1.1, top), (cx + r * 1.1, top)] + [(cx + r * 1.1 * math.cos(math.pi * i / 10), top - r * 1.1 * math.sin(math.pi * i / 10)) for i in range(1, 10)][::-1][::-1]
+                    outer = [(cx + r * 1.15 * math.cos(math.pi * i / 10), top - r * 1.0 * math.sin(math.pi * i / 10)) for i in range(0, 11)]
+                    out.append(poly(f'{nm}_eo{sg}', outer, blk, 0.003)); inner = [(cx + r * 0.9 * math.cos(math.pi * i / 10), top - r * 0.12 - r * 0.72 * math.sin(math.pi * i / 10)) for i in range(0, 11)]
+                    out.append(poly(f'{nm}_ei{sg}', inner, white, 0.0045)); out.append(disc(f'{nm}_ep{sg}', cx + px * r * 0.4, top - r * 0.38, pr * 0.9, blk, n=12, off=0.006))
+                elif e['eye'] == 'arc_up':
+                    out.append(stroke(f'{nm}_e{sg}', [(cx - r, ez - r * 0.3), (cx, ez + r * 0.45), (cx + r, ez - r * 0.3)], 0.016 * hk))
+                elif e['eye'] == 'arc_down':
+                    out.append(stroke(f'{nm}_e{sg}', [(cx - r, ez + r * 0.15), (cx, ez - r * 0.45), (cx + r, ez + r * 0.15)], 0.016 * hk))
+                else: out.append(disc(f'{nm}_e{sg}', cx, ez, r * 0.4, blk))
+            return out
+        def brows(e, nm):
+            h, t, asym = e['brow']; out = []; bz = min(hz * 0.62, ez + R0 * e['er'] * 1.45 + h * 0.022 * hk)
+            for sg in (-1, 1):
+                cx = sg * sx; w = 0.052 * hk; a = asym * (1 if sg > 0 else 0)   # asym lifts the right brow
+                inner = bz + t * 0.026 * hk + a * 0.03 * hk; outer = bz - t * 0.022 * hk + a * 0.012 * hk
+                out.append(stroke(f'{nm}_b{sg}', [(cx - sg * w, inner), (cx, (inner + outer) / 2 + 0.006 * hk), (cx + sg * w, outer)], 0.014 * hk))
+            return out
+        def mouth(e, nm):
+            m = e['mouth']; mw = e['mw'] * 0.075 * hk; mz = -hz * 0.40; c = e['mc'] * 0.04 * hk; N = 12; xs = [(-1 + 2 * i / N) for i in range(N + 1)]
+            if m == 'smile': return [stroke(f'{nm}_m', [(x * mw, mz + c * (x * x) - c * 0.5 + 0.012 * hk) for x in xs], 0.013 * hk)]
+            if m == 'frown': return [stroke(f'{nm}_m', [(x * mw, mz - c * (x * x) + c * 0.5 - 0.02 * hk) for x in xs], 0.013 * hk)]
+            if m == 'flat': return [stroke(f'{nm}_m', [(x * mw, mz) for x in xs], 0.013 * hk)]
+            if m == 'smirk': return [stroke(f'{nm}_m', [(x * mw + 0.01 * hk, mz + (c * (max(0, x) ** 1.5) * 1.2 - c * 0.1)) for x in xs], 0.013 * hk)]
+            if m == 'wavy': return [stroke(f'{nm}_m', [(x * mw, mz + c * 0.45 * math.sin(x * 3.6)) for x in xs], 0.013 * hk)]
+            if m == 'o': return [disc(f'{nm}_m', 0, mz, mw * 0.55, blk, sq=1.2, n=16)]
+            if m == 'grin':
+                pts = [(x * mw, mz + 0.012 * hk) for x in xs] + [(x * mw * 0.78, mz - c * 1.3 * (1 - x * x) - 0.012 * hk) for x in xs[::-1]]
+                return [poly(f'{nm}_m', pts, blk), poly(f'{nm}_mt', [(x * mw * 0.55, mz - c * 0.9 * (1 - x * x) * 0.9 - 0.014 * hk) for x in xs] + [(x * mw * 0.55, mz - c * 0.35 - 0.02 * hk) for x in xs[::-1]], principled(self.name + '_tongue', '#d9566b', rough=0.6), off=0.0045)]
+            return []
+        for k, e in self.EXPR.items():
+            self.faces[k] = eyes(e, f'{self.name}_{k}', False) + brows(e, f'{self.name}_{k}') + mouth(e, f'{self.name}_{k}')
+            self.faces[k + '_blink'] = eyes(e, f'{self.name}_{k}_bl', True) + brows(e, f'{self.name}_{k}_bl') + mouth(e, f'{self.name}_{k}_bl')
         if glasses:
             gm = flat_ink(self.name + '_glass')
-            for s in (-1, 1):
-                bm = bmesh.new(); bmesh.ops.create_circle(bm, cap_ends=True, segments=24, radius=0.052)
-                me = bpy.data.meshes.new(f'{self.name}_gl{s}'); bm.to_mesh(me); bm.free()
-                o = bpy.data.objects.new(f'{self.name}_gl{s}', me); link(o, self.col); o.parent = self.head
-                ctr = on_head(s * sx, hz * 0.14, 0.012); o.location = ctr; o.rotation_euler = (math.pi / 2, 0, 0)
-                sk = o.modifiers.new('w', 'SKIN') if False else None
-                wf = o.modifiers.new('wire', 'WIREFRAME'); wf.thickness = 0.007; wf.use_even_offset = True; wf.use_replace = True
+            for sg in (-1, 1):
+                bm = bmesh.new(); bmesh.ops.create_circle(bm, cap_ends=True, segments=24, radius=R0 * 1.72)
+                me = bpy.data.meshes.new(f'{self.name}_gl{sg}'); bm.to_mesh(me); bm.free()
+                o = bpy.data.objects.new(f'{self.name}_gl{sg}', me); link(o, self.col); o.parent = self.head
+                o.location = on_head(sg * sx, ez, 0.016 * hk); o.rotation_euler = (math.pi / 2, 0, 0)
+                wf = o.modifiers.new('wire', 'WIREFRAME'); wf.thickness = 0.007 * hk; wf.use_even_offset = True; wf.use_replace = True
                 o.data.materials.append(gm)
-            br = poly(self.name + '_bridge', [(-sx + 0.05, hz * 0.14), (sx - 0.05, hz * 0.14), (sx - 0.05, hz * 0.14 - 0.006), (-sx + 0.05, hz * 0.14 - 0.006)])
-        self.show_face('proud', 1)
+            stroke(self.name + '_bridge', [(-sx + R0 * 1.72, ez), (sx - R0 * 1.72, ez)], 0.008 * hk, gm, 0.016 * hk)
+        self.show_face('neutral', 1)
 
-    def show_face(self, which, frame):
+    def show_face(self, which, frame, blink=False):
+        which = self.ALIAS.get(which, which); which = which if which in self.EXPR else 'neutral'; which = which + '_blink' if blink else which
         for k, objs in self.faces.items():
             for o in objs:
                 o.hide_render = (k != which); o.keyframe_insert('hide_render', frame=frame)
@@ -416,20 +476,20 @@ class Stick:
 
     def pose(self, frame, pos, yaw=0.0, lean=0.0, roll=0.0, head_roll=0.0, head_pitch=0.0, hand_l=None, hand_r=None, foot_l=None, foot_r=None, bob=0.0, squash=1.0):
         """place everything for one frame. pos = foot-centre on the ground (x, y, 0); hand_* are targets in WORLD space or None for a relaxed arm; lean tips the torso forward (rad)"""
-        R = Matrix.Rotation(yaw, 3, 'Z'); hip = Vector(pos) + Vector((0, 0, 0.44 + bob)) + Vector((0, 0, 0))
+        R = Matrix.Rotation(yaw, 3, 'Z'); SP = self.sp; hip = Vector(pos) + Vector((0, 0, SP['hip_h'] + bob))
         tq = R @ Matrix.Rotation(-lean, 3, 'X') @ Matrix.Rotation(roll, 3, 'Y')
-        tc = hip + tq @ Vector((0, 0, 0.195 * squash)); self.torso.location = tc; self.torso.rotation_euler = tq.to_euler(); self.torso.scale = (1, 1, squash)
+        tc = hip + tq @ Vector((0, 0, SP['torso_h'] / 2 * squash)); self.torso.location = tc; self.torso.rotation_euler = tq.to_euler(); self.torso.scale = (1, 1, squash)
         self.torso.keyframe_insert('location', frame=frame); self.torso.keyframe_insert('rotation_euler', frame=frame); self.torso.keyframe_insert('scale', frame=frame)
-        top = hip + tq @ Vector((0, 0, 0.39 * squash)); hq = tq @ Matrix.Rotation(head_roll, 3, 'Y') @ Matrix.Rotation(head_pitch, 3, 'X')
+        top = hip + tq @ Vector((0, 0, SP['torso_h'] * squash)); hq = tq @ Matrix.Rotation(head_roll, 3, 'Y') @ Matrix.Rotation(head_pitch, 3, 'X')
         self.head.location = top + hq @ Vector((0, 0, self.hr[2] * 0.93)); self.head.rotation_euler = hq.to_euler(); self.head.keyframe_insert('location', frame=frame); self.head.keyframe_insert('rotation_euler', frame=frame)
         out = {}
         for s, sg in (('L', 1), ('R', -1)):
-            sh = hip + tq @ Vector((sg * 0.112, 0, 0.34 * squash)); tgt = hand_l if s == 'L' else hand_r
-            if tgt is None: tgt = sh + R @ Vector((sg * 0.07, -0.02, -0.36))
+            sh = hip + tq @ Vector((sg * SP['sh_x'], 0, SP['sh_z'] * squash)); tgt = hand_l if s == 'L' else hand_r
+            if tgt is None: tgt = sh + R @ Vector((sg * 0.07, -0.02, -(SP['ua'] + SP['fa']) * 0.9))
             tgt = Vector(tgt); el, hd = self._two_bone(sh, tgt, self.L['ua'], self.L['fa'], R @ Vector((sg * 0.3, 0.9, 0.2)))
             self._seg(self.limb['ua' + s], sh, el, frame); self._seg(self.limb['fa' + s], el, hd, frame); self.hand[s].location = hd; self.hand[s].keyframe_insert('location', frame=frame); out['hand' + s] = hd
-            hp = hip + R @ Vector((sg * 0.05, 0, -0.01)); ft = foot_l if s == 'L' else foot_r
-            ft = Vector(ft) if ft is not None else Vector(pos) + R @ Vector((sg * 0.07, 0.0, 0.03)); kn, an = self._two_bone(hp, ft + Vector((0, 0, 0.0)), self.L['ul'], self.L['fl'], R @ Vector((0, -1, 0)))
+            hp = hip + R @ Vector((sg * SP['hip_x'], 0, -0.01)); ft = foot_l if s == 'L' else foot_r
+            ft = Vector(ft) if ft is not None else Vector(pos) + R @ Vector((sg * (SP['hip_x'] + 0.025), 0.0, 0.036)); kn, an = self._two_bone(hp, ft + Vector((0, 0, 0.0)), self.L['ul'], self.L['fl'], R @ Vector((0, -1, 0)))
             self._seg(self.limb['ul' + s], hp, kn, frame); self._seg(self.limb['fl' + s], kn, an, frame)
-            self.foot[s].location = an + R @ Vector((0, -0.035, 0.0)); self.foot[s].rotation_euler = (0, 0, yaw); self.foot[s].keyframe_insert('location', frame=frame); self.foot[s].keyframe_insert('rotation_euler', frame=frame)
+            self.foot[s].location = an + R @ Vector((0, -SP['foot_r'][1] * 0.45, 0.0)); self.foot[s].rotation_euler = (0, 0, yaw); self.foot[s].keyframe_insert('location', frame=frame); self.foot[s].keyframe_insert('rotation_euler', frame=frame)
         return out

@@ -1,0 +1,15 @@
+{
+ "id": "goldman",
+ "note": "Canonical proportions in kit units (1 u = 1 Blender unit). Source: kit src/engine/chars/charparts.ts SK (T,S,FH,NECK,HC,SX,SY,UA,FA,RX,RY). The Blender Stick reads this file; the kit reads SK. Change both together.",
+ "kit_SK": {"T": 0.18, "S": 0.18, "FH": 0.035, "HX": 0.06, "NECK": 0.49, "HC": 0.205, "SX": 0.135, "SY": 0.375, "UA": 0.215, "FA": 0.2, "RX": 0.258, "RY": 0.252},
+ "head_r": [0.258, 0.245, 0.252],
+ "hip_h": 0.395,
+ "torso_h": 0.49,
+ "torso_r": [0.135, 0.1, 0.245],
+ "sh_x": 0.135, "sh_z": 0.375,
+ "hip_x": 0.06,
+ "ua": 0.215, "fa": 0.2, "ul": 0.2, "fl": 0.195,
+ "limb_r": 0.021, "hand_r": 0.05, "foot_r": [0.062, 0.1, 0.036],
+ "colors": {"skin": "#f6efe4", "body": "#1d3557", "apron": "#e8d9b0", "tie": "#d62828", "hat": "#5a3320", "hair": "#1a0d0b"},
+ "accessories": {"hat": "fedora", "glasses": true}
+}
