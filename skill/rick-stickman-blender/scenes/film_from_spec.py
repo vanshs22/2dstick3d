@@ -19,18 +19,56 @@ def T(m): print(f'[t {time.time() - _T0:6.1f}s] {m}', flush=True)
 B = lambda p: Vector((p[0], -p[2], p[1]))                 # kit -> Blender
 sc = sbl.reset(fps=FPS, frames=N, res=(RES[0], RES[1])); sbl.render_settings(sc, samples=SAMPLES, gpu='--gpu' in argv, motion_blur='--nomb' not in argv)
 sc.frame_start, sc.frame_end = FR[0], FR[1]
+vs = sc.view_settings; vs.view_transform = 'Filmic'; vs.look = 'High Contrast'; vs.exposure = -0.55   # Filmic keeps the kit's saturated colours; AgX greyed them
 C = {k: sbl.collection(k) for k in ('SKY', 'TERRAIN', 'FLORA', 'SET', 'CHARACTER', 'FX', 'CAMERA')}
 sbl.load_canon()
-sun, S = sbl.sky_and_sun(sc, sun_az_deg=-145, sun_el_deg=38, sun_strength=3.0, sky_strength=0.9, haze_start=14, haze_depth=160)
+sun, S = sbl.sky_and_sun(sc, sun_az_deg=-145, sun_el_deg=38, sun_strength=2.5, sky_strength=0.55, sun_color='#ffe6c0', haze_start=14, haze_depth=160)
 for _n in bpy.context.scene.world.node_tree.nodes:
     if _n.type == 'TEX_SKY': _n.air_density = 2.2; _n.dust_density = 0.4; _n.sun_size = math.radians(2.5)
+def sky_dome(top='#2a64cf', mid='#5f9be6', hor='#bcd3ee', r=900.0, strength=1.0):
+    """the kit's sky dome (look/scene.ts sunny_day): a gradient the camera sees; the Nishita world still lights the scene. Ray visibility off for everything but the camera."""
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=r, segments=48, ring_count=24, location=(30, 0, 0)); o = bpy.context.object; o.name = 'sky_dome'
+    bpy.ops.object.shade_smooth(); me = o.data
+    m = bpy.data.materials.new('sky_dome'); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); N = nt.nodes; L = nt.links
+    tc = N.new('ShaderNodeTexCoord'); sp = N.new('ShaderNodeSeparateXYZ'); L.new(tc.outputs['Generated'], sp.inputs[0])
+    rp = N.new('ShaderNodeMapRange'); rp.inputs['From Min'].default_value = 0.5; rp.inputs['From Max'].default_value = 1.0; rp.clamp = True; L.new(sp.outputs['Z'], rp.inputs['Value'])
+    cr = N.new('ShaderNodeValToRGB'); cr.color_ramp.elements[0].position = 0.0; cr.color_ramp.elements[0].color = hexlin(hor); cr.color_ramp.elements[1].position = 1.0; cr.color_ramp.elements[1].color = hexlin(top)
+    e = cr.color_ramp.elements.new(0.28); e.color = hexlin(mid); L.new(rp.outputs[0], cr.inputs['Fac'])
+    em = N.new('ShaderNodeEmission'); em.inputs['Strength'].default_value = strength; L.new(cr.outputs[0], em.inputs['Color']); out = N.new('ShaderNodeOutputMaterial'); L.new(em.outputs[0], out.inputs['Surface'])
+    me.materials.append(m)
+    for a in ('visible_diffuse', 'visible_glossy', 'visible_transmission', 'visible_shadow', 'visible_volume_scatter'): setattr(o, a, False)
+    o.display_type = 'WIRE'; return o
+DOME = sky_dome()
 FRAMES = SPEC['frames']; WORLD = SPEC['world']['places']
 place_at = [f['place'] for f in FRAMES]
 
 # ---------------------------------------------------------------- materials by name (a small PBR table: colour ramp + bump, no image files)
+PBRDIR = next((d for d in (os.environ.get('PBR'), '/w/pbr', '/tmp/rk/animated-shorts-kit/code/public/pbr') if d and os.path.exists(os.path.join(d, 'walk_Diffuse.jpg'))), None)
+_PM = {}
+def pbr_img(kind, tint=None, rep=1.0, sat=1.0, val=1.0):
+    """real Poly Haven PBR set (the kit's own public/pbr: diffuse, roughness, GL normal, AO), box-projected in object space so any mesh gets it without UVs"""
+    key = (kind, tint, round(rep, 2), sat, val)
+    if key in _PM: return _PM[key]
+    m = bpy.data.materials.new(f'pbr_{kind}'); m.use_nodes = True; nt = m.node_tree; bs = nt.nodes['Principled BSDF']; L = nt.links
+    tc = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping'); k = max(0.25, rep) * 0.55; mp.inputs['Scale'].default_value = (k, k, k); L.new(tc.outputs['Object'], mp.inputs['Vector'])
+    def tex(suffix, srgb):
+        t = nt.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(os.path.join(PBRDIR, f'{kind}_{suffix}.jpg'), check_existing=True); t.projection = 'BOX'; t.projection_blend = 0.25
+        t.image.colorspace_settings.name = 'sRGB' if srgb else 'Non-Color'; L.new(mp.outputs[0], t.inputs['Vector']); return t
+    d = tex('Diffuse', True); a = tex('AO', False); r = tex('Rough', False); n = tex('nor_gl', False)
+    ao = nt.nodes.new('ShaderNodeMix'); ao.data_type = 'RGBA'; ao.blend_type = 'MULTIPLY'; ao.inputs[0].default_value = 0.6; L.new(d.outputs['Color'], ao.inputs[6]); L.new(a.outputs['Color'], ao.inputs[7]); last = ao.outputs[2]
+    if tint:
+        tm = nt.nodes.new('ShaderNodeMix'); tm.data_type = 'RGBA'; tm.blend_type = 'MULTIPLY'; tm.inputs[0].default_value = 0.95; L.new(last, tm.inputs[6]); tm.inputs[7].default_value = hexlin(tint); last = tm.outputs[2]
+    if sat != 1.0 or val != 1.0:
+        hs = nt.nodes.new('ShaderNodeHueSaturation'); hs.inputs['Saturation'].default_value = sat; hs.inputs['Value'].default_value = val; L.new(last, hs.inputs['Color']); last = hs.outputs[0]
+    nm = nt.nodes.new('ShaderNodeNormalMap'); nm.inputs['Strength'].default_value = 0.9; L.new(n.outputs['Color'], nm.inputs['Color']); L.new(nm.outputs[0], bs.inputs['Normal'])
+    L.new(last, bs.inputs['Base Color']); L.new(r.outputs['Color'], bs.inputs['Roughness']); _PM[key] = m; return m
+SATK = {'meadow': (2.0, 1.0), 'beach': (1.8, 0.95), 'wood': (1.3, 1.0), 'planks': (1.3, 1.0)}   # the kit grades its ground richer than the raw photo sets
+DEFTINT = {'walk': '#ead6b0'}
 def pbr_mat(kind, tint=None, rep=1.0):
+    tint = tint or DEFTINT.get(kind)
+    if PBRDIR and os.path.exists(os.path.join(PBRDIR, f'{kind}_Diffuse.jpg')): return pbr_img(kind, tint, rep, *SATK.get(kind, (1.0, 1.0)))
     P = {'planks': ('#a8744a', '#c8935f', 22, 0.55), 'walk': ('#b9ad94', '#cdc2a9', 6, 0.8), 'beach': ('#b8a283', '#d4c4a2', 12, 0.95), 'brick': ('#a2573f', '#c47a5a', 10, 0.8),
-         'plaster': ('#e4dccb', '#f0e8d6', 3, 0.9), 'turf': ('#7a8a38', '#b5b04a', 1.4, 0.9), 'dirt': ('#7a4a28', '#b9794a', 9, 0.95), 'wood': ('#8a5a35', '#b27a4c', 14, 0.6)}
+         'plaster': ('#e4dccb', '#f0e8d6', 3, 0.9), 'turf': ('#2c6a17', '#5c9a26', 1.4, 0.9), 'dirt': ('#7a4a28', '#b9794a', 9, 0.95), 'wood': ('#8a5a35', '#b27a4c', 14, 0.6)}
     a, b, sc_, rough = P.get(kind, P['plaster']); m = bpy.data.materials.new(f'pbr_{kind}'); m.use_nodes = True; nt = m.node_tree; bs = nt.nodes['Principled BSDF']; bs.inputs['Roughness'].default_value = rough
     tc = nt.nodes.new('ShaderNodeTexCoord'); nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = sc_ / max(0.3, rep * 0.5 + 0.5); nz.inputs['Detail'].default_value = 6; nt.links.new(tc.outputs['Object'], nz.inputs['Vector'])
     cr = nt.nodes.new('ShaderNodeValToRGB'); cr.color_ramp.elements[0].color = hexlin(a); cr.color_ramp.elements[1].color = hexlin(b); nt.links.new(nz.outputs['Fac'], cr.inputs['Fac']); last = cr.outputs[0]
@@ -91,6 +129,23 @@ def path_keys(obj, o, org, base_z):
     for t, x, z in pts:
         obj.location = B((x + org[0], o['p'][1], z + org[1])) + Vector((0, 0, 0)); obj.keyframe_insert('location', frame=int(round(1 + t * FPS)))
 LIGHTS = {}   # place -> list of lights (to key by place)
+import bmesh
+def scatter(o, org):
+    """the kit's Scatter piece: n grass tufts or pebbles over a w x d patch (one merged mesh per colour, so 900 blades are cheap)"""
+    pr = o['props']; rnd = random.Random(pr.get('seed', 1)); cols = pr['cols']; sz = pr['size']; n = pr['n']; w, d = pr['w'], pr['d']; p = o['p']
+    for ci, c in enumerate(cols):
+        bm = bmesh.new()
+        for i in range(n // len(cols)):
+            x = p[0] + rnd.uniform(-w / 2, w / 2) + org[0]; zk = p[2] + rnd.uniform(-d / 2, d / 2) + org[1]; q = Vector((x, -zk, 0.0))
+            if pr['kind'] == 'pebble':
+                r = sz * rnd.uniform(0.6, 1.5); m = Matrix.Translation(q + Vector((0, 0, r * 0.3))) @ Matrix.Diagonal((r, r * rnd.uniform(0.7, 1.2), r * 0.55, 1.0)); bmesh.ops.create_icosphere(bm, subdivisions=1, radius=1.0, matrix=m)
+            else:
+                h = sz * rnd.uniform(1.2, 3.0); lean = Matrix.Rotation(rnd.uniform(-0.35, 0.35), 4, 'X') @ Matrix.Rotation(rnd.uniform(-0.35, 0.35), 4, 'Y')
+                for k in range(3):
+                    off = Vector((rnd.uniform(-1, 1), rnd.uniform(-1, 1), 0)) * sz * 0.3
+                    bmesh.ops.create_cone(bm, cap_ends=False, segments=3, radius1=sz * 0.10, radius2=0.0, depth=h, matrix=Matrix.Translation(q + off + Vector((0, 0, h / 2))) @ lean)
+        me = bpy.data.meshes.new(f"{o['id']}_{ci}"); bm.to_mesh(me); bm.free(); ob = bpy.data.objects.new(f"{o['id']}_{ci}", me); ob.data.materials.append(sbl.principled(f"{o['id']}_{ci}", c, rough=0.9)); C['FLORA'].objects.link(ob)
+        ob.visible_shadow = False
 def build_place(name, pl):
     org = pl['origin']; col = C['SET']; made = []; windows = []
     for o in pl['objects']:
@@ -112,7 +167,7 @@ def build_place(name, pl):
             elif kit == 'Sign':
                 s = pr['s']; ob = sbl.box(o['id'], size=(s[0], 0.02, s[1]), loc=tuple(lp), mat=flat_mat(o['id'] + '_bg', pr.get('bg', '#f3ead2'), 0.5), col=col, bevel=0.004)
                 if o.get('ry'): ob.rotation_euler = (0, 0, o['ry'])
-                tx = sbl.text(o['id'] + '_t', pr.get('text', ''), (lp.x, lp.y + 0.012, lp.z - s[1] * 0.12), size=s[1] * 0.5, color=pr.get('fg', '#1a1a1a'), font=FONT if os.path.exists(FONT) else None, col=col)
+                tx = sbl.text(o['id'] + '_t', pr.get('text', ''), (lp.x, lp.y - 0.014, lp.z - s[1] * 0.1), size=min(s[1] * 0.5, s[0] / (max(4, len(pr.get('text', ''))) * 0.62)), color=pr.get('fg', '#1a1a1a'), font=FONT if os.path.exists(FONT) else None, col=col)
                 if o.get('ry'): tx.rotation_euler = (math.pi / 2, 0, o['ry'])
             elif kit == 'Fire':
                 li = bpy.data.lights.new(o['id'], 'POINT'); li.energy = pr.get('i', 20) * 30; li.color = hexlin(pr.get('c', '#ff9a3c'))[:3]; li.shadow_soft_size = 0.2
@@ -124,7 +179,8 @@ def build_place(name, pl):
                 ob = bpy.data.objects.new(o['id'], li); ob.location = lp; ob.rotation_euler = (math.pi / 2, 0, 0); sc.collection.objects.link(ob); LIGHTS.setdefault(name, []).append(ob)
             elif kit == 'Land':
                 build_land(pr, org)
-            # Scatter, Burst, Glint: not rebuilt in v1 (listed in docs/MASTER_AUDIT.md)
+            elif kit == 'Scatter': scatter(o, org)
+            # Burst, Glint: not rebuilt yet (listed in docs/MASTER_AUDIT.md)
         if ob is not None:
             made.append(ob)
             if o.get('vis'): vis_keys(ob, o['vis'])
@@ -146,7 +202,7 @@ for pname, pl in WORLD.items(): build_place(pname, pl); T('place ' + pname)
 interior = {n for n, pl in WORLD.items() if any(o['id'].endswith('wall_right') for o in pl['objects'])}
 def key_light(f):
     p = place_at[f - 1]
-    sun.data.energy = 0.0 if p in interior else 3.0; sun.data.keyframe_insert('energy', frame=f)
+    sun.data.energy = 0.0 if p in interior else 2.5; sun.data.keyframe_insert('energy', frame=f)
     for n, ls in LIGHTS.items():
         for l in ls: l.data.energy = (l.data.energy if l.data.energy else 800) if False else 800 * (1 if p == n else 0); l.data.keyframe_insert('energy', frame=f)
 last = None
@@ -154,7 +210,7 @@ for f in range(FR[0], FR[1] + 1):
     p = place_at[f - 1]
     if p != last: key_light(f); last = p
 if interior:   # a soft interior fill so the room is not black outside the window's cone
-    fl = bpy.data.lights.new('room_fill', 'AREA'); fl.energy = 2200; fl.size = 6; fl.color = hexlin('#ffe6c4')[:3]
+    fl = bpy.data.lights.new('room_fill', 'AREA'); fl.energy = 500; fl.size = 6; fl.color = hexlin('#fff0de')[:3]
     for n in interior:
         org = WORLD[n]['origin']; fo = bpy.data.objects.new('room_fill_' + n, fl); fo.location = B((org[0], 3.9, org[1] + 5)); fo.rotation_euler = (0, 0, 0); sc.collection.objects.link(fo)
 T('lights')
@@ -206,7 +262,7 @@ CARDS = '--nocards' not in argv and os.path.exists(os.path.join(_cd, 'cards.json
 if CARDS:
     import cards_blender; T('cards: %d' % cards_blender.build_cards(_cd, FR))
 camobj = sbl.make_camera('film_cam', (0, -8, 2), (0, 0, 1), focal=35, fstop=8.0, sc=sc); sc.camera = camobj
-cd = camobj.data; cd.dof.use_dof = '--nodof' not in argv
+cd = camobj.data; cd.clip_end = 2500; cd.dof.use_dof = '--nodof' not in argv
 for fi in range(FR[0], FR[1] + 1):
     F = FRAMES[fi - 1]; cp = B(F['cam']['p']); cl = B(F['cam']['l'])
     if not CARDS:
@@ -215,6 +271,31 @@ for fi in range(FR[0], FR[1] + 1):
     camobj.location = cp; camobj.rotation_euler = q.to_euler(); cd.lens = SENSOR / (2 * math.tan(math.radians(F['cam']['fov']) / 2)); cd.dof.focus_distance = max(0.3, F['cam'].get('fd', 6.0))
     for pth in ('location', 'rotation_euler'): camobj.keyframe_insert(pth, frame=fi)
     cd.keyframe_insert('lens', frame=fi); cd.dof.keyframe_insert('focus_distance', frame=fi)
+# contact shadows: the kit's blob under every person (cards cast no shadow in Blender, so without this they float)
+def blob_mat():
+    m = bpy.data.materials.new('blob'); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); N = nt.nodes; L = nt.links
+    tc = N.new('ShaderNodeTexCoord'); gr = N.new('ShaderNodeTexGradient'); gr.gradient_type = 'SPHERICAL'; L.new(tc.outputs['Object'], gr.inputs['Vector'])
+    ra = N.new('ShaderNodeMapRange'); ra.inputs['From Min'].default_value = 0.5; ra.inputs['From Max'].default_value = 1.0; ra.inputs['To Min'].default_value = 0.0; ra.inputs['To Max'].default_value = 0.8; ra.clamp = True; L.new(gr.outputs['Fac'], ra.inputs['Value'])
+    iv = N.new('ShaderNodeMath'); iv.operation = 'POWER'; iv.inputs[1].default_value = 1.6; L.new(ra.outputs[0], iv.inputs[0])
+    tr = N.new('ShaderNodeBsdfTransparent'); dk = N.new('ShaderNodeBsdfDiffuse'); dk.inputs['Color'].default_value = hexlin('#1a1410'); mx = N.new('ShaderNodeMixShader'); L.new(iv.outputs[0], mx.inputs[0]); L.new(tr.outputs[0], mx.inputs[1]); L.new(dk.outputs[0], mx.inputs[2])
+    out = N.new('ShaderNodeOutputMaterial'); L.new(mx.outputs[0], out.inputs['Surface']); return m
+BLOBS = {}
+_bm = blob_mat()
+for fi in range(FR[0], FR[1] + 1):
+    seen = set()
+    for P in FRAMES[fi - 1]['people']:
+        if P.get('bg') or P.get('sit'): continue
+        who = P['who']; seen.add(who)
+        if who not in BLOBS:
+            ob = sbl.plane('blob_' + who, size=(1.0, 1.0), loc=(0, 0, 0.004), mat=_bm, col=C['CHARACTER']); ob.scale = (0.78 * 0.6, 0.42 * 0.6, 1); ob.visible_shadow = False; BLOBS[who] = [ob, None]
+        ob, pv = BLOBS[who]; q = B(P['p']); ob.location = (q.x, q.y, 0.006); ob.keyframe_insert('location', frame=fi)
+        if pv is not True: ob.hide_render = False; ob.keyframe_insert('hide_render', frame=fi); BLOBS[who][1] = True
+    for who, (ob, pv) in BLOBS.items():
+        if who not in seen and pv is True: ob.hide_render = True; ob.keyframe_insert('hide_render', frame=fi); BLOBS[who][1] = False
+for ob, _ in BLOBS.values():
+    if ob.animation_data:
+        for fc in ob.animation_data.action.fcurves:
+            for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'
 # people absent in a frame: hide every part and face mark (hide_render is per object, not inherited)
 who_in = [{P['who'] for P in FRAMES[i]['people']} for i in range(N)]
 for who, G in CHARS.items():
@@ -233,7 +314,7 @@ if cd.animation_data:
     for fc in cd.animation_data.action.fcurves:
         for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'
 T('animated')
-sbl.compositor(sc, haze='#a9c8ea', haze_amount=0.3, sat=1.28, lift=(0.97, 0.98, 1.02), gain=(1.06, 1.0, 0.94))
+sbl.compositor(sc, haze='#b8d2ee', haze_amount=0.1, sat=1.12, lift=(0.97, 0.98, 1.02), gain=(1.06, 1.0, 0.94))
 os.makedirs(OUT, exist_ok=True); sc.render.image_settings.file_format = 'PNG'; sc.render.filepath = os.path.join(OUT, 'f_')
 if LIST:
     for fi in LIST: sc.frame_set(fi); sc.render.filepath = os.path.join(OUT, 'f_%04d' % fi); bpy.ops.render.render(write_still=True)

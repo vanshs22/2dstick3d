@@ -18,7 +18,7 @@ log "source ok"; wait $PA; log "apt $(tail -1 /tmp/apt.log | cut -c1-80)"; wait 
 ( cd /srv && python3 -m http.server 8000 >/tmp/srv.log 2>&1 & )
 export MODELS=/w/skill/rick-stickman-blender/assets LD_LIBRARY_PATH=${LD_LIBRARY_PATH:-}
 SPECJ=/w/skill/rick-stickman-blender/film_spec/${SPEC:-25_toaster}.json
-if [ "$SCENE" = film_from_spec.py ]; then export MODELS=/w/models; python3 /w/experimental/mromi_style/tools/spec_models.py $SPECJ /w/models /w/experimental/mromi_style/kit 2>&1 | tail -4 | while read l; do log "models: $l"; done; fi
+if [ "$SCENE" = film_from_spec.py ]; then export MODELS=/w/models PBR=/w/pbr; python3 /w/experimental/mromi_style/fetch_pbr.py /w/pbr 2>&1 | tail -2; python3 /w/experimental/mromi_style/tools/spec_models.py $SPECJ /w/models /w/experimental/mromi_style/kit 2>&1 | tail -4 | while read l; do log "models: $l"; done; fi
 mkdir -p /out/fr_$TAG; A=${PART%-*}; B=${PART#*-}
 LEFT=$(( ${BOX_END_EPOCH:-$(( $(date +%s) + 1500 ))} - $(date +%s) - 150 )); log "render $PART, $LEFT s allowed"
 if [ "$SCENE" = film_from_spec.py ]; then XARGS="--spec $SPECJ"; else XARGS="--grass $GRASS"; fi
