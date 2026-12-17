@@ -1,0 +1,239 @@
+{
+ "note": "written by tools/export_hero.py",
+ "assets": [
+  {
+   "id": "storycar",
+   "name": "storycar",
+   "category": "vehicle",
+   "source": "procedural (this repo)",
+   "glb": "storycar/storycar.glb",
+   "blender_source": "tools/hero_assets.py:car3",
+   "dimensions_m": [
+    4.47,
+    2.247,
+    1.86
+   ],
+   "scale": "1 unit = 1 m, Z-up in Blender, Y-up in GLB",
+   "materials": [
+    "ra_car3_glass",
+    "ra_car_interior",
+    "ra_car_seat3",
+    "ra_carpet",
+    "ra_chrome",
+    "ra_dash",
+    "ra_dome",
+    "ra_gauges",
+    "ra_headliner",
+    "ra_hl",
+    "ra_ind",
+    "ra_mirror",
+    "ra_paint3_2f62b0",
+    "ra_plate",
+    "ra_rimdark",
+    "ra_rubber",
+    "ra_tl",
+    "ra_trim_black",
+    "ra_tyre"
+   ],
+   "animation": "none (wheels separate parts)",
+   "lod": "LOD0 only",
+   "licence": "project-owned (procedural); bevel/QA tools el4cteo MIT",
+   "reference_shots": [
+    "car 015",
+    "car 017",
+    "car 003"
+   ],
+   "tier": 1,
+   "validation": {
+    "qa_check_pass": false,
+    "qa_errors": [
+     "z-fighting: storycar_086[ra_chrome]<->storycar_089[ra_chrome] (7 overlapping coplanar tri pairs)",
+     "z-fighting: storycar_104[ra_chrome]<->storycar_107[ra_chrome] (7 overlapping coplanar tri pairs)",
+     "z-fighting: storycar_077[ra_chrome]<->storycar_080[ra_chrome] (6 overlapping coplanar tri pairs)",
+     "z-fighting: storycar_095[ra_chrome]<->storycar_098[ra_chrome] (6 overlapping coplanar tri pairs)",
+     "z-fighting: storycar_083[ra_rimdark]<->storycar_085[ra_chrome] (4 overlapping coplanar tri pairs)",
+     "z-fighting: storycar_092[ra_rimdark]<->storycar_097[ra_chrome] (4 overlapping coplanar tri pairs)",
+     "z-fighting: storycar_101[ra_rimdark]<->storycar_103[ra_chrome] (4 overlapping coplanar tri pairs)",
+     "z-fighting: storycar_101[ra_rimdark]<->storycar_106[ra_chrome] (4 overlapping coplanar tri pairs)",
+     "z-fighting: storycar_074[ra_rimdark]<->storycar_076[ra_chrome] (4 overlapping coplanar tri pairs)",
+     "z-fighting: storycar_083[ra_rimdark]<->storycar_088[ra_chrome] (4 overlapping coplanar tri pairs)",
+     "z-fighting: storycar_092[ra_rimdark]<->storycar_094[ra_chrome] (4 overlapping coplanar tri pairs)",
+     "z-fighting: storycar_074[ra_rimdark]<->storycar_079[ra_chrome] (4 overlapping coplanar tri pairs)"
+    ],
+    "qa_error_count": 21,
+    "qa_warnings": 17,
+    "reimport_pass": true,
+    "reimport_log": [],
+    "glb_kb": 631
+   }
+  },
+  {
+   "id": "carriage2",
+   "name": "carriage2",
+   "category": "rolling stock",
+   "source": "procedural (this repo)",
+   "glb": "carriage2/carriage2.glb",
+   "blender_source": "tools/hero_assets.py:carriage2",
+   "dimensions_m": [
+    12.96,
+    2.88,
+    3.81
+   ],
+   "scale": "1 unit = 1 m, Z-up in Blender, Y-up in GLB",
+   "materials": [
+    "ra_blackmetal",
+    "ra_brass",
+    "ra_coach_6e1a1c",
+    "ra_coach_e6d6aa",
+    "ra_coach_glass",
+    "ra_coachlamp",
+    "ra_coachseat",
+    "ra_coat0",
+    "ra_coat1",
+    "ra_coat2",
+    "ra_gangway",
+    "ra_roofgrey",
+    "ra_silhouette",
+    "ra_spring",
+    "ra_steel",
+    "ra_teak"
+   ],
+   "animation": "none",
+   "lod": "LOD0 only",
+   "licence": "project-owned (procedural); bevel/QA tools el4cteo MIT",
+   "reference_shots": [
+    "train 004",
+    "train 011"
+   ],
+   "tier": 1,
+   "validation": {
+    "qa_check_pass": false,
+    "qa_errors": [
+     "z-fighting: carriage_002[ra_coach_e6d6aa]<->carriage_033[ra_coach_glass] (4 overlapping coplanar tri pairs)",
+     "z-fighting: carriage_067[ra_coach_e6d6aa]<->carriage_098[ra_coach_glass] (4 overlapping coplanar tri pairs)",
+     "z-fighting: carriage_002[ra_coach_e6d6aa]<->carriage_027[ra_coach_glass] (4 overlapping coplanar tri pairs)",
+     "z-fighting: carriage_067[ra_coach_e6d6aa]<->carriage_092[ra_coach_glass] (4 overlapping coplanar tri pairs)",
+     "z-fighting: carriage_002[ra_coach_e6d6aa]<->carriage_021[ra_coach_glass] (4 overlapping coplanar tri pairs)",
+     "z-fighting: carriage_067[ra_coach_e6d6aa]<->carriage_086[ra_coach_glass] (4 overlapping coplanar tri pairs)",
+     "z-fighting: carriage_002[ra_coach_e6d6aa]<->carriage_039[ra_coach_glass] (3 overlapping coplanar tri pairs)",
+     "z-fighting: carriage_067[ra_coach_e6d6aa]<->carriage_080[ra_coach_glass] (3 overlapping coplanar tri pairs)",
+     "z-fighting: carriage_067[ra_coach_e6d6aa]<->carriage_104[ra_coach_glass] (3 overlapping coplanar tri pairs)",
+     "z-fighting: carriage_002[ra_coach_e6d6aa]<->carriage_015[ra_coach_glass] (3 overlapping coplanar tri pairs)",
+     "z-fighting: carriage_002[ra_coach_e6d6aa]<->carriage_045[ra_coach_glass] (3 overlapping coplanar tri pairs)",
+     "z-fighting: carriage_067[ra_coach_e6d6aa]<->carriage_110[ra_coach_glass] (3 overlapping coplanar tri pairs)"
+    ],
+    "qa_error_count": 50,
+    "qa_warnings": 20,
+    "reimport_pass": true,
+    "reimport_log": [],
+    "glb_kb": 1343
+   }
+  },
+  {
+   "id": "loco",
+   "name": "loco",
+   "category": "rolling stock",
+   "source": "procedural (this repo)",
+   "glb": "loco/loco.glb",
+   "blender_source": "tools/rail_assets.py:locomotive+loco_details",
+   "dimensions_m": [
+    16.2,
+    3.08,
+    4.94
+   ],
+   "scale": "1 unit = 1 m, Z-up in Blender, Y-up in GLB",
+   "materials": [
+    "ra_blackmetal",
+    "ra_brass",
+    "ra_coal",
+    "ra_footplate",
+    "ra_glass",
+    "ra_lamp",
+    "ra_loco_green",
+    "ra_loco_green2",
+    "ra_loco_red",
+    "ra_steel"
+   ],
+   "animation": "Blender: hero_assets.loco_motion(dist) turns wheels and drives rods; GLB: static",
+   "lod": "LOD0 only",
+   "licence": "project-owned (procedural); bevel/QA tools el4cteo MIT",
+   "reference_shots": [
+    "train 001",
+    "train 007"
+   ],
+   "tier": 1,
+   "validation": {
+    "qa_check_pass": false,
+    "qa_errors": [
+     "z-fighting: steam_loco_100[ra_blackmetal]<->steam_loco_101[ra_blackmetal] (4 overlapping coplanar tri pairs)",
+     "z-fighting: steam_loco_174[ra_blackmetal]<->steam_loco_175[ra_blackmetal] (4 overlapping coplanar tri pairs)",
+     "z-fighting: steam_loco_186[ra_blackmetal]<->steam_loco_187[ra_blackmetal] (4 overlapping coplanar tri pairs)",
+     "z-fighting: steam_loco_097[ra_blackmetal]<->steam_loco_098[ra_blackmetal] (4 overlapping coplanar tri pairs)",
+     "z-fighting: steam_loco_095[ra_blackmetal]<->steam_loco_106[ra_blackmetal] (4 overlapping coplanar tri pairs)",
+     "z-fighting: steam_loco_171[ra_blackmetal]<->steam_loco_172[ra_blackmetal] (4 overlapping coplanar tri pairs)",
+     "z-fighting: steam_loco_080[ra_blackmetal]<->steam_loco_081[ra_blackmetal] (4 overlapping coplanar tri pairs)",
+     "z-fighting: steam_loco_167[ra_blackmetal]<->steam_loco_168[ra_blackmetal] (4 overlapping coplanar tri pairs)",
+     "z-fighting: steam_loco_104[ra_blackmetal]<->steam_loco_105[ra_blackmetal] (4 overlapping coplanar tri pairs)",
+     "z-fighting: steam_loco_098[ra_blackmetal]<->steam_loco_099[ra_blackmetal] (4 overlapping coplanar tri pairs)",
+     "z-fighting: steam_loco_293[ra_blackmetal]<->steam_loco_294[ra_blackmetal] (4 overlapping coplanar tri pairs)",
+     "z-fighting: steam_loco_172[ra_blackmetal]<->steam_loco_173[ra_blackmetal] (4 overlapping coplanar tri pairs)"
+    ],
+    "qa_error_count": 43,
+    "qa_warnings": 5,
+    "reimport_pass": true,
+    "reimport_log": [],
+    "glb_kb": 667
+   }
+  },
+  {
+   "id": "crossing",
+   "name": "crossing",
+   "category": "set dressing",
+   "source": "procedural (this repo)",
+   "glb": "crossing/crossing.glb",
+   "blender_source": "tools/rail_assets.py:crossing",
+   "dimensions_m": [
+    9.848,
+    16.935,
+    3.83
+   ],
+   "scale": "1 unit = 1 m, Z-up in Blender, Y-up in GLB",
+   "materials": [
+    "ra_armlamp",
+    "ra_blackmetal",
+    "ra_ensblue",
+    "ra_galv",
+    "ra_housing",
+    "ra_siglamp",
+    "ra_signred",
+    "ra_signwhite"
+   ],
+   "animation": "Blender: hero_assets.crossing_anim keys arms and lamps; GLB: static",
+   "lod": "LOD0 only",
+   "licence": "project-owned (procedural); bevel/QA tools el4cteo MIT",
+   "reference_shots": [
+    "train 009",
+    "car 009"
+   ],
+   "tier": 2,
+   "validation": {
+    "qa_check_pass": false,
+    "qa_errors": [
+     "z-fighting: crossing_signal-1_002[?]<->crossing_signal-1_003[?] (8 overlapping coplanar tri pairs)",
+     "z-fighting: crossing_signal1_002[ra_signwhite]<->crossing_signal1_003[ra_signred] (8 overlapping coplanar tri pairs)",
+     "z-fighting: crossing_signal1_004[ra_signwhite]<->crossing_signal1_005[ra_signred] (8 overlapping coplanar tri pairs)",
+     "z-fighting: crossing_signal-1_004[?]<->crossing_signal-1_005[?] (8 overlapping coplanar tri pairs)",
+     "floating/detached part in crossing_arm-1_012[?] (8 verts at [-4.4, 3.65, 1.15])",
+     "floating/detached part in crossing_signal-1_011[?] (482 verts at [-4.1, 2.8, 3.75])",
+     "floating/detached part in crossing_arm1_012[ra_blackmetal] (8 verts at [4.4, -4.75, 1.15])",
+     "floating/detached part in crossing_signal1_011[ra_blackmetal] (482 verts at [4.1, -2.8, 3.75])"
+    ],
+    "qa_error_count": 8,
+    "qa_warnings": 4,
+    "reimport_pass": true,
+    "reimport_log": [],
+    "glb_kb": 242
+   }
+  }
+ ]
+}

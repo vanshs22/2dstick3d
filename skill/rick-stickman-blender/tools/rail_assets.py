@@ -21,9 +21,9 @@ GLASS = lambda: M('glass', '#10202c', rough=0.05, spec=0.9)
 
 class Rig:
     def __init__(self, name):
-        self.root = bpy.data.objects.new(name, None); sbl.link(self.root); self.n = 0; self.name = name
+        self.root = bpy.data.objects.new(name, None); sbl.link(self.root); self.n = 0; self.name = name; self.parts = []; self.wheels = []; self.rods = {}
     def _add(self, o, loc, rot):
-        o.location = loc; o.rotation_euler = rot; o.parent = self.root; self.n += 1; o.name = f'{self.name}_{self.n:03d}'; return o
+        o.location = loc; o.rotation_euler = rot; o.parent = self.root; self.n += 1; o.name = f'{self.name}_{self.n:03d}'; self.parts.append(o); return o
     def box(self, size, loc, mat, rot=(0, 0, 0), bevel=0.0): return self._add(sbl.box('b', size=size, mat=mat, bevel=bevel), loc, rot)
     def cyl(self, r, h, loc, mat, axis='x', r2=None, seg=32):
         rot = {'x': (0, math.pi / 2, 0), 'y': (math.pi / 2, 0, 0), 'z': (0, 0, 0)}[axis]; return self._add(sbl.cylinder('c', r=r, h=h, mat=mat, r2=r2, seg=seg), loc, rot)
@@ -32,12 +32,15 @@ class Rig:
         return self._add(sbl.sphere('s', r=r, mat=mat), loc, (0, 0, 0))
 
 def wheel(R, rad, x, y, z, paint, side):
-    """spoked driving wheel: tyre, rim, 12 spokes, hub, counterweight (axis along y)"""
+    """spoked driving wheel: tyre, rim, 12 spokes, hub, counterweight (axis along y). Records (centre, radius, parts) in R.wheels for loco_motion."""
+    n0 = len(R.parts)
     R.cyl(rad, 0.16, (x, y, z), BLACK(), axis='y', seg=40); R.cyl(rad * 0.9, 0.2, (x, y, z), paint, axis='y', seg=40, r2=rad * 0.9)
     R.cyl(rad * 0.72, 0.05, (x, y - side * 0.07, z), BLACK(), axis='y', seg=40)   # dark disc behind the spokes
     for k in range(12):
         a = k * math.pi / 6; R.box((0.07, 0.1, rad * 0.8), (x + math.sin(a) * rad * 0.45, y + side * 0.02, z + math.cos(a) * rad * 0.45), paint, rot=(0, a, 0))
-    R.cyl(rad * 0.22, 0.3, (x, y + side * 0.05, z), BRASS(), axis='y', seg=20)
+    R.cyl(rad * 0.22, 0.3, (x, y + side * 0.06, z), BRASS(), axis='y', seg=20)   # caps clear of the rim faces
+    R.box((0.08, 0.06, 0.08), (x, y + side * 0.2, z + rad * 0.36), BRASS())   # crank pin boss: shows the turn
+    R.wheels.append(((x, y, z), rad, R.parts[n0:]))
 
 def locomotive(name='steam_loco'):
     R = Rig(name); G = PAINT('loco_green', '#1f5a3a'); RED = PAINT('loco_red', '#a3231c'); BK = BLACK(); BR = BRASS(); CREAM = PAINT('cream', '#e8dcb8')
@@ -51,11 +54,11 @@ def locomotive(name='steam_loco'):
     R.sph((0.5, 0.5, 0.42), (1.0, 0, 3.7), G); R.cyl(0.07, 0.5, (1.9, 0, 3.85), BR, 'z', seg=12)       # steam dome + whistle
     for s in (-1, 1):
         R.box((2.5, 0.12, 0.35), (4.2, s * 1.19, 1.62), BK)
-        R.cyl(0.34, 1.3, (4.6, s * 1.2, 1.35), BK, 'x', seg=24); R.cyl(0.09, 1.6, (5.0, s * 1.2, 1.35), BR, 'x', seg=12)   # steam cylinder + piston rod
+        R.cyl(0.34, 1.3, (4.6, s * 1.2, 1.35), BK, 'x', seg=24); R.rods[('piston', s)] = R.cyl(0.09, 1.6, (5.0, s * 1.2, 1.35), BR, 'x', seg=12)   # steam cylinder + piston rod
     for s in (-1, 1):
-        for x in (-0.2, 1.4, 3.0): wheel(R, 0.98, x, s * 1.3, 1.0, RED, s)
-        R.box((3.4, 0.07, 0.12), (1.4, s * 1.43, 1.15), BR); R.box((2.4, 0.06, 0.1), (3.9, s * 1.43, 1.05), BR)   # coupling + connecting rods
-        for x in (5.2, 6.0): wheel(R, 0.5, x, s * 1.2, 0.5, BK, s)   # leading bogie
+        for x in (-0.2, 1.4, 3.0): wheel(R, 0.78, x, s * 1.3, 0.78, RED, s)   # 1.56 m drivers on 1.6 m centres: 4 cm between tyres
+        R.rods[s] = (R.box((3.4, 0.07, 0.12), (1.4, s * 1.43, 1.06), BR), R.box((2.4, 0.06, 0.1), (3.9, s * 1.43, 1.0), BR))   # coupling + connecting rods (loco_motion moves them)
+        for x in (5.0, 5.9): wheel(R, 0.38, x, s * 1.2, 0.38, BK, s)   # leading bogie
         R.box((0.7, 0.14, 0.4), (3.2, s * 1.18, 1.9), BR)                                                   # nameplate
     # cab
     # open-backed cab (walk-in, crew visible through the side cut-outs): side sheets around an open window, front spectacle plate, roof, floor
@@ -234,7 +237,7 @@ def loco_details(L):
         L.box((0.35, 0.08, 0.25), (-1.1, s * 1.36, 0.95), BK); L.box((0.35, 0.08, 0.25), (-1.1, s * 1.36, 0.6), BK)   # cab steps
         L.cyl(0.24, 0.1, (6.92, s * 0.9, 1.3), ST, 'x', seg=24)                                    # buffer heads
         L.box((5.4, 0.06, 0.3), (2.6, s * 1.27, 1.52), BK)                                          # valance
-    for x in (-0.2, 1.4, 3.0, 5.2, 6.0): L.cyl(0.09, 2.5, (x, 0, x in (5.2, 6.0) and 0.5 or 0.98), ST, 'y', seg=12)   # axles
+    for x, r in ((-0.2, 0.78), (1.4, 0.78), (3.0, 0.78), (5.0, 0.38), (5.9, 0.38)): L.cyl(0.09, 2.5, (x, 0, r), ST, 'y', seg=12)   # axles at the wheel centres
     L.box((0.25, 0.25, 0.1), (6.4, 0, 3.6), BK); L.box((0.25, 0.25, 0.1), (6.4, 0.9, 1.7), BK)      # lamp irons
     L.box((0.4, 0.12, 0.12), (7.1, 0, 1.3), ST); L.cyl(0.05, 0.4, (7.3, 0, 1.25), ST, 'z', seg=8)   # coupling hook + link
     L.cyl(0.06, 0.5, (1.9, 0, 4.05), BR, 'z', seg=12); L.sph(0.09, (1.9, 0, 4.32), BR)              # whistle
@@ -252,16 +255,16 @@ def crossing(name='crossing', road_w=7.0, track_y=0.0, ens_side=1):
         R.cyl(0.08, 0.5, (0, 0, 1.15), BK, 'y', seg=16)
         A = Rig(f'{name}_arm{s}'); A.root.location = (s * (road_w / 2 + 0.9), -s * 4.2 + track_y, 1.15); out.append(A)   # arm pivots on the housing shaft
         A.box((0.1, road_w * 0.95, 0.12), (0, road_w * 0.48, 0), WH, bevel=0.02)                   # arm runs along local +Y; barrier_state() swings it
-        for k in range(7): A.box((0.105, 0.42, 0.125), (0, 0.5 + k * road_w * 0.95 / 7.2, 0), RD)
+        for k in range(7): A.box((0.12, 0.42, 0.14), (0, 0.5 + k * road_w * 0.95 / 7.2, 0), RD)
         for k in range(3): A.sph(0.06, (0, 1.4 + k * 1.9, 0.12), M('armlamp', '#ff3a2a', emit='#ff3a2a', es=4.0))
         A.box((0.3, 0.3, 0.3), (0, -0.55, 0), BK)                                                  # counterweight
         A.side = s
         # signal post: crossbuck + twin red lamps on a black backboard + bell
         P = Rig(f'{name}_signal{s}'); P.root.location = (s * (road_w / 2 + 0.6), -s * 2.8 + track_y, 0); out.append(P)
         P.cyl(0.07, 3.6, (0, 0, 1.8), GR, 'z', seg=12)
-        for a in (0.6, -0.6): P.box((0.03, 1.5, 0.22), (0.05 * -s, 0, 3.3), WH, rot=(a, 0, 0)); P.box((0.032, 1.5, 0.06), (0.05 * -s, 0, 3.3), RD, rot=(a, 0, 0))
+        for a, dx in ((0.6, 0.0), (-0.6, 0.035)): P.box((0.03, 1.5, 0.22), ((0.05 + dx) * -s, 0, 3.3), WH, rot=(a, 0, 0)); P.box((0.045, 1.5, 0.06), ((0.05 + dx) * -s, 0, 3.3), RD, rot=(a, 0, 0))   # boards offset: no coplanar overlap
         P.box((0.04, 1.2, 0.5), (-s * 0.06, 0, 2.5), BK, bevel=0.02)
-        for ly in (-0.32, 0.32): P.cyl(0.14, 0.08, (-s * 0.1, ly, 2.5), M('siglamp', '#ff2414', emit='#ff2414', es=6.0), 'x', seg=24); P.cyl(0.18, 0.12, (-s * 0.12, ly, 2.62), BK, 'x', seg=24, r2=0.18)
+        for ly in (-0.32, 0.32): P.cyl(0.14, 0.1, (-s * 0.15, ly, 2.5), M('siglamp', '#ff2414', emit='#ff2414', es=6.0), 'x', seg=24); P.cyl(0.18, 0.12, (-s * 0.12, ly, 2.62), BK, 'x', seg=24, r2=0.18)
         P.sph((0.12, 0.12, 0.08), (0, 0, 3.75), BK)
     es_ = ens_side; ex, ey = es_ * (road_w / 2 + 1.6), es_ * 5.6 + track_y
     E = Rig(f'{name}_ens'); E.root.location = (ex, ey, 0); out.append(E)

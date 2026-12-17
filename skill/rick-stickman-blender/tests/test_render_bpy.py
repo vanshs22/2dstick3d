@@ -7,7 +7,7 @@ import bpy
 from mathutils import Vector
 import sbl, world_v2 as wv, kit_cast as kc
 GRASS = 'tp_grass'
-OUT = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith('-') else '/tmp/rs_tests'; os.makedirs(OUT, exist_ok=True)
+OUT = os.environ.get('RS_TEST_OUT', '/tmp/rs_tests'); os.makedirs(OUT, exist_ok=True)   # not argv: unittest test names land there
 
 def new_cam(name='cam'):
     cd = bpy.data.cameras.new(name); cd.sensor_fit = 'VERTICAL'; cd.sensor_height = 24.9; o = bpy.data.objects.new(name, cd); sbl.link(o); return o
