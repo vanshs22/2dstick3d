@@ -1,3 +1,23 @@
+# Storyboard QA: v2 (world_v2 + kit cast), 2026-12-17
+
+- **Render.** 33 frames at 720x1280, 24 spp, Cycles CPU, 1960 s.
+- **World.** `world_v2` stage 5: instanced autumn forest, grass, flowers, layered ground, AgX Punchy grade.
+- **Cast.** The kit's own characters (card art from the kit rig) via `tools/kit_cast.py`.
+- **Gate.** 26 of 33 frames pass.
+  - Fails: dad in 002 (all three keys), 009 (dad, maya), 010 (dad), 011 (dad, maya).
+  - Cause: the kit heads are bigger than the old sticks, so close shots crop the face at the frame edge.
+  - Fix: re-frame those cameras (pull back or raise the lens target).
+  - 007_start (barrier entering the frame) is intended.
+- **REF|OURS** (`contact_sheets/ref_side.jpg`, ref vs ours).
+  - Saturation 001: 0.43/0.46. 009: 0.59/0.60. Was 0.26 and 0.33.
+  - Detail 001: 0.61/0.55. Was 0.34.
+  - Warm share is still low on 003, 009 and 024. The refs carry warm interiors and golden light.
+- **Open (S2).**
+  - Steam is stacked spheres (008, 015, 018).
+  - The car is still a box model.
+  - 016 and 021 show backs.
+  - 017 zone planes read as flat colour.
+
 # Storyboard QA: The Wrong Way
 
 **Inputs:**
