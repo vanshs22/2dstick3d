@@ -27,5 +27,9 @@ grep -a -E "^\[t |cycles device|Saved:|Time:" /tmp/bl.log | tail -30 > /out/$TAG
 N=$(ls /out/fr_$TAG/f_*.png 2>/dev/null | wc -l)
 if [ "$N" -gt 0 ]; then ffmpeg -y -loglevel error -framerate 30 -start_number $A -i /out/fr_$TAG/f_%04d.png -c:v libx264 -crf 16 -preset medium -pix_fmt yuv420p /out/$TAG.mp4; fi
 for f in $TAG.mp4 $TAG.render.log; do [ -f /out/$f ] && { ln -sf /out/$f /srv/$TOKEN/$f; echo "==OUT== $f $(stat -c %s /out/$f)"; echo "==OUT== $f $(stat -c %s /out/$f)" >> /tmp/outs.txt; }; done
-log "all done"; echo "==DONE=="
+[ -f /out/$TAG.mp4 ] && ffmpeg -y -loglevel error -i /out/$TAG.mp4 -vf "select='not(mod(n,10))',scale=216:-2,tile=6x2" -frames:v 1 -update 1 /out/$TAG.strip.jpg 2>/dev/null
+# HTTP to the box is closed from the sandbox that runs vast_round.sh: results come back through the log (tail 20000 lines of 120 chars), smallest first
+for f in /out/*.mp4; do [ -f "$f" ] && [ $(stat -c %s "$f") -gt 900000 ] && ffmpeg -y -loglevel error -i "$f" -vf scale=360:-2 -c:v libx264 -crf 36 -preset veryfast -an "${f%.mp4}_ds.mp4" 2>/dev/null; done
+log "all done"; echo "==DONE=="; sleep 20
+LINES=0; for f in $(ls -S -r /out/* 2>/dev/null); do [ -f "$f" ] || continue; sz=$(stat -c %s "$f"); n=$(( sz * 4 / 3 / 120 + 3 )); [ $(( LINES + n )) -gt 17000 ] && continue; case "$f" in *.mp4) [ $sz -gt 900000 ] && continue;; esac; LINES=$(( LINES + n )); echo "==FILE $(basename $f)=="; base64 -w 120 "$f"; echo "==END=="; done; echo "==DUMPED== ($LINES lines)"
 while true; do echo "==DONE== (files are in /out, port 8000)"; cat /tmp/outs.txt 2>/dev/null; sleep 15; done

@@ -151,6 +151,9 @@ done
 log "all done"; echo "==DONE=="
 sleep 20
 # base64 dump (fallback when HTTP fails): only small files. A video is megabytes of base64: far longer than any log window, and useless there (gpu6, gpu7)
-for f in /out/*; do [ -f "$f" ] && [ $(stat -c %s "$f") -lt 300000 ] && { echo "==FILE $(basename $f)=="; base64 -w 120 "$f"; echo "==END=="; }; done; echo "==DUMPED=="
+# HTTP to the box is closed from the sandbox that runs vast_round.sh, so every result must come back through the log (tail 20000 lines of 120 chars = 2.4 MB of base64).
+# Big videos get a small copy first (360 px wide, crf 36); files are dumped smallest first until about 17000 lines are used.
+for f in /out/*.mp4; do [ -f "$f" ] && [ $(stat -c %s "$f") -gt 900000 ] && ffmpeg -y -loglevel error -i "$f" -vf scale=360:-2 -c:v libx264 -crf 36 -preset veryfast -an "${f%.mp4}_ds.mp4" 2>/dev/null; done
+LINES=0; for f in $(ls -S -r /out/* 2>/dev/null); do [ -f "$f" ] || continue; sz=$(stat -c %s "$f"); n=$(( sz * 4 / 3 / 120 + 3 )); [ $(( LINES + n )) -gt 17000 ] && continue; case "$f" in *.mp4) [ $sz -gt 900000 ] && continue;; esac; LINES=$(( LINES + n )); echo "==FILE $(basename $f)=="; base64 -w 120 "$f"; echo "==END=="; done; echo "==DUMPED== ($LINES lines)"
 # keep printing the marker and the file list: vast_round.sh reads the LAST lines of the log once a minute, so both must stay inside that window
 while true; do echo "==DONE== (files are in /out, port 8000)"; cat /tmp/outs.txt 2>/dev/null; sleep 15; done
