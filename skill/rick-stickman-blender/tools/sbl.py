@@ -205,9 +205,9 @@ def blade_mesh(name='blade', h=0.34, w=0.011):
     m = bpy.data.materials.new('grass'); m.use_nodes = True; nt = m.node_tree; b = nt.nodes['Principled BSDF']; b.inputs['Roughness'].default_value = 0.6
     tc = nt.nodes.new('ShaderNodeTexCoord'); sp = nt.nodes.new('ShaderNodeSeparateXYZ'); cr = nt.nodes.new('ShaderNodeValToRGB'); oi = nt.nodes.new('ShaderNodeObjectInfo'); mx = nt.nodes.new('ShaderNodeMix')
     nt.links.new(tc.outputs['Generated'], sp.inputs[0]); nt.links.new(sp.outputs['Z'], cr.inputs['Fac'])
-    cr.color_ramp.elements[0].color = hexlin('#2f6b1c'); cr.color_ramp.elements[1].color = hexlin('#a8d255')
+    cr.color_ramp.elements[0].color = hexlin('#6f7a2e'); cr.color_ramp.elements[1].color = hexlin('#c4b24c')
     mx.data_type = 'RGBA'; mx.blend_type = 'MIX'; mx.inputs[0].default_value = 0.0
-    nt.links.new(cr.outputs[0], mx.inputs[6]); mx.inputs[7].default_value = hexlin('#c9c15a')
+    nt.links.new(cr.outputs[0], mx.inputs[6]); mx.inputs[7].default_value = hexlin('#d4b85a')
     f = nt.nodes.new('ShaderNodeMath'); f.operation = 'MULTIPLY'; f.inputs[1].default_value = 0.35; nt.links.new(oi.outputs['Random'], f.inputs[0]); nt.links.new(f.outputs[0], mx.inputs[0])
     nt.links.new(mx.outputs[2], b.inputs['Base Color'])
     o.data.materials.append(m); return o
@@ -251,7 +251,7 @@ def sway(obj, amp_deg=2.5, period=3.2, seed=0, axis=(0, 1)):
         obj.rotation_euler = e; obj.keyframe_insert('rotation_euler', frame=f)
 
 
-def lollipop_tree(name, loc, h=2.6, crown=0.95, col=None, seed=0, leaf='#5fae3a'):
+def lollipop_tree(name, loc, h=2.6, crown=0.95, col=None, seed=0, leaf='#3f8f78'):
     r = random.Random(seed); root = bpy.data.objects.new(name, None); link(root, col); root.location = loc
     tr = cylinder(name + '_trunk', r=0.07, h=h * 0.55, loc=(0, 0, h * 0.275), mat=principled('bark', '#6b4a2e', rough=0.9), col=col); tr.parent = root
     cr = sphere(name + '_crown', r=(crown, crown * r.uniform(0.85, 1.0), crown * r.uniform(0.9, 1.15)), loc=(0, 0, h * 0.55 + crown * 0.7), mat=principled('leaf', leaf, rough=0.8), col=col); cr.parent = root

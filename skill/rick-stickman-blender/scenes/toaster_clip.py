@@ -48,7 +48,7 @@ def dirt_mat():
 def grass_ground_mat():
     m = bpy.data.materials.new('turf'); m.use_nodes = True; nt = m.node_tree; b = nt.nodes['Principled BSDF']; b.inputs['Roughness'].default_value = 0.9
     nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 1.4; nz.inputs['Detail'].default_value = 5; cr = nt.nodes.new('ShaderNodeValToRGB')
-    cr.color_ramp.elements[0].color = hexlin('#4f8a2c'); cr.color_ramp.elements[1].color = hexlin('#9cc94a'); nt.links.new(nz.outputs['Fac'], cr.inputs['Fac']); nt.links.new(cr.outputs[0], b.inputs['Base Color']); return m
+    cr.color_ramp.elements[0].color = hexlin('#7d8236'); cr.color_ramp.elements[1].color = hexlin('#c8b552'); nt.links.new(nz.outputs['Fac'], cr.inputs['Fac']); nt.links.new(cr.outputs[0], b.inputs['Base Color']); return m
 
 tm, dm, gm = tiles_mat(), dirt_mat(), grass_ground_mat()
 sbl.plane('plaza', size=(7.0, 3.6), loc=(0, 3.4, 0.0), mat=tm, col=C['TERRAIN'])
@@ -59,7 +59,7 @@ field_back = sbl.plane('field_back', size=(40, 20), loc=(0, 27.0, -0.002), mat=g
 field_l = sbl.plane('field_l', size=(12, 3.6), loc=(-19, 3.4, -0.002), mat=gm, col=C['TERRAIN'], subdiv=1)
 field_r = sbl.plane('field_r', size=(12, 3.6), loc=(19, 3.4, -0.002), mat=gm, col=C['TERRAIN'], subdiv=1)
 hill_m = sbl.principled('hill', '#7fae6a', rough=1.0)
-for i, (x, y, sx, sz, c) in enumerate([(-40, 95, 70, 20, '#8dbb78'), (30, 105, 80, 28, '#79a8a0'), (0, 120, 110, 36, '#7d9fc0')]):
+for i, (x, y, sx, sz, c) in enumerate([(-40, 95, 70, 20, '#9aa878'), (30, 105, 80, 28, '#7fa0a0'), (0, 120, 110, 36, '#7d9fc0')]):
     h = sbl.sphere(f'hill{i}', r=(sx, 40, sz), loc=(x, y, -sz * 0.35), mat=sbl.principled(f'hill{i}', c, rough=1.0), col=C['TERRAIN'])
 blade = sbl.blade_mesh(); blade.location = (0, 0, -50); blade.hide_render = True; sbl.link  # blade source object (kept in the scene, hidden)
 for g, d in ((field_back, 260), (field_front, 420), (field_l, 300), (field_r, 300)): sbl.grass_on(g, blade, density=d * GRASS, wind=0.5, wind_speed=0.8, seed=int(abs(g.location.x)) + 1)
@@ -67,7 +67,7 @@ for g, d in ((field_back, 260), (field_front, 420), (field_l, 300), (field_r, 30
 # trees (lollipop, swaying) and two foreground plants
 rr = random.Random(5)
 for i in range(16):
-    x = rr.uniform(-16, 16); y = rr.uniform(10, 34); sbl.lollipop_tree(f'tree{i}', (x, y, 0), h=rr.uniform(2.4, 3.6), crown=rr.uniform(0.9, 1.4), col=C['FLORA'], seed=i, leaf=rr.choice(['#5fae3a', '#7cc245', '#4f9a35']))
+    x = rr.uniform(-16, 16); y = rr.uniform(10, 34); sbl.lollipop_tree(f'tree{i}', (x, y, 0), h=rr.uniform(2.4, 3.6), crown=rr.uniform(0.9, 1.4), col=C['FLORA'], seed=i, leaf=rr.choice(['#3f8f78', '#58a58a', '#2f7a6a']))
 for i in range(6):
     sbl.lollipop_tree(f'tree_near{i}', (rr.uniform(-9, 9) if i % 2 else rr.choice([-7.5, 7.5]), rr.uniform(7.5, 9.5), 0), h=3.0, crown=1.1, col=C['FLORA'], seed=40 + i)
 
