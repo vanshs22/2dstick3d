@@ -1,0 +1,20 @@
+{
+ "storyboard": {
+  "engine": "CYCLES",
+  "device": "CPU",
+  "res": [
+   720,
+   1280
+  ],
+  "samples": 24,
+  "denoise": true
+ },
+ "final": {
+  "res": [
+   1080,
+   1920
+  ],
+  "fps": 30,
+  "note": "not approved yet - no animation render"
+ }
+}

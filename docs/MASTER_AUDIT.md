@@ -1,4 +1,54 @@
-# Master audit (round 1 evidence)
+# Master audit
+
+## Round 2: first report for the full-story master prompt (Part 19)
+
+1. **What the project does.** It is a plan-first kit for short stylised 3D cartoons with stick-armed, big-headed characters, in two renderers:
+   - a Remotion + three.js kit (`experimental/mromi_style/kit`)
+   - a Blender twin (`skill/rick-stickman-blender`)
+
+   A film starts as data: story, narration, shots. Both renderers are meant to read that data.
+2. **What works.**
+   - **Blender, code-built assets.** The car (closed and convertible), the steam loco with an open cab and the crossing details, the carriage, track, crossing hardware and the autumn world. Each has a review render.
+   - **Cast.** Canonical goldman cast with IK and 14 expressions.
+   - **Film spec and storyboard.** A shared film spec with a schema check. The storyboard renderer runs framing, occlusion and facing gates on every frame.
+   - **Asset library.** GLBs pass `check_export` and are synced into the kit.
+   - **Reference forensics.** rea-video shot tables and transcripts.
+   - **el4cteo tools.** Vendored and running (`BLENDER_SKILLS_AUDIT.md`).
+3. **What is broken or missing.**
+   - The kit has no reader for `film/<id>/shots.json`; its scenes are placed by hand.
+   - No animation yet: cycles, lip sync and motion blur.
+   - Grass and tree dressing is thin and patchy.
+   - The big loco drivers read as solid discs.
+   - No back-view or expression sheet for Maya or the driver.
+   - The crossing preview predates the arm pivot.
+   - EEVEE vs Cycles benchmark not done.
+4. **Why Blender was weak before this round.**
+   - Assets were boxes; there was no modelling workflow (bevel, booleans, real openings).
+   - Cameras were hard-coded side-on.
+   - Characters did not fit the vehicles.
+   - Nothing checked framing.
+
+   This round adds the el4cteo hard-surface stack and gates, profile-first vehicles and a spec-driven camera per shot.
+5. **Why Remotion is below the references.** The references are built in code too (user-confirmed). The gap is geometry and dressing quality, not the engine: simplified props, no shared spec reader, and hand-placed scenes. The fix is to load the same GLBs and the same shot list.
+6. **What to rebuild.** The kit scene layer, as a reader of `film/<id>/shots.json` + `assets/manifest.json`. Then world dressing density (grass and trees as instanced clusters, not patches).
+7. **What to reuse.**
+   - `sbl.Stick` and `character_rig`
+   - `rail_assets` v2
+   - `world_real`
+   - the vendored el4cteo tools
+   - the kit's Mdl/PBR loaders and captions
+   - the rea-video forensics
+8. **What milestone 1 delivers.**
+   - The story *The Wrong Way* with checked facts and narration.
+   - A 24-shot film spec.
+   - 24 full-frame 9:16 stills plus keyframes from the real 3D scene.
+   - Full-film and per-scene contact sheets.
+   - Per-frame QA.
+   - The asset library.
+   - The docs in Part 18.
+   - Then a stop for approval. No animation render and no GPU use.
+
+## Round 1 evidence
 
 Evidence: `experimental/mromi_style/CONTACT_SHEET_round1.jpg` (kit `25_toaster` on top, Blender part 1 below), real GPU render, frames viewed. Reference analysis already exists in `experimental/mromi_style/reference_analysis/` (FRAME_BY_FRAME.md, FIRST_PASS.md, CHECKER_AND_REPOS.md) and `experimental/mromi_style/FILM_SPEC.md`. Not yet moved to `docs/reference_analysis/`; do that as a copy step, not a rewrite.
 

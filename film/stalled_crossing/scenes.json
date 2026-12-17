@@ -1,0 +1,76 @@
+[
+ {
+  "id": "sc01_hook",
+  "shots": [
+   "shot_001",
+   "shot_002",
+   "shot_003"
+  ]
+ },
+ {
+  "id": "sc02_stall",
+  "shots": [
+   "shot_004",
+   "shot_005",
+   "shot_006",
+   "shot_007"
+  ]
+ },
+ {
+  "id": "sc03_train",
+  "shots": [
+   "shot_008"
+  ]
+ },
+ {
+  "id": "sc04_inside",
+  "shots": [
+   "shot_009",
+   "shot_010",
+   "shot_011"
+  ]
+ },
+ {
+  "id": "sc05_wrongway",
+  "shots": [
+   "shot_012",
+   "shot_013"
+  ]
+ },
+ {
+  "id": "sc06_impact",
+  "shots": [
+   "shot_014",
+   "shot_015",
+   "shot_016"
+  ]
+ },
+ {
+  "id": "sc07_explain",
+  "shots": [
+   "shot_017",
+   "shot_018",
+   "shot_019"
+  ]
+ },
+ {
+  "id": "sc08_rule",
+  "shots": [
+   "shot_020"
+  ]
+ },
+ {
+  "id": "sc09_call",
+  "shots": [
+   "shot_021",
+   "shot_022"
+  ]
+ },
+ {
+  "id": "sc10_end",
+  "shots": [
+   "shot_023",
+   "shot_024"
+  ]
+ }
+]

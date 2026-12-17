@@ -1,0 +1,47 @@
+{
+ "car": {
+  "builder": "rail_assets.car2",
+  "dims_m": [
+   3.96,
+   1.72,
+   1.45
+  ],
+  "states": [
+   "stalled",
+   "debris"
+  ]
+ },
+ "loco": {
+  "builder": "rail_assets.locomotive + loco_details",
+  "dims_m": [
+   13.6,
+   3.0,
+   4.9
+  ]
+ },
+ "carriage": {
+  "builder": "rail_assets.carriage",
+  "dims_m": [
+   10.5,
+   2.66,
+   3.6
+  ]
+ },
+ "crossing": {
+  "builder": "rail_assets.crossing(ens_side=-1)",
+  "states": {
+   "barrier": [
+    "up",
+    "down",
+    "0..1"
+   ],
+   "lamps": [
+    true,
+    false
+   ]
+  }
+ },
+ "track": {
+  "builder": "rail_assets.track(300)"
+ }
+}

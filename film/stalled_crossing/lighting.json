@@ -1,0 +1,9 @@
+{
+ "preset": "autumn late afternoon",
+ "sun": {
+  "az": -130,
+  "el": 32
+ },
+ "look": "Filmic Medium High Contrast, haze, warm key / cool sky fill",
+ "continuity": "one sun for the whole film"
+}

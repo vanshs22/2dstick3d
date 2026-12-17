@@ -1,0 +1,28 @@
+{
+ "dad": {
+  "name": "Dad",
+  "role": "protagonist",
+  "base": "goldman canon (shared/character-specs/goldman.json)",
+  "scale": 1.2,
+  "look": "brown hat, round glasses, navy body, cream apron, red tie",
+  "personality": "rule-follower, calm under pressure",
+  "rig": "sbl.Stick two-bone IK arms/legs, 12+ face expressions"
+ },
+ "maya": {
+  "name": "Maya",
+  "role": "daughter, POV of the wrong instinct",
+  "base": "goldman canon",
+  "scale": 0.84,
+  "look": "dark brown hair + ponytail, yellow body, light apron, no hat/glasses",
+  "personality": "sharp, eye-rolls at rules, learns fast",
+  "rig": "same rig"
+ },
+ "driver": {
+  "name": "Engine driver",
+  "role": "witness",
+  "base": "goldman canon",
+  "scale": 1.15,
+  "look": "navy cap and overalls",
+  "rig": "same rig"
+ }
+}

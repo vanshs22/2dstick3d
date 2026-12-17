@@ -1,0 +1,16 @@
+{
+ "grammar": "docs/CAMERA_GRAMMAR.md",
+ "lens_guide": {
+  "establishing": "18-30mm",
+  "story": "32-50mm",
+  "portrait": "50-85mm",
+  "telephoto_reveal": "85mm"
+ },
+ "sensor_fit": "VERTICAL 36mm (9:16)",
+ "rules": [
+  "every shot has a visual objective",
+  "size changes by at least one step between cuts",
+  "escape direction always screen-left to keep the train side consistent",
+  "must_see subjects pass the camera_frame gate"
+ ]
+}

@@ -1,0 +1,183 @@
+{
+ "version": "2.0.0",
+ "assets": [
+  {
+   "id": "vehicle_car_hatchback",
+   "category": "vehicles",
+   "description": "five-door hatchback, glass cabin with interior",
+   "source": "skill/rick-stickman-blender/tools/rail_assets.py (car2)",
+   "glb": "glb/vehicle_car_hatchback.glb",
+   "version": "2.0.0",
+   "licence": "project-original (built in code)",
+   "units": "metres",
+   "up": "Z in Blender, Y in glTF",
+   "forward": "+X in Blender (+X in glTF)",
+   "origin": "ground contact, centre of wheelbase",
+   "dimensions_m": [
+    4.17,
+    2.046,
+    1.45
+   ],
+   "bbox_min": [
+    -2.085,
+    -1.023,
+    -0.0
+   ],
+   "materials": [
+    "ra_car_glass_t",
+    "ra_car_interior",
+    "ra_car_seat",
+    "ra_chrome",
+    "ra_hl",
+    "ra_paint_2f62b0",
+    "ra_plate",
+    "ra_rimdark",
+    "ra_tl",
+    "ra_trim_black",
+    "ra_tyre"
+   ],
+   "mesh_count": 77,
+   "check_export": {
+    "ok": true,
+    "passed": true,
+    "tris": null,
+    "warnings": []
+   },
+   "previews": [
+    "previews/vehicle_car_hatchback_review.jpg"
+   ]
+  },
+  {
+   "id": "vehicle_car_convertible",
+   "category": "vehicles",
+   "description": "same body as an open-top convertible (story car)",
+   "source": "skill/rick-stickman-blender/tools/rail_assets.py (car2)",
+   "glb": "glb/vehicle_car_convertible.glb",
+   "version": "2.0.0",
+   "licence": "project-original (built in code)",
+   "units": "metres",
+   "up": "Z in Blender, Y in glTF",
+   "forward": "+X in Blender (+X in glTF)",
+   "origin": "ground contact, centre of wheelbase",
+   "dimensions_m": [
+    4.17,
+    2.046,
+    1.423
+   ],
+   "bbox_min": [
+    -2.085,
+    -1.023,
+    -0.0
+   ],
+   "materials": [
+    "ra_car_glass_t",
+    "ra_car_interior",
+    "ra_car_seat",
+    "ra_chrome",
+    "ra_hl",
+    "ra_paint_2f62b0",
+    "ra_plate",
+    "ra_rimdark",
+    "ra_tl",
+    "ra_trim_black",
+    "ra_tyre"
+   ],
+   "mesh_count": 72,
+   "check_export": {
+    "ok": true,
+    "passed": true,
+    "tris": null,
+    "warnings": []
+   },
+   "previews": [
+    "previews/vehicle_car_convertible_review.jpg"
+   ]
+  },
+  {
+   "id": "railway_steam_loco",
+   "category": "railway",
+   "description": "steam locomotive + tender, open cab",
+   "source": "skill/rick-stickman-blender/tools/rail_assets.py (locomotive+loco_details)",
+   "glb": "glb/railway_steam_loco.glb",
+   "version": "2.0.0",
+   "licence": "project-original (built in code)",
+   "units": "metres",
+   "up": "Z in Blender, Y in glTF",
+   "forward": "+X in Blender (+X in glTF)",
+   "origin": "ground contact, centre of wheelbase",
+   "dimensions_m": [
+    16.2,
+    3.08,
+    4.94
+   ],
+   "bbox_min": [
+    -8.85,
+    -1.54,
+    -0.0
+   ],
+   "materials": [
+    "ra_blackmetal",
+    "ra_brass",
+    "ra_coal",
+    "ra_footplate",
+    "ra_glass",
+    "ra_lamp",
+    "ra_loco_green",
+    "ra_loco_green2",
+    "ra_loco_red",
+    "ra_steel"
+   ],
+   "mesh_count": 326,
+   "check_export": {
+    "ok": true,
+    "passed": true,
+    "tris": null,
+    "warnings": []
+   },
+   "previews": [
+    "previews/railway_steam_loco_review.jpg"
+   ]
+  },
+  {
+   "id": "railway_carriage",
+   "category": "railway",
+   "description": "heritage passenger carriage",
+   "source": "skill/rick-stickman-blender/tools/rail_assets.py (carriage)",
+   "glb": "glb/railway_carriage.glb",
+   "version": "2.0.0",
+   "licence": "project-original (built in code)",
+   "units": "metres",
+   "up": "Z in Blender, Y in glTF",
+   "forward": "+X in Blender (+X in glTF)",
+   "origin": "ground contact, centre of wheelbase",
+   "dimensions_m": [
+    11.56,
+    2.83,
+    3.6
+   ],
+   "bbox_min": [
+    -5.78,
+    -1.415,
+    -0.0
+   ],
+   "materials": [
+    "ra_blackmetal",
+    "ra_brass",
+    "ra_car_cream",
+    "ra_car_maroon",
+    "ra_door",
+    "ra_glass"
+   ],
+   "mesh_count": 182,
+   "check_export": {
+    "ok": true,
+    "passed": true,
+    "tris": null,
+    "warnings": []
+   },
+   "previews": [
+    "previews/railway_carriage_review.jpg"
+   ]
+  }
+ ]
+}

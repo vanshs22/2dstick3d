@@ -1,0 +1,43 @@
+{
+ "id": "wrong_way",
+ "title": "The Wrong Way",
+ "logline": "A dad drags his daughter toward an oncoming train, and it saves both their lives.",
+ "theme": "Safety rules feel embarrassing until the moment they are the only thing that works.",
+ "audience": "general, all ages",
+ "duration_s": 64.24,
+ "aspect": "9:16",
+ "facts": [
+  {
+   "claim": "If a vehicle stalls on the tracks, get everyone out immediately and away from the tracks, even if no train is visible.",
+   "source": "https://oli.org/education-resources/driving-safety-tips"
+  },
+  {
+   "claim": "Move toward the oncoming train and away from the tracks, so you are not hit by debris thrown forward on impact.",
+   "source": "https://www.startribune.com/stuck-or-stalled-on-a-train-track-get-out-and-away-from-your-vehicle-fast/600351893"
+  },
+  {
+   "claim": "Call the number on the blue and white Emergency Notification System sign and give the crossing ID.",
+   "source": "https://oli.org/education-resources/driving-safety-tips"
+  },
+  {
+   "claim": "Trains can't stop quickly or swerve.",
+   "source": "https://oli.org/education-resources/driving-safety-tips"
+  }
+ ],
+ "not_claimed": [
+  "a specific escape angle (the 45-degree figure could not be verified)",
+  "a stopping distance in metres for this train"
+ ],
+ "structure": [
+  "hook: flash-forward of the wrong-looking act",
+  "rewind: how the car stalled",
+  "escalation: bells, barriers, train",
+  "turn: he gives up on the car",
+  "conflict: her instinct vs his rule",
+  "impact: debris goes forward",
+  "You see: the mechanism",
+  "rule restated",
+  "second rule: the call",
+  "payoff closes the opening image"
+ ]
+}

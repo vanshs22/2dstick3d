@@ -58,10 +58,15 @@ def locomotive(name='steam_loco'):
         for x in (5.2, 6.0): wheel(R, 0.5, x, s * 1.2, 0.5, BK, s)   # leading bogie
         R.box((0.7, 0.14, 0.4), (3.2, s * 1.18, 1.9), BR)                                                   # nameplate
     # cab
-    R.box((2.8, 2.6, 2.7), (-2.3, 0, 2.95), RED, bevel=0.04); R.box((3.2, 3.0, 0.16), (-2.3, 0, 4.4), BK, bevel=0.03)
-    for s in (-1, 1): R.box((1.2, 0.06, 1.0), (-2.2, s * 1.31, 3.35), GLASS()); R.box((1.36, 0.08, 1.16), (-2.2, s * 1.30, 3.35), BR)
-    R.box((2.6, 2.4, 2.4), (-2.3, 0, 3.0), M('cabin_in', '#6b4a2e', rough=0.8))   # warm cab interior behind the glass
-    R.box((0.05, 1.6, 1.0), (-0.95, 0, 3.35), GLASS()); R.box((3.0, 2.7, 0.08), (-2.3, 0, 1.45), BK)
+    # open-backed cab (walk-in, crew visible through the side cut-outs): side sheets around an open window, front spectacle plate, roof, floor
+    R.box((3.2, 3.0, 0.16), (-2.3, 0, 4.4), BK, bevel=0.03); R.box((3.0, 2.6, 0.08), (-2.3, 0, 1.45), BK); R.box((1.6, 2.5, 0.5), (-2.75, 0, 1.73), M('footplate', '#4a3a2a', rough=0.8))   # raised footplate the crew stand on
+    for s in (-1, 1):
+        R.box((2.8, 0.08, 1.30), (-2.3, s * 1.27, 2.2), RED, bevel=0.02); R.box((2.8, 0.08, 0.47), (-2.3, s * 1.27, 4.08), RED, bevel=0.02)
+        R.box((0.70, 0.08, 1.02), (-1.25, s * 1.27, 3.35), RED); R.box((0.10, 0.08, 1.02), (-3.65, s * 1.27, 3.35), RED)
+        R.box((1.22, 0.1, 0.06), (-2.2, s * 1.28, 2.86), BR); R.box((1.22, 0.1, 0.06), (-2.2, s * 1.28, 3.84), BR)   # brass beading on the cut-out
+    R.box((0.08, 2.6, 2.9), (-0.95, 0, 2.95), RED, bevel=0.02)
+    for s in (-0.6, 0.6): R.cyl(0.3, 0.04, (-0.9, s, 3.55), GLASS(), 'x', seg=28); R.cyl(0.34, 0.05, (-0.91, s, 3.55), BR, 'x', seg=28)   # spectacle windows
+    R.box((0.5, 1.4, 1.1), (-1.2, 0, 2.05), BK, bevel=0.04); R.cyl(0.12, 0.3, (-1.35, 0, 2.95), BR, 'x', seg=16)    # firebox backhead + regulator boss
     # headlamp, buffer beam, cowcatcher
     R.sph((0.22, 0.22, 0.22), (6.45, 0, 3.0), M('lamp', '#fff2c0', emit='#fff2c0', es=12.0)); R.cyl(0.26, 0.12, (6.38, 0, 3.0), BR, 'x')
     R.box((0.25, 2.8, 0.38), (6.3, 0, 1.3), RED); R.box((1.0, 2.0, 0.1), (6.7, 0, 0.9), BK, rot=(0, 0.45, 0))
@@ -155,22 +160,36 @@ CAR_W = 1.72; CAR_TUMBLE = (0.95, 1.45, 0.80)
 def _car_hw(z):
     z0, z1, k = CAR_TUMBLE; t = min(1, max(0, (z - z0) / (z1 - z0))); return CAR_W / 2 * (1 - (1 - k) * t)
 
-def car2(name='car', color='#2f62b0'):
+def car2(name='car', color='#2f62b0', cabin=True):
+    """cabin: True = closed glass greenhouse with interior, 'open' = convertible (roof and rear glass cut away, windscreen kept), False = solid"""
     """3.9 m five-door hatchback: lofted body with tumblehome, cut wheel arches, glass set into the greenhouse, B-pillar, door seams and handles,
     head/tail lamps, grille, bumpers, mirrors, plate, 4 separate wheels (tyre, 5-spoke rim, hub)"""
     R = Rig(name); P = M('paint_' + color[1:], color, rough=0.35, spec=0.5, clear=1.0); TRIM = M('trim_black', '#1b1c1f', rough=0.55)
-    GL = M('car_glass', '#16232e', rough=0.05, spec=0.9); CH = M('chrome', '#c4c7cc', rough=0.15, metal=1.0); TY = M('tyre', '#262626', rough=0.85)
+    GL = bpy.data.materials.get('ra_car_glass_t') or sbl.principled('ra_car_glass_t', '#1d2d3a', rough=0.04, spec=0.9, alpha=0.32 if cabin else 1.0); CH = M('chrome', '#c4c7cc', rough=0.15, metal=1.0); TY = M('tyre', '#262626', rough=0.85)
     prof = [(-1.95, 0.30), (1.95, 0.30), (1.98, 0.60), (1.86, 0.80), (0.86, 0.93), (0.12, 1.43), (-1.32, 1.45), (-1.74, 1.31), (-1.93, 0.98), (-1.98, 0.60)]
     body = _extrude_profile(name + '_body', prof, CAR_W, P, CAR_TUMBLE); R._add(body, (0, 0, 0), (0, 0, 0))
     cut = [sbl.cylinder(f'{name}_arch{i}', r=0.39, h=2.4, loc=(x, 0, 0.31)) for i, x in enumerate((1.22, -1.24))]
     for c in cut: c.rotation_euler = (math.pi / 2, 0, 0)
+    if cabin == 'open':   # convertible: everything above the beltline behind the windscreen header is removed; big-headed cast sits tall in it
+        CUT = M('cutter', '#ff00ff')
+        cut += [_extrude_profile(f'{name}_top', [(-2.3, 0.99), (0.13, 0.99), (0.13, 2.2), (-2.3, 2.2)], CAR_W + 0.6, CUT),
+                _extrude_profile(f'{name}_cab', [(-1.40, 0.55), (0.70, 0.55), (0.70, 1.0), (-1.40, 1.0)], CAR_W - 0.16, CUT),
+                _extrude_profile(f'{name}_wf', [(0.76, 0.99), (0.14, 1.37), (0.10, 1.37), (0.10, 0.99)], CAR_W + 0.6, CUT),
+                _extrude_profile(f'{name}_ws', [(0.80, 0.985), (1.10, 0.985), (1.10, 1.70), (0.17, 1.70), (0.17, 1.385)], CAR_W - 0.36, CUT)]
+    elif cabin:   # hollow cabin seen through real window openings (side glass, windscreen) - not a painted greenhouse
+        CUT = M('cutter', '#ff00ff')
+        cut += [_extrude_profile(f'{name}_cab', [(-1.40, 0.55), (0.70, 0.55), (0.70, 1.0), (0.16, 1.37), (-1.40, 1.37)], CAR_W - 0.16, CUT),
+                _extrude_profile(f'{name}_wf', [(0.76, 0.99), (0.14, 1.37), (-0.42, 1.385), (-0.42, 0.99)], CAR_W + 0.6, CUT),
+                _extrude_profile(f'{name}_wr', [(-0.52, 0.99), (-0.52, 1.385), (-1.28, 1.39), (-1.66, 1.27), (-1.78, 0.99)], CAR_W + 0.6, CUT),
+                _extrude_profile(f'{name}_ws', [(0.80, 0.985), (1.10, 0.985), (1.10, 1.70), (0.17, 1.70), (0.17, 1.385)], CAR_W - 0.36, CUT)]
     _bevel([body], 0.05, 4, cut)
     for c in cut: c.hide_render = True; c.hide_viewport = True
     def side_poly(pts, mat, s, off=0.008, nm='g'):
         vs = [(x, s * (_car_hw(z) + off), z) for x, z in pts]; return R._add(sbl.mesh_obj(f'{name}_{nm}', vs, [list(range(len(vs)))], mat=mat, smooth=False), (0, 0, 0), (0, 0, 0))
     for s in (-1, 1):
-        side_poly([(0.76, 0.99), (0.14, 1.37), (-0.42, 1.385), (-0.42, 0.99)], GL, s, nm='glass_f')
-        side_poly([(-0.52, 0.99), (-0.52, 1.385), (-1.28, 1.39), (-1.66, 1.27), (-1.78, 0.99)], GL, s, nm='glass_r')
+        if cabin != 'open':
+            side_poly([(0.76, 0.99), (0.14, 1.37), (-0.42, 1.385), (-0.42, 0.99)], GL, s, nm='glass_f')
+            side_poly([(-0.52, 0.99), (-0.52, 1.385), (-1.28, 1.39), (-1.66, 1.27), (-1.78, 0.99)], GL, s, nm='glass_r')
         side_poly([(0.62, 0.36), (0.62, 0.95), (0.6, 0.95), (0.6, 0.36)], TRIM, s, 0.004, 'seam')          # door shut lines
         side_poly([(-0.46, 0.36), (-0.46, 0.95), (-0.48, 0.95), (-0.48, 0.36)], TRIM, s, 0.004, 'seam')
         side_poly([(-1.42, 0.40), (-1.42, 0.95), (-1.44, 0.95), (-1.44, 0.40)], TRIM, s, 0.004, 'seam')
@@ -180,10 +199,16 @@ def car2(name='car', color='#2f62b0'):
         R.box((1.5, 0.04, 0.09), (-0.02, s * (CAR_W / 2 + 0.004), 0.42), TRIM, bevel=0.01)                                    # side sill strip
         R.box((0.08, 0.32, 0.13), (1.955, s * 0.6, 0.71), M('hl', '#fff4d6', rough=0.1, emit='#fff4d6', es=2.0), bevel=0.02)  # headlamp
         R.box((0.08, 0.24, 0.16), (-1.955, s * 0.62, 0.84), M('tl', '#b3121a', rough=0.2, emit='#b3121a', es=0.6), bevel=0.02)  # tail lamp
-    for xx, sg in ((1.0, 1), (-1.0, -1)):     # windscreen and hatch glass: quads on the slope, slightly proud of the body
+    for xx, sg in (((1.0, 1),) if cabin == 'open' else ((1.0, 1), (-1.0, -1))):     # windscreen and hatch glass: quads on the slope, slightly proud of the body
         a, b = ((0.84, 0.95), (0.15, 1.41)) if sg > 0 else ((-1.34, 1.43), (-1.89, 1.0))
         vs = [(a[0], -_car_hw(a[1]) * 0.93, a[1] + 0.012), (a[0], _car_hw(a[1]) * 0.93, a[1] + 0.012), (b[0], _car_hw(b[1]) * 0.9, b[1] + 0.012), (b[0], -_car_hw(b[1]) * 0.9, b[1] + 0.012)]
         R._add(sbl.mesh_obj(f'{name}_screen{sg}', vs, [[0, 1, 2, 3]], mat=GL, smooth=False), (0, 0, 0), (0, 0, 0))
+    if cabin:   # interior: two front seats, rear bench, dashboard, steering wheel on the left (US left-hand drive)
+        IN = M('car_interior', '#2a2b30', rough=0.8); SE = M('car_seat', '#4a4b52', rough=0.9)
+        for s in (-1, 1):
+            R.box((0.55, 0.52, 0.18), (-0.30, s * 0.38, 0.68), SE, bevel=0.05); R.box((0.14, 0.50, 0.62), (-0.62, s * 0.38, 1.0), SE, rot=(0, -0.22, 0), bevel=0.05)
+        R.box((0.6, CAR_W - 0.24, 0.32), (-1.15, 0, 0.72), SE, bevel=0.06); R.box((0.32, CAR_W - 0.22, 0.24), (0.56, 0, 0.93), IN, bevel=0.04)
+        R.cyl(0.19, 0.035, (0.30, 0.38, 1.02), IN, 'x', seg=28, r2=0.19).rotation_euler = (0, math.radians(62), 0)
     R.box((0.06, 0.7, 0.14), (1.965, 0, 0.62), TRIM, bevel=0.02)                                                               # grille
     for xb in (1.99, -1.99): R.box((0.16, CAR_W + 0.02, 0.2), (xb, 0, 0.42), TRIM, bevel=0.06)                               # bumpers
     R.box((0.02, 0.5, 0.12), (2.075, 0, 0.42), M('plate', '#f2efe4', rough=0.4)); R.box((0.02, 0.5, 0.12), (-2.075, 0, 0.62), M('plate', '#f2efe4', rough=0.4))
@@ -217,7 +242,7 @@ def loco_details(L):
 
 def G2(): return M('loco_green2', '#24603f', rough=0.35, clear=0.6)
 
-def crossing(name='crossing', road_w=7.0, track_y=0.0):
+def crossing(name='crossing', road_w=7.0, track_y=0.0, ens_side=1):
     """level crossing equipment for a road along y crossing the track along x at x=0: two barrier pedestals with motor housing, counterweight,
     striped arm with lamps, crossbuck + twin red flashing signal on each side, blue emergency sign with crossing ID, road markings"""
     out = []; WH = M('signwhite', '#f2f0ea', rough=0.5); RD = M('signred', '#c3161c', rough=0.45); BK = BLACK(); GR = M('galv', '#9aa0a6', rough=0.4, metal=0.8)
@@ -225,10 +250,12 @@ def crossing(name='crossing', road_w=7.0, track_y=0.0):
         R = Rig(f'{name}_side{s}'); R.root.location = (s * (road_w / 2 + 0.9), -s * 4.2 + track_y, 0); out.append(R)
         R.box((0.5, 0.5, 1.0), (0, 0, 0.5), GR, bevel=0.03); R.box((0.6, 0.7, 0.35), (0, 0, 1.15), M('housing', '#d7d2c4', rough=0.5), bevel=0.05)   # pedestal + motor housing
         R.cyl(0.08, 0.5, (0, 0, 1.15), BK, 'y', seg=16)
-        arm = R.box((0.1, road_w * 0.95, 0.12), (-s * 0.0, s * road_w * 0.48, 1.15), WH, bevel=0.02)
-        for k in range(7): R.box((0.105, 0.42, 0.125), (0, s * (0.5 + k * road_w * 0.95 / 7.2), 1.15), RD)
-        for k in range(3): R.sph(0.06, (0, s * (1.4 + k * 1.9), 1.27), M('armlamp', '#ff3a2a', emit='#ff3a2a', es=4.0))
-        R.box((0.3, 0.3, 0.3), (0, -s * 0.55, 1.15), BK)                                           # counterweight
+        A = Rig(f'{name}_arm{s}'); A.root.location = (s * (road_w / 2 + 0.9), -s * 4.2 + track_y, 1.15); out.append(A)   # arm pivots on the housing shaft
+        A.box((0.1, road_w * 0.95, 0.12), (0, road_w * 0.48, 0), WH, bevel=0.02)                   # arm runs along local +Y; barrier_state() swings it
+        for k in range(7): A.box((0.105, 0.42, 0.125), (0, 0.5 + k * road_w * 0.95 / 7.2, 0), RD)
+        for k in range(3): A.sph(0.06, (0, 1.4 + k * 1.9, 0.12), M('armlamp', '#ff3a2a', emit='#ff3a2a', es=4.0))
+        A.box((0.3, 0.3, 0.3), (0, -0.55, 0), BK)                                                  # counterweight
+        A.side = s
         # signal post: crossbuck + twin red lamps on a black backboard + bell
         P = Rig(f'{name}_signal{s}'); P.root.location = (s * (road_w / 2 + 0.6), -s * 2.8 + track_y, 0); out.append(P)
         P.cyl(0.07, 3.6, (0, 0, 1.8), GR, 'z', seg=12)
@@ -236,13 +263,26 @@ def crossing(name='crossing', road_w=7.0, track_y=0.0):
         P.box((0.04, 1.2, 0.5), (-s * 0.06, 0, 2.5), BK, bevel=0.02)
         for ly in (-0.32, 0.32): P.cyl(0.14, 0.08, (-s * 0.1, ly, 2.5), M('siglamp', '#ff2414', emit='#ff2414', es=6.0), 'x', seg=24); P.cyl(0.18, 0.12, (-s * 0.12, ly, 2.62), BK, 'x', seg=24, r2=0.18)
         P.sph((0.12, 0.12, 0.08), (0, 0, 3.75), BK)
-    E = Rig(f'{name}_ens'); E.root.location = (road_w / 2 + 1.6, 5.6 + track_y, 0); out.append(E)
-    E.cyl(0.05, 2.2, (0, 0, 1.1), GR, 'z', seg=10); E.box((0.03, 0.9, 0.6), (-0.05, 0, 2.0), M('ensblue', '#1f4fa8', rough=0.4), bevel=0.01)
-    sbl.text(f'{name}_ens_t1', 'EMERGENCY OR STALLED CAR?', (road_w / 2 + 1.6 - 0.07, 5.6 + track_y, 2.16), size=0.075, color='#ffffff', rot=(math.pi / 2, 0, -math.pi / 2))
-    sbl.text(f'{name}_ens_t2', 'CALL 0800 555 0199', (road_w / 2 + 1.6 - 0.07, 5.6 + track_y, 2.0), size=0.09, color='#ffffff', rot=(math.pi / 2, 0, -math.pi / 2))
-    sbl.text(f'{name}_ens_t3', 'CROSSING No 4417', (road_w / 2 + 1.6 - 0.07, 5.6 + track_y, 1.84), size=0.075, color='#ffffff', rot=(math.pi / 2, 0, -math.pi / 2))
+    es_ = ens_side; ex, ey = es_ * (road_w / 2 + 1.6), es_ * 5.6 + track_y
+    E = Rig(f'{name}_ens'); E.root.location = (ex, ey, 0); out.append(E)
+    E.cyl(0.05, 2.2, (0, 0, 1.1), GR, 'z', seg=10); E.box((0.03, 0.9, 0.6), (-es_ * 0.05, 0, 2.0), M('ensblue', '#1f4fa8', rough=0.4), bevel=0.01)
+    for t, (txt, sz, z) in enumerate((('EMERGENCY OR STALLED CAR?', 0.06, 2.17), ('CALL 1-800-555-0199', 0.085, 2.01), ('CROSSING ID 744 417K', 0.065, 1.85))):
+        sbl.text(f'{name}_ens_t{t + 1}', txt, (ex - es_ * 0.07, ey, z), size=sz, color='#ffffff', rot=(math.pi / 2, 0, -es_ * math.pi / 2))
     paint = M('roadpaint', '#ece6d2', rough=0.6)
     for s in (-1, 1):
         sbl.box(f'{name}_stop{s}', size=(road_w / 2 - 0.2, 0.3, 0.012), loc=(s * (road_w / 4), -s * 6.2 + track_y, 0.006), mat=paint)
         for k in range(2): sbl.box(f'{name}_x{s}{k}', size=(0.18, 2.6, 0.012), loc=(-s * road_w / 4, -s * 10 + track_y, 0.006), mat=paint).rotation_euler = (0, 0, 0.5 * (1 if k else -1))
     return out
+
+
+def barrier_state(xing, state='up'):
+    """swing the crossing arms: 'up' (vertical), 'down' (across the road), or a float 0..1 (0 = up, 1 = down)"""
+    k = {'up': 0.0, 'down': 1.0}.get(state, state)
+    for R in xing:
+        if hasattr(R, 'side'): R.root.rotation_euler = ((1 - k) * math.pi / 2, 0, R.side * math.pi / 2)
+
+def lamps(on=True):
+    """crossing signal + arm lamps lit or dark (emission strength)"""
+    for nm, es in (('ra_siglamp', 6.0), ('ra_armlamp', 4.0)):
+        m = bpy.data.materials.get(nm)
+        if m: m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = es if on else 0.0
