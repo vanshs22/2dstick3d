@@ -6,7 +6,7 @@ import sys, os, math, json, random, glob
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..', 'tools')); sys.path.insert(0, HERE)
 import bpy
 from mathutils import Vector, Matrix
-import sbl
+import sbl, bcompat
 from sbl import hexlin, TAU
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
 arg = lambda k, d=None: argv[argv.index(k) + 1] if k in argv else d
@@ -24,7 +24,7 @@ C = {k: sbl.collection(k) for k in ('SKY', 'TERRAIN', 'FLORA', 'SET', 'CHARACTER
 sbl.load_canon()
 sun, S = sbl.sky_and_sun(sc, sun_az_deg=-145, sun_el_deg=38, sun_strength=2.5, sky_strength=0.55, sun_color='#ffe6c0', haze_start=14, haze_depth=160)
 for _n in bpy.context.scene.world.node_tree.nodes:
-    if _n.type == 'TEX_SKY': _n.air_density = 2.2; _n.dust_density = 0.4; _n.sun_size = math.radians(2.5)
+    if _n.type == 'TEX_SKY': _n.air_density = 2.2; setattr(_n, 'aerosol_density' if bcompat.V5 else 'dust_density', 0.4); _n.sun_size = math.radians(2.5)
 def sky_dome(top='#2a64cf', mid='#5f9be6', hor='#bcd3ee', r=900.0, strength=1.0):
     """the kit's sky dome (look/scene.ts sunny_day): a gradient the camera sees; the Nishita world still lights the scene. Ray visibility off for everything but the camera."""
     bpy.ops.mesh.primitive_uv_sphere_add(radius=r, segments=48, ring_count=24, location=(30, 0, 0)); o = bpy.context.object; o.name = 'sky_dome'

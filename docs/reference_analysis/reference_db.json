@@ -1,0 +1,3401 @@
+{
+ "source": "SHOT_BY_SHOT_REFS.md + rea-video breakdown + first frames",
+ "shots": [
+  {
+   "id": "train/001",
+   "clip": "train",
+   "start": 0.0,
+   "end": 0.8,
+   "duration": 0.8,
+   "size": "MCU",
+   "height": "eye level",
+   "angle": "three-quarter",
+   "lens": "normal (40-60 mm)",
+   "move": "push-in",
+   "subject": "guard (navy uniform, peaked cap)",
+   "location": "Guard's van door, red/gold GUARD panel",
+   "action": "unhooks coupling, stern",
+   "narration": "He unhooked the",
+   "purpose": "hook: the act",
+   "viewed": "MCU, eye level, slight push",
+   "subject_area": 0.041,
+   "subject_centre": [
+    0.447,
+    0.39
+   ],
+   "transition": "cut",
+   "used_by": [],
+   "frame": "train/shots/shot_001_first.jpg",
+   "look": {
+    "sat": 0.551,
+    "val": 0.505,
+    "warm": 0.643,
+    "detail": 0.828,
+    "sky": 0.029
+   },
+   "colours": [
+    {
+     "hex": "#822528",
+     "share": 0.288
+    },
+    {
+     "hex": "#2e1e29",
+     "share": 0.256
+    },
+    {
+     "hex": "#784d43",
+     "share": 0.244
+    },
+    {
+     "hex": "#ba9b6d",
+     "share": 0.213
+    }
+   ],
+   "horizon": 0.144
+  },
+  {
+   "id": "train/002",
+   "clip": "train",
+   "start": 0.8,
+   "end": 1.53,
+   "duration": 0.73,
+   "size": "ECU",
+   "height": "low/ground",
+   "angle": "three-quarter",
+   "lens": "macro/tele feel",
+   "move": "static",
+   "subject": "Coupling insert, buffers and hook",
+   "location": "Coupling insert, buffers and hook",
+   "action": "hook lifts free",
+   "narration": "last carriage from",
+   "purpose": "show the mechanism",
+   "viewed": "ECU insert, low, static",
+   "subject_area": 0.307,
+   "subject_centre": [
+    0.496,
+    0.547
+   ],
+   "transition": "cut",
+   "used_by": [],
+   "frame": "train/shots/shot_002_first.jpg",
+   "look": {
+    "sat": 0.473,
+    "val": 0.328,
+    "warm": 0.436,
+    "detail": 0.313,
+    "sky": 0.006
+   },
+   "colours": [
+    {
+     "hex": "#2b1b25",
+     "share": 0.348
+    },
+    {
+     "hex": "#a17c3f",
+     "share": 0.244
+    },
+    {
+     "hex": "#553931",
+     "share": 0.213
+    },
+    {
+     "hex": "#181320",
+     "share": 0.194
+    }
+   ],
+   "horizon": 0.5
+  },
+  {
+   "id": "train/003",
+   "clip": "train",
+   "start": 1.53,
+   "end": 2.4,
+   "duration": 0.87,
+   "size": "WS",
+   "height": "low/ground",
+   "angle": "three-quarter",
+   "lens": "wide (24-35 mm)",
+   "move": "push-in",
+   "subject": "loco",
+   "location": "Track ahead of green loco, smoke",
+   "action": "train speeds toward camera",
+   "narration": "a speeding train with",
+   "purpose": "scale and speed",
+   "viewed": "WS low ground-level, train approaches",
+   "subject_area": 0.356,
+   "subject_centre": [
+    0.381,
+    0.582
+   ],
+   "transition": "cut",
+   "used_by": [],
+   "frame": "train/shots/shot_003_first.jpg",
+   "look": {
+    "sat": 0.45,
+    "val": 0.521,
+    "warm": 0.361,
+    "detail": 0.581,
+    "sky": 0.277
+   },
+   "colours": [
+    {
+     "hex": "#5e3f39",
+     "share": 0.302
+    },
+    {
+     "hex": "#5067a1",
+     "share": 0.268
+    },
+    {
+     "hex": "#262432",
+     "share": 0.246
+    },
+    {
+     "hex": "#9897a8",
+     "share": 0.184
+    }
+   ],
+   "horizon": 0.575
+  },
+  {
+   "id": "train/004",
+   "clip": "train",
+   "start": 2.4,
+   "end": 3.8,
+   "duration": 1.4,
+   "size": "MS",
+   "height": "eye level",
+   "angle": "side",
+   "lens": "normal (35-50 mm)",
+   "move": "tracking",
+   "subject": "passengers, guard",
+   "location": "Red carriage side, faces at windows",
+   "action": "coach rolls",
+   "narration": "with all the passengers still inside.",
+   "purpose": "'passengers still inside'",
+   "viewed": "MS tracking alongside",
+   "subject_area": 0.199,
+   "subject_centre": [
+    0.424,
+    0.655
+   ],
+   "transition": "cut",
+   "used_by": [
+    "shot_024"
+   ],
+   "frame": "train/shots/shot_004_first.jpg",
+   "look": {
+    "sat": 0.47,
+    "val": 0.487,
+    "warm": 0.528,
+    "detail": 0.695,
+    "sky": 0.104
+   },
+   "colours": [
+    {
+     "hex": "#7c5a45",
+     "share": 0.311
+    },
+    {
+     "hex": "#2b2930",
+     "share": 0.271
+    },
+    {
+     "hex": "#763534",
+     "share": 0.214
+    },
+    {
+     "hex": "#8e8a90",
+     "share": 0.204
+    }
+   ],
+   "horizon": 0.319
+  },
+  {
+   "id": "train/005",
+   "clip": "train",
+   "start": 3.8,
+   "end": 5.17,
+   "duration": 1.37,
+   "size": "EWS",
+   "height": "aerial",
+   "angle": "three-quarter",
+   "lens": "wide (18-28 mm)",
+   "move": "pan",
+   "subject": "train",
+   "location": "Stone viaduct, autumn hills",
+   "action": "gap opens between coach and train",
+   "narration": "As the gap widens,",
+   "purpose": "geography and the gap",
+   "viewed": "EWS high aerial, slow pan",
+   "subject_area": 0.278,
+   "subject_centre": [
+    0.5,
+    0.425
+   ],
+   "transition": "cut",
+   "used_by": [],
+   "frame": "train/shots/shot_005_first.jpg",
+   "look": {
+    "sat": 0.4,
+    "val": 0.428,
+    "warm": 0.529,
+    "detail": 0.549,
+    "sky": 0.052
+   },
+   "colours": [
+    {
+     "hex": "#2a252b",
+     "share": 0.267
+    },
+    {
+     "hex": "#53302e",
+     "share": 0.253
+    },
+    {
+     "hex": "#765b4d",
+     "share": 0.24
+    },
+    {
+     "hex": "#aa8c6f",
+     "share": 0.239
+    }
+   ],
+   "horizon": 0.15
+  },
+  {
+   "id": "train/006",
+   "clip": "train",
+   "start": 5.17,
+   "end": 7.3,
+   "duration": 2.13,
+   "size": "MS",
+   "height": "eye level",
+   "angle": "three-quarter",
+   "lens": "normal (35-50 mm)",
+   "move": "handheld",
+   "subject": "man in grey cap, red rose",
+   "location": "Compartment interior, green tufted seats",
+   "action": "grabs windowsill, alarmed",
+   "narration": "a man in a gray cap grabs the windowsill,",
+   "purpose": "introduce husband",
+   "viewed": "MS eye level, slight shake",
+   "subject_area": 0.292,
+   "subject_centre": [
+    0.5,
+    0.813
+   ],
+   "transition": "cut",
+   "used_by": [],
+   "frame": "train/shots/shot_006_first.jpg",
+   "look": {
+    "sat": 0.561,
+    "val": 0.483,
+    "warm": 0.596,
+    "detail": 0.601,
+    "sky": 0.029
+   },
+   "colours": [
+    {
+     "hex": "#281f24",
+     "share": 0.344
+    },
+    {
+     "hex": "#832927",
+     "share": 0.297
+    },
+    {
+     "hex": "#ae9a74",
+     "share": 0.226
+    },
+    {
+     "hex": "#724f3f",
+     "share": 0.133
+    }
+   ],
+   "horizon": 0.312
+  },
+  {
+   "id": "train/007",
+   "clip": "train",
+   "start": 7.3,
+   "end": 9.53,
+   "duration": 2.23,
+   "size": "MCU",
+   "height": "eye level",
+   "angle": "three-quarter",
+   "lens": "normal (40-60 mm)",
+   "move": "push-in",
+   "subject": "man",
+   "location": "Same compartment closer",
+   "action": "clutches rose, near crush",
+   "narration": "nearly crushing the red flower in his other hand.",
+   "purpose": "stakes (the flower)",
+   "viewed": "MCU, push-in",
+   "subject_area": 0.359,
+   "subject_centre": [
+    0.588,
+    0.453
+   ],
+   "transition": "cut",
+   "used_by": [
+    "shot_009"
+   ],
+   "frame": "train/shots/shot_007_first.jpg",
+   "look": {
+    "sat": 0.587,
+    "val": 0.531,
+    "warm": 0.703,
+    "detail": 0.557,
+    "sky": 0.0
+   },
+   "colours": [
+    {
+     "hex": "#88543f",
+     "share": 0.303
+    },
+    {
+     "hex": "#382629",
+     "share": 0.26
+    },
+    {
+     "hex": "#9a1b25",
+     "share": 0.251
+    },
+    {
+     "hex": "#b2906a",
+     "share": 0.186
+    }
+   ],
+   "horizon": 0.175
+  },
+  {
+   "id": "train/008",
+   "clip": "train",
+   "start": 9.53,
+   "end": 11.9,
+   "duration": 2.37,
+   "size": "CU",
+   "height": "eye level",
+   "angle": "three-quarter",
+   "lens": "normal-tele (50-85 mm)",
+   "move": "pull-out",
+   "subject": "wife (purple hat, rose), porter",
+   "location": "Station WILLOW END, brick, clock, flowers",
+   "action": "wife waits with letter",
+   "narration": "His wife is waiting for him at the little station up ahead.",
+   "purpose": "introduce wife and place",
+   "viewed": "CU wife to WS platform reveal",
+   "subject_area": 0.13,
+   "subject_centre": [
+    0.562,
+    0.686
+   ],
+   "transition": "cut",
+   "used_by": [],
+   "frame": "train/shots/shot_008_first.jpg",
+   "look": {
+    "sat": 0.347,
+    "val": 0.533,
+    "warm": 0.192,
+    "detail": 0.454,
+    "sky": 0.0
+   },
+   "colours": [
+    {
+     "hex": "#1b1e26",
+     "share": 0.287
+    },
+    {
+     "hex": "#edcec9",
+     "share": 0.264
+    },
+    {
+     "hex": "#91718a",
+     "share": 0.242
+    },
+    {
+     "hex": "#693741",
+     "share": 0.207
+    }
+   ],
+   "horizon": 0.588
+  },
+  {
+   "id": "train/009",
+   "clip": "train",
+   "start": 11.9,
+   "end": 14.57,
+   "duration": 2.67,
+   "size": "MS",
+   "height": "eye level",
+   "angle": "three-quarter",
+   "lens": "normal (35-50 mm)",
+   "move": "push-in",
+   "subject": "wife",
+   "location": "Platform, sign, clock",
+   "action": "'My husband's on the express'",
+   "narration": "My husband's on the express. Does it stop here? She asks.",
+   "purpose": "dialogue",
+   "viewed": "MS eye level, two-shot with porter behind",
+   "subject_area": 0.237,
+   "subject_centre": [
+    0.521,
+    0.66
+   ],
+   "transition": "cut",
+   "used_by": [],
+   "frame": "train/shots/shot_009_first.jpg",
+   "look": {
+    "sat": 0.438,
+    "val": 0.521,
+    "warm": 0.509,
+    "detail": 0.767,
+    "sky": 0.0
+   },
+   "colours": [
+    {
+     "hex": "#262934",
+     "share": 0.275
+    },
+    {
+     "hex": "#d7b996",
+     "share": 0.266
+    },
+    {
+     "hex": "#693437",
+     "share": 0.254
+    },
+    {
+     "hex": "#8e7362",
+     "share": 0.205
+    }
+   ],
+   "horizon": 0.556
+  },
+  {
+   "id": "train/010",
+   "clip": "train",
+   "start": 14.57,
+   "end": 16.54,
+   "duration": 1.97,
+   "size": "MCU",
+   "height": "low/ground",
+   "angle": "three-quarter",
+   "lens": "normal (40-60 mm)",
+   "move": "push-in",
+   "subject": "porter (red cap, moustache)",
+   "location": "Platform",
+   "action": "tips cap, laughs",
+   "narration": "The porter tips his cap and laughs.",
+   "purpose": "character beat, joke",
+   "viewed": "MCU low-ish",
+   "subject_area": 0.462,
+   "subject_centre": [
+    0.61,
+    0.481
+   ],
+   "transition": "cut",
+   "used_by": [],
+   "frame": "train/shots/shot_010_first.jpg",
+   "look": {
+    "sat": 0.478,
+    "val": 0.451,
+    "warm": 0.434,
+    "detail": 0.747,
+    "sky": 0.001
+   },
+   "colours": [
+    {
+     "hex": "#212333",
+     "share": 0.32
+    },
+    {
+     "hex": "#602a25",
+     "share": 0.24
+    },
+    {
+     "hex": "#b7a88d",
+     "share": 0.225
+    },
+    {
+     "hex": "#5a4d49",
+     "share": 0.215
+    }
+   ],
+   "horizon": 0.194
+  },
+  {
+   "id": "train/011",
+   "clip": "train",
+   "start": 16.53,
+   "end": 18.43,
+   "duration": 1.9,
+   "size": "WS",
+   "height": "eye level",
+   "angle": "three-quarter",
+   "lens": "wide (24-35 mm)",
+   "move": "push-in",
+   "subject": "porter + wife",
+   "location": "Platform wide, clock tower",
+   "action": "'if that express stops here'",
+   "narration": "Madam, if that express stops here,",
+   "purpose": "setup of the gag",
+   "viewed": "MWS two-shot",
+   "subject_area": 0.421,
+   "subject_centre": [
+    0.543,
+    0.376
+   ],
+   "transition": "cut",
+   "used_by": [],
+   "frame": "train/shots/shot_011_first.jpg",
+   "look": {
+    "sat": 0.459,
+    "val": 0.525,
+    "warm": 0.532,
+    "detail": 0.867,
+    "sky": 0.01
+   },
+   "colours": [
+    {
+     "hex": "#1b2c35",
+     "share": 0.288
+    },
+    {
+     "hex": "#dbc09b",
+     "share": 0.279
+    },
+    {
+     "hex": "#613332",
+     "share": 0.246
+    },
+    {
+     "hex": "#8f7963",
+     "share": 0.188
+    }
+   ],
+   "horizon": 0.45
+  },
+  {
+   "id": "train/012",
+   "clip": "train",
+   "start": 18.43,
+   "end": 20.0,
+   "duration": 1.57,
+   "size": "CU",
+   "height": "eye level",
+   "angle": "three-quarter",
+   "lens": "normal-tele (50-85 mm)",
+   "move": "push-in",
+   "subject": "porter",
+   "location": "Platform",
+   "action": "grins 'I'll eat my hat'",
+   "narration": "I'll eat my hat.",
+   "purpose": "punchline",
+   "viewed": "CU push-in",
+   "subject_area": 0.244,
+   "subject_centre": [
+    0.453,
+    0.629
+   ],
+   "transition": "cut",
+   "used_by": [],
+   "frame": "train/shots/shot_012_first.jpg",
+   "look": {
+    "sat": 0.459,
+    "val": 0.426,
+    "warm": 0.358,
+    "detail": 0.678,
+    "sky": 0.0
+   },
+   "colours": [
+    {
+     "hex": "#1a202f",
+     "share": 0.31
+    },
+    {
+     "hex": "#50484c",
+     "share": 0.262
+    },
+    {
+     "hex": "#b99f84",
+     "share": 0.234
+    },
+    {
+     "hex": "#532b2d",
+     "share": 0.195
+    }
+   ],
+   "horizon": 0.581
+  },
+  {
+   "id": "train/013",
+   "clip": "train",
+   "start": 20.0,
+   "end": 22.37,
+   "duration": 2.37,
+   "size": "WS",
+   "height": "eye level",
+   "angle": "front",
+   "lens": "wide (24-35 mm)",
+   "move": "tracking",
+   "subject": "loco",
+   "location": "Rolling hills, curve of track",
+   "action": "rounds the bend, whistle smoke",
+   "narration": "A whistle blows and the engine comes around the bend.",
+   "purpose": "arrival",
+   "viewed": "WS tracking toward/past",
+   "subject_area": 0.279,
+   "subject_centre": [
+    0.515,
+    0.578
+   ],
+   "transition": "cut",
+   "used_by": [
+    "shot_003"
+   ],
+   "frame": "train/shots/shot_013_first.jpg",
+   "look": {
+    "sat": 0.382,
+    "val": 0.576,
+    "warm": 0.481,
+    "detail": 0.394,
+    "sky": 0.239
+   },
+   "colours": [
+    {
+     "hex": "#856f5a",
+     "share": 0.356
+    },
+    {
+     "hex": "#afa4a0",
+     "share": 0.266
+    },
+    {
+     "hex": "#4b3333",
+     "share": 0.219
+    },
+    {
+     "hex": "#92907c",
+     "share": 0.159
+    }
+   ],
+   "horizon": 0.237
+  },
+  {
+   "id": "train/014",
+   "clip": "train",
+   "start": 22.37,
+   "end": 23.8,
+   "duration": 1.43,
+   "size": "MS",
+   "height": "eye level",
+   "angle": "three-quarter",
+   "lens": "normal (35-50 mm)",
+   "move": "push-in",
+   "subject": "wife",
+   "location": "Platform",
+   "action": "raises hand to wave",
+   "narration": "She raises her hand to wave,",
+   "purpose": "anticipation",
+   "viewed": "MS",
+   "subject_area": 0.181,
+   "subject_centre": [
+    0.497,
+    0.562
+   ],
+   "transition": "cut",
+   "used_by": [],
+   "frame": "train/shots/shot_014_first.jpg",
+   "look": {
+    "sat": 0.45,
+    "val": 0.524,
+    "warm": 0.566,
+    "detail": 0.818,
+    "sky": 0.0
+   },
+   "colours": [
+    {
+     "hex": "#232b34",
+     "share": 0.263
+    },
+    {
+     "hex": "#d4b590",
+     "share": 0.259
+    },
+    {
+     "hex": "#693431",
+     "share": 0.259
+    },
+    {
+     "hex": "#957860",
+     "share": 0.219
+    }
+   ],
+   "horizon": 0.531
+  },
+  {
+   "id": "train/015",
+   "clip": "train",
+   "start": 23.8,
+   "end": 24.83,
+   "duration": 1.03,
+   "size": "WS",
+   "height": "low/ground",
+   "angle": "three-quarter",
+   "lens": "wide (24-35 mm)",
+   "move": "whip pan",
+   "subject": "loco and wife",
+   "location": "Platform edge, train blur",
+   "action": "rush of air",
+   "narration": "but the rush of air",
+   "purpose": "speed",
+   "viewed": "WS low, whip-fast pass, motion blur",
+   "subject_area": 0.344,
+   "subject_centre": [
+    0.48,
+    0.596
+   ],
+   "transition": "cut",
+   "used_by": [],
+   "frame": "train/shots/shot_015_first.jpg",
+   "look": {
+    "sat": 0.284,
+    "val": 0.523,
+    "warm": 0.305,
+    "detail": 0.541,
+    "sky": 0.018
+   },
+   "colours": [
+    {
+     "hex": "#dfc9c0",
+     "share": 0.29
+    },
+    {
+     "hex": "#514148",
+     "share": 0.266
+    },
+    {
+     "hex": "#201f28",
+     "share": 0.26
+    },
+    {
+     "hex": "#a99283",
+     "share": 0.184
+    }
+   ],
+   "horizon": 0.4
+  },
+  {
+   "id": "train/016",
+   "clip": "train",
+   "start": 24.83,
+   "end": 26.3,
+   "duration": 1.47,
+   "size": "MCU",
+   "height": "eye level",
+   "angle": "three-quarter",
+   "lens": "normal (40-60 mm)",
+   "move": "push-in",
+   "subject": "wife",
+   "location": "Platform",
+   "action": "hat nearly blown off, holds it",
+   "narration": "nearly takes her own hat off.",
+   "purpose": "comic reaction",
+   "viewed": "MCU",
+   "subject_area": 0.431,
+   "subject_centre": [
+    0.538,
+    0.672
+   ],
+   "transition": "cut",
+   "used_by": [],
+   "frame": "train/shots/shot_016_first.jpg",
+   "look": {
+    "sat": 0.453,
+    "val": 0.48,
+    "warm": 0.45,
+    "detail": 0.696,
+    "sky": 0.001
+   },
+   "colours": [
+    {
+     "hex": "#1e212c",
+     "share": 0.27
+    },
+    {
+     "hex": "#632d37",
+     "share": 0.262
+    },
+    {
+     "hex": "#d1b295",
+     "share": 0.248
+    },
+    {
+     "hex": "#7c5a54",
+     "share": 0.22
+    }
+   ],
+   "horizon": 0.15
+  },
+  {
+   "id": "train/017",
+   "clip": "train",
+   "start": 26.3,
+   "end": 27.67,
+   "duration": 1.37,
+   "size": "medium shot",
+   "height": "eye level",
+   "angle": "POV",
+   "lens": "?",
+   "move": "static",
+   "subject": "passengers",
+   "location": "Carriage windows passing",
+   "action": "she searches windows",
+   "narration": "She searches every window for",
+   "purpose": "searching",
+   "viewed": "POV/OTS along train",
+   "subject_area": 0.192,
+   "subject_centre": [
+    0.507,
+    0.747
+   ],
+   "transition": "cut",
+   "used_by": [],
+   "frame": "train/shots/shot_017_first.jpg",
+   "look": {
+    "sat": 0.418,
+    "val": 0.327,
+    "warm": 0.649,
+    "detail": 0.344,
+    "sky": 0.0
+   },
+   "colours": [
+    {
+     "hex": "#5a3b35",
+     "share": 0.299
+    },
+    {
+     "hex": "#23161b",
+     "share": 0.282
+    },
+    {
+     "hex": "#7c685f",
+     "share": 0.21
+    },
+    {
+     "hex": "#4b2422",
+     "share": 0.208
+    }
+   ],
+   "horizon": 0.125
+  },
+  {
+   "id": "train/018",
+   "clip": "train",
+   "start": 27.67,
+   "end": 29.0,
+   "duration": 1.33,
+   "size": "CU",
+   "height": "eye level",
+   "angle": "three-quarter",
+   "lens": "normal-tele (50-85 mm)",
+   "move": "push-in",
+   "subject": "wife",
+   "location": "Platform",
+   "action": "dismay as last window passes",
+   "narration": "that gray cap until the very",
+   "purpose": "emotional low",
+   "viewed": "CU",
+   "subject_area": 0.285,
+   "subject_centre": [
+    0.66,
+    0.786
+   ],
+   "transition": "cut",
+   "used_by": [],
+   "frame": "train/shots/shot_018_first.jpg",
+   "look": {
+    "sat": 0.45,
+    "val": 0.499,
+    "warm": 0.412,
+    "detail": 0.649,
+    "sky": 0.0
+   },
+   "colours": [
+    {
+     "hex": "#7a5462",
+     "share": 0.268
+    },
+    {
+     "hex": "#6c2c34",
+     "share": 0.253
+    },
+    {
+     "hex": "#271e29",
+     "share": 0.243
+    },
+    {
+     "hex": "#d4b6a3",
+     "share": 0.236
+    }
+   ],
+   "horizon": 0.319
+  },
+  {
+   "id": "train/019",
+   "clip": "train",
+   "start": 29.0,
+   "end": 30.87,
+   "duration": 1.87,
+   "size": "WS",
+   "height": "low/ground",
+   "angle": "three-quarter",
+   "lens": "wide (24-35 mm)",
+   "move": "static",
+   "subject": "coach",
+   "location": "Track behind train, last coach recedes",
+   "action": "train gone",
+   "narration": "very last window flies past.",
+   "purpose": "absence",
+   "viewed": "WS low, static",
+   "subject_area": 0.198,
+   "subject_centre": [
+    0.6,
+    0.665
+   ],
+   "transition": "cut",
+   "used_by": [],
+   "frame": "train/shots/shot_019_first.jpg",
+   "look": {
+    "sat": 0.484,
+    "val": 0.408,
+    "warm": 0.493,
+    "detail": 0.409,
+    "sky": 0.157
+   },
+   "colours": [
+    {
+     "hex": "#664440",
+     "share": 0.267
+    },
+    {
+     "hex": "#1f1720",
+     "share": 0.263
+    },
+    {
+     "hex": "#562924",
+     "share": 0.262
+    },
+    {
+     "hex": "#727ca3",
+     "share": 0.209
+    }
+   ],
+   "horizon": 0.15
+  },
+  {
+   "id": "train/020",
+   "clip": "train",
+   "start": 30.87,
+   "end": 32.57,
+   "duration": 1.7,
+   "size": "WS",
+   "height": "eye level",
+   "angle": "three-quarter",
+   "lens": "wide (24-35 mm)",
+   "move": "push-in",
+   "subject": "porter, wife",
+   "location": "Platform wide",
+   "action": "porter turns to leave",
+   "narration": "The porter turns to leave. Then",
+   "purpose": "lull before twist",
+   "viewed": "WS two-shot",
+   "subject_area": 0.277,
+   "subject_centre": [
+    0.559,
+    0.31
+   ],
+   "transition": "cut",
+   "used_by": [],
+   "frame": "train/shots/shot_020_first.jpg",
+   "look": {
+    "sat": 0.454,
+    "val": 0.522,
+    "warm": 0.585,
+    "detail": 0.824,
+    "sky": 0.043
+   },
+   "colours": [
+    {
+     "hex": "#6b332c",
+     "share": 0.292
+    },
+    {
+     "hex": "#dac09b",
+     "share": 0.266
+    },
+    {
+     "hex": "#283037",
+     "share": 0.263
+    },
+    {
+     "hex": "#786b62",
+     "share": 0.179
+    }
+   ],
+   "horizon": 0.044
+  },
+  {
+   "id": "train/021",
+   "clip": "train",
+   "start": 32.57,
+   "end": 34.17,
+   "duration": 1.6,
+   "size": "MCU",
+   "height": "eye level",
+   "angle": "three-quarter",
+   "lens": "normal (40-60 mm)",
+   "move": "push-in",
+   "subject": "porter",
+   "location": "Platform",
+   "action": "hears wheels, surprised",
+   "narration": "he hears another set of wheels,",
+   "purpose": "twist starts",
+   "viewed": "MCU",
+   "subject_area": 0.184,
+   "subject_centre": [
+    0.46,
+    0.429
+   ],
+   "transition": "cut",
+   "used_by": [],
+   "frame": "train/shots/shot_021_first.jpg",
+   "look": {
+    "sat": 0.47,
+    "val": 0.446,
+    "warm": 0.407,
+    "detail": 0.673,
+    "sky": 0.0
+   },
+   "colours": [
+    {
+     "hex": "#1d2535",
+     "share": 0.365
+    },
+    {
+     "hex": "#bba687",
+     "share": 0.22
+    },
+    {
+     "hex": "#615147",
+     "share": 0.214
+    },
+    {
+     "hex": "#572a2a",
+     "share": 0.201
+    }
+   ],
+   "horizon": 0.169
+  },
+  {
+   "id": "train/022",
+   "clip": "train",
+   "start": 34.17,
+   "end": 35.77,
+   "duration": 1.6,
+   "size": "WS",
+   "height": "low/ground",
+   "angle": "three-quarter",
+   "lens": "wide (24-35 mm)",
+   "move": "push-in",
+   "subject": "\u2014",
+   "location": "Empty track, no smoke",
+   "action": "silence, track shimmer",
+   "narration": "only this time there's no whistle.",
+   "purpose": "'no whistle'",
+   "viewed": "WS ground level",
+   "subject_area": 0.35,
+   "subject_centre": [
+    0.487,
+    0.546
+   ],
+   "transition": "cut",
+   "used_by": [
+    "shot_016"
+   ],
+   "frame": "train/shots/shot_022_first.jpg",
+   "look": {
+    "sat": 0.34,
+    "val": 0.613,
+    "warm": 0.626,
+    "detail": 0.472,
+    "sky": 0.066
+   },
+   "colours": [
+    {
+     "hex": "#dfc9b6",
+     "share": 0.269
+    },
+    {
+     "hex": "#8a704b",
+     "share": 0.26
+    },
+    {
+     "hex": "#3c312a",
+     "share": 0.252
+    },
+    {
+     "hex": "#baa287",
+     "share": 0.219
+    }
+   ],
+   "horizon": 0.438
+  },
+  {
+   "id": "train/023",
+   "clip": "train",
+   "start": 35.77,
+   "end": 36.94,
+   "duration": 1.17,
+   "size": "MS",
+   "height": "eye level",
+   "angle": "three-quarter",
+   "lens": "normal (35-50 mm)",
+   "move": "push-in",
+   "subject": "guard",
+   "location": "Guard at slip-coach door, No 89 plate",
+   "action": "looks ahead",
+   "narration": "The guard in that loose carriage",
+   "purpose": "who is coming",
+   "viewed": "MS",
+   "subject_area": 0.357,
+   "subject_centre": [
+    0.395,
+    0.435
+   ],
+   "transition": "cut",
+   "used_by": [],
+   "frame": "train/shots/shot_023_first.jpg",
+   "look": {
+    "sat": 0.589,
+    "val": 0.289,
+    "warm": 0.543,
+    "detail": 0.458,
+    "sky": 0.023
+   },
+   "colours": [
+    {
+     "hex": "#49101c",
+     "share": 0.296
+    },
+    {
+     "hex": "#110d18",
+     "share": 0.284
+    },
+    {
+     "hex": "#44191e",
+     "share": 0.249
+    },
+    {
+     "hex": "#6b4c49",
+     "share": 0.171
+    }
+   ],
+   "horizon": 0.362
+  },
+  {
+   "id": "train/024",
+   "clip": "train",
+   "start": 36.93,
+   "end": 38.63,
+   "duration": 1.7,
+   "size": "medium close-up",
+   "height": "eye level",
+   "angle": "POV",
+   "lens": "?",
+   "move": "push-in",
+   "subject": "guard POV",
+   "location": "Through coach window, platform ahead",
+   "action": "platform approaches",
+   "narration": "can see the platform straight ahead.",
+   "purpose": "his view",
+   "viewed": "POV through window, forward",
+   "subject_area": 0.343,
+   "subject_centre": [
+    0.5,
+    0.612
+   ],
+   "transition": "cut",
+   "used_by": [
+    "shot_014"
+   ],
+   "frame": "train/shots/shot_024_first.jpg",
+   "look": {
+    "sat": 0.623,
+    "val": 0.522,
+    "warm": 0.79,
+    "detail": 0.487,
+    "sky": 0.099
+   },
+   "colours": [
+    {
+     "hex": "#844f31",
+     "share": 0.304
+    },
+    {
+     "hex": "#832c20",
+     "share": 0.281
+    },
+    {
+     "hex": "#4b2120",
+     "share": 0.237
+    },
+    {
+     "hex": "#968c7d",
+     "share": 0.179
+    }
+   ],
+   "horizon": 0.131
+  },
+  {
+   "id": "train/025",
+   "clip": "train",
+   "start": 38.63,
+   "end": 39.73,
+   "duration": 1.1,
+   "size": "CU",
+   "height": "eye level",
+   "angle": "three-quarter",
+   "lens": "normal-tele (50-85 mm)",
+   "move": "pan / track",
+   "subject": "guard's hands",
+   "location": "Brake wheel inside van",
+   "action": "turns brake wheel",
+   "narration": "He's got a brake and",
+   "purpose": "mechanism",
+   "viewed": "CU insert, top-down",
+   "subject_area": 0.215,
+   "subject_centre": [
+    0.474,
+    0.686
+   ],
+   "transition": "cut",
+   "used_by": [],
+   "frame": "train/shots/shot_025_first.jpg",
+   "look": {
+    "sat": 0.658,
+    "val": 0.429,
+    "warm": 0.829,
+    "detail": 0.375,
+    "sky": 0.0
+   },
+   "colours": [
+    {
+     "hex": "#2e151b",
+     "share": 0.29
+    },
+    {
+     "hex": "#723326",
+     "share": 0.287
+    },
+    {
+     "hex": "#661d1a",
+     "share": 0.214
+    },
+    {
+     "hex": "#a57e35",
+     "share": 0.209
+    }
+   ],
+   "horizon": 0.575
+  },
+  {
+   "id": "train/026",
+   "clip": "train",
+   "start": 39.73,
+   "end": 41.13,
+   "duration": 1.4,
+   "size": "WS",
+   "height": "eye level",
+   "angle": "side",
+   "lens": "wide (24-35 mm)",
+   "move": "tracking",
+   "subject": "coach",
+   "location": "Coach alone on track",
+   "action": "rolls with no engine",
+   "narration": "no engine. If he stops short,",
+   "purpose": "'no engine'",
+   "viewed": "WS side tracking",
+   "subject_area": 0.313,
+   "subject_centre": [
+    0.39,
+    0.585
+   ],
+   "transition": "cut",
+   "used_by": [],
+   "frame": "train/shots/shot_026_first.jpg",
+   "look": {
+    "sat": 0.36,
+    "val": 0.44,
+    "warm": 0.415,
+    "detail": 0.466,
+    "sky": 0.034
+   },
+   "colours": [
+    {
+     "hex": "#231d26",
+     "share": 0.288
+    },
+    {
+     "hex": "#4d2829",
+     "share": 0.256
+    },
+    {
+     "hex": "#cfbcb8",
+     "share": 0.253
+    },
+    {
+     "hex": "#6e5247",
+     "share": 0.203
+    }
+   ],
+   "horizon": 0.431
+  },
+  {
+   "id": "train/027",
+   "clip": "train",
+   "start": 41.13,
+   "end": 43.13,
+   "duration": 2.0,
+   "size": "MCU",
+   "height": "eye level",
+   "angle": "three-quarter",
+   "lens": "normal (40-60 mm)",
+   "move": "push-in",
+   "subject": "guard",
+   "location": "Van door",
+   "action": "'if he stops short...' worried",
+   "narration": "what's going to pull them the rest of the way?",
+   "purpose": "stakes",
+   "viewed": "MCU",
+   "subject_area": 0.226,
+   "subject_centre": [
+    0.419,
+    0.351
+   ],
+   "transition": "cut",
+   "used_by": [],
+   "frame": "train/shots/shot_027_first.jpg",
+   "look": {
+    "sat": 0.558,
+    "val": 0.436,
+    "warm": 0.537,
+    "detail": 0.479,
+    "sky": 0.01
+   },
+   "colours": [
+    {
+     "hex": "#722219",
+     "share": 0.357
+    },
+    {
+     "hex": "#261a28",
+     "share": 0.311
+    },
+    {
+     "hex": "#a99775",
+     "share": 0.208
+    },
+    {
+     "hex": "#523538",
+     "share": 0.125
+    }
+   ],
+   "horizon": 0.525
+  },
+  {
+   "id": "train/028",
+   "clip": "train",
+   "start": 43.13,
+   "end": 44.66,
+   "duration": 1.53,
+   "size": "CU",
+   "height": "eye level",
+   "angle": "three-quarter",
+   "lens": "normal-tele (50-85 mm)",
+   "move": "tracking",
+   "subject": "loco",
+   "location": "Loco wheels and rods, WILLOW FLYER",
+   "action": "'You see, on some British expresses'",
+   "narration": "You see, on some British expresses,",
+   "purpose": "explanation begins",
+   "viewed": "CU tracking along loco",
+   "subject_area": 0.376,
+   "subject_centre": [
+    0.433,
+    0.306
+   ],
+   "transition": "cut",
+   "used_by": [],
+   "frame": "train/shots/shot_028_first.jpg",
+   "look": {
+    "sat": 0.394,
+    "val": 0.411,
+    "warm": 0.337,
+    "detail": 0.72,
+    "sky": 0.055
+   },
+   "colours": [
+    {
+     "hex": "#1e2426",
+     "share": 0.288
+    },
+    {
+     "hex": "#53565f",
+     "share": 0.252
+    },
+    {
+     "hex": "#513631",
+     "share": 0.248
+    },
+    {
+     "hex": "#9a8c78",
+     "share": 0.212
+    }
+   ],
+   "horizon": 0.456
+  },
+  {
+   "id": "train/029",
+   "clip": "train",
+   "start": 44.67,
+   "end": 46.14,
+   "duration": 1.47,
+   "size": "MS",
+   "height": "eye level",
+   "angle": "three-quarter",
+   "lens": "normal (35-50 mm)",
+   "move": "push-in",
+   "subject": "old lady passenger",
+   "location": "Compartment",
+   "action": "calm, seated",
+   "narration": "passengers for smaller",
+   "purpose": "passengers for small stations",
+   "viewed": "MS",
+   "subject_area": 0.032,
+   "subject_centre": [
+    0.335,
+    0.358
+   ],
+   "transition": "cut",
+   "used_by": [],
+   "frame": "train/shots/shot_029_first.jpg",
+   "look": {
+    "sat": 0.582,
+    "val": 0.397,
+    "warm": 0.511,
+    "detail": 0.521,
+    "sky": 0.0
+   },
+   "colours": [
+    {
+     "hex": "#241921",
+     "share": 0.319
+    },
+    {
+     "hex": "#631e1e",
+     "share": 0.3
+    },
+    {
+     "hex": "#9b8c6b",
+     "share": 0.222
+    },
+    {
+     "hex": "#453b41",
+     "share": 0.16
+    }
+   ],
+   "horizon": 0.244
+  },
+  {
+   "id": "train/030",
+   "clip": "train",
+   "start": 46.13,
+   "end": 47.76,
+   "duration": 1.63,
+   "size": "WS",
+   "height": "eye level",
+   "angle": "three-quarter",
+   "lens": "wide (24-35 mm)",
+   "move": "tracking",
+   "subject": "coach, train",
+   "location": "Coach exterior + loco",
+   "action": "slip coach detaches",
+   "narration": "stations rode in a slip coach.",
+   "purpose": "mechanism explained",
+   "viewed": "WS tracking",
+   "subject_area": 0.34,
+   "subject_centre": [
+    0.688,
+    0.476
+   ],
+   "transition": "cut",
+   "used_by": [],
+   "frame": "train/shots/shot_030_first.jpg",
+   "look": {
+    "sat": 0.498,
+    "val": 0.449,
+    "warm": 0.539,
+    "detail": 0.779,
+    "sky": 0.031
+   },
+   "colours": [
+    {
+     "hex": "#744a3d",
+     "share": 0.316
+    },
+    {
+     "hex": "#1e1f26",
+     "share": 0.303
+    },
+    {
+     "hex": "#a0886e",
+     "share": 0.196
+    },
+    {
+     "hex": "#72262b",
+     "share": 0.185
+    }
+   ],
+   "horizon": 0.231
+  },
+  {
+   "id": "train/031",
+   "clip": "train",
+   "start": 47.77,
+   "end": 50.34,
+   "duration": 2.57,
+   "size": "EWS",
+   "height": "aerial",
+   "angle": "three-quarter",
+   "lens": "wide (18-28 mm)",
+   "move": "pull-out",
+   "subject": "train and coach",
+   "location": "Viaduct aerial",
+   "action": "engine pulls away, coach rolls",
+   "narration": "The carriage keeps rolling long after the engine pulls away.",
+   "purpose": "payoff of the gap",
+   "viewed": "EWS aerial",
+   "subject_area": 0.495,
+   "subject_centre": [
+    0.5,
+    0.519
+   ],
+   "transition": "cut",
+   "used_by": [
+    "shot_008"
+   ],
+   "frame": "train/shots/shot_031_first.jpg",
+   "look": {
+    "sat": 0.365,
+    "val": 0.418,
+    "warm": 0.396,
+    "detail": 0.583,
+    "sky": 0.025
+   },
+   "colours": [
+    {
+     "hex": "#2b313c",
+     "share": 0.314
+    },
+    {
+     "hex": "#9e8669",
+     "share": 0.232
+    },
+    {
+     "hex": "#64544d",
+     "share": 0.229
+    },
+    {
+     "hex": "#4d3a3d",
+     "share": 0.225
+    }
+   ],
+   "horizon": 0.138
+  },
+  {
+   "id": "train/032",
+   "clip": "train",
+   "start": 50.33,
+   "end": 51.93,
+   "duration": 1.6,
+   "size": "MCU",
+   "height": "eye level",
+   "angle": "three-quarter",
+   "lens": "normal (40-60 mm)",
+   "move": "push-in",
+   "subject": "guard",
+   "location": "Van door",
+   "action": "eases to a stop",
+   "narration": "away. The guard eases it to a stop",
+   "purpose": "resolution",
+   "viewed": "MCU",
+   "subject_area": 0.102,
+   "subject_centre": [
+    0.421,
+    0.071
+   ],
+   "transition": "cut",
+   "used_by": [],
+   "frame": "train/shots/shot_032_first.jpg",
+   "look": {
+    "sat": 0.521,
+    "val": 0.393,
+    "warm": 0.617,
+    "detail": 0.489,
+    "sky": 0.054
+   },
+   "colours": [
+    {
+     "hex": "#614330",
+     "share": 0.27
+    },
+    {
+     "hex": "#502121",
+     "share": 0.267
+    },
+    {
+     "hex": "#281e26",
+     "share": 0.257
+    },
+    {
+     "hex": "#9a8870",
+     "share": 0.206
+    }
+   ],
+   "horizon": 0.125
+  },
+  {
+   "id": "train/033",
+   "clip": "train",
+   "start": 51.93,
+   "end": 54.1,
+   "duration": 2.17,
+   "size": "MS",
+   "height": "eye level",
+   "angle": "three-quarter",
+   "lens": "normal (35-50 mm)",
+   "move": "push-in",
+   "subject": "husband hands wife the flower",
+   "location": "Platform",
+   "action": "reunion",
+   "narration": "and her husband hands her the flower.",
+   "purpose": "emotional payoff",
+   "viewed": "MS two-shot, warm light",
+   "subject_area": 0.367,
+   "subject_centre": [
+    0.366,
+    0.466
+   ],
+   "transition": "end",
+   "used_by": [],
+   "frame": "train/shots/shot_033_first.jpg",
+   "look": {
+    "sat": 0.435,
+    "val": 0.481,
+    "warm": 0.307,
+    "detail": 0.513,
+    "sky": 0.184
+   },
+   "colours": [
+    {
+     "hex": "#2a2538",
+     "share": 0.297
+    },
+    {
+     "hex": "#8d93a0",
+     "share": 0.247
+    },
+    {
+     "hex": "#72636c",
+     "share": 0.233
+    },
+    {
+     "hex": "#5f3337",
+     "share": 0.224
+    }
+   ],
+   "horizon": 0.438
+  },
+  {
+   "id": "car/001",
+   "clip": "car",
+   "start": 0.0,
+   "end": 19.9,
+   "duration": 19.9,
+   "size": "EWS",
+   "height": "aerial",
+   "angle": "side",
+   "lens": "wide (18-28 mm)",
+   "move": "pull-out",
+   "subject": "dad, daughter",
+   "location": "Level crossing in fields, blue car on tracks, red express",
+   "action": "car stalled, train coming, they run toward it",
+   "narration": "A car stalled on a railway crossing, just as an express came around the bend. The driver grabbed his little girl and ran straight at the train. The crowd screamed, wrong way! A stranger who'd been pushing the car ran the other way, down the tracks. The train blew the car apart, and every piece flew forward after the stranger. A train throws everything the way it's going,",
+   "purpose": "hook + rule 1",
+   "viewed": "EWS high aerial -> ground, long developing shot with cuts inside",
+   "subject_area": 0.302,
+   "subject_centre": [
+    0.396,
+    0.717
+   ],
+   "transition": "cut",
+   "used_by": [
+    "shot_001"
+   ],
+   "frame": "car/shots/shot_001_first.jpg",
+   "look": {
+    "sat": 0.426,
+    "val": 0.473,
+    "warm": 0.341,
+    "detail": 0.611,
+    "sky": 0.0
+   },
+   "colours": [
+    {
+     "hex": "#6d5853",
+     "share": 0.275
+    },
+    {
+     "hex": "#384532",
+     "share": 0.274
+    },
+    {
+     "hex": "#9a905b",
+     "share": 0.227
+    },
+    {
+     "hex": "#6c704a",
+     "share": 0.225
+    }
+   ],
+   "horizon": 0.575
+  },
+  {
+   "id": "car/002",
+   "clip": "car",
+   "start": 19.9,
+   "end": 22.03,
+   "duration": 2.13,
+   "size": "MS",
+   "height": "eye level",
+   "angle": "three-quarter",
+   "lens": "normal (35-50 mm)",
+   "move": "push-in",
+   "subject": "dad + daughter",
+   "location": "Grass beside crossing, express passing",
+   "action": "look at camera, explain 'run toward it'",
+   "narration": "so you run toward it and off to the side.",
+   "purpose": "explanation",
+   "viewed": "MS two-shot, train behind",
+   "subject_area": 0.022,
+   "subject_centre": [
+    0.514,
+    0.462
+   ],
+   "transition": "cut",
+   "used_by": [
+    "shot_005"
+   ],
+   "frame": "car/shots/shot_002_first.jpg",
+   "look": {
+    "sat": 0.466,
+    "val": 0.614,
+    "warm": 0.174,
+    "detail": 0.797,
+    "sky": 0.14
+   },
+   "colours": [
+    {
+     "hex": "#7f6c47",
+     "share": 0.309
+    },
+    {
+     "hex": "#dbd4bd",
+     "share": 0.264
+    },
+    {
+     "hex": "#3e512d",
+     "share": 0.255
+    },
+    {
+     "hex": "#779268",
+     "share": 0.172
+    }
+   ],
+   "horizon": 0.381
+  },
+  {
+   "id": "car/003",
+   "clip": "car",
+   "start": 22.03,
+   "end": 23.93,
+   "duration": 1.9,
+   "size": "CU",
+   "height": "eye level",
+   "angle": "three-quarter",
+   "lens": "normal-tele (50-85 mm)",
+   "move": "push-in",
+   "subject": "\u2014",
+   "location": "Kitchen fridge, newspaper THE VALLEY POST 'LUCKY'",
+   "action": "papers called him lucky",
+   "narration": "The papers called the driver lucky.",
+   "purpose": "framing device",
+   "viewed": "CU insert, slight push",
+   "subject_area": 0.252,
+   "subject_centre": [
+    0.6,
+    0.506
+   ],
+   "transition": "cut",
+   "used_by": [],
+   "frame": "car/shots/shot_003_first.jpg",
+   "look": {
+    "sat": 0.183,
+    "val": 0.819,
+    "warm": 0.109,
+    "detail": 0.459,
+    "sky": 0.003
+   },
+   "colours": [
+    {
+     "hex": "#cec0a8",
+     "share": 0.337
+    },
+    {
+     "hex": "#ece0c8",
+     "share": 0.276
+    },
+    {
+     "hex": "#e0d3bb",
+     "share": 0.25
+    },
+    {
+     "hex": "#a6957f",
+     "share": 0.137
+    }
+   ],
+   "horizon": 0.487
+  },
+  {
+   "id": "car/004",
+   "clip": "car",
+   "start": 23.93,
+   "end": 26.33,
+   "duration": 2.4,
+   "size": "MS",
+   "height": "eye level",
+   "angle": "three-quarter",
+   "lens": "normal (35-50 mm)",
+   "move": "push-in",
+   "subject": "daughter, dad",
+   "location": "Kitchen, chequer floor, yellow chair",
+   "action": "daughter rolls eyes 'embarrassing'",
+   "narration": "His daughter called his rules embarrassing.",
+   "purpose": "character beat",
+   "viewed": "MS two-shot",
+   "subject_area": 0.333,
+   "subject_centre": [
+    0.399,
+    0.646
+   ],
+   "transition": "cut",
+   "used_by": [],
+   "frame": "car/shots/shot_004_first.jpg",
+   "look": {
+    "sat": 0.333,
+    "val": 0.714,
+    "warm": 0.318,
+    "detail": 0.495,
+    "sky": 0.0
+   },
+   "colours": [
+    {
+     "hex": "#d0c29a",
+     "share": 0.358
+    },
+    {
+     "hex": "#e2d09c",
+     "share": 0.249
+    },
+    {
+     "hex": "#634c3e",
+     "share": 0.24
+    },
+    {
+     "hex": "#a4a282",
+     "share": 0.153
+    }
+   ],
+   "horizon": 0.475
+  },
+  {
+   "id": "car/005",
+   "clip": "car",
+   "start": 26.33,
+   "end": 27.96,
+   "duration": 1.63,
+   "size": "WS",
+   "height": "elevated",
+   "angle": "three-quarter",
+   "lens": "wide (24-35 mm)",
+   "move": "push-in",
+   "subject": "crowd",
+   "location": "Beach, umbrellas, lifeguard hut, FOUR SUMMERS LATER board",
+   "action": "time card",
+   "narration": "Four summers later, a rip current",
+   "purpose": "new chapter, rule 2",
+   "viewed": "WS high",
+   "subject_area": 0.335,
+   "subject_centre": [
+    0.5,
+    0.71
+   ],
+   "transition": "zoom",
+   "used_by": [],
+   "frame": "car/shots/shot_005_first.jpg",
+   "look": {
+    "sat": 0.306,
+    "val": 0.745,
+    "warm": 0.189,
+    "detail": 0.871,
+    "sky": 0.218
+   },
+   "colours": [
+    {
+     "hex": "#7398ad",
+     "share": 0.317
+    },
+    {
+     "hex": "#bdc2b8",
+     "share": 0.268
+    },
+    {
+     "hex": "#e9e3cf",
+     "share": 0.242
+    },
+    {
+     "hex": "#5c576a",
+     "share": 0.174
+    }
+   ],
+   "horizon": 0.338
+  },
+  {
+   "id": "car/006",
+   "clip": "car",
+   "start": 27.97,
+   "end": 37.2,
+   "duration": 9.23,
+   "size": "MS",
+   "height": "eye level",
+   "angle": "three-quarter",
+   "lens": "normal (35-50 mm)",
+   "move": "pull-out",
+   "subject": "dad, daughter in water",
+   "location": "Sea, waves",
+   "action": "rip drags them out",
+   "narration": "dragged them both out to sea. He grabbed her arm and towed her sideways. Dad, the beach is that way! A young man swam straight for the sand, went nowhere, and went under.",
+   "purpose": "danger",
+   "viewed": "WS -> MS in water",
+   "subject_area": 0.018,
+   "subject_centre": [
+    0.274,
+    0.527
+   ],
+   "transition": "cut",
+   "used_by": [],
+   "frame": "car/shots/shot_006_first.jpg",
+   "look": {
+    "sat": 0.269,
+    "val": 0.72,
+    "warm": 0.017,
+    "detail": 0.497,
+    "sky": 0.179
+   },
+   "colours": [
+    {
+     "hex": "#70a3ac",
+     "share": 0.301
+    },
+    {
+     "hex": "#dcdcd4",
+     "share": 0.258
+    },
+    {
+     "hex": "#94bebc",
+     "share": 0.243
+    },
+    {
+     "hex": "#537c86",
+     "share": 0.199
+    }
+   ],
+   "horizon": 0.275
+  },
+  {
+   "id": "car/007",
+   "clip": "car",
+   "start": 37.2,
+   "end": 41.17,
+   "duration": 3.97,
+   "size": "EWS",
+   "height": "aerial",
+   "angle": "three-quarter",
+   "lens": "wide (18-28 mm)",
+   "move": "push-in",
+   "subject": "swimmers",
+   "location": "Rip current from above",
+   "action": "rip shown as river to sea",
+   "narration": "The rip was a narrow river running out to sea. Sideways, you step out of it.",
+   "purpose": "mechanism",
+   "viewed": "EWS aerial top-down",
+   "subject_area": 0.297,
+   "subject_centre": [
+    0.542,
+    0.536
+   ],
+   "transition": "cut",
+   "used_by": [],
+   "frame": "car/shots/shot_007_first.jpg",
+   "look": {
+    "sat": 0.45,
+    "val": 0.658,
+    "warm": 0.0,
+    "detail": 0.62,
+    "sky": 0.307
+   },
+   "colours": [
+    {
+     "hex": "#2f6791",
+     "share": 0.285
+    },
+    {
+     "hex": "#69a0a2",
+     "share": 0.265
+    },
+    {
+     "hex": "#3a7e96",
+     "share": 0.225
+    },
+    {
+     "hex": "#baccbe",
+     "share": 0.225
+    }
+   ],
+   "horizon": 0.381
+  },
+  {
+   "id": "car/008",
+   "clip": "car",
+   "start": 41.17,
+   "end": 42.3,
+   "duration": 1.13,
+   "size": "WS",
+   "height": "eye level",
+   "angle": "three-quarter",
+   "lens": "wide (24-35 mm)",
+   "move": "push-in",
+   "subject": "\u2014",
+   "location": "Snowy lake, ice-fishing huts, THREE WINTERS LATER sign",
+   "action": "time card",
+   "narration": "Three winters later,",
+   "purpose": "chapter 3",
+   "viewed": "WS",
+   "subject_area": 0.175,
+   "subject_centre": [
+    0.5,
+    0.272
+   ],
+   "transition": "cut",
+   "used_by": [],
+   "frame": "car/shots/shot_008_first.jpg",
+   "look": {
+    "sat": 0.184,
+    "val": 0.75,
+    "warm": 0.083,
+    "detail": 0.643,
+    "sky": 0.0
+   },
+   "colours": [
+    {
+     "hex": "#dcc6b6",
+     "share": 0.274
+    },
+    {
+     "hex": "#efd9c5",
+     "share": 0.27
+    },
+    {
+     "hex": "#bca4a2",
+     "share": 0.24
+    },
+    {
+     "hex": "#696064",
+     "share": 0.216
+    }
+   ],
+   "horizon": 0.325
+  },
+  {
+   "id": "car/009",
+   "clip": "car",
+   "start": 42.3,
+   "end": 44.43,
+   "duration": 2.13,
+   "size": "MS",
+   "height": "elevated",
+   "angle": "three-quarter",
+   "lens": "normal (35-50 mm)",
+   "move": "push-in",
+   "subject": "dad falls through",
+   "location": "Ice",
+   "action": "ice splits",
+   "narration": "the ice on a lake split under the father.",
+   "purpose": "danger",
+   "viewed": "MS high angle",
+   "subject_area": 0.236,
+   "subject_centre": [
+    0.586,
+    0.577
+   ],
+   "transition": "cut",
+   "used_by": [],
+   "frame": "car/shots/shot_009_first.jpg",
+   "look": {
+    "sat": 0.147,
+    "val": 0.712,
+    "warm": 0.054,
+    "detail": 0.537,
+    "sky": 0.058
+   },
+   "colours": [
+    {
+     "hex": "#a6a1a7",
+     "share": 0.347
+    },
+    {
+     "hex": "#deccbd",
+     "share": 0.251
+    },
+    {
+     "hex": "#bcb4af",
+     "share": 0.246
+    },
+    {
+     "hex": "#7a6c77",
+     "share": 0.157
+    }
+   ],
+   "horizon": 0.419
+  },
+  {
+   "id": "car/010",
+   "clip": "car",
+   "start": 44.43,
+   "end": 50.6,
+   "duration": 6.17,
+   "size": "WS",
+   "height": "elevated",
+   "angle": "three-quarter",
+   "lens": "wide (24-35 mm)",
+   "move": "push-in",
+   "subject": "daughter runs; neighbour falls in",
+   "location": "Ice",
+   "action": "'get down flat'",
+   "narration": "His daughter ran for the hole, and he roared, get down flat! A neighbor ran past her, and the ice swallowed him too.",
+   "purpose": "wrong way shown",
+   "viewed": "WS high",
+   "subject_area": 0.289,
+   "subject_centre": [
+    0.5,
+    0.561
+   ],
+   "transition": "cut",
+   "used_by": [],
+   "frame": "car/shots/shot_010_first.jpg",
+   "look": {
+    "sat": 0.168,
+    "val": 0.749,
+    "warm": 0.029,
+    "detail": 0.708,
+    "sky": 0.13
+   },
+   "colours": [
+    {
+     "hex": "#e5d4c5",
+     "share": 0.274
+    },
+    {
+     "hex": "#a7a0a2",
+     "share": 0.258
+    },
+    {
+     "hex": "#cbc1b6",
+     "share": 0.246
+    },
+    {
+     "hex": "#77768f",
+     "share": 0.223
+    }
+   ],
+   "horizon": 0.419
+  },
+  {
+   "id": "car/011",
+   "clip": "car",
+   "start": 50.6,
+   "end": 57.1,
+   "duration": 6.5,
+   "size": "MS",
+   "height": "eye level",
+   "angle": "three-quarter",
+   "lens": "normal (35-50 mm)",
+   "move": "pan / track",
+   "subject": "dad",
+   "location": "Ice hole",
+   "action": "lies flat, slides out",
+   "narration": "The father kicked until he lay flat on the water, then slid out like a seal. Flat, your weight spreads, and the ice holds. This",
+   "purpose": "mechanism",
+   "viewed": "MS top-down",
+   "subject_area": 0.311,
+   "subject_centre": [
+    0.402,
+    0.455
+   ],
+   "transition": "cut",
+   "used_by": [],
+   "frame": "car/shots/shot_011_first.jpg",
+   "look": {
+    "sat": 0.202,
+    "val": 0.709,
+    "warm": 0.013,
+    "detail": 0.447,
+    "sky": 0.0
+   },
+   "colours": [
+    {
+     "hex": "#8e9ca4",
+     "share": 0.311
+    },
+    {
+     "hex": "#f6dfc8",
+     "share": 0.254
+    },
+    {
+     "hex": "#c9beb2",
+     "share": 0.239
+    },
+    {
+     "hex": "#4b5569",
+     "share": 0.197
+    }
+   ],
+   "horizon": 0.388
+  },
+  {
+   "id": "car/012",
+   "clip": "car",
+   "start": 57.1,
+   "end": 60.33,
+   "duration": 3.23,
+   "size": "MS",
+   "height": "elevated",
+   "angle": "three-quarter",
+   "lens": "normal (35-50 mm)",
+   "move": "push-in",
+   "subject": "daughter, neighbour, branch",
+   "location": "Ice",
+   "action": "she reaches him flat",
+   "narration": "time, his daughter lay flat and reached the neighbor with a branch.",
+   "purpose": "payoff of rule",
+   "viewed": "MS high",
+   "subject_area": 0.014,
+   "subject_centre": [
+    0.21,
+    0.418
+   ],
+   "transition": "cut",
+   "used_by": [],
+   "frame": "car/shots/shot_012_first.jpg",
+   "look": {
+    "sat": 0.212,
+    "val": 0.672,
+    "warm": 0.03,
+    "detail": 0.6,
+    "sky": 0.009
+   },
+   "colours": [
+    {
+     "hex": "#869aa6",
+     "share": 0.354
+    },
+    {
+     "hex": "#dfcfc2",
+     "share": 0.315
+    },
+    {
+     "hex": "#454d5c",
+     "share": 0.177
+    },
+    {
+     "hex": "#bab9b5",
+     "share": 0.154
+    }
+   ],
+   "horizon": 0.419
+  },
+  {
+   "id": "car/013",
+   "clip": "car",
+   "start": 60.33,
+   "end": 61.26,
+   "duration": 0.93,
+   "size": "WS",
+   "height": "low/ground",
+   "angle": "three-quarter",
+   "lens": "wide (24-35 mm)",
+   "move": "push-in",
+   "subject": "\u2014",
+   "location": "Rainy truss bridge, blue car, TWO YEARS LATER board",
+   "action": "time card, rain",
+   "narration": "Two years later,",
+   "purpose": "chapter 4",
+   "viewed": "WS low",
+   "subject_area": 0.289,
+   "subject_centre": [
+    0.453,
+    0.533
+   ],
+   "transition": "cut",
+   "used_by": [],
+   "frame": "car/shots/shot_013_first.jpg",
+   "look": {
+    "sat": 0.346,
+    "val": 0.385,
+    "warm": 0.092,
+    "detail": 0.488,
+    "sky": 0.167
+   },
+   "colours": [
+    {
+     "hex": "#171e2f",
+     "share": 0.294
+    },
+    {
+     "hex": "#7e8398",
+     "share": 0.248
+    },
+    {
+     "hex": "#555a74",
+     "share": 0.244
+    },
+    {
+     "hex": "#332f39",
+     "share": 0.214
+    }
+   ],
+   "horizon": 0.412
+  },
+  {
+   "id": "car/014",
+   "clip": "car",
+   "start": 61.27,
+   "end": 63.57,
+   "duration": 2.3,
+   "size": "CU",
+   "height": "eye level",
+   "angle": "three-quarter",
+   "lens": "normal-tele (50-85 mm)",
+   "move": "push-in",
+   "subject": "car",
+   "location": "Bridge, car skids",
+   "action": "crashes off bridge into river, splash",
+   "narration": "his car skidded off a bridge into a river, and",
+   "purpose": "danger",
+   "viewed": "WS -> CU splash",
+   "subject_area": 0.212,
+   "subject_centre": [
+    0.5,
+    0.393
+   ],
+   "transition": "cut",
+   "used_by": [],
+   "frame": "car/shots/shot_014_first.jpg",
+   "look": {
+    "sat": 0.3,
+    "val": 0.319,
+    "warm": 0.019,
+    "detail": 0.632,
+    "sky": 0.078
+   },
+   "colours": [
+    {
+     "hex": "#0a0a0e",
+     "share": 0.258
+    },
+    {
+     "hex": "#4e5362",
+     "share": 0.258
+    },
+    {
+     "hex": "#757c92",
+     "share": 0.248
+    },
+    {
+     "hex": "#273034",
+     "share": 0.236
+    }
+   ],
+   "horizon": 0.481
+  },
+  {
+   "id": "car/015",
+   "clip": "car",
+   "start": 63.57,
+   "end": 64.44,
+   "duration": 0.87,
+   "size": "MCU",
+   "height": "low/ground",
+   "angle": "side",
+   "lens": "normal (40-60 mm)",
+   "move": "push-in",
+   "subject": "dad",
+   "location": "Car interior, dashboard",
+   "action": "hits head, dazed",
+   "narration": "and he hit his head.",
+   "purpose": "stakes",
+   "viewed": "MCU inside car, low",
+   "subject_area": 0.202,
+   "subject_centre": [
+    0.468,
+    0.585
+   ],
+   "transition": "cut",
+   "used_by": [],
+   "frame": "car/shots/shot_015_first.jpg",
+   "look": {
+    "sat": 0.21,
+    "val": 0.261,
+    "warm": 0.233,
+    "detail": 0.376,
+    "sky": 0.0
+   },
+   "colours": [
+    {
+     "hex": "#51423b",
+     "share": 0.315
+    },
+    {
+     "hex": "#09090a",
+     "share": 0.277
+    },
+    {
+     "hex": "#292424",
+     "share": 0.214
+    },
+    {
+     "hex": "#7d746a",
+     "share": 0.194
+    }
+   ],
+   "horizon": 0.494
+  },
+  {
+   "id": "car/016",
+   "clip": "car",
+   "start": 64.43,
+   "end": 66.36,
+   "duration": 1.93,
+   "size": "WS",
+   "height": "eye level",
+   "angle": "three-quarter",
+   "lens": "wide (24-35 mm)",
+   "move": "push-in",
+   "subject": "crowd",
+   "location": "Riverbank, trees",
+   "action": "scream 'wait until it fills'",
+   "narration": "On the bank, people screamed at his daughter",
+   "purpose": "wrong advice",
+   "viewed": "WS",
+   "subject_area": 0.014,
+   "subject_centre": [
+    0.333,
+    0.551
+   ],
+   "transition": "cut",
+   "used_by": [],
+   "frame": "car/shots/shot_016_first.jpg",
+   "look": {
+    "sat": 0.366,
+    "val": 0.291,
+    "warm": 0.007,
+    "detail": 0.478,
+    "sky": 0.062
+   },
+   "colours": [
+    {
+     "hex": "#0d1311",
+     "share": 0.306
+    },
+    {
+     "hex": "#6f778c",
+     "share": 0.284
+    },
+    {
+     "hex": "#1a2324",
+     "share": 0.23
+    },
+    {
+     "hex": "#38424b",
+     "share": 0.18
+    }
+   ],
+   "horizon": 0.438
+  },
+  {
+   "id": "car/017",
+   "clip": "car",
+   "start": 66.37,
+   "end": 72.3,
+   "duration": 5.93,
+   "size": "MCU",
+   "height": "eye level",
+   "angle": "three-quarter",
+   "lens": "normal (40-60 mm)",
+   "move": "pull-out",
+   "subject": "daughter",
+   "location": "Car interior",
+   "action": "refuses, lowers window",
+   "narration": "to wait until it filled, so the doors would open. She didn't wait. She lowered her window and let the river pour in.",
+   "purpose": "decision",
+   "viewed": "MCU",
+   "subject_area": 0.326,
+   "subject_centre": [
+    0.401,
+    0.525
+   ],
+   "transition": "cut",
+   "used_by": [],
+   "frame": "car/shots/shot_017_first.jpg",
+   "look": {
+    "sat": 0.232,
+    "val": 0.251,
+    "warm": 0.222,
+    "detail": 0.448,
+    "sky": 0.001
+   },
+   "colours": [
+    {
+     "hex": "#3e3a30",
+     "share": 0.301
+    },
+    {
+     "hex": "#090a0a",
+     "share": 0.266
+    },
+    {
+     "hex": "#221f20",
+     "share": 0.235
+    },
+    {
+     "hex": "#867d6e",
+     "share": 0.198
+    }
+   ],
+   "horizon": 0.237
+  },
+  {
+   "id": "car/018",
+   "clip": "car",
+   "start": 72.3,
+   "end": 75.97,
+   "duration": 3.67,
+   "size": "WS",
+   "height": "eye level",
+   "angle": "three-quarter",
+   "lens": "wide (24-35 mm)",
+   "move": "pan / track",
+   "subject": "car",
+   "location": "Underwater, car sinking",
+   "action": "water pours in",
+   "narration": "Water outside pins a door shut, but a window still slides down.",
+   "purpose": "mechanism",
+   "viewed": "WS underwater",
+   "subject_area": 0.281,
+   "subject_centre": [
+    0.507,
+    0.589
+   ],
+   "transition": "cut",
+   "used_by": [],
+   "frame": "car/shots/shot_018_first.jpg",
+   "look": {
+    "sat": 0.416,
+    "val": 0.274,
+    "warm": 0.002,
+    "detail": 0.322,
+    "sky": 0.086
+   },
+   "colours": [
+    {
+     "hex": "#182229",
+     "share": 0.268
+    },
+    {
+     "hex": "#2d3943",
+     "share": 0.265
+    },
+    {
+     "hex": "#0e151a",
+     "share": 0.252
+    },
+    {
+     "hex": "#60697f",
+     "share": 0.216
+    }
+   ],
+   "horizon": 0.263
+  },
+  {
+   "id": "car/019",
+   "clip": "car",
+   "start": 75.97,
+   "end": 77.07,
+   "duration": 1.1,
+   "size": "CU",
+   "height": "eye level",
+   "angle": "three-quarter",
+   "lens": "normal-tele (50-85 mm)",
+   "move": "static",
+   "subject": "daughter's hand",
+   "location": "Underwater",
+   "action": "unbuckles",
+   "narration": "She unbuckled him and",
+   "purpose": "action",
+   "viewed": "CU insert",
+   "subject_area": 0.191,
+   "subject_centre": [
+    0.561,
+    0.548
+   ],
+   "transition": "cut",
+   "used_by": [],
+   "frame": "car/shots/shot_019_first.jpg",
+   "look": {
+    "sat": 0.475,
+    "val": 0.248,
+    "warm": 0.224,
+    "detail": 0.184,
+    "sky": 0.0
+   },
+   "colours": [
+    {
+     "hex": "#423e20",
+     "share": 0.347
+    },
+    {
+     "hex": "#302c1a",
+     "share": 0.305
+    },
+    {
+     "hex": "#171615",
+     "share": 0.215
+    },
+    {
+     "hex": "#625637",
+     "share": 0.133
+    }
+   ],
+   "horizon": 0.163
+  },
+  {
+   "id": "car/020",
+   "clip": "car",
+   "start": 77.07,
+   "end": 78.47,
+   "duration": 1.4,
+   "size": "MS",
+   "height": "eye level",
+   "angle": "three-quarter",
+   "lens": "normal (35-50 mm)",
+   "move": "push-in",
+   "subject": "daughter drags dad out window",
+   "location": "Underwater",
+   "action": "rescue",
+   "narration": "dragged him out through the window.",
+   "purpose": "payoff",
+   "viewed": "MS",
+   "subject_area": 0.032,
+   "subject_centre": [
+    0.732,
+    0.401
+   ],
+   "transition": "cut",
+   "used_by": [],
+   "frame": "car/shots/shot_020_first.jpg",
+   "look": {
+    "sat": 0.396,
+    "val": 0.511,
+    "warm": 0.022,
+    "detail": 0.279,
+    "sky": 0.0
+   },
+   "colours": [
+    {
+     "hex": "#255143",
+     "share": 0.314
+    },
+    {
+     "hex": "#5e8c6a",
+     "share": 0.282
+    },
+    {
+     "hex": "#b8c39c",
+     "share": 0.234
+    },
+    {
+     "hex": "#356250",
+     "share": 0.171
+    }
+   ],
+   "horizon": 0.4
+  },
+  {
+   "id": "car/021",
+   "clip": "car",
+   "start": 78.47,
+   "end": 79.67,
+   "duration": 1.2,
+   "size": "CU",
+   "height": "eye level",
+   "angle": "three-quarter",
+   "lens": "normal-tele (50-85 mm)",
+   "move": "pan / track",
+   "subject": "\u2014",
+   "location": "Kitchen fridge, newspaper LUCKY GIRL",
+   "action": "papers called her lucky",
+   "narration": "The papers called her lucky.",
+   "purpose": "echo of opening",
+   "viewed": "CU insert",
+   "subject_area": 0.219,
+   "subject_centre": [
+    0.56,
+    0.541
+   ],
+   "transition": "jump",
+   "used_by": [],
+   "frame": "car/shots/shot_021_first.jpg",
+   "look": {
+    "sat": 0.182,
+    "val": 0.816,
+    "warm": 0.102,
+    "detail": 0.634,
+    "sky": 0.004
+   },
+   "colours": [
+    {
+     "hex": "#d2c4ae",
+     "share": 0.334
+    },
+    {
+     "hex": "#eaddc6",
+     "share": 0.284
+    },
+    {
+     "hex": "#dfd2bb",
+     "share": 0.235
+    },
+    {
+     "hex": "#9f8c7a",
+     "share": 0.146
+    }
+   ],
+   "horizon": 0.444
+  },
+  {
+   "id": "car/022",
+   "clip": "car",
+   "start": 79.67,
+   "end": 81.47,
+   "duration": 1.8,
+   "size": "CU",
+   "height": "eye level",
+   "angle": "three-quarter",
+   "lens": "normal-tele (50-85 mm)",
+   "move": "push-in",
+   "subject": "'Dad's rules' list with pictograms",
+   "location": "Fridge",
+   "action": "the list",
+   "narration": "It was never luck. It was his",
+   "purpose": "theme",
+   "viewed": "CU push-in",
+   "subject_area": 0.371,
+   "subject_centre": [
+    0.66,
+    0.522
+   ],
+   "transition": "cut",
+   "used_by": [],
+   "frame": "car/shots/shot_022_first.jpg",
+   "look": {
+    "sat": 0.191,
+    "val": 0.793,
+    "warm": 0.14,
+    "detail": 0.797,
+    "sky": 0.004
+   },
+   "colours": [
+    {
+     "hex": "#cabca8",
+     "share": 0.31
+    },
+    {
+     "hex": "#e8dcc4",
+     "share": 0.275
+    },
+    {
+     "hex": "#dcceb5",
+     "share": 0.259
+    },
+    {
+     "hex": "#927f6e",
+     "share": 0.156
+    }
+   ],
+   "horizon": 0.087
+  },
+  {
+   "id": "car/023",
+   "clip": "car",
+   "start": 81.47,
+   "end": 82.4,
+   "duration": 0.93,
+   "size": "CU",
+   "height": "eye level",
+   "angle": "three-quarter",
+   "lens": "normal-tele (50-85 mm)",
+   "move": "pull-out",
+   "subject": "hand ticks",
+   "location": "Fridge",
+   "action": "'never luck'",
+   "narration": "rules, and she",
+   "purpose": "thesis",
+   "viewed": "CU",
+   "subject_area": 0.276,
+   "subject_centre": [
+    0.505,
+    0.506
+   ],
+   "transition": "wipe",
+   "used_by": [],
+   "frame": "car/shots/shot_023_first.jpg",
+   "look": {
+    "sat": 0.241,
+    "val": 0.682,
+    "warm": 0.134,
+    "detail": 0.517,
+    "sky": 0.0
+   },
+   "colours": [
+    {
+     "hex": "#dbceb3",
+     "share": 0.29
+    },
+    {
+     "hex": "#bbae93",
+     "share": 0.263
+    },
+    {
+     "hex": "#cfc2a8",
+     "share": 0.251
+    },
+    {
+     "hex": "#473636",
+     "share": 0.196
+    }
+   ],
+   "horizon": 0.325
+  },
+  {
+   "id": "car/024",
+   "clip": "car",
+   "start": 82.4,
+   "end": 83.07,
+   "duration": 0.67,
+   "size": "CU",
+   "height": "eye level",
+   "angle": "three-quarter",
+   "lens": "normal-tele (50-85 mm)",
+   "move": "pull-out",
+   "subject": "hand ticks rule",
+   "location": "Fridge",
+   "action": "'his rules'",
+   "narration": "she learned everyone.",
+   "purpose": "thesis",
+   "viewed": "CU",
+   "subject_area": 0.277,
+   "subject_centre": [
+    0.494,
+    0.511
+   ],
+   "transition": "cut",
+   "used_by": [],
+   "frame": "car/shots/shot_024_first.jpg",
+   "look": {
+    "sat": 0.27,
+    "val": 0.603,
+    "warm": 0.14,
+    "detail": 0.486,
+    "sky": 0.0
+   },
+   "colours": [
+    {
+     "hex": "#c8bba2",
+     "share": 0.319
+    },
+    {
+     "hex": "#d9ccb2",
+     "share": 0.282
+    },
+    {
+     "hex": "#17131f",
+     "share": 0.271
+    },
+    {
+     "hex": "#9e8972",
+     "share": 0.127
+    }
+   ],
+   "horizon": 0.331
+  },
+  {
+   "id": "car/025",
+   "clip": "car",
+   "start": 83.07,
+   "end": 83.94,
+   "duration": 0.87,
+   "size": "CU",
+   "height": "eye level",
+   "angle": "three-quarter",
+   "lens": "normal-tele (50-85 mm)",
+   "move": "static",
+   "subject": "hand adds final tick",
+   "location": "Fridge",
+   "action": "'she learned every one'",
+   "narration": "",
+   "purpose": "ending",
+   "viewed": "CU, static end card",
+   "subject_area": 0.088,
+   "subject_centre": [
+    0.924,
+    0.508
+   ],
+   "transition": "end",
+   "used_by": [],
+   "frame": "car/shots/shot_025_first.jpg",
+   "look": {
+    "sat": 0.201,
+    "val": 0.855,
+    "warm": 0.101,
+    "detail": 0.53,
+    "sky": 0.0
+   },
+   "colours": [
+    {
+     "hex": "#f1e4c9",
+     "share": 0.312
+    },
+    {
+     "hex": "#d8cab0",
+     "share": 0.293
+    },
+    {
+     "hex": "#e8dcc3",
+     "share": 0.24
+    },
+    {
+     "hex": "#ae9780",
+     "share": 0.155
+    }
+   ],
+   "horizon": 0.35
+  },
+  {
+   "id": "sci/001",
+   "clip": "sci",
+   "start": 0.0,
+   "end": 7.43,
+   "duration": 7.43,
+   "size": "WS",
+   "height": "elevated",
+   "angle": "three-quarter",
+   "lens": "wide (24-35 mm)",
+   "move": "push-in",
+   "subject": "scientist (white coat), volunteer (red cap)",
+   "location": "Free-fall tower top, orange lattice, theme park",
+   "action": "drops people off tower",
+   "narration": "A scientist dropped people off a tower just to find out what happens to time right before you die. Apparently, when you're terrified, your",
+   "purpose": "hook",
+   "viewed": "WS high angle looking down, motion",
+   "subject_area": 0.495,
+   "subject_centre": [
+    0.454,
+    0.456
+   ],
+   "transition": "zoom",
+   "used_by": [],
+   "frame": "sci/shots/shot_001_first.jpg",
+   "look": {
+    "sat": 0.468,
+    "val": 0.666,
+    "warm": 0.333,
+    "detail": 1.235,
+    "sky": 0.153
+   },
+   "colours": [
+    {
+     "hex": "#b06835",
+     "share": 0.292
+    },
+    {
+     "hex": "#84947f",
+     "share": 0.266
+    },
+    {
+     "hex": "#45454f",
+     "share": 0.255
+    },
+    {
+     "hex": "#c4cdb3",
+     "share": 0.188
+    }
+   ],
+   "horizon": 0.175
+  },
+  {
+   "id": "sci/002",
+   "clip": "sci",
+   "start": 7.43,
+   "end": 14.73,
+   "duration": 7.3,
+   "size": "MS",
+   "height": "eye level",
+   "angle": "three-quarter",
+   "lens": "normal (35-50 mm)",
+   "move": "push-in",
+   "subject": "brain character",
+   "location": "Brain in circular vignette; study with bookshelf and rug",
+   "action": "'brain speeds up'",
+   "narration": "brain speeds up so much that the whole world slows down. People who survive crashes swear everything went into slow motion. So",
+   "purpose": "concept",
+   "viewed": "CU graphic insert -> MS",
+   "subject_area": 0.308,
+   "subject_centre": [
+    0.484,
+    0.656
+   ],
+   "transition": "dissolve",
+   "used_by": [],
+   "frame": "sci/shots/shot_002_first.jpg",
+   "look": {
+    "sat": 0.214,
+    "val": 0.826,
+    "warm": 0.242,
+    "detail": 0.595,
+    "sky": 0.001
+   },
+   "colours": [
+    {
+     "hex": "#e6dfd6",
+     "share": 0.295
+    },
+    {
+     "hex": "#f4f1ec",
+     "share": 0.262
+    },
+    {
+     "hex": "#915e49",
+     "share": 0.25
+    },
+    {
+     "hex": "#d5b9a6",
+     "share": 0.193
+    }
+   ],
+   "horizon": 0.138
+  },
+  {
+   "id": "sci/003",
+   "clip": "sci",
+   "start": 14.73,
+   "end": 20.63,
+   "duration": 5.9,
+   "size": "WS",
+   "height": "eye level",
+   "angle": "three-quarter",
+   "lens": "wide (24-35 mm)",
+   "move": "push-in",
+   "subject": "survivors",
+   "location": "Car crash scene, street",
+   "action": "'everything went slow motion'",
+   "narration": "before they fell, he strapped a little screen to each of their wrists that flashed numbers way too fast to read. If",
+   "purpose": "evidence",
+   "viewed": "WS",
+   "subject_area": 0.23,
+   "subject_centre": [
+    0.534,
+    0.663
+   ],
+   "transition": "cut",
+   "used_by": [],
+   "frame": "sci/shots/shot_003_first.jpg",
+   "look": {
+    "sat": 0.39,
+    "val": 0.623,
+    "warm": 0.083,
+    "detail": 0.729,
+    "sky": 0.328
+   },
+   "colours": [
+    {
+     "hex": "#3c4a5d",
+     "share": 0.325
+    },
+    {
+     "hex": "#538ebc",
+     "share": 0.315
+    },
+    {
+     "hex": "#9ec1cc",
+     "share": 0.183
+    },
+    {
+     "hex": "#685653",
+     "share": 0.176
+    }
+   ],
+   "horizon": 0.475
+  },
+  {
+   "id": "sci/004",
+   "clip": "sci",
+   "start": 20.63,
+   "end": 23.7,
+   "duration": 3.07,
+   "size": "ECU",
+   "height": "eye level",
+   "angle": "three-quarter",
+   "lens": "macro/tele feel",
+   "move": "push-in",
+   "subject": "\u2014",
+   "location": "CHRONO-2 wrist screen, blueprint HYPOTHESIS",
+   "action": "screen flashes numbers",
+   "narration": "time really slowed down, they'd be able to read them as they were falling.",
+   "purpose": "method",
+   "viewed": "ECU insert -> blueprint graphic",
+   "subject_area": 0.32,
+   "subject_centre": [
+    0.438,
+    0.62
+   ],
+   "transition": "cut",
+   "used_by": [],
+   "frame": "sci/shots/shot_004_first.jpg",
+   "look": {
+    "sat": 0.35,
+    "val": 0.524,
+    "warm": 0.107,
+    "detail": 0.538,
+    "sky": 0.052
+   },
+   "colours": [
+    {
+     "hex": "#6a5f7b",
+     "share": 0.3
+    },
+    {
+     "hex": "#594b70",
+     "share": 0.271
+    },
+    {
+     "hex": "#3e3f6b",
+     "share": 0.224
+    },
+    {
+     "hex": "#9c9199",
+     "share": 0.205
+    }
+   ],
+   "horizon": 0.169
+  },
+  {
+   "id": "sci/005",
+   "clip": "sci",
+   "start": 23.7,
+   "end": 28.63,
+   "duration": 4.93,
+   "size": "WS",
+   "height": "low/ground",
+   "angle": "three-quarter",
+   "lens": "wide (24-35 mm)",
+   "move": "pull-out",
+   "subject": "volunteer falls",
+   "location": "Tower and net",
+   "action": "falling with screen",
+   "narration": "When they landed, every one of them swore the fall took way longer than it really did. But",
+   "purpose": "test",
+   "viewed": "WS low looking up",
+   "subject_area": 0.318,
+   "subject_centre": [
+    0.5,
+    0.57
+   ],
+   "transition": "cut",
+   "used_by": [],
+   "frame": "sci/shots/shot_005_first.jpg",
+   "look": {
+    "sat": 0.577,
+    "val": 0.654,
+    "warm": 0.503,
+    "detail": 0.805,
+    "sky": 0.225
+   },
+   "colours": [
+    {
+     "hex": "#8e4a2f",
+     "share": 0.333
+    },
+    {
+     "hex": "#403640",
+     "share": 0.248
+    },
+    {
+     "hex": "#868680",
+     "share": 0.239
+    },
+    {
+     "hex": "#a5beaf",
+     "share": 0.18
+    }
+   ],
+   "horizon": 0.525
+  },
+  {
+   "id": "sci/006",
+   "clip": "sci",
+   "start": 28.63,
+   "end": 35.9,
+   "duration": 7.27,
+   "size": "MS",
+   "height": "eye level",
+   "angle": "three-quarter",
+   "lens": "normal (35-50 mm)",
+   "move": "push-in",
+   "subject": "volunteers",
+   "location": "Ground, crowd with numbers 470073",
+   "action": "swear it took longer",
+   "narration": "when he asked them what number they saw, not one of them could tell him. You see, when you're frightened, your brain records way more detail than normal.",
+   "purpose": "result",
+   "viewed": "MS group",
+   "subject_area": 0.256,
+   "subject_centre": [
+    0.539,
+    0.578
+   ],
+   "transition": "cut",
+   "used_by": [],
+   "frame": "sci/shots/shot_006_first.jpg",
+   "look": {
+    "sat": 0.357,
+    "val": 0.411,
+    "warm": 0.703,
+    "detail": 0.404,
+    "sky": 0.0
+   },
+   "colours": [
+    {
+     "hex": "#624b43",
+     "share": 0.306
+    },
+    {
+     "hex": "#52372b",
+     "share": 0.274
+    },
+    {
+     "hex": "#3d2b24",
+     "share": 0.226
+    },
+    {
+     "hex": "#a19991",
+     "share": 0.193
+    }
+   ],
+   "horizon": 0.388
+  },
+  {
+   "id": "sci/007",
+   "clip": "sci",
+   "start": 35.9,
+   "end": 40.0,
+   "duration": 4.1,
+   "size": "MS",
+   "height": "eye level",
+   "angle": "three-quarter",
+   "lens": "normal (35-50 mm)",
+   "move": "push-in",
+   "subject": "scientist",
+   "location": "Desk with paper stack replay",
+   "action": "'replay feels slow'",
+   "narration": "So when you replay it later, it feels like it all happened in slow motion.",
+   "purpose": "explanation and payoff",
+   "viewed": "MS -> CU paper stack",
+   "subject_area": 0.26,
+   "subject_centre": [
+    0.415,
+    0.609
+   ],
+   "transition": "end",
+   "used_by": [],
+   "frame": "sci/shots/shot_007_first.jpg",
+   "look": {
+    "sat": 0.386,
+    "val": 0.708,
+    "warm": 0.716,
+    "detail": 0.37,
+    "sky": 0.0
+   },
+   "colours": [
+    {
+     "hex": "#c69e66",
+     "share": 0.294
+    },
+    {
+     "hex": "#7e4c43",
+     "share": 0.249
+    },
+    {
+     "hex": "#ecddc0",
+     "share": 0.234
+    },
+    {
+     "hex": "#a27c5b",
+     "share": 0.223
+    }
+   ],
+   "horizon": 0.537
+  }
+ ]
+}

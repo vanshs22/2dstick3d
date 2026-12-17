@@ -10,7 +10,7 @@ Stage < 2 renders with a clay override (geometry only); stage < 3 renders under 
 Everything dense is instanced (GN Instance on Points): real objects are why v1 looked sparse."""
 import bpy, bmesh, math, random
 from mathutils import Vector, Matrix
-import sbl, rail_assets as ra
+import sbl, bcompat, rail_assets as ra
 
 PALETTE = {
     'autumn': dict(leaves=['#b0341a', '#d2581e', '#ec8424', '#f2b230', '#c8a432', '#7c9a2c', '#4f7a26'],
@@ -22,6 +22,24 @@ PALETTE = {
                    blade_base='#2a5a18', blade_tip='#a8c050', flowers=['#d8281c', '#f4f0e4', '#f2c230'],
                    sun='#ffe0b0', sun_e=4.4, sun_el=40, sun_az=-120, haze='#c8d8ec', ridge_near='#6a8a5a', ridge_far='#8aa0c8'),
 }
+# Look themes (Part 13): light + grade per location/time, chosen per film or per shot. Palette (what grows) is separate from theme (how it is lit and graded).
+#   sun_el/az/e/col, sun_ang (shadow softness, deg), sky (fill strength), exp (AgX exposure), look, lift/gamma/gain, sat, haze (mist share), glare (bloom share), vig (vignette darkening)
+THEMES = {
+    'warm_autumn':   dict(sun_el=24, sun_az=-120, sun_e=4.6, sun_col='#ffcf8a', sun_ang=1.5, sky=0.7, exp=0.40, look='AgX - Punchy',
+                          lift=(1.0, 0.985, 1.02), gamma=(1.03, 1.0, 0.95), gain=(1.07, 1.01, 0.92), sat=1.18, haze=0.45, glare=0.12, vig=0.40),
+    'bright_summer': dict(sun_el=45, sun_az=-120, sun_e=5.0, sun_col='#fff0d8', sun_ang=1.5, sky=0.9, exp=0.30, look='AgX - Punchy',
+                          lift=(1.0, 1.0, 1.02), gamma=(1.0, 1.0, 0.98), gain=(1.03, 1.02, 0.98), sat=1.12, haze=0.35, glare=0.08, vig=0.30),
+    'neutral_day':   dict(sun_el=38, sun_az=-120, sun_e=4.4, sun_col='#fff4e4', sun_ang=2.0, sky=0.9, exp=0.30, look='None',
+                          lift=(1, 1, 1), gamma=(1, 1, 1), gain=(1, 1, 1), sat=1.05, haze=0.35, glare=0.05, vig=0.20),
+    'warm_interior': dict(sun_el=18, sun_az=-120, sun_e=3.2, sun_col='#ffc27a', sun_ang=3.0, sky=0.5, exp=0.55, look='AgX - Medium High Contrast',
+                          lift=(1.0, 0.98, 0.98), gamma=(1.04, 1.0, 0.94), gain=(1.08, 1.0, 0.9), sat=1.12, haze=0.0, glare=0.15, vig=0.45),
+    'cool_overcast': dict(sun_el=50, sun_az=-120, sun_e=1.3, sun_col='#e8eef8', sun_ang=20.0, sky=1.4, exp=0.35, look='AgX - Medium High Contrast',
+                          lift=(0.99, 1.0, 1.03), gamma=(0.98, 1.0, 1.03), gain=(0.97, 1.0, 1.04), sat=0.98, haze=0.55, glare=0.0, vig=0.30),
+    'sunset':        dict(sun_el=7, sun_az=-100, sun_e=5.2, sun_col='#ff9c58', sun_ang=1.0, sky=0.55, exp=0.45, look='AgX - Punchy',
+                          lift=(1.0, 0.97, 1.03), gamma=(1.05, 0.99, 0.94), gain=(1.10, 1.0, 0.88), sat=1.2, haze=0.5, glare=0.22, vig=0.50),
+}
+DEFAULT_THEME = {'autumn': 'warm_autumn', 'summer': 'bright_summer'}
+
 ROAD_HALF, TRACK_HALF, ROAD_LEN = 3.6, 2.6, 22.0
 
 # ======================================================================== stage 1: MODEL
@@ -277,10 +295,10 @@ def blade_material(P):
     return m
 
 # ======================================================================== stage 3: LIGHT / SHADOW
-def light(sc, P):
-    """low warm sun (long shadows, warm rims) + Nishita sky as fill. Sharp-ish sun (angle 1.5 deg) gives the crisp cartoon shadow edge."""
-    so, S = sbl.sky_and_sun(sc, sun_az_deg=P['sun_az'], sun_el_deg=P['sun_el'], sun_strength=P['sun_e'], sun_color=P['sun'], sky_strength=0.7, haze_color=P['haze'], haze_start=25, haze_depth=320)
-    so.data.angle = math.radians(1.5)
+def light(sc, P, T):
+    """theme sun (direction, colour, strength, softness) + physical sky as fill. Warm themes: low sun, 1-1.5 deg angle for the crisp cartoon shadow edge."""
+    so, S = sbl.sky_and_sun(sc, sun_az_deg=T['sun_az'], sun_el_deg=T['sun_el'], sun_strength=T['sun_e'], sun_color=T['sun_col'], sky_strength=T['sky'], haze_color=P['haze'], haze_start=25, haze_depth=320)
+    so.data.angle = math.radians(T['sun_ang'])
     return so
 
 def clouds(seed=5, n=22):
@@ -302,46 +320,53 @@ def flat_light(sc):
 
 # ======================================================================== stage 4: DEPTH
 def depth(cam, focus, fstop=4.0):
-    """per shot: focus on the subject (point or object), real f-stop. Wide/EWS f/8-16, MS f/4, CU f/2-2.8."""
+    """per shot: focus on the subject (point or object), real f-stop. Wide/EWS f/8-16, MS f/4, CU f/2-2.8.
+    The distance is measured from the EVALUATED camera (depsgraph updated first): matrix_world of a camera just moved by script is stale,
+    which once gave focus 0 and a fully blurred frame. Raises on a non-finite or near-zero distance instead of rendering blur. Returns the distance."""
     cam.data.dof.use_dof = True; cam.data.dof.aperture_fstop = fstop
-    if isinstance(focus, (Vector, tuple, list)): cam.data.dof.focus_object = None; cam.data.dof.focus_distance = max(0.3, (Vector(focus) - cam.location).length)   # location, not matrix_world: that is stale until the depsgraph updates
-    else: cam.data.dof.focus_object = focus
+    cpos = bcompat.eval_location(cam)
+    tgt = Vector(focus) if isinstance(focus, (Vector, tuple, list)) else bcompat.eval_location(focus)
+    d = (tgt - cpos).length
+    if not math.isfinite(d) or d < 0.05: raise ValueError(f'DOF focus distance {d!r} invalid (camera {tuple(cpos)}, target {tuple(tgt)})')
+    cam.data.dof.focus_object = None; cam.data.dof.focus_distance = d   # a distance, not focus_object: same rule for points and objects, and QA can read it back
+    return d
 
 # ======================================================================== stage 5: GRADE
-def grade(sc, P, haze_amount=0.5, graded=True):
-    """compositor: mist haze in the warm haze colour (depth), bloom, warm lift/gamma/gain, saturation, vignette. AgX Punchy view."""
+def grade(sc, P, T, haze_amount=None, graded=True):
+    """compositor: mist haze on geometry only (the sky keeps its colour), bloom, lift/gamma/gain, saturation, vignette, all from theme T. AgX view."""
     sc.view_settings.view_transform = 'AgX'   # AgX from the first lit stage: Standard clips the sky and hides what the light does
     if graded:
-        try: sc.view_settings.look = 'AgX - Punchy'
+        try: sc.view_settings.look = T['look']
         except TypeError: sc.view_settings.look = 'None'
-    sc.view_settings.exposure = 0.45 if graded else 0.25
-    sc.use_nodes = True; nt = sc.node_tree; nt.nodes.clear(); N = nt.nodes; L = nt.links
-    rl = N.new('CompositorNodeRLayers'); comp = N.new('CompositorNodeComposite')
-    ms = N.new('CompositorNodeMath'); ms.operation = 'MULTIPLY'; ms.inputs[1].default_value = haze_amount; ms.use_clamp = True; sky = N.new('CompositorNodeMath'); sky.operation = 'LESS_THAN'; sky.inputs[1].default_value = 5000; L.new(rl.outputs['Depth'], sky.inputs[0])   # the sky keeps its blue: haze only on geometry
-    mm = N.new('CompositorNodeMath'); mm.operation = 'MULTIPLY'; L.new(rl.outputs['Mist'], mm.inputs[0]); L.new(sky.outputs[0], mm.inputs[1]); L.new(mm.outputs[0], ms.inputs[0])
+    sc.view_settings.exposure = T['exp'] if graded else 0.25
+    haze_amount = T['haze'] if haze_amount is None else haze_amount
+    nt, comp = bcompat.comp_tree(sc); N = nt.nodes; L = nt.links
+    rl = N.new('CompositorNodeRLayers')
+    sky = bcompat.math(nt, 'LESS_THAN', 5000); L.new(rl.outputs['Depth'], sky.inputs[0])   # 1 on geometry, 0 on the sky
+    mm = bcompat.math(nt, 'MULTIPLY'); L.new(rl.outputs['Mist'], mm.inputs[0]); L.new(sky.outputs[0], mm.inputs[1])
+    ms = bcompat.math(nt, 'MULTIPLY', haze_amount, clamp=True); L.new(mm.outputs[0], ms.inputs[0])
     hz = N.new('CompositorNodeRGB'); hz.outputs[0].default_value = sbl.hexlin(P['haze'])
-    mx = N.new('CompositorNodeMixRGB'); L.new(ms.outputs[0], mx.inputs[0]); L.new(rl.outputs['Image'], mx.inputs[1]); L.new(hz.outputs[0], mx.inputs[2]); last = mx.outputs[0]
+    mx = bcompat.Mix(nt); L.new(ms.outputs[0], mx.fac); L.new(rl.outputs['Image'], mx.a); L.new(hz.outputs[0], mx.b); last = mx.out
     if graded:
-        gl = N.new('CompositorNodeGlare'); gl.glare_type = 'FOG_GLOW'; gl.quality = 'MEDIUM'; gl.threshold = 0.9; gl.size = 8; gl.mix = -0.6; L.new(last, gl.inputs[0]); last = gl.outputs[0]
-        cb = N.new('CompositorNodeColorBalance'); cb.correction_method = 'LIFT_GAMMA_GAIN'; cb.lift = (1.0, 0.98, 1.03); cb.gamma = (1.02, 1.0, 0.96); cb.gain = (1.03, 1.02, 0.97); L.new(last, cb.inputs[1]); last = cb.outputs[0]
-        hs = N.new('CompositorNodeHueSat'); hs.inputs['Saturation'].default_value = 1.38; L.new(last, hs.inputs['Image']); last = hs.outputs[0]
-        el = N.new('CompositorNodeEllipseMask'); el.width = 1.05; el.height = 0.95; bl = N.new('CompositorNodeBlur'); bl.size_x = bl.size_y = 260; bl.filter_type = 'FAST_GAUSS'
-        L.new(el.outputs[0], bl.inputs['Image']); vm = N.new('CompositorNodeMixRGB'); vm.blend_type = 'MULTIPLY'; vm.inputs[0].default_value = 0.55
-        inv = N.new('CompositorNodeMixRGB'); inv.blend_type = 'MIX'; inv.inputs[1].default_value = (0.35, 0.3, 0.32, 1); inv.inputs[2].default_value = (1, 1, 1, 1); L.new(bl.outputs[0], inv.inputs[0])
-        L.new(last, vm.inputs[1]); L.new(inv.outputs[0], vm.inputs[2]); last = vm.outputs[0]
-    L.new(last, comp.inputs['Image'])
+        if T['glare'] > 0: _, gi, go = bcompat.glare_fog(nt, threshold=1.6, amount=T['glare'])   # el4cteo compositing rule: threshold above ordinary diffuse highlights, only lamps and the sun side glow; L.new(last, gi); last = go
+        _, ci, co = bcompat.color_balance(nt, T['lift'], T['gamma'], T['gain']); L.new(last, ci); last = co
+        _, hi, ho = bcompat.hue_sat(nt, T['sat']); L.new(last, hi); last = ho
+        if T['vig'] > 0:
+            inv = bcompat.Mix(nt); inv.a.default_value = (1 - T['vig'], 1 - T['vig'] * 1.1, 1 - T['vig'] * 1.05, 1); inv.b.default_value = (1, 1, 1, 1)
+            L.new(bcompat.vignette_mask(nt), inv.fac); vm = bcompat.Mix(nt, 'MULTIPLY', 1.0); L.new(last, vm.a); L.new(inv.out, vm.b); last = vm.out
+    L.new(last, comp.inputs[0])
 
 # ======================================================================== runner
-def build(sc, preset='autumn', stage=5, dens=1.0):
-    """stage 1..5 (see module doc). Returns dict(terrain, lib, ridges, sun)."""
-    P = PALETTE[preset]; sc.render.use_compositing = True
+def build(sc, preset='autumn', stage=5, dens=1.0, theme=None):
+    """stage 1..5 (see module doc); theme = THEMES key (default per palette). Returns dict(terrain, lib, ridges, sun, P, T)."""
+    P = PALETTE[preset]; T = THEMES[theme or DEFAULT_THEME[preset]]; sc.render.use_compositing = True
     terr = terrain(); lib = prototypes(P); scatter(terr, lib, dens); ridges = hills_far(P)
     terr.data.materials.append(ground_material(P))
     if stage < 2:
         clay = bpy.data.materials.new('clay'); clay.use_nodes = True; clay.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (0.55, 0.55, 0.55, 1)
         sc.view_layers[0].material_override = clay
-    sun = light(sc, P) if stage >= 3 else flat_light(sc)
+    sun = light(sc, P, T) if stage >= 3 else flat_light(sc)
     sc.view_layers[0].use_pass_mist = True; sc.view_layers[0].use_pass_z = True
     if stage >= 3: clouds()
-    grade(sc, P, haze_amount=0.5 if stage >= 4 else 0.0, graded=stage >= 5)
-    return dict(terrain=terr, lib=lib, ridges=ridges, sun=sun, P=P)
+    grade(sc, P, T, haze_amount=None if stage >= 4 else 0.0, graded=stage >= 5)
+    return dict(terrain=terr, lib=lib, ridges=ridges, sun=sun, P=P, T=T)

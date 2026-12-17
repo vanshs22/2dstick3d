@@ -3,7 +3,7 @@ Layers it builds (see ../references/LAYERS.md): sky + sun + air (mist/haze), ter
 characters (procedural stickman, inverted-hull ink outline, keyframed every frame), floating air specks, camera with real depth of field, and a compositor stack.
 Nothing here needs a display: `blender -b -P scene.py` or `import bpy` in a venv. Units: metres, +Y away from the camera, +Z up, characters face -Y.
 """
-import bpy, bmesh, math, os, json, random, addon_utils
+import bpy, bcompat, bmesh, math, os, json, random, addon_utils
 from mathutils import Vector, Matrix, Euler, Quaternion
 
 TAU = math.tau
@@ -185,8 +185,8 @@ def import_glb(path, name, loc=(0, 0, 0), scale=1.0, rot_z=0.0, col=None):
 def sky_and_sun(sc, sun_az_deg=35, sun_el_deg=32, sun_strength=4.2, sun_color='#fff1d6', sky_strength=0.9, haze_color='#bcd4ee', haze_start=6.0, haze_depth=70.0):
     """Nishita sky for the ambient light + a separate Sun lamp for shadows (soft: angle 1.2 deg); mist pass settings for the air in the compositor"""
     w = bpy.data.worlds.new('sky'); sc.world = w; w.use_nodes = True; nt = w.node_tree; nt.nodes.clear()
-    sk = nt.nodes.new('ShaderNodeTexSky'); sk.sky_type = 'NISHITA'; sk.sun_elevation = math.radians(sun_el_deg); sk.sun_rotation = math.radians(180 - sun_az_deg)
-    sk.sun_disc = False; sk.air_density = 1.3; sk.dust_density = 1.8; sk.ozone_density = 1.0
+    sk = nt.nodes.new('ShaderNodeTexSky'); bcompat.sky_physical(sk, air=1.3, dust=1.8, ozone=1.0); sk.sun_elevation = math.radians(sun_el_deg); sk.sun_rotation = math.radians(180 - sun_az_deg)
+    sk.sun_disc = False
     bg = nt.nodes.new('ShaderNodeBackground'); bg.inputs['Strength'].default_value = sky_strength
     out = nt.nodes.new('ShaderNodeOutputWorld'); nt.links.new(sk.outputs[0], bg.inputs['Color']); nt.links.new(bg.outputs[0], out.inputs[0])
     az, el = math.radians(sun_az_deg), math.radians(sun_el_deg)
@@ -309,20 +309,16 @@ def cut_to(sc, cam_obj, frame, name=None):
 
 # ------------------------------------------------------------------ compositor: depth haze, colour grade, sun glow
 def compositor(sc, haze='#bcd4ee', haze_amount=0.62, lift=(0.985, 0.99, 1.03), gain=(1.04, 1.0, 0.95), sat=1.12, glare=True):
-    sc.use_nodes = True; nt = sc.node_tree; nt.nodes.clear(); N = nt.nodes; L = nt.links
-    rl = N.new('CompositorNodeRLayers'); comp = N.new('CompositorNodeComposite')
+    nt, comp = bcompat.comp_tree(sc); N = nt.nodes; L = nt.links
+    rl = N.new('CompositorNodeRLayers')
     hz = N.new('CompositorNodeRGB'); hz.outputs[0].default_value = hexlin(haze)
-    ms = N.new('CompositorNodeMath'); ms.operation = 'MULTIPLY'; ms.inputs[1].default_value = haze_amount; ms.use_clamp = True
-    L.new(rl.outputs['Mist'], ms.inputs[0])
-    mx = N.new('CompositorNodeMixRGB'); mx.blend_type = 'MIX'; L.new(ms.outputs[0], mx.inputs[0]); L.new(rl.outputs['Image'], mx.inputs[1]); L.new(hz.outputs[0], mx.inputs[2])
-    last = mx.outputs[0]
+    ms = bcompat.math(nt, 'MULTIPLY', haze_amount, clamp=True); L.new(rl.outputs['Mist'], ms.inputs[0])
+    mx = bcompat.Mix(nt); L.new(ms.outputs[0], mx.fac); L.new(rl.outputs['Image'], mx.a); L.new(hz.outputs[0], mx.b); last = mx.out
     if glare:
-        gl = N.new('CompositorNodeGlare'); gl.glare_type = 'FOG_GLOW'; gl.quality = 'MEDIUM'; gl.threshold = 1.4; gl.size = 7; gl.mix = -0.7
-        L.new(last, gl.inputs[0]); last = gl.outputs[0]
-    cb = N.new('CompositorNodeColorBalance'); cb.correction_method = 'LIFT_GAMMA_GAIN'; cb.lift = lift; cb.gain = gain
-    L.new(last, cb.inputs[1]); last = cb.outputs[0]
-    hs = N.new('CompositorNodeHueSat'); hs.inputs['Saturation'].default_value = sat; L.new(last, hs.inputs['Image']); last = hs.outputs[0]
-    L.new(last, comp.inputs['Image'])
+        _, gi, go = bcompat.glare_fog(nt, threshold=1.4, amount=0.15); L.new(last, gi); last = go
+    _, ci, co = bcompat.color_balance(nt, lift, (1, 1, 1), gain); L.new(last, ci); last = co
+    _, hi, ho = bcompat.hue_sat(nt, sat); L.new(last, hi); last = ho
+    L.new(last, comp.inputs[0])
     return nt
 
 
