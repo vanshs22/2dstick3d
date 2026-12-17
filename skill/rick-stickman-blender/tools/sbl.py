@@ -341,14 +341,15 @@ class Stick:
     def __init__(self, name, col, hat=True, glasses=True, body='#1d3557', apron='#e8d9b0', tie='#d62828', hat_color='#5a3320', hair='#1a0d0b', head_r=None, spec=None):
         sp = dict(CANON); sp.update(spec or {}); self.sp = sp; head_r = tuple(head_r or sp['head_r'])
         self.name = name; self.col = col; self.hr = head_r; hk = head_r[0] / 0.185   # head-local details (hat, face marks) were drawn for a 0.185 head: scale them with it
-        skin = principled(name + '_skin', '#f6efe4', rough=0.85, emit='#f6efe4', emit_strength=0.28, spec=0.1)
+        skin = principled(name + '_skin', '#f6efe4', rough=0.85, emit='#fbf7ef', emit_strength=0.8, spec=0.05)
         blk = flat_ink(name + '_ink')
         self.head = sphere(name + '_head', r=head_r, mat=skin, col=col); self.parts = {'head': self.head}
         ink(self.head, 0.010)
-        self.hair = sphere(name + '_hair', r=(head_r[0] * 1.02, head_r[1] * 0.93, head_r[2] * 0.86), loc=(0, head_r[1] * 0.14, head_r[2] * 0.16), mat=principled(name + '_hair', hair, rough=0.8), col=col); self.hair.parent = self.head
+        hh = 0.5 if hat else 1.0   # a hat covers the hair: keep it inside the head (kit Goldman shows a bare white head under the fedora)
+        self.hair = sphere(name + '_hair', r=(head_r[0] * 1.02 * hh, head_r[1] * 0.93 * hh, head_r[2] * 0.86 * hh), loc=(0, head_r[1] * 0.14, head_r[2] * 0.16), mat=principled(name + '_hair', hair, rough=0.8), col=col); self.hair.parent = self.head
         if hat:
-            crown = cylinder(name + '_crown', r=0.115 * hk, r2=0.095 * hk, h=0.095 * hk, loc=(0, 0.005 * hk, head_r[2] * 0.95 + 0.035 * hk), mat=principled(name + '_hat', hat_color, rough=0.7), col=col)
-            brim = cylinder(name + '_brim', r=0.235 * hk, h=0.012 * hk, loc=(0, -0.012 * hk, head_r[2] * 0.95 - 0.008 * hk), mat=crown.active_material, col=col)
+            crown = cylinder(name + '_crown', r=0.115 * hk, r2=0.1 * hk, h=0.1 * hk, loc=(0, 0.005 * hk, head_r[2] * 0.95 + 0.035 * hk), mat=principled(name + '_hat', hat_color, rough=0.7), col=col)
+            brim = cylinder(name + '_brim', r=0.205 * hk, h=0.012 * hk, loc=(0, -0.012 * hk, head_r[2] * 0.95 - 0.008 * hk), mat=crown.active_material, col=col)
             band = cylinder(name + '_band', r=0.118 * hk, r2=0.115 * hk, h=0.022 * hk, loc=(0, 0.005 * hk, head_r[2] * 0.95), mat=principled(name + '_band', '#1b1210', rough=0.6), col=col)
             for p in (crown, brim, band): p.parent = self.head; ink(p, 0.007)
         self.faces = {}
