@@ -41,6 +41,11 @@ for i in range(34):
     sz = (rnd.uniform(0.12, 0.6), rnd.uniform(0.08, 0.5), rnd.uniform(0.03, 0.12)); shards.append(sbl.box(f'shard{i}', size=sz, loc=(0, 0, -20), mat=SH_MATS[i % 4], bevel=0.01))
 SHARD_POS = [(rnd.uniform(3, 34), max(-4.5, min(4.5, rnd.gauss(0.6, 1.8))), rnd.uniform(0, 6.28), rnd.uniform(0, 6.28)) for _ in shards]
 cast = {cid: cr.make(cid) for cid in ('dad', 'maya', 'driver')}
+CAST_PARTS = {}
+for cid, ac in cast.items():
+    objs = set(bpy.data.collections['CH_' + cid].all_objects)
+    for o in list(objs): objs |= set(o.children_recursive)
+    CAST_PARTS[cid] = [(o, o.hide_render) for o in objs]
 cam_d = bpy.data.cameras.new('cam'); cam_d.sensor_fit = 'VERTICAL'; cam_d.sensor_height = 24.9; cam_d.clip_end = 3000; cam_d.dof.use_dof = True
 cam = bpy.data.objects.new('cam', cam_d); sbl.link(cam); sc.camera = cam
 print(f'location built in {time.time() - t0:.0f}s', flush=True)
@@ -113,8 +118,9 @@ for shot in SPEC['shots']:
         st = dict(shot['state']); st.update(k.get('state', {})); apply_state(st)
         chars = {c: dict(d) for c, d in shot['characters'].items()}
         for c, over in k.get('characters', {}).items(): chars.setdefault(c, {}).update(over)
-        for cid, actor in cast.items():
+        for cid, actor in cast.items():   # hide every part of an absent actor, including parented props (hat) that live outside its collection
             hid = cid not in chars; bpy.data.collections['CH_' + cid].hide_render = hid
+            for o, h0 in CAST_PARTS[cid]: o.hide_render = True if hid else h0
         lints = [l for c, d in chars.items() for l in [place(c, d)] if l]
         cm = k.get('camera', shot['camera']); cam.location = cm['loc']; cam.rotation_euler = cm['euler'] if 'euler' in cm else (Vector(cm['tgt']) - Vector(cm['loc'])).to_track_quat('-Z', 'Y').to_euler()
         cam_d.lens = cm['lens']; cam_d.dof.aperture_fstop = cm.get('fstop', 8.0); cam_d.dof.focus_distance = (Vector(cm['tgt']) - Vector(cm['loc'])).length

@@ -32,8 +32,8 @@ sh('sc01_hook', "When their car died on a level crossing,",
    'EWS', 'high aerial', 'slow drift down', C([14, 1.5, 9], [-40, -1, 0], 24, 16), 'geography: car on the rails, train coming, two figures running toward it',
    ST(-120, barrier='down', lamps=True, steam=True), must=['car', 'train'], comp='car lower third, track leads to the train smoke upper left')
 sh('sc01_hook', "Maya's dad grabbed her hand",
-   {'dad': A([-1.25, -2.45], [-0.3, -2.6], 'reach', 'fearful', target=[-0.75, -2.55, 0.95]), 'maya': A([-0.3, -2.6], [-1.25, -2.45], 'hold_hand', 'surprised', target=[-0.75, -2.55, 0.95])},
-   'MS', 'eye level', 'handheld push-in', C([-3.9, -4.1, 1.6], [-0.8, -2.5, 1.3], 26, 4.0), 'action: he takes her hand behind the stalled car',
+   {'dad': A([-1.4, -2.5], [-0.2, -4.5], 'reach', 'fearful', target=[-0.8, -2.75, 0.95]), 'maya': A([-0.2, -2.6], [-1.4, -4.5], 'hold_hand', 'surprised', target=[-0.8, -2.75, 0.95])},
+   'MS', 'eye level', 'handheld push-in', C([-0.8, -6.8, 2.4], [-0.8, -2.5, 1.15], 30, 4.0), 'action: he takes her hand behind the stalled car',
    ST(-100, barrier='down', lamps=True, steam=True), must=['dad', 'maya'],
    keys=[dict(name='start', characters={'dad': A(act='stand', expr='fearful')}), dict(name='action'), dict(name='end', characters={'dad': A([-1.6, -2.7], RUN_TO, 'run', 'fearful', t=0.2, target=None)})],
    comp='dad left third, Maya right third, car behind them')
@@ -83,7 +83,7 @@ sh('sc05_wrongway', "But he kept running toward it, off to the side, away from t
    comp='diagonal escape line, car and train both in frame')
 # --- SC06 impact ---
 sh('sc06_impact', "The train hit the car", {'driver': A(cab=True, act='recoil', expr='fearful')},
-   'MCU', 'eye level, cab side', 'shake', C([-21.0, -4.0, 3.4], [-18.6, -0.55, 3.25], 40, 4.0), 'the driver sees it too late through the open cab side',
+   'MCU', 'eye level, cab side', 'shake', C([-14.5, -4.0, 3.4], [-18.6, -0.62, 3.4], 40, 4.0), 'the driver sees it too late through the open cab side',
    ST(-16, barrier='down', lamps=True, steam=True), must=['driver'], comp='driver in the cab cut-out, boiler leading to the car')
 sh('sc06_impact', "and threw every piece forward, down the line,", {},
    'WS', 'low, side', 'static, debris passes', C([-40, -9, 10], [6, 0, 0.5], 24, 11), 'mechanism: debris flies the way the train goes',

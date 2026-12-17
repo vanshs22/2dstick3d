@@ -1,0 +1,150 @@
+[
+ {
+  "beat": "sc01_hook",
+  "start": 0.0,
+  "end": 7.75,
+  "shots": [
+   "shot_001",
+   "shot_002",
+   "shot_003"
+  ],
+  "narration": "When their car died on a level crossing, Maya's dad grabbed her hand and ran straight toward the oncoming train.",
+  "visual_events": [
+   "geography: car on the rails, train coming, two figures running toward it",
+   "action: he takes her hand behind the stalled car",
+   "hook image: two small figures running at a train"
+  ]
+ },
+ {
+  "beat": "sc02_stall",
+  "start": 7.75,
+  "end": 15.33,
+  "shots": [
+   "shot_004",
+   "shot_005",
+   "shot_006",
+   "shot_007"
+  ],
+  "narration": "Seconds earlier, the engine had coughed and stopped, right between the rails. The bells started. The barriers came down.",
+  "visual_events": [
+   "insert: front wheel stopped on the crossing, rail under the car, smoke from the bonnet",
+   "car head-on in the middle of the crossing, both inside",
+   "insert: twin red lamps lit on the crossbuck post",
+   "action: the arm lowers across the road behind the car"
+  ]
+ },
+ {
+  "beat": "sc03_train",
+  "start": 15.33,
+  "end": 18.03,
+  "shots": [
+   "shot_008"
+  ],
+  "narration": "Down the line, a steam train whistled.",
+  "visual_events": [
+   "reveal: the train coming, steam, autumn hills"
+  ]
+ },
+ {
+  "beat": "sc04_inside",
+  "start": 18.03,
+  "end": 23.05,
+  "shots": [
+   "shot_009",
+   "shot_010",
+   "shot_011"
+  ],
+  "narration": "He tried the key once. Then he stopped trying. Get out. Now.",
+  "visual_events": [
+   "tension: dad at the wheel, Maya beside him",
+   "decision on his face",
+   "dialogue line, both faces readable"
+  ]
+ },
+ {
+  "beat": "sc05_wrongway",
+  "start": 23.05,
+  "end": 32.38,
+  "shots": [
+   "shot_012",
+   "shot_013"
+  ],
+  "narration": "Maya pulled the other way, down the line. Dad, it's coming! But he kept running toward it, off to the side, away from the rails.",
+  "visual_events": [
+   "the wrong instinct: she pulls away from the train, he pulls toward it",
+   "geography of the escape: toward the train AND away from the rails"
+  ]
+ },
+ {
+  "beat": "sc06_impact",
+  "start": 32.38,
+  "end": 39.77,
+  "shots": [
+   "shot_014",
+   "shot_015",
+   "shot_016"
+  ],
+  "narration": "The train hit the car and threw every piece forward, down the line, exactly where Maya wanted to run.",
+  "visual_events": [
+   "the driver sees it too late through the open cab side",
+   "mechanism: debris flies the way the train goes",
+   "realisation: they look down the line at the wreck"
+  ]
+ },
+ {
+  "beat": "sc07_explain",
+  "start": 39.77,
+  "end": 47.16,
+  "shots": [
+   "shot_017",
+   "shot_018",
+   "shot_019"
+  ],
+  "narration": "You see, a train can't swerve, and it can't stop quickly. Whatever it hits flies the way it's going.",
+  "visual_events": [
+   "explanation: the danger zone ahead of the train, the safe zone toward it and away from the rails",
+   "the braking train sliding past",
+   "debris strewn ahead along the line"
+  ]
+ },
+ {
+  "beat": "sc08_rule",
+  "start": 47.16,
+  "end": 51.29,
+  "shots": [
+   "shot_020"
+  ],
+  "narration": "So you run toward the train and away from the tracks.",
+  "visual_events": [
+   "the rule, shown with a gesture"
+  ]
+ },
+ {
+  "beat": "sc09_call",
+  "start": 51.29,
+  "end": 58.84,
+  "shots": [
+   "shot_021",
+   "shot_022"
+  ],
+  "narration": "Then he called the number on the blue sign by the crossing, so the railway could stop the next train.",
+  "visual_events": [
+   "second rule: call the number on the sign",
+   "insert: the sign with the number and crossing ID, readable"
+  ]
+ },
+ {
+  "beat": "sc10_end",
+  "start": 58.84,
+  "end": 64.24,
+  "shots": [
+   "shot_023",
+   "shot_024"
+  ],
+  "narration": "Maya still thinks his rules are embarrassing. She also knows every one of them.",
+  "visual_events": [
+   "character beat: her eye-roll",
+   "payoff: walking home together, the crossing behind them"
+  ]
+ }
+]

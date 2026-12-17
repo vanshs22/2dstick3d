@@ -1,0 +1,1005 @@
+[
+ {
+  "id": "shot_001",
+  "scene": "sc01_hook",
+  "start": 0.0,
+  "duration": 3.06,
+  "narration": "When their car died on a level crossing,",
+  "location": "loc_crossing_4417",
+  "size": "EWS",
+  "angle": "high aerial",
+  "movement": "slow drift down",
+  "composition": "car lower third, track leads to the train smoke upper left",
+  "lighting": "key",
+  "visual_objective": "geography: car on the rails, train coming, two figures running toward it",
+  "transition": "cut",
+  "characters": {
+   "dad": {
+    "act": "run",
+    "expr": "fearful",
+    "t": 0.25,
+    "pos": [
+     -3.2,
+     -3.4
+    ],
+    "face": [
+     -40.0,
+     -22.0
+    ]
+   },
+   "maya": {
+    "act": "run",
+    "expr": "fearful",
+    "t": 0.75,
+    "pos": [
+     -2.6,
+     -3.9
+    ],
+    "face": [
+     -40.0,
+     -22.0
+    ]
+   }
+  },
+  "props": [
+   "car",
+   "train",
+   "crossing"
+  ],
+  "state": {
+   "train_x": -120,
+   "car": "stalled",
+   "barrier": "down",
+   "lamps": true,
+   "steam": true
+  }
+ },
+ {
+  "id": "shot_002",
+  "scene": "sc01_hook",
+  "start": 3.06,
+  "duration": 1.99,
+  "narration": "Maya's dad grabbed her hand",
+  "location": "loc_crossing_4417",
+  "size": "MS",
+  "angle": "eye level",
+  "movement": "handheld push-in",
+  "composition": "dad left third, Maya right third, car behind them",
+  "lighting": "key",
+  "visual_objective": "action: he takes her hand behind the stalled car",
+  "transition": "cut",
+  "characters": {
+   "dad": {
+    "act": "reach",
+    "expr": "fearful",
+    "target": [
+     -0.8,
+     -2.75,
+     0.95
+    ],
+    "pos": [
+     -1.4,
+     -2.5
+    ],
+    "face": [
+     -0.2,
+     -4.5
+    ]
+   },
+   "maya": {
+    "act": "hold_hand",
+    "expr": "surprised",
+    "target": [
+     -0.8,
+     -2.75,
+     0.95
+    ],
+    "pos": [
+     -0.2,
+     -2.6
+    ],
+    "face": [
+     -1.4,
+     -4.5
+    ]
+   }
+  },
+  "props": [
+   "car",
+   "train",
+   "crossing"
+  ],
+  "state": {
+   "train_x": -100,
+   "car": "stalled",
+   "barrier": "down",
+   "lamps": true,
+   "steam": true
+  }
+ },
+ {
+  "id": "shot_003",
+  "scene": "sc01_hook",
+  "start": 5.05,
+  "duration": 2.7,
+  "narration": "and ran straight toward the oncoming train.",
+  "location": "loc_crossing_4417",
+  "size": "WS",
+  "angle": "low, behind them",
+  "movement": "tracking follow",
+  "composition": "runners lower centre, the train head-on between them",
+  "lighting": "key",
+  "visual_objective": "hook image: two small figures running at a train",
+  "transition": "cut",
+  "characters": {
+   "dad": {
+    "act": "run",
+    "expr": "fearful",
+    "t": 0.25,
+    "pos": [
+     -5.0,
+     -4.5
+    ],
+    "face": [
+     -60,
+     -14
+    ]
+   },
+   "maya": {
+    "act": "run",
+    "expr": "fearful",
+    "t": 0.75,
+    "pos": [
+     -4.4,
+     -4.9
+    ],
+    "face": [
+     -60,
+     -14
+    ]
+   }
+  },
+  "props": [
+   "car",
+   "train",
+   "crossing"
+  ],
+  "state": {
+   "train_x": -75,
+   "car": "stalled",
+   "barrier": "down",
+   "lamps": true,
+   "steam": true
+  }
+ },
+ {
+  "id": "shot_004",
+  "scene": "sc02_stall",
+  "start": 7.75,
+  "duration": 2.34,
+  "narration": "Seconds earlier, the engine had coughed",
+  "location": "loc_crossing_4417",
+  "size": "CU",
+  "angle": "ground level",
+  "movement": "slow push-in",
+  "composition": "rail runs across the frame, wheel fills the right half",
+  "lighting": "key",
+  "visual_objective": "insert: front wheel stopped on the crossing, rail under the car, smoke from the bonnet",
+  "transition": "cut",
+  "characters": {},
+  "props": [
+   "car",
+   "crossing"
+  ],
+  "state": {
+   "train_x": -400,
+   "car": "stalled",
+   "barrier": "up",
+   "lamps": false,
+   "bonnet_smoke": true
+  }
+ },
+ {
+  "id": "shot_005",
+  "scene": "sc02_stall",
+  "start": 10.09,
+  "duration": 2.34,
+  "narration": "and stopped, right between the rails.",
+  "location": "loc_crossing_4417",
+  "size": "WS",
+  "angle": "eye level, front",
+  "movement": "static",
+  "composition": "car centred, rails across under it",
+  "lighting": "key",
+  "visual_objective": "car head-on in the middle of the crossing, both inside",
+  "transition": "cut",
+  "characters": {
+   "dad": {
+    "act": "sit_drive",
+    "expr": "worried",
+    "seat": "driver"
+   },
+   "maya": {
+    "act": "sit_drive",
+    "expr": "neutral",
+    "seat": "passenger"
+   }
+  },
+  "props": [
+   "car",
+   "crossing"
+  ],
+  "state": {
+   "train_x": -400,
+   "car": "stalled",
+   "barrier": "up",
+   "lamps": false
+  }
+ },
+ {
+  "id": "shot_006",
+  "scene": "sc02_stall",
+  "start": 12.43,
+  "duration": 1.27,
+  "narration": "The bells started.",
+  "location": "loc_crossing_4417",
+  "size": "CU",
+  "angle": "low",
+  "movement": "static, lamps flash",
+  "composition": "lamps upper third, sky behind",
+  "lighting": "key",
+  "visual_objective": "insert: twin red lamps lit on the crossbuck post",
+  "transition": "cut",
+  "characters": {},
+  "props": [
+   "car",
+   "crossing"
+  ],
+  "state": {
+   "train_x": -400,
+   "car": "stalled",
+   "barrier": "up",
+   "lamps": true
+  }
+ },
+ {
+  "id": "shot_007",
+  "scene": "sc02_stall",
+  "start": 13.7,
+  "duration": 1.63,
+  "narration": "The barriers came down.",
+  "location": "loc_crossing_4417",
+  "size": "MS",
+  "angle": "low",
+  "movement": "tilt down with the arm",
+  "composition": "arm sweeps the diagonal, car mid-frame",
+  "lighting": "key",
+  "visual_objective": "action: the arm lowers across the road behind the car",
+  "transition": "cut",
+  "characters": {
+   "dad": {
+    "act": "sit_drive",
+    "expr": "worried",
+    "seat": "driver"
+   },
+   "maya": {
+    "act": "sit_drive",
+    "expr": "fearful",
+    "seat": "passenger"
+   }
+  },
+  "props": [
+   "car",
+   "crossing"
+  ],
+  "state": {
+   "train_x": -400,
+   "car": "stalled",
+   "barrier": "down",
+   "lamps": true
+  }
+ },
+ {
+  "id": "shot_008",
+  "scene": "sc03_train",
+  "start": 15.33,
+  "duration": 2.7,
+  "narration": "Down the line, a steam train whistled.",
+  "location": "loc_crossing_4417",
+  "size": "EWS",
+  "angle": "low, telephoto",
+  "movement": "slow push",
+  "composition": "loco centre, rails converge to it",
+  "lighting": "key",
+  "visual_objective": "reveal: the train coming, steam, autumn hills",
+  "transition": "cut",
+  "characters": {},
+  "props": [
+   "car",
+   "train",
+   "crossing"
+  ],
+  "state": {
+   "train_x": -130,
+   "car": "stalled",
+   "barrier": "down",
+   "lamps": true,
+   "steam": true
+  }
+ },
+ {
+  "id": "shot_009",
+  "scene": "sc04_inside",
+  "start": 18.03,
+  "duration": 1.99,
+  "narration": "He tried the key once.",
+  "location": "loc_crossing_4417",
+  "size": "MCU",
+  "angle": "eye level through the windscreen",
+  "movement": "push-in",
+  "composition": "dad left third, Maya right, red lamp glow behind",
+  "lighting": "key",
+  "visual_objective": "tension: dad at the wheel, Maya beside him",
+  "transition": "cut",
+  "characters": {
+   "dad": {
+    "act": "sit_drive",
+    "expr": "worried",
+    "seat": "driver"
+   },
+   "maya": {
+    "act": "sit_drive",
+    "expr": "fearful",
+    "seat": "passenger"
+   }
+  },
+  "props": [
+   "car",
+   "train",
+   "crossing"
+  ],
+  "state": {
+   "train_x": -90,
+   "car": "stalled",
+   "barrier": "down",
+   "lamps": true,
+   "steam": true
+  }
+ },
+ {
+  "id": "shot_010",
+  "scene": "sc04_inside",
+  "start": 20.02,
+  "duration": 1.63,
+  "narration": "Then he stopped trying.",
+  "location": "loc_crossing_4417",
+  "size": "CU",
+  "angle": "eye level through the side window",
+  "movement": "static",
+  "composition": "face fills the upper half",
+  "lighting": "key",
+  "visual_objective": "decision on his face",
+  "transition": "cut",
+  "characters": {
+   "dad": {
+    "act": "sit_drive",
+    "expr": "angry",
+    "seat": "driver"
+   },
+   "maya": {
+    "act": "sit_drive",
+    "expr": "fearful",
+    "seat": "passenger"
+   }
+  },
+  "props": [
+   "car",
+   "train",
+   "crossing"
+  ],
+  "state": {
+   "train_x": -80,
+   "car": "stalled",
+   "barrier": "down",
+   "lamps": true
+  }
+ },
+ {
+  "id": "shot_011",
+  "scene": "sc04_inside",
+  "start": 21.65,
+  "duration": 1.4,
+  "narration": "Get out. Now.",
+  "location": "loc_crossing_4417",
+  "size": "MS",
+  "angle": "eye level, two-shot",
+  "movement": "quick push",
+  "composition": "two faces side by side through the glass",
+  "lighting": "key",
+  "visual_objective": "dialogue line, both faces readable",
+  "transition": "cut",
+  "characters": {
+   "dad": {
+    "act": "sit_drive",
+    "expr": "angry",
+    "seat": "driver"
+   },
+   "maya": {
+    "act": "sit_drive",
+    "expr": "fearful",
+    "seat": "passenger"
+   }
+  },
+  "props": [
+   "car",
+   "train",
+   "crossing"
+  ],
+  "state": {
+   "train_x": -75,
+   "car": "stalled",
+   "barrier": "down",
+   "lamps": true
+  }
+ },
+ {
+  "id": "shot_012",
+  "scene": "sc05_wrongway",
+  "start": 23.05,
+  "duration": 4.13,
+  "narration": "Maya pulled the other way, down the line. Dad, it's coming!",
+  "location": "loc_crossing_4417",
+  "size": "MS",
+  "angle": "eye level",
+  "movement": "static, slight handheld",
+  "composition": "tug of war across the frame",
+  "lighting": "key",
+  "visual_objective": "the wrong instinct: she pulls away from the train, he pulls toward it",
+  "transition": "cut",
+  "characters": {
+   "maya": {
+    "act": "run",
+    "expr": "fearful",
+    "t": 0.25,
+    "target": [
+     2.0,
+     -2.25,
+     0.95
+    ],
+    "pos": [
+     2.7,
+     -2.2
+    ],
+    "face": [
+     30,
+     -3
+    ]
+   },
+   "dad": {
+    "act": "hold_hand",
+    "expr": "angry",
+    "target": [
+     2.0,
+     -2.25,
+     0.95
+    ],
+    "pos": [
+     1.3,
+     -2.3
+    ],
+    "face": [
+     2.7,
+     -2.2
+    ]
+   }
+  },
+  "props": [
+   "car",
+   "train",
+   "crossing"
+  ],
+  "state": {
+   "train_x": -60,
+   "car": "stalled",
+   "barrier": "down",
+   "lamps": true,
+   "steam": true
+  }
+ },
+ {
+  "id": "shot_013",
+  "scene": "sc05_wrongway",
+  "start": 27.18,
+  "duration": 5.2,
+  "narration": "But he kept running toward it, off to the side, away from the rails.",
+  "location": "loc_crossing_4417",
+  "size": "WS",
+  "angle": "high angle",
+  "movement": "crane up",
+  "composition": "diagonal escape line, car and train both in frame",
+  "lighting": "key",
+  "visual_objective": "geography of the escape: toward the train AND away from the rails",
+  "transition": "cut",
+  "characters": {
+   "dad": {
+    "act": "run",
+    "expr": "angry",
+    "t": 0.3,
+    "pos": [
+     -6.6,
+     -6.4
+    ],
+    "face": [
+     -40.0,
+     -22.0
+    ]
+   },
+   "maya": {
+    "act": "run",
+    "expr": "fearful",
+    "t": 0.8,
+    "pos": [
+     -6.0,
+     -6.9
+    ],
+    "face": [
+     -40.0,
+     -22.0
+    ]
+   }
+  },
+  "props": [
+   "car",
+   "train",
+   "crossing"
+  ],
+  "state": {
+   "train_x": -40,
+   "car": "stalled",
+   "barrier": "down",
+   "lamps": true,
+   "steam": true
+  }
+ },
+ {
+  "id": "shot_014",
+  "scene": "sc06_impact",
+  "start": 32.38,
+  "duration": 1.99,
+  "narration": "The train hit the car",
+  "location": "loc_crossing_4417",
+  "size": "MCU",
+  "angle": "eye level, cab side",
+  "movement": "shake",
+  "composition": "driver in the cab cut-out, boiler leading to the car",
+  "lighting": "key",
+  "visual_objective": "the driver sees it too late through the open cab side",
+  "transition": "cut",
+  "characters": {
+   "driver": {
+    "act": "recoil",
+    "expr": "fearful",
+    "cab": true
+   }
+  },
+  "props": [
+   "car",
+   "train",
+   "crossing"
+  ],
+  "state": {
+   "train_x": -16,
+   "car": "stalled",
+   "barrier": "down",
+   "lamps": true,
+   "steam": true
+  }
+ },
+ {
+  "id": "shot_015",
+  "scene": "sc06_impact",
+  "start": 34.37,
+  "duration": 3.06,
+  "narration": "and threw every piece forward, down the line,",
+  "location": "loc_crossing_4417",
+  "size": "WS",
+  "angle": "low, side",
+  "movement": "static, debris passes",
+  "composition": "train left, debris spray right",
+  "lighting": "key",
+  "visual_objective": "mechanism: debris flies the way the train goes",
+  "transition": "cut",
+  "characters": {},
+  "props": [
+   "car",
+   "train",
+   "crossing"
+  ],
+  "state": {
+   "train_x": -7.6,
+   "car": "stalled",
+   "barrier": "down",
+   "lamps": true,
+   "steam": true
+  }
+ },
+ {
+  "id": "shot_016",
+  "scene": "sc06_impact",
+  "start": 37.43,
+  "duration": 2.34,
+  "narration": "exactly where Maya wanted to run.",
+  "location": "loc_crossing_4417",
+  "size": "MS",
+  "angle": "eye level, over the shoulder",
+  "movement": "slow push",
+  "composition": "two-shot from behind, wreck far right",
+  "lighting": "key",
+  "visual_objective": "realisation: they look down the line at the wreck",
+  "transition": "cut",
+  "characters": {
+   "dad": {
+    "act": "stand",
+    "expr": "worried",
+    "pos": [
+     -12.0,
+     -12.0
+    ],
+    "face": [
+     20,
+     2
+    ]
+   },
+   "maya": {
+    "act": "stand",
+    "expr": "surprised",
+    "pos": [
+     -11.3,
+     -12.5
+    ],
+    "face": [
+     20,
+     2
+    ]
+   }
+  },
+  "props": [
+   "car",
+   "train",
+   "crossing"
+  ],
+  "state": {
+   "train_x": 45,
+   "car": "debris",
+   "barrier": "down",
+   "lamps": true,
+   "steam": true
+  }
+ },
+ {
+  "id": "shot_017",
+  "scene": "sc07_explain",
+  "start": 39.77,
+  "duration": 2.34,
+  "narration": "You see, a train can't swerve,",
+  "location": "loc_crossing_4417",
+  "size": "EWS",
+  "angle": "bird's-eye",
+  "movement": "static",
+  "composition": "track horizontal, red zone ahead of the train, green zone beside and behind",
+  "lighting": "key",
+  "visual_objective": "explanation: the danger zone ahead of the train, the safe zone toward it and away from the rails",
+  "transition": "cut",
+  "characters": {},
+  "props": [
+   "car",
+   "train",
+   "crossing"
+  ],
+  "state": {
+   "train_x": -30,
+   "car": "stalled",
+   "barrier": "up",
+   "lamps": false,
+   "zones": true,
+   "steam": true
+  }
+ },
+ {
+  "id": "shot_018",
+  "scene": "sc07_explain",
+  "start": 42.11,
+  "duration": 1.99,
+  "narration": "and it can't stop quickly.",
+  "location": "loc_crossing_4417",
+  "size": "WS",
+  "angle": "low, side",
+  "movement": "tracking with the train",
+  "composition": "loco crossing the frame left to right",
+  "lighting": "key",
+  "visual_objective": "the braking train sliding past",
+  "transition": "cut",
+  "characters": {},
+  "props": [
+   "car",
+   "train",
+   "crossing"
+  ],
+  "state": {
+   "train_x": 50,
+   "car": "debris",
+   "barrier": "down",
+   "lamps": false,
+   "steam": true
+  }
+ },
+ {
+  "id": "shot_019",
+  "scene": "sc07_explain",
+  "start": 44.1,
+  "duration": 3.06,
+  "narration": "Whatever it hits flies the way it's going.",
+  "location": "loc_crossing_4417",
+  "size": "WS",
+  "angle": "ground level, along the rails",
+  "movement": "static",
+  "composition": "rails lead the eye to the debris and the stopped train",
+  "lighting": "key",
+  "visual_objective": "debris strewn ahead along the line",
+  "transition": "cut",
+  "characters": {},
+  "props": [
+   "car",
+   "train",
+   "crossing"
+  ],
+  "state": {
+   "train_x": 75,
+   "car": "debris",
+   "barrier": "down",
+   "lamps": false
+  }
+ },
+ {
+  "id": "shot_020",
+  "scene": "sc08_rule",
+  "start": 47.16,
+  "duration": 4.13,
+  "narration": "So you run toward the train and away from the tracks.",
+  "location": "loc_crossing_4417",
+  "size": "MS",
+  "angle": "eye level, two-shot",
+  "movement": "slow arc",
+  "composition": "dad points out of frame left, Maya watches",
+  "lighting": "key",
+  "visual_objective": "the rule, shown with a gesture",
+  "transition": "cut",
+  "characters": {
+   "dad": {
+    "act": "point",
+    "expr": "neutral",
+    "target": [
+     -30,
+     -9,
+     1.4
+    ],
+    "pos": [
+     -11.6,
+     -11.8
+    ],
+    "face": [
+     -30,
+     -9
+    ]
+   },
+   "maya": {
+    "act": "stand",
+    "expr": "thinking",
+    "pos": [
+     -10.6,
+     -12.4
+    ],
+    "face": [
+     -11.6,
+     -11.8
+    ]
+   }
+  },
+  "props": [
+   "car",
+   "train",
+   "crossing"
+  ],
+  "state": {
+   "train_x": 75,
+   "car": "debris",
+   "barrier": "down",
+   "lamps": false
+  }
+ },
+ {
+  "id": "shot_021",
+  "scene": "sc09_call",
+  "start": 51.29,
+  "duration": 4.49,
+  "narration": "Then he called the number on the blue sign by the crossing,",
+  "location": "loc_crossing_4417",
+  "size": "MS",
+  "angle": "eye level",
+  "movement": "pan with the walk",
+  "composition": "sign and dad on the right third",
+  "lighting": "key",
+  "visual_objective": "second rule: call the number on the sign",
+  "transition": "cut",
+  "characters": {
+   "dad": {
+    "act": "phone",
+    "expr": "neutral",
+    "pos": [
+     -4.3,
+     -5.55
+    ],
+    "face": [
+     -5.1,
+     -5.6
+    ]
+   },
+   "maya": {
+    "act": "stand",
+    "expr": "neutral",
+    "pos": [
+     -3.5,
+     -4.7
+    ],
+    "face": [
+     -5.1,
+     -5.6
+    ]
+   }
+  },
+  "props": [
+   "car",
+   "train",
+   "crossing"
+  ],
+  "state": {
+   "train_x": 75,
+   "car": "debris",
+   "barrier": "down",
+   "lamps": false
+  }
+ },
+ {
+  "id": "shot_022",
+  "scene": "sc09_call",
+  "start": 55.78,
+  "duration": 3.06,
+  "narration": "so the railway could stop the next train.",
+  "location": "loc_crossing_4417",
+  "size": "CU",
+  "angle": "eye level",
+  "movement": "static",
+  "composition": "sign fills the frame centre",
+  "lighting": "key",
+  "visual_objective": "insert: the sign with the number and crossing ID, readable",
+  "transition": "cut",
+  "characters": {},
+  "props": [
+   "car",
+   "train",
+   "crossing"
+  ],
+  "state": {
+   "train_x": 75,
+   "car": "debris",
+   "barrier": "down",
+   "lamps": false
+  }
+ },
+ {
+  "id": "shot_023",
+  "scene": "sc10_end",
+  "start": 58.84,
+  "duration": 2.7,
+  "narration": "Maya still thinks his rules are embarrassing.",
+  "location": "loc_crossing_4417",
+  "size": "MCU",
+  "angle": "slightly low",
+  "movement": "push-in",
+  "composition": "Maya large, dad soft behind",
+  "lighting": "key",
+  "visual_objective": "character beat: her eye-roll",
+  "transition": "cut",
+  "characters": {
+   "maya": {
+    "act": "stand",
+    "expr": "smug",
+    "pos": [
+     -3.6,
+     -6.6
+    ],
+    "face": [
+     -1.8,
+     -8.6
+    ]
+   },
+   "dad": {
+    "act": "phone",
+    "expr": "neutral",
+    "pos": [
+     -4.3,
+     -5.55
+    ],
+    "face": [
+     -5.1,
+     -5.6
+    ]
+   }
+  },
+  "props": [
+   "car",
+   "train",
+   "crossing"
+  ],
+  "state": {
+   "train_x": 75,
+   "car": "debris",
+   "barrier": "down",
+   "lamps": false
+  }
+ },
+ {
+  "id": "shot_024",
+  "scene": "sc10_end",
+  "start": 61.54,
+  "duration": 2.7,
+  "narration": "She also knows every one of them.",
+  "location": "loc_crossing_4417",
+  "size": "WS",
+  "angle": "eye level, in front",
+  "movement": "pull back",
+  "composition": "two figures on the road centre, crossing behind",
+  "lighting": "key",
+  "visual_objective": "payoff: walking home together, the crossing behind them",
+  "transition": "fade out",
+  "characters": {
+   "dad": {
+    "act": "walk",
+    "expr": "happy",
+    "t": 0.2,
+    "pos": [
+     -1.2,
+     -14.0
+    ],
+    "face": [
+     -1.2,
+     -40
+    ]
+   },
+   "maya": {
+    "act": "walk",
+    "expr": "happy",
+    "t": 0.7,
+    "pos": [
+     -0.4,
+     -14.3
+    ],
+    "face": [
+     -0.4,
+     -40
+    ]
+   }
+  },
+  "props": [
+   "car",
+   "train",
+   "crossing"
+  ],
+  "state": {
+   "train_x": 400,
+   "car": "debris",
+   "barrier": "up",
+   "lamps": false
+  }
+ }
+]
