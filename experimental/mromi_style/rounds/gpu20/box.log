@@ -1,0 +1,29 @@
+==LOG== [0s] start branch=claude/peaceful-maxwell-y030s6 videos=25_toaster mode=all
+NVIDIA GeForce RTX 3060, 595.71.05
+==LOG== [0s] source download
+==LOG== [26s] source ok (f9cfdba)
+==LOG== [26s] node v22.12.0
+==LOG== [27s] venv ok (uv)
+==LOG== [34s] npm ok
+==LOG== [34s] chrome download
+==LOG== [42s] apt ok
+==LOG== [42s] python ok
+==LOG== [44s] assets ok
+==LOG== 46 of 46 models ok
+==LOG== [44s] assets: 62 models, 57 pbr files (495M)
+==LOG== [44s] setup done: chrome=/w/experimental/mromi_style/kit/node_modules/.remotion/chrome-headless-shell/158.0.8127.2-remotion-v3/linux64/chrome-headless-shell-linux64/chrome-headless-shell
+==LOG== [44s] nvidia graphics libs: egl vendor files: /etc/glvnd/egl_vendor.d:  /usr/share/glvnd/egl_vendor.d: 10_nvidia.json 50_mesa.json  | libEGL_nvidia.so.0 libEGL_nvidia.so.595.71.05 libGLX_nvidia.so.0 libGLX_nvidia.so.595.71.05 libnvidia-glcore.so.595.71.05  | vulkan icd: /etc/vulkan/icd.d: nvidia_icd.json  /usr/share/vulkan/icd.d: intel_hasvk_icd.x86_64.json intel_icd.x86_64.json lvp_icd.x86_64.json radeon_icd.x86_64.json virtio_icd.x86_64.json 
+==LOG== [44s] GL probe: bundle 25_toaster
+==LOG== [66s] bundle 22s
+==LOG== [66s] GL probe angle-egl
+==OUT== 25_toaster.glstill.png 1082036
+==LOG== [85s] GL angle-egl works (19s for one still)
+==LOG== [85s] using GL=angle-egl P=4
+==LOG== [211s] 25_toaster: PLAN BUILD: FAIL
+==LOG== [331s] 25_toaster: GATES: FAIL  hard=7  waived=1  warnings=9
+==OUT== 25_toaster.checks.txt 2995
+==LOG== [685s] 25_toaster: review stills 354s
+==OUT== 25_toaster.sheet.jpg 577630
+==LOG== [959s] 25_toaster: render 274s: Saved /tmp/25_toaster.full.mp4
+==OUT== 25_toaster.mp4 36546412
+==LOG== [970s] all done
