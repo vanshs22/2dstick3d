@@ -44,6 +44,7 @@ export function secAngles(lateral: (g: number) => number, f: number, dir: number
 
 // ---------- textures (own canvases: charparts' mk() is private) ----------
 const cache = new Map<string, PartTex>();
+export const secCache = cache;   // CharDump exports these textures too (ties, tails, tufts)
 function tex(key: string, w: number, h: number, ax: number, ay: number, draw: (g: CanvasRenderingContext2D) => void): PartTex {
   const hit = cache.get(key); if (hit) return hit; const ppm = 1700;
   const c = document.createElement('canvas'); c.width = Math.ceil(w * ppm); c.height = Math.ceil(h * ppm);

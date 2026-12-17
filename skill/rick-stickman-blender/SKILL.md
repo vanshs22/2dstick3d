@@ -6,6 +6,10 @@ description: Make a short vertical story clip (10-30 s) in the Rick's Clips look
 # rick-stickman-blender (a Blender copy of rick-stickman-3d, same story, same shots)
 The story, voice, word times, shot list and props come from `rick-stickman-3d` (`$K/src/videos/<id>/`). This skill only changes the renderer: a Blender scene script builds the world, the stickman and the cameras from the same plan, Cycles renders it, ffmpeg adds captions and the voice mix. See `references/LAYERS.md` for what each layer is and why, `references/COMPARE.md` for the measured comparison with the kit.
 
+## Build order (read first)
+Every outdoor set is built in five stages, each with a check render: model, colour/materials, light/shadow, depth, grade. The manual, with the code and the checks, is `docs/BLENDER_BUILD_GUIDE.md`. The code is `tools/world_v2.py`, `build(sc, stage=N)`. Check renders come from `scenes/world_stages.py`. Dense things (forest, bushes, grass, flowers) are Geometry Nodes instances, never copied objects.
+The cast is the kit's own characters, never Blender sticks: `tools/kit_cast.py` (cast list, kit `CastDump` render, `chardump_pack.py`, then `Cast.place`). Compare each frame to its reference with `scenes/ref_side.py`.
+
 ## Files
 - `tools/sbl.py`: the library (sky + sun + mist, grass with wind (geometry nodes), swaying trees, air specks with a wind field, glTF import, text signs, inverted-hull ink, the `Stick` character with analytic 2-bone IK keyed every frame, cameras with depth of field, compositor haze + grade).
 - `scenes/toaster_clip.py`: the 12 s clip of 25_toaster (five shots). Copy it for a new story: shots are `shot(name, f0, f1, cam_a, cam_b, target_a, target_b, focal, fstop)`, acting is the per-frame `if t < ...` block.

@@ -5,6 +5,7 @@ import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
 import {getInputProps} from 'remotion';
 import {partCache} from '../chars/charparts';
+import {secCache} from '../chars/secondary';
 const SENT = new Set<string>();
 const vis = (o: THREE.Object3D) => { for (let q: THREE.Object3D | null = o; q; q = q.parent) if (!q.visible) return false; return true; };
 export const CharDump: React.FC<{f: number}> = ({f}) => {
@@ -17,7 +18,7 @@ export const CharDump: React.FC<{f: number}> = ({f}) => {
       const pk = (o as any).userData?.pk; if (!pk || !vis(o)) return;
       rows.push([o.uuid.slice(0, 8), pk, Array.from(o.matrixWorld.elements, (v) => Math.round(v * 1e5) / 1e5)]);
       const base = pk.replace('#far', '');
-      if (!SENT.has(base)) { const t = partCache.get(base); if (t) { SENT.add(base); const c = (t.tex as any).image as HTMLCanvasElement; console.log('CHT ' + JSON.stringify([base, t.w, t.h, c.toDataURL('image/png')])); } }
+      if (!SENT.has(base)) { const t = partCache.get(base) ?? secCache.get(base); if (t) { SENT.add(base); const c = (t.tex as any).image as HTMLCanvasElement; console.log('CHT ' + JSON.stringify([base, t.w, t.h, c.toDataURL('image/png')])); } }
     });
     console.log('CHD ' + JSON.stringify([f, rows]));
   });

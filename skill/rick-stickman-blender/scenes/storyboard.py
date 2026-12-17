@@ -5,7 +5,7 @@ Usage: python3 storyboard.py --film <film dir with shots.json> --out <storyboard
 import sys, os, json, argparse, math, random, time, shutil, bpy
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.join(HERE, '..', 'tools'), os.path.join(HERE, '..', 'vendor', 'el4cteo')]
-import sbl, rail_assets as ra, world_real as wr, character_rig as cr, camera_frame
+import sbl, rail_assets as ra, world_v2 as wr, kit_cast as kc, camera_frame
 from mathutils import Vector
 
 ap = argparse.ArgumentParser(); ap.add_argument('--film', required=True); ap.add_argument('--out', required=True); ap.add_argument('--res', default='720x1280')
@@ -17,7 +17,7 @@ for d in ('frames', 'keyframes', 'metadata'): os.makedirs(os.path.join(a.out, d)
 # ---------- location (built once) ----------
 t0 = time.time()
 sc = sbl.reset(fps=30, frames=1, res=(W, H)); sbl.render_settings(sc, samples=a.samples, gpu=False, motion_blur=False)
-world = wr.build(sc, 'autumn'); terr = world['terrain']
+world = wr.build(sc, 'autumn', stage=5); terr = world['terrain']   # staged world: docs/BLENDER_BUILD_GUIDE.md
 ra.track(300); ROAD_Z = 0.395
 sbl.box('road', size=(7.0, 44, 0.1), loc=(0, 0, ROAD_Z - 0.05), mat=ra.M('asphalt', '#3d3d41', rough=0.9))
 for i in range(10):
@@ -40,12 +40,9 @@ shards = []
 for i in range(34):
     sz = (rnd.uniform(0.12, 0.6), rnd.uniform(0.08, 0.5), rnd.uniform(0.03, 0.12)); shards.append(sbl.box(f'shard{i}', size=sz, loc=(0, 0, -20), mat=SH_MATS[i % 4], bevel=0.01))
 SHARD_POS = [(rnd.uniform(3, 34), max(-4.5, min(4.5, rnd.gauss(0.6, 1.8))), rnd.uniform(0, 6.28), rnd.uniform(0, 6.28)) for _ in shards]
-cast = {cid: cr.make(cid) for cid in ('dad', 'maya', 'driver')}
-CAST_PARTS = {}
-for cid, ac in cast.items():
-    objs = set(bpy.data.collections['CH_' + cid].all_objects)
-    for o in list(objs): objs |= set(o.children_recursive)
-    CAST_PARTS[cid] = [(o, o.hide_render) for o in objs]
+# the cast are the kit's own characters (skill/rick-stickman-3d): card art dumped from the kit rig, one pose per shot (tools/kit_cast.py)
+KC = kc.Cast(os.path.join(HERE, '..', 'film_spec', 'wrong_way_cast')); cast = ('dad', 'maya', 'driver')
+SCALE = {'dad': 1.25, 'maya': 1.25, 'driver': 1.25}   # kit metres -> this set's metres (kit adult ~1.3 m; the set's car is 1.45 m tall)
 cam_d = bpy.data.cameras.new('cam'); cam_d.sensor_fit = 'VERTICAL'; cam_d.sensor_height = 24.9; cam_d.clip_end = 3000; cam_d.dof.use_dof = True
 cam = bpy.data.objects.new('cam', cam_d); sbl.link(cam); sc.camera = cam
 print(f'location built in {time.time() - t0:.0f}s', flush=True)
@@ -80,14 +77,14 @@ def place(cid, d):
     else:
         x, y = d['pos']; pos = (x, y, ground(x, y)); yaw = yaw_to(pos, d['face']) if d.get('face') else 0.0
         if tgt is not None: tgt = (tgt[0], tgt[1], tgt[2] + pos[2])
-    cast[cid].pose_frame(1, pos, yaw=yaw, act=act, expr=d.get('expr', 'neutral'), t=d.get('t', 0.0), target=tgt)
+    KC.place(cid, d, pos, yaw, tuple(cam.location), SCALE[cid])
     lint = None
     if tgt is not None and act in ('point', 'reach', 'hold_hand'):
         fwd = Vector((math.sin(yaw), -math.cos(yaw), 0)); v = Vector(tgt) - Vector(pos); v.z = 0
         if v.length > 0.05 and fwd.dot(v.normalized()) < -0.2: lint = f'{cid}: {act} target behind the body'
     return lint
 def subjects(name):
-    if name in cast: return [cast[name].s.head.name]
+    if name in cast: return [o.name for o in KC.live.get(name, [])[1:] if o.get('pk', '').startswith(('head', 'eyes', 'mouth'))]
     if name == 'car': return [max(rig_meshes(car), key=lambda o: o.dimensions.length).name]
     if name == 'train': return [max((o for o in rig_meshes(L) if o not in steam), key=lambda o: o.dimensions.x).name]
     if name == 'signal': return [o.name for o in rig_meshes(next(R for R in xing if R.root.name.startswith('crossing_signal-1'))) if o.matrix_world.translation.z > 2.2]
@@ -97,12 +94,14 @@ def subjects(name):
     return []
 def occluded(cid):
     """ray from the camera to the head: anything solid first (glass is skipped) = occluded"""
-    head = cast[cid].s.head; tgt = head.matrix_world.translation; org = cam.matrix_world.translation.copy(); dg = bpy.context.evaluated_depsgraph_get()
+    hc = [o for o in KC.live.get(cid, [])[1:] if o.get('pk', '').startswith('head')]
+    if not hc: return None
+    tgt = hc[0].matrix_world.translation.copy(); org = cam.matrix_world.translation.copy(); dg = bpy.context.evaluated_depsgraph_get()
     for _ in range(6):
         d = tgt - org; dist = d.length
         hit, loc, nrm, idx, ob, mx = sc.ray_cast(dg, org, d.normalized(), distance=dist - 0.05)
         if not hit: return None
-        if ob.name.startswith(cid) or (ob.parent and ob.parent.name.startswith(cid)) or ob in cast[cid].s.head.children_recursive: return None
+        if ob.name.startswith('KC_' + cid): return None
         mats = [s.material.name for s in ob.material_slots if s.material]
         if not any('glass' in m for m in mats): return ob.name
         org = loc + d.normalized() * 0.02
@@ -118,11 +117,10 @@ for shot in SPEC['shots']:
         st = dict(shot['state']); st.update(k.get('state', {})); apply_state(st)
         chars = {c: dict(d) for c, d in shot['characters'].items()}
         for c, over in k.get('characters', {}).items(): chars.setdefault(c, {}).update(over)
-        for cid, actor in cast.items():   # hide every part of an absent actor, including parented props (hat) that live outside its collection
-            hid = cid not in chars; bpy.data.collections['CH_' + cid].hide_render = hid
-            for o, h0 in CAST_PARTS[cid]: o.hide_render = True if hid else h0
-        lints = [l for c, d in chars.items() for l in [place(c, d)] if l]
+        KC.clear()   # cards are rebuilt per shot: an absent actor simply has none
         cm = k.get('camera', shot['camera']); cam.location = cm['loc']; cam.rotation_euler = cm['euler'] if 'euler' in cm else (Vector(cm['tgt']) - Vector(cm['loc'])).to_track_quat('-Z', 'Y').to_euler()
+        bpy.context.view_layer.update()   # the cards face the camera: place it first
+        lints = [l for c, d in chars.items() for l in [place(c, d)] if l]
         cam_d.lens = cm['lens']; cam_d.dof.aperture_fstop = cm.get('fstop', 8.0); cam_d.dof.focus_distance = (Vector(cm['tgt']) - Vector(cm['loc'])).length
         for o in bpy.data.objects: o.visible_camera = not any(o.name.startswith(p) for p in shot.get('cutaway', []))
         bpy.context.view_layer.update()
