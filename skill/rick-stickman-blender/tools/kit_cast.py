@@ -94,7 +94,7 @@ class Cast:
             o = bpy.data.objects.new(f'KC_{cid}_{cid_}', self.meshes[base]); bpy.context.scene.collection.objects.link(o); o.parent = root
             kb = Matrix(((m[0], m[3], m[6], m[9]), (m[1], m[4], m[7], m[10]), (m[2], m[5], m[8], m[11]), (0, 0, 0, 1)))
             o.matrix_parent_inverse = Matrix.Identity(4); o.matrix_basis = cb.P @ kb @ cb.PI   # same mapping as cards_blender.build_cards
-            o['pk'] = base; o.visible_shadow = True; o.visible_glossy = False; objs.append(o)
+            o['pk'] = base; o.pass_index = 7; o.visible_shadow = True; o.visible_glossy = False; objs.append(o)   # 7 = world_v2.CARD_INDEX: graded separately
         self.live[cid] = objs; return root
 
 if __name__ == '__main__':

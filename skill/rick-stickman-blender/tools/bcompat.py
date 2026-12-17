@@ -69,6 +69,13 @@ def vignette_mask(nt, w=1.05, h=0.95, blur_px=260):
     nt.links.new(e.outputs[0], b.inputs['Image'])
     return b.outputs[0]
 
+def id_mask(nt, index, aa=True):
+    """object-index mask (anti-aliased); returns (input socket for IndexOB, output socket)"""
+    n = nt.nodes.new('CompositorNodeIDMask')
+    if V5: n.inputs['Index'].default_value = index; n.inputs['Anti-Alias'].default_value = aa
+    else: n.index = index; n.use_antialiasing = aa
+    return n.inputs[0], n.outputs[0]
+
 def sky_physical(sk, air=1.3, dust=1.8, ozone=1.0):
     """physical sky in either version"""
     if V5:

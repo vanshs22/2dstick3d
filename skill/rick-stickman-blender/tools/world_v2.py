@@ -38,6 +38,7 @@ THEMES = {
     'sunset':        dict(sun_el=7, sun_az=-100, sun_e=5.2, sun_col='#ff9c58', sun_ang=1.0, sky=0.55, exp=0.45, look='AgX - Punchy',
                           lift=(1.0, 0.97, 1.03), gamma=(1.05, 0.99, 0.94), gain=(1.10, 1.0, 0.88), sat=1.2, haze=0.5, glare=0.22, vig=0.50),
 }
+CARD_INDEX = 7   # object pass index of kit character cards (kit_cast, cards_blender)
 DEFAULT_THEME = {'autumn': 'warm_autumn', 'summer': 'bright_summer'}
 
 ROAD_HALF, TRACK_HALF, ROAD_LEN = 3.6, 2.6, 22.0
@@ -78,7 +79,26 @@ def terrain(size=520, res=300):
         flower = grass * 0.35 * (1 - smooth(20, 40, r))
         for k, w in (('forest', max(forest, hedge)), ('grass', grass), ('bush', bush), ('flower', flower)):
             if w > 0.001: G[k].add([v.index], w, 'REPLACE')
+    for k in ('mask_low', 'mask_tall'): me.attributes.new(k, 'FLOAT', 'POINT').data.foreach_set('value', [1.0] * len(me.vertices))   # per-shot masks (shot_mask)
     return o
+
+def shot_mask(terr, cam_loc=None, cam_target=None, subjects=(), r_low=2.5, r_tall=4.0, fg=7.0):   # radii >= the terrain grid (1.7 m): the masks are per vertex
+    """shot-aware vegetation (Part 5): multiply the scatter densities so grass, flowers, bushes and trees never hide the subjects or fill the lens.
+    subjects: (x, y) points (actors, wheels, props); within r_low grass/flowers thin to 25 %, within r_tall no bushes or trees.
+    camera: within fg metres in front of the lens (a 70 deg cone) no bushes/trees and grass at 35 %. Call per shot; shot_mask(terr) resets."""
+    import numpy as np
+    me = terr.data; n = len(me.vertices); co = np.empty(n * 3, np.float32); me.vertices.foreach_get('co', co); xy = co.reshape(-1, 3)[:, :2]
+    low = np.ones(n, np.float32); tall = np.ones(n, np.float32)
+    def ramp(d, r): return np.clip((d - r * 0.6) / (r * 0.4), 0, 1)
+    for p in subjects:
+        d = np.hypot(xy[:, 0] - p[0], xy[:, 1] - p[1]); low = np.minimum(low, 0.25 + 0.75 * ramp(d, r_low)); tall = np.minimum(tall, ramp(d, r_tall))
+    if cam_loc is not None and cam_target is not None:
+        c = np.array(cam_loc[:2], np.float32); f = np.array(cam_target[:2], np.float32) - c; f /= max(np.linalg.norm(f), 1e-6)
+        v = xy - c; d = np.linalg.norm(v, axis=1); cos = (v @ f) / np.maximum(d, 1e-6)
+        front = (cos > math.cos(math.radians(35))) | (d < 1.5); k = ramp(d, fg)
+        low = np.where(front, np.minimum(low, 0.35 + 0.65 * k), low); tall = np.where(front, np.minimum(tall, k), tall)
+    me.attributes['mask_low'].data.foreach_set('value', low); me.attributes['mask_tall'].data.foreach_set('value', tall); me.update()
+    return float(low.mean()), float(tall.mean())
 
 def _noisy_blob(bm, c, r, seed, squash=0.82):
     """leaf cluster: icosphere with low-frequency lumps (reads as a painted canopy clump, not a ball)"""
@@ -172,7 +192,7 @@ def prototypes(P):
     coll('lib_flowers', fl)
     return lib
 
-def _gn_scatter(name, coll, group, density, dist_min, scale, seed, tilt=0.0, align=False):
+def _gn_scatter(name, coll, group, density, dist_min, scale, seed, tilt=0.0, align=False, mask=None):
     """Geometry Nodes: Distribute Points on Faces (Poisson, density from a vertex group) -> Instance on Points (random pick, yaw, scale) -> join with the input"""
     ng = bpy.data.node_groups.new(name, 'GeometryNodeTree'); I = ng.interface
     I.new_socket('Geometry', in_out='INPUT', socket_type='NodeSocketGeometry'); I.new_socket('Geometry', in_out='OUTPUT', socket_type='NodeSocketGeometry')
@@ -180,7 +200,11 @@ def _gn_scatter(name, coll, group, density, dist_min, scale, seed, tilt=0.0, ali
     dp = N.new('GeometryNodeDistributePointsOnFaces'); dp.distribute_method = 'POISSON'
     dp.inputs['Distance Min'].default_value = dist_min; dp.inputs['Density Max'].default_value = density; dp.inputs['Seed'].default_value = seed
     na = N.new('GeometryNodeInputNamedAttribute'); na.data_type = 'FLOAT'; na.inputs['Name'].default_value = group
-    L.new(gi.outputs[0], dp.inputs['Mesh']); L.new(na.outputs['Attribute'], dp.inputs['Density Factor'])
+    L.new(gi.outputs[0], dp.inputs['Mesh']); dens_out = na.outputs['Attribute']
+    if mask:   # density x per-shot mask attribute (shot_mask)
+        mk = N.new('GeometryNodeInputNamedAttribute'); mk.data_type = 'FLOAT'; mk.inputs['Name'].default_value = mask
+        mul = N.new('ShaderNodeMath'); mul.operation = 'MULTIPLY'; L.new(dens_out, mul.inputs[0]); L.new(mk.outputs['Attribute'], mul.inputs[1]); dens_out = mul.outputs[0]
+    L.new(dens_out, dp.inputs['Density Factor'])
     ci = N.new('GeometryNodeCollectionInfo'); ci.inputs['Collection'].default_value = coll; ci.inputs['Separate Children'].default_value = True; ci.inputs['Reset Children'].default_value = True
     ip = N.new('GeometryNodeInstanceOnPoints'); ip.inputs['Pick Instance'].default_value = True
     ri = N.new('FunctionNodeRandomValue'); ri.data_type = 'INT'; ri.inputs[4].default_value = 0; ri.inputs[5].default_value = 997; ri.inputs['Seed'].default_value = seed + 1
@@ -198,7 +222,7 @@ def scatter(terr, lib, dens=1.0):
                                           ('gn_bush', 'lib_bushes', 'bush', 0.10, 1.6, (0.6, 1.4), 21, 0.1),
                                           ('gn_grass', 'lib_grass', 'grass', 14.0, 0.12, (0.6, 1.1), 31, 0.25),
                                           ('gn_flower', 'lib_flowers', 'flower', 1.2, 0.3, (0.8, 1.3), 41, 0.2)):
-        m = terr.modifiers.new(nm, 'NODES'); m.node_group = _gn_scatter(nm, lib[c], g, d * dens, dm, s, sd, tilt)
+        m = terr.modifiers.new(nm, 'NODES'); m.node_group = _gn_scatter(nm, lib[c], g, d * dens, dm, s, sd, tilt, mask='mask_tall' if g in ('forest', 'bush') else 'mask_low')
 
 def hills_far(P, layers=4, seed=1):
     """ridges past the terrain edge: each farther ridge lighter and bluer (aerial perspective baked into the colour as well as the mist)"""
@@ -347,6 +371,7 @@ def grade(sc, P, T, haze_amount=None, graded=True):
     ms = bcompat.math(nt, 'MULTIPLY', haze_amount, clamp=True); L.new(mm.outputs[0], ms.inputs[0])
     hz = N.new('CompositorNodeRGB'); hz.outputs[0].default_value = sbl.hexlin(P['haze'])
     mx = bcompat.Mix(nt); L.new(ms.outputs[0], mx.fac); L.new(rl.outputs['Image'], mx.a); L.new(hz.outputs[0], mx.b); last = mx.out
+    pre = last   # hazed, ungraded: the kit cards take this branch (see CARD_INDEX below)
     if graded:
         if T['glare'] > 0: _, gi, go = bcompat.glare_fog(nt, threshold=1.6, amount=T['glare'])   # el4cteo compositing rule: threshold above ordinary diffuse highlights, only lamps and the sun side glow; L.new(last, gi); last = go
         _, ci, co = bcompat.color_balance(nt, T['lift'], T['gamma'], T['gain']); L.new(last, ci); last = co
@@ -354,6 +379,13 @@ def grade(sc, P, T, haze_amount=None, graded=True):
         if T['vig'] > 0:
             inv = bcompat.Mix(nt); inv.a.default_value = (1 - T['vig'], 1 - T['vig'] * 1.1, 1 - T['vig'] * 1.05, 1); inv.b.default_value = (1, 1, 1, 1)
             L.new(bcompat.vignette_mask(nt), inv.fac); vm = bcompat.Mix(nt, 'MULTIPLY', 1.0); L.new(last, vm.a); L.new(inv.out, vm.b); last = vm.out
+        # kit cards (pass_index CARD_INDEX) skip colour balance, saturation and bloom and cancel the view exposure, so the flat art keeps its own colours
+        # (the white head stays white under warm, sunset or interior themes; tests/test_render_bpy.py FaceWhite)
+        sc.view_layers[0].use_pass_object_index = True
+        k = bcompat.math(nt, 'MULTIPLY', 2.0 ** -sc.view_settings.exposure); cm = bcompat.Mix(nt, 'MULTIPLY', 1.0); L.new(pre, cm.a); cm.b.default_value = (2.0 ** -sc.view_settings.exposure,) * 3 + (1,)
+        mi, mo = bcompat.id_mask(nt, CARD_INDEX); L.new(rl.outputs['Object Index' if bcompat.V5 else 'IndexOB'], mi)
+        sel = bcompat.Mix(nt); L.new(mo, sel.fac); L.new(last, sel.a); L.new(cm.out, sel.b); last = sel.out
+        nt.nodes.remove(k)
     L.new(last, comp.inputs[0])
 
 # ======================================================================== runner
