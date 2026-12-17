@@ -83,7 +83,7 @@
   "scene": "garden_day",
   "intent": "follow",
   "sub": "goldman+prop:ore_pit",
-  "from": "FS",
+  "from": "WS",
   "move": "swing",
   "curve": "lin",
   "start": 9.95,
