@@ -612,7 +612,7 @@ export function localLightAt(q: [number, number, number]): string | undefined {
 const AddCtx = React.createContext<string | undefined>(undefined);
 const Part: React.FC<{p: PartTex; x?: number; y?: number; z?: number; sx?: number; sy?: number; far?: boolean}> = ({p, x = 0, y = 0, z = 0, sx = 1, sy = 1, far}) => {
   const add = React.useContext(AddCtx);
-  return <mesh geometry={unit} material={mat(p, far, add)} position={[(p.w / 2 - p.ax) * sx + x, (p.ay - p.h / 2) * sy + y, z]} scale={[p.w * sx, p.h * sy, 1]} layers={NOINK} />;
+  return <mesh geometry={unit} material={mat(p, far, add)} position={[(p.w / 2 - p.ax) * sx + x, (p.ay - p.h / 2) * sy + y, z]} scale={[p.w * sx, p.h * sy, 1]} layers={NOINK} userData={{pk: p.key + (far ? '#far' : '')}} />;
 };
 /** BLEND - CAST SHADOW: cards are flat, so an invisible 3D body (legs, torso, head at the pose's real heights) casts the character's
  *  shadow onto grass, stumps and props, like the hidden shadow casters of HD-2D games. The blob stays as the contact shadow. */

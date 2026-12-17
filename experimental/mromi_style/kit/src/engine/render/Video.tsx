@@ -28,6 +28,7 @@ import {WORDS} from '@story/timeline';
 import {chunkCaps} from '../look/captions';
 import * as TK from '@story/takes';
 import {Cards, type CardSpec} from './cards';
+import {CharDump} from '../check/CharDump';
 const CARDS = ((TK as any).CARDS ?? []) as CardSpec[];   // optional: a story without cards exports none
 const CAPS = chunkCaps(WORDS);   // 1-2 words, a function word rides with the next (look/captions.ts)
 import {INTERIOR} from '@story/look';
@@ -293,6 +294,7 @@ const Inner: React.FC<{f: number; rt: number; fc: number; rf: number; width: num
         <group name="dyn">{st.people.map((p, i) => (!p.bg || Math.abs(p.p[0] - cam.x) < 32) && <Character key={i} c={ots === p.who && (!p.view || p.view === 'auto') ? {...p, view: 'back'} : p} f={f} cam={cam} vel={vel[i]} />)}</group>
         <SetAfter d={d} f={f} st={st} cam={cam} vel={vel} tod={tod} />
         <group name="dyn"><FX f={f} people={st.people} carts={st.carts} cam={cam} /></group>
+        <CharDump f={f} />
         <Guard tag={`shot ${cc.shot} key ${cc.key} frame ${Math.round(rt * 30)}`} />
         <Post k={k} focus={cc.fd} cInf={cc.cInf} tod={tod} anchor={cc.anchor} sc={sceneAt(f, SCENES)} f={f} rf={rf} focal={focalOf(cc.fov)} />
       </ThreeCanvas>

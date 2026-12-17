@@ -240,6 +240,8 @@ const cache = new Map<string, PartTex>();
 /** SHARPNESS: card textures are drawn at ppm * PPM_K pixels per metre. 1.0 (old) = ~900 px/m, which a 1080-wide MCU/CU magnifies
  *  1.5-2x (soft, blurry faces). 1.8 keeps a CU face at >= 1 texel per screen pixel. A/B: --props='{"ppmk":1}'. */
 const PPM_K = (() => { try { const v = (getInputProps() as any)?.ppmk; return v ? +v : 1.8; } catch { return 1.8; } })();
+/** the part textures made so far (the Blender export reads them back as PNG) */
+export const partCache = cache;
 function mk(key: string, w: number, h: number, ax: number, ay: number, ppm0: number, draw: (g: G) => void): PartTex {
   const hit = cache.get(key); if (hit) return hit; const ppm = ppm0 * PPM_K;
   const c = document.createElement('canvas'); c.width = Math.ceil(w * ppm); c.height = Math.ceil(h * ppm);

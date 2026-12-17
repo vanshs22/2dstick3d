@@ -3,7 +3,7 @@
 Spec units are kit units; kit (x, y up, z toward camera) maps to Blender (x, -z, y). 1 kit unit = 1 Blender unit. Models come from $MODELS (kit public/models layout).
 Sections: world (ground, kit pieces, models), light per place, people (pose per frame from act), camera (per frame, cuts are constant keys)."""
 import sys, os, math, json, random, glob
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..', 'tools')); sys.path.insert(0, HERE)
 import bpy
 from mathutils import Vector, Matrix
 import sbl
@@ -201,11 +201,16 @@ def person_frame(P, f, camp):
     G.pose(f, tuple(pos), yaw=yaw, lean=lean, roll=roll, head_roll=hroll, head_pitch=hp, hand_l=hl, hand_r=hr, foot_l=fl, foot_r=fr, bob=bob)
     blink = ((f + hash(P['who']) % 37) % 96) in (0, 1, 2)
     G.show_face(P.get('expr') or 'neutral', f, blink=blink)
+_cd = arg('--cards', os.path.join(HERE, '..', 'film_spec', os.path.basename(arg('--spec', '25_toaster')).replace('.json', '') + '_cards'))
+CARDS = '--nocards' not in argv and os.path.exists(os.path.join(_cd, 'cards.json.gz'))
+if CARDS:
+    import cards_blender; T('cards: %d' % cards_blender.build_cards(_cd, FR))
 camobj = sbl.make_camera('film_cam', (0, -8, 2), (0, 0, 1), focal=35, fstop=8.0, sc=sc); sc.camera = camobj
 cd = camobj.data; cd.dof.use_dof = '--nodof' not in argv
 for fi in range(FR[0], FR[1] + 1):
     F = FRAMES[fi - 1]; cp = B(F['cam']['p']); cl = B(F['cam']['l'])
-    for P in F['people']: person_frame(P, fi, cp)
+    if not CARDS:
+        for P in F['people']: person_frame(P, fi, cp)
     q = (cl - cp).to_track_quat('-Z', 'Y').to_matrix() @ Matrix.Rotation(F['cam'].get('roll', 0.0), 3, 'Z')
     camobj.location = cp; camobj.rotation_euler = q.to_euler(); cd.lens = SENSOR / (2 * math.tan(math.radians(F['cam']['fov']) / 2)); cd.dof.focus_distance = max(0.3, F['cam'].get('fd', 6.0))
     for pth in ('location', 'rotation_euler'): camobj.keyframe_insert(pth, frame=fi)
