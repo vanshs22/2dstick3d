@@ -1,0 +1,32 @@
+==LOG== [0s] start branch=claude/peaceful-maxwell-y030s6 videos=25_toaster mode=all
+NVIDIA GeForce RTX 3060, 580.173.02
+==LOG== [0s] source download
+==LOG== [62s] source ok (90a233e)
+==LOG== [63s] node v22.12.0
+==LOG== [64s] venv ok (uv)
+==LOG== [71s] npm ok
+==LOG== [71s] chrome download
+==LOG== [78s] apt ok
+==LOG== [78s] python ok
+==LOG== [103s] still running: assets | node_modules 703MB, chrome 243MB, models 62, pbr 0, last npm: angelog: https://github.com/npm/cli/releases/tag/v12.2.3 npm notice To update run: npm install -g npm@12.2.3 npm notice 
+==LOG== [143s] still running: assets | node_modules 703MB, chrome 243MB, models 62, pbr 0, last npm: angelog: https://github.com/npm/cli/releases/tag/v12.2.3 npm notice To update run: npm install -g npm@12.2.3 npm notice 
+==LOG== [183s] still running: assets | node_modules 703MB, chrome 243MB, models 62, pbr 0, last npm: angelog: https://github.com/npm/cli/releases/tag/v12.2.3 npm notice To update run: npm install -g npm@12.2.3 npm notice 
+==LOG== [213s] assets ok
+==LOG== 46 of 46 models ok
+==LOG== [213s] assets: 62 models, 57 pbr files (495M)
+==LOG== [213s] setup done: chrome=/w/experimental/mromi_style/kit/node_modules/.remotion/chrome-headless-shell/158.0.8127.2-remotion-v3/linux64/chrome-headless-shell-linux64/chrome-headless-shell
+==LOG== [213s] nvidia graphics libs: egl vendor files: /etc/glvnd/egl_vendor.d:  /usr/share/glvnd/egl_vendor.d: 10_nvidia.json 50_mesa.json  | libEGL_nvidia.so.0 libEGL_nvidia.so.580.173.02 libGLX_nvidia.so.0 libGLX_nvidia.so.580.173.02 libnvidia-glcore.so.580.173.02  | vulkan icd: /etc/vulkan/icd.d: nvidia_icd.json  /usr/share/vulkan/icd.d: intel_hasvk_icd.x86_64.json intel_icd.x86_64.json lvp_icd.x86_64.json radeon_icd.x86_64.json virtio_icd.x86_64.json 
+==LOG== [213s] GL probe: bundle 25_toaster
+==LOG== [237s] bundle 24s
+==LOG== [237s] GL probe angle-egl
+==OUT== 25_toaster.glstill.png 1082036
+==LOG== [257s] GL angle-egl works (20s for one still)
+==LOG== [257s] using GL=angle-egl P=4
+==LOG== [401s] 25_toaster: PLAN BUILD: PASS
+==LOG== [554s] 25_toaster: GATES: PASS  hard=0  waived=1  warnings=9
+==OUT== 25_toaster.checks.txt 2473
+==LOG== [965s] 25_toaster: review stills 411s
+==OUT== 25_toaster.sheet.jpg 593851
+==LOG== [1332s] 25_toaster: render 367s: Saved /tmp/25_toaster.full.mp4
+==OUT== 25_toaster.mp4 36735890
+==LOG== [1344s] all done
