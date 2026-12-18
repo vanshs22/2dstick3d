@@ -23,7 +23,7 @@
   "purpose": "dense dark-green conifer forest: spruce / pine mass, ferns, moss, deadwood",
   "mood": "dense"
  },
- "subject_clear": 2.0,
+ "subject_clear": 1.0,
  "corridor": 2.2,
  "subjects": {
   "walker": [

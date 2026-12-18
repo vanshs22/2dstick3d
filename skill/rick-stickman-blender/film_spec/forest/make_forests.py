@@ -8,7 +8,7 @@ def shots(az=(10, 0, -12)): return [dict(id='wide', shot='WS', subject='walker',
 def forest(id, preset, seed, char, act, expr, az, over=None, design=''):
     f = preset if not over else dict(type=preset, **over)
     save(id, dict(id=id, template='forest', forest=f, seed=seed, res=[540, 960], zfight_fix=False, zfight=False, scene_gate=False, ridge_opts=dict(dist=230, base='#58745a', far='#a7b5bf', n=2), design=dict(purpose=design, mood=preset),
-        subject_clear=2.0, corridor=2.2, subjects=dict(walker=person(0.0, 8.0)), characters=[dict(id=char, act=act, expr=expr, pos=[0.0, 8.0], face=[10, 8.0])], shots=shots(az)))
+        subject_clear=1.0, corridor=2.2, subjects=dict(walker=person(0.0, 8.0)), characters=[dict(id=char, act=act, expr=expr, pos=[0.0, 8.0], face=[10, 8.0])], shots=shots(az)))
 forest('forest_summer', 'summer', 21, 'maya', 'walk', 'happy', (10, 0, -12), design='bright green summer woodland: oak / maple / birch, shrubs, grass, light litter, exposed soil')
 forest('forest_dense', 'dense', 22, 'dad', 'stand', 'worried', (-8, 6, -14), dict(density=1.15), design='dense dark-green conifer forest: spruce / pine mass, ferns, moss, deadwood')
 forest('forest_autumn', 'autumn', 23, 'dad', 'walk', 'neutral', (14, -4, 10), design='warm autumn woodland: maple / birch / oak in red-orange-ochre, heavy leaf litter, golden light')

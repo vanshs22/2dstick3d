@@ -58,8 +58,8 @@ SPECIES = {   # h range, trunk radius, clear trunk fraction, primaries, polar an
     'maple':  dict(h=(7, 9.5), tr=.26, clear=.30, prim=(5, 7), ang=(35, 62), plen=.40, lvl=3, cr=.16, leaf='maple', L=.62, n=55, bark='#6a5240', col='#5a9a34', up=.30, wob=.7, droop=.0, shape='round'),
     'poplar': dict(h=(10, 14), tr=.20, clear=.16, prim=(11, 15), ang=(12, 28), plen=.15, lvl=2, cr=.085, leaf='poplar', L=.46, n=70, core=.6, bark='#7a6a56', col='#6aa03a', up=.9, wob=.5, droop=.0, shape='column'),
     'willow': dict(h=(6, 8.5), tr=.34, clear=.16, prim=(4, 6), ang=(32, 55), plen=.55, lvl=2, cr=.1, leaf='willow', L=1.1, n=110, core=0, bark='#5c4c38', col='#8fb24a', up=.5, wob=.7, droop=.0, shape='weeping'),
-    'pine':   dict(h=(10, 14), tr=.22, clear=.55, prim=(7, 10), ang=(62, 85), plen=.22, lvl=2, cr=.09, leaf='frond', L=.95, n=26, bark='#7a4c30', col='#3a6a3c', up=.15, wob=.5, droop=.1, shape='umbrella'),
-    'spruce': dict(h=(9, 13), tr=.20, clear=.08, prim=(5, 6), ang=(75, 95), plen=.26, lvl=1, cr=.07, leaf='frond', L=.80, n=26, bark='#4d3a2c', col='#2b5a3e', up=-.1, wob=.3, droop=.35, shape='cone'),
+    'pine':   dict(h=(10, 14), tr=.22, clear=.55, prim=(7, 10), ang=(62, 85), plen=.22, lvl=2, cr=.09, leaf='frond', L=.6, n=34, bark='#7a4c30', col='#3a6a3c', up=.15, wob=.5, droop=.1, shape='umbrella'),
+    'spruce': dict(h=(9, 13), tr=.20, clear=.08, prim=(5, 6), ang=(75, 95), plen=.26, lvl=1, cr=.07, leaf='frond', L=.5, n=40, bark='#4d3a2c', col='#2b5a3e', up=-.1, wob=.3, droop=.35, shape='cone'),
 }
 FALL = {'oak': ('#a8641f', '#c98a2c', '#7b4a1c'), 'birch': ('#dcb12c', '#e8c84a', '#b88a20'), 'maple': ('#c8401c', '#e0701f', '#d8a020'), 'poplar': ('#d6b030', '#e8d048', '#a8901f'), 'willow': ('#c8b040', '#b09a30', '#d8c860'), 'pine': ('#3a6a3c',) * 3, 'spruce': ('#2b5a3e',) * 3}
 
@@ -196,8 +196,8 @@ def canopy_mass(species, h, seed, autumn=0.0, tint=None, name=None):
 
 
 # ---------------------------------------------------------------------------- understory + floor
-def shrub(name='shrub', r=.7, seed=1, species='oak', lod='mid', tint=None):
-    rnd = random.Random(seed * 17); R = Rig(name); S = SPECIES[species]; mats = _leafmats(species, rnd, 0.0, tint, 'shr'); bark = _mat('wood', '#5a4630', 'bark')
+def shrub(name='shrub', r=.7, seed=1, species='oak', lod='mid', tint=None, autumn=0.0):
+    rnd = random.Random(seed * 17); R = Rig(name); S = SPECIES[species]; mats = _leafmats(species, rnd, autumn, tint, 'shr'); bark = _mat('wood', '#5a4630', 'bark')
     for i in range(rnd.randint(4, 6)):
         a = rnd.uniform(0, math.tau); l = r * rnd.uniform(.9, 1.5); tip = Vector((math.cos(a) * r * .5, math.sin(a) * r * .5, l * .8))
         _tube(R, [(0, 0, -.02), (math.cos(a) * r * .2, math.sin(a) * r * .2, l * .4), tuple(tip)], [.03, .02, .01], bark, seg=4, name='stem')
@@ -205,8 +205,8 @@ def shrub(name='shrub', r=.7, seed=1, species='oak', lod='mid', tint=None):
     return R.root
 
 
-def sapling(name='sapling', h=2.0, seed=1, species='birch', lod='mid'):
-    rnd = random.Random(seed * 29); R = Rig(name); S = SPECIES[species]; mats = _leafmats(species, rnd, 0.0, None, 'sap'); bark = _mat('wood', S['bark'], 'bark'); lean = Vector((rnd.uniform(-.2, .2), rnd.uniform(-.2, .2), 0)) * h
+def sapling(name='sapling', h=2.0, seed=1, species='birch', lod='mid', autumn=0.0):
+    rnd = random.Random(seed * 29); R = Rig(name); S = SPECIES[species]; mats = _leafmats(species, rnd, autumn, None, 'sap'); bark = _mat('wood', S['bark'], 'bark'); lean = Vector((rnd.uniform(-.2, .2), rnd.uniform(-.2, .2), 0)) * h
     P = [(lean.x * t * t, lean.y * t * t, h * t) for t in (0, .3, .6, 1.0)]; _tube(R, P, [.035, .028, .02, .008], bark, seg=5, rnd=rnd, name='trunk')
     for i in range(rnd.randint(4, 6)):
         t = rnd.uniform(.35, 1.0); b = Vector((lean.x * t * t, lean.y * t * t, h * t)); e = b + Vector((rnd.uniform(-.5, .5), rnd.uniform(-.5, .5), rnd.uniform(0, .3)))
@@ -255,13 +255,11 @@ def root(name='root', seed=1, L=1.2, r=.07):
 
 
 def moss(name='moss', r=.5, seed=1, color='#5a8a34'):
-    rnd = random.Random(seed * 3); R = Rig(name); m = _mat('leaves', _shade(color, rnd.uniform(.8, 1.1)), 'moss'); v = [(0, 0, .035 * r / .5)]; n = 22
-    for i in range(n):
-        a = math.tau * i / n; k = 1 + .35 * math.sin(a * 3 + seed) + .2 * math.sin(a * 5 + seed * 2); v.append((math.cos(a) * r * k, math.sin(a) * r * k * .8, .004))
-    f = [(0, 1 + i, 1 + (i + 1) % n) for i in range(n)]; R._add(_obj('moss', v, f, [m], [0] * n, [True] * n), (0, 0, 0), (0, 0, 0))
-    B = Batch()
-    for i in range(rnd.randint(3, 6)): a = rnd.uniform(0, math.tau); rr = r * rnd.uniform(0, .6); B.blob(Vector((math.cos(a) * rr, math.sin(a) * rr, .02)), (r * .18, r * .18, r * .08), 0, rnd, amp=.3, sub=1)
-    B.build(R, 'tufts', [m]); return R.root
+    """soft mossy mound: flattened noisy blob + 3-6 small bumps (no flat polygon edge)"""
+    rnd = random.Random(seed * 3); R = Rig(name); m = _mat('leaves', _shade(color, rnd.uniform(.75, 1.05)), 'moss'); B = Batch()
+    B.blob(Vector((0, 0, r * .02)), (r, r * rnd.uniform(.65, .95), r * .16), 0, rnd, amp=.35, sub=2, f=2.2)
+    for i in range(rnd.randint(3, 6)): a = rnd.uniform(0, math.tau); rr = r * rnd.uniform(0, .6); B.blob(Vector((math.cos(a) * rr, math.sin(a) * rr, r * .07)), (r * .2, r * .2, r * .1), 0, rnd, amp=.3, sub=1)
+    B.build(R, 'moss', [m]); return R.root
 
 
 def mushroom(name='mushroom', seed=1):
@@ -276,7 +274,7 @@ def mushroom(name='mushroom', seed=1):
 def rock(name='rock', r=.45, seed=1, moss_cap=True):
     rnd = random.Random(seed * 3); R = Rig(name); B = Batch(); B.blob(Vector((0, 0, r * .3)), (r, r * rnd.uniform(.7, 1.0), r * .62), 0, rnd, amp=.25, sub=2, f=2.0)
     if moss_cap: B.blob(Vector((r * .1, 0, r * .72)), (r * .6, r * .5, r * .2), 1, rnd, amp=.3, sub=1)
-    B.build(R, 'rock', [_mat('stone', _shade('#8a877e', rnd.uniform(.8, 1.1)), 'rock'), _mat('leaves', '#5f8c3e', 'moss')]); return R.root
+    B.build(R, 'rock', [_mat('stone', _shade('#6c6a62', rnd.uniform(.75, 1.1)), 'rock'), _mat('leaves', '#5f8c3e', 'moss')]); return R.root
 
 
 def log(name='log', L=2.2, r=.17, seed=1):
@@ -420,10 +418,10 @@ def build_forest(ctx, spec):
                 if s_ is None: continue
                 p = P.get((kind, ci % 2), builder, rnd); P.place(p, s_[0], s_[1], -.005, rnd.uniform(0, math.tau), rnd.uniform(*sc)); ctx.layers[layer] += 1
         sps = list(ft['zones']['mid']) or ['oak']
-        put('gs', 170 * fl['grass'], lambda v: grass_clump(seed=v + ci * 7, h=.12, color='#5f8f36'), .8, 9, False, (.8, 1.4)); put('gm', 150 * fl['grass'], lambda v: grass_clump(seed=v + ci * 9, h=.28, color='#6a9a3a'), 2.5, 11, False, (.8, 1.2))
-        put('gt', 40 * fl['grass'], lambda v: grass_clump(seed=v + ci * 11, h=.5, blades=18, color='#7aa042'), 5, 13, False, (.8, 1.1))
-        put('fern', 55 * fl['fern'], lambda v: al.fern(seed=v + ci, h=.55), 1.5, 12, True, (.8, 1.5)); put('shr', 11 * fl['shrub'], lambda v: shrub(seed=v + ci, species=rnd.choice(sps), r=rnd.uniform(.5, .9)), 3, 13, True, (.8, 1.4), 'vegetation')
-        put('sap', 12, lambda v: sapling(seed=v + ci, species=rnd.choice(sps), h=rnd.uniform(1.4, 2.8)), 3, 14, True, (.8, 1.3), 'vegetation')
+        put('gs', 170 * fl['grass'], lambda v: grass_clump(seed=v + ci * 7, h=.12, color=_lerp('#5f8f36', '#9a8a3c', au * .7)), .8, 9, False, (.8, 1.4)); put('gm', 150 * fl['grass'], lambda v: grass_clump(seed=v + ci * 9, h=.28, color=_lerp('#6a9a3a', '#a09040', au * .7)), 2.5, 11, False, (.8, 1.2))
+        put('gt', 40 * fl['grass'], lambda v: grass_clump(seed=v + ci * 11, h=.5, blades=18, color=_lerp('#7aa042', '#b0993e', au * .7)), 5, 13, False, (.8, 1.1))
+        put('fern', 55 * fl['fern'], lambda v: al.fern(seed=v + ci, h=.55), 1.5, 12, True, (.8, 1.5)); put('shr', 11 * fl['shrub'], lambda v: shrub(seed=v + ci, species=rnd.choice(sps), r=rnd.uniform(.5, .9), autumn=au), 3, 13, True, (.8, 1.4), 'vegetation')
+        put('sap', 12, lambda v: sapling(seed=v + ci, species=rnd.choice(sps), h=rnd.uniform(1.4, 2.8), autumn=au), 3, 14, True, (.8, 1.3), 'vegetation')
         put('rock', 9 * fl['rock'], lambda v: rock(seed=v + ci, r=rnd.uniform(.25, .6)), 2, 13, True, (.8, 1.5)); put('log', 3, lambda v: log(seed=v + ci, L=rnd.uniform(1.6, 2.8), r=rnd.uniform(.12, .2)), 3, 12, True, (.9, 1.2))
         put('root', 14, lambda v: root(seed=v + ci, L=rnd.uniform(.9, 1.7)), 1.5, 12, False, (.8, 1.3)); put('twig', 50 * fl['twig'], lambda v: twig(seed=v + ci), .8, 10, False, (.8, 1.4)); put('mush', 8 * fl['mush'] * 2.5, lambda v: mushroom(seed=v + ci), 1.5, 10, False, (.9, 1.5))
         put('moss', 40 * fl['moss'], lambda v: moss(seed=v + ci, r=rnd.uniform(.14, .34)), 1, 12, False, (.7, 1.2))

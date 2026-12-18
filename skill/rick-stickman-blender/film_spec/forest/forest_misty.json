@@ -29,7 +29,7 @@
   "purpose": "misty birch and spruce woodland with a willow, mossy ground, pale haze depth",
   "mood": "misty"
  },
- "subject_clear": 2.0,
+ "subject_clear": 1.0,
  "corridor": 2.2,
  "subjects": {
   "walker": [

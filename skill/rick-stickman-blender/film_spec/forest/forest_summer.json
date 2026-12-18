@@ -20,7 +20,7 @@
   "purpose": "bright green summer woodland: oak / maple / birch, shrubs, grass, light litter, exposed soil",
   "mood": "summer"
  },
- "subject_clear": 2.0,
+ "subject_clear": 1.0,
  "corridor": 2.2,
  "subjects": {
   "walker": [
