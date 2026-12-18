@@ -32,7 +32,7 @@ PR=$!
 while kill -0 $PR 2>/dev/null; do sleep 30; log "frames $(ls /out/fr_$TAG 2>/dev/null | wc -l)/$(( B - A + 1 )) | $(grep -a -E '^\[t |cycles device|Error|Traceback' /tmp/bl.log | tail -2 | tr '\n' ' ' | cut -c1-200) | $(grep -a -o 'Time:[0-9:.]* ' /tmp/bl.log | tail -1)"; done
 log "blender done: $(ls /out/fr_$TAG | wc -l) frames; $(grep -a -E 'Error|Traceback' /tmp/bl.log | head -3 | tr '\n' ' ' | cut -c1-300)"
 grep -a -E "^\[t |cycles device|Saved:|Time:" /tmp/bl.log | tail -30 > /out/$TAG.render.log
-for f in /out/fr_$TAG/*/shot_*.png; do [ -f "$f" ] && ffmpeg -y -loglevel error -i "$f" -q:v 5 "/out/${TAG}_$(basename $(dirname $f))_$(basename ${f%.png}).jpg"; done
+for f in /out/fr_$TAG/*/shot_*.png; do [ -f "$f" ] && ffmpeg -y -loglevel error -i "$f" -q:v 8 "/out/${TAG}_$(basename $(dirname $f))_$(basename ${f%.png}).jpg"; done
 for f in /out/fr_$TAG/*/qa/*.md; do [ -f "$f" ] && cp "$f" "/out/${TAG}_$(basename $(dirname $(dirname $f)))_qa_$(basename $f)"; done
 N=$(ls /out/fr_$TAG/f_*.png 2>/dev/null | wc -l)
 if [ "$N" -gt 0 ]; then ffmpeg -y -loglevel error -framerate 30 -start_number $A -i /out/fr_$TAG/f_%04d.png -c:v libx264 -crf 16 -preset medium -pix_fmt yuv420p /out/$TAG.mp4; fi

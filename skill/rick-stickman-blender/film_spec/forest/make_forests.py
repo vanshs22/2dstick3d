@@ -12,5 +12,5 @@ def forest(id, preset, seed, char, act, expr, az, over=None, design=''):
 forest('forest_summer', 'summer', 21, 'maya', 'walk', 'happy', (10, 0, -12), design='bright green summer woodland: oak / maple / birch, shrubs, grass, light litter, exposed soil')
 forest('forest_dense', 'dense', 22, 'dad', 'stand', 'worried', (-8, 6, -14), dict(density=1.15), design='dense dark-green conifer forest: spruce / pine mass, ferns, moss, deadwood')
 forest('forest_autumn', 'autumn', 23, 'dad', 'walk', 'neutral', (14, -4, 10), design='warm autumn woodland: maple / birch / oak in red-orange-ochre, heavy leaf litter, golden light')
-forest('forest_misty', 'misty', 24, 'maya', 'stand', 'neutral', (0, 8, -8), dict(zones=dict(mid=dict(birch=3, willow=2, spruce=1))), design='misty birch and spruce woodland with a willow, mossy ground, pale haze depth')
+forest('forest_misty', 'misty', 24, 'maya', 'stand', 'neutral', (0, 8, -8), dict(zones=dict(mid=dict(birch=4, willow=1, spruce=2))), design='misty birch and spruce woodland with a willow, mossy ground, pale haze depth')
 forest('forest_walker', 'summer', 33, 'dad', 'walk', 'neutral', (10, 0, -12), dict(theme='forest_bright'), design='the attached scene regenerated: same walker and shots, organic forest')

@@ -5,9 +5,9 @@
   "type": "misty",
   "zones": {
    "mid": {
-    "birch": 3,
-    "willow": 2,
-    "spruce": 1
+    "birch": 4,
+    "willow": 1,
+    "spruce": 2
    }
   }
  },
