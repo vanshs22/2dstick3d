@@ -1,0 +1,111 @@
+{
+ "shot": "shot_007_end",
+ "layers": [
+  {
+   "layer": 1,
+   "name": "Blockout",
+   "file": "shot_007_end_L1_Blockout.png",
+   "mean": [
+    153.0,
+    143.8,
+    134.8
+   ],
+   "change_vs_prev": null,
+   "changed_px": null,
+   "visible_objects": 1058
+  },
+  {
+   "layer": 2,
+   "name": "Model",
+   "file": "shot_007_end_L2_Model.png",
+   "mean": [
+    146.1,
+    135.9,
+    125.9
+   ],
+   "change_vs_prev": 8.04,
+   "changed_px": 0.16,
+   "visible_objects": 1472
+  },
+  {
+   "layer": 3,
+   "name": "Color",
+   "file": "shot_007_end_L3_Color.png",
+   "mean": [
+    73.8,
+    66.7,
+    58.4
+   ],
+   "change_vs_prev": 76.0,
+   "changed_px": 0.994,
+   "visible_objects": 1471
+  },
+  {
+   "layer": 4,
+   "name": "Texture",
+   "file": "shot_007_end_L4_Texture.png",
+   "mean": [
+    77.9,
+    71.0,
+    67.1
+   ],
+   "change_vs_prev": 13.73,
+   "changed_px": 0.595,
+   "visible_objects": 1471
+  },
+  {
+   "layer": 5,
+   "name": "Sky",
+   "file": "shot_007_end_L5_Sky.png",
+   "mean": [
+    113.0,
+    110.8,
+    109.6
+   ],
+   "change_vs_prev": 39.21,
+   "changed_px": 0.948,
+   "visible_objects": 1471
+  },
+  {
+   "layer": 6,
+   "name": "Sun",
+   "file": "shot_007_end_L6_Sun.png",
+   "mean": [
+    131.5,
+    121.6,
+    114.4
+   ],
+   "change_vs_prev": 11.46,
+   "changed_px": 0.619,
+   "visible_objects": 1472
+  },
+  {
+   "layer": 7,
+   "name": "Air",
+   "file": "shot_007_end_L7_Air.png",
+   "mean": [
+    131.9,
+    122.2,
+    115.5
+   ],
+   "change_vs_prev": 0.73,
+   "changed_px": 0.027,
+   "visible_objects": 1472
+  },
+  {
+   "layer": 8,
+   "name": "Grade",
+   "file": "shot_007_end_L8_Grade.png",
+   "mean": [
+    118.2,
+    97.0,
+    84.9
+   ],
+   "change_vs_prev": 23.21,
+   "changed_px": 0.982,
+   "visible_objects": 1472
+  }
+ ],
+ "dead_layers": [],
+ "note": "Sun and Air legitimately read near zero when the camera is inside the car (roof blocks the sun, no distance to haze): documented in docs/PRODUCTION_QA_ROUND_4.md"
+}

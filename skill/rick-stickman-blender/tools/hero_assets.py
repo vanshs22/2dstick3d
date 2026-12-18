@@ -60,7 +60,7 @@ CAR3_WIN = [[(1.00, 1.08), (0.50, 1.68), (-0.30, 1.70), (-0.30, 1.08)],
 def car3(name='storycar', color='#2f62b0', interior=True, plate='WRG 744'):
     W, TB = CAR3_W, CAR3_TUMBLE; R = Rig(name)
     P = M('paint3_' + color[1:], color, rough=0.32, spec=0.5, clear=1.0); TRIM = M('trim_black', '#1b1c1f', rough=0.55); RUB = M('rubber', '#121214', rough=0.7)
-    GL = bpy.data.materials.get('ra_car3_glass') or sbl.principled('ra_car3_glass', '#24384a', rough=0.03, spec=0.9, alpha=0.22)
+    GL = bpy.data.materials.get('ra_car3_glass') or sbl.principled('ra_car3_glass', '#1a2a38', rough=0.03, spec=0.9, alpha=0.5)
     CH = M('chrome', '#c4c7cc', rough=0.15, metal=1.0); TY = M('tyre', '#262626', rough=0.85)
     # body shell: side profile with a short bonnet, steep windscreen, long flat roof, near-vertical tailgate
     prof = [(-2.08, 0.34), (2.06, 0.34), (2.12, 0.58), (2.08, 0.80), (1.95, 0.92), (1.20, 1.04), (0.55, 1.80), (-1.85, 1.86), (-2.04, 1.80), (-2.10, 1.40), (-2.12, 0.62)]
@@ -116,10 +116,12 @@ def car3(name='storycar', color='#2f62b0', interior=True, plate='WRG 744'):
             R.cyl(0.045, 0.29, (x, s * 0.81, 0.33), CH, 'y', seg=16)
     if interior:
         IN = M('car_interior', '#2c2d33', rough=0.8); SE = M('car_seat3', '#5a5650', rough=0.95); HL = M('headliner', '#7d786e', rough=0.95); DASH = M('dash', '#26272c', rough=0.7)
-        R.box((2.45, W - 0.18, 0.04), (-0.72, 0, 1.775), HL)                                                           # headliner
+        R.box((3.1, W - 0.18, 0.04), (-0.40, 0, 1.775), HL)                                                            # headliner, runs to the windscreen header
+        R.box((0.14, W - 0.22, 0.12), (1.12, 0, 1.73), M('header', '#2c2d33', rough=0.8))                              # windscreen header rail
+        for sy in (-1, 1): R.box((2.6, 0.10, 0.10), (-0.55, sy * (W / 2 - 0.12), 1.70), M('header', '#2c2d33', rough=0.8))   # side header rails above the windows
         R.box((0.22, 0.14, 0.03), (-0.6, 0, 1.75), M('dome', '#fff6dc', emit='#fff6dc', es=3.0), bevel=0.01)          # dome light
-        ld = bpy.data.lights.new(f'{name}_cabin', 'AREA'); ld.shape = 'RECTANGLE'; ld.size, ld.size_y = 1.6, 1.0; ld.energy = 30; ld.color = (1.0, 0.93, 0.82)
-        cl = bpy.data.objects.new(f'{name}_cabin', ld); sbl.link(cl); R._add(cl, (-0.1, 0, 1.70), (0, 0, 0))                               # warm cabin fill: interiors read like the refs
+        ld = bpy.data.lights.new(f'{name}_cabin', 'AREA'); ld.shape = 'RECTANGLE'; ld.size, ld.size_y = 1.6, 1.0; ld.energy = 70; ld.color = (1.0, 0.93, 0.82)
+        cl = bpy.data.objects.new(f'{name}_cabin', ld); sbl.link(cl); R._add(cl, (-0.1, 0, 1.30), (0, 0, 0))                               # warm cabin fill: interiors read like the refs
         R.box((3.1, W - 0.16, 0.06), (-0.45, 0, 0.485), M('carpet', '#1f2024', rough=1.0))                              # floor
         R.box((0.50, W - 0.20, 0.30), (0.88, 0, 0.98), DASH, bevel=0.06)                                               # dashboard
         R.box((0.30, 0.42, 0.16), (0.78, 0.44, 1.14), DASH, bevel=0.05)                                                # binnacle

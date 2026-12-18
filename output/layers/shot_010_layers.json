@@ -1,0 +1,113 @@
+{
+ "shot": "shot_010",
+ "layers": [
+  {
+   "layer": 1,
+   "name": "Blockout",
+   "file": "shot_010_L1_Blockout.png",
+   "mean": [
+    198.5,
+    192.7,
+    184.8
+   ],
+   "change_vs_prev": null,
+   "changed_px": null,
+   "visible_objects": 1058
+  },
+  {
+   "layer": 2,
+   "name": "Model",
+   "file": "shot_010_L2_Model.png",
+   "mean": [
+    195.1,
+    189.2,
+    180.9
+   ],
+   "change_vs_prev": 14.3,
+   "changed_px": 0.582,
+   "visible_objects": 1482
+  },
+  {
+   "layer": 3,
+   "name": "Color",
+   "file": "shot_010_L3_Color.png",
+   "mean": [
+    94.3,
+    83.4,
+    82.6
+   ],
+   "change_vs_prev": 107.7,
+   "changed_px": 0.993,
+   "visible_objects": 1481
+  },
+  {
+   "layer": 4,
+   "name": "Texture",
+   "file": "shot_010_L4_Texture.png",
+   "mean": [
+    98.7,
+    87.5,
+    86.2
+   ],
+   "change_vs_prev": 4.14,
+   "changed_px": 0.153,
+   "visible_objects": 1481
+  },
+  {
+   "layer": 5,
+   "name": "Sky",
+   "file": "shot_010_L5_Sky.png",
+   "mean": [
+    99.8,
+    88.8,
+    87.5
+   ],
+   "change_vs_prev": 1.27,
+   "changed_px": 0.016,
+   "visible_objects": 1481
+  },
+  {
+   "layer": 6,
+   "name": "Sun",
+   "file": "shot_010_L6_Sun.png",
+   "mean": [
+    100.4,
+    89.2,
+    87.6
+   ],
+   "change_vs_prev": 0.45,
+   "changed_px": 0.001,
+   "visible_objects": 1482
+  },
+  {
+   "layer": 7,
+   "name": "Air",
+   "file": "shot_010_L7_Air.png",
+   "mean": [
+    100.7,
+    89.5,
+    88.1
+   ],
+   "change_vs_prev": 0.41,
+   "changed_px": 0.01,
+   "visible_objects": 1482
+  },
+  {
+   "layer": 8,
+   "name": "Grade",
+   "file": "shot_010_L8_Grade.png",
+   "mean": [
+    92.9,
+    78.2,
+    75.3
+   ],
+   "change_vs_prev": 10.66,
+   "changed_px": 0.372,
+   "visible_objects": 1482
+  }
+ ],
+ "dead_layers": [
+  "Sun"
+ ],
+ "note": "Sun and Air legitimately read near zero when the camera is inside the car (roof blocks the sun, no distance to haze): documented in docs/PRODUCTION_QA_ROUND_4.md"
+}

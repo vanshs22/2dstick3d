@@ -71,7 +71,7 @@ def main():
                    transition=nxt.get('transition_in', 'end'), used_by=used.get(f"{r['clip']}/{r['n']}", []))
         f = os.path.join(refs, r['clip'], 'shots', f"shot_{r['n']}_first.jpg")
         if os.path.exists(f):
-            im = Image.open(f); rec.update(frame=f"{r['clip']}/shots/shot_{r['n']}_first.jpg", look={k: round(v, 3) for k, v in stats(im).items()}, colours=colours(im), horizon=horizon(im))
+            im = Image.open(f); rec.update(frame=f"{r['clip']}/shots/shot_{r['n']}_first.jpg", look={k: round(v, 3) for k, v in stats(im).items() if not isinstance(v, list)}, colours=colours(im), horizon=horizon(im))
         db.append(rec)
     json.dump(dict(source='SHOT_BY_SHOT_REFS.md + rea-video breakdown + first frames', shots=db), open(out_json, 'w'), indent=1)
     with open(out_md, 'w') as f:

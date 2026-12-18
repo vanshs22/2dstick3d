@@ -1,0 +1,409 @@
+{
+ "shot_001": {
+  "label": "001 wide (EWS)",
+  "layers": {
+   "Blockout": {
+    "change": null,
+    "changed_px": null,
+    "mean": [
+     150.0,
+     142.0,
+     133.7
+    ]
+   },
+   "Model": {
+    "change": 17.67,
+    "changed_px": 0.499,
+    "mean": [
+     133.0,
+     124.4,
+     115.7
+    ]
+   },
+   "Color": {
+    "change": 62.17,
+    "changed_px": 0.991,
+    "mean": [
+     81.0,
+     79.8,
+     46.4
+    ]
+   },
+   "Texture": {
+    "change": 14.39,
+    "changed_px": 0.675,
+    "mean": [
+     79.4,
+     76.9,
+     55.4
+    ]
+   },
+   "Sky": {
+    "change": 36.46,
+    "changed_px": 0.959,
+    "mean": [
+     111.4,
+     115.1,
+     93.8
+    ]
+   },
+   "Sun": {
+    "change": 10.62,
+    "changed_px": 0.535,
+    "mean": [
+     127.8,
+     125.3,
+     98.4
+    ]
+   },
+   "Air": {
+    "change": 7.34,
+    "changed_px": 0.214,
+    "mean": [
+     132.2,
+     130.2,
+     108.5
+    ]
+   },
+   "Grade": {
+    "change": 26.75,
+    "changed_px": 0.991,
+    "mean": [
+     118.4,
+     103.9,
+     68.3
+    ]
+   }
+  },
+  "low_layers": [],
+  "unexpected_low": [],
+  "verdict": "all layers contribute"
+ },
+ "shot_012": {
+  "label": "012 medium (MS, two characters)",
+  "layers": {
+   "Blockout": {
+    "change": null,
+    "changed_px": null,
+    "mean": [
+     141.4,
+     133.9,
+     127.6
+    ]
+   },
+   "Model": {
+    "change": 19.81,
+    "changed_px": 0.478,
+    "mean": [
+     123.4,
+     114.2,
+     106.5
+    ]
+   },
+   "Color": {
+    "change": 76.98,
+    "changed_px": 0.992,
+    "mean": [
+     56.7,
+     48.4,
+     34.8
+    ]
+   },
+   "Texture": {
+    "change": 14.5,
+    "changed_px": 0.706,
+    "mean": [
+     57.0,
+     51.0,
+     43.0
+    ]
+   },
+   "Sky": {
+    "change": 27.04,
+    "changed_px": 0.889,
+    "mean": [
+     79.5,
+     80.1,
+     72.1
+    ]
+   },
+   "Sun": {
+    "change": 5.49,
+    "changed_px": 0.245,
+    "mean": [
+     87.8,
+     85.0,
+     74.1
+    ]
+   },
+   "Air": {
+    "change": 0.71,
+    "changed_px": 0.027,
+    "mean": [
+     88.3,
+     85.5,
+     75.0
+    ]
+   },
+   "Grade": {
+    "change": 21.2,
+    "changed_px": 0.908,
+    "mean": [
+     75.8,
+     62.0,
+     47.5
+    ]
+   }
+  },
+  "low_layers": [
+   "Air"
+  ],
+  "unexpected_low": [],
+  "verdict": "low: Air (expected: haze grows with distance, the subject is near)"
+ },
+ "shot_010": {
+  "label": "010 close-up (CU, interior)",
+  "layers": {
+   "Blockout": {
+    "change": null,
+    "changed_px": null,
+    "mean": [
+     198.5,
+     192.7,
+     184.8
+    ]
+   },
+   "Model": {
+    "change": 14.3,
+    "changed_px": 0.582,
+    "mean": [
+     195.1,
+     189.2,
+     180.9
+    ]
+   },
+   "Color": {
+    "change": 107.7,
+    "changed_px": 0.993,
+    "mean": [
+     94.3,
+     83.4,
+     82.6
+    ]
+   },
+   "Texture": {
+    "change": 4.14,
+    "changed_px": 0.153,
+    "mean": [
+     98.7,
+     87.5,
+     86.2
+    ]
+   },
+   "Sky": {
+    "change": 1.27,
+    "changed_px": 0.016,
+    "mean": [
+     99.8,
+     88.8,
+     87.5
+    ]
+   },
+   "Sun": {
+    "change": 0.45,
+    "changed_px": 0.001,
+    "mean": [
+     100.4,
+     89.2,
+     87.6
+    ]
+   },
+   "Air": {
+    "change": 0.41,
+    "changed_px": 0.01,
+    "mean": [
+     100.7,
+     89.5,
+     88.1
+    ]
+   },
+   "Grade": {
+    "change": 10.66,
+    "changed_px": 0.372,
+    "mean": [
+     92.9,
+     78.2,
+     75.3
+    ]
+   }
+  },
+  "low_layers": [
+   "Sun",
+   "Air"
+  ],
+  "unexpected_low": [],
+  "verdict": "low: Sun, Air (expected: roof blocks the sun and there is no haze depth inside the car)"
+ },
+ "shot_007_start": {
+  "label": "007 vehicle (MS, car and barrier)",
+  "layers": {
+   "Blockout": {
+    "change": null,
+    "changed_px": null,
+    "mean": [
+     152.8,
+     143.5,
+     134.4
+    ]
+   },
+   "Model": {
+    "change": 8.61,
+    "changed_px": 0.169,
+    "mean": [
+     145.4,
+     135.1,
+     125.0
+    ]
+   },
+   "Color": {
+    "change": 76.54,
+    "changed_px": 0.991,
+    "mean": [
+     72.0,
+     65.5,
+     56.7
+    ]
+   },
+   "Texture": {
+    "change": 13.97,
+    "changed_px": 0.606,
+    "mean": [
+     76.0,
+     69.8,
+     65.6
+    ]
+   },
+   "Sky": {
+    "change": 39.26,
+    "changed_px": 0.945,
+    "mean": [
+     111.1,
+     109.7,
+     108.1
+    ]
+   },
+   "Sun": {
+    "change": 10.89,
+    "changed_px": 0.614,
+    "mean": [
+     128.6,
+     120.1,
+     112.6
+    ]
+   },
+   "Air": {
+    "change": 0.73,
+    "changed_px": 0.026,
+    "mean": [
+     129.0,
+     120.6,
+     113.7
+    ]
+   },
+   "Grade": {
+    "change": 23.17,
+    "changed_px": 0.98,
+    "mean": [
+     115.4,
+     95.4,
+     83.1
+    ]
+   }
+  },
+  "low_layers": [
+   "Air"
+  ],
+  "unexpected_low": [],
+  "verdict": "low: Air (expected: haze grows with distance, the subject is near)"
+ },
+ "shot_017": {
+  "label": "017 environment (EWS aerial)",
+  "layers": {
+   "Blockout": {
+    "change": null,
+    "changed_px": null,
+    "mean": [
+     155.6,
+     144.7,
+     132.4
+    ]
+   },
+   "Model": {
+    "change": 20.76,
+    "changed_px": 0.812,
+    "mean": [
+     137.2,
+     124.4,
+     110.0
+    ]
+   },
+   "Color": {
+    "change": 74.22,
+    "changed_px": 1.0,
+    "mean": [
+     72.8,
+     72.0,
+     5.1
+    ]
+   },
+   "Texture": {
+    "change": 11.64,
+    "changed_px": 0.593,
+    "mean": [
+     59.7,
+     58.2,
+     7.9
+    ]
+   },
+   "Sky": {
+    "change": 30.95,
+    "changed_px": 0.996,
+    "mean": [
+     85.9,
+     92.8,
+     39.9
+    ]
+   },
+   "Sun": {
+    "change": 20.98,
+    "changed_px": 0.883,
+    "mean": [
+     118.1,
+     113.6,
+     49.4
+    ]
+   },
+   "Air": {
+    "change": 3.36,
+    "changed_px": 0.22,
+    "mean": [
+     119.4,
+     115.2,
+     56.5
+    ]
+   },
+   "Grade": {
+    "change": 31.92,
+    "changed_px": 1.0,
+    "mean": [
+     103.0,
+     84.3,
+     8.0
+    ]
+   }
+  },
+  "low_layers": [],
+  "unexpected_low": [],
+  "verdict": "all layers contribute"
+ }
+}

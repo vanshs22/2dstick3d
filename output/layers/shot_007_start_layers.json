@@ -1,0 +1,111 @@
+{
+ "shot": "shot_007_start",
+ "layers": [
+  {
+   "layer": 1,
+   "name": "Blockout",
+   "file": "shot_007_start_L1_Blockout.png",
+   "mean": [
+    152.8,
+    143.5,
+    134.4
+   ],
+   "change_vs_prev": null,
+   "changed_px": null,
+   "visible_objects": 1058
+  },
+  {
+   "layer": 2,
+   "name": "Model",
+   "file": "shot_007_start_L2_Model.png",
+   "mean": [
+    145.4,
+    135.1,
+    125.0
+   ],
+   "change_vs_prev": 8.61,
+   "changed_px": 0.169,
+   "visible_objects": 1472
+  },
+  {
+   "layer": 3,
+   "name": "Color",
+   "file": "shot_007_start_L3_Color.png",
+   "mean": [
+    72.0,
+    65.5,
+    56.7
+   ],
+   "change_vs_prev": 76.54,
+   "changed_px": 0.991,
+   "visible_objects": 1471
+  },
+  {
+   "layer": 4,
+   "name": "Texture",
+   "file": "shot_007_start_L4_Texture.png",
+   "mean": [
+    76.0,
+    69.8,
+    65.6
+   ],
+   "change_vs_prev": 13.97,
+   "changed_px": 0.606,
+   "visible_objects": 1471
+  },
+  {
+   "layer": 5,
+   "name": "Sky",
+   "file": "shot_007_start_L5_Sky.png",
+   "mean": [
+    111.1,
+    109.7,
+    108.1
+   ],
+   "change_vs_prev": 39.26,
+   "changed_px": 0.945,
+   "visible_objects": 1471
+  },
+  {
+   "layer": 6,
+   "name": "Sun",
+   "file": "shot_007_start_L6_Sun.png",
+   "mean": [
+    128.6,
+    120.1,
+    112.6
+   ],
+   "change_vs_prev": 10.89,
+   "changed_px": 0.614,
+   "visible_objects": 1472
+  },
+  {
+   "layer": 7,
+   "name": "Air",
+   "file": "shot_007_start_L7_Air.png",
+   "mean": [
+    129.0,
+    120.6,
+    113.7
+   ],
+   "change_vs_prev": 0.73,
+   "changed_px": 0.026,
+   "visible_objects": 1472
+  },
+  {
+   "layer": 8,
+   "name": "Grade",
+   "file": "shot_007_start_L8_Grade.png",
+   "mean": [
+    115.4,
+    95.4,
+    83.1
+   ],
+   "change_vs_prev": 23.17,
+   "changed_px": 0.98,
+   "visible_objects": 1472
+  }
+ ],
+ "dead_layers": [],
+ "note": "Sun and Air legitimately read near zero when the camera is inside the car (roof blocks the sun, no distance to haze): documented in docs/PRODUCTION_QA_ROUND_4.md"
+}

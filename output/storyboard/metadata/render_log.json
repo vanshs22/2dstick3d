@@ -35,7 +35,7 @@
    }
   ],
   "lint": [],
-  "seconds": 11.6
+  "seconds": 9.7
  },
  {
   "shot": "shot_002",
@@ -73,7 +73,7 @@
    }
   ],
   "lint": [],
-  "seconds": 9.8
+  "seconds": 8.8
  },
  {
   "shot": "shot_002",
@@ -111,7 +111,7 @@
    }
   ],
   "lint": [],
-  "seconds": 10.1
+  "seconds": 8.8
  },
  {
   "shot": "shot_002",
@@ -149,7 +149,7 @@
    }
   ],
   "lint": [],
-  "seconds": 10.8
+  "seconds": 9.3
  },
  {
   "shot": "shot_003",
@@ -201,7 +201,7 @@
    }
   ],
   "lint": [],
-  "seconds": 8.8
+  "seconds": 7.9
  },
  {
   "shot": "shot_004",
@@ -210,7 +210,7 @@
   "main": true,
   "gate": [],
   "lint": [],
-  "seconds": 9.2
+  "seconds": 8.1
  },
  {
   "shot": "shot_005",
@@ -238,7 +238,7 @@
     "in_frame": true,
     "visible": 1.0,
     "fill": 0.232371,
-    "occluded_by": "car_118",
+    "occluded_by": "car_121",
     "bounds": [
      0.517361,
      0.573878,
@@ -262,7 +262,7 @@
    }
   ],
   "lint": [],
-  "seconds": 10.4
+  "seconds": 8.4
  },
  {
   "shot": "shot_006",
@@ -274,19 +274,19 @@
     "subject": "signal",
     "ok": true,
     "in_frame": false,
-    "visible": 0.47,
-    "fill": 1.436962,
+    "visible": 0.44,
+    "fill": 1.528693,
     "occluded_by": null,
     "bounds": [
      -0.287429,
      0.268204,
-     1.092054,
+     1.180116,
      1.390773
     ]
    }
   ],
   "lint": [],
-  "seconds": 10.6
+  "seconds": 9.1
  },
  {
   "shot": "shot_007",
@@ -324,7 +324,7 @@
    }
   ],
   "lint": [],
-  "seconds": 9.9
+  "seconds": 8.1
  },
  {
   "shot": "shot_007",
@@ -362,7 +362,7 @@
    }
   ],
   "lint": [],
-  "seconds": 9.2
+  "seconds": 8.1
  },
  {
   "shot": "shot_007",
@@ -400,7 +400,7 @@
    }
   ],
   "lint": [],
-  "seconds": 10.6
+  "seconds": 8.3
  },
  {
   "shot": "shot_008",
@@ -424,7 +424,7 @@
    }
   ],
   "lint": [],
-  "seconds": 11.0
+  "seconds": 9.4
  },
  {
   "shot": "shot_009",
@@ -436,19 +436,19 @@
     "subject": "dad",
     "ok": false,
     "in_frame": false,
-    "visible": 0.4,
-    "fill": 2.211854,
+    "visible": 0.58,
+    "fill": 1.750379,
     "occluded_by": null,
     "bounds": [
-     -0.705288,
-     -0.152872,
-     1.418093,
-     1.023205
+     -0.447196,
+     0.182567,
+     1.233168,
+     1.019498
     ]
    }
   ],
   "lint": [],
-  "seconds": 11.8
+  "seconds": 9.5
  },
  {
   "shot": "shot_010",
@@ -460,19 +460,19 @@
     "subject": "dad",
     "ok": false,
     "in_frame": false,
-    "visible": 0.46,
-    "fill": 2.020665,
+    "visible": 0.52,
+    "fill": 1.81343,
     "occluded_by": null,
     "bounds": [
-     -0.602613,
-     -0.081493,
-     1.337226,
-     1.037956
+     -0.481471,
+     0.197053,
+     1.259421,
+     1.090798
     ]
    }
   ],
   "lint": [],
-  "seconds": 10.8
+  "seconds": 9.3
  },
  {
   "shot": "shot_011",
@@ -484,33 +484,33 @@
     "subject": "dad",
     "ok": false,
     "in_frame": false,
-    "visible": 0.18,
-    "fill": 2.416535,
+    "visible": 0.16,
+    "fill": 3.055495,
     "occluded_by": null,
     "bounds": [
-     0.426988,
-     -0.366469,
-     2.746862,
-     0.939827
+     0.419897,
+     -0.061014,
+     3.353172,
+     1.156866
     ]
    },
    {
     "subject": "maya",
     "ok": false,
     "in_frame": false,
-    "visible": 0.15,
-    "fill": 1.759209,
+    "visible": 0.24,
+    "fill": 1.75798,
     "occluded_by": null,
     "bounds": [
-     -1.257226,
-     -0.343453,
-     0.431614,
-     0.513942
+     -1.247041,
+     -0.048514,
+     0.440619,
+     0.602083
     ]
    }
   ],
   "lint": [],
-  "seconds": 11.1
+  "seconds": 9.2
  },
  {
   "shot": "shot_012",
@@ -548,7 +548,7 @@
    }
   ],
   "lint": [],
-  "seconds": 10.1
+  "seconds": 9.1
  },
  {
   "shot": "shot_013",
@@ -600,7 +600,7 @@
    }
   ],
   "lint": [],
-  "seconds": 9.2
+  "seconds": 10.0
  },
  {
   "shot": "shot_013",
@@ -652,7 +652,7 @@
    }
   ],
   "lint": [],
-  "seconds": 9.4
+  "seconds": 10.0
  },
  {
   "shot": "shot_013",
@@ -704,7 +704,7 @@
    }
   ],
   "lint": [],
-  "seconds": 9.9
+  "seconds": 9.0
  },
  {
   "shot": "shot_014",
@@ -728,7 +728,7 @@
    }
   ],
   "lint": [],
-  "seconds": 9.6
+  "seconds": 10.1
  },
  {
   "shot": "shot_015",
@@ -752,7 +752,7 @@
    }
   ],
   "lint": [],
-  "seconds": 9.7
+  "seconds": 10.4
  },
  {
   "shot": "shot_015",
@@ -776,7 +776,7 @@
    }
   ],
   "lint": [],
-  "seconds": 9.6
+  "seconds": 9.7
  },
  {
   "shot": "shot_015",
@@ -800,7 +800,7 @@
    }
   ],
   "lint": [],
-  "seconds": 10.2
+  "seconds": 10.0
  },
  {
   "shot": "shot_016",
@@ -876,7 +876,7 @@
    }
   ],
   "lint": [],
-  "seconds": 9.8
+  "seconds": 10.1
  },
  {
   "shot": "shot_018",
@@ -900,7 +900,7 @@
    }
   ],
   "lint": [],
-  "seconds": 10.1
+  "seconds": 11.2
  },
  {
   "shot": "shot_019",
@@ -962,7 +962,7 @@
    }
   ],
   "lint": [],
-  "seconds": 9.1
+  "seconds": 10.1
  },
  {
   "shot": "shot_021",
@@ -989,18 +989,18 @@
     "ok": true,
     "in_frame": true,
     "visible": 1.0,
-    "fill": 0.192392,
+    "fill": 0.274367,
     "occluded_by": null,
     "bounds": [
-     0.11442,
-     0.524526,
-     0.288624,
-     0.709223
+     0.092011,
+     0.490812,
+     0.302896,
+     0.754204
     ]
    }
   ],
   "lint": [],
-  "seconds": 9.0
+  "seconds": 10.5
  },
  {
   "shot": "shot_021",
@@ -1027,18 +1027,18 @@
     "ok": true,
     "in_frame": true,
     "visible": 1.0,
-    "fill": 0.192392,
+    "fill": 0.274367,
     "occluded_by": null,
     "bounds": [
-     0.11442,
-     0.524526,
-     0.288624,
-     0.709223
+     0.092011,
+     0.490812,
+     0.302896,
+     0.754204
     ]
    }
   ],
   "lint": [],
-  "seconds": 8.3
+  "seconds": 9.5
  },
  {
   "shot": "shot_022",
@@ -1049,20 +1049,20 @@
    {
     "subject": "ens",
     "ok": true,
-    "in_frame": false,
-    "visible": 0.94,
-    "fill": 1.106926,
+    "in_frame": true,
+    "visible": 1.0,
+    "fill": 0.993503,
     "occluded_by": null,
     "bounds": [
-     -0.031325,
-     0.300753,
-     1.031324,
-     0.699247
+     0.023118,
+     0.290281,
+     0.976881,
+     0.709719
     ]
    }
   ],
   "lint": [],
-  "seconds": 8.1
+  "seconds": 10.7
  },
  {
   "shot": "shot_023",
@@ -1086,7 +1086,7 @@
    }
   ],
   "lint": [],
-  "seconds": 9.0
+  "seconds": 11.2
  },
  {
   "shot": "shot_024",
@@ -1099,13 +1099,13 @@
     "ok": true,
     "in_frame": true,
     "visible": 1.0,
-    "fill": 0.27836,
+    "fill": 0.414088,
     "occluded_by": null,
     "bounds": [
-     0.257073,
-     0.457092,
-     0.524298,
-     0.61359
+     0.138947,
+     0.494726,
+     0.536471,
+     0.725591
     ]
    },
    {
@@ -1113,17 +1113,17 @@
     "ok": true,
     "in_frame": true,
     "visible": 1.0,
-    "fill": 0.22817,
+    "fill": 0.342899,
     "occluded_by": null,
     "bounds": [
-     0.504582,
-     0.420629,
-     0.723625,
-     0.549191
+     0.506852,
+     0.445725,
+     0.836035,
+     0.637955
     ]
    }
   ],
   "lint": [],
-  "seconds": 8.5
+  "seconds": 9.6
  }
 ]

@@ -1,0 +1,1714 @@
+{
+ "shot_001": {
+  "ref": "car/001",
+  "size": "EWS",
+  "metrics": {
+   "sat": {
+    "ref": 0.426,
+    "ours": 0.514,
+    "ok": false
+   },
+   "val": {
+    "ref": 0.473,
+    "ours": 0.467,
+    "ok": true
+   },
+   "warm": {
+    "ref": 0.341,
+    "ours": 0.612,
+    "ok": false
+   },
+   "detail": {
+    "ref": 0.611,
+    "ours": 0.486,
+    "ok": true
+   },
+   "sky": {
+    "ref": 0.0,
+    "ours": 0.0,
+    "ok": true
+   },
+   "palette": {
+    "ref": 1.0,
+    "ours": 0.49,
+    "ok": false
+   },
+   "horizon": {
+    "ref": 0.58,
+    "ours": 0.2,
+    "ok": false
+   },
+   "balance": {
+    "ref": [
+     0.29,
+     0.44,
+     0.26
+    ],
+    "ours": [
+     0.2,
+     0.45,
+     0.35
+    ],
+    "ok": true
+   },
+   "subject_size": {
+    "ref": 0.3,
+    "ours": 0.73,
+    "ok": false
+   },
+   "subject_pos": {
+    "ref": [
+     0.4,
+     0.72
+    ],
+    "ours": [
+     0.59,
+     0.55
+    ],
+    "ok": false
+   }
+  },
+  "score": 0.4,
+  "human": "Different place: ref is a high aerial on a crossing with a blue car on the rails; ours is a low wide down the track. Same idea (car on the rails, fields, crossing gear). Ours reads clearly; ref has richer field colour and larger car. PARTIAL"
+ },
+ "shot_002": {
+  "ref": "car/004",
+  "size": "MS",
+  "metrics": {
+   "sat": {
+    "ref": 0.333,
+    "ours": 0.459,
+    "ok": false
+   },
+   "val": {
+    "ref": 0.714,
+    "ours": 0.431,
+    "ok": false
+   },
+   "warm": {
+    "ref": 0.318,
+    "ours": 0.626,
+    "ok": false
+   },
+   "detail": {
+    "ref": 0.495,
+    "ours": 0.426,
+    "ok": true
+   },
+   "sky": {
+    "ref": 0.0,
+    "ours": 0.059,
+    "ok": false
+   },
+   "palette": {
+    "ref": 1.0,
+    "ours": 0.48,
+    "ok": false
+   },
+   "horizon": {
+    "ref": 0.47,
+    "ours": 0.34,
+    "ok": true
+   },
+   "balance": {
+    "ref": [
+     0.09,
+     0.36,
+     0.55
+    ],
+    "ours": [
+     0.33,
+     0.57,
+     0.09
+    ],
+    "ok": false
+   },
+   "subject_size": {
+    "ref": 0.33,
+    "ours": 0.57,
+    "ok": true
+   },
+   "subject_pos": {
+    "ref": [
+     0.4,
+     0.65
+    ],
+    "ours": [
+     0.51,
+     0.71
+    ],
+    "ok": true
+   }
+  },
+  "score": 0.4,
+  "human": "Content differs (ref is the kitchen): style only. Ours: stronger, cleaner characters than the ref's silhouettes; set is denser. Not a like-for-like pair."
+ },
+ "shot_003": {
+  "ref": "train/013",
+  "size": "WS",
+  "metrics": {
+   "sat": {
+    "ref": 0.382,
+    "ours": 0.334,
+    "ok": true
+   },
+   "val": {
+    "ref": 0.576,
+    "ours": 0.539,
+    "ok": true
+   },
+   "warm": {
+    "ref": 0.481,
+    "ours": 0.438,
+    "ok": true
+   },
+   "detail": {
+    "ref": 0.394,
+    "ours": 0.268,
+    "ok": false
+   },
+   "sky": {
+    "ref": 0.239,
+    "ours": 0.083,
+    "ok": false
+   },
+   "palette": {
+    "ref": 1.0,
+    "ours": 0.69,
+    "ok": true
+   },
+   "horizon": {
+    "ref": 0.57,
+    "ours": 0.37,
+    "ok": false
+   },
+   "balance": {
+    "ref": [
+     0.11,
+     0.4,
+     0.49
+    ],
+    "ours": [
+     0.09,
+     0.84,
+     0.07
+    ],
+    "ok": false
+   },
+   "subject_size": {
+    "ref": 0.28,
+    "ours": 0.53,
+    "ok": true
+   },
+   "subject_pos": {
+    "ref": [
+     0.52,
+     0.58
+    ],
+    "ours": [
+     0.55,
+     0.71
+    ],
+    "ok": true
+   }
+  },
+  "score": 0.6,
+  "human": "Good match in mood: train in autumn hills, warm sky. Ref train is large and close, ours is far and small. Palette close, depth good. PASS on look, FAIL on subject size."
+ },
+ "shot_004": {
+  "ref": "car/014",
+  "size": "CU",
+  "metrics": {
+   "sat": {
+    "ref": 0.3,
+    "ours": 0.357,
+    "ok": false
+   },
+   "val": {
+    "ref": 0.319,
+    "ours": 0.474,
+    "ok": false
+   },
+   "warm": {
+    "ref": 0.019,
+    "ours": 0.573,
+    "ok": false
+   },
+   "detail": {
+    "ref": 0.632,
+    "ours": 0.16,
+    "ok": false
+   },
+   "sky": {
+    "ref": 0.078,
+    "ours": 0.0,
+    "ok": false
+   },
+   "palette": {
+    "ref": 1.0,
+    "ours": 0.06,
+    "ok": false
+   },
+   "horizon": {
+    "ref": 0.48,
+    "ours": 0.09,
+    "ok": false
+   },
+   "balance": {
+    "ref": [
+     0.28,
+     0.42,
+     0.3
+    ],
+    "ours": [
+     0.39,
+     0.55,
+     0.07
+    ],
+    "ok": false
+   }
+  },
+  "score": 0.0,
+  "human": "Content differs (ref is a bridge in rain). Ours: wheel and wing now readable but still low in saturation and flat; needs a rim light and a darker, richer ground. WEAK."
+ },
+ "shot_005": {
+  "ref": "car/002",
+  "size": "WS",
+  "metrics": {
+   "sat": {
+    "ref": 0.466,
+    "ours": 0.534,
+    "ok": true
+   },
+   "val": {
+    "ref": 0.614,
+    "ours": 0.285,
+    "ok": false
+   },
+   "warm": {
+    "ref": 0.174,
+    "ours": 0.66,
+    "ok": false
+   },
+   "detail": {
+    "ref": 0.797,
+    "ours": 0.349,
+    "ok": false
+   },
+   "sky": {
+    "ref": 0.14,
+    "ours": 0.002,
+    "ok": false
+   },
+   "palette": {
+    "ref": 1.0,
+    "ours": 0.46,
+    "ok": false
+   },
+   "horizon": {
+    "ref": 0.49,
+    "ours": 0.36,
+    "ok": true
+   },
+   "balance": {
+    "ref": [
+     0.1,
+     0.5,
+     0.4
+    ],
+    "ours": [
+     0.45,
+     0.46,
+     0.1
+    ],
+    "ok": false
+   },
+   "subject_size": {
+    "ref": 0.02,
+    "ours": 0.42,
+    "ok": false
+   },
+   "subject_pos": {
+    "ref": [
+     0.51,
+     0.46
+    ],
+    "ours": [
+     0.6,
+     0.74
+    ],
+    "ok": false
+   }
+  },
+  "score": 0.2,
+  "human": "Ref is people on grass beside a train; ours is the car head-on. Look is comparable (grass, trees, soft sun). Ours is darker in the car body. Composition differs by design."
+ },
+ "shot_006": {
+  "ref": "car/003",
+  "size": "CU",
+  "metrics": {
+   "sat": {
+    "ref": 0.183,
+    "ours": 0.531,
+    "ok": false
+   },
+   "val": {
+    "ref": 0.819,
+    "ours": 0.403,
+    "ok": false
+   },
+   "warm": {
+    "ref": 0.109,
+    "ours": 0.511,
+    "ok": false
+   },
+   "detail": {
+    "ref": 0.459,
+    "ours": 0.325,
+    "ok": false
+   },
+   "sky": {
+    "ref": 0.003,
+    "ours": 0.0,
+    "ok": true
+   },
+   "palette": {
+    "ref": 1.0,
+    "ours": 0.46,
+    "ok": false
+   },
+   "horizon": {
+    "ref": 0.49,
+    "ours": 0.41,
+    "ok": true
+   },
+   "balance": {
+    "ref": [
+     0.22,
+     0.44,
+     0.35
+    ],
+    "ours": [
+     0.42,
+     0.32,
+     0.26
+    ],
+    "ok": false
+   },
+   "subject_size": {
+    "ref": 0.25,
+    "ours": 0.65,
+    "ok": false
+   },
+   "subject_pos": {
+    "ref": [
+     0.6,
+     0.51
+    ],
+    "ours": [
+     0.45,
+     0.63
+    ],
+    "ok": true
+   }
+  },
+  "score": 0.3,
+  "human": "Content differs (ref is a newspaper): style only. Ours lamps are now hooded housings with red lenses; hot white core still slightly strong."
+ },
+ "shot_007": {
+  "ref": "car/011",
+  "size": "MS",
+  "metrics": {
+   "sat": {
+    "ref": 0.202,
+    "ours": 0.414,
+    "ok": false
+   },
+   "val": {
+    "ref": 0.709,
+    "ours": 0.451,
+    "ok": false
+   },
+   "warm": {
+    "ref": 0.013,
+    "ours": 0.688,
+    "ok": false
+   },
+   "detail": {
+    "ref": 0.447,
+    "ours": 0.319,
+    "ok": false
+   },
+   "sky": {
+    "ref": 0.0,
+    "ours": 0.041,
+    "ok": false
+   },
+   "palette": {
+    "ref": 1.0,
+    "ours": 0.44,
+    "ok": false
+   },
+   "horizon": {
+    "ref": 0.38,
+    "ours": 0.59,
+    "ok": false
+   },
+   "balance": {
+    "ref": [
+     0.09,
+     0.55,
+     0.37
+    ],
+    "ours": [
+     0.5,
+     0.47,
+     0.03
+    ],
+    "ok": false
+   },
+   "subject_size": {
+    "ref": 0.31,
+    "ours": 0.57,
+    "ok": true
+   },
+   "subject_pos": {
+    "ref": [
+     0.4,
+     0.46
+    ],
+    "ours": [
+     0.5,
+     0.71
+    ],
+    "ok": false
+   }
+  },
+  "score": 0.1,
+  "human": "Content differs (ref is ice): style only. Ours reads as a real scene with long shadows."
+ },
+ "shot_008": {
+  "ref": "train/031",
+  "size": "EWS",
+  "metrics": {
+   "sat": {
+    "ref": 0.365,
+    "ours": 0.573,
+    "ok": false
+   },
+   "val": {
+    "ref": 0.418,
+    "ours": 0.464,
+    "ok": true
+   },
+   "warm": {
+    "ref": 0.396,
+    "ours": 0.49,
+    "ok": false
+   },
+   "detail": {
+    "ref": 0.583,
+    "ours": 0.422,
+    "ok": false
+   },
+   "sky": {
+    "ref": 0.025,
+    "ours": 0.0,
+    "ok": false
+   },
+   "palette": {
+    "ref": 1.0,
+    "ours": 0.39,
+    "ok": false
+   },
+   "horizon": {
+    "ref": 0.15,
+    "ours": 0.05,
+    "ok": true
+   },
+   "balance": {
+    "ref": [
+     0.29,
+     0.41,
+     0.3
+    ],
+    "ours": [
+     0.19,
+     0.33,
+     0.48
+    ],
+    "ok": true
+   },
+   "subject_size": {
+    "ref": 0.49,
+    "ours": 0.27,
+    "ok": true
+   },
+   "subject_pos": {
+    "ref": [
+     0.5,
+     0.52
+    ],
+    "ours": [
+     0.7,
+     0.66
+    ],
+    "ok": true
+   }
+  },
+  "score": 0.5,
+  "human": "Good match: train and autumn hills with steam. Ours is warmer and less saturated sky than the ref; steam reads as a plume. PASS."
+ },
+ "shot_009": {
+  "ref": "car/015",
+  "size": "MCU",
+  "metrics": {
+   "sat": {
+    "ref": 0.21,
+    "ours": 0.495,
+    "ok": false
+   },
+   "val": {
+    "ref": 0.261,
+    "ours": 0.351,
+    "ok": false
+   },
+   "warm": {
+    "ref": 0.233,
+    "ours": 0.572,
+    "ok": false
+   },
+   "detail": {
+    "ref": 0.376,
+    "ours": 0.337,
+    "ok": true
+   },
+   "sky": {
+    "ref": 0.0,
+    "ours": 0.0,
+    "ok": true
+   },
+   "palette": {
+    "ref": 1.0,
+    "ours": 0.49,
+    "ok": false
+   },
+   "horizon": {
+    "ref": 0.49,
+    "ours": 0.58,
+    "ok": true
+   },
+   "balance": {
+    "ref": [
+     0.21,
+     0.52,
+     0.27
+    ],
+    "ours": [
+     0.12,
+     0.54,
+     0.35
+    ],
+    "ok": true
+   },
+   "subject_size": {
+    "ref": 0.2,
+    "ours": 0.64,
+    "ok": false
+   },
+   "subject_pos": {
+    "ref": [
+     0.47,
+     0.58
+    ],
+    "ours": [
+     0.39,
+     0.59
+    ],
+    "ok": true
+   }
+  },
+  "score": 0.5,
+  "human": "Good match in intent (face in a car, interior). Ref has a harsh blue window light and a grimy interior; ours is warmer, cleaner and the face is far larger. Framing too tight vs ref. PARTIAL."
+ },
+ "shot_010": {
+  "ref": "car/017",
+  "size": "CU",
+  "metrics": {
+   "sat": {
+    "ref": 0.232,
+    "ours": 0.47,
+    "ok": false
+   },
+   "val": {
+    "ref": 0.251,
+    "ours": 0.383,
+    "ok": false
+   },
+   "warm": {
+    "ref": 0.222,
+    "ours": 0.527,
+    "ok": false
+   },
+   "detail": {
+    "ref": 0.448,
+    "ours": 0.309,
+    "ok": false
+   },
+   "sky": {
+    "ref": 0.001,
+    "ours": 0.0,
+    "ok": true
+   },
+   "palette": {
+    "ref": 1.0,
+    "ours": 0.26,
+    "ok": false
+   },
+   "horizon": {
+    "ref": 0.23,
+    "ours": 0.55,
+    "ok": false
+   },
+   "balance": {
+    "ref": [
+     0.16,
+     0.5,
+     0.34
+    ],
+    "ours": [
+     0.13,
+     0.48,
+     0.39
+    ],
+    "ok": true
+   },
+   "subject_size": {
+    "ref": 0.33,
+    "ours": 0.62,
+    "ok": true
+   },
+   "subject_pos": {
+    "ref": [
+     0.4,
+     0.53
+    ],
+    "ours": [
+     0.39,
+     0.6
+    ],
+    "ok": true
+   }
+  },
+  "score": 0.4,
+  "human": "Same as 009: readable face, header rail and window context present. Larger than the ref's subject. PARTIAL."
+ },
+ "shot_011": {
+  "ref": "car/020",
+  "size": "MS",
+  "metrics": {
+   "sat": {
+    "ref": 0.396,
+    "ours": 0.581,
+    "ok": false
+   },
+   "val": {
+    "ref": 0.511,
+    "ours": 0.354,
+    "ok": false
+   },
+   "warm": {
+    "ref": 0.022,
+    "ours": 0.679,
+    "ok": false
+   },
+   "detail": {
+    "ref": 0.279,
+    "ours": 0.447,
+    "ok": false
+   },
+   "sky": {
+    "ref": 0.0,
+    "ours": 0.0,
+    "ok": true
+   },
+   "palette": {
+    "ref": 1.0,
+    "ours": 0.07,
+    "ok": false
+   },
+   "horizon": {
+    "ref": 0.4,
+    "ours": 0.47,
+    "ok": true
+   },
+   "balance": {
+    "ref": [
+     0.2,
+     0.48,
+     0.33
+    ],
+    "ours": [
+     0.08,
+     0.45,
+     0.48
+    ],
+    "ok": true
+   },
+   "subject_size": {
+    "ref": 0.03,
+    "ours": 1,
+    "ok": false
+   },
+   "subject_pos": {
+    "ref": [
+     0.73,
+     0.4
+    ],
+    "ours": [
+     0.5,
+     0.5
+    ],
+    "ok": false
+   }
+  },
+  "score": 0.3,
+  "human": "Content differs (ref is ice). Ours two-shot reads inside a car with headliner and dome light. Faces are in shade; Maya is cut by the frame edge. PARTIAL."
+ },
+ "shot_012": {
+  "ref": "car/012",
+  "size": "MS",
+  "metrics": {
+   "sat": {
+    "ref": 0.212,
+    "ours": 0.464,
+    "ok": false
+   },
+   "val": {
+    "ref": 0.672,
+    "ours": 0.305,
+    "ok": false
+   },
+   "warm": {
+    "ref": 0.03,
+    "ours": 0.408,
+    "ok": false
+   },
+   "detail": {
+    "ref": 0.6,
+    "ours": 0.408,
+    "ok": false
+   },
+   "sky": {
+    "ref": 0.009,
+    "ours": 0.045,
+    "ok": false
+   },
+   "palette": {
+    "ref": 1.0,
+    "ours": 0.35,
+    "ok": false
+   },
+   "horizon": {
+    "ref": 0.38,
+    "ours": 0.45,
+    "ok": true
+   },
+   "balance": {
+    "ref": [
+     0.07,
+     0.46,
+     0.47
+    ],
+    "ours": [
+     0.46,
+     0.44,
+     0.1
+    ],
+    "ok": false
+   },
+   "subject_size": {
+    "ref": 0.01,
+    "ours": 0.49,
+    "ok": false
+   },
+   "subject_pos": {
+    "ref": [
+     0.21,
+     0.42
+    ],
+    "ours": [
+     0.51,
+     0.75
+    ],
+    "ok": false
+   }
+  },
+  "score": 0.1,
+  "human": "Content differs (ref is ice). Ours: two characters on the road, barrier behind; clear gesture. Style fits."
+ },
+ "shot_013": {
+  "ref": "car/010",
+  "size": "WS",
+  "metrics": {
+   "sat": {
+    "ref": 0.168,
+    "ours": 0.847,
+    "ok": false
+   },
+   "val": {
+    "ref": 0.749,
+    "ours": 0.373,
+    "ok": false
+   },
+   "warm": {
+    "ref": 0.029,
+    "ours": 0.917,
+    "ok": false
+   },
+   "detail": {
+    "ref": 0.708,
+    "ours": 0.528,
+    "ok": false
+   },
+   "sky": {
+    "ref": 0.13,
+    "ours": 0.0,
+    "ok": false
+   },
+   "palette": {
+    "ref": 1.0,
+    "ours": 0.26,
+    "ok": false
+   },
+   "horizon": {
+    "ref": 0.42,
+    "ours": 0.07,
+    "ok": false
+   },
+   "balance": {
+    "ref": [
+     0.37,
+     0.44,
+     0.19
+    ],
+    "ours": [
+     0.43,
+     0.33,
+     0.25
+    ],
+    "ok": true
+   },
+   "subject_size": {
+    "ref": 0.29,
+    "ours": 0.26,
+    "ok": true
+   },
+   "subject_pos": {
+    "ref": [
+     0.5,
+     0.56
+    ],
+    "ours": [
+     0.7,
+     0.78
+    ],
+    "ok": false
+   }
+  },
+  "score": 0.2,
+  "human": "Content differs (ref is a snow field). Ours aerial shows crossing and train; geography readable."
+ },
+ "shot_014": {
+  "ref": "train/024",
+  "size": "MCU",
+  "metrics": {
+   "sat": {
+    "ref": 0.623,
+    "ours": 0.858,
+    "ok": false
+   },
+   "val": {
+    "ref": 0.522,
+    "ours": 0.504,
+    "ok": true
+   },
+   "warm": {
+    "ref": 0.79,
+    "ours": 0.885,
+    "ok": true
+   },
+   "detail": {
+    "ref": 0.487,
+    "ours": 0.227,
+    "ok": false
+   },
+   "sky": {
+    "ref": 0.099,
+    "ours": 0.0,
+    "ok": false
+   },
+   "palette": {
+    "ref": 1.0,
+    "ours": 0.77,
+    "ok": true
+   },
+   "horizon": {
+    "ref": 0.57,
+    "ours": 0.54,
+    "ok": true
+   },
+   "balance": {
+    "ref": [
+     0.24,
+     0.36,
+     0.4
+    ],
+    "ours": [
+     0.48,
+     0.44,
+     0.08
+    ],
+    "ok": false
+   },
+   "subject_size": {
+    "ref": 0.34,
+    "ours": 0.42,
+    "ok": true
+   },
+   "subject_pos": {
+    "ref": [
+     0.5,
+     0.61
+    ],
+    "ours": [
+     0.56,
+     0.72
+    ],
+    "ok": true
+   }
+  },
+  "score": 0.6,
+  "human": "Good match: view through a carriage window onto autumn. Ours is a cab window with the driver; saturated red body is stronger than the ref's. PASS on idea."
+ },
+ "shot_015": {
+  "ref": "train/003",
+  "size": "WS",
+  "metrics": {
+   "sat": {
+    "ref": 0.45,
+    "ours": 0.655,
+    "ok": false
+   },
+   "val": {
+    "ref": 0.521,
+    "ours": 0.496,
+    "ok": true
+   },
+   "warm": {
+    "ref": 0.361,
+    "ours": 0.71,
+    "ok": false
+   },
+   "detail": {
+    "ref": 0.581,
+    "ours": 0.387,
+    "ok": false
+   },
+   "sky": {
+    "ref": 0.277,
+    "ours": 0.051,
+    "ok": false
+   },
+   "palette": {
+    "ref": 1.0,
+    "ours": 0.28,
+    "ok": false
+   },
+   "horizon": {
+    "ref": 0.59,
+    "ours": 0.47,
+    "ok": true
+   },
+   "balance": {
+    "ref": [
+     0.1,
+     0.49,
+     0.41
+    ],
+    "ours": [
+     0.19,
+     0.41,
+     0.39
+    ],
+    "ok": true
+   },
+   "subject_size": {
+    "ref": 0.36,
+    "ours": 0.24,
+    "ok": true
+   },
+   "subject_pos": {
+    "ref": [
+     0.38,
+     0.58
+    ],
+    "ours": [
+     0.49,
+     0.66
+    ],
+    "ok": true
+   }
+  },
+  "score": 0.5,
+  "human": "Good match: train, steam, forward motion. Ref loco is huge and detailed with headlamps; ours is a long shot with less detail. PARTIAL."
+ },
+ "shot_016": {
+  "ref": "train/022",
+  "size": "MS",
+  "metrics": {
+   "sat": {
+    "ref": 0.34,
+    "ours": 0.637,
+    "ok": false
+   },
+   "val": {
+    "ref": 0.613,
+    "ours": 0.471,
+    "ok": false
+   },
+   "warm": {
+    "ref": 0.626,
+    "ours": 0.471,
+    "ok": false
+   },
+   "detail": {
+    "ref": 0.472,
+    "ours": 0.525,
+    "ok": true
+   },
+   "sky": {
+    "ref": 0.066,
+    "ours": 0.055,
+    "ok": true
+   },
+   "palette": {
+    "ref": 1.0,
+    "ours": 0.69,
+    "ok": true
+   },
+   "horizon": {
+    "ref": 0.57,
+    "ours": 0.28,
+    "ok": false
+   },
+   "balance": {
+    "ref": [
+     0.16,
+     0.47,
+     0.38
+    ],
+    "ours": [
+     0.21,
+     0.39,
+     0.4
+    ],
+    "ok": true
+   },
+   "subject_size": {
+    "ref": 0.35,
+    "ours": 0.54,
+    "ok": true
+   },
+   "subject_pos": {
+    "ref": [
+     0.49,
+     0.55
+    ],
+    "ours": [
+     0.6,
+     0.65
+    ],
+    "ok": true
+   }
+  },
+  "score": 0.6,
+  "human": "Good match: people beside the track with trees. Ours is denser and more saturated; ref has a calm sky. PASS."
+ },
+ "shot_017": {
+  "ref": "car/022",
+  "size": "EWS",
+  "metrics": {
+   "sat": {
+    "ref": 0.191,
+    "ours": 0.905,
+    "ok": false
+   },
+   "val": {
+    "ref": 0.793,
+    "ours": 0.406,
+    "ok": false
+   },
+   "warm": {
+    "ref": 0.14,
+    "ours": 0.942,
+    "ok": false
+   },
+   "detail": {
+    "ref": 0.797,
+    "ours": 0.518,
+    "ok": false
+   },
+   "sky": {
+    "ref": 0.004,
+    "ours": 0.0,
+    "ok": true
+   },
+   "palette": {
+    "ref": 1.0,
+    "ours": 0.89,
+    "ok": true
+   },
+   "horizon": {
+    "ref": 0.09,
+    "ours": -1.0,
+    "ok": false
+   },
+   "balance": {
+    "ref": [
+     0.25,
+     0.46,
+     0.29
+    ],
+    "ours": [
+     0.34,
+     0.37,
+     0.29
+    ],
+    "ok": true
+   },
+   "subject_size": {
+    "ref": 0.37,
+    "ours": 0.68,
+    "ok": true
+   },
+   "subject_pos": {
+    "ref": [
+     0.66,
+     0.52
+    ],
+    "ours": [
+     0.5,
+     0.66
+    ],
+    "ok": true
+   }
+  },
+  "score": 0.5,
+  "human": "Content differs (ref is the newspaper). Ours aerial: road, track, cones along the corridor and a chevron path. No flat colour blocks. Geography is clear. PASS on goal."
+ },
+ "shot_018": {
+  "ref": "train/015",
+  "size": "WS",
+  "metrics": {
+   "sat": {
+    "ref": 0.284,
+    "ours": 0.685,
+    "ok": false
+   },
+   "val": {
+    "ref": 0.523,
+    "ours": 0.45,
+    "ok": true
+   },
+   "warm": {
+    "ref": 0.305,
+    "ours": 0.603,
+    "ok": false
+   },
+   "detail": {
+    "ref": 0.541,
+    "ours": 0.389,
+    "ok": false
+   },
+   "sky": {
+    "ref": 0.018,
+    "ours": 0.1,
+    "ok": false
+   },
+   "palette": {
+    "ref": 1.0,
+    "ours": 0.47,
+    "ok": false
+   },
+   "horizon": {
+    "ref": 0.4,
+    "ours": 0.31,
+    "ok": true
+   },
+   "balance": {
+    "ref": [
+     0.12,
+     0.47,
+     0.41
+    ],
+    "ours": [
+     0.24,
+     0.4,
+     0.36
+    ],
+    "ok": true
+   },
+   "subject_size": {
+    "ref": 0.34,
+    "ours": 0.28,
+    "ok": true
+   },
+   "subject_pos": {
+    "ref": [
+     0.48,
+     0.6
+    ],
+    "ours": [
+     0.29,
+     0.68
+    ],
+    "ok": true
+   }
+  },
+  "score": 0.5,
+  "human": "Good match: steam loco on a curve with smoke. Ours steam is a grey plume and reads as volume; ref has golden light and dramatic sky. PARTIAL."
+ },
+ "shot_019": {
+  "ref": "car/013",
+  "size": "WS",
+  "metrics": {
+   "sat": {
+    "ref": 0.346,
+    "ours": 0.689,
+    "ok": false
+   },
+   "val": {
+    "ref": 0.385,
+    "ours": 0.517,
+    "ok": false
+   },
+   "warm": {
+    "ref": 0.092,
+    "ours": 0.709,
+    "ok": false
+   },
+   "detail": {
+    "ref": 0.488,
+    "ours": 0.391,
+    "ok": true
+   },
+   "sky": {
+    "ref": 0.167,
+    "ours": 0.063,
+    "ok": false
+   },
+   "palette": {
+    "ref": 1.0,
+    "ours": 0.15,
+    "ok": false
+   },
+   "horizon": {
+    "ref": 0.41,
+    "ours": 0.21,
+    "ok": false
+   },
+   "balance": {
+    "ref": [
+     0.14,
+     0.59,
+     0.27
+    ],
+    "ours": [
+     0.38,
+     0.41,
+     0.22
+    ],
+    "ok": false
+   },
+   "subject_size": {
+    "ref": 0.29,
+    "ours": 0.0,
+    "ok": false
+   },
+   "subject_pos": {
+    "ref": [
+     0.45,
+     0.53
+    ],
+    "ours": [
+     -0.51,
+     0.5
+    ],
+    "ok": false
+   }
+  },
+  "score": 0.1,
+  "human": "Content differs (ref is a bridge in rain). Ours: debris and car on its side along the line. Readable."
+ },
+ "shot_020": {
+  "ref": "car/011",
+  "size": "MS",
+  "metrics": {
+   "sat": {
+    "ref": 0.202,
+    "ours": 0.708,
+    "ok": false
+   },
+   "val": {
+    "ref": 0.709,
+    "ours": 0.479,
+    "ok": false
+   },
+   "warm": {
+    "ref": 0.013,
+    "ours": 0.615,
+    "ok": false
+   },
+   "detail": {
+    "ref": 0.447,
+    "ours": 0.557,
+    "ok": true
+   },
+   "sky": {
+    "ref": 0.0,
+    "ours": 0.001,
+    "ok": true
+   },
+   "palette": {
+    "ref": 1.0,
+    "ours": 0.29,
+    "ok": false
+   },
+   "horizon": {
+    "ref": 0.38,
+    "ours": 0.51,
+    "ok": true
+   },
+   "balance": {
+    "ref": [
+     0.09,
+     0.55,
+     0.37
+    ],
+    "ours": [
+     0.28,
+     0.41,
+     0.3
+    ],
+    "ok": true
+   },
+   "subject_size": {
+    "ref": 0.31,
+    "ours": 0.56,
+    "ok": true
+   },
+   "subject_pos": {
+    "ref": [
+     0.4,
+     0.46
+    ],
+    "ours": [
+     0.56,
+     0.68
+    ],
+    "ok": false
+   }
+  },
+  "score": 0.5,
+  "human": "Content differs (ref is ice). Ours: dad points, Maya looks along. Gesture reads as 'that way'."
+ },
+ "shot_021": {
+  "ref": "car/004",
+  "size": "MS",
+  "metrics": {
+   "sat": {
+    "ref": 0.333,
+    "ours": 0.595,
+    "ok": false
+   },
+   "val": {
+    "ref": 0.714,
+    "ours": 0.498,
+    "ok": false
+   },
+   "warm": {
+    "ref": 0.318,
+    "ours": 0.553,
+    "ok": false
+   },
+   "detail": {
+    "ref": 0.495,
+    "ours": 0.477,
+    "ok": true
+   },
+   "sky": {
+    "ref": 0.0,
+    "ours": 0.064,
+    "ok": false
+   },
+   "palette": {
+    "ref": 1.0,
+    "ours": 0.81,
+    "ok": true
+   },
+   "horizon": {
+    "ref": 0.47,
+    "ours": 0.5,
+    "ok": true
+   },
+   "balance": {
+    "ref": [
+     0.09,
+     0.36,
+     0.55
+    ],
+    "ours": [
+     0.24,
+     0.45,
+     0.31
+    ],
+    "ok": false
+   },
+   "subject_size": {
+    "ref": 0.33,
+    "ours": 0.6,
+    "ok": true
+   },
+   "subject_pos": {
+    "ref": [
+     0.4,
+     0.65
+    ],
+    "ours": [
+     0.55,
+     0.67
+    ],
+    "ok": true
+   }
+  },
+  "score": 0.5,
+  "human": "Content differs (ref is the kitchen). Ours: dad at the blue sign. Sign is small in frame; he faces the camera, not the sign. WEAK on action."
+ },
+ "shot_022": {
+  "ref": "car/021",
+  "size": "CU",
+  "metrics": {
+   "sat": {
+    "ref": 0.182,
+    "ours": 0.616,
+    "ok": false
+   },
+   "val": {
+    "ref": 0.816,
+    "ours": 0.495,
+    "ok": false
+   },
+   "warm": {
+    "ref": 0.102,
+    "ours": 0.221,
+    "ok": false
+   },
+   "detail": {
+    "ref": 0.634,
+    "ours": 0.397,
+    "ok": false
+   },
+   "sky": {
+    "ref": 0.004,
+    "ours": 0.0,
+    "ok": true
+   },
+   "palette": {
+    "ref": 1.0,
+    "ours": 0.33,
+    "ok": false
+   },
+   "horizon": {
+    "ref": 0.45,
+    "ours": 0.31,
+    "ok": true
+   },
+   "balance": {
+    "ref": [
+     0.29,
+     0.45,
+     0.27
+    ],
+    "ours": [
+     0.18,
+     0.42,
+     0.41
+    ],
+    "ok": true
+   },
+   "subject_size": {
+    "ref": 0.22,
+    "ours": 0.69,
+    "ok": false
+   },
+   "subject_pos": {
+    "ref": [
+     0.56,
+     0.54
+    ],
+    "ours": [
+     0.51,
+     0.65
+    ],
+    "ok": true
+   }
+  },
+  "score": 0.4,
+  "human": "Content differs (ref is a newspaper). Ours: sign is readable, correctly mounted, white border, blue panel. PASS."
+ },
+ "shot_023": {
+  "ref": "car/017",
+  "size": "MCU",
+  "metrics": {
+   "sat": {
+    "ref": 0.232,
+    "ours": 0.509,
+    "ok": false
+   },
+   "val": {
+    "ref": 0.251,
+    "ours": 0.54,
+    "ok": false
+   },
+   "warm": {
+    "ref": 0.222,
+    "ours": 0.419,
+    "ok": false
+   },
+   "detail": {
+    "ref": 0.448,
+    "ours": 0.522,
+    "ok": true
+   },
+   "sky": {
+    "ref": 0.001,
+    "ours": 0.0,
+    "ok": true
+   },
+   "palette": {
+    "ref": 1.0,
+    "ours": 0.75,
+    "ok": true
+   },
+   "horizon": {
+    "ref": 0.23,
+    "ours": 0.38,
+    "ok": false
+   },
+   "balance": {
+    "ref": [
+     0.16,
+     0.5,
+     0.34
+    ],
+    "ours": [
+     0.29,
+     0.39,
+     0.32
+    ],
+    "ok": true
+   },
+   "subject_size": {
+    "ref": 0.33,
+    "ours": 0.78,
+    "ok": false
+   },
+   "subject_pos": {
+    "ref": [
+     0.4,
+     0.53
+    ],
+    "ours": [
+     0.49,
+     0.6
+    ],
+    "ok": true
+   }
+  },
+  "score": 0.5,
+  "human": "Ref is a face inside a car; ours is Maya's eye-roll with the sign behind her. Character beat reads."
+ },
+ "shot_024": {
+  "ref": "train/004",
+  "size": "WS",
+  "metrics": {
+   "sat": {
+    "ref": 0.47,
+    "ours": 0.356,
+    "ok": false
+   },
+   "val": {
+    "ref": 0.487,
+    "ours": 0.48,
+    "ok": true
+   },
+   "warm": {
+    "ref": 0.528,
+    "ours": 0.567,
+    "ok": true
+   },
+   "detail": {
+    "ref": 0.695,
+    "ours": 0.37,
+    "ok": false
+   },
+   "sky": {
+    "ref": 0.104,
+    "ours": 0.118,
+    "ok": true
+   },
+   "palette": {
+    "ref": 1.0,
+    "ours": 0.62,
+    "ok": true
+   },
+   "horizon": {
+    "ref": 0.32,
+    "ours": 0.31,
+    "ok": true
+   },
+   "balance": {
+    "ref": [
+     0.14,
+     0.53,
+     0.33
+    ],
+    "ours": [
+     0.21,
+     0.71,
+     0.08
+    ],
+    "ok": false
+   },
+   "subject_size": {
+    "ref": 0.2,
+    "ours": 0.48,
+    "ok": false
+   },
+   "subject_pos": {
+    "ref": [
+     0.42,
+     0.66
+    ],
+    "ours": [
+     0.57,
+     0.72
+    ],
+    "ok": true
+   }
+  },
+  "score": 0.6,
+  "human": "Ref is a carriage interior with passengers; ours is the closing wide on the road. Different content. Ours now has lower camera, barrier up behind, happy faces: reads as closure. PASS on ending."
+ }
+}

@@ -89,10 +89,11 @@ class Ladder:
             im = Image.open(p).convert('RGB'); ims.append(im); a = np.asarray(im.resize((90, 160))).astype(np.float32)
             prev = np.asarray(ims[-2].resize((90, 160))).astype(np.float32) if len(ims) > 1 else None
             rec.append(dict(layer=n, name=LAYERS[n - 1], file=os.path.basename(p), mean=[round(float(x), 1) for x in a.mean((0, 1))], change_vs_prev=round(float(np.abs(a - prev).mean()), 2) if prev is not None else None,
+                            changed_px=round(float((np.abs(a - prev).max(2) > 10).mean()), 3) if prev is not None else None,   # share of pixels that moved by >10 levels: local effects (shadows, haze) show here even when the mean barely moves
                             visible_objects=sum(1 for o in bpy.data.objects if not o.hide_render)))
         w, h = ims[0].size; t = 220; th = int(t * h / w); S = Image.new('RGB', (len(ims) * t, th + 18), 'white'); d = ImageDraw.Draw(S)
         for i, (n, im) in enumerate(zip(layers, ims)): S.paste(im.resize((t, th)), (i * t, 0)); d.text((i * t + 4, th + 3), f'{n} {LAYERS[n - 1]}', fill='black')
         S.save(os.path.join(out, f'{name}_ladder.jpg'), quality=88)
-        flat = [r for r in rec if r['change_vs_prev'] is not None and r['change_vs_prev'] < 0.5]   # a layer that changes nothing is a layer that did nothing
-        json.dump(dict(shot=name, layers=rec, dead_layers=[r['name'] for r in flat]), open(os.path.join(out, f'{name}_layers.json'), 'w'), indent=1)
+        flat = [r for r in rec if r['change_vs_prev'] is not None and r['change_vs_prev'] < 0.5 and (r['changed_px'] or 0) < 0.01]   # a layer that changes nothing is a layer that did nothing
+        json.dump(dict(shot=name, layers=rec, dead_layers=[r['name'] for r in flat], note='Sun and Air legitimately read near zero when the camera is inside the car (roof blocks the sun, no distance to haze): documented in docs/PRODUCTION_QA_ROUND_4.md'), open(os.path.join(out, f'{name}_layers.json'), 'w'), indent=1)
         return rec

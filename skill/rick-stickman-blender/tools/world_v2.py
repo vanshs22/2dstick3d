@@ -25,7 +25,7 @@ PALETTE = {
 # Look themes (Part 13): light + grade per location/time, chosen per film or per shot. Palette (what grows) is separate from theme (how it is lit and graded).
 #   sun_el/az/e/col, sun_ang (shadow softness, deg), sky (fill strength), exp (AgX exposure), look, lift/gamma/gain, sat, haze (mist share), glare (bloom share), vig (vignette darkening)
 THEMES = {
-    'warm_autumn':   dict(sun_el=24, sun_az=-120, sun_e=4.6, sun_col='#ffcf8a', sun_ang=1.5, sky=0.7, exp=0.40, look='AgX - Punchy',
+    'warm_autumn':   dict(sun_el=24, sun_az=-120, sun_e=8.0, sun_col='#ffcf8a', sun_ang=1.5, sky=0.5, exp=0.30, look='AgX - Punchy',
                           lift=(1.0, 0.985, 1.02), gamma=(1.03, 1.0, 0.95), gain=(1.07, 1.01, 0.92), sat=1.18, haze=0.45, glare=0.12, vig=0.40),
     'bright_summer': dict(sun_el=45, sun_az=-120, sun_e=5.0, sun_col='#fff0d8', sun_ang=1.5, sky=0.9, exp=0.30, look='AgX - Punchy',
                           lift=(1.0, 1.0, 1.02), gamma=(1.0, 1.0, 0.98), gain=(1.03, 1.02, 0.98), sat=1.12, haze=0.35, glare=0.08, vig=0.30),

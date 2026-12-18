@@ -36,8 +36,19 @@ def plume_objs(root): return [root] + list(root.children)
 sp = ha.steam_plume('steam', (5.4, 0, 5.0), direction=(-1, 0, 0.35), length=16, n=14, r0=0.45, r1=2.6, seed=7); sp.parent = L.root; sp.location = (5.4, 0, 5.0)   # volume puffs ride with the loco
 steam = plume_objs(sp)
 bp = ha.steam_plume('bonnet', (0.0, 2.15, 1.25), direction=(0, 0.25, 1), length=2.6, n=6, r0=0.18, r1=0.7, seed=3, density=1.4); bonnet = plume_objs(bp)
-ZR = sbl.principled('zone_red', '#ff2a1a', rough=1.0, emit='#ff2a1a', emit_strength=1.2, alpha=0.42); ZG = sbl.principled('zone_green', '#3ae05a', rough=1.0, emit='#3ae05a', emit_strength=1.2, alpha=0.42)
-zones = [sbl.box('zone_danger', size=(44, 12, 0.02), loc=(23, 0, 0.6), mat=ZR), sbl.box('zone_safe', size=(26, 13, 0.02), loc=(-18, -13.5, 0.4), mat=ZG)]
+# geography markers (shot 017): real site furniture instead of flat colour blocks. Orange cones line the corridor the train sweeps (danger), a trodden path of white chevrons leads off the line (safe).
+CONE = ra.M('cone_orange', '#e8590c', rough=0.55); CBAND = ra.M('cone_band', '#f1efe6', rough=0.6); CHEV = ra.M('chevron_paint', '#f1efe6', rough=0.85)
+zones = []
+def _gz(x, y): return wr.ground_z(terr, x, y)
+for side in (-1, 1):
+    for x in range(6, 60, 5):
+        y = side * 3.6; z = _gz(x, y)
+        zones.append(sbl.cylinder('cone', r=0.36, h=1.3, loc=(x, y, z + 0.65), mat=CONE, seg=16, r2=0.08)); zones.append(sbl.cylinder('coneband', r=0.23, h=0.2, loc=(x, y, z + 0.75), mat=CBAND, seg=16, r2=0.2))
+SAFE_FROM, SAFE_TO = Vector((-6.0, -6.5)), Vector((-17.0, -14.0)); _d = (SAFE_TO - SAFE_FROM); _ang = math.atan2(_d.y, _d.x)
+for k in range(1, 7):
+    c = SAFE_FROM + _d * (k / 7.0); z = _gz(c.x, c.y) + 0.02
+    for sgn in (-1, 1):
+        b = sbl.box('chev', size=(2.6, 0.5, 0.03), loc=(c.x - math.cos(_ang) * 0.5, c.y - math.sin(_ang) * 0.5 + 0, z + 0.015), mat=CHEV, bevel=0.01); b.rotation_euler = (0, 0, _ang + sgn * 0.62); zones.append(b)
 SH_MATS = [PAINT, ra.BLACK(), bpy.data.materials['ra_car3_glass'], ra.M('trim_black', '#1b1c1f')]
 shards = []
 for i in range(34):
@@ -48,6 +59,7 @@ KC = kc.Cast(os.path.join(HERE, '..', 'film_spec', 'wrong_way_cast')); cast = ('
 SCALE = {'dad': 1.25, 'maya': 1.25, 'driver': 1.25}   # kit metres -> this set's metres (kit adult ~1.3 m; the set's car is 1.45 m tall)
 cam_d = bpy.data.cameras.new('cam'); cam_d.sensor_fit = 'VERTICAL'; cam_d.sensor_height = 24.9; cam_d.clip_end = 3000; cam_d.dof.use_dof = True
 cam = bpy.data.objects.new('cam', cam_d); sbl.link(cam); sc.camera = cam
+FILL = bpy.data.objects.new('shot_fill', bpy.data.lights.new('shot_fill', 'AREA')); FILL.data.size = 2.5; FILL.data.color = (1.0, 0.93, 0.82); FILL.data.energy = 0; sbl.link(FILL); FILL_E = {'shot_004': 550.0}
 print(f'location built in {time.time() - t0:.0f}s', flush=True)
 
 # ---------- helpers ----------
@@ -124,6 +136,8 @@ for shot in SPEC['shots']:
         cm = k.get('camera', shot['camera']); cam.location = cm['loc']; cam.rotation_euler = cm['euler'] if 'euler' in cm else (Vector(cm['tgt']) - Vector(cm['loc'])).to_track_quat('-Z', 'Y').to_euler()
         bpy.context.view_layer.update()   # the cards face the camera: place it first
         lints = [l for c, d in chars.items() for l in [place(c, d)] if l]
+        FILL.location = (Vector(cm['loc']) + (Vector(cm['tgt']) - Vector(cm['loc'])).normalized() * 0.4 + Vector((0, 0, 0.6))); FILL.rotation_euler = (Vector(cm['tgt']) - FILL.location).to_track_quat('-Z', 'Y').to_euler()
+        FILL.data.energy = FILL_E.get(shot['id'], 0.0)   # per-shot soft fill from the camera side (keeps contrast, opens the shadow side of the subject)
         cam_d.lens = cm['lens']; wr.depth(cam, cm['tgt'], cm.get('fstop', 8.0))   # focus from the evaluated camera to the target
         subj = [tuple(d['pos']) for d in chars.values() if d.get('pos')] + ([tuple(car.root.location[:2])] if 'car' in shot['must_see'] or any(d.get('seat') for d in chars.values()) else [])
         wr.shot_mask(terr, cm['loc'], cm['tgt'], subj)   # no grass or trees over the subjects or in the lens

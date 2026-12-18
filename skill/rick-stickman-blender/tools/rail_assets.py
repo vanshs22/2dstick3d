@@ -245,6 +245,13 @@ def loco_details(L):
 
 def G2(): return M('loco_green2', '#24603f', rough=0.35, clear=0.6)
 
+def _tube(name, r, depth, wall):
+    """open tube (hood / visor) along local Z, solidified: the lens sits recessed inside it"""
+    bm = bmesh.new(); bmesh.ops.create_cone(bm, cap_ends=False, cap_tris=False, segments=32, radius1=r, radius2=r, depth=depth)
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free(); o = bpy.data.objects.new(name, me); sbl.link(o)
+    md = o.modifiers.new('wall', 'SOLIDIFY'); md.thickness = wall; md.offset = -1
+    o.data.materials.append(BLACK()); return o
+
 def crossing(name='crossing', road_w=7.0, track_y=0.0, ens_side=1):
     """level crossing equipment for a road along y crossing the track along x at x=0: two barrier pedestals with motor housing, counterweight,
     striped arm with lamps, crossbuck + twin red flashing signal on each side, blue emergency sign with crossing ID, road markings"""
@@ -264,13 +271,21 @@ def crossing(name='crossing', road_w=7.0, track_y=0.0, ens_side=1):
         P.cyl(0.07, 3.6, (0, 0, 1.8), GR, 'z', seg=12)
         for a, dx in ((0.6, 0.0), (-0.6, 0.035)): P.box((0.03, 1.5, 0.22), ((0.05 + dx) * -s, 0, 3.3), WH, rot=(a, 0, 0)); P.box((0.045, 1.5, 0.06), ((0.05 + dx) * -s, 0, 3.3), RD, rot=(a, 0, 0))   # boards offset: no coplanar overlap
         P.box((0.04, 1.2, 0.5), (-s * 0.06, 0, 2.5), BK, bevel=0.02)
-        for ly in (-0.32, 0.32): P.cyl(0.14, 0.1, (-s * 0.15, ly, 2.5), M('siglamp', '#ff2414', emit='#ff2414', es=6.0), 'x', seg=24); P.cyl(0.18, 0.12, (-s * 0.12, ly, 2.62), BK, 'x', seg=24, r2=0.18)
+        for ly in (-0.32, 0.32):   # lamp unit: hooded housing, recessed domed red lens, rim ring, real light
+            hx = -s * 0.06
+            P.cyl(0.22, 0.14, (hx - s * 0.07, ly, 2.5), BK, 'x', seg=32)                                                    # housing can
+            hood = _tube(f'{name}_hood', 0.20, 0.17, 0.035); hood.location = (hx - s * 0.20, ly, 2.5); hood.rotation_euler = (0, -s * math.pi / 2, 0); P.parts.append(hood); hood.parent = P.root
+            P.sph((0.135, 0.135, 0.05), (hx - s * 0.155, ly, 2.5), M('siglamp', '#ff1a0c', rough=0.15, spec=0.9, emit='#ff1a0c', es=1.3))   # domed lens, recessed in the hood
+            P.cyl(0.155, 0.02, (hx - s * 0.135, ly, 2.5), GR, 'x', seg=32, r2=0.15)                                          # lens rim
+            L_ = bpy.data.lights.new(f'{name}_siglight', 'POINT'); L_.energy = 25.0; L_.color = (1.0, 0.1, 0.05); L_.shadow_soft_size = 0.06
+            lo = bpy.data.objects.new(f'{name}_siglight{ly}', L_); sbl.link(lo); lo.parent = P.root; lo.location = (hx - s * 0.30, ly, 2.5)
         P.sph((0.12, 0.12, 0.08), (0, 0, 3.75), BK)
     es_ = ens_side; ex, ey = es_ * (road_w / 2 + 1.6), es_ * 5.6 + track_y
     E = Rig(f'{name}_ens'); E.root.location = (ex, ey, 0); out.append(E)
-    E.cyl(0.05, 2.2, (0, 0, 1.1), GR, 'z', seg=10); E.box((0.03, 0.9, 0.6), (-es_ * 0.05, 0, 2.0), M('ensblue', '#1f4fa8', rough=0.4), bevel=0.01)
-    for t, (txt, sz, z) in enumerate((('EMERGENCY OR STALLED CAR?', 0.06, 2.17), ('CALL 1-800-555-0199', 0.085, 2.01), ('CROSSING ID 744 417K', 0.065, 1.85))):
-        sbl.text(f'{name}_ens_t{t + 1}', txt, (ex - es_ * 0.07, ey, z), size=sz, color='#ffffff', rot=(math.pi / 2, 0, -es_ * math.pi / 2))
+    E.cyl(0.05, 2.3, (0, 0, 1.15), GR, 'z', seg=10); E.box((0.03, 1.1, 0.86), (-es_ * 0.05, 0, 2.0), WH, bevel=0.012); E.box((0.034, 1.02, 0.78), (-es_ * 0.055, 0, 2.0), M('ensblue', '#1f4fa8', rough=0.4), bevel=0.01)   # white border + blue panel
+    lines = (('EMERGENCY NOTIFICATION', 0.058, 2.30), ('STALLED VEHICLE OR EMERGENCY?', 0.044, 2.19), ('CALL 1-800-555-0199', 0.088, 2.03), ('CROSSING ID', 0.05, 1.89), ('744 417K', 0.085, 1.77))   # number is a fictional 555 placeholder
+    for t, (txt, sz, z) in enumerate(lines):
+        sbl.text(f'{name}_ens_t{t + 1}', txt, (ex - es_ * 0.075, ey, z), size=sz, color='#ffffff', rot=(math.pi / 2, 0, -es_ * math.pi / 2))
     paint = M('roadpaint', '#ece6d2', rough=0.6)
     for s in (-1, 1):
         sbl.box(f'{name}_stop{s}', size=(road_w / 2 - 0.2, 0.3, 0.012), loc=(s * (road_w / 4), -s * 6.2 + track_y, 0.006), mat=paint)
@@ -288,4 +303,6 @@ def lamps(on=True):
     """crossing signal + arm lamps lit or dark (emission strength)"""
     for nm, es in (('ra_siglamp', 6.0), ('ra_armlamp', 4.0)):
         m = bpy.data.materials.get(nm)
-        if m: m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = es if on else 0.0
+        if m: m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = (es * 0.22 if nm == 'ra_siglamp' else es) if on else 0.0
+    for l in bpy.data.lights:
+        if 'siglight' in l.name: l.energy = 25.0 if on else 0.0

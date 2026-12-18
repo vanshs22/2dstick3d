@@ -117,7 +117,7 @@ sh('sc09_call', "Then he called the number on the blue sign by the crossing,",
    keys=[dict(name='walk', characters={'dad': A([-2.9, -6.9], [-5.1, -5.6], 'walk', 'neutral', t=0.3)}), dict(name='phone')],
    comp='sign and dad on the right third')
 sh('sc09_call', "so the railway could stop the next train.", {},
-   'CU', 'eye level', 'static', C([-3.1, -5.6, 2.0], [-5.1, -5.6, 2.0], 32, 4.0), 'insert: the sign with the number and crossing ID, readable',
+   'CU', 'eye level', 'static', C([-2.4, -5.6, 2.0], [-5.1, -5.6, 2.0], 32, 4.0), 'insert: the sign with the number and crossing ID, readable',
    ST(75, car='debris', barrier='down'), must=['ens'], comp='sign fills the frame centre')
 # --- SC10 payoff ---
 sh('sc10_end', "Maya still thinks his rules are embarrassing.",
@@ -126,7 +126,7 @@ sh('sc10_end', "Maya still thinks his rules are embarrassing.",
    ST(75, car='debris', barrier='down'), must=['maya'], comp='Maya large, dad soft behind')
 sh('sc10_end', "She also knows every one of them.",
    {'dad': A([-1.2, -14.0], [-1.2, -40], 'walk', 'happy', t=0.2), 'maya': A([-0.4, -14.3], [-0.4, -40], 'walk', 'happy', t=0.7)},
-   'WS', 'eye level, in front', 'pull back', C([-0.8, -24.0, 1.7], [-0.8, -8.0, 1.6], 35, 8.0), 'payoff: walking home together, the crossing behind them',
+   'WS', 'eye level, in front', 'pull back', C([-0.8, -22.0, 0.85], [-0.8, -8.0, 1.75], 42, 10.0), 'payoff: walking home together, the crossing behind them',
    ST(400, car='debris', barrier='up'), must=['dad', 'maya'], comp='two figures on the road centre, crossing behind', transition='fade out', min_dur=2.2)
 
 REF = ['car/001', 'car/004', 'train/013', 'car/014', 'car/002', 'car/003', 'car/011', 'train/031', 'car/015', 'car/017', 'car/020', 'car/012',
