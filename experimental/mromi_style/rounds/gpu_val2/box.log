@@ -1,0 +1,14 @@
+==LOG== [0s] start branch=claude/peaceful-maxwell-y030s6 part=1-180 tag=val res=540x960 samples=64
+NVIDIA GeForce RTX 3060, 570.211.01
+==LOG== [30s] source ok
+==LOG== [46s] apt Processing triggers for libc-bin (2.35-0ubuntu3.6) ...
+==LOG== [46s] blender: /opt/blender-4.2.3-linux-x64/blender 
+==LOG== [46s] render 1-180, 2420 s allowed
+==LOG== [76s] frames 0/180 |  | 
+==LOG== [106s] frames 0/180 |  | 
+==LOG== [136s] frames 0/180 |  | 
+==LOG== [166s] frames 1/180 |  | Time:00:15.33 
+==LOG== [196s] frames 1/180 | ModuleNotFoundError: No module named 'PIL' cycles device OPTIX ['NVIDIA GeForce RTX 3060']  | Time: 
+==LOG== [196s] blender done: 1 frames; Traceback (most recent call last): ModuleNotFoundError: No module named 'PIL' 
+==OUT== val.render.log 2365
+==LOG== [196s] all done
