@@ -12,6 +12,7 @@ import json, math, os, random, sys
 import bpy, bmesh
 from mathutils import Vector
 import sbl, materials_lib as ml, assets_lib as al, lighting_rigs as lr, camera_grammar as cg, qa_gates as qg
+import period_assets; period_assets.register()   # era families (1900s, 1940s, modern) join assets_lib.CATALOGUE
 
 TEMPLATES = ['exterior', 'interior', 'roadside', 'village', 'forest', 'railway', 'industrial', 'vehicle_interior', 'vehicle_exterior', 'character_interaction']
 LAYERS = ['geography', 'terrain', 'main_structures', 'supporting_structures', 'vegetation', 'foreground', 'midground', 'background', 'atmosphere', 'lighting']
@@ -121,9 +122,9 @@ def place_assets(ctx):
         if a.get('clear', 0): ctx.clear.append((a['at'][0], a['at'][1], a['clear']))
 
 
-def room_shell(ctx, w, d, h, floor='wood', floor_col='#a8743f', wall_col='#e6dcc4', window=None, omit=('front',)):
+def room_shell(ctx, w, d, h, floor='wood', floor_col='#a8743f', wall_col='#e6dcc4', window=None, omit=('front',), wall_mat=None):
     """room centred on x=0, y=0..d (back wall at y=d). window=(wall 'right'|'back'|'left', centre_u, sill, width, height). omit walls the camera sits behind."""
-    t = 0.12; wm = ml.get('plastic', wall_col, region='wall', variation=0.12, wear=0.08, bump=0.02, rough=0.9); fl = ml.get(floor, floor_col, region='floor', scale=0.6, variation=0.3, bricks=True, mortar='#4a321c') if floor == 'wood' else ml.get(floor, floor_col, region='floor', scale=0.6, variation=0.3)
+    t = 0.12; wm = ml.get(wall_mat, wall_col, region='wall') if wall_mat else ml.get('plastic', wall_col, region='wall', variation=0.12, wear=0.08, bump=0.02, rough=0.9); fl = ml.get(floor, floor_col, region='floor', scale=0.6, variation=0.3, bricks=True, mortar='#4a321c') if floor == 'wood' else ml.get(floor, floor_col, region='floor', scale=0.6, variation=0.3)
     sbl.box('floor', size=(w + 2 * t, d + 2 * t + 9.0, 0.1), loc=(0, d / 2 - 4.5, -0.05), mat=fl)   # floor runs on past the omitted front wall so the camera never sees the void; ctx.layers['geography'] += 1
     sbl.box('skirt_back', size=(w, 0.02, 0.1), loc=(0, d - 0.01, 0.05), mat=ml.get('wood', '#efe6d2', region='skirt'))
     def wall(name, c, size, win=None):
@@ -167,13 +168,13 @@ def build(spec):
         else: ground(ctx, g.get('kind', 'grass'), g.get('color'), g.get('size', 400))
         if spec.get('ridges', True): ridges(ctx, **spec.get('ridge_opts', {}))
     if T == 'roadside':
-        r = spec.get('road', {}); R = ctx.put('road', (0, 0), L=r.get('L', 120), W=r.get('W', 7.0), layer='terrain', wet=r.get('wet', False)); ctx.excl.append((-r.get('L', 120) / 2, r.get('L', 120) / 2, -r.get('W', 7.0) / 2 - 0.5, r.get('W', 7.0) / 2 + 0.5)); sbl.plane('verge', size=(120, 30), loc=(0, 0, -0.02), mat=ml.get('soil', '#6a5a3a', region='verge', scale=0.5)); R.name = 'road_root'
+        r = spec.get('road', {}); R = ctx.put(r.get('kind', 'road'), (0, 0), L=r.get('L', 120), W=r.get('W', 7.0), layer='terrain', wet=r.get('wet', False)); ctx.excl.append((-r.get('L', 120) / 2, r.get('L', 120) / 2, -r.get('W', 7.0) / 2 - 0.5, r.get('W', 7.0) / 2 + 0.5)); sbl.plane('verge', size=(120, 30), loc=(0, 0, -0.02), mat=ml.get('soil', '#6a5a3a', region='verge', scale=0.5)); R.name = 'road_root'
     if T == 'village':
-        r = spec.get('road', {}); ctx.put('road', (0, 0), L=r.get('L', 120), W=r.get('W', 6.0), kerb=True, lines=True, layer='terrain'); ctx.excl.append((-r.get('L', 120) / 2, r.get('L', 120) / 2, -r.get('W', 6.0) / 2 - 3.6, r.get('W', 6.0) / 2 + 3.6))
+        r = spec.get('road', {}); ctx.put(r.get('kind', 'road'), (0, 0), L=r.get('L', 120), W=r.get('W', 6.0), layer='terrain', **({} if r.get('kind') == 'cobble_road' else dict(kerb=True, lines=True))); ctx.excl.append((-r.get('L', 120) / 2, r.get('L', 120) / 2, -r.get('W', 6.0) / 2 - 3.6, r.get('W', 6.0) / 2 + 3.6))
         for s in (-1, 1): sbl.box(f'pavement{s}', size=(120, 2.2, 0.14), loc=(0, s * (r.get('W', 6.0) / 2 + 1.3), 0.0), mat=ml.get('stone', '#a49c90', region='pavement', scale=0.5, bump=0.4))
     if T == 'industrial': sbl.plane('yard', size=(120, 90), loc=(0, 8, 0.002), mat=ml.get('concrete', '#7e7c76', region='yard', scale=1.4))
     if T == 'interior':
-        rm = spec['room']; room_shell(ctx, rm[0], rm[1], rm[2], floor=spec.get('floor', 'wood'), floor_col=spec.get('floor_col', '#a8743f'), wall_col=spec.get('wall_col', '#e6dcc4'), window=spec.get('window'), omit=tuple(spec.get('omit', ('front',))))
+        rm = spec['room']; room_shell(ctx, rm[0], rm[1], rm[2], floor=spec.get('floor', 'wood'), floor_col=spec.get('floor_col', '#a8743f'), wall_col=spec.get('wall_col', '#e6dcc4'), wall_mat=spec.get('wall_mat'), window=spec.get('window'), omit=tuple(spec.get('omit', ('front',))))
         if spec.get('window'):   # outside the window: sky + a hedge row so the glass is not a white hole
             u = spec['window']; side = u[0]; xo = rm[0] / 2 + 3.0 if side == 'right' else -rm[0] / 2 - 3.0
             if side in ('right', 'left'):
@@ -223,9 +224,10 @@ def clear_rig(sc):
     for o in [o for o in sc.objects if o.name.startswith('rig_')]: bpy.data.objects.remove(o, do_unlink=True)
 
 
-def place_characters(ctx, cam):
+def place_characters(ctx, cam, chars=None):
     """kit cards (kit_cast.Cast): act/expr in the film vocabulary (stand, walk, sit_drive, point, phone, recoil, run / neutral, worried, fearful, ...), pos=(x,y,z) of the feet (z = seat height when sit)"""
-    ch = ctx.spec.get('characters', [])
+    ch = chars if chars is not None else ctx.spec.get('characters', [])   # per-shot override (film spec shots carry their own staging)
+    if ctx.cast is not None and chars is not None: ctx.cast.clear()
     if not ch: return
     import kit_cast
     if ctx.cast is None: ctx.cast = kit_cast.Cast(ctx.spec.get('cast_dir', CAST_DIR))
@@ -245,7 +247,7 @@ def shoot(spec, ctx, out_dir):
         rig = lr.apply(sc, _theme(spec), subject=tuple(c), cam=cam['loc'], room=spec.get('room'), key_scale=spec.get('key_scale', 1.0))
         lr.grade(sc, _theme(spec), **{k: v for k, v in spec.get('grade', {}).items() if k in ('haze_scale', 'sat_mul', 'warm_shift')})
         if sh.get('see_through'): ml.tune_glass(**(sh['see_through'] if isinstance(sh['see_through'], dict) else {}))   # shooting through glass: reflections must not hide what is behind
-        place_characters(ctx, cam)
+        place_characters(ctx, cam, sh.get('chars'))
         sc.render.filepath = os.path.join(out_dir, f"shot_{sh['id']}.png"); bpy.ops.render.render(write_still=True)
         G = qg.Gate(sc, f"{spec['id']}_{sh['id']}")
         faces = tuple(n for n in ctx.subjects if n in sh.get('faces', []))

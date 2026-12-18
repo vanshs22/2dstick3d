@@ -1,0 +1,312 @@
+{
+ "id": "plant_exterior",
+ "template": "village",
+ "theme": "golden_hour",
+ "seed": 14,
+ "res": [
+  360,
+  640
+ ],
+ "samples": 24,
+ "subjects": {
+  "street_scene": [
+   [
+    -18,
+    -4.5,
+    0
+   ],
+   [
+    18,
+    31,
+    21
+   ]
+  ],
+  "car_front": [
+   [
+    -2.5,
+    -2.0,
+    0.6
+   ],
+   [
+    -1.9,
+    -1.2,
+    1.4
+   ]
+  ],
+  "car": [
+   [
+    -6,
+    -2.5,
+    0
+   ],
+   [
+    -2.2,
+    -0.7,
+    1.95
+   ]
+  ],
+  "factory": [
+   [
+    -24,
+    11,
+    0
+   ],
+   [
+    24,
+    33,
+    21
+   ]
+  ]
+ },
+ "assets": [
+  {
+   "kind": "kahn_factory",
+   "at": [
+    0,
+    22
+   ],
+   "yaw": 0,
+   "z": 0.0,
+   "opts": {},
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  },
+  {
+   "kind": "model_t_car",
+   "at": [
+    -4,
+    -1.6
+   ],
+   "yaw": 0,
+   "z": 0.0,
+   "opts": {},
+   "subject": true,
+   "clear": 3.0,
+   "layer": "main_structures"
+  },
+  {
+   "kind": "horse_carriage",
+   "at": [
+    11,
+    1.6
+   ],
+   "yaw": 180,
+   "z": 0.0,
+   "opts": {},
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  },
+  {
+   "kind": "gas_lamp",
+   "at": [
+    -14,
+    -5.4
+   ],
+   "yaw": 0,
+   "z": 0.0,
+   "opts": {},
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  },
+  {
+   "kind": "gas_lamp",
+   "at": [
+    4,
+    -5.4
+   ],
+   "yaw": 0,
+   "z": 0.0,
+   "opts": {},
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  },
+  {
+   "kind": "gas_lamp",
+   "at": [
+    20,
+    -5.4
+   ],
+   "yaw": 0,
+   "z": 0.0,
+   "opts": {},
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  },
+  {
+   "kind": "telegraph_pole",
+   "at": [
+    -10,
+    6.6
+   ],
+   "yaw": 0,
+   "z": 0.0,
+   "opts": {},
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  },
+  {
+   "kind": "telegraph_pole",
+   "at": [
+    16,
+    6.6
+   ],
+   "yaw": 0,
+   "z": 0.0,
+   "opts": {},
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  },
+  {
+   "kind": "chimney_stack",
+   "at": [
+    30,
+    26
+   ],
+   "yaw": 0,
+   "z": 0.0,
+   "opts": {
+    "h": 34.0
+   },
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  },
+  {
+   "kind": "milk_churn",
+   "at": [
+    -18,
+    -6.0
+   ],
+   "yaw": 0,
+   "z": 0.0,
+   "opts": {},
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  },
+  {
+   "kind": "hand_cart",
+   "at": [
+    -20,
+    -4.6
+   ],
+   "yaw": 20,
+   "z": 0.0,
+   "opts": {},
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  }
+ ],
+ "shots": [
+  {
+   "id": "shot_003",
+   "shot": "EWS",
+   "subject": "street_scene",
+   "purpose": "geography: Ford's Highland Park plant opened in 1910 as a second home for the Mod",
+   "camera": {
+    "loc": [
+     -50.695,
+     -142.772,
+     53.908
+    ],
+    "target": [
+     0.0,
+     13.25,
+     10.5
+    ],
+    "lens": 21.0,
+    "fstop": 11.0
+   },
+   "faces": [],
+   "also": [],
+   "chars": [
+    {
+     "id": "worker",
+     "act": "stand",
+     "expr": "neutral",
+     "pos": [
+      -9.0,
+      -5.6,
+      0.0
+     ],
+     "face": [
+      -4,
+      -1.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_015",
+   "shot": "ECU",
+   "subject": "car_front",
+   "purpose": "detail: The car had not changed.",
+   "camera": {
+    "loc": [
+     5.308,
+     -4.333,
+     1.0
+    ],
+    "target": [
+     -2.2,
+     -1.6,
+     1.0
+    ],
+    "lens": 97.5,
+    "fstop": 1.8
+   },
+   "faces": [],
+   "also": [],
+   "chars": [
+    {
+     "id": "worker",
+     "act": "stand",
+     "expr": "neutral",
+     "pos": [
+      -9.0,
+      -5.6,
+      0.0
+     ],
+     "face": [
+      -4,
+      -1.6
+     ]
+    }
+   ]
+  }
+ ],
+ "cast_dir": "/home/user/2dstick3d/skill/rick-stickman-blender/film_spec/model_t_1913/../model_t_cast",
+ "zfight_fix": false,
+ "zfight": false,
+ "scene_gate": false,
+ "road": {
+  "kind": "cobble_road",
+  "L": 100,
+  "W": 6.0
+ },
+ "ground": {
+  "kind": "soil",
+  "color": "#6b5d4a"
+ },
+ "veg_area": [
+  -50,
+  50,
+  14,
+  60
+ ],
+ "bg_trees": false,
+ "fg_cover": false,
+ "ridge_opts": {
+  "dist": 250,
+  "base": "#7a7a68",
+  "far": "#b8b8b0"
+ }
+}

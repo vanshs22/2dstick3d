@@ -1,0 +1,15 @@
+{
+  "era": "1940s", "from": 1940, "to": 1949,
+  "note": "Wartime / post-war utility clothing (research: studio/period_db.py 1940s). Tailored wool suits and trilbies, utility dresses with aprons, headscarves, work coats. Muted navy, brown, bottle green, rust.",
+  "outfits": {
+    "husband": {"shape": "suit", "main": "#efe6d0", "second": "#efe6d0", "accent": "#7a3a24", "pants": "#4a4a54", "shoe": "#241a14", "hem": 0.08,
+      "hat": "fedora", "hatCol": "#5a4a3a", "hatBand": "#2a2018", "hair": ["part", "slick"], "mustache": 0.4, "glasses": 0.2,
+      "layers": [{"k": "shirt", "col": "#efe6d0", "collar": "high"}, {"k": "coat", "col": "#4e4a52", "open": 0.07, "depth": 0.3, "lapel": true, "buttons": 3, "to": 0.17}, {"k": "tie", "style": "long", "col": "#7a3a24"}]},
+    "housewife": {"shape": "dress", "main": "#5a7a6a", "second": "#efe6d0", "accent": "#b86a3a", "shoe": "#3a241a", "hem": 0.08,
+      "hair": ["wave", "bun", "bob"], "mustache": false, "glasses": 0.1,
+      "layers": [{"k": "collar", "style": "peter", "col": "#efe6d0"}, {"k": "belt", "col": "#3a241a", "buckle": "#b8903a"}, {"k": "skirt", "col": "#5a7a6a", "from": -0.17, "pleats": true}, {"k": "apron", "col": "#e6dcc0"}]},
+    "worker": {"shape": "overalls", "main": "#c8bc9c", "second": "#3a4a5a", "accent": "#7a5a3a", "pants": "#3a4a5a", "shoe": "#2a1d1a",
+      "hat": "cap", "hatCol": "#4a4a50", "hatBand": "#2a2a30", "hair": ["part", "buzz"], "mustache": 0.5, "glasses": false,
+      "layers": [{"k": "shirt", "col": "#c8bc9c", "collar": "band"}, {"k": "trousers", "col": "#3a4a5a", "from": -0.12, "belt": "#2a1d1a"}, {"k": "braces", "col": "#5a3a24"}]}
+  }
+}

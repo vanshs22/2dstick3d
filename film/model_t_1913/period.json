@@ -1,0 +1,55 @@
+{
+ "span": [
+  1900,
+  1914
+ ],
+ "light": [
+  "sun",
+  "gas lamp",
+  "early electric bulb (rare, urban)",
+  "oil lamp"
+ ],
+ "power": "steam, gas, early electric",
+ "transport": [
+  "horse carriage",
+  "horse cart",
+  "early automobile (Model T class, open touring body)",
+  "steam locomotive",
+  "tram",
+  "bicycle"
+ ],
+ "buildings": [
+  "brick shopfront with cornice and sash windows",
+  "cobbled street",
+  "brick factory with saw-tooth roof",
+  "railway station with canopy"
+ ],
+ "clothing": [
+  "bowler hat",
+  "flat cap",
+  "waistcoat and jacket",
+  "long skirt",
+  "apron",
+  "boots"
+ ],
+ "materials": [
+  "brick",
+  "cast iron",
+  "cobblestone",
+  "wood",
+  "wool",
+  "brass"
+ ],
+ "signs": "hand-painted serif lettering, gilt on dark fascia",
+ "palette": [
+  "#7a5a44",
+  "#4a4a48",
+  "#9a8a6a",
+  "#3a3a38"
+ ],
+ "year": 1913,
+ "era": "edwardian_1900s",
+ "region": "Highland Park, Michigan, USA",
+ "notes": "Edwardian / early motor age, US industrial Midwest",
+ "verification": "studio/period_db.py tables + film research/period_reference.json"
+}

@@ -1,0 +1,120 @@
+{
+ "summary": {
+  "name": "floor_line_shot_009",
+  "n": 6,
+  "fails": 1,
+  "warns": 0,
+  "passed": false
+ },
+ "findings": [
+  {
+   "stage": "camera",
+   "gate": "shot",
+   "sev": "info",
+   "why": "MWS lens 35.0 f/5.6 purpose: context: One account describes a rope and winch dragging frames past waiting wo",
+   "fix": "",
+   "data": {}
+  },
+  {
+   "stage": "image",
+   "gate": "clip_hi",
+   "sev": "info",
+   "why": "0.0% pixels clipped to white",
+   "fix": "lower exposure / sun energy; white clipping loses form",
+   "data": {
+    "v": 0.0
+   }
+  },
+  {
+   "stage": "image",
+   "gate": "clip_lo",
+   "sev": "info",
+   "why": "9.3% pixels crushed to black",
+   "fix": "raise ambient / fill; large black areas lose the subject",
+   "data": {
+    "v": 0.0931640625
+   }
+  },
+  {
+   "stage": "image",
+   "gate": "flat",
+   "sev": "info",
+   "why": "luminance std 0.163",
+   "fix": "add light/shadow contrast, depth haze, and material variation; the frame is a flat tone",
+   "data": {
+    "v": 0.16259745162619557
+   }
+  },
+  {
+   "stage": "image",
+   "gate": "empty_region",
+   "sev": "fail",
+   "why": "81% of the frame is flat / empty",
+   "fix": "add geography / mid-ground / vegetation layer there (scatter with density zone) or reframe",
+   "data": {
+    "frac": 0.8072916666666666,
+    "blocks": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.05555555555555555,
+      0.0
+     ],
+     [
+      0.1111111111111111,
+      0.0
+     ],
+     [
+      0.16666666666666666,
+      0.0
+     ],
+     [
+      0.2222222222222222,
+      0.0
+     ],
+     [
+      0.2777777777777778,
+      0.0
+     ],
+     [
+      0.3333333333333333,
+      0.0
+     ],
+     [
+      0.3888888888888889,
+      0.0
+     ],
+     [
+      0.4444444444444444,
+      0.0
+     ],
+     [
+      0.5,
+      0.0
+     ],
+     [
+      0.5555555555555556,
+      0.0
+     ],
+     [
+      0.6111111111111112,
+      0.0
+     ]
+    ]
+   }
+  },
+  {
+   "stage": "image",
+   "gate": "palette",
+   "sev": "info",
+   "why": "sat 0.75 warm 0.99",
+   "fix": "move the grade toward the reference (lighting_rigs.grade_toward) and check material colours first",
+   "data": {
+    "sat": 0.7536871433258057,
+    "warm": 0.9898177083333334
+   }
+  }
+ ]
+}

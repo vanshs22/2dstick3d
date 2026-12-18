@@ -1,0 +1,44 @@
+{
+ "scenes": [
+  {
+   "id": "floor_static",
+   "location": "floor_static",
+   "shots": [
+    "shot_001",
+    "shot_004"
+   ]
+  },
+  {
+   "id": "floor_line",
+   "location": "floor_line",
+   "shots": [
+    "shot_002",
+    "shot_008",
+    "shot_009",
+    "shot_010",
+    "shot_011",
+    "shot_012",
+    "shot_013",
+    "shot_014",
+    "shot_016"
+   ]
+  },
+  {
+   "id": "bench",
+   "location": "bench",
+   "shots": [
+    "shot_005",
+    "shot_006",
+    "shot_007"
+   ]
+  },
+  {
+   "id": "plant_exterior",
+   "location": "plant_exterior",
+   "shots": [
+    "shot_003",
+    "shot_015"
+   ]
+  }
+ ]
+}

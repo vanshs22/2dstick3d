@@ -1,0 +1,65 @@
+"""shot_director: narration sentence + beat -> shots. Pure python. Output shots use the film-spec shot schema (film_spec/SCHEMA.md) and camera_grammar shot codes.
+   beat = {s: sentence index, intent, subject, agent?, object?, loc, act?, expr?, event?, sfx?, light?}
+   INTENTS decide how many shots a sentence needs, which sizes, which camera move, and what must visibly happen (a 'visual event'); nothing is 'show the nouns'."""
+import re
+# intent -> list of (shot code, role, weight, el, move, event template). {subject}{agent}{object} come from the beat.
+INTENTS = {
+ 'establish': [('EWS', 'geography', 1.0, 12, 'push', '{subject} seen small inside the whole place; the viewer learns where and when')],
+ 'orient':    [('WS', 'geography', 1.0, 4, 'pan', '{subject} moves through the place while the layout reads left to right')],
+ 'process':   [('MWS', 'action', 1.0, 2, 'track', '{agent} works at {object}; the work is visible step by step')],
+ 'mechanism': [('MWS', 'context', 0.45, 3, 'none', '{agent} reaches toward {object}'), ('ECU', 'detail', 0.55, 0, 'push', '{object} moves: the mechanism shows what the sentence explains')],
+ 'reveal':    [('WS', 'setup', 0.35, 3, 'none', '{subject} carries on normally before the change'), ('CU', 'reaction', 0.30, 0, 'push', '{agent} notices; eyes widen and head turns'), ('POV', 'discovery', 0.35, 0, 'none', '{object} enters the view and the distance to it reads')],
+ 'reaction':  [('MCU', 'reaction', 1.0, 0, 'push', '{agent} reacts with the face and shoulders to what was just said')],
+ 'consequence': [('HIGH', 'overview', 0.55, 22, 'crane', 'the result spreads across {subject} and can be seen from above'), ('MS', 'human', 0.45, 0, 'none', '{agent} looks at the result and takes it in')],
+ 'contrast':  [('WS', 'before', 0.5, 3, 'none', '{subject} in the old state, slow and crowded'), ('WS', 'after', 0.5, 3, 'none', '{subject} in the new state, same framing, different speed')],
+ 'human':     [('MS', 'human', 1.0, 0, 'none', '{agent} speaks or decides; the expression carries the line')],
+ 'danger':    [('LOW', 'threat', 0.5, -6, 'push', '{object} looms over {agent}'), ('CU', 'reaction', 0.5, 0, 'none', '{agent} freezes; fear on the face')],
+ 'insert':    [('ECU', 'detail', 1.0, 0, 'none', '{object} fills the frame while its state changes')],
+ 'compare':   [('MS', 'human', 0.45, 0, 'none', '{agent} looks up at {object} and weighs what it shows'), ('ECU', 'detail', 0.55, 0, 'push', '{object} moves on: the number it shows is the argument')],
+ 'finale':    [('HIGH', 'overview', 1.0, 24, 'crane', 'the whole place opens up from above and the result shows in how everything moves')],
+}
+SFX = [(r'hammer|rivet|clang|strike', 'metal hammering'), (r'steam|boiler|whistle', 'steam hiss'), (r'engine|motor|start|crank', 'engine turning over'), (r'rope|winch|chain|belt', 'chain and rope creak'),
+       (r'crowd|workers|men|hundreds', 'workshop murmur'), (r'clock|minute|hour|time', 'clock tick'), (r'train|locomotive', 'locomotive chuff'), (r'rain', 'rain'), (r'footstep|walk', 'footsteps on boards'), (r'door', 'door'), (r'horse|carriage', 'hooves on cobbles')]
+ORDER = ['EWS', 'HIGH', 'WS', 'LOW', 'MWS', 'POV', 'MS', 'TWO', 'OTS', 'MCU', 'CU', 'ECU']
+def sfx_for(text, extra=None):
+    out = [s for p, s in SFX if re.search(p, text.lower())]
+    return list(dict.fromkeys((extra or []) + out))[:3]
+def fill(t, beat): return t.format(subject=beat.get('subject', 'the scene'), agent=beat.get('agent', beat.get('subject', 'the worker')), object=beat.get('object', 'the work'))
+def plan(story, beats, min_dur=1.2, loc_default='main'):
+    """story.narration (timed) + beats -> shot list with contiguous start/duration. A beat with intent 'none' reuses the previous shot."""
+    shots = []; n = 0; by = {b['s']: b for b in beats}
+    nar = story['narration']
+    for k, sent in enumerate(nar):
+        b = by.get(sent['i'])
+        if not b: raise ValueError(f'sentence {sent["i"]} has no beat: every line needs a visual direction')
+        tmpl = INTENTS[b['intent']]; t = 0.0 if k == 0 else sent['t0']; span = (nar[k + 1]['t0'] if k + 1 < len(nar) else sent['t1'] + 0.6) - t   # shots tile the timeline: each runs until the next line starts
+        ws = [x[2] for x in tmpl]
+        while len(tmpl) > 1 and span * min(ws) / sum(ws) < min_dur: i = ws.index(min(ws)); tmpl = tmpl[:i] + tmpl[i + 1:]; ws = [x[2] for x in tmpl]
+        tot = sum(ws)
+        for code, role, w, el, move, ev in tmpl:
+            n += 1; d = span * w / tot
+            shots.append(dict(id=f'shot_{n:03d}', start=round(t, 3), duration=round(d, 3), scene=b.get('scene', b.get('loc', loc_default)), location=b.get('loc', loc_default),
+                purpose=f'{role}: ' + sent['text'][:70], subject=b.get('subject_' + role) or b.get('subject'), agent=b.get('agent'), object=b.get('object'), shot=code, el=el, move=move, role=role,
+                act=b.get('act', 'stand'), expr=b.get('expr', 'neutral'), visual_event=b.get('event_' + role) or b.get('event') or fill(ev, b), narration=sent['text'], narration_relation='illustrates',
+                narration_i=sent['i'], sfx=sfx_for(sent['text'] + ' ' + b.get('event', ''), b.get('sfx')), light=b.get('light'), emotion=sent.get('delivery', ''), transition='cut', az=b.get('az', 0)))
+            t += d
+    for a, b2 in zip(shots, shots[1:]): b2['transition'] = 'dissolve' if a['location'] != b2['location'] else 'cut'
+    return shots
+def critique(shots):
+    """director's gates. returns list of problems: size monotony, missing establishing shot, no action, jump cuts, reaction after reveal, sentence with only nouns shown"""
+    p = []
+    if shots and shots[0]['shot'] not in ('EWS', 'WS', 'HIGH'): p.append('first shot is not an establishing shot')
+    run = 1
+    for a, b in zip(shots, shots[1:]):
+        run = run + 1 if a['shot'] == b['shot'] and a['subject'] == b['subject'] else 1
+        if run >= 3: p.append(f'{b["id"]}: three shots in a row of the same size and subject')
+        if a['shot'] == b['shot'] and a['subject'] == b['subject'] and abs(a.get('az', 0) - b.get('az', 0)) < 30 and a['location'] == b['location'] and a['narration_i'] != b['narration_i']: p.append(f'{b["id"]}: jump cut risk (same size+subject, <30 deg apart); change az or size')
+    for s in shots:
+        if len(s['visual_event'].split()) < 4: p.append(f'{s["id"]}: no visual event')
+        if s['duration'] < 0.9: p.append(f'{s["id"]}: {s["duration"]}s too short to read')
+        if not re.search(r'\b(mov|turn|reach|notic|enter|work|carr|look|speak|freez|spread|fill|read|react|walk|pull|push|lift|run|roll|open|tighten|show|seen|chang|loom|decid|learn|slid|point|wait|nod|fit|catch|stand|sit|drag|drive|weigh)\w*', s['visual_event']): p.append(f'{s["id"]}: visual event has no verb of action')
+    sizes = {s['shot'] for s in shots}
+    if len(sizes) < 4: p.append(f'only {len(sizes)} shot sizes used; a film needs variety')
+    for i, s in enumerate(shots):
+        if s['role'] == 'discovery' and (i == 0 or shots[i - 1]['role'] != 'reaction'): p.append(f'{s["id"]}: discovery without a reaction shot before it')
+    return p

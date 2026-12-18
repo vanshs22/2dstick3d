@@ -1,0 +1,389 @@
+{
+ "spec": {
+  "id": "floor_static",
+  "template": "interior",
+  "theme": "warm_interior",
+  "seed": 11,
+  "res": [
+   360,
+   640
+  ],
+  "samples": 16,
+  "subjects": {
+   "static_floor": [
+    [
+     -11,
+     6.5,
+     0
+    ],
+    [
+     11,
+     13.5,
+     2.2
+    ]
+   ],
+   "chassis": [
+    [
+     -1.5,
+     9,
+     0
+    ],
+    [
+     1.5,
+     11,
+     1.2
+    ]
+   ],
+   "worker": [
+    [
+     -2.0,
+     7.0,
+     0.0
+    ],
+    [
+     -2.0,
+     7.0,
+     1.8
+    ]
+   ],
+   "foreman": [
+    [
+     6.0,
+     6.5,
+     0.0
+    ],
+    [
+     6.0,
+     6.5,
+     1.8
+    ]
+   ]
+  },
+  "assets": [
+   {
+    "kind": "assembly_line",
+    "at": [
+     -8,
+     10
+    ],
+    "yaw": 0,
+    "z": 0.0,
+    "opts": {
+     "L": 3.0,
+     "n": 1,
+     "progress": [
+      1
+     ],
+     "rails": false
+    },
+    "subject": false,
+    "clear": 0,
+    "layer": "main_structures"
+   },
+   {
+    "kind": "assembly_line",
+    "at": [
+     0,
+     10
+    ],
+    "yaw": 0,
+    "z": 0.0,
+    "opts": {
+     "L": 3.0,
+     "n": 1,
+     "progress": [
+      2
+     ],
+     "rails": false
+    },
+    "subject": false,
+    "clear": 0,
+    "layer": "main_structures"
+   },
+   {
+    "kind": "assembly_line",
+    "at": [
+     8,
+     10
+    ],
+    "yaw": 0,
+    "z": 0.0,
+    "opts": {
+     "L": 3.0,
+     "n": 1,
+     "progress": [
+      5
+     ],
+     "rails": false
+    },
+    "subject": false,
+    "clear": 0,
+    "layer": "main_structures"
+   },
+   {
+    "kind": "belt_machine",
+    "at": [
+     -12,
+     17
+    ],
+    "yaw": 0,
+    "z": 0.0,
+    "opts": {},
+    "subject": false,
+    "clear": 0,
+    "layer": "main_structures"
+   },
+   {
+    "kind": "belt_machine",
+    "at": [
+     -6,
+     18
+    ],
+    "yaw": 0,
+    "z": 0.0,
+    "opts": {},
+    "subject": false,
+    "clear": 0,
+    "layer": "main_structures"
+   },
+   {
+    "kind": "boiler",
+    "at": [
+     11,
+     17.5
+    ],
+    "yaw": 180,
+    "z": 0.0,
+    "opts": {},
+    "subject": false,
+    "clear": 0,
+    "layer": "main_structures"
+   },
+   {
+    "kind": "crate",
+    "at": [
+     -5,
+     5
+    ],
+    "yaw": 0,
+    "z": 0.0,
+    "opts": {},
+    "subject": false,
+    "clear": 0,
+    "layer": "main_structures"
+   },
+   {
+    "kind": "crate",
+    "at": [
+     4,
+     5.2
+    ],
+    "yaw": 0,
+    "z": 0.0,
+    "opts": {
+     "s": 0.6
+    },
+    "subject": false,
+    "clear": 0,
+    "layer": "main_structures"
+   }
+  ],
+  "shots": [
+   {
+    "id": "shot_001",
+    "shot": "EWS",
+    "subject": "static_floor",
+    "purpose": "geography: A Model T chassis once took twelve and a half hours to build.",
+    "camera": {
+     "loc": [
+      0.0,
+      -31.196,
+      12.0
+     ],
+     "target": [
+      0.0,
+      10.0,
+      1.1
+     ],
+     "lens": 21.0,
+     "fstop": 11.0
+    },
+    "faces": [],
+    "also": [
+     "worker"
+    ],
+    "chars": [
+     {
+      "id": "worker",
+      "act": "stand",
+      "expr": "neutral",
+      "pos": [
+       -2.0,
+       7.0,
+       0.0
+      ],
+      "face": [
+       0,
+       10
+      ]
+     }
+    ]
+   },
+   {
+    "id": "shot_004",
+    "shot": "MWS",
+    "subject": "worker",
+    "purpose": "action: Back then the chassis stood still, and workers carried parts to it.",
+    "camera": {
+     "loc": [
+      -4.429,
+      1.792,
+      1.101
+     ],
+     "target": [
+      -2.0,
+      7.0,
+      0.9
+     ],
+     "lens": 35.0,
+     "fstop": 5.6
+    },
+    "faces": [],
+    "also": [],
+    "chars": [
+     {
+      "id": "worker",
+      "act": "walk",
+      "expr": "neutral",
+      "pos": [
+       -2.0,
+       7.0,
+       0.0
+      ],
+      "face": [
+       0,
+       10
+      ]
+     }
+    ]
+   }
+  ],
+  "cast_dir": "/home/user/2dstick3d/skill/rick-stickman-blender/film_spec/model_t_1913/../model_t_cast",
+  "zfight_fix": false,
+  "zfight": false,
+  "scene_gate": false,
+  "room": [
+   30,
+   20,
+   8
+  ],
+  "floor": "concrete",
+  "floor_col": "#7c786f",
+  "wall_col": "#8a4a36",
+  "wall_mat": "brick",
+  "window": [
+   "back",
+   0,
+   2.6,
+   14,
+   3.4
+  ],
+  "omit": [
+   "front"
+  ]
+ },
+ "result": {
+  "shot_001": {
+   "summary": {
+    "name": "floor_static_shot_001",
+    "n": 6,
+    "fails": 2,
+    "warns": 0,
+    "passed": false
+   },
+   "cam": {
+    "loc": [
+     0.0,
+     -31.196,
+     12.0
+    ],
+    "target": [
+     0.0,
+     10.0,
+     1.1
+    ],
+    "lens": 21.0,
+    "fstop": 11.0,
+    "shot": "EWS",
+    "purpose": "geography: A Model T chassis once took twelve and a half hours to build.",
+    "aspect": 0.5625,
+    "focus": 42.61361772954744
+   },
+   "measured": {
+    "sat": 0.6051502823829651,
+    "warm": 1.0,
+    "std": 0.0640657581493858,
+    "empty": 0.90625,
+    "clip_hi": 0.0,
+    "clip_lo": 0.0
+   }
+  },
+  "shot_004": {
+   "summary": {
+    "name": "floor_static_shot_004",
+    "n": 6,
+    "fails": 1,
+    "warns": 0,
+    "passed": false
+   },
+   "cam": {
+    "loc": [
+     -4.429,
+     1.792,
+     1.101
+    ],
+    "target": [
+     -2.0,
+     7.0,
+     0.9
+    ],
+    "lens": 35.0,
+    "fstop": 5.6,
+    "shot": "MWS",
+    "purpose": "action: Back then the chassis stood still, and workers carried parts to it.",
+    "aspect": 0.5625,
+    "focus": 5.75010486860892
+   },
+   "measured": {
+    "sat": 0.7010661363601685,
+    "warm": 0.9951953125,
+    "std": 0.15077406600560345,
+    "empty": 0.7829861111111112,
+    "clip_hi": 0.0,
+    "clip_lo": 0.05157552083333333
+   }
+  },
+  "_scene": {
+   "summary": {
+    "name": "scene",
+    "n": 0,
+    "fails": 0,
+    "warns": 0,
+    "passed": true,
+    "skipped": "scene_gate false: thousands of instanced plants, shots are still gated"
+   },
+   "layers": {
+    "geography": 1,
+    "terrain": 0,
+    "main_structures": 12,
+    "supporting_structures": 0,
+    "vegetation": 0,
+    "foreground": 0,
+    "midground": 0,
+    "background": 0,
+    "atmosphere": 1,
+    "lighting": 1
+   }
+  }
+ }
+}

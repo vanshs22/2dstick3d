@@ -1,0 +1,283 @@
+{
+ "id": "bench",
+ "template": "interior",
+ "theme": "warm_interior",
+ "seed": 13,
+ "res": [
+  360,
+  640
+ ],
+ "samples": 24,
+ "subjects": {
+  "worker": [
+   [
+    0.0,
+    1.9,
+    0.0
+   ],
+   [
+    0.0,
+    1.9,
+    1.8
+   ]
+  ],
+  "magneto": [
+   [
+    -0.3,
+    3.0,
+    0.76
+   ],
+   [
+    0.3,
+    3.4,
+    0.86
+   ]
+  ],
+  "bench": [
+   [
+    -1.6,
+    2.8,
+    0
+   ],
+   [
+    1.6,
+    3.6,
+    0.9
+   ]
+  ]
+ },
+ "assets": [
+  {
+   "kind": "table",
+   "at": [
+    0,
+    3.2
+   ],
+   "yaw": 0,
+   "z": 0.0,
+   "opts": {
+    "w": 3.4,
+    "d": 0.8,
+    "h": 0.76,
+    "wood": "#5a3a22"
+   },
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  },
+  {
+   "kind": "flywheel_magneto",
+   "at": [
+    -1.0,
+    3.2
+   ],
+   "yaw": 0,
+   "z": 0.76,
+   "opts": {},
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  },
+  {
+   "kind": "flywheel_magneto",
+   "at": [
+    0.0,
+    3.2
+   ],
+   "yaw": 0,
+   "z": 0.76,
+   "opts": {},
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  },
+  {
+   "kind": "flywheel_magneto",
+   "at": [
+    1.0,
+    3.2
+   ],
+   "yaw": 0,
+   "z": 0.76,
+   "opts": {},
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  },
+  {
+   "kind": "belt_machine",
+   "at": [
+    -2.5,
+    4.6
+   ],
+   "yaw": 0,
+   "z": 0.0,
+   "opts": {},
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  },
+  {
+   "kind": "crate",
+   "at": [
+    2.5,
+    4.4
+   ],
+   "yaw": 0,
+   "z": 0.0,
+   "opts": {
+    "s": 0.6
+   },
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  },
+  {
+   "kind": "pendant_lamp",
+   "at": [
+    0,
+    3.2
+   ],
+   "yaw": 0,
+   "z": 3.3,
+   "opts": {},
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  }
+ ],
+ "shots": [
+  {
+   "id": "shot_005",
+   "shot": "MWS",
+   "subject": "worker",
+   "purpose": "context: The first experiment was small: a flywheel magneto, moved down a line.",
+   "camera": {
+    "loc": [
+     1.486,
+     -3.647,
+     1.201
+    ],
+    "target": [
+     0.0,
+     1.9,
+     0.9
+    ],
+    "lens": 35.0,
+    "fstop": 5.6
+   },
+   "faces": [],
+   "also": [],
+   "chars": [
+    {
+     "id": "worker",
+     "act": "point",
+     "expr": "neutral",
+     "pos": [
+      0.0,
+      1.9,
+      0.0
+     ],
+     "face": [
+      0,
+      3.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_006",
+   "shot": "ECU",
+   "subject": "magneto",
+   "purpose": "detail: The first experiment was small: a flywheel magneto, moved down a line.",
+   "camera": {
+    "loc": [
+     1.463,
+     -2.26,
+     0.81
+    ],
+    "target": [
+     0.0,
+     3.2,
+     0.81
+    ],
+    "lens": 97.5,
+    "fstop": 1.8
+   },
+   "faces": [],
+   "also": [
+    "worker"
+   ],
+   "chars": [
+    {
+     "id": "worker",
+     "act": "point",
+     "expr": "neutral",
+     "pos": [
+      0.0,
+      1.9,
+      0.0
+     ],
+     "face": [
+      0,
+      3.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_007",
+   "shot": "MWS",
+   "subject": "worker",
+   "purpose": "action: Each worker added a few parts and pushed it on. Soon one took five min",
+   "camera": {
+    "loc": [
+     -2.873,
+     -3.077,
+     1.101
+    ],
+    "target": [
+     0.0,
+     1.9,
+     0.9
+    ],
+    "lens": 35.0,
+    "fstop": 5.6
+   },
+   "faces": [],
+   "also": [],
+   "chars": [
+    {
+     "id": "worker",
+     "act": "walk",
+     "expr": "happy",
+     "pos": [
+      0.0,
+      1.9,
+      0.0
+     ],
+     "face": [
+      0,
+      3.2
+     ]
+    }
+   ]
+  }
+ ],
+ "cast_dir": "/home/user/2dstick3d/skill/rick-stickman-blender/film_spec/model_t_1913/../model_t_cast",
+ "zfight_fix": false,
+ "zfight": false,
+ "scene_gate": false,
+ "room": [
+  7,
+  5.5,
+  3.4
+ ],
+ "floor": "wood",
+ "floor_col": "#6a4a2c",
+ "wall_col": "#8a4a36",
+ "wall_mat": "brick",
+ "omit": [
+  "front"
+ ]
+}

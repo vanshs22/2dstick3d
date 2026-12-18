@@ -1,0 +1,42 @@
+{
+ "worker": {
+  "id": "worker",
+  "role": "assembler on the line",
+  "costume": "flat cap, collarless shirt, braces, drill trousers",
+  "cast": {
+   "era": "1910s",
+   "outfit": "factory_worker",
+   "body": {
+    "seed": "ford_worker",
+    "height": 0.98
+   }
+  },
+  "who": "man",
+  "age_range": "adult",
+  "height_m": 1.72,
+  "personality": "steady, watchful",
+  "emotional_range": "focus to quiet satisfaction",
+  "distinctive": "grey flat cap",
+  "period_context": "1913, Highland Park, Michigan, USA; wardrobe era 1910s"
+ },
+ "foreman": {
+  "id": "foreman",
+  "role": "foreman",
+  "costume": "bowler hat, waistcoat, bow tie",
+  "cast": {
+   "era": "1910s",
+   "outfit": "foreman",
+   "body": {
+    "seed": "ford_foreman",
+    "height": 1.06
+   }
+  },
+  "who": "man",
+  "age_range": "adult",
+  "height_m": 1.78,
+  "personality": "measured, exacting",
+  "emotional_range": "neutral to smug",
+  "distinctive": "bowler hat and moustache",
+  "period_context": "1913, Highland Park, Michigan, USA; wardrobe era 1910s"
+ }
+}

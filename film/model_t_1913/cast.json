@@ -1,0 +1,24 @@
+{
+ "worker": {
+  "who": "man",
+  "cast": {
+   "era": "1910s",
+   "outfit": "factory_worker",
+   "body": {
+    "seed": "ford_worker",
+    "height": 0.98
+   }
+  }
+ },
+ "foreman": {
+  "who": "man",
+  "cast": {
+   "era": "1910s",
+   "outfit": "foreman",
+   "body": {
+    "seed": "ford_foreman",
+    "height": 1.06
+   }
+  }
+ }
+}

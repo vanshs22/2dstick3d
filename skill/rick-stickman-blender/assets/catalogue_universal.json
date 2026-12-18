@@ -1,0 +1,2609 @@
+{
+ "generated_by": "studio/catalogue.py",
+ "n": 79,
+ "assets": [
+  {
+   "id": "armchair_1940s",
+   "category": "interior",
+   "name": "armchair 1940s",
+   "era": [
+    "1940s"
+   ],
+   "era_window": [
+    1930,
+    1955
+   ],
+   "geography": "Western/European-US (reference: US/UK)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/period_assets.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    0.8,
+    0.8,
+    1.0
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/period_assets.py:armchair_1940s",
+   "validation_status": "built+checked (scenes/asset_sheet.py)",
+   "tags": [
+    "interior",
+    "era:1940s"
+   ]
+  },
+  {
+   "id": "assembly_line",
+   "category": "machinery",
+   "name": "assembly line",
+   "era": [
+    "1910s"
+   ],
+   "era_window": [
+    1913,
+    2100
+   ],
+   "geography": "Western/European-US (reference: US/UK)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/period_assets.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    14.0,
+    1.5,
+    1.7
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "hero",
+   "lods": [
+    "single"
+   ],
+   "animation": "wheels/rods via rail_assets.Rig.wheels",
+   "glb": null,
+   "blender_source": "tools/period_assets.py:assembly_line",
+   "validation_status": "built+checked (scenes/asset_sheet.py)",
+   "tags": [
+    "machinery",
+    "industrial",
+    "vehicle",
+    "era:1910s"
+   ]
+  },
+  {
+   "id": "bakelite_radio",
+   "category": "interior",
+   "name": "bakelite radio",
+   "era": [
+    "1940s"
+   ],
+   "era_window": [
+    1925,
+    1955
+   ],
+   "geography": "Western/European-US (reference: US/UK)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/period_assets.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    0.42,
+    0.2,
+    0.3
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/period_assets.py:bakelite_radio",
+   "validation_status": "built+checked (scenes/asset_sheet.py)",
+   "tags": [
+    "interior",
+    "prop",
+    "era:1940s"
+   ]
+  },
+  {
+   "id": "barrel",
+   "category": "industrial",
+   "name": "barrel",
+   "era": [
+    "timeless"
+   ],
+   "era_window": null,
+   "geography": "any (generic)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/assets_lib.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    0.6,
+    0.6,
+    0.9
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/assets_lib.py:barrel",
+   "validation_status": "built",
+   "tags": [
+    "industrial"
+   ]
+  },
+  {
+   "id": "belt_machine",
+   "category": "machinery",
+   "name": "belt machine",
+   "era": [
+    "1900s"
+   ],
+   "era_window": [
+    1850,
+    1935
+   ],
+   "geography": "Western/European-US (reference: US/UK)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/period_assets.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    1.6,
+    0.6,
+    2.2
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "hero",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/period_assets.py:belt_machine",
+   "validation_status": "built+checked (scenes/asset_sheet.py)",
+   "tags": [
+    "machinery",
+    "industrial",
+    "era:1900s"
+   ]
+  },
+  {
+   "id": "bench",
+   "category": "street",
+   "name": "bench",
+   "era": [
+    "timeless"
+   ],
+   "era_window": null,
+   "geography": "any (generic)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/assets_lib.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    1.7,
+    0.6,
+    0.95
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/assets_lib.py:bench",
+   "validation_status": "built",
+   "tags": [
+    "street",
+    "park"
+   ]
+  },
+  {
+   "id": "bin_street",
+   "category": "street",
+   "name": "bin street",
+   "era": [
+    "modern"
+   ],
+   "era_window": [
+    1990,
+    2100
+   ],
+   "geography": "Western/European-US (reference: US/UK)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/period_assets.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    0.5,
+    0.5,
+    0.95
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "hi",
+    "lo"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/period_assets.py:bin_street",
+   "validation_status": "built+checked (scenes/asset_sheet.py)",
+   "tags": [
+    "street",
+    "prop",
+    "era:modern"
+   ]
+  },
+  {
+   "id": "boiler",
+   "category": "machinery",
+   "name": "boiler",
+   "era": [
+    "1900s"
+   ],
+   "era_window": [
+    1800,
+    2100
+   ],
+   "geography": "Western/European-US (reference: US/UK)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/period_assets.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    4.7,
+    1.7,
+    3.0
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "hero",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/period_assets.py:boiler",
+   "validation_status": "built+checked (scenes/asset_sheet.py)",
+   "tags": [
+    "machinery",
+    "industrial",
+    "era:1900s"
+   ]
+  },
+  {
+   "id": "bus_stop",
+   "category": "street",
+   "name": "bus stop",
+   "era": [
+    "modern"
+   ],
+   "era_window": [
+    1950,
+    2100
+   ],
+   "geography": "Western/European-US (reference: US/UK)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/period_assets.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    3.6,
+    1.2,
+    2.6
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/period_assets.py:bus_stop",
+   "validation_status": "built+checked (scenes/asset_sheet.py)",
+   "tags": [
+    "street",
+    "era:modern"
+   ]
+  },
+  {
+   "id": "bush",
+   "category": "vegetation",
+   "name": "bush",
+   "era": [
+    "timeless"
+   ],
+   "era_window": null,
+   "geography": "any (generic)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/assets_lib.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    1.4,
+    1.4,
+    0.9
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/assets_lib.py:bush",
+   "validation_status": "built",
+   "tags": [
+    "vegetation"
+   ]
+  },
+  {
+   "id": "cafe_table",
+   "category": "street",
+   "name": "cafe table",
+   "era": [
+    "modern"
+   ],
+   "era_window": [
+    1900,
+    2100
+   ],
+   "geography": "Western/European-US (reference: US/UK)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/period_assets.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    0.64,
+    0.64,
+    0.77
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/period_assets.py:cafe_table",
+   "validation_status": "built+checked (scenes/asset_sheet.py)",
+   "tags": [
+    "street",
+    "prop",
+    "era:modern"
+   ]
+  },
+  {
+   "id": "car",
+   "category": "vehicle",
+   "name": "car",
+   "era": [
+    "1990-2100"
+   ],
+   "era_window": [
+    1990,
+    2100
+   ],
+   "geography": "Western/European-US (reference: US/UK)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/assets_lib.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    4.4,
+    1.9,
+    1.7
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "hero",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/assets_lib.py:car",
+   "validation_status": "built+checked (scenes/asset_sheet.py)",
+   "tags": [
+    "vehicle",
+    "road"
+   ]
+  },
+  {
+   "id": "chair",
+   "category": "interior",
+   "name": "chair",
+   "era": [
+    "timeless"
+   ],
+   "era_window": null,
+   "geography": "any (generic)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/assets_lib.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    0.45,
+    0.45,
+    0.9
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/assets_lib.py:chair",
+   "validation_status": "built",
+   "tags": [
+    "interior"
+   ]
+  },
+  {
+   "id": "chimney_stack",
+   "category": "industrial",
+   "name": "chimney stack",
+   "era": [
+    "1900s"
+   ],
+   "era_window": [
+    1780,
+    2100
+   ],
+   "geography": "Western/European-US (reference: US/UK)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/period_assets.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    2.6,
+    2.6,
+    29.0
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/period_assets.py:chimney_stack",
+   "validation_status": "built+checked (scenes/asset_sheet.py)",
+   "tags": [
+    "industrial",
+    "era:1900s"
+   ]
+  },
+  {
+   "id": "clock",
+   "category": "interior",
+   "name": "clock",
+   "era": [
+    "timeless"
+   ],
+   "era_window": null,
+   "geography": "any (generic)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/assets_lib.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    0.4,
+    0.06,
+    0.4
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/assets_lib.py:clock",
+   "validation_status": "built",
+   "tags": [
+    "interior",
+    "decor"
+   ]
+  },
+  {
+   "id": "cobble_road",
+   "category": "terrain",
+   "name": "cobble road",
+   "era": [
+    "1900s"
+   ],
+   "era_window": [
+    1700,
+    1935
+   ],
+   "geography": "Western/European-US (reference: US/UK)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/period_assets.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    60.0,
+    8.0,
+    0.15
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/period_assets.py:cobble_road",
+   "validation_status": "built+checked (scenes/asset_sheet.py)",
+   "tags": [
+    "road",
+    "terrain",
+    "era:1900s"
+   ]
+  },
+  {
+   "id": "counter",
+   "category": "interior",
+   "name": "counter",
+   "era": [
+    "timeless"
+   ],
+   "era_window": null,
+   "geography": "any (generic)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/assets_lib.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    3.0,
+    0.62,
+    2.2
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/assets_lib.py:counter",
+   "validation_status": "built",
+   "tags": [
+    "interior",
+    "kitchen"
+   ]
+  },
+  {
+   "id": "crate",
+   "category": "industrial",
+   "name": "crate",
+   "era": [
+    "timeless"
+   ],
+   "era_window": null,
+   "geography": "any (generic)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/assets_lib.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/assets_lib.py:crate",
+   "validation_status": "built",
+   "tags": [
+    "industrial"
+   ]
+  },
+  {
+   "id": "cup",
+   "category": "prop",
+   "name": "cup",
+   "era": [
+    "timeless"
+   ],
+   "era_window": null,
+   "geography": "any (generic)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/assets_lib.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    0.08,
+    0.08,
+    0.09
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/assets_lib.py:cup",
+   "validation_status": "built",
+   "tags": [
+    "prop"
+   ]
+  },
+  {
+   "id": "enamel_cooker",
+   "category": "interior",
+   "name": "enamel cooker",
+   "era": [
+    "1940s"
+   ],
+   "era_window": [
+    1920,
+    1960
+   ],
+   "geography": "Western/European-US (reference: US/UK)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/period_assets.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    0.75,
+    0.65,
+    1.1
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/period_assets.py:enamel_cooker",
+   "validation_status": "built+checked (scenes/asset_sheet.py)",
+   "tags": [
+    "interior",
+    "kitchen",
+    "era:1940s"
+   ]
+  },
+  {
+   "id": "fence",
+   "category": "street",
+   "name": "fence",
+   "era": [
+    "timeless"
+   ],
+   "era_window": null,
+   "geography": "any (generic)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/assets_lib.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    6.0,
+    0.1,
+    1.2
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/assets_lib.py:fence",
+   "validation_status": "built",
+   "tags": [
+    "street",
+    "farm",
+    "village"
+   ]
+  },
+  {
+   "id": "fern",
+   "category": "vegetation",
+   "name": "fern",
+   "era": [
+    "timeless"
+   ],
+   "era_window": null,
+   "geography": "any (generic)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/assets_lib.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    0.9,
+    0.9,
+    0.6
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/assets_lib.py:fern",
+   "validation_status": "built",
+   "tags": [
+    "vegetation",
+    "forest",
+    "understory"
+   ]
+  },
+  {
+   "id": "flower_patch",
+   "category": "vegetation",
+   "name": "flower patch",
+   "era": [
+    "timeless"
+   ],
+   "era_window": null,
+   "geography": "any (generic)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/assets_lib.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    2.0,
+    2.0,
+    0.5
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/assets_lib.py:flower_patch",
+   "validation_status": "built",
+   "tags": [
+    "vegetation",
+    "garden"
+   ]
+  },
+  {
+   "id": "fridge",
+   "category": "interior",
+   "name": "fridge",
+   "era": [
+    "1930-2100"
+   ],
+   "era_window": [
+    1930,
+    2100
+   ],
+   "geography": "Western/European-US (reference: US/UK)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/assets_lib.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    0.7,
+    0.7,
+    1.8
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/assets_lib.py:fridge",
+   "validation_status": "built+checked (scenes/asset_sheet.py)",
+   "tags": [
+    "interior",
+    "kitchen"
+   ]
+  },
+  {
+   "id": "gas_lamp",
+   "category": "street",
+   "name": "gas lamp",
+   "era": [
+    "1900s"
+   ],
+   "era_window": [
+    1815,
+    1930
+   ],
+   "geography": "Western/European-US (reference: US/UK)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/period_assets.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    0.5,
+    0.5,
+    4.1
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/period_assets.py:gas_lamp",
+   "validation_status": "built+checked (scenes/asset_sheet.py)",
+   "tags": [
+    "street",
+    "era:1900s",
+    "lighting"
+   ]
+  },
+  {
+   "id": "glass_tower",
+   "category": "building",
+   "name": "glass tower",
+   "era": [
+    "modern"
+   ],
+   "era_window": [
+    1990,
+    2100
+   ],
+   "geography": "Western/European-US (reference: US/UK)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/period_assets.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    18.0,
+    14.0,
+    51.0
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "hero",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/period_assets.py:glass_tower",
+   "validation_status": "built+checked (scenes/asset_sheet.py)",
+   "tags": [
+    "building",
+    "city",
+    "era:modern"
+   ]
+  },
+  {
+   "id": "grass_clump",
+   "category": "vegetation",
+   "name": "grass clump",
+   "era": [
+    "timeless"
+   ],
+   "era_window": null,
+   "geography": "any (generic)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/forest_lib.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    0.4,
+    0.4,
+    0.4
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/forest_lib.py:grass_clump",
+   "validation_status": "built",
+   "tags": [
+    "vegetation",
+    "ground-cover"
+   ]
+  },
+  {
+   "id": "hand_cart",
+   "category": "prop",
+   "name": "hand cart",
+   "era": [
+    "1900s"
+   ],
+   "era_window": [
+    1500,
+    1960
+   ],
+   "geography": "Western/European-US (reference: US/UK)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/period_assets.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    2.2,
+    1.3,
+    1.0
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": "wheels/rods via rail_assets.Rig.wheels",
+   "glb": null,
+   "blender_source": "tools/period_assets.py:hand_cart",
+   "validation_status": "built+checked (scenes/asset_sheet.py)",
+   "tags": [
+    "prop",
+    "street",
+    "era:1900s"
+   ]
+  },
+  {
+   "id": "horse_carriage",
+   "category": "vehicle",
+   "name": "horse carriage",
+   "era": [
+    "1900s"
+   ],
+   "era_window": [
+    1700,
+    1925
+   ],
+   "geography": "Western/European-US (reference: US/UK)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/period_assets.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    3.2,
+    1.3,
+    2.0
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "hero",
+   "lods": [
+    "single"
+   ],
+   "animation": "wheels/rods via rail_assets.Rig.wheels",
+   "glb": null,
+   "blender_source": "tools/period_assets.py:horse_carriage",
+   "validation_status": "built+checked (scenes/asset_sheet.py)",
+   "tags": [
+    "vehicle",
+    "street",
+    "era:1900s",
+    "transport"
+   ]
+  },
+  {
+   "id": "house",
+   "category": "building",
+   "name": "house",
+   "era": [
+    "timeless"
+   ],
+   "era_window": null,
+   "geography": "any (generic)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/assets_lib.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    8.0,
+    7.0,
+    6.5
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "hero",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/assets_lib.py:house",
+   "validation_status": "built",
+   "tags": [
+    "building",
+    "village",
+    "town",
+    "residential"
+   ]
+  },
+  {
+   "id": "lamp_post",
+   "category": "street",
+   "name": "lamp post",
+   "era": [
+    "1920-2100"
+   ],
+   "era_window": [
+    1920,
+    2100
+   ],
+   "geography": "Western/European-US (reference: US/UK)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/assets_lib.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    1.06,
+    0.56,
+    4.65
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/assets_lib.py:lamp_post",
+   "validation_status": "built+checked (scenes/asset_sheet.py)",
+   "tags": [
+    "street"
+   ]
+  },
+  {
+   "id": "leaf_litter",
+   "category": "prop",
+   "name": "leaf litter",
+   "era": [
+    "timeless"
+   ],
+   "era_window": null,
+   "geography": "any (generic)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/forest_lib.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    0.9,
+    0.9,
+    0.04
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/forest_lib.py:leaf_litter",
+   "validation_status": "built",
+   "tags": [
+    "ground-cover"
+   ]
+  },
+  {
+   "id": "litter",
+   "category": "prop",
+   "name": "litter",
+   "era": [
+    "timeless"
+   ],
+   "era_window": null,
+   "geography": "any (generic)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/assets_lib.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    0.4,
+    0.4,
+    0.05
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/assets_lib.py:litter",
+   "validation_status": "built",
+   "tags": [
+    "ground-cover",
+    "pebbles",
+    "leaves",
+    "path"
+   ]
+  },
+  {
+   "id": "log",
+   "category": "prop",
+   "name": "log",
+   "era": [
+    "timeless"
+   ],
+   "era_window": null,
+   "geography": "any (generic)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/assets_lib.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    2.2,
+    0.4,
+    0.5
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/assets_lib.py:log",
+   "validation_status": "built",
+   "tags": [
+    "forest",
+    "fallen",
+    "wood"
+   ]
+  },
+  {
+   "id": "mailbox",
+   "category": "street",
+   "name": "mailbox",
+   "era": [
+    "1900-2100"
+   ],
+   "era_window": [
+    1900,
+    2100
+   ],
+   "geography": "Western/European-US (reference: US/UK)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/assets_lib.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    0.3,
+    0.2,
+    1.3
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/assets_lib.py:mailbox",
+   "validation_status": "built+checked (scenes/asset_sheet.py)",
+   "tags": [
+    "street"
+   ]
+  },
+  {
+   "id": "milk_churn",
+   "category": "prop",
+   "name": "milk churn",
+   "era": [
+    "1900s"
+   ],
+   "era_window": [
+    1850,
+    1960
+   ],
+   "geography": "Western/European-US (reference: US/UK)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/period_assets.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    0.45,
+    0.45,
+    1.0
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/period_assets.py:milk_churn",
+   "validation_status": "built+checked (scenes/asset_sheet.py)",
+   "tags": [
+    "prop",
+    "street",
+    "farm",
+    "era:1900s"
+   ]
+  },
+  {
+   "id": "model_t_car",
+   "category": "vehicle",
+   "name": "model t car",
+   "era": [
+    "1900s"
+   ],
+   "era_window": [
+    1908,
+    1927
+   ],
+   "geography": "Western/European-US (reference: US/UK)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/period_assets.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    3.6,
+    1.7,
+    1.95
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "hero",
+   "lods": [
+    "single"
+   ],
+   "animation": "wheels/rods via rail_assets.Rig.wheels",
+   "glb": null,
+   "blender_source": "tools/period_assets.py:model_t_car",
+   "validation_status": "built+checked (scenes/asset_sheet.py)",
+   "tags": [
+    "vehicle",
+    "street",
+    "road",
+    "era:1900s",
+    "transport"
+   ]
+  },
+  {
+   "id": "modern_sedan",
+   "category": "vehicle",
+   "name": "modern sedan",
+   "era": [
+    "modern"
+   ],
+   "era_window": [
+    1995,
+    2100
+   ],
+   "geography": "Western/European-US (reference: US/UK)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/period_assets.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    4.4,
+    1.9,
+    1.7
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "hero",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/period_assets.py:modern_sedan",
+   "validation_status": "built+checked (scenes/asset_sheet.py)",
+   "tags": [
+    "vehicle",
+    "road",
+    "era:modern"
+   ]
+  },
+  {
+   "id": "moss",
+   "category": "prop",
+   "name": "moss",
+   "era": [
+    "timeless"
+   ],
+   "era_window": null,
+   "geography": "any (generic)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/forest_lib.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    1.0,
+    1.0,
+    0.06
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/forest_lib.py:moss",
+   "validation_status": "built",
+   "tags": [
+    "ground-cover"
+   ]
+  },
+  {
+   "id": "mushroom",
+   "category": "prop",
+   "name": "mushroom",
+   "era": [
+    "timeless"
+   ],
+   "era_window": null,
+   "geography": "any (generic)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/forest_lib.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    0.2,
+    0.2,
+    0.1
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/forest_lib.py:mushroom",
+   "validation_status": "built",
+   "tags": [
+    "ground-cover",
+    "forest"
+   ]
+  },
+  {
+   "id": "neon_sign",
+   "category": "street",
+   "name": "neon sign",
+   "era": [
+    "modern"
+   ],
+   "era_window": [
+    1930,
+    2100
+   ],
+   "geography": "Western/European-US (reference: US/UK)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/period_assets.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    1.6,
+    0.08,
+    0.5
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/period_assets.py:neon_sign",
+   "validation_status": "built+checked (scenes/asset_sheet.py)",
+   "tags": [
+    "street",
+    "sign",
+    "era:modern"
+   ]
+  },
+  {
+   "id": "pendant_lamp",
+   "category": "interior",
+   "name": "pendant lamp",
+   "era": [
+    "1900-2100"
+   ],
+   "era_window": [
+    1900,
+    2100
+   ],
+   "geography": "Western/European-US (reference: US/UK)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/period_assets.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    0.3,
+    0.3,
+    0.8
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/period_assets.py:pendant_lamp",
+   "validation_status": "built+checked (scenes/asset_sheet.py)",
+   "tags": [
+    "interior",
+    "lighting"
+   ]
+  },
+  {
+   "id": "period_shopfront",
+   "category": "building",
+   "name": "period shopfront",
+   "era": [
+    "1900s"
+   ],
+   "era_window": [
+    1880,
+    1925
+   ],
+   "geography": "Western/European-US (reference: US/UK)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/period_assets.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    6.5,
+    9.0,
+    11.5
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "hero",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/period_assets.py:period_shopfront",
+   "validation_status": "built+checked (scenes/asset_sheet.py)",
+   "tags": [
+    "building",
+    "street",
+    "shop",
+    "era:1900s"
+   ]
+  },
+  {
+   "id": "picture",
+   "category": "interior",
+   "name": "picture",
+   "era": [
+    "timeless"
+   ],
+   "era_window": null,
+   "geography": "any (generic)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/assets_lib.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    0.6,
+    0.03,
+    0.45
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/assets_lib.py:picture",
+   "validation_status": "built",
+   "tags": [
+    "interior",
+    "decor"
+   ]
+  },
+  {
+   "id": "plant",
+   "category": "interior",
+   "name": "plant",
+   "era": [
+    "timeless"
+   ],
+   "era_window": null,
+   "geography": "any (generic)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/assets_lib.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    0.3,
+    0.3,
+    0.9
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/assets_lib.py:plant",
+   "validation_status": "built",
+   "tags": [
+    "interior"
+   ]
+  },
+  {
+   "id": "pot",
+   "category": "prop",
+   "name": "pot",
+   "era": [
+    "timeless"
+   ],
+   "era_window": null,
+   "geography": "any (generic)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/assets_lib.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    0.3,
+    0.24,
+    0.14
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/assets_lib.py:pot",
+   "validation_status": "built",
+   "tags": [
+    "prop",
+    "kitchen"
+   ]
+  },
+  {
+   "id": "road",
+   "category": "terrain",
+   "name": "road",
+   "era": [
+    "timeless"
+   ],
+   "era_window": null,
+   "geography": "any (generic)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/assets_lib.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    60.0,
+    7.0,
+    0.1
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/assets_lib.py:road",
+   "validation_status": "built",
+   "tags": [
+    "road"
+   ]
+  },
+  {
+   "id": "rock",
+   "category": "prop",
+   "name": "rock",
+   "era": [
+    "timeless"
+   ],
+   "era_window": null,
+   "geography": "any (generic)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/assets_lib.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    0.9,
+    0.9,
+    0.5
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/assets_lib.py:rock",
+   "validation_status": "built",
+   "tags": [
+    "forest",
+    "stone",
+    "terrain"
+   ]
+  },
+  {
+   "id": "root",
+   "category": "prop",
+   "name": "root",
+   "era": [
+    "timeless"
+   ],
+   "era_window": null,
+   "geography": "any (generic)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/forest_lib.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    1.2,
+    0.4,
+    0.1
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/forest_lib.py:root",
+   "validation_status": "built",
+   "tags": [
+    "ground-cover",
+    "forest"
+   ]
+  },
+  {
+   "id": "rotary_phone",
+   "category": "interior",
+   "name": "rotary phone",
+   "era": [
+    "1940s"
+   ],
+   "era_window": [
+    1920,
+    1985
+   ],
+   "geography": "Western/European-US (reference: US/UK)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/period_assets.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    0.2,
+    0.22,
+    0.14
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/period_assets.py:rotary_phone",
+   "validation_status": "built+checked (scenes/asset_sheet.py)",
+   "tags": [
+    "interior",
+    "prop",
+    "era:1940s"
+   ]
+  },
+  {
+   "id": "rounded_fridge",
+   "category": "interior",
+   "name": "rounded fridge",
+   "era": [
+    "1940s"
+   ],
+   "era_window": [
+    1935,
+    1960
+   ],
+   "geography": "Western/European-US (reference: US/UK)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/period_assets.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    0.68,
+    0.7,
+    1.6
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/period_assets.py:rounded_fridge",
+   "validation_status": "built+checked (scenes/asset_sheet.py)",
+   "tags": [
+    "interior",
+    "kitchen",
+    "era:1940s"
+   ]
+  },
+  {
+   "id": "rug",
+   "category": "interior",
+   "name": "rug",
+   "era": [
+    "timeless"
+   ],
+   "era_window": null,
+   "geography": "any (generic)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/assets_lib.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    2.2,
+    1.6,
+    0.03
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/assets_lib.py:rug",
+   "validation_status": "built",
+   "tags": [
+    "interior"
+   ]
+  },
+  {
+   "id": "sapling",
+   "category": "vegetation",
+   "name": "sapling",
+   "era": [
+    "timeless"
+   ],
+   "era_window": null,
+   "geography": "any (generic)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/assets_lib.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    0.8,
+    0.8,
+    1.8
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/assets_lib.py:sapling",
+   "validation_status": "built",
+   "tags": [
+    "vegetation",
+    "forest",
+    "understory"
+   ]
+  },
+  {
+   "id": "sawtooth_factory",
+   "category": "building",
+   "name": "sawtooth factory",
+   "era": [
+    "1900s"
+   ],
+   "era_window": [
+    1850,
+    1950
+   ],
+   "geography": "Western/European-US (reference: US/UK)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/period_assets.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    34.0,
+    18.0,
+    9.6
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "hero",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/period_assets.py:sawtooth_factory",
+   "validation_status": "built+checked (scenes/asset_sheet.py)",
+   "tags": [
+    "building",
+    "industrial",
+    "era:1900s"
+   ]
+  },
+  {
+   "id": "semaphore_signal",
+   "category": "railway",
+   "name": "semaphore signal",
+   "era": [
+    "1900s"
+   ],
+   "era_window": [
+    1840,
+    1980
+   ],
+   "geography": "Western/European-US (reference: US/UK)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/period_assets.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    1.4,
+    0.2,
+    7.0
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/period_assets.py:semaphore_signal",
+   "validation_status": "built+checked (scenes/asset_sheet.py)",
+   "tags": [
+    "railway",
+    "era:1900s"
+   ]
+  },
+  {
+   "id": "shelf",
+   "category": "interior",
+   "name": "shelf",
+   "era": [
+    "timeless"
+   ],
+   "era_window": null,
+   "geography": "any (generic)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/assets_lib.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    1.0,
+    0.3,
+    1.8
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/assets_lib.py:shelf",
+   "validation_status": "built",
+   "tags": [
+    "interior"
+   ]
+  },
+  {
+   "id": "shop",
+   "category": "building",
+   "name": "shop",
+   "era": [
+    "timeless"
+   ],
+   "era_window": null,
+   "geography": "any (generic)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/assets_lib.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    6.0,
+    7.0,
+    7.5
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "hero",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/assets_lib.py:shop",
+   "validation_status": "built",
+   "tags": [
+    "building",
+    "village",
+    "town",
+    "street"
+   ]
+  },
+  {
+   "id": "shrub",
+   "category": "vegetation",
+   "name": "shrub",
+   "era": [
+    "timeless"
+   ],
+   "era_window": null,
+   "geography": "any (generic)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/forest_lib.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    1.4,
+    1.4,
+    1.0
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/forest_lib.py:shrub",
+   "validation_status": "built",
+   "tags": [
+    "vegetation",
+    "understory"
+   ]
+  },
+  {
+   "id": "sideboard",
+   "category": "interior",
+   "name": "sideboard",
+   "era": [
+    "1940s"
+   ],
+   "era_window": [
+    1850,
+    1970
+   ],
+   "geography": "Western/European-US (reference: US/UK)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/period_assets.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    1.5,
+    0.45,
+    0.9
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/period_assets.py:sideboard",
+   "validation_status": "built+checked (scenes/asset_sheet.py)",
+   "tags": [
+    "interior",
+    "era:1940s"
+   ]
+  },
+  {
+   "id": "sign_post",
+   "category": "terrain",
+   "name": "sign post",
+   "era": [
+    "1920-2100"
+   ],
+   "era_window": [
+    1920,
+    2100
+   ],
+   "geography": "Western/European-US (reference: US/UK)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/assets_lib.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    0.7,
+    0.1,
+    2.4
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/assets_lib.py:sign_post",
+   "validation_status": "built+checked (scenes/asset_sheet.py)",
+   "tags": [
+    "road"
+   ]
+  },
+  {
+   "id": "sofa",
+   "category": "interior",
+   "name": "sofa",
+   "era": [
+    "timeless"
+   ],
+   "era_window": null,
+   "geography": "any (generic)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/assets_lib.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    2.0,
+    0.9,
+    0.9
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/assets_lib.py:sofa",
+   "validation_status": "built",
+   "tags": [
+    "interior"
+   ]
+  },
+  {
+   "id": "station_canopy",
+   "category": "building",
+   "name": "station canopy",
+   "era": [
+    "1900s"
+   ],
+   "era_window": [
+    1850,
+    1950
+   ],
+   "geography": "Western/European-US (reference: US/UK)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/period_assets.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    24.0,
+    5.5,
+    6.0
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "hero",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/period_assets.py:station_canopy",
+   "validation_status": "built+checked (scenes/asset_sheet.py)",
+   "tags": [
+    "building",
+    "railway",
+    "era:1900s"
+   ]
+  },
+  {
+   "id": "stove",
+   "category": "interior",
+   "name": "stove",
+   "era": [
+    "1900-2100"
+   ],
+   "era_window": [
+    1900,
+    2100
+   ],
+   "geography": "Western/European-US (reference: US/UK)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/assets_lib.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    0.6,
+    0.62,
+    0.9
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/assets_lib.py:stove",
+   "validation_status": "built+checked (scenes/asset_sheet.py)",
+   "tags": [
+    "interior",
+    "kitchen"
+   ]
+  },
+  {
+   "id": "street_light_led",
+   "category": "street",
+   "name": "street light led",
+   "era": [
+    "modern"
+   ],
+   "era_window": [
+    2010,
+    2100
+   ],
+   "geography": "Western/European-US (reference: US/UK)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/period_assets.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    2.2,
+    0.3,
+    8.2
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "hi",
+    "lo"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/period_assets.py:street_light_led",
+   "validation_status": "built+checked (scenes/asset_sheet.py)",
+   "tags": [
+    "street",
+    "lighting",
+    "era:modern"
+   ]
+  },
+  {
+   "id": "stump",
+   "category": "prop",
+   "name": "stump",
+   "era": [
+    "timeless"
+   ],
+   "era_window": null,
+   "geography": "any (generic)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/assets_lib.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    0.7,
+    0.7,
+    0.45
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/assets_lib.py:stump",
+   "validation_status": "built",
+   "tags": [
+    "forest",
+    "wood"
+   ]
+  },
+  {
+   "id": "table",
+   "category": "interior",
+   "name": "table",
+   "era": [
+    "timeless"
+   ],
+   "era_window": null,
+   "geography": "any (generic)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/assets_lib.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    1.4,
+    0.8,
+    0.76
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/assets_lib.py:table",
+   "validation_status": "built",
+   "tags": [
+    "interior"
+   ]
+  },
+  {
+   "id": "table_lamp_tungsten",
+   "category": "interior",
+   "name": "table lamp tungsten",
+   "era": [
+    "1900-2100"
+   ],
+   "era_window": [
+    1900,
+    2100
+   ],
+   "geography": "Western/European-US (reference: US/UK)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/period_assets.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    0.3,
+    0.3,
+    0.45
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/period_assets.py:table_lamp_tungsten",
+   "validation_status": "built+checked (scenes/asset_sheet.py)",
+   "tags": [
+    "interior",
+    "lighting",
+    "prop"
+   ]
+  },
+  {
+   "id": "telegraph_pole",
+   "category": "street",
+   "name": "telegraph pole",
+   "era": [
+    "1900s"
+   ],
+   "era_window": [
+    1850,
+    1960
+   ],
+   "geography": "Western/European-US (reference: US/UK)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/period_assets.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    1.6,
+    0.3,
+    7.0
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/period_assets.py:telegraph_pole",
+   "validation_status": "built+checked (scenes/asset_sheet.py)",
+   "tags": [
+    "street",
+    "era:1900s"
+   ]
+  },
+  {
+   "id": "tiles",
+   "category": "interior",
+   "name": "tiles",
+   "era": [
+    "timeless"
+   ],
+   "era_window": null,
+   "geography": "any (generic)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/assets_lib.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    3.2,
+    0.02,
+    0.45
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/assets_lib.py:tiles",
+   "validation_status": "built",
+   "tags": [
+    "interior",
+    "kitchen"
+   ]
+  },
+  {
+   "id": "traffic_light",
+   "category": "street",
+   "name": "traffic light",
+   "era": [
+    "modern"
+   ],
+   "era_window": [
+    1920,
+    2100
+   ],
+   "geography": "Western/European-US (reference: US/UK)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/period_assets.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    2.4,
+    0.3,
+    5.2
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/period_assets.py:traffic_light",
+   "validation_status": "built+checked (scenes/asset_sheet.py)",
+   "tags": [
+    "street",
+    "era:modern"
+   ]
+  },
+  {
+   "id": "tree_birch",
+   "category": "vegetation",
+   "name": "tree birch",
+   "era": [
+    "timeless"
+   ],
+   "era_window": null,
+   "geography": "any (generic)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/assets_lib.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    3.0,
+    3.0,
+    7.0
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "hi",
+    "lo"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/assets_lib.py:tree_birch",
+   "validation_status": "built",
+   "tags": [
+    "vegetation",
+    "forest",
+    "park"
+   ]
+  },
+  {
+   "id": "tree_oak",
+   "category": "vegetation",
+   "name": "tree oak",
+   "era": [
+    "timeless"
+   ],
+   "era_window": null,
+   "geography": "any (generic)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/assets_lib.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    7.0,
+    7.0,
+    7.0
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "hi",
+    "lo"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/assets_lib.py:tree_oak",
+   "validation_status": "built",
+   "tags": [
+    "vegetation",
+    "forest",
+    "park"
+   ]
+  },
+  {
+   "id": "tree_pine",
+   "category": "vegetation",
+   "name": "tree pine",
+   "era": [
+    "timeless"
+   ],
+   "era_window": null,
+   "geography": "any (generic)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/assets_lib.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    4.0,
+    4.0,
+    7.0
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "hi",
+    "lo"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/assets_lib.py:tree_pine",
+   "validation_status": "built",
+   "tags": [
+    "vegetation",
+    "forest",
+    "mountain"
+   ]
+  },
+  {
+   "id": "tree_poplar",
+   "category": "vegetation",
+   "name": "tree poplar",
+   "era": [
+    "timeless"
+   ],
+   "era_window": null,
+   "geography": "any (generic)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/assets_lib.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    2.0,
+    2.0,
+    8.0
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "hi",
+    "lo"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/assets_lib.py:tree_poplar",
+   "validation_status": "built",
+   "tags": [
+    "vegetation",
+    "road",
+    "farm"
+   ]
+  },
+  {
+   "id": "truck",
+   "category": "vehicle",
+   "name": "truck",
+   "era": [
+    "1930-2100"
+   ],
+   "era_window": [
+    1930,
+    2100
+   ],
+   "geography": "Western/European-US (reference: US/UK)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/assets_lib.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    6.2,
+    2.2,
+    2.9
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "hero",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/assets_lib.py:truck",
+   "validation_status": "built+checked (scenes/asset_sheet.py)",
+   "tags": [
+    "vehicle",
+    "road",
+    "industrial"
+   ]
+  },
+  {
+   "id": "tuft",
+   "category": "vegetation",
+   "name": "tuft",
+   "era": [
+    "timeless"
+   ],
+   "era_window": null,
+   "geography": "any (generic)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/assets_lib.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    0.2,
+    0.2,
+    0.3
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/assets_lib.py:tuft",
+   "validation_status": "built",
+   "tags": [
+    "vegetation",
+    "ground-cover"
+   ]
+  },
+  {
+   "id": "twig",
+   "category": "prop",
+   "name": "twig",
+   "era": [
+    "timeless"
+   ],
+   "era_window": null,
+   "geography": "any (generic)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/forest_lib.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    0.9,
+    0.3,
+    0.03
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/forest_lib.py:twig",
+   "validation_status": "built",
+   "tags": [
+    "ground-cover",
+    "forest"
+   ]
+  },
+  {
+   "id": "warehouse",
+   "category": "building",
+   "name": "warehouse",
+   "era": [
+    "timeless"
+   ],
+   "era_window": null,
+   "geography": "any (generic)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/assets_lib.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    18.0,
+    10.0,
+    8.0
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "hero",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/assets_lib.py:warehouse",
+   "validation_status": "built",
+   "tags": [
+    "building",
+    "industrial",
+    "farm"
+   ]
+  },
+  {
+   "id": "water_tower",
+   "category": "railway",
+   "name": "water tower",
+   "era": [
+    "1900s"
+   ],
+   "era_window": [
+    1850,
+    2100
+   ],
+   "geography": "Western/European-US (reference: US/UK)",
+   "style": "procedural stylised-realistic",
+   "source": "tools/period_assets.py",
+   "licence": "project-original (procedural)",
+   "dimensions_m": [
+    5.0,
+    5.0,
+    12.0
+   ],
+   "materials": "materials_lib kinds, see builder",
+   "geometry_quality": "standard",
+   "lods": [
+    "single"
+   ],
+   "animation": null,
+   "glb": null,
+   "blender_source": "tools/period_assets.py:water_tower",
+   "validation_status": "built+checked (scenes/asset_sheet.py)",
+   "tags": [
+    "railway",
+    "industrial",
+    "era:1900s"
+   ]
+  }
+ ]
+}

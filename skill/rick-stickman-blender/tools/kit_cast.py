@@ -30,7 +30,7 @@ def actor_pose(cid, d):
     """(pos, yaw) the storyboard uses: seat / cab / pos+face"""
     if d.get('seat'): return ((-0.44, 0.22, 1.06), math.pi) if d['seat'] == 'driver' else ((0.44, 0.22, 1.06), math.pi)   # car3 seats (hero_assets.CAR3_SEATS), nose +Y: faces +Y
     if d.get('cab'): return (None, math.pi / 2)
-    x, y = d['pos']; f = d.get('face'); yaw = math.atan2(f[0] - x, -(f[1] - y)) if f else 0.0
+    x, y = d['pos'][:2]; f = d.get('face'); yaw = math.atan2(f[0] - x, -(f[1] - y)) if f else 0.0
     return ((x, y, 0), yaw)
 
 def key_of(cid, d, view, dr):
@@ -98,6 +98,8 @@ class Cast:
         self.live[cid] = objs; return root
 
 if __name__ == '__main__':
+    if '--cast' in sys.argv:   # extra cast (studio/costume.cast_for output): json {id: {who, cast}}
+        i = sys.argv.index('--cast'); CAST.update(json.load(open(sys.argv[i + 1]))); del sys.argv[i:i + 2]
     if len(sys.argv) == 4 and sys.argv[1] == 'list':
         S = json.load(open(sys.argv[2])); S = S if isinstance(S, list) else S['shots']; os.makedirs(sys.argv[3], exist_ok=True)
         e, i = cast_list(S); json.dump(dict(cast=e, chardump=True), open(os.path.join(sys.argv[3], 'cast.json'), 'w'), indent=0); json.dump(i, open(os.path.join(sys.argv[3], 'index.json'), 'w'), indent=0)

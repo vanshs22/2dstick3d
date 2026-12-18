@@ -8,6 +8,10 @@
 // @ts-ignore json import
 import W1890 from './wardrobe/1890s.json';
 // @ts-ignore json import
+import W1910 from './wardrobe/1910s.json';
+// @ts-ignore json import
+import W1940 from './wardrobe/1940s.json';
+// @ts-ignore json import
 import W1950 from './wardrobe/1950s.json';
 // @ts-ignore json import
 import W1970 from './wardrobe/1970s.json';
@@ -18,8 +22,8 @@ import WNOW from './wardrobe/today.json';
 
 type G = CanvasRenderingContext2D;
 type Pt = [number, number];
-export type Era = '1890s' | '1950s' | '1970s' | '1990s' | 'today';
-export const ERAS: Record<Era, any> = {'1890s': W1890, '1950s': W1950, '1970s': W1970, '1990s': W1990, today: WNOW};
+export type Era = '1890s' | '1910s' | '1940s' | '1950s' | '1970s' | '1990s' | 'today';
+export const ERAS: Record<Era, any> = {'1890s': W1890, '1910s': W1910, '1940s': W1940, '1950s': W1950, '1970s': W1970, '1990s': W1990, today: WNOW};
 export type Hair = 'part' | 'slick' | 'kid' | 'bob' | 'wave' | 'bun' | 'bald' | 'buzz' | 'curly' | 'long' | 'ponytail' | 'pigtails';
 export const HAIR12: Hair[] = ['part', 'slick', 'kid', 'bob', 'wave', 'bun', 'bald', 'buzz', 'curly', 'long', 'ponytail', 'pigtails'];
 export type Body = {height?: number; torso?: number; head?: number; nose?: number; ears?: number; hair?: Hair; skin?: number; seed?: string; hairCol?: string};

@@ -1,0 +1,557 @@
+{
+ "id": "floor_line",
+ "template": "interior",
+ "theme": "warm_interior",
+ "seed": 12,
+ "res": [
+  360,
+  640
+ ],
+ "samples": 24,
+ "subjects": {
+  "line": [
+   [
+    -12.5,
+    8.5,
+    0
+   ],
+   [
+    12.5,
+    11.5,
+    2.0
+   ]
+  ],
+  "chain": [
+   [
+    -2.5,
+    9.6,
+    0
+   ],
+   [
+    2.5,
+    10.4,
+    0.5
+   ]
+  ],
+  "clock": [
+   [
+    -0.3,
+    19.7,
+    3.7
+   ],
+   [
+    0.3,
+    19.95,
+    4.3
+   ]
+  ],
+  "worker": [
+   [
+    -3.0,
+    8.0,
+    0.0
+   ],
+   [
+    -3.0,
+    8.0,
+    1.8
+   ]
+  ],
+  "foreman": [
+   [
+    9.0,
+    7.6,
+    0.0
+   ],
+   [
+    9.0,
+    7.6,
+    1.8
+   ]
+  ],
+  "line_end": [
+   [
+    8,
+    8.5,
+    0
+   ],
+   [
+    12.5,
+    11.5,
+    2.0
+   ]
+  ]
+ },
+ "assets": [
+  {
+   "kind": "assembly_line",
+   "at": [
+    0,
+    10
+   ],
+   "yaw": 0,
+   "z": 0.0,
+   "opts": {
+    "L": 25.0,
+    "n": 8,
+    "progress": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     6
+    ]
+   },
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  },
+  {
+   "kind": "belt_machine",
+   "at": [
+    -12,
+    17.5
+   ],
+   "yaw": 0,
+   "z": 0.0,
+   "opts": {},
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  },
+  {
+   "kind": "belt_machine",
+   "at": [
+    -8,
+    18
+   ],
+   "yaw": 0,
+   "z": 0.0,
+   "opts": {},
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  },
+  {
+   "kind": "boiler",
+   "at": [
+    12,
+    17.5
+   ],
+   "yaw": 180,
+   "z": 0.0,
+   "opts": {},
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  },
+  {
+   "kind": "clock",
+   "at": [
+    0,
+    19.86
+   ],
+   "yaw": 0,
+   "z": 3.8,
+   "opts": {
+    "r": 0.28
+   },
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  },
+  {
+   "kind": "crate",
+   "at": [
+    -9,
+    5.5
+   ],
+   "yaw": 0,
+   "z": 0.0,
+   "opts": {},
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  }
+ ],
+ "shots": [
+  {
+   "id": "shot_002",
+   "shot": "WS",
+   "subject": "line",
+   "purpose": "geography: By 1914, the quoted time was ninety-three minutes.",
+   "camera": {
+    "loc": [
+     -20.54,
+     -46.432,
+     5.199
+    ],
+    "target": [
+     0.0,
+     10.0,
+     1.0
+    ],
+    "lens": 28.0,
+    "fstop": 8.0
+   },
+   "faces": [],
+   "also": [
+    "worker"
+   ],
+   "chars": [
+    {
+     "id": "worker",
+     "act": "stand",
+     "expr": "neutral",
+     "pos": [
+      -3.0,
+      8.0,
+      0.0
+     ],
+     "face": [
+      -3,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_008",
+   "shot": "WS",
+   "subject": "line",
+   "purpose": "geography: Engines followed, then transmissions, and finally whole chassis in 191",
+   "camera": {
+    "loc": [
+     15.543,
+     -48.007,
+     5.199
+    ],
+    "target": [
+     0.0,
+     10.0,
+     1.0
+    ],
+    "lens": 28.0,
+    "fstop": 8.0
+   },
+   "faces": [],
+   "also": [
+    "foreman"
+   ],
+   "chars": [
+    {
+     "id": "foreman",
+     "act": "stand",
+     "expr": "neutral",
+     "pos": [
+      9.0,
+      7.6,
+      0.0
+     ],
+     "face": [
+      3,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_009",
+   "shot": "MWS",
+   "subject": "worker",
+   "purpose": "context: One account describes a rope and winch dragging frames past waiting wo",
+   "camera": {
+    "loc": [
+     0.294,
+     3.296,
+     1.201
+    ],
+    "target": [
+     -3.0,
+     8.0,
+     0.9
+    ],
+    "lens": 35.0,
+    "fstop": 5.6
+   },
+   "faces": [],
+   "also": [],
+   "chars": [
+    {
+     "id": "worker",
+     "act": "stand",
+     "expr": "neutral",
+     "pos": [
+      -3.0,
+      8.0,
+      0.0
+     ],
+     "face": [
+      -3,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_010",
+   "shot": "ECU",
+   "subject": "chain",
+   "purpose": "detail: One account describes a rope and winch dragging frames past waiting wo",
+   "camera": {
+    "loc": [
+     22.686,
+     -22.399,
+     0.25
+    ],
+    "target": [
+     0.0,
+     10.0,
+     0.25
+    ],
+    "lens": 97.5,
+    "fstop": 1.8
+   },
+   "faces": [],
+   "also": [
+    "worker"
+   ],
+   "chars": [
+    {
+     "id": "worker",
+     "act": "stand",
+     "expr": "neutral",
+     "pos": [
+      -3.0,
+      8.0,
+      0.0
+     ],
+     "face": [
+      -3,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_011",
+   "shot": "MWS",
+   "subject": "worker",
+   "purpose": "action: Now the work came to the worker, and every worker repeated the same fe",
+   "camera": {
+    "loc": [
+     -4.966,
+     2.6,
+     1.101
+    ],
+    "target": [
+     -3.0,
+     8.0,
+     0.9
+    ],
+    "lens": 35.0,
+    "fstop": 5.6
+   },
+   "faces": [],
+   "also": [],
+   "chars": [
+    {
+     "id": "worker",
+     "act": "point",
+     "expr": "neutral",
+     "pos": [
+      -3.0,
+      8.0,
+      0.0
+     ],
+     "face": [
+      -3,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_012",
+   "shot": "MS",
+   "subject": "foreman",
+   "purpose": "human: The dates differ by source, August or October 1913, but the idea held.",
+   "camera": {
+    "loc": [
+     9.866,
+     2.688,
+     0.9
+    ],
+    "target": [
+     9.0,
+     7.6,
+     0.9
+    ],
+    "lens": 42.5,
+    "fstop": 4.0
+   },
+   "faces": [],
+   "also": [],
+   "chars": [
+    {
+     "id": "foreman",
+     "act": "point",
+     "expr": "smug",
+     "pos": [
+      9.0,
+      7.6,
+      0.0
+     ],
+     "face": [
+      3,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_013",
+   "shot": "MS",
+   "subject": "foreman",
+   "purpose": "human: Historians still argue whether ninety-three minutes is labour time or ",
+   "camera": {
+    "loc": [
+     13.086,
+     4.739,
+     0.9
+    ],
+    "target": [
+     9.0,
+     7.6,
+     0.9
+    ],
+    "lens": 42.5,
+    "fstop": 4.0
+   },
+   "faces": [],
+   "also": [],
+   "chars": [
+    {
+     "id": "foreman",
+     "act": "stand",
+     "expr": "worried",
+     "pos": [
+      9.0,
+      7.6,
+      0.0
+     ],
+     "face": [
+      3,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_014",
+   "shot": "ECU",
+   "subject": "clock",
+   "purpose": "detail: Historians still argue whether ninety-three minutes is labour time or ",
+   "camera": {
+    "loc": [
+     3.888,
+     17.103,
+     4.0
+    ],
+    "target": [
+     0.0,
+     19.825,
+     4.0
+    ],
+    "lens": 97.5,
+    "fstop": 1.8
+   },
+   "faces": [],
+   "also": [
+    "foreman"
+   ],
+   "chars": [
+    {
+     "id": "foreman",
+     "act": "stand",
+     "expr": "worried",
+     "pos": [
+      9.0,
+      7.6,
+      0.0
+     ],
+     "face": [
+      3,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_016",
+   "shot": "HIGH",
+   "subject": "line",
+   "purpose": "overview: Only the way it was built had.",
+   "camera": {
+    "loc": [
+     23.242,
+     -39.843,
+     25.486
+    ],
+    "target": [
+     0.0,
+     10.0,
+     1.0
+    ],
+    "lens": 28.0,
+    "fstop": 8.0
+   },
+   "faces": [],
+   "also": [
+    "foreman"
+   ],
+   "chars": [
+    {
+     "id": "foreman",
+     "act": "stand",
+     "expr": "neutral",
+     "pos": [
+      9.0,
+      7.6,
+      0.0
+     ],
+     "face": [
+      3,
+      10
+     ]
+    }
+   ]
+  }
+ ],
+ "cast_dir": "/home/user/2dstick3d/skill/rick-stickman-blender/film_spec/model_t_1913/../model_t_cast",
+ "zfight_fix": false,
+ "zfight": false,
+ "scene_gate": false,
+ "room": [
+  30,
+  20,
+  8
+ ],
+ "floor": "concrete",
+ "floor_col": "#7c786f",
+ "wall_col": "#8a4a36",
+ "wall_mat": "brick",
+ "window": [
+  "back",
+  0,
+  2.6,
+  14,
+  3.4
+ ],
+ "omit": [
+  "front"
+ ]
+}

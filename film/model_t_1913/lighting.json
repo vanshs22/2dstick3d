@@ -1,0 +1,111 @@
+{
+ "shots": {
+  "shot_001": {
+   "rig": "warm_interior",
+   "sources": [
+    "tungsten",
+    "daylight"
+   ]
+  },
+  "shot_002": {
+   "rig": "warm_interior",
+   "sources": [
+    "tungsten",
+    "daylight"
+   ]
+  },
+  "shot_003": {
+   "rig": "golden_hour",
+   "sources": [
+    "sun"
+   ]
+  },
+  "shot_004": {
+   "rig": "warm_interior",
+   "sources": [
+    "tungsten",
+    "daylight"
+   ]
+  },
+  "shot_005": {
+   "rig": "warm_interior",
+   "sources": [
+    "tungsten"
+   ]
+  },
+  "shot_006": {
+   "rig": "warm_interior",
+   "sources": [
+    "tungsten"
+   ]
+  },
+  "shot_007": {
+   "rig": "warm_interior",
+   "sources": [
+    "tungsten"
+   ]
+  },
+  "shot_008": {
+   "rig": "warm_interior",
+   "sources": [
+    "tungsten",
+    "daylight"
+   ]
+  },
+  "shot_009": {
+   "rig": "warm_interior",
+   "sources": [
+    "tungsten",
+    "daylight"
+   ]
+  },
+  "shot_010": {
+   "rig": "warm_interior",
+   "sources": [
+    "tungsten",
+    "daylight"
+   ]
+  },
+  "shot_011": {
+   "rig": "warm_interior",
+   "sources": [
+    "tungsten",
+    "daylight"
+   ]
+  },
+  "shot_012": {
+   "rig": "warm_interior",
+   "sources": [
+    "tungsten",
+    "daylight"
+   ]
+  },
+  "shot_013": {
+   "rig": "warm_interior",
+   "sources": [
+    "tungsten",
+    "daylight"
+   ]
+  },
+  "shot_014": {
+   "rig": "warm_interior",
+   "sources": [
+    "tungsten",
+    "daylight"
+   ]
+  },
+  "shot_015": {
+   "rig": "golden_hour",
+   "sources": [
+    "sun"
+   ]
+  },
+  "shot_016": {
+   "rig": "warm_interior",
+   "sources": [
+    "tungsten",
+    "daylight"
+   ]
+  }
+ }
+}

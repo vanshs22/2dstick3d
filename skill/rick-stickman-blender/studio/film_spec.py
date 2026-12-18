@@ -1,0 +1,107 @@
+"""film_spec: compile + write + validate the canonical film specification (16 json files, one source for Blender and the kit). Pure python.
+   compile_shots(world, shots) -> shots.json shots with solved cameras (camera_grammar.place), legacy fields (size/angle/must_see/...) so tools/film_spec_check + spec_to_kit also read them.
+   write(canon, dir), validate(dir) -> (errors, warnings). Rejects missing or contradictory data BEFORE rendering."""
+import json, os, sys, math
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..', 'tools')); sys.path.insert(0, HERE)
+import camera_grammar as cg, period_db as pdb
+FILES = ['story', 'research', 'period', 'visual_bible', 'characters', 'locations', 'assets', 'props', 'scenes', 'shots', 'camera', 'animation', 'lighting', 'audio', 'subtitles', 'render_config']
+LEGACY = ['narration']
+ANGLE = {'EWS': 'high', 'HIGH': 'high', 'LOW': 'low'}
+def _pts(world, name, loc):
+    s = world['locations'][loc]['subjects']
+    if name not in s: raise KeyError(f'subject {name} not in location {loc}')
+    return [tuple(p) for p in s[name]]
+def compile_shots(world, shots, aspect=9 / 16):
+    out = []
+    for s in shots:
+        loc = s['location']; subj = s['subject']; pts = _pts(world, subj, loc)
+        cam = cg.place(s['shot'], pts, az=s.get('az', 0), el=s.get('el', 2), aspect=aspect, purpose=s['purpose'], screen=tuple(s.get('screen', (0.5, 0.5))), lens=s.get('lens'))
+        ch = {}
+        for cid, c in world['characters'].items():
+            st = c['at'].get(loc)
+            if not st: continue
+            if s.get('agent') == cid or cid in s.get('cast', []) or (subj == cid): ch[cid] = dict(act=s['act'] if s.get('agent') == cid or subj == cid else 'stand', expr=s['expr'] if s.get('agent') == cid or subj == cid else 'neutral', pos=st['pos'], face=st['face'])
+        mv = s['move']; a = dict(loc=[round(v, 3) for v in cam['loc']], tgt=[round(v, 3) for v in cam['target']], lens=round(cam['lens'], 1), fstop=cam['fstop'])
+        must = [subj] + ([s['agent']] if s.get('agent') and s['agent'] != subj and s['shot'] not in ('ECU', 'POV') else [])
+        out.append(dict(id=s['id'], start=s['start'], duration=s['duration'], scene=s['scene'], location=loc, purpose=s['purpose'], visual_objective=s['purpose'], subject=subj, size=s['shot'] if s['shot'] in ('EWS', 'WS', 'MS', 'MCU', 'CU', 'ECU') else {'MWS': 'MS', 'HIGH': 'WS', 'LOW': 'WS', 'POV': 'MS', 'TWO': 'MS', 'OTS': 'MS'}[s['shot']],
+            shot=s['shot'], angle=ANGLE.get(s['shot'], 'eye'), movement=mv, camera=a, characters=ch, state=s.get('state', {}), must_see=must, keys=[], composition=f"{s['shot']} subject at {tuple(s.get('screen', (0.5, 0.5)))}", transition=s['transition'], lighting=s.get('light') or world['locations'][loc].get('light', 'bright_day'),
+            narration=s['narration'], narration_i=s['narration_i'], narration_relation=s['narration_relation'], visual_event=s['visual_event'], sfx=s['sfx'], emotion=s['emotion'], role=s['role'], action=dict(agent=s.get('agent'), act=s['act'], object=s.get('object'), event=s['visual_event'])))
+    return out
+def animation_tracks(shots):
+    A = {}
+    for s in shots:
+        tr = dict(characters={c: dict(act=v['act'], expr=v['expr'], t0=0.0, t1=s['duration'], anticipation=0.12 if v['act'] not in ('stand',) else 0.0) for c, v in s['characters'].items()},
+                  camera=dict(move=s['movement'], ease='smooth', start=s['camera']['loc'], end=_end(s['camera'], s['movement'])), objects=[], environment=[])
+        if s['action'].get('object'): tr['objects'].append(dict(id=s['action']['object'], event=s['action']['event'], t0=0.0, t1=s['duration'], ease='smooth'))
+        A[s['id']] = tr
+    return dict(fps=30, deterministic=True, shots=A)
+def _end(cam, mv):
+    if mv in ('push', 'track'): k = 0.88
+    elif mv == 'crane': k = 1.0
+    else: return cam['loc']
+    l, t = cam['loc'], cam['tgt']; return [round(t[i] + (l[i] - t[i]) * k, 3) for i in range(3)]
+def subtitles(story, wpl=7):
+    out = []
+    for n in story['narration']:
+        ws = n['words']
+        for j in range(0, len(ws), wpl): ch = ws[j:j + wpl]; out.append(dict(t0=ch[0]['t0'], t1=ch[-1]['t1'], text=' '.join(w['w'] for w in ch), words=ch))
+    return dict(style='bottom third, white on dark 60%, word highlight on active word', lines=out)
+def write(canon, d):
+    os.makedirs(d, exist_ok=True)
+    for f in FILES: json.dump(canon[f], open(os.path.join(d, f + '.json'), 'w'), indent=1, default=str)
+    json.dump(dict(shots=[], total_s=0), open(os.path.join(d, '_tmp'), 'w')); os.remove(os.path.join(d, '_tmp'))
+    sh = canon['shots']; json.dump(dict(shots=sh, total_s=round(sh[-1]['start'] + sh[-1]['duration'], 3)), open(os.path.join(d, 'shots.json'), 'w'), indent=1)
+    json.dump(canon['story']['narration'], open(os.path.join(d, 'narration.json'), 'w'), indent=1)
+    json.dump({c['id']: c for c in canon['characters']} if isinstance(canon['characters'], list) else canon['characters'], open(os.path.join(d, 'characters.json'), 'w'), indent=1)
+    json.dump({l['id']: l for l in canon['locations']} if isinstance(canon['locations'], list) else canon['locations'], open(os.path.join(d, 'locations.json'), 'w'), indent=1)
+def validate(d):
+    import film_spec_check as fsc
+    err, warn = [], []; J = {}
+    for f in FILES + LEGACY:
+        p = os.path.join(d, f + '.json')
+        if not os.path.exists(p): err.append(f'missing {f}.json'); continue
+        try: J[f] = json.load(open(p))
+        except Exception as e: err.append(f'{f}.json invalid json: {e}')
+    if err: return err, warn
+    year = J['period']['year']; locs = J['locations']; chs = J['characters']; shots = J['shots']['shots']; T = J['shots']['total_s']
+    for k in ('year', 'era', 'light', 'transport', 'clothing'):
+        if k not in J['period']: err.append(f'period.json: missing {k}')
+    if not J['research'].get('references'): err.append('research.json: no references')
+    for r in J['research'].get('references', []):
+        for k in ('source', 'date', 'context', 'object', 'relevance', 'confidence', 'uncertainty'):
+            if k not in r: err.append(f'research ref {r.get("source", "?")}: missing {k}')
+        if not str(r.get('source', '')).startswith('http'): err.append(f'research ref: source is not a URL: {r.get("source")}')
+    for f in J['story']['facts']:
+        if f['status'] != 'verified' and not f.get('uncertainty'): err.append(f'fact {f["id"]}: status {f["status"]} needs an uncertainty note')
+    kinds = [a['kind'] for a in J['assets']['assets']] + [p['kind'] for p in J['props']['props']]
+    for e in pdb.check_kinds(kinds, year): (err if e.startswith('ANACH') else warn).append('assets/props: ' + e)
+    for e in pdb.check_text(' '.join(n['text'] for n in J['story']['narration']), year): err.append('narration: ' + e)
+    try: import lighting_rigs as lr; rigs = set(lr.RIGS)
+    except Exception: rigs = None
+    for s in shots:
+        if s['location'] not in locs: err.append(f'{s["id"]}: unknown location {s["location"]}')
+        for c in s['characters']:
+            if c not in chs: err.append(f'{s["id"]}: unknown character {c}')
+        if not s.get('visual_event') or len(s['visual_event'].split()) < 4: err.append(f'{s["id"]}: no visual event')
+        if rigs and s['lighting'] not in rigs: err.append(f'{s["id"]}: lighting rig {s["lighting"]} not in lighting_rigs.RIGS')
+        if s['camera']['lens'] < 10 or s['camera']['lens'] > 200: err.append(f'{s["id"]}: lens {s["camera"]["lens"]}')
+        if s['duration'] <= 0: err.append(f'{s["id"]}: duration')
+    nar_end = J['story']['narration'][-1]['t1']
+    if T + 0.6 < nar_end: err.append(f'shots end {T}s before the narration ends {nar_end}s')
+    cover = {s['narration_i'] for s in shots}
+    for n in J['story']['narration']:
+        if n['i'] not in cover: err.append(f'narration line {n["i"]} has no shot')
+    if not J['subtitles'].get('lines'): err.append('subtitles empty')
+    for a in J['audio'].get('events', []):
+        if a['shot'] not in {s['id'] for s in shots}: err.append(f'audio event references unknown shot {a["shot"]}')
+    if set(J['animation']['shots']) != {s['id'] for s in shots}: err.append('animation.json does not cover exactly the shots')
+    for k in ('width', 'height', 'fps'):
+        if k not in J['render_config']: err.append(f'render_config: missing {k}')
+    # legacy check (also what the kit converter needs); its story/fact rules are kept
+    e2, w2 = fsc.check(d); err += ['legacy: ' + x for x in e2]; warn += ['legacy: ' + x for x in w2]
+    return err, warn
+if __name__ == '__main__':
+    e, w = validate(sys.argv[1])
+    for x in w: print('WARN', x)
+    for x in e: print('ERROR', x)
+    print(f'{len(e)} errors, {len(w)} warnings'); sys.exit(1 if e else 0)

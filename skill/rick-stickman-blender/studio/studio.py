@@ -1,0 +1,57 @@
+"""studio: production manager CLI for the universal film studio. Pure python (no bpy). Stages follow docs/UNIVERSAL_STUDIO_ARCHITECTURE.md.
+   python3 studio/studio.py build  film_spec/<film>/make_story.py          # story -> research -> visual bible -> asset plan -> shots -> film/<id>/*.json (+ scene specs for Blender)
+   python3 studio/studio.py check  film/<id>                               # film_spec.validate + qa_visual.spec_checks
+   python3 studio/studio.py route  film/<id>                               # which skills the film needs, tools verified to exist
+   python3 studio/studio.py sheet  film/<id> <images_dir> out.jpg          # labelled story contact sheet
+ A film module (make_story.py) exports BRIEF, SCRIPT, BEATS, WORLD, REFS, NEEDS and calls studio.produce(...)."""
+import json, os, sys
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..'); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import story_intel as si, period_db as pdb, shot_director as sd, visual_bible as vb, film_spec as fs, asset_plan as ap, costume, research, audio_plan, router, qa_visual, catalogue
+def produce(M, out):
+    """M = module/namespace with BRIEF SCRIPT BEATS WORLD REFS NEEDS ROLES. Returns the canonical dict (and writes it)."""
+    B = M.BRIEF; year = B['year']
+    story = si.develop(B, M.SCRIPT, M.BEATS)
+    period = pdb.spec(year, B['region'], B.get('period_notes', '')); period['verification'] = 'studio/period_db.py tables + film research/period_reference.json'
+    cast, cinfo = costume.cast_for(year, M.ROLES)
+    shots = sd.plan(story, M.BEATS); issues = sd.critique(shots)
+    if issues: raise ValueError('shot director critique: ' + '; '.join(issues))
+    world = dict(locations=M.WORLD['locations'], characters={c: dict(at=M.WORLD['stage'][c]) for c in M.ROLES})
+    comp = fs.compile_shots(world, shots)
+    lights = {s['id']: dict(rig=s['lighting'], sources=M.WORLD['locations'][s['location']].get('sources', [])) for s in comp}
+    locs = {k: dict(id=k, **{a: b for a, b in v.items() if a != 'subjects'}, subjects=v['subjects']) for k, v in M.WORLD['locations'].items()}
+    chars = {c: dict(id=c, role=M.ROLES[c].get('role', ''), costume=M.ROLES[c].get('costume', ''), cast=cast[c]['cast'], who=cast[c]['who'], age_range=M.ROLES[c].get('age', 'adult'), height_m=M.ROLES[c].get('height_m', 1.75), personality=M.ROLES[c].get('personality', ''), emotional_range=M.ROLES[c].get('range', ''),
+        distinctive=M.ROLES[c].get('distinct', ''), period_context=f'{year}, {B["region"]}; wardrobe era {cinfo["era"]}') for c in M.ROLES}
+    plan_ = ap.plan(M.NEEDS, year)
+    assets = dict(assets=[dict(id=a['id'], kind=a['kind'], location=a['location'], at=a['at'], yaw=a.get('yaw', 0), opts=a.get('opts', {}), decision=next((d['decision'] for d in plan_ if d['id'] == a.get('need')), 'REUSE'), source='tools/period_assets.py / assets_lib.py') for l in M.WORLD['locations'].values() for a in l['assets']], decisions=plan_)
+    props = dict(props=[dict(id=p['id'], kind=p['kind'], location=p['location'], at=p['at']) for l in M.WORLD['locations'].values() for p in l.get('props', [])])
+    bible = vb.make(B, story, list(chars.values()), list(locs.values()), out)
+    canon = dict(story=story, research=dict(references=M.REFS, claims=[f for f in story['facts']]), period=period, visual_bible=bible, characters=chars, locations=locs, assets=assets, props=props,
+        scenes=dict(scenes=[dict(id=k, location=k, shots=[s['id'] for s in comp if s['location'] == k]) for k in locs]), shots=comp, camera=dict(shots={s['id']: s['camera'] for s in comp}, sensor_mm=24.9, aspect='9:16'),
+        animation=fs.animation_tracks(comp), lighting=dict(shots=lights), audio=audio_plan.plan(story, comp, locs), subtitles=fs.subtitles(story), render_config=dict(width=1080, height=1920, fps=30, engine='cycles', samples=128, denoise=True, preview=dict(width=360, height=640, samples=16), deterministic=True, colour='filmic/agx per rig'))
+    story_json = dict(story, logline=B['logline'], facts=[dict(f, source=f['source']) for f in story['facts']])
+    canon['story'] = story_json
+    fs.write(canon, out); research.write(M.REFS, os.path.join(out, 'research', 'period_reference.json')); json.dump(cast, open(os.path.join(out, 'cast.json'), 'w'), indent=1)
+    scene_specs(out, M, comp); qa_visual.review_template(out); return canon
+def scene_specs(out, M, comp):
+    """one Blender scene design spec per location (scene_templates), shots carry explicit cameras + per-shot staging; run: validate_scenes.py --specs <out>/scene_specs --only <loc,...>"""
+    d = os.path.join(out, 'scene_specs'); os.makedirs(d, exist_ok=True)
+    for lid, L in M.WORLD['locations'].items():
+        sh = []
+        for s in [x for x in comp if x['location'] == lid]:
+            c = s['camera']; sh.append(dict(id=s['id'], shot=s['shot'], subject=s['subject'], purpose=s['purpose'], camera=dict(loc=c['loc'], target=c['tgt'], lens=c['lens'], fstop=c['fstop']), faces=[], also=[a for a in [s['action'].get('agent')] if a and a != s['subject'] and a in L['subjects']],
+                chars=[dict(id=k, act=v['act'], expr=v['expr'], pos=v['pos'], face=v['face']) for k, v in s['characters'].items()]))
+        spec = dict(id=lid, template=L['template'], theme=L.get('light', 'bright_day'), seed=L.get('seed', 7), res=[360, 640], samples=24, subjects=L['subjects'], assets=[dict(kind=a['kind'], at=a['at'], yaw=a.get('yaw', 0), z=a.get('z', 0.0), opts=a.get('opts', {}), subject=a.get('subject', False), clear=a.get('clear', 0), layer=a.get('layer', 'main_structures')) for a in L['assets']],
+            shots=sh, cast_dir=M.WORLD.get('cast_dir'), zfight_fix=False, zfight=False, scene_gate=False, **L.get('template_opts', {}))
+        json.dump(spec, open(os.path.join(d, lid + '.json'), 'w'), indent=1)
+def main(a):
+    if a[0] == 'build':
+        import importlib.util; sp = importlib.util.spec_from_file_location('film_module', a[1]); M = importlib.util.module_from_spec(sp); sp.loader.exec_module(M); c = produce(M, M.OUT); print('built', M.OUT, len(c['shots']), 'shots', c['story']['duration_s'], 's')
+    elif a[0] == 'check':
+        e, w = fs.validate(a[1]); q = qa_visual.spec_checks(a[1]); [print('WARN', x) for x in w]; [print('ERROR', x) for x in e + q]; print(len(e) + len(q), 'errors', len(w), 'warnings'); sys.exit(1 if e or q else 0)
+    elif a[0] == 'route':
+        b = json.load(open(os.path.join(a[1], 'period.json'))); sh = json.load(open(os.path.join(a[1], 'assets.json'))); b['needs_text'] = ' '.join(x['kind'] for x in sh['assets']) + ' factory building street car machine'; b['characters'] = True
+        for r in router.route(b): print(r['skill'], '->', ', '.join(r['tools']))
+        print('missing tools:', router.verify())
+    elif a[0] == 'sheet':
+        import storyboard_sheet as ss; print(ss.make(a[1], a[2], a[3]))
+if __name__ == '__main__': main(sys.argv[1:])

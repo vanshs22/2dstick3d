@@ -1,0 +1,293 @@
+{
+ "id": "floor_static",
+ "template": "interior",
+ "theme": "warm_interior",
+ "seed": 11,
+ "res": [
+  360,
+  640
+ ],
+ "samples": 24,
+ "subjects": {
+  "static_floor": [
+   [
+    -11,
+    6.5,
+    0
+   ],
+   [
+    11,
+    13.5,
+    2.2
+   ]
+  ],
+  "chassis": [
+   [
+    -1.5,
+    9,
+    0
+   ],
+   [
+    1.5,
+    11,
+    1.2
+   ]
+  ],
+  "worker": [
+   [
+    -2.0,
+    7.0,
+    0.0
+   ],
+   [
+    -2.0,
+    7.0,
+    1.8
+   ]
+  ],
+  "foreman": [
+   [
+    6.0,
+    6.5,
+    0.0
+   ],
+   [
+    6.0,
+    6.5,
+    1.8
+   ]
+  ]
+ },
+ "assets": [
+  {
+   "kind": "assembly_line",
+   "at": [
+    -8,
+    10
+   ],
+   "yaw": 0,
+   "z": 0.0,
+   "opts": {
+    "L": 3.0,
+    "n": 1,
+    "progress": [
+     1
+    ],
+    "rails": false
+   },
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  },
+  {
+   "kind": "assembly_line",
+   "at": [
+    0,
+    10
+   ],
+   "yaw": 0,
+   "z": 0.0,
+   "opts": {
+    "L": 3.0,
+    "n": 1,
+    "progress": [
+     2
+    ],
+    "rails": false
+   },
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  },
+  {
+   "kind": "assembly_line",
+   "at": [
+    8,
+    10
+   ],
+   "yaw": 0,
+   "z": 0.0,
+   "opts": {
+    "L": 3.0,
+    "n": 1,
+    "progress": [
+     5
+    ],
+    "rails": false
+   },
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  },
+  {
+   "kind": "belt_machine",
+   "at": [
+    -12,
+    17
+   ],
+   "yaw": 0,
+   "z": 0.0,
+   "opts": {},
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  },
+  {
+   "kind": "belt_machine",
+   "at": [
+    -6,
+    18
+   ],
+   "yaw": 0,
+   "z": 0.0,
+   "opts": {},
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  },
+  {
+   "kind": "boiler",
+   "at": [
+    11,
+    17.5
+   ],
+   "yaw": 180,
+   "z": 0.0,
+   "opts": {},
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  },
+  {
+   "kind": "crate",
+   "at": [
+    -5,
+    5
+   ],
+   "yaw": 0,
+   "z": 0.0,
+   "opts": {},
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  },
+  {
+   "kind": "crate",
+   "at": [
+    4,
+    5.2
+   ],
+   "yaw": 0,
+   "z": 0.0,
+   "opts": {
+    "s": 0.6
+   },
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  }
+ ],
+ "shots": [
+  {
+   "id": "shot_001",
+   "shot": "EWS",
+   "subject": "static_floor",
+   "purpose": "geography: A Model T chassis once took twelve and a half hours to build.",
+   "camera": {
+    "loc": [
+     0.0,
+     -31.196,
+     12.0
+    ],
+    "target": [
+     0.0,
+     10.0,
+     1.1
+    ],
+    "lens": 21.0,
+    "fstop": 11.0
+   },
+   "faces": [],
+   "also": [
+    "worker"
+   ],
+   "chars": [
+    {
+     "id": "worker",
+     "act": "stand",
+     "expr": "neutral",
+     "pos": [
+      -2.0,
+      7.0,
+      0.0
+     ],
+     "face": [
+      0,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_004",
+   "shot": "MWS",
+   "subject": "worker",
+   "purpose": "action: Back then the chassis stood still, and workers carried parts to it.",
+   "camera": {
+    "loc": [
+     -4.429,
+     1.792,
+     1.101
+    ],
+    "target": [
+     -2.0,
+     7.0,
+     0.9
+    ],
+    "lens": 35.0,
+    "fstop": 5.6
+   },
+   "faces": [],
+   "also": [],
+   "chars": [
+    {
+     "id": "worker",
+     "act": "walk",
+     "expr": "neutral",
+     "pos": [
+      -2.0,
+      7.0,
+      0.0
+     ],
+     "face": [
+      0,
+      10
+     ]
+    }
+   ]
+  }
+ ],
+ "cast_dir": "/home/user/2dstick3d/skill/rick-stickman-blender/film_spec/model_t_1913/../model_t_cast",
+ "zfight_fix": false,
+ "zfight": false,
+ "scene_gate": false,
+ "room": [
+  30,
+  20,
+  8
+ ],
+ "floor": "concrete",
+ "floor_col": "#7c786f",
+ "wall_col": "#8a4a36",
+ "wall_mat": "brick",
+ "window": [
+  "back",
+  0,
+  2.6,
+  14,
+  3.4
+ ],
+ "omit": [
+  "front"
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "references": [
+  {
+   "source": "https://www.thehenryford.org/collections/explore/artifact/10220",
+   "title": "Ford Model T Static Assembly at the Highland Park Plant, 1913-1914 (photograph)",
+   "date": "1913-1914",
+   "context": "Highland Park, Michigan",
+   "object": "stationary chassis assembly, parts carried to the car",
+   "relevance": "layout and worker clothing of pre-line assembly",
+   "confidence": "high",
+   "uncertainty": "photo shows a staged/transition moment",
+   "kind": "museum/archive"
+  },
+  {
+   "source": "https://www.thehenryford.org/collections/explore/sets/detail/the-model-t-the-assembly-line",
+   "title": "The Model T & The Assembly Line (The Henry Ford collection set)",
+   "date": "1908-1914",
+   "context": "Highland Park",
+   "object": "magneto line, engine/transmission/chassis lines, Model T construction",
+   "relevance": "sequence of the line experiments; plant facts",
+   "confidence": "high",
+   "uncertainty": "chassis line month given as August 1913",
+   "kind": "museum/archive"
+  },
+  {
+   "source": "https://www.thehenryford.org/explore/blog/ford-methods-and-the-ford-shops",
+   "title": "Ford Methods and the Ford Shops (The Henry Ford)",
+   "date": "1910s",
+   "context": "Highland Park",
+   "object": "machine-shop layout, belt-driven machinery, workers",
+   "relevance": "belt machines, floor layout, clothing",
+   "confidence": "medium",
+   "uncertainty": "blog summary of archive material",
+   "kind": "museum/archive"
+  },
+  {
+   "source": "https://www.history.com/this-day-in-history/moving-assembly-line-at-ford",
+   "title": "Moving assembly line at Ford (History.com)",
+   "date": "1913",
+   "context": "Highland Park",
+   "object": "first moving chassis line, 7 Oct 1913; 93 man-minutes",
+   "relevance": "date and labour-time claim",
+   "confidence": "medium",
+   "uncertainty": "date differs from The Henry Ford; labour vs elapsed time",
+   "kind": "secondary"
+  },
+  {
+   "source": "https://www.cars.com/articles/2013/09/fords-moving-assembly-line-turns-100",
+   "title": "Ford's Moving Assembly Line Turns 100 (Cars.com)",
+   "date": "2013",
+   "context": "Highland Park",
+   "object": "winch/rope first line, 150 ft, ~140 assemblers",
+   "relevance": "rope-drawn chassis line",
+   "confidence": "low",
+   "uncertainty": "single secondary source",
+   "kind": "secondary"
+  },
+  {
+   "source": "https://artsandculture.google.com/story/putting-the-world-on-wheels-the-ford-model-t-the-henry-ford/zAUhixLJtc1HLw",
+   "title": "Putting the World on Wheels: the Ford Model T (Google Arts & Culture / The Henry Ford)",
+   "date": "1908-1927",
+   "context": "USA",
+   "object": "Model T touring car body, brass radiator, wooden wheels, lamps",
+   "relevance": "modelling reference for model_t_car silhouette and details",
+   "confidence": "high",
+   "uncertainty": "photographs only, dimensions approximated from them",
+   "kind": "museum/archive"
+  }
+ ]
+}

@@ -1,0 +1,120 @@
+{
+ "summary": {
+  "name": "bench_shot_005",
+  "n": 6,
+  "fails": 0,
+  "warns": 0,
+  "passed": true
+ },
+ "findings": [
+  {
+   "stage": "camera",
+   "gate": "shot",
+   "sev": "info",
+   "why": "MWS lens 35.0 f/5.6 purpose: context: The first experiment was small: a flywheel magneto, moved down a line.",
+   "fix": "",
+   "data": {}
+  },
+  {
+   "stage": "image",
+   "gate": "clip_hi",
+   "sev": "info",
+   "why": "0.0% pixels clipped to white",
+   "fix": "lower exposure / sun energy; white clipping loses form",
+   "data": {
+    "v": 0.0
+   }
+  },
+  {
+   "stage": "image",
+   "gate": "clip_lo",
+   "sev": "info",
+   "why": "0.1% pixels crushed to black",
+   "fix": "raise ambient / fill; large black areas lose the subject",
+   "data": {
+    "v": 0.0014366319444444444
+   }
+  },
+  {
+   "stage": "image",
+   "gate": "flat",
+   "sev": "info",
+   "why": "luminance std 0.115",
+   "fix": "add light/shadow contrast, depth haze, and material variation; the frame is a flat tone",
+   "data": {
+    "v": 0.11541814165506588
+   }
+  },
+  {
+   "stage": "image",
+   "gate": "empty_region",
+   "sev": "info",
+   "why": "8% of the frame is flat / empty",
+   "fix": "add geography / mid-ground / vegetation layer there (scatter with density zone) or reframe",
+   "data": {
+    "frac": 0.0763888888888889,
+    "blocks": [
+     [
+      0.05555555555555555,
+      0.34375
+     ],
+     [
+      0.16666666666666666,
+      0.40625
+     ],
+     [
+      0.4444444444444444,
+      0.46875
+     ],
+     [
+      0.6111111111111112,
+      0.625
+     ],
+     [
+      0.6666666666666666,
+      0.625
+     ],
+     [
+      0.7222222222222222,
+      0.625
+     ],
+     [
+      0.7777777777777778,
+      0.625
+     ],
+     [
+      0.8333333333333334,
+      0.625
+     ],
+     [
+      0.8888888888888888,
+      0.625
+     ],
+     [
+      0.9444444444444444,
+      0.625
+     ],
+     [
+      0.8333333333333334,
+      0.65625
+     ],
+     [
+      0.8888888888888888,
+      0.65625
+     ]
+    ]
+   }
+  },
+  {
+   "stage": "image",
+   "gate": "palette",
+   "sev": "info",
+   "why": "sat 0.83 warm 1.00",
+   "fix": "move the grade toward the reference (lighting_rigs.grade_toward) and check material colours first",
+   "data": {
+    "sat": 0.8306118249893188,
+    "warm": 1.0
+   }
+  }
+ ]
+}
