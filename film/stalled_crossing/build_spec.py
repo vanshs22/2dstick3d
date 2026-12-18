@@ -62,13 +62,13 @@ sh('sc03_train', "Down the line, a steam train whistled.", {},
    ST(-130, barrier='down', lamps=True, steam=True), must=['train'], comp='loco centre, rails converge to it')
 # --- SC04 inside the car ---
 sh('sc04_inside', "He tried the key once.", seated('worried', 'fearful'),
-   'MCU', 'inside, from the centre console', 'push-in', C([0.10, 0.80, 1.86], [-0.44, 0.22, 1.76], 20, 2.8), 'tension: dad at the wheel, roof and dome light over him (ref car 015)',
+   'MCU', 'inside, from the centre console', 'push-in', C([0.10, 0.80, 1.86], [-0.44, 0.22, 1.62], 14, 2.8), 'tension: dad at the wheel, roof and dome light over him (ref car 015)',
    ST(-90, barrier='down', lamps=True, steam=True), must=['dad'], comp='dad under the roof lining, A-pillar and steering wheel framing him')
 sh('sc04_inside', "Then he stopped trying.", seated('angry', 'fearful'),
-   'CU', 'inside, from the dashboard', 'static', C([0.20, 0.62, 1.80], [-0.44, 0.22, 1.74], 17, 2.8), 'decision on his face (ref car 017)',
+   'CU', 'inside, from the dashboard', 'static', C([0.20, 0.62, 1.80], [-0.44, 0.22, 1.60], 13, 2.8), 'decision on his face (ref car 017)',
    ST(-80, barrier='down', lamps=True), must=['dad'], comp='face fills the upper half')
 sh('sc04_inside', "Get out. Now.", seated('angry', 'fearful'),
-   'MS', 'inside, two-shot from the console', 'quick push', C([0.0, 0.84, 1.95], [0.0, -0.30, 1.76], 11, 4.0), 'dialogue line, both faces readable under the roof',
+   'MS', 'inside, two-shot from the console', 'quick push', C([0.0, 0.84, 1.95], [0.0, -0.30, 1.52], 11, 4.0), 'dialogue line, both faces readable under the roof',
    ST(-75, barrier='down', lamps=True), must=['dad', 'maya'], comp='two faces side by side, headliner and dome light above', min_dur=1.4)
 # --- SC05 the wrong instinct ---
 sh('sc05_wrongway', "Maya pulled the other way, down the line. Dad, it's coming!",

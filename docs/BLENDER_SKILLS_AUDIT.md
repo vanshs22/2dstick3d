@@ -154,3 +154,11 @@ There are no network services and no telemetry.
 | `check_export` on the car GLB | ok, pass. A "Draco library not found" message is harmless; the export is uncompressed. |
 
 **Status:** integrated. The five el4cteo tools run inside our asset build, review, storyboard and export steps. The arjun988 workflows are written into the asset builders, `camera.json` and the QA report. blender-mcp is a documented dev-only tool and is not used.
+
+## Round 3: InvincibleXray/blender-3d-asset (MIT, Aftab alam)
+
+Cloned read-only. Three projects (golden-avenue-pro, neon-alley-pro, brick-rain-alley), each built as eight stacked layers L01..L08: Blockout, Model, Color, Texture, Materials, Sky, Sun, Air. One collection per layer, a saved `.blend` and a render per layer, a resumable stage renderer, a config dataclass, and el4cteo `qa_check` per layer. Targets Blender 5.3.
+
+Adopted (ideas, own code): `tools/layers.py`. Our ladder is Blockout, Model, Color, Texture, Sky, Sun, Air, Grade, driven by `Ladder(sc, world, cam).render_all()`; `storyboard.py --ladder` calls it. It writes one PNG per layer, a ladder strip, and `*_layers.json` with mean colour and change-vs-previous. A layer that changes the frame by under 1 is reported as dead. First test (shot_005): changes 17, 78, 21, 45, 4.8, 0.74, 24; no dead layer. The Sun layer is the weakest (0.74), so check sun strength on that shot.
+
+Not adopted yet: per-layer `.blend` saves, per-layer `qa_check`, AO-cavity albedo materials, Principled Volume haze layer, 5.x-only "Sun Beams" glare. Reason: production is Blender 4.2; none is needed for the storyboard.

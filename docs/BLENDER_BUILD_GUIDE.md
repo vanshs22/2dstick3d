@@ -156,3 +156,7 @@ vs 0.61. The "cheap" look in numbers is washed out, cold and empty.
 | 3 | Shadows have a direction and an edge. Crowns are lit on one side. The sky is not clipped. |
 | 4 | Far ridges are bluer and lighter than near ones. The subject is in focus at the shot's f-stop. |
 | 5 | `ref_side.py` numbers are within ~15 % of the paired reference. By eye: saturated, warm and dense. |
+
+## The eight-layer ladder (tools/layers.py)
+
+Build and judge a scene one layer at a time: Blockout (clay, flat world), Model (details, vegetation), Color (flat albedo), Texture (procedural), Sky, Sun, Air (haze), Grade (compositor). Run `storyboard.py --ladder --only shot_005` and read the strip left to right. If a layer looks wrong, fix that layer, not the one after it. Themes (`world_v2.THEMES`), shot masks and card grading sit in the Sky to Grade layers. Credit: layer idea from InvincibleXray/blender-3d-asset (MIT).

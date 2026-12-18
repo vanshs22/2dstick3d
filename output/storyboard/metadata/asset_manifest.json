@@ -1,0 +1,128 @@
+{
+ "props": {
+  "car": {
+   "builder": "hero_assets.car3",
+   "dims_m": [
+    4.47,
+    2.25,
+    1.86
+   ],
+   "states": [
+    "stalled",
+    "debris"
+   ],
+   "seats": "hero_assets.CAR3_SEATS, cast at CAR_CAST_SCALE 0.85",
+   "glb": "assets/catalogue.json storycar"
+  },
+  "loco": {
+   "builder": "rail_assets.locomotive + loco_details",
+   "dims_m": [
+    13.6,
+    3.0,
+    4.9
+   ]
+  },
+  "carriage": {
+   "builder": "hero_assets.carriage2",
+   "dims_m": [
+    12.96,
+    2.88,
+    3.81
+   ]
+  },
+  "steam": {
+   "builder": "hero_assets.steam_plume",
+   "note": "volume puffs, deterministic in t"
+  },
+  "crossing": {
+   "builder": "rail_assets.crossing(ens_side=-1)",
+   "states": {
+    "barrier": [
+     "up",
+     "down",
+     "0..1"
+    ],
+    "lamps": [
+     true,
+     false
+    ]
+   }
+  },
+  "track": {
+   "builder": "rail_assets.track(300)"
+  }
+ },
+ "characters": {
+  "dad": {
+   "name": "Dad",
+   "role": "protagonist",
+   "source": "kit cast card dump (skill/rick-stickman-3d -> skill/rick-stickman-blender/film_spec/wrong_way_cast)",
+   "scale_outside": 1.25,
+   "scale_in_car": 0.85,
+   "look": "brown hat, round glasses, navy body, cream apron, red tie, white face",
+   "personality": "rule-follower, calm under pressure",
+   "poses": "kit_cast index: run/talk/point/phone/sit_chair x front/back/side"
+  },
+  "maya": {
+   "name": "Maya",
+   "role": "daughter, POV of the wrong instinct",
+   "source": "kit cast card dump",
+   "scale_outside": 1.25,
+   "scale_in_car": 0.85,
+   "look": "dark brown hair + ponytail, yellow body, white face",
+   "personality": "sharp, eye-rolls at rules, learns fast"
+  },
+  "driver": {
+   "name": "Engine driver",
+   "role": "witness",
+   "source": "kit cast card dump",
+   "scale_outside": 1.25,
+   "look": "navy cap and overalls"
+  }
+ },
+ "location": {
+  "loc_crossing_4417": {
+   "desc": "rural single-line heritage railway crossing a two-lane country road, autumn",
+   "axes": "track along +X (train travels +X), road along Y",
+   "anchors": {
+    "car": [
+     0,
+     0.2,
+     0.395
+    ],
+    "ens_sign": [
+     -5.1,
+     -5.6,
+     0
+    ],
+    "barrier_a": [
+     4.4,
+     -4.2,
+     1.15
+    ],
+    "barrier_b": [
+     -4.4,
+     4.2,
+     1.15
+    ],
+    "signal_a": [
+     4.1,
+     -2.8,
+     0
+    ],
+    "signal_b": [
+     -4.1,
+     2.8,
+     0
+    ],
+    "safe_zone": [
+     -12,
+     -12,
+     0
+    ]
+   },
+   "world": "world_v2.build(preset=autumn, theme=warm_autumn): terrain + rail corridor, GN forest/bush/grass/flowers with per-shot masks (shot_mask), far ridges, clouds, sun, haze, grade"
+  }
+ },
+ "library": "assets/manifest.json"
+}

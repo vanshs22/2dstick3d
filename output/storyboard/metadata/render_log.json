@@ -1,0 +1,1129 @@
+[
+ {
+  "shot": "shot_001",
+  "key": "main",
+  "file": "frames/shot_001.png",
+  "main": true,
+  "gate": [
+   {
+    "subject": "car",
+    "ok": true,
+    "in_frame": true,
+    "visible": 1.0,
+    "fill": 0.386804,
+    "occluded_by": null,
+    "bounds": [
+     0.180918,
+     0.10378,
+     0.552249,
+     0.169843
+    ]
+   },
+   {
+    "subject": "train",
+    "ok": true,
+    "in_frame": true,
+    "visible": 1.0,
+    "fill": 0.0351,
+    "occluded_by": null,
+    "bounds": [
+     0.542895,
+     0.602238,
+     0.57659,
+     0.608519
+    ]
+   }
+  ],
+  "lint": [],
+  "seconds": 11.6
+ },
+ {
+  "shot": "shot_002",
+  "key": "action",
+  "file": "keyframes/shot_002_action.png",
+  "main": true,
+  "gate": [
+   {
+    "subject": "dad",
+    "ok": true,
+    "in_frame": true,
+    "visible": 1.0,
+    "fill": 0.462172,
+    "occluded_by": null,
+    "bounds": [
+     0.021916,
+     0.470451,
+     0.465601,
+     0.730077
+    ]
+   },
+   {
+    "subject": "maya",
+    "ok": true,
+    "in_frame": true,
+    "visible": 1.0,
+    "fill": 0.400423,
+    "occluded_by": null,
+    "bounds": [
+     0.578062,
+     0.412605,
+     0.962468,
+     0.635116
+    ]
+   }
+  ],
+  "lint": [],
+  "seconds": 9.8
+ },
+ {
+  "shot": "shot_002",
+  "key": "end",
+  "file": "keyframes/shot_002_end.png",
+  "main": false,
+  "gate": [
+   {
+    "subject": "dad",
+    "ok": false,
+    "in_frame": false,
+    "visible": 0.59,
+    "fill": 0.58985,
+    "occluded_by": null,
+    "bounds": [
+     -0.231322,
+     0.419559,
+     0.334934,
+     0.738571
+    ]
+   },
+   {
+    "subject": "maya",
+    "ok": true,
+    "in_frame": true,
+    "visible": 1.0,
+    "fill": 0.400423,
+    "occluded_by": null,
+    "bounds": [
+     0.578062,
+     0.412605,
+     0.962468,
+     0.635116
+    ]
+   }
+  ],
+  "lint": [],
+  "seconds": 10.1
+ },
+ {
+  "shot": "shot_002",
+  "key": "start",
+  "file": "keyframes/shot_002_start.png",
+  "main": false,
+  "gate": [
+   {
+    "subject": "dad",
+    "ok": true,
+    "in_frame": false,
+    "visible": 1.0,
+    "fill": 0.475636,
+    "occluded_by": null,
+    "bounds": [
+     0.004159,
+     0.467042,
+     0.460769,
+     0.731278
+    ]
+   },
+   {
+    "subject": "maya",
+    "ok": true,
+    "in_frame": true,
+    "visible": 1.0,
+    "fill": 0.400423,
+    "occluded_by": null,
+    "bounds": [
+     0.578062,
+     0.412605,
+     0.962468,
+     0.635116
+    ]
+   }
+  ],
+  "lint": [],
+  "seconds": 10.8
+ },
+ {
+  "shot": "shot_003",
+  "key": "main",
+  "file": "frames/shot_003.png",
+  "main": true,
+  "gate": [
+   {
+    "subject": "dad",
+    "ok": true,
+    "in_frame": true,
+    "visible": 1.0,
+    "fill": 0.253792,
+    "occluded_by": null,
+    "bounds": [
+     0.212446,
+     0.44893,
+     0.456087,
+     0.592211
+    ]
+   },
+   {
+    "subject": "maya",
+    "ok": true,
+    "in_frame": true,
+    "visible": 1.0,
+    "fill": 0.234162,
+    "occluded_by": null,
+    "bounds": [
+     0.091383,
+     0.41246,
+     0.316179,
+     0.541517
+    ]
+   },
+   {
+    "subject": "train",
+    "ok": true,
+    "in_frame": true,
+    "visible": 1.0,
+    "fill": 0.063639,
+    "occluded_by": null,
+    "bounds": [
+     0.782489,
+     0.484282,
+     0.843582,
+     0.488939
+    ]
+   }
+  ],
+  "lint": [],
+  "seconds": 8.8
+ },
+ {
+  "shot": "shot_004",
+  "key": "main",
+  "file": "frames/shot_004.png",
+  "main": true,
+  "gate": [],
+  "lint": [],
+  "seconds": 9.2
+ },
+ {
+  "shot": "shot_005",
+  "key": "main",
+  "file": "frames/shot_005.png",
+  "main": true,
+  "gate": [
+   {
+    "subject": "car",
+    "ok": true,
+    "in_frame": true,
+    "visible": 1.0,
+    "fill": 0.617883,
+    "occluded_by": null,
+    "bounds": [
+     0.203417,
+     0.473059,
+     0.796584,
+     0.504104
+    ]
+   },
+   {
+    "subject": "dad",
+    "ok": false,
+    "in_frame": true,
+    "visible": 1.0,
+    "fill": 0.232371,
+    "occluded_by": "car_118",
+    "bounds": [
+     0.517361,
+     0.573878,
+     0.740437,
+     0.705133
+    ]
+   },
+   {
+    "subject": "maya",
+    "ok": true,
+    "in_frame": true,
+    "visible": 1.0,
+    "fill": 0.180049,
+    "occluded_by": null,
+    "bounds": [
+     0.272714,
+     0.566508,
+     0.445561,
+     0.668501
+    ]
+   }
+  ],
+  "lint": [],
+  "seconds": 10.4
+ },
+ {
+  "shot": "shot_006",
+  "key": "main",
+  "file": "frames/shot_006.png",
+  "main": true,
+  "gate": [
+   {
+    "subject": "signal",
+    "ok": true,
+    "in_frame": false,
+    "visible": 0.47,
+    "fill": 1.436962,
+    "occluded_by": null,
+    "bounds": [
+     -0.287429,
+     0.268204,
+     1.092054,
+     1.390773
+    ]
+   }
+  ],
+  "lint": [],
+  "seconds": 10.6
+ },
+ {
+  "shot": "shot_007",
+  "key": "action",
+  "file": "keyframes/shot_007_action.png",
+  "main": true,
+  "gate": [
+   {
+    "subject": "car",
+    "ok": true,
+    "in_frame": true,
+    "visible": 1.0,
+    "fill": 0.652233,
+    "occluded_by": null,
+    "bounds": [
+     0.064478,
+     0.426358,
+     0.690622,
+     0.444469
+    ]
+   },
+   {
+    "subject": "barrier",
+    "ok": true,
+    "in_frame": false,
+    "visible": 0.33,
+    "fill": 2.186709,
+    "occluded_by": null,
+    "bounds": [
+     -0.410164,
+     0.471029,
+     1.689076,
+     1.243912
+    ]
+   }
+  ],
+  "lint": [],
+  "seconds": 9.9
+ },
+ {
+  "shot": "shot_007",
+  "key": "end",
+  "file": "keyframes/shot_007_end.png",
+  "main": false,
+  "gate": [
+   {
+    "subject": "car",
+    "ok": true,
+    "in_frame": true,
+    "visible": 1.0,
+    "fill": 0.652233,
+    "occluded_by": null,
+    "bounds": [
+     0.064478,
+     0.426358,
+     0.690622,
+     0.444469
+    ]
+   },
+   {
+    "subject": "barrier",
+    "ok": true,
+    "in_frame": false,
+    "visible": 0.41,
+    "fill": 2.52536,
+    "occluded_by": null,
+    "bounds": [
+     -0.756615,
+     0.462594,
+     1.66773,
+     0.494643
+    ]
+   }
+  ],
+  "lint": [],
+  "seconds": 9.2
+ },
+ {
+  "shot": "shot_007",
+  "key": "start",
+  "file": "keyframes/shot_007_start.png",
+  "main": false,
+  "gate": [
+   {
+    "subject": "car",
+    "ok": true,
+    "in_frame": true,
+    "visible": 1.0,
+    "fill": 0.652233,
+    "occluded_by": null,
+    "bounds": [
+     0.064478,
+     0.426358,
+     0.690622,
+     0.444469
+    ]
+   },
+   {
+    "subject": "barrier",
+    "ok": false,
+    "in_frame": false,
+    "visible": 0.23,
+    "fill": 1.588614,
+    "occluded_by": null,
+    "bounds": [
+     0.177835,
+     0.477943,
+     1.702905,
+     1.689392
+    ]
+   }
+  ],
+  "lint": [],
+  "seconds": 10.6
+ },
+ {
+  "shot": "shot_008",
+  "key": "main",
+  "file": "frames/shot_008.png",
+  "main": true,
+  "gate": [
+   {
+    "subject": "train",
+    "ok": true,
+    "in_frame": true,
+    "visible": 1.0,
+    "fill": 0.239043,
+    "occluded_by": null,
+    "bounds": [
+     0.394729,
+     0.435614,
+     0.62421,
+     0.449983
+    ]
+   }
+  ],
+  "lint": [],
+  "seconds": 11.0
+ },
+ {
+  "shot": "shot_009",
+  "key": "main",
+  "file": "frames/shot_009.png",
+  "main": true,
+  "gate": [
+   {
+    "subject": "dad",
+    "ok": false,
+    "in_frame": false,
+    "visible": 0.4,
+    "fill": 2.211854,
+    "occluded_by": null,
+    "bounds": [
+     -0.705288,
+     -0.152872,
+     1.418093,
+     1.023205
+    ]
+   }
+  ],
+  "lint": [],
+  "seconds": 11.8
+ },
+ {
+  "shot": "shot_010",
+  "key": "main",
+  "file": "frames/shot_010.png",
+  "main": true,
+  "gate": [
+   {
+    "subject": "dad",
+    "ok": false,
+    "in_frame": false,
+    "visible": 0.46,
+    "fill": 2.020665,
+    "occluded_by": null,
+    "bounds": [
+     -0.602613,
+     -0.081493,
+     1.337226,
+     1.037956
+    ]
+   }
+  ],
+  "lint": [],
+  "seconds": 10.8
+ },
+ {
+  "shot": "shot_011",
+  "key": "main",
+  "file": "frames/shot_011.png",
+  "main": true,
+  "gate": [
+   {
+    "subject": "dad",
+    "ok": false,
+    "in_frame": false,
+    "visible": 0.18,
+    "fill": 2.416535,
+    "occluded_by": null,
+    "bounds": [
+     0.426988,
+     -0.366469,
+     2.746862,
+     0.939827
+    ]
+   },
+   {
+    "subject": "maya",
+    "ok": false,
+    "in_frame": false,
+    "visible": 0.15,
+    "fill": 1.759209,
+    "occluded_by": null,
+    "bounds": [
+     -1.257226,
+     -0.343453,
+     0.431614,
+     0.513942
+    ]
+   }
+  ],
+  "lint": [],
+  "seconds": 11.1
+ },
+ {
+  "shot": "shot_012",
+  "key": "main",
+  "file": "frames/shot_012.png",
+  "main": true,
+  "gate": [
+   {
+    "subject": "dad",
+    "ok": true,
+    "in_frame": true,
+    "visible": 1.0,
+    "fill": 0.369854,
+    "occluded_by": null,
+    "bounds": [
+     0.557383,
+     0.563769,
+     0.912443,
+     0.771994
+    ]
+   },
+   {
+    "subject": "maya",
+    "ok": true,
+    "in_frame": true,
+    "visible": 1.0,
+    "fill": 0.363702,
+    "occluded_by": null,
+    "bounds": [
+     0.027384,
+     0.496753,
+     0.376538,
+     0.696751
+    ]
+   }
+  ],
+  "lint": [],
+  "seconds": 10.1
+ },
+ {
+  "shot": "shot_013",
+  "key": "action",
+  "file": "keyframes/shot_013_action.png",
+  "main": true,
+  "gate": [
+   {
+    "subject": "dad",
+    "ok": true,
+    "in_frame": true,
+    "visible": 1.0,
+    "fill": 0.054981,
+    "occluded_by": null,
+    "bounds": [
+     0.391749,
+     0.606632,
+     0.444531,
+     0.632691
+    ]
+   },
+   {
+    "subject": "maya",
+    "ok": true,
+    "in_frame": true,
+    "visible": 1.0,
+    "fill": 0.045329,
+    "occluded_by": null,
+    "bounds": [
+     0.396832,
+     0.591922,
+     0.440348,
+     0.613031
+    ]
+   },
+   {
+    "subject": "car",
+    "ok": true,
+    "in_frame": true,
+    "visible": 1.0,
+    "fill": 0.1491,
+    "occluded_by": null,
+    "bounds": [
+     0.739566,
+     0.569516,
+     0.882702,
+     0.616676
+    ]
+   }
+  ],
+  "lint": [],
+  "seconds": 9.2
+ },
+ {
+  "shot": "shot_013",
+  "key": "end",
+  "file": "keyframes/shot_013_end.png",
+  "main": false,
+  "gate": [
+   {
+    "subject": "dad",
+    "ok": true,
+    "in_frame": true,
+    "visible": 1.0,
+    "fill": 0.05278,
+    "occluded_by": null,
+    "bounds": [
+     0.194559,
+     0.621702,
+     0.245228,
+     0.647099
+    ]
+   },
+   {
+    "subject": "maya",
+    "ok": true,
+    "in_frame": true,
+    "visible": 1.0,
+    "fill": 0.040547,
+    "occluded_by": null,
+    "bounds": [
+     0.200144,
+     0.607655,
+     0.239069,
+     0.627138
+    ]
+   },
+   {
+    "subject": "car",
+    "ok": true,
+    "in_frame": true,
+    "visible": 1.0,
+    "fill": 0.1491,
+    "occluded_by": null,
+    "bounds": [
+     0.739566,
+     0.569516,
+     0.882702,
+     0.616676
+    ]
+   }
+  ],
+  "lint": [],
+  "seconds": 9.4
+ },
+ {
+  "shot": "shot_013",
+  "key": "start",
+  "file": "keyframes/shot_013_start.png",
+  "main": false,
+  "gate": [
+   {
+    "subject": "dad",
+    "ok": true,
+    "in_frame": true,
+    "visible": 1.0,
+    "fill": 0.052303,
+    "occluded_by": null,
+    "bounds": [
+     0.651755,
+     0.602937,
+     0.701966,
+     0.627986
+    ]
+   },
+   {
+    "subject": "maya",
+    "ok": true,
+    "in_frame": true,
+    "visible": 1.0,
+    "fill": 0.040415,
+    "occluded_by": null,
+    "bounds": [
+     0.658254,
+     0.588719,
+     0.697053,
+     0.607991
+    ]
+   },
+   {
+    "subject": "car",
+    "ok": true,
+    "in_frame": true,
+    "visible": 1.0,
+    "fill": 0.1491,
+    "occluded_by": null,
+    "bounds": [
+     0.739566,
+     0.569516,
+     0.882702,
+     0.616676
+    ]
+   }
+  ],
+  "lint": [],
+  "seconds": 9.9
+ },
+ {
+  "shot": "shot_014",
+  "key": "main",
+  "file": "frames/shot_014.png",
+  "main": true,
+  "gate": [
+   {
+    "subject": "driver",
+    "ok": true,
+    "in_frame": true,
+    "visible": 1.0,
+    "fill": 0.586024,
+    "occluded_by": null,
+    "bounds": [
+     0.18666,
+     0.439857,
+     0.749243,
+     0.767021
+    ]
+   }
+  ],
+  "lint": [],
+  "seconds": 9.6
+ },
+ {
+  "shot": "shot_015",
+  "key": "contact",
+  "file": "keyframes/shot_015_contact.png",
+  "main": true,
+  "gate": [
+   {
+    "subject": "train",
+    "ok": true,
+    "in_frame": true,
+    "visible": 1.0,
+    "fill": 0.245765,
+    "occluded_by": null,
+    "bounds": [
+     0.246367,
+     0.417403,
+     0.482301,
+     0.489586
+    ]
+   }
+  ],
+  "lint": [],
+  "seconds": 9.7
+ },
+ {
+  "shot": "shot_015",
+  "key": "debris",
+  "file": "keyframes/shot_015_debris.png",
+  "main": false,
+  "gate": [
+   {
+    "subject": "train",
+    "ok": true,
+    "in_frame": true,
+    "visible": 1.0,
+    "fill": 0.164543,
+    "occluded_by": null,
+    "bounds": [
+     0.404066,
+     0.491691,
+     0.562028,
+     0.534776
+    ]
+   }
+  ],
+  "lint": [],
+  "seconds": 9.6
+ },
+ {
+  "shot": "shot_015",
+  "key": "start",
+  "file": "keyframes/shot_015_start.png",
+  "main": false,
+  "gate": [
+   {
+    "subject": "train",
+    "ok": true,
+    "in_frame": true,
+    "visible": 1.0,
+    "fill": 0.329863,
+    "occluded_by": null,
+    "bounds": [
+     0.098701,
+     0.347373,
+     0.41537,
+     0.451764
+    ]
+   }
+  ],
+  "lint": [],
+  "seconds": 10.2
+ },
+ {
+  "shot": "shot_016",
+  "key": "main",
+  "file": "frames/shot_016.png",
+  "main": true,
+  "gate": [
+   {
+    "subject": "dad",
+    "ok": true,
+    "in_frame": true,
+    "visible": 1.0,
+    "fill": 0.426223,
+    "occluded_by": null,
+    "bounds": [
+     0.465152,
+     0.371316,
+     0.874326,
+     0.610805
+    ]
+   },
+   {
+    "subject": "maya",
+    "ok": true,
+    "in_frame": true,
+    "visible": 1.0,
+    "fill": 0.359949,
+    "occluded_by": null,
+    "bounds": [
+     0.193205,
+     0.31233,
+     0.538757,
+     0.514229
+    ]
+   }
+  ],
+  "lint": [],
+  "seconds": 9.4
+ },
+ {
+  "shot": "shot_017",
+  "key": "main",
+  "file": "frames/shot_017.png",
+  "main": true,
+  "gate": [
+   {
+    "subject": "car",
+    "ok": true,
+    "in_frame": true,
+    "visible": 1.0,
+    "fill": 0.084619,
+    "occluded_by": null,
+    "bounds": [
+     0.523105,
+     0.528444,
+     0.604339,
+     0.564105
+    ]
+   },
+   {
+    "subject": "train",
+    "ok": false,
+    "in_frame": false,
+    "visible": 0.0,
+    "fill": 0.319253,
+    "occluded_by": null,
+    "bounds": [
+     -0.359573,
+     0.316492,
+     -0.05309,
+     0.418702
+    ]
+   }
+  ],
+  "lint": [],
+  "seconds": 9.8
+ },
+ {
+  "shot": "shot_018",
+  "key": "main",
+  "file": "frames/shot_018.png",
+  "main": true,
+  "gate": [
+   {
+    "subject": "train",
+    "ok": true,
+    "in_frame": false,
+    "visible": 0.74,
+    "fill": 1.26185,
+    "occluded_by": null,
+    "bounds": [
+     -0.311244,
+     0.43925,
+     0.900132,
+     0.47383
+    ]
+   }
+  ],
+  "lint": [],
+  "seconds": 10.1
+ },
+ {
+  "shot": "shot_019",
+  "key": "main",
+  "file": "frames/shot_019.png",
+  "main": true,
+  "gate": [
+   {
+    "subject": "debris",
+    "ok": true,
+    "in_frame": false,
+    "visible": 0.32,
+    "fill": 3.010245,
+    "occluded_by": null,
+    "bounds": [
+     -1.956755,
+     0.227464,
+     0.933079,
+     0.537275
+    ]
+   }
+  ],
+  "lint": [],
+  "seconds": 9.3
+ },
+ {
+  "shot": "shot_020",
+  "key": "main",
+  "file": "frames/shot_020.png",
+  "main": true,
+  "gate": [
+   {
+    "subject": "dad",
+    "ok": true,
+    "in_frame": true,
+    "visible": 1.0,
+    "fill": 0.475745,
+    "occluded_by": null,
+    "bounds": [
+     0.122872,
+     0.453103,
+     0.579587,
+     0.722304
+    ]
+   },
+   {
+    "subject": "maya",
+    "ok": true,
+    "in_frame": true,
+    "visible": 1.0,
+    "fill": 0.463212,
+    "occluded_by": null,
+    "bounds": [
+     0.523859,
+     0.360844,
+     0.968543,
+     0.620365
+    ]
+   }
+  ],
+  "lint": [],
+  "seconds": 9.1
+ },
+ {
+  "shot": "shot_021",
+  "key": "phone",
+  "file": "keyframes/shot_021_phone.png",
+  "main": true,
+  "gate": [
+   {
+    "subject": "dad",
+    "ok": true,
+    "in_frame": false,
+    "visible": 1.0,
+    "fill": 0.486793,
+    "occluded_by": null,
+    "bounds": [
+     0.521431,
+     0.336106,
+     0.988752,
+     0.606108
+    ]
+   },
+   {
+    "subject": "ens",
+    "ok": true,
+    "in_frame": true,
+    "visible": 1.0,
+    "fill": 0.192392,
+    "occluded_by": null,
+    "bounds": [
+     0.11442,
+     0.524526,
+     0.288624,
+     0.709223
+    ]
+   }
+  ],
+  "lint": [],
+  "seconds": 9.0
+ },
+ {
+  "shot": "shot_021",
+  "key": "walk",
+  "file": "keyframes/shot_021_walk.png",
+  "main": false,
+  "gate": [
+   {
+    "subject": "dad",
+    "ok": false,
+    "in_frame": false,
+    "visible": 0.08,
+    "fill": 1.008672,
+    "occluded_by": null,
+    "bounds": [
+     0.917942,
+     0.360423,
+     1.886267,
+     0.899211
+    ]
+   },
+   {
+    "subject": "ens",
+    "ok": true,
+    "in_frame": true,
+    "visible": 1.0,
+    "fill": 0.192392,
+    "occluded_by": null,
+    "bounds": [
+     0.11442,
+     0.524526,
+     0.288624,
+     0.709223
+    ]
+   }
+  ],
+  "lint": [],
+  "seconds": 8.3
+ },
+ {
+  "shot": "shot_022",
+  "key": "main",
+  "file": "frames/shot_022.png",
+  "main": true,
+  "gate": [
+   {
+    "subject": "ens",
+    "ok": true,
+    "in_frame": false,
+    "visible": 0.94,
+    "fill": 1.106926,
+    "occluded_by": null,
+    "bounds": [
+     -0.031325,
+     0.300753,
+     1.031324,
+     0.699247
+    ]
+   }
+  ],
+  "lint": [],
+  "seconds": 8.1
+ },
+ {
+  "shot": "shot_023",
+  "key": "main",
+  "file": "frames/shot_023.png",
+  "main": true,
+  "gate": [
+   {
+    "subject": "maya",
+    "ok": true,
+    "in_frame": false,
+    "visible": 0.88,
+    "fill": 1.183236,
+    "occluded_by": null,
+    "bounds": [
+     -0.073621,
+     0.209963,
+     1.062286,
+     0.876491
+    ]
+   }
+  ],
+  "lint": [],
+  "seconds": 9.0
+ },
+ {
+  "shot": "shot_024",
+  "key": "main",
+  "file": "frames/shot_024.png",
+  "main": true,
+  "gate": [
+   {
+    "subject": "dad",
+    "ok": true,
+    "in_frame": true,
+    "visible": 1.0,
+    "fill": 0.27836,
+    "occluded_by": null,
+    "bounds": [
+     0.257073,
+     0.457092,
+     0.524298,
+     0.61359
+    ]
+   },
+   {
+    "subject": "maya",
+    "ok": true,
+    "in_frame": true,
+    "visible": 1.0,
+    "fill": 0.22817,
+    "occluded_by": null,
+    "bounds": [
+     0.504582,
+     0.420629,
+     0.723625,
+     0.549191
+    ]
+   }
+  ],
+  "lint": [],
+  "seconds": 8.5
+ }
+]

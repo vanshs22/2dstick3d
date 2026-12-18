@@ -1,0 +1,174 @@
+{
+ "fps": 30,
+ "total_s": 64.24,
+ "shots": [
+  {
+   "id": "shot_001",
+   "start": 0.0,
+   "duration": 3.06,
+   "start_frame": 1,
+   "frames": 92
+  },
+  {
+   "id": "shot_002",
+   "start": 3.06,
+   "duration": 1.99,
+   "start_frame": 93,
+   "frames": 60
+  },
+  {
+   "id": "shot_003",
+   "start": 5.05,
+   "duration": 2.7,
+   "start_frame": 153,
+   "frames": 81
+  },
+  {
+   "id": "shot_004",
+   "start": 7.75,
+   "duration": 2.34,
+   "start_frame": 233,
+   "frames": 70
+  },
+  {
+   "id": "shot_005",
+   "start": 10.09,
+   "duration": 2.34,
+   "start_frame": 304,
+   "frames": 70
+  },
+  {
+   "id": "shot_006",
+   "start": 12.43,
+   "duration": 1.27,
+   "start_frame": 374,
+   "frames": 38
+  },
+  {
+   "id": "shot_007",
+   "start": 13.7,
+   "duration": 1.63,
+   "start_frame": 412,
+   "frames": 49
+  },
+  {
+   "id": "shot_008",
+   "start": 15.33,
+   "duration": 2.7,
+   "start_frame": 461,
+   "frames": 81
+  },
+  {
+   "id": "shot_009",
+   "start": 18.03,
+   "duration": 1.99,
+   "start_frame": 542,
+   "frames": 60
+  },
+  {
+   "id": "shot_010",
+   "start": 20.02,
+   "duration": 1.63,
+   "start_frame": 602,
+   "frames": 49
+  },
+  {
+   "id": "shot_011",
+   "start": 21.65,
+   "duration": 1.4,
+   "start_frame": 651,
+   "frames": 42
+  },
+  {
+   "id": "shot_012",
+   "start": 23.05,
+   "duration": 4.13,
+   "start_frame": 693,
+   "frames": 124
+  },
+  {
+   "id": "shot_013",
+   "start": 27.18,
+   "duration": 5.2,
+   "start_frame": 816,
+   "frames": 156
+  },
+  {
+   "id": "shot_014",
+   "start": 32.38,
+   "duration": 1.99,
+   "start_frame": 972,
+   "frames": 60
+  },
+  {
+   "id": "shot_015",
+   "start": 34.37,
+   "duration": 3.06,
+   "start_frame": 1032,
+   "frames": 92
+  },
+  {
+   "id": "shot_016",
+   "start": 37.43,
+   "duration": 2.34,
+   "start_frame": 1124,
+   "frames": 70
+  },
+  {
+   "id": "shot_017",
+   "start": 39.77,
+   "duration": 2.34,
+   "start_frame": 1194,
+   "frames": 70
+  },
+  {
+   "id": "shot_018",
+   "start": 42.11,
+   "duration": 1.99,
+   "start_frame": 1264,
+   "frames": 60
+  },
+  {
+   "id": "shot_019",
+   "start": 44.1,
+   "duration": 3.06,
+   "start_frame": 1324,
+   "frames": 92
+  },
+  {
+   "id": "shot_020",
+   "start": 47.16,
+   "duration": 4.13,
+   "start_frame": 1416,
+   "frames": 124
+  },
+  {
+   "id": "shot_021",
+   "start": 51.29,
+   "duration": 4.49,
+   "start_frame": 1540,
+   "frames": 135
+  },
+  {
+   "id": "shot_022",
+   "start": 55.78,
+   "duration": 3.06,
+   "start_frame": 1674,
+   "frames": 92
+  },
+  {
+   "id": "shot_023",
+   "start": 58.84,
+   "duration": 2.7,
+   "start_frame": 1766,
+   "frames": 81
+  },
+  {
+   "id": "shot_024",
+   "start": 61.54,
+   "duration": 2.7,
+   "start_frame": 1847,
+   "frames": 81
+  }
+ ]
+}

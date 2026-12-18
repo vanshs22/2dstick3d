@@ -115,7 +115,7 @@ def car3(name='storycar', color='#2f62b0', interior=True, plate='WRG 744'):
                 a = k * 2 * math.pi / 5; R.box((0.045, 0.27 + k * 0.012, 0.16), (x + math.sin(a) * 0.085, s * 0.808, 0.33 + math.cos(a) * 0.085), CH, rot=(0, a, 0))
             R.cyl(0.045, 0.29, (x, s * 0.81, 0.33), CH, 'y', seg=16)
     if interior:
-        IN = M('car_interior', '#2c2d33', rough=0.8); SE = M('car_seat3', '#5a5650', rough=0.95); HL = M('headliner', '#cfcac0', rough=0.95); DASH = M('dash', '#26272c', rough=0.7)
+        IN = M('car_interior', '#2c2d33', rough=0.8); SE = M('car_seat3', '#5a5650', rough=0.95); HL = M('headliner', '#7d786e', rough=0.95); DASH = M('dash', '#26272c', rough=0.7)
         R.box((2.45, W - 0.18, 0.04), (-0.72, 0, 1.775), HL)                                                           # headliner
         R.box((0.22, 0.14, 0.03), (-0.6, 0, 1.75), M('dome', '#fff6dc', emit='#fff6dc', es=3.0), bevel=0.01)          # dome light
         ld = bpy.data.lights.new(f'{name}_cabin', 'AREA'); ld.shape = 'RECTANGLE'; ld.size, ld.size_y = 1.6, 1.0; ld.energy = 30; ld.color = (1.0, 0.93, 0.82)

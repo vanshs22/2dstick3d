@@ -540,9 +540,9 @@
     "tgt": [
      -0.44,
      0.22,
-     1.76
+     1.62
     ],
-    "lens": 20,
+    "lens": 14,
     "fstop": 2.8
    },
    "visual_objective": "tension: dad at the wheel, roof and dome light over him (ref car 015)",
@@ -594,9 +594,9 @@
     "tgt": [
      -0.44,
      0.22,
-     1.74
+     1.6
     ],
-    "lens": 17,
+    "lens": 13,
     "fstop": 2.8
    },
    "visual_objective": "decision on his face (ref car 017)",
@@ -647,7 +647,7 @@
     "tgt": [
      0.0,
      -0.3,
-     1.76
+     1.52
     ],
     "lens": 11,
     "fstop": 4.0
