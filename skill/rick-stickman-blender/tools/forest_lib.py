@@ -58,8 +58,8 @@ SPECIES = {   # h range, trunk radius, clear trunk fraction, primaries, polar an
     'maple':  dict(h=(7, 9.5), tr=.26, clear=.30, prim=(5, 7), ang=(35, 62), plen=.40, lvl=3, cr=.16, leaf='maple', L=.62, n=55, bark='#6a5240', col='#5a9a34', up=.30, wob=.7, droop=.0, shape='round'),
     'poplar': dict(h=(10, 14), tr=.20, clear=.16, prim=(11, 15), ang=(12, 28), plen=.15, lvl=2, cr=.085, leaf='poplar', L=.46, n=70, core=.6, bark='#7a6a56', col='#6aa03a', up=.9, wob=.5, droop=.0, shape='column'),
     'willow': dict(h=(6, 8.5), tr=.34, clear=.16, prim=(4, 6), ang=(32, 55), plen=.55, lvl=2, cr=.1, leaf='willow', L=1.1, n=110, core=0, bark='#5c4c38', col='#8fb24a', up=.5, wob=.7, droop=.0, shape='weeping'),
-    'pine':   dict(h=(10, 14), tr=.22, clear=.55, prim=(7, 10), ang=(62, 85), plen=.22, lvl=2, cr=.09, leaf='frond', L=.34, n=56, bark='#7a4c30', col='#3a6a3c', up=.15, wob=.5, droop=.1, shape='umbrella'),
-    'spruce': dict(h=(9, 13), tr=.20, clear=.08, prim=(5, 6), ang=(75, 95), plen=.26, lvl=1, cr=.07, leaf='frond', L=.28, n=70, bark='#4d3a2c', col='#2b5a3e', up=-.1, wob=.3, droop=.35, shape='cone'),
+    'pine':   dict(h=(10, 14), tr=.22, clear=.55, prim=(7, 10), ang=(62, 85), plen=.22, lvl=2, cr=.09, leaf='frond', L=.34, n=90, core=.22, coremi=2, bark='#7a4c30', col='#3a6a3c', up=.15, wob=.5, droop=.1, shape='umbrella'),
+    'spruce': dict(h=(9, 13), tr=.20, clear=.08, prim=(5, 6), ang=(75, 95), plen=.26, lvl=1, cr=.07, leaf='frond', L=.28, n=100, core=.22, coremi=2, bark='#4d3a2c', col='#2b5a3e', up=-.1, wob=.3, droop=.35, shape='cone'),
 }
 FALL = {'oak': ('#a8641f', '#c98a2c', '#7b4a1c'), 'birch': ('#dcb12c', '#e8c84a', '#b88a20'), 'maple': ('#c8401c', '#e0701f', '#d8a020'), 'poplar': ('#d6b030', '#e8d048', '#a8901f'), 'willow': ('#c8b040', '#b09a30', '#d8c860'), 'pine': ('#3a6a3c',) * 3, 'spruce': ('#2b5a3e',) * 3}
 
@@ -257,7 +257,7 @@ def root(name='root', seed=1, L=1.2, r=.07):
 def moss(name='moss', r=.5, seed=1, color='#3f6a2a'):
     """soft mossy mound: flattened noisy blob + 3-6 small bumps (no flat polygon edge)"""
     rnd = random.Random(seed * 3); R = Rig(name); m = _mat('leaves', _shade(color, rnd.uniform(.75, 1.05)), 'moss'); B = Batch()
-    B.blob(Vector((0, 0, r * .02)), (r, r * rnd.uniform(.65, .95), r * .16), 0, rnd, amp=.35, sub=2, f=2.2)
+    B.blob(Vector((0, 0, r * .02)), (r, r * rnd.uniform(.65, .95), r * .3), 0, rnd, amp=.5, sub=2, f=3.0)
     for i in range(rnd.randint(3, 6)): a = rnd.uniform(0, math.tau); rr = r * rnd.uniform(0, .6); B.blob(Vector((math.cos(a) * rr, math.sin(a) * rr, r * .07)), (r * .2, r * .2, r * .1), 0, rnd, amp=.3, sub=1)
     B.build(R, 'moss', [m]); return R.root
 
@@ -424,7 +424,7 @@ def build_forest(ctx, spec):
         put('sap', 12, lambda v: sapling(seed=v + ci, species=rnd.choice(sps), h=rnd.uniform(1.4, 2.8), autumn=au), 3, 14, True, (.8, 1.3), 'vegetation')
         put('rock', 9 * fl['rock'], lambda v: rock(seed=v + ci, r=rnd.uniform(.25, .6)), 2, 13, True, (.8, 1.5)); put('log', 3, lambda v: log(seed=v + ci, L=rnd.uniform(1.6, 2.8), r=rnd.uniform(.12, .2)), 3, 12, True, (.9, 1.2))
         put('root', 14, lambda v: root(seed=v + ci, L=rnd.uniform(.9, 1.7)), 1.5, 12, False, (.8, 1.3)); put('twig', 50 * fl['twig'], lambda v: twig(seed=v + ci), .8, 10, False, (.8, 1.4)); put('mush', 8 * fl['mush'] * 2.5, lambda v: mushroom(seed=v + ci), 1.5, 10, False, (.9, 1.5))
-        put('moss', 22 * fl['moss'], lambda v: moss(seed=v + ci, r=rnd.uniform(.1, .26)), 1, 12, False, (.7, 1.1))
+        put('moss', 45 * fl['moss'], lambda v: moss(seed=v + ci, r=rnd.uniform(.06, .16)), 1, 12, False, (.7, 1.1))
         blobs = [(spot(1, 11, False)) for _ in range(9)]; blobs = [b for b in blobs if b]   # litter in blotches, soil stays exposed between them
         for sp_i, sp in enumerate(set(sps) | {'oak'}):
             for _ in range(int(14 * fl['litter'] * (1.0 + au))):
