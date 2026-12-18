@@ -2,7 +2,7 @@
    blender -b -P / python scenes/validate_scenes.py --out output/skill_validation [--only kitchen,forest] [--res 540x960] [--samples 24]
 Inputs: film_spec/validation/*.json (python film_spec/validation/make_specs.py regenerates them). Outputs per scene: <out>/<id>/shot_*.png, qa/*.json|md, scene.json; <out>/validation_summary.json."""
 import sys, os, json, argparse
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..', 'tools')); sys.path.insert(0, HERE)
 ap = argparse.ArgumentParser(); ap.add_argument('--out', required=True); ap.add_argument('--only', default=''); ap.add_argument('--res', default=''); ap.add_argument('--samples', type=int, default=0); ap.add_argument('--gpu', action='store_true'); ap.add_argument('--specs', default=os.path.join(HERE, '..', 'film_spec', 'validation'))
 a = ap.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:])
 import scene_templates as st
