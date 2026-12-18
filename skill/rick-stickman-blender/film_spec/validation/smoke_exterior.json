@@ -1,0 +1,131 @@
+{
+ "id": "smoke_exterior",
+ "template": "exterior",
+ "theme": "golden_hour",
+ "seed": 41,
+ "res": [
+  540,
+  960
+ ],
+ "veg_area": [
+  -40,
+  40,
+  4,
+  50
+ ],
+ "ridge_opts": {
+  "dist": 190,
+  "base": "#7a9166",
+  "far": "#b6c2c8"
+ },
+ "design": {
+  "purpose": "a lone cottage on a hill at golden hour",
+  "mood": "warm, still",
+  "layers": "hill ground, cottage (main), fence + bench (support), oaks + bushes (vegetation), tree belt + ridges (background)"
+ },
+ "assets": [
+  {
+   "kind": "house",
+   "at": [
+    0,
+    14
+   ],
+   "yaw": 180,
+   "subject": true,
+   "clear": 6,
+   "opts": {
+    "wall_col": "#d8c8a0",
+    "floors": 1,
+    "w": 7.5
+   }
+  },
+  {
+   "kind": "fence",
+   "at": [
+    -6,
+    8
+   ],
+   "opts": {
+    "L": 10
+   }
+  },
+  {
+   "kind": "bench",
+   "at": [
+    4,
+    9
+   ],
+   "yaw": 200
+  }
+ ],
+ "veg": [
+  {
+   "kinds": [
+    "tree_oak"
+   ],
+   "n": 14,
+   "area": [
+    -30,
+    30,
+    16,
+    50
+   ],
+   "seed": 2,
+   "zones": [
+    [
+     -18,
+     28,
+     12,
+     1.0
+    ]
+   ]
+  },
+  {
+   "kinds": [
+    "bush",
+    "flower_patch"
+   ],
+   "n": 30,
+   "area": [
+    -12,
+    12,
+    6,
+    24
+   ],
+   "seed": 3,
+   "layer": "foreground"
+  }
+ ],
+ "subjects": {
+  "house": [
+   [
+    -4,
+    14,
+    0
+   ],
+   [
+    4,
+    14,
+    6.5
+   ]
+  ]
+ },
+ "shots": [
+  {
+   "id": "wide",
+   "shot": "WS",
+   "subject": "house",
+   "az": 20,
+   "el": 6,
+   "purpose": "the cottage in its landscape"
+  },
+  {
+   "id": "low",
+   "shot": "LOW",
+   "subject": "house",
+   "az": -35,
+   "el": 3,
+   "purpose": "the cottage looms"
+  }
+ ]
+}

@@ -1,0 +1,275 @@
+{
+ "spec": {
+  "id": "smoke_interaction",
+  "template": "character_interaction",
+  "theme": "bright_day",
+  "seed": 44,
+  "res": [
+   450,
+   800
+  ],
+  "veg_area": [
+   -30,
+   30,
+   4,
+   40
+  ],
+  "ridge_opts": {
+   "dist": 170,
+   "base": "#7a9166",
+   "far": "#b6c2c8"
+  },
+  "design": {
+   "purpose": "two people talk on a park bench beside a sign",
+   "mood": "warm, close",
+   "layers": "lawn, bench + sign (support), trees (vegetation), belt + ridges"
+  },
+  "assets": [
+   {
+    "kind": "bench",
+    "at": [
+     0,
+     6
+    ],
+    "yaw": 0,
+    "subject": true,
+    "clear": 2.5
+   },
+   {
+    "kind": "sign_post",
+    "at": [
+     3.5,
+     6.5
+    ]
+   },
+   {
+    "kind": "tree_oak",
+    "at": [
+     -5,
+     10
+    ],
+    "opts": {
+     "h": 7
+    }
+   }
+  ],
+  "veg": [
+   {
+    "kinds": [
+     "tree_oak",
+     "tree_birch"
+    ],
+    "n": 12,
+    "area": [
+     -25,
+     25,
+     12,
+     40
+    ],
+    "seed": 6
+   },
+   {
+    "kinds": [
+     "bush"
+    ],
+    "n": 14,
+    "area": [
+     -10,
+     10,
+     8,
+     20
+    ],
+    "seed": 7,
+    "layer": "foreground"
+   }
+  ],
+  "subjects": {
+   "pair": [
+    [
+     -0.9,
+     6,
+     0
+    ],
+    [
+     0.9,
+     6,
+     1.4
+    ]
+   ],
+   "dad": [
+    [
+     -0.45,
+     6,
+     0.0
+    ],
+    [
+     -0.45,
+     6,
+     1.65
+    ]
+   ]
+  },
+  "characters": [
+   {
+    "id": "dad",
+    "act": "sit_chair",
+    "expr": "worried",
+    "pos": [
+     -0.45,
+     5.95,
+     0.48
+    ],
+    "face": [
+     -0.45,
+     -10
+    ],
+    "sit": true
+   },
+   {
+    "id": "maya",
+    "act": "sit_chair",
+    "expr": "neutral",
+    "pos": [
+     0.45,
+     5.95,
+     0.48
+    ],
+    "face": [
+     0.45,
+     -10
+    ],
+    "sit": true
+   }
+  ],
+  "shots": [
+   {
+    "id": "two",
+    "shot": "TWO",
+    "subject": "pair",
+    "az": 0,
+    "el": 3,
+    "purpose": "two people side by side"
+   },
+   {
+    "id": "cu",
+    "shot": "MCU",
+    "subject": "dad",
+    "az": -15,
+    "el": 2,
+    "purpose": "his worry",
+    "screen": [
+     0.5,
+     0.45
+    ]
+   }
+  ],
+  "samples": 16
+ },
+ "result": {
+  "two": {
+   "summary": {
+    "name": "smoke_interaction_two",
+    "n": 6,
+    "fails": 1,
+    "warns": 0,
+    "passed": false
+   },
+   "cam": {
+    "shot": "TWO",
+    "loc": [
+     0.0,
+     0.589,
+     0.984
+    ],
+    "target": [
+     0.0,
+     6.0,
+     0.7
+    ],
+    "lens": 35.0,
+    "fstop": 5.6,
+    "focus": 5.418,
+    "dist": 5.418,
+    "fov_v": 39.16,
+    "purpose": "two people side by side",
+    "screen": [
+     0.5,
+     0.5
+    ],
+    "aspect": 0.5625,
+    "path": null
+   },
+   "measured": {
+    "sat": 0.26952993869781494,
+    "warm": 0.6206111111111111,
+    "std": 0.18413283898331012,
+    "empty": 0.3107638888888889,
+    "clip_hi": 0.0,
+    "clip_lo": 0.0005472222222222223
+   }
+  },
+  "cu": {
+   "summary": {
+    "name": "smoke_interaction_cu",
+    "n": 6,
+    "fails": 0,
+    "warns": 0,
+    "passed": true
+   },
+   "cam": {
+    "shot": "MCU",
+    "loc": [
+     -1.789,
+     1.002,
+     1.006
+    ],
+    "target": [
+     -0.449,
+     6.004,
+     0.942
+    ],
+    "lens": 55.0,
+    "fstop": 2.8,
+    "focus": 5.177,
+    "dist": 5.177,
+    "fov_v": 25.51,
+    "purpose": "his worry",
+    "screen": [
+     0.5,
+     0.45
+    ],
+    "aspect": 0.5625,
+    "path": null
+   },
+   "measured": {
+    "sat": 0.30826932191848755,
+    "warm": 0.6092972222222223,
+    "std": 0.20402770415930135,
+    "empty": 0.1597222222222222,
+    "clip_hi": 0.0,
+    "clip_lo": 0.0007888888888888889
+   }
+  },
+  "_scene": {
+   "summary": {
+    "name": "smoke_interaction_scene",
+    "n": 3,
+    "fails": 0,
+    "warns": 0,
+    "passed": true
+   },
+   "layers": {
+    "geography": 1,
+    "terrain": 1,
+    "main_structures": 3,
+    "supporting_structures": 0,
+    "vegetation": 12,
+    "foreground": 2968,
+    "midground": 0,
+    "background": 153,
+    "atmosphere": 1,
+    "lighting": 1
+   }
+  }
+ }
+}

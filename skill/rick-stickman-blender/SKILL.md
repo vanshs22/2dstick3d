@@ -1,31 +1,47 @@
 ---
 name: rick-stickman-blender
-description: Make a short vertical story clip (10-30 s) in the Rick's Clips look with Blender (bpy, Cycles) instead of the Remotion + three.js kit - physically lit sky and sun, soft shadows, haze with distance, depth of field, wind in grass and trees, floating air specks, ink-outlined stickmen, glTF props from the kit (Sculta models and CC0 sets). Use to compare against the kit render of the same story, or when a clip needs real path-traced light.
+description: Art-directed production workflow for stylised 3D cartoon shorts in Blender (bpy 4.2 / 5.0): scene design spec first, layered environments from 10 scene-independent templates, 18-material library, 12 lighting rigs, camera grammar with composition checks, storyboard schema with a visual event per narration line, deterministic animation, a QA gate system with visual pass, and a shared film spec + GLB catalogue that the Remotion/three.js kit reads. Use for any new story, not only wrong_way.
 ---
 
-# rick-stickman-blender (a Blender copy of rick-stickman-3d, same story, same shots)
-The story, voice, word times, shot list and props come from `rick-stickman-3d` (`$K/src/videos/<id>/`). This skill only changes the renderer: a Blender scene script builds the world, the stickman and the cameras from the same plan, Cycles renders it, ffmpeg adds captions and the voice mix. See `references/LAYERS.md` for what each layer is and why, `references/COMPARE.md` for the measured comparison with the kit.
+# rick-stickman-blender: plan first, build in layers, gate every stage
 
-## Build order (read first)
-Every outdoor set is built in five stages, each with a check render: model, colour/materials, light/shadow, depth, grade. The manual, with the code and the checks, is `docs/BLENDER_BUILD_GUIDE.md`. The code is `tools/world_v2.py`, `build(sc, stage=N)`. Check renders come from `scenes/world_stages.py`. Dense things (forest, bushes, grass, flowers) are Geometry Nodes instances, never copied objects.
-The cast is the kit's own characters, never Blender sticks: `tools/kit_cast.py` (cast list, kit `CastDump` render, `chardump_pack.py`, then `Cast.place`). Compare each frame to its reference with `scenes/ref_side.py`.
+The kit's own cast cards are the characters (`tools/kit_cast.py`, `film_spec/wrong_way_cast`); everything else is built by these tools. Every instruction below names a tool that exists and runs.
+
+## 0. One-line workflow
+spec -> `tools/storyboard_schema.py` -> `scenes/validate_scenes.py` (build + shoot + QA) -> read the sheet -> fix at the tool level -> `tools/spec_to_kit.py` + `scenes/export_catalogue.py` for the kit -> `scenes/ref_side.py --split`.
+
+## 1. Scene design spec (before modelling)
+Copy a spec from `film_spec/validation/make_specs.py` (10 working examples: railway, kitchen, roadside, forest, village, vehicle + 4 smoke tests). Fields and the shot schema: `film_spec/SCHEMA.md`. Write `design.purpose / mood / layers` first; if you cannot, the scene is not designed.
+
+## 2. Build in layers (`references/ENVIRONMENTS.md`)
+`scene_templates.build(spec)`: geography -> terrain -> main structures -> supporting structures -> vegetation (density zones, species with their own silhouettes) -> foreground fan (camera-aware cover) -> midground -> background (tree belt + ridges) -> atmosphere -> lighting. Templates: exterior, interior, roadside, village, forest, railway, industrial, vehicle_interior, vehicle_exterior, character_interaction.
+Assets: `tools/assets_lib.py` (`CATALOGUE`, `build`, `check`, `scatter`). Method and traps: `references/ENVIRONMENTS.md`. No primitive stacks: trees are branching skeletons with lit-top / shaded-belly foliage, the truck has cab profile, grille, mudguards and dual wheels, the road has crowned lanes, tyre wear, patches, cracks and gravel shoulders.
+
+## 3. Materials (`references/MATERIALS.md`)
+`tools/materials_lib.py`: 18 kinds, per-material controls (`get(kind, colour, region, style, cavity, **over)`), multi-region assets (`region_set`), three styles (clean / soft / painted), `bake_flat` for GLB, `swatch_sheet`, `scenes/material_eval.py` (cavity shading on/off, measured).
+
+## 4. Light and colour (`references/LIGHTING.md`)
+`tools/lighting_rigs.py` (12 rigs, key relative to camera) and `tools/grade_diagnosis.py` (which stage makes it too saturated / warm).
+
+## 5. Cameras (`references/CAMERA.md`)
+`tools/camera_grammar.py`: shot types with a purpose, `place` solves distance, `check` finds crop / occlusion / face size.
+
+## 6. Story, storyboard, animation (`references/STORY_ANIM.md`)
+`tools/storyboard_schema.py` (visual event per narration line), `tools/animation_lib.py` (deterministic tracks, contact checks; same maths as `kit/src/engine/core/tracks.ts`).
+
+## 7. QA (`references/QA.md`)
+`tools/qa_gates.py`: environment, asset, character, camera, light, image, glb; every finding says why and how to fix. `scenes/sheet.py` makes labelled sheets. Look at the frames: numbers alone never pass a shot.
+
+## 8. Kit hand-off
+`tools/spec_to_kit.py film/<id> <kit video>/takes_spec.ts` (explicit camera eye/aim), `scenes/export_catalogue.py --out assets` (GLB + manifest). `docs/PRODUCTION_PIPELINE.md` is the full pipeline.
+
+## Environment
+`/tmp/bpyenv/bin/python` style venv: `pip install bpy==4.2.0` (python 3.11), or `bpy==5.0.1` (python 3.11; the tools run on both, `tools/bcompat.py` covers the compositor mix). Blender 5.3.1: not installed, untested (see `docs/STATUS.md`). No GPU is needed for validation (EEVEE-Next on CPU, 12-16 samples).
 
 ## Files
-- `tools/sbl.py`: the library (sky + sun + mist, grass with wind (geometry nodes), swaying trees, air specks with a wind field, glTF import, text signs, inverted-hull ink, the `Stick` character with analytic 2-bone IK keyed every frame, cameras with depth of field, compositor haze + grade).
-- `scenes/toaster_clip.py`: the 12 s clip of 25_toaster (five shots). Copy it for a new story: shots are `shot(name, f0, f1, cam_a, cam_b, target_a, target_b, focal, fstop)`, acting is the per-frame `if t < ...` block.
-- `assets/`: the glTF props the scene loads (kit models; Sculta-built GLBs: toaster, shovel, furnace, parts, pit; CC0 table, plant, planter, crate).
-- `tools/mux.sh`: frames -> mp4 with word captions (drawtext, Poppins ExtraBold) and the mix.wav of the kit video.
-- Box side: `experimental/mromi_style/tools/vast_box_blender.sh` (Blender 4.2 tarball, Cycles OPTIX/CUDA, a frame range, mp4 out) started by `vast_round.sh` with `BOX_SCRIPT=vast_box_blender.sh`.
+`tools/`: sbl, rail_assets, hero_assets, assets_lib, materials_lib, lighting_rigs, grade_diagnosis, camera_grammar, qa_gates, scene_templates, storyboard_schema, animation_lib, spec_to_kit, film_spec_check, kit_cast, bcompat. `scenes/`: validate_scenes, asset_sheet, material_eval, sheet, export_catalogue, export_assets, ref_side, storyboard, plus the film scripts. `film_spec/`: SCHEMA.md, validation/, wrong_way_cast. `references/`: CAMERA, ENVIRONMENTS, LIGHTING, MATERIALS, QA, STORY_ANIM, LAYERS, NEW_REFERENCES.
 
-## Run
-```
-# local: bpy 4.2 in a venv (pip install bpy==4.2.0 wheel, python 3.11) + the X libs bpy links (libXxf86vm, libSM, libICE, libGL; on a read-only host take the .deb files and set LD_LIBRARY_PATH)
-python scenes/toaster_clip.py --out /work/frames --res 270x480 --samples 12 --grass 0.08 --only 60,125,180,250,330     # a contact sheet: about 5 min on 8 CPU cores
-# GPU box (two parts in parallel, 720x1280, 48 samples)
-BOX_SCRIPT=vast_box_blender.sh EXTRA_ENV='{"PART":"1-180","TAG":"a","RES":"720x1280","SAMPLES":"48"}' bash experimental/mromi_style/tools/vast_round.sh <branch> <round> blender demo
-```
-Arguments after `--`: `--out`, `--res WxH`, `--samples N`, `--frames a-b`, `--only f1,f2,...`, `--gpu`, `--grass x` (blade density factor), `--no-render` (save a .blend).
-
+## Legacy: the 25_toaster clip (scenes/toaster_clip.py)
 ## Rules (what made the first frames wrong)
 1. Light the subject from the camera side: the sun direction vector must have a negative Y (toward the camera); a back-lit scene reads as a silhouette. Sun strength 2.5-3 with AgX; 4+ clips the cream tiles to white.
 2. Textures on big planes need object coordinates (TexCoord > Object into the brick or noise vector). With the default Generated coordinates a 14 m plane gets one tile.

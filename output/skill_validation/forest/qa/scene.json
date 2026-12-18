@@ -1,0 +1,507 @@
+{
+ "summary": {
+  "name": "forest_scene",
+  "n": 50,
+  "fails": 0,
+  "warns": 47,
+  "passed": true
+ },
+ "findings": [
+  {
+   "stage": "environment",
+   "gate": "z_fight",
+   "sev": "info",
+   "why": "no coplanar overlapping faces",
+   "fix": "offset the coplanar faces by 2-5 mm along the normal, or delete the hidden one",
+   "data": {
+    "n": 0
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "bush: underside 0.12 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.12408226728439331
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "bush.002_i.003: underside 0.12 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.12307937443256378
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "bush_i.001: underside 0.15 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.15429793298244476
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "bush_i.002: underside 0.13 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.12874731421470642
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "bush_i.003: underside 0.13 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.12693960964679718
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "bush_i.004: underside 0.15 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.14656400680541992
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "bush_i.005: underside 0.14 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.13952115178108215
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "bush_i.008: underside 0.14 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.14342044293880463
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "bush_i.009: underside 0.13 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.13312454521656036
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "bush_i.013: underside 0.12 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.12456092983484268
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "bush_i.014: underside 0.13 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.12811027467250824
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "bush_i.015: underside 0.12 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.12430920451879501
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "bush_i.016: underside 0.13 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.130644291639328
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "bush_i.019: underside 0.14 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.14257501065731049
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "bush_i.021: underside 0.15 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.14576521515846252
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "bush_i.022: underside 0.14 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.1394183337688446
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "flowers: underside 0.21 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.20575308799743652
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "flowers.001: underside 0.21 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.20793214440345764
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "flowers.002: underside 0.20 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.19900807738304138
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "flowers.003: underside 0.21 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.20619997382164001
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "flowers.004: underside 0.21 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.20924215018749237
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "flowers.005: underside 0.21 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.2069419026374817
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "bush.003: underside 0.14 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.13609939813613892
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "bush.004: underside 0.13 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.12992092967033386
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "bush.003_i.003: underside 0.15 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.14988397061824799
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "bush.003_i.007: underside 0.12 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.12177406251430511
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "bush.004_i.006: underside 0.15 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.14611183106899261
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "bush.003_i.012: underside 0.13 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.12732833623886108
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "bush.004_i.009: underside 0.13 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.1332665979862213
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "bush.003_i.013: underside 0.15 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.14704222977161407
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "flowers.006: underside 0.21 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.20619997382164001
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "flowers.007: underside 0.21 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.20924215018749237
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "flowers.008: underside 0.21 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.2069419026374817
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "bush.006: underside 0.14 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.13609939813613892
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "bush.007: underside 0.13 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.12992092967033386
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "bush.007_i: underside 0.12 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.124784454703331
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "bush.007_i.004: underside 0.13 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.1300334632396698
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "bush.007_i.006: underside 0.13 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.1304682344198227
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "bush.006_i.001: underside 0.12 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.12450359761714935
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "bush.006_i.002: underside 0.14 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.14065377414226532
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "bush.006_i.004: underside 0.13 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.13033483922481537
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "bush.006_i.005: underside 0.13 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.13295182585716248
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "bush.007_i.010: underside 0.13 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.13458649814128876
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "bush.006_i.006: underside 0.13 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.1265890896320343
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "flowers.009: underside 0.21 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.20674385130405426
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "flowers.010: underside 0.21 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.20736271142959595
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "flowers.011: underside 0.21 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.2074325829744339
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "count",
+   "sev": "info",
+   "why": "19495 mesh objects",
+   "fix": "",
+   "data": {}
+  },
+  {
+   "stage": "camera",
+   "gate": "shot",
+   "sev": "info",
+   "why": "WS lens 28.0 f/8.0 purpose: tiny figure in dense forest: scale and isolation",
+   "fix": "",
+   "data": {}
+  }
+ ]
+}

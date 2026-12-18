@@ -1,0 +1,224 @@
+{
+ "spec": {
+  "id": "smoke_vehicle_exterior",
+  "template": "vehicle_exterior",
+  "theme": "warm_afternoon",
+  "seed": 43,
+  "res": [
+   450,
+   800
+  ],
+  "veg_area": [
+   -40,
+   40,
+   8,
+   60
+  ],
+  "ridge_opts": {
+   "dist": 180,
+   "base": "#7a9166",
+   "far": "#b6c2c8"
+  },
+  "design": {
+   "purpose": "a parked car beside a lamp and a tree",
+   "mood": "quiet",
+   "layers": "grass + gravel (terrain), car (main), lamp + sign (support), trees (vegetation), belt + ridges"
+  },
+  "assets": [
+   {
+    "kind": "car",
+    "at": [
+     0,
+     6
+    ],
+    "yaw": 20,
+    "subject": true,
+    "clear": 4,
+    "opts": {
+     "color": "#b03a2e",
+     "interior": false
+    }
+   },
+   {
+    "kind": "lamp_post",
+    "at": [
+     -5,
+     8
+    ]
+   },
+   {
+    "kind": "sign_post",
+    "at": [
+     6,
+     8
+    ]
+   },
+   {
+    "kind": "tree_birch",
+    "at": [
+     9,
+     14
+    ],
+    "opts": {
+     "h": 7
+    }
+   }
+  ],
+  "veg": [
+   {
+    "kinds": [
+     "tree_oak",
+     "tree_birch"
+    ],
+    "n": 16,
+    "area": [
+     -30,
+     30,
+     14,
+     50
+    ],
+    "seed": 4
+   }
+  ],
+  "subjects": {
+   "car": [
+    [
+     -2.2,
+     4,
+     0
+    ],
+    [
+     2.2,
+     8,
+     1.7
+    ]
+   ]
+  },
+  "shots": [
+   {
+    "id": "three_quarter",
+    "shot": "MS",
+    "subject": "car",
+    "az": 35,
+    "el": 6,
+    "purpose": "the car, three quarter"
+   },
+   {
+    "id": "low",
+    "shot": "LOW",
+    "subject": "car",
+    "az": -25,
+    "el": 2,
+    "purpose": "the car, low and heavy"
+   }
+  ],
+  "samples": 16
+ },
+ "result": {
+  "three_quarter": {
+   "summary": {
+    "name": "smoke_vehicle_exterior_three_quarter",
+    "n": 6,
+    "fails": 0,
+    "warns": 0,
+    "passed": true
+   },
+   "cam": {
+    "shot": "MS",
+    "loc": [
+     12.277,
+     -11.533,
+     3.1
+    ],
+    "target": [
+     0.0,
+     6.0,
+     0.85
+    ],
+    "lens": 42.5,
+    "fstop": 4.0,
+    "focus": 21.521,
+    "dist": 21.521,
+    "fov_v": 32.65,
+    "purpose": "the car, three quarter",
+    "screen": [
+     0.5,
+     0.5
+    ],
+    "aspect": 0.5625,
+    "path": null
+   },
+   "measured": {
+    "sat": 0.4648991823196411,
+    "warm": 0.9998,
+    "std": 0.13872278447631664,
+    "empty": 0.2638888888888889,
+    "clip_hi": 0.0,
+    "clip_lo": 2.777777777777778e-06
+   }
+  },
+  "low": {
+   "summary": {
+    "name": "smoke_vehicle_exterior_low",
+    "n": 7,
+    "fails": 2,
+    "warns": 0,
+    "passed": false
+   },
+   "cam": {
+    "shot": "LOW",
+    "loc": [
+     -5.775,
+     -6.384,
+     0.255
+    ],
+    "target": [
+     0.0,
+     6.0,
+     0.85
+    ],
+    "lens": 27.0,
+    "fstop": 5.6,
+    "focus": 13.677,
+    "dist": 13.672,
+    "fov_v": 49.51,
+    "purpose": "the car, low and heavy",
+    "screen": [
+     0.5,
+     0.5
+    ],
+    "aspect": 0.5625,
+    "path": null
+   },
+   "measured": {
+    "sat": 0.41548100113868713,
+    "warm": 0.9289527777777777,
+    "std": 0.15772196592379717,
+    "empty": 0.3802083333333333,
+    "clip_hi": 0.0,
+    "clip_lo": 0.002797222222222222
+   }
+  },
+  "_scene": {
+   "summary": {
+    "name": "smoke_vehicle_exterior_scene",
+    "n": 3,
+    "fails": 0,
+    "warns": 0,
+    "passed": true
+   },
+   "layers": {
+    "geography": 1,
+    "terrain": 1,
+    "main_structures": 4,
+    "supporting_structures": 0,
+    "vegetation": 16,
+    "foreground": 2954,
+    "midground": 0,
+    "background": 153,
+    "atmosphere": 1,
+    "lighting": 1
+   }
+  }
+ }
+}

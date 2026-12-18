@@ -1,0 +1,120 @@
+{
+ "summary": {
+  "name": "railway_detail",
+  "n": 6,
+  "fails": 0,
+  "warns": 0,
+  "passed": true
+ },
+ "findings": [
+  {
+   "stage": "camera",
+   "gate": "shot",
+   "sev": "info",
+   "why": "MS lens 42.5 f/4.0 purpose: the crossing gear and signs",
+   "fix": "",
+   "data": {}
+  },
+  {
+   "stage": "image",
+   "gate": "clip_hi",
+   "sev": "info",
+   "why": "0.0% pixels clipped to white",
+   "fix": "lower exposure / sun energy; white clipping loses form",
+   "data": {
+    "v": 0.0
+   }
+  },
+  {
+   "stage": "image",
+   "gate": "clip_lo",
+   "sev": "info",
+   "why": "0.0% pixels crushed to black",
+   "fix": "raise ambient / fill; large black areas lose the subject",
+   "data": {
+    "v": 0.0
+   }
+  },
+  {
+   "stage": "image",
+   "gate": "flat",
+   "sev": "info",
+   "why": "luminance std 0.139",
+   "fix": "add light/shadow contrast, depth haze, and material variation; the frame is a flat tone",
+   "data": {
+    "v": 0.13911391083446856
+   }
+  },
+  {
+   "stage": "image",
+   "gate": "empty_region",
+   "sev": "info",
+   "why": "23% of the frame is flat / empty",
+   "fix": "add geography / mid-ground / vegetation layer there (scatter with density zone) or reframe",
+   "data": {
+    "frac": 0.2326388888888889,
+    "blocks": [
+     [
+      0.16666666666666666,
+      0.40625
+     ],
+     [
+      0.7222222222222222,
+      0.40625
+     ],
+     [
+      0.6666666666666666,
+      0.4375
+     ],
+     [
+      0.9444444444444444,
+      0.53125
+     ],
+     [
+      0.0,
+      0.5625
+     ],
+     [
+      0.05555555555555555,
+      0.5625
+     ],
+     [
+      0.1111111111111111,
+      0.5625
+     ],
+     [
+      0.2222222222222222,
+      0.5625
+     ],
+     [
+      0.2222222222222222,
+      0.59375
+     ],
+     [
+      0.2777777777777778,
+      0.65625
+     ],
+     [
+      0.4444444444444444,
+      0.65625
+     ],
+     [
+      0.9444444444444444,
+      0.65625
+     ]
+    ]
+   }
+  },
+  {
+   "stage": "image",
+   "gate": "palette",
+   "sev": "info",
+   "why": "sat 0.39 warm 0.98",
+   "fix": "move the grade toward the reference (lighting_rigs.grade_toward) and check material colours first",
+   "data": {
+    "sat": 0.39051389694213867,
+    "warm": 0.9837138888888889
+   }
+  }
+ ]
+}

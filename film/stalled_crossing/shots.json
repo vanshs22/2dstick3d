@@ -70,6 +70,16 @@
    "transition": "cut",
    "cutaway": [],
    "lighting": "key",
+   "purpose": "geography: car on the rails, train coming, two figures running toward it",
+   "subject": "car, train",
+   "environment": "sc01_hook",
+   "emotion": "dread",
+   "sfx": [
+    "wind",
+    "distant horn"
+   ],
+   "narration_relation": "illustrates",
+   "visual_event": "the stalled car sits on the rails while two small figures run toward the oncoming train",
    "ref": "car/001",
    "start": 0.0,
    "duration": 3.06,
@@ -181,6 +191,16 @@
    "transition": "cut",
    "cutaway": [],
    "lighting": "key",
+   "purpose": "action: he takes her hand behind the stalled car",
+   "subject": "dad, maya",
+   "environment": "sc01_hook",
+   "emotion": "urgency",
+   "sfx": [
+    "cloth",
+    "bells far"
+   ],
+   "narration_relation": "illustrates",
+   "visual_event": "his hand closes around her hand behind the car",
    "ref": "car/004",
    "start": 3.06,
    "duration": 1.99,
@@ -253,6 +273,16 @@
    "transition": "cut",
    "cutaway": [],
    "lighting": "key",
+   "purpose": "hook image: two small figures running at a train",
+   "subject": "dad, maya, train",
+   "environment": "sc01_hook",
+   "emotion": "shock",
+   "sfx": [
+    "footsteps",
+    "rumble"
+   ],
+   "narration_relation": "illustrates",
+   "visual_event": "the two figures run straight at the train on the track",
    "ref": "train/013",
    "start": 5.05,
    "duration": 2.7,
@@ -268,17 +298,17 @@
    "movement": "slow push-in",
    "camera": {
     "loc": [
-     -2.1,
-     2.7,
-     0.62
+     -3.4,
+     2.4,
+     0.75
     ],
     "tgt": [
      -0.76,
      0.95,
      0.5
     ],
-    "lens": 32,
-    "fstop": 2.8
+    "lens": 28,
+    "fstop": 4.0
    },
    "visual_objective": "insert: front wheel stopped on the crossing, rail under the car, smoke from the bonnet",
    "state": {
@@ -294,6 +324,16 @@
    "transition": "cut",
    "cutaway": [],
    "lighting": "key",
+   "purpose": "insert: front wheel stopped on the crossing, rail under the car, smoke from the bonnet",
+   "subject": "insert",
+   "environment": "sc02_stall",
+   "emotion": "unease",
+   "sfx": [
+    "engine cough",
+    "stall"
+   ],
+   "narration_relation": "precedes",
+   "visual_event": "the engine coughs: smoke from the bonnet, the front wheel stops on the rail",
    "ref": "car/014",
    "start": 7.75,
    "duration": 2.34,
@@ -349,6 +389,15 @@
    "transition": "cut",
    "cutaway": [],
    "lighting": "key",
+   "purpose": "car head-on in the middle of the crossing, both inside",
+   "subject": "car, dad, maya",
+   "environment": "sc02_stall",
+   "emotion": "trapped",
+   "sfx": [
+    "tick of cooling metal"
+   ],
+   "narration_relation": "illustrates",
+   "visual_event": "the car stands motionless between the rails, both inside",
    "ref": "car/002",
    "start": 10.09,
    "duration": 2.34,
@@ -391,6 +440,15 @@
    "transition": "cut",
    "cutaway": [],
    "lighting": "key",
+   "purpose": "insert: twin red lamps lit on the crossbuck post",
+   "subject": "signal",
+   "environment": "sc02_stall",
+   "emotion": "alarm",
+   "sfx": [
+    "crossing bell"
+   ],
+   "narration_relation": "illustrates",
+   "visual_event": "the twin red lamps on the signal post begin to flash while the bell rings",
    "ref": "car/003",
    "start": 12.43,
    "duration": 1.27,
@@ -464,6 +522,16 @@
    "transition": "cut",
    "cutaway": [],
    "lighting": "key",
+   "purpose": "action: the arm lowers across the road behind the car",
+   "subject": "car, barrier",
+   "environment": "sc02_stall",
+   "emotion": "inevitability",
+   "sfx": [
+    "barrier motor",
+    "bell"
+   ],
+   "narration_relation": "illustrates",
+   "visual_event": "the barrier arm lowers across the road behind the car",
    "ref": "car/011",
    "start": 13.7,
    "duration": 1.63,
@@ -507,6 +575,15 @@
    "transition": "cut",
    "cutaway": [],
    "lighting": "key",
+   "purpose": "reveal: the train coming, steam, autumn hills",
+   "subject": "train",
+   "environment": "sc03_train",
+   "emotion": "rising threat",
+   "sfx": [
+    "steam whistle"
+   ],
+   "narration_relation": "illustrates",
+   "visual_event": "a steam train comes round the line with steam and a whistle, far away",
    "ref": "train/031",
    "start": 15.33,
    "duration": 2.7,
@@ -533,17 +610,17 @@
    "movement": "push-in",
    "camera": {
     "loc": [
-     0.1,
-     0.8,
-     1.86
+     0.15,
+     1.05,
+     1.78
     ],
     "tgt": [
      -0.44,
      0.22,
      1.62
     ],
-    "lens": 14,
-    "fstop": 2.8
+    "lens": 22,
+    "fstop": 3.5
    },
    "visual_objective": "tension: dad at the wheel, roof and dome light over him (ref car 015)",
    "state": {
@@ -561,6 +638,15 @@
    "transition": "cut",
    "cutaway": [],
    "lighting": "key",
+   "purpose": "tension: dad at the wheel, roof and dome light over him (ref car 015)",
+   "subject": "dad",
+   "environment": "sc04_inside",
+   "emotion": "tension",
+   "sfx": [
+    "starter click"
+   ],
+   "narration_relation": "illustrates",
+   "visual_event": "his hand turns the key once; the dome light shows his tense face",
    "ref": "car/015",
    "start": 18.03,
    "duration": 1.99,
@@ -587,16 +673,16 @@
    "movement": "static",
    "camera": {
     "loc": [
-     0.2,
-     0.62,
-     1.8
+     -0.1,
+     1.0,
+     1.7
     ],
     "tgt": [
      -0.44,
      0.22,
-     1.6
+     1.62
     ],
-    "lens": 13,
+    "lens": 32,
     "fstop": 2.8
    },
    "visual_objective": "decision on his face (ref car 017)",
@@ -614,6 +700,15 @@
    "transition": "cut",
    "cutaway": [],
    "lighting": "key",
+   "purpose": "decision on his face (ref car 017)",
+   "subject": "dad",
+   "environment": "sc04_inside",
+   "emotion": "resignation",
+   "sfx": [
+    "silence"
+   ],
+   "narration_relation": "illustrates",
+   "visual_event": "his hand drops from the key and his face goes still",
    "ref": "car/017",
    "start": 20.02,
    "duration": 1.63,
@@ -635,24 +730,24 @@
      "seat": "passenger"
     }
    },
-   "size": "MS",
-   "angle": "inside, two-shot from the console",
+   "size": "MCU",
+   "angle": "inside, over Maya's shoulder",
    "movement": "quick push",
    "camera": {
     "loc": [
-     0.0,
-     0.84,
-     1.95
+     0.45,
+     1.05,
+     1.72
     ],
     "tgt": [
-     0.0,
-     -0.3,
-     1.52
+     -0.44,
+     0.22,
+     1.62
     ],
-    "lens": 11,
-    "fstop": 4.0
+    "lens": 22,
+    "fstop": 3.5
    },
-   "visual_objective": "dialogue line, both faces readable under the roof",
+   "visual_objective": "dialogue line: his order, her shoulder and hat in the foreground",
    "state": {
     "train_x": -75,
     "car": "stalled",
@@ -660,14 +755,22 @@
     "lamps": true
    },
    "must_see": [
-    "dad",
-    "maya"
+    "dad"
    ],
    "keys": [],
-   "composition": "two faces side by side, headliner and dome light above",
+   "composition": "dad on the left two thirds, Maya's hat edge frames the right",
    "transition": "cut",
    "cutaway": [],
    "lighting": "key",
+   "purpose": "dialogue line: his order, her shoulder and hat in the foreground",
+   "subject": "dad",
+   "environment": "sc04_inside",
+   "emotion": "command",
+   "sfx": [
+    "bell"
+   ],
+   "narration_relation": "illustrates",
+   "visual_event": "he turns to her and mouths the order; both faces readable",
    "ref": "car/020",
    "start": 21.65,
    "duration": 1.4,
@@ -748,6 +851,16 @@
    "transition": "cut",
    "cutaway": [],
    "lighting": "key",
+   "purpose": "the wrong instinct: she pulls away from the train, he pulls toward it",
+   "subject": "dad, maya",
+   "environment": "sc05_wrongway",
+   "emotion": "conflict",
+   "sfx": [
+    "bell",
+    "her cry"
+   ],
+   "narration_relation": "illustrates",
+   "visual_event": "she pulls away down the line while he pulls her toward the train",
    "ref": "car/012",
    "start": 23.05,
    "duration": 4.13,
@@ -869,6 +982,15 @@
    "transition": "cut",
    "cutaway": [],
    "lighting": "key",
+   "purpose": "geography of the escape: toward the train AND away from the rails",
+   "subject": "dad, maya, car",
+   "environment": "sc05_wrongway",
+   "emotion": "purpose",
+   "sfx": [
+    "footsteps"
+   ],
+   "narration_relation": "contrasts",
+   "visual_event": "he runs toward the train and off to the side, away from the rails",
    "ref": "car/010",
    "start": 27.18,
    "duration": 5.2,
@@ -918,6 +1040,16 @@
    "transition": "cut",
    "cutaway": [],
    "lighting": "key",
+   "purpose": "the driver sees it too late through the open cab side",
+   "subject": "driver",
+   "environment": "sc06_impact",
+   "emotion": "impact",
+   "sfx": [
+    "crash",
+    "brakes"
+   ],
+   "narration_relation": "illustrates",
+   "visual_event": "the train strikes the car; the driver sees it too late through the cab side",
    "ref": "train/024",
    "start": 32.38,
    "duration": 1.99,
@@ -981,6 +1113,15 @@
    "transition": "cut",
    "cutaway": [],
    "lighting": "key",
+   "purpose": "mechanism: debris flies the way the train goes",
+   "subject": "train",
+   "environment": "sc06_impact",
+   "emotion": "violence",
+   "sfx": [
+    "debris"
+   ],
+   "narration_relation": "illustrates",
+   "visual_event": "wreckage flies forward along the line, the way the train was going",
    "ref": "train/003",
    "start": 34.37,
    "duration": 3.06,
@@ -1050,6 +1191,15 @@
    "transition": "cut",
    "cutaway": [],
    "lighting": "key",
+   "purpose": "realisation: their faces as they look down the line at the wreck",
+   "subject": "dad, maya",
+   "environment": "sc06_impact",
+   "emotion": "realisation",
+   "sfx": [
+    "ringing silence"
+   ],
+   "narration_relation": "illustrates",
+   "visual_event": "their faces as they look down the line at the wreck where she wanted to run",
    "ref": "train/022",
    "start": 37.43,
    "duration": 2.34,
@@ -1095,6 +1245,15 @@
    "transition": "cut",
    "cutaway": [],
    "lighting": "key",
+   "purpose": "explanation: the danger zone ahead of the train, the safe zone toward it and away from the rails",
+   "subject": "car, train",
+   "environment": "sc07_explain",
+   "emotion": "clarity",
+   "sfx": [
+    "low drone"
+   ],
+   "narration_relation": "illustrates",
+   "visual_event": "a diagram-like view: danger zone ahead of the train, safe zone beside the track",
    "ref": "car/022",
    "start": 39.77,
    "duration": 2.34,
@@ -1138,6 +1297,15 @@
    "transition": "cut",
    "cutaway": [],
    "lighting": "key",
+   "purpose": "the braking train sliding past",
+   "subject": "train",
+   "environment": "sc07_explain",
+   "emotion": "weight",
+   "sfx": [
+    "brake screech"
+   ],
+   "narration_relation": "illustrates",
+   "visual_event": "the braking train slides past, unable to stop",
    "ref": "train/015",
    "start": 42.11,
    "duration": 1.99,
@@ -1180,6 +1348,15 @@
    "transition": "cut",
    "cutaway": [],
    "lighting": "key",
+   "purpose": "debris strewn ahead along the line",
+   "subject": "debris",
+   "environment": "sc07_explain",
+   "emotion": "consequence",
+   "sfx": [
+    "settling metal"
+   ],
+   "narration_relation": "illustrates",
+   "visual_event": "debris strewn ahead along the line",
    "ref": "car/013",
    "start": 44.1,
    "duration": 3.06,
@@ -1253,6 +1430,15 @@
    "transition": "cut",
    "cutaway": [],
    "lighting": "key",
+   "purpose": "the rule, shown with a gesture",
+   "subject": "dad, maya",
+   "environment": "sc08_rule",
+   "emotion": "instruction",
+   "sfx": [
+    "wind"
+   ],
+   "narration_relation": "illustrates",
+   "visual_event": "he gestures: toward the train, away from the tracks",
    "ref": "car/011",
    "start": 47.16,
    "duration": 4.13,
@@ -1264,11 +1450,16 @@
    "narration": "Then he called the number on the blue sign by the crossing,",
    "characters": {
     "dad": {
-     "act": "phone",
+     "act": "point",
      "expr": "neutral",
+     "target": [
+      -5.1,
+      -5.6,
+      1.9
+     ],
      "pos": [
-      -4.0,
-      -4.5
+      -4.6,
+      -4.7
      ],
      "face": [
       -5.1,
@@ -1279,8 +1470,8 @@
      "act": "stand",
      "expr": "neutral",
      "pos": [
-      -3.3,
-      -4.0
+      -3.4,
+      -4.4
      ],
      "face": [
       -5.1,
@@ -1293,14 +1484,14 @@
    "movement": "pan with the walk",
    "camera": {
     "loc": [
-     -3.4,
-     -9.8,
-     1.6
+     -2.2,
+     -8.8,
+     1.55
     ],
     "tgt": [
-     -4.5,
-     -5.3,
-     1.6
+     -4.7,
+     -5.4,
+     1.5
     ],
     "lens": 30,
     "fstop": 5.6
@@ -1343,6 +1534,15 @@
    "transition": "cut",
    "cutaway": [],
    "lighting": "key",
+   "purpose": "second rule: call the number on the sign",
+   "subject": "dad, ens",
+   "environment": "sc09_call",
+   "emotion": "responsibility",
+   "sfx": [
+    "phone tones"
+   ],
+   "narration_relation": "illustrates",
+   "visual_event": "he reads the number off the blue sign and phones it",
    "ref": "car/004",
    "start": 51.29,
    "duration": 4.49,
@@ -1385,6 +1585,15 @@
    "transition": "cut",
    "cutaway": [],
    "lighting": "key",
+   "purpose": "insert: the sign with the number and crossing ID, readable",
+   "subject": "ens",
+   "environment": "sc09_call",
+   "emotion": "focus",
+   "sfx": [
+    "click"
+   ],
+   "narration_relation": "follows",
+   "visual_event": "close on the blue sign: the number and crossing ID, readable",
    "ref": "car/021",
    "start": 55.78,
    "duration": 3.06,
@@ -1452,6 +1661,15 @@
    "transition": "cut",
    "cutaway": [],
    "lighting": "key",
+   "purpose": "character beat: her eye-roll",
+   "subject": "maya",
+   "environment": "sc10_end",
+   "emotion": "wry",
+   "sfx": [
+    "sigh"
+   ],
+   "narration_relation": "contrasts",
+   "visual_event": "Maya rolls her eyes at him",
    "ref": "car/017",
    "start": 58.84,
    "duration": 2.7,
@@ -1522,6 +1740,15 @@
    "transition": "fade out",
    "cutaway": [],
    "lighting": "key",
+   "purpose": "payoff: walking home together, the crossing behind them",
+   "subject": "dad, maya",
+   "environment": "sc10_end",
+   "emotion": "relief",
+   "sfx": [
+    "birdsong"
+   ],
+   "narration_relation": "illustrates",
+   "visual_event": "father and daughter walk home on the road, the crossing behind them",
    "ref": "train/004",
    "start": 61.54,
    "duration": 2.7,

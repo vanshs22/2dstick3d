@@ -1,0 +1,194 @@
+{
+ "id": "vehicle",
+ "template": "vehicle_interior",
+ "theme": "bright_day",
+ "seed": 51,
+ "res": [
+  540,
+  960
+ ],
+ "ridge_opts": {
+  "dist": 120,
+  "base": "#7d9468",
+  "far": "#b3c0cc"
+ },
+ "ground": {
+  "kind": "concrete",
+  "color": "#44464a"
+ },
+ "design": {
+  "purpose": "two people sit in a car: faces, hands, dashboard readable",
+  "mood": "tense, close",
+  "layers": "car body+cabin (main), seats/dash/wheel (support), road backdrop (background)"
+ },
+ "assets": [
+  {
+   "kind": "car",
+   "at": [
+    0,
+    0
+   ],
+   "z": 0.0,
+   "yaw": 90,
+   "subject": true,
+   "opts": {
+    "color": "#2f62b0",
+    "interior": true
+   }
+  }
+ ],
+ "veg": [
+  {
+   "kinds": [
+    "tree_poplar",
+    "tree_oak"
+   ],
+   "n": 30,
+   "area": [
+    -40,
+    40,
+    12,
+    60
+   ],
+   "seed": 2
+  }
+ ],
+ "subjects": {
+  "front_seats": [
+   [
+    -0.75,
+    0.0,
+    0.7
+   ],
+   [
+    0.75,
+    0.5,
+    1.7
+   ]
+  ],
+  "driver": [
+   [
+    -0.44,
+    0.22,
+    1.0
+   ],
+   [
+    -0.44,
+    0.22,
+    1.6
+   ]
+  ],
+  "passenger": [
+   [
+    0.44,
+    0.22,
+    1.0
+   ],
+   [
+    0.44,
+    0.22,
+    1.6
+   ]
+  ]
+ },
+ "characters": [
+  {
+   "id": "dad",
+   "act": "sit_drive",
+   "expr": "worried",
+   "pos": [
+    -0.44,
+    0.02,
+    0.66
+   ],
+   "face": [
+    -0.44,
+    20
+   ],
+   "sit": true,
+   "scale": 0.85
+  },
+  {
+   "id": "maya",
+   "act": "sit_drive",
+   "expr": "neutral",
+   "pos": [
+    0.44,
+    0.02,
+    0.66
+   ],
+   "face": [
+    0.44,
+    20
+   ],
+   "sit": true,
+   "scale": 0.85
+  }
+ ],
+ "shots": [
+  {
+   "id": "dash",
+   "shot": "MCU",
+   "subject": "driver",
+   "camera": {
+    "loc": [
+     0.1,
+     1.0,
+     1.3
+    ],
+    "target": [
+     -0.44,
+     0.22,
+     1.3
+    ],
+    "lens": 20,
+    "fstop": 3.5
+   },
+   "purpose": "dash-cam close-up: the driver worries, the passenger is beside",
+   "faces": []
+  },
+  {
+   "id": "through",
+   "shot": "MS",
+   "subject": "front_seats",
+   "camera": {
+    "loc": [
+     -1.3,
+     3.3,
+     1.4
+    ],
+    "target": [
+     0.0,
+     0.2,
+     1.3
+    ],
+    "lens": 24,
+    "fstop": 5.6
+   },
+   "purpose": "through the windscreen, 3/4 view of the pair",
+   "see_through": true
+  },
+  {
+   "id": "passenger",
+   "shot": "MCU",
+   "subject": "passenger",
+   "camera": {
+    "loc": [
+     -0.1,
+     1.0,
+     1.3
+    ],
+    "target": [
+     0.44,
+     0.22,
+     1.3
+    ],
+    "lens": 20,
+    "fstop": 3.5
+   },
+   "purpose": "dash-cam close-up: the passenger answers, the driver is beside",
+   "faces": []
+  }
+ ],
+ "zfight": true
+}

@@ -1,0 +1,114 @@
+{
+ "id": "smoke_vehicle_exterior",
+ "template": "vehicle_exterior",
+ "theme": "warm_afternoon",
+ "seed": 43,
+ "res": [
+  540,
+  960
+ ],
+ "veg_area": [
+  -40,
+  40,
+  8,
+  60
+ ],
+ "ridge_opts": {
+  "dist": 180,
+  "base": "#7a9166",
+  "far": "#b6c2c8"
+ },
+ "design": {
+  "purpose": "a parked car beside a lamp and a tree",
+  "mood": "quiet",
+  "layers": "grass + gravel (terrain), car (main), lamp + sign (support), trees (vegetation), belt + ridges"
+ },
+ "assets": [
+  {
+   "kind": "car",
+   "at": [
+    0,
+    6
+   ],
+   "yaw": 20,
+   "subject": true,
+   "clear": 4,
+   "opts": {
+    "color": "#b03a2e",
+    "interior": false
+   }
+  },
+  {
+   "kind": "lamp_post",
+   "at": [
+    -5,
+    8
+   ]
+  },
+  {
+   "kind": "sign_post",
+   "at": [
+    6,
+    8
+   ]
+  },
+  {
+   "kind": "tree_birch",
+   "at": [
+    9,
+    14
+   ],
+   "opts": {
+    "h": 7
+   }
+  }
+ ],
+ "veg": [
+  {
+   "kinds": [
+    "tree_oak",
+    "tree_birch"
+   ],
+   "n": 16,
+   "area": [
+    -30,
+    30,
+    14,
+    50
+   ],
+   "seed": 4
+  }
+ ],
+ "subjects": {
+  "car": [
+   [
+    -2.2,
+    4,
+    0
+   ],
+   [
+    2.2,
+    8,
+    1.7
+   ]
+  ]
+ },
+ "shots": [
+  {
+   "id": "three_quarter",
+   "shot": "MS",
+   "subject": "car",
+   "az": 35,
+   "el": 6,
+   "purpose": "the car, three quarter"
+  },
+  {
+   "id": "low",
+   "shot": "LOW",
+   "subject": "car",
+   "az": -25,
+   "el": 2,
+   "purpose": "the car, low and heavy"
+  }
+ ]
+}

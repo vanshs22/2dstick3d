@@ -1,0 +1,340 @@
+{
+ "spec": {
+  "id": "railway",
+  "template": "railway",
+  "theme": "warm_afternoon",
+  "seed": 11,
+  "res": [
+   450,
+   800
+  ],
+  "veg_area": [
+   -70,
+   70,
+   -60,
+   60
+  ],
+  "ridge_opts": {
+   "dist": 170,
+   "base": "#7d9468",
+   "far": "#b3c0cc"
+  },
+  "design": {
+   "purpose": "geography of a crossing: who is where",
+   "mood": "tense, afternoon",
+   "layers": "track + ballast + road deck (main), crossing gear (support), poplars/oaks (vegetation), ridges (background)"
+  },
+  "assets": [
+   {
+    "kind": "car",
+    "at": [
+     0.0,
+     0.0
+    ],
+    "z": 0.205,
+    "yaw": 90,
+    "subject": true,
+    "clear": 2.5,
+    "opts": {
+     "color": "#2f62b0"
+    }
+   },
+   {
+    "kind": "tree_poplar",
+    "at": [
+     -12,
+     12
+    ],
+    "opts": {
+     "h": 9.0,
+     "seed": 2
+    }
+   },
+   {
+    "kind": "tree_poplar",
+    "at": [
+     -14,
+     16
+    ],
+    "opts": {
+     "h": 8.0,
+     "seed": 4
+    }
+   }
+  ],
+  "veg": [
+   {
+    "kinds": [
+     "tree_oak",
+     "tree_poplar",
+     "tree_birch",
+     "bush"
+    ],
+    "n": 26,
+    "area": [
+     -70,
+     70,
+     -45,
+     -8
+    ],
+    "seed": 3,
+    "zones": [
+     [
+      -40,
+      -20,
+      18,
+      1.0
+     ]
+    ]
+   },
+   {
+    "kinds": [
+     "tree_oak",
+     "tree_poplar",
+     "bush",
+     "flower_patch"
+    ],
+    "n": 26,
+    "area": [
+     -70,
+     70,
+     8,
+     50
+    ],
+    "seed": 7,
+    "zones": [
+     [
+      30,
+      25,
+      20,
+      1.0
+     ]
+    ]
+   }
+  ],
+  "cover": [
+   {
+    "area": [
+     -40,
+     40,
+     -30,
+     -5
+    ],
+    "n": 900,
+    "seed": 2
+   },
+   {
+    "area": [
+     -40,
+     40,
+     5,
+     30
+    ],
+    "n": 900,
+    "seed": 3
+   }
+  ],
+  "subjects": {
+   "car": [
+    [
+     -0.9,
+     -2.2,
+     0.2
+    ],
+    [
+     0.9,
+     2.2,
+     1.9
+    ]
+   ],
+   "crossing": [
+    [
+     -2.5,
+     -3.2,
+     0.2
+    ],
+    [
+     2.5,
+     3.2,
+     2.6
+    ]
+   ]
+  },
+  "shots": [
+   {
+    "id": "wide",
+    "shot": "WS",
+    "subject": "car",
+    "az": 40,
+    "el": 10,
+    "purpose": "where the car stands on the crossing"
+   },
+   {
+    "id": "low",
+    "shot": "LOW",
+    "subject": "car",
+    "az": -30,
+    "el": 2,
+    "purpose": "threat: the car on the rails"
+   },
+   {
+    "id": "detail",
+    "shot": "MS",
+    "subject": "crossing",
+    "az": 65,
+    "el": 4,
+    "purpose": "the crossing gear and signs"
+   }
+  ],
+  "samples": 16
+ },
+ "result": {
+  "wide": {
+   "summary": {
+    "name": "railway_wide",
+    "n": 7,
+    "fails": 1,
+    "warns": 0,
+    "passed": false
+   },
+   "cam": {
+    "shot": "WS",
+    "loc": [
+     7.109,
+     -8.473,
+     3.0
+    ],
+    "target": [
+     0.0,
+     0.0,
+     1.05
+    ],
+    "lens": 28.0,
+    "fstop": 8.0,
+    "focus": 11.231,
+    "dist": 11.231,
+    "fov_v": 47.94,
+    "purpose": "where the car stands on the crossing",
+    "screen": [
+     0.5,
+     0.5
+    ],
+    "aspect": 0.5625,
+    "path": null
+   },
+   "measured": {
+    "sat": 0.3288549482822418,
+    "warm": 0.9098027777777777,
+    "std": 0.18111388096262218,
+    "empty": 0.2309027777777778,
+    "clip_hi": 0.0,
+    "clip_lo": 0.007438888888888889
+   }
+  },
+  "low": {
+   "summary": {
+    "name": "railway_low",
+    "n": 6,
+    "fails": 1,
+    "warns": 0,
+    "passed": false
+   },
+   "cam": {
+    "shot": "LOW",
+    "loc": [
+     -5.105,
+     -8.843,
+     0.455
+    ],
+    "target": [
+     0.0,
+     0.0,
+     1.05
+    ],
+    "lens": 27.0,
+    "fstop": 5.6,
+    "focus": 10.228,
+    "dist": 10.217,
+    "fov_v": 49.51,
+    "purpose": "threat: the car on the rails",
+    "screen": [
+     0.5,
+     0.5
+    ],
+    "aspect": 0.5625,
+    "path": null
+   },
+   "measured": {
+    "sat": 0.2821369469165802,
+    "warm": 0.837925,
+    "std": 0.18153013989307776,
+    "empty": 0.3107638888888889,
+    "clip_hi": 0.0,
+    "clip_lo": 0.007647222222222222
+   }
+  },
+  "detail": {
+   "summary": {
+    "name": "railway_detail",
+    "n": 6,
+    "fails": 0,
+    "warns": 0,
+    "passed": true
+   },
+   "cam": {
+    "shot": "MS",
+    "loc": [
+     26.7,
+     -12.45,
+     3.46
+    ],
+    "target": [
+     0.0,
+     0.0,
+     1.4
+    ],
+    "lens": 42.5,
+    "fstop": 4.0,
+    "focus": 29.532,
+    "dist": 29.532,
+    "fov_v": 32.65,
+    "purpose": "the crossing gear and signs",
+    "screen": [
+     0.5,
+     0.5
+    ],
+    "aspect": 0.5625,
+    "path": null
+   },
+   "measured": {
+    "sat": 0.39051389694213867,
+    "warm": 0.9837138888888889,
+    "std": 0.13911391083446856,
+    "empty": 0.2326388888888889,
+    "clip_hi": 0.0,
+    "clip_lo": 0.0
+   }
+  },
+  "_scene": {
+   "summary": {
+    "name": "railway_scene",
+    "n": 3,
+    "fails": 0,
+    "warns": 0,
+    "passed": true
+   },
+   "layers": {
+    "geography": 1,
+    "terrain": 1,
+    "main_structures": 5,
+    "supporting_structures": 0,
+    "vegetation": 52,
+    "foreground": 3640,
+    "midground": 0,
+    "background": 153,
+    "atmosphere": 1,
+    "lighting": 1
+   }
+  }
+ }
+}

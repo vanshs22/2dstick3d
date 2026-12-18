@@ -1,0 +1,165 @@
+{
+ "id": "smoke_interaction",
+ "template": "character_interaction",
+ "theme": "bright_day",
+ "seed": 44,
+ "res": [
+  540,
+  960
+ ],
+ "veg_area": [
+  -30,
+  30,
+  4,
+  40
+ ],
+ "ridge_opts": {
+  "dist": 170,
+  "base": "#7a9166",
+  "far": "#b6c2c8"
+ },
+ "design": {
+  "purpose": "two people talk on a park bench beside a sign",
+  "mood": "warm, close",
+  "layers": "lawn, bench + sign (support), trees (vegetation), belt + ridges"
+ },
+ "assets": [
+  {
+   "kind": "bench",
+   "at": [
+    0,
+    6
+   ],
+   "yaw": 0,
+   "subject": true,
+   "clear": 2.5
+  },
+  {
+   "kind": "sign_post",
+   "at": [
+    3.5,
+    6.5
+   ]
+  },
+  {
+   "kind": "tree_oak",
+   "at": [
+    -5,
+    10
+   ],
+   "opts": {
+    "h": 7
+   }
+  }
+ ],
+ "veg": [
+  {
+   "kinds": [
+    "tree_oak",
+    "tree_birch"
+   ],
+   "n": 12,
+   "area": [
+    -25,
+    25,
+    12,
+    40
+   ],
+   "seed": 6
+  },
+  {
+   "kinds": [
+    "bush"
+   ],
+   "n": 14,
+   "area": [
+    -10,
+    10,
+    8,
+    20
+   ],
+   "seed": 7,
+   "layer": "foreground"
+  }
+ ],
+ "subjects": {
+  "pair": [
+   [
+    -0.9,
+    6,
+    0
+   ],
+   [
+    0.9,
+    6,
+    1.4
+   ]
+  ],
+  "dad": [
+   [
+    -0.45,
+    6,
+    0.0
+   ],
+   [
+    -0.45,
+    6,
+    1.65
+   ]
+  ]
+ },
+ "characters": [
+  {
+   "id": "dad",
+   "act": "sit_chair",
+   "expr": "worried",
+   "pos": [
+    -0.45,
+    5.95,
+    0.48
+   ],
+   "face": [
+    -0.45,
+    -10
+   ],
+   "sit": true
+  },
+  {
+   "id": "maya",
+   "act": "sit_chair",
+   "expr": "neutral",
+   "pos": [
+    0.45,
+    5.95,
+    0.48
+   ],
+   "face": [
+    0.45,
+    -10
+   ],
+   "sit": true
+  }
+ ],
+ "shots": [
+  {
+   "id": "two",
+   "shot": "TWO",
+   "subject": "pair",
+   "az": 0,
+   "el": 3,
+   "purpose": "two people side by side"
+  },
+  {
+   "id": "cu",
+   "shot": "MCU",
+   "subject": "dad",
+   "az": -15,
+   "el": 2,
+   "purpose": "his worry",
+   "screen": [
+    0.5,
+    0.45
+   ]
+  }
+ ]
+}

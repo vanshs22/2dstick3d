@@ -227,6 +227,11 @@ const countNon = (q: Sample, s: Setup) => (s.sub.some((x) => x.includes(':')) ? 
 /** the subject's framing at one instant, as a function of an optional insert Fix (see insertFix): the fit is solved again for the turned / raised view and narrower fov, so the subject keeps its place in the frame */
 function framing(s: Setup, rt: number, u: number, lt: number, shot: string) {
   const e = easeF(s.ease, u);
+  if (s.eye && s.aim) {   // explicit camera from the film spec: same numbers the Blender twin uses (tools/camera_grammar.py -> spec_to_kit.py)
+    const C = V(...s.eye), A = V(...s.aim), f = A.clone().sub(C).normalize(), el = Math.asin(-f.y) / D2R, az = Math.atan2(-f.x, -f.z) / D2R, fov = s.fov + ((s.fov1 ?? s.fov) - s.fov) * e;
+    if (s.push && s.push !== 1) { /* explicit dolly: eye moves toward aim by (1 - 1/push) */ C.lerp(A, (1 - 1 / s.push) * e); }
+    return () => ({C, B: basis(az, el), fov, anchor: A, el, az});
+  }
   const az = s.az + (s.arc ?? (s.pan ? 0 : ARC_DRIFT * (Math.round(s.at * 7) % 2 ? 1 : -1))) * e, el = s.el + (s.crane ?? 0) * e, fov = s.fov + ((s.fov1 ?? s.fov) - s.fov) * e;
   const st = s.settle ?? [0.06, 0.45], ks = 1 - st[0] * (1 - easeF('out', lt / Math.max(0.01, st[1])));
   const k = (1 + Math.min(0.2, ((s.push ?? 1.05) - 1) * (s.sub[0].startsWith('arms:') ? 1 : CREEP)) * e) * ks;   // gesture framings keep their padding

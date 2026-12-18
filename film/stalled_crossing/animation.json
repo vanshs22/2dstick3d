@@ -399,7 +399,7 @@
     "phone"
    ],
    "actors": {
-    "dad": "phone",
+    "dad": "point",
     "maya": "stand"
    },
    "train": {

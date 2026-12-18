@@ -1,0 +1,128 @@
+{
+ "id": "smoke_industrial",
+ "template": "industrial",
+ "theme": "overcast",
+ "seed": 42,
+ "res": [
+  540,
+  960
+ ],
+ "ground": {
+  "kind": "concrete",
+  "color": "#8d8a84"
+ },
+ "ridge_opts": {
+  "dist": 200,
+  "base": "#6f7f78",
+  "far": "#aab5ba"
+ },
+ "design": {
+  "purpose": "a loading yard: warehouse, truck, barrels",
+  "mood": "cold, working",
+  "layers": "concrete yard (terrain), warehouse (main), truck + crates + barrels (support), fence (support), ridges"
+ },
+ "assets": [
+  {
+   "kind": "warehouse",
+   "at": [
+    0,
+    22
+   ],
+   "yaw": 180,
+   "subject": true,
+   "clear": 8
+  },
+  {
+   "kind": "truck",
+   "at": [
+    -6,
+    8
+   ],
+   "yaw": 90,
+   "subject": true,
+   "clear": 4
+  },
+  {
+   "kind": "barrel",
+   "at": [
+    5,
+    6
+   ]
+  },
+  {
+   "kind": "barrel",
+   "at": [
+    5.7,
+    6.4
+   ]
+  },
+  {
+   "kind": "crate",
+   "at": [
+    7,
+    9
+   ]
+  },
+  {
+   "kind": "crate",
+   "at": [
+    7.9,
+    9.3
+   ]
+  },
+  {
+   "kind": "fence",
+   "at": [
+    0,
+    3
+   ],
+   "opts": {
+    "L": 14
+   }
+  }
+ ],
+ "subjects": {
+  "yard": [
+   [
+    -9,
+    4,
+    0
+   ],
+   [
+    9,
+    24,
+    8
+   ]
+  ],
+  "truck": [
+   [
+    -8,
+    6,
+    0
+   ],
+   [
+    -4,
+    10,
+    2.9
+   ]
+  ]
+ },
+ "shots": [
+  {
+   "id": "wide",
+   "shot": "WS",
+   "subject": "yard",
+   "az": 15,
+   "el": 8,
+   "purpose": "the whole yard"
+  },
+  {
+   "id": "truck",
+   "shot": "MS",
+   "subject": "truck",
+   "az": -30,
+   "el": 4,
+   "purpose": "the truck waits"
+  }
+ ]
+}

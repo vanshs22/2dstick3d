@@ -1,0 +1,195 @@
+{
+ "id": "forest",
+ "template": "forest",
+ "theme": "overcast",
+ "seed": 33,
+ "zfight_fix": false,
+ "zfight": false,
+ "res": [
+  540,
+  960
+ ],
+ "ground": {
+  "kind": "soil",
+  "color": "#5a4a30"
+ },
+ "veg_area": [
+  -34,
+  34,
+  -6,
+  70
+ ],
+ "ridge_opts": {
+  "dist": 210,
+  "base": "#58745a",
+  "far": "#a7b5bf",
+  "n": 2
+ },
+ "design": {
+  "purpose": "someone walks a path through dense forest",
+  "mood": "quiet, overcast",
+  "layers": "soil/moss ground (terrain), path corridor (geography), 4 tree silhouettes in density zones (vegetation), bushes/flowers (foreground), fog ridges (background)"
+ },
+ "veg": [
+  {
+   "kinds": [
+    "tree_pine"
+   ],
+   "n": 75,
+   "seed": 3,
+   "zones": [
+    [
+     -18,
+     30,
+     20,
+     1.2
+    ],
+    [
+     18,
+     40,
+     22,
+     1.2
+    ]
+   ],
+   "lod": "lo"
+  },
+  {
+   "kinds": [
+    "tree_oak"
+   ],
+   "n": 48,
+   "seed": 5,
+   "zones": [
+    [
+     0,
+     45,
+     22,
+     1.0
+    ]
+   ]
+  },
+  {
+   "kinds": [
+    "tree_birch"
+   ],
+   "n": 60,
+   "seed": 7,
+   "zones": [
+    [
+     -8,
+     20,
+     14,
+     1.2
+    ],
+    [
+     12,
+     55,
+     12,
+     1.0
+    ]
+   ]
+  },
+  {
+   "kinds": [
+    "bush"
+   ],
+   "n": 70,
+   "seed": 9,
+   "area": [
+    -20,
+    20,
+    -4,
+    40
+   ],
+   "layer": "foreground"
+  },
+  {
+   "kinds": [
+    "flower_patch"
+   ],
+   "n": 16,
+   "seed": 11,
+   "area": [
+    -12,
+    12,
+    -4,
+    30
+   ],
+   "layer": "foreground"
+  }
+ ],
+ "cover": [
+  {
+   "area": [
+    -22,
+    22,
+    -4,
+    45
+   ],
+   "n": 1400,
+   "seed": 2
+  }
+ ],
+ "subject_clear": 2.2,
+ "corridor": 2.4,
+ "subjects": {
+  "walker": [
+   [
+    0.0,
+    8.0,
+    0.0
+   ],
+   [
+    0.0,
+    8.0,
+    1.65
+   ]
+  ]
+ },
+ "characters": [
+  {
+   "id": "dad",
+   "act": "walk",
+   "expr": "neutral",
+   "pos": [
+    0.0,
+    8.0
+   ],
+   "face": [
+    10,
+    8.0
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "id": "wide",
+   "shot": "WS",
+   "subject": "walker",
+   "az": 10,
+   "el": 3,
+   "purpose": "tiny figure in dense forest: scale and isolation",
+   "faces": []
+  },
+  {
+   "id": "side",
+   "shot": "MWS",
+   "subject": "walker",
+   "az": 0,
+   "el": 2,
+   "purpose": "walking beat, side on"
+  },
+  {
+   "id": "close",
+   "shot": "MCU",
+   "subject": "walker",
+   "az": -12,
+   "el": 2,
+   "purpose": "face of the walker",
+   "screen": [
+    0.5,
+    0.45
+   ]
+  }
+ ]
+}

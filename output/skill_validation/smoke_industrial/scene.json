@@ -1,0 +1,238 @@
+{
+ "spec": {
+  "id": "smoke_industrial",
+  "template": "industrial",
+  "theme": "overcast",
+  "seed": 42,
+  "res": [
+   450,
+   800
+  ],
+  "ground": {
+   "kind": "concrete",
+   "color": "#8d8a84"
+  },
+  "ridge_opts": {
+   "dist": 200,
+   "base": "#6f7f78",
+   "far": "#aab5ba"
+  },
+  "design": {
+   "purpose": "a loading yard: warehouse, truck, barrels",
+   "mood": "cold, working",
+   "layers": "concrete yard (terrain), warehouse (main), truck + crates + barrels (support), fence (support), ridges"
+  },
+  "assets": [
+   {
+    "kind": "warehouse",
+    "at": [
+     0,
+     22
+    ],
+    "yaw": 180,
+    "subject": true,
+    "clear": 8
+   },
+   {
+    "kind": "truck",
+    "at": [
+     -6,
+     8
+    ],
+    "yaw": 90,
+    "subject": true,
+    "clear": 4
+   },
+   {
+    "kind": "barrel",
+    "at": [
+     5,
+     6
+    ]
+   },
+   {
+    "kind": "barrel",
+    "at": [
+     5.7,
+     6.4
+    ]
+   },
+   {
+    "kind": "crate",
+    "at": [
+     7,
+     9
+    ]
+   },
+   {
+    "kind": "crate",
+    "at": [
+     7.9,
+     9.3
+    ]
+   },
+   {
+    "kind": "fence",
+    "at": [
+     0,
+     3
+    ],
+    "opts": {
+     "L": 14
+    }
+   }
+  ],
+  "subjects": {
+   "yard": [
+    [
+     -9,
+     4,
+     0
+    ],
+    [
+     9,
+     24,
+     8
+    ]
+   ],
+   "truck": [
+    [
+     -8,
+     6,
+     0
+    ],
+    [
+     -4,
+     10,
+     2.9
+    ]
+   ]
+  },
+  "shots": [
+   {
+    "id": "wide",
+    "shot": "WS",
+    "subject": "yard",
+    "az": 15,
+    "el": 8,
+    "purpose": "the whole yard"
+   },
+   {
+    "id": "truck",
+    "shot": "MS",
+    "subject": "truck",
+    "az": -30,
+    "el": 4,
+    "purpose": "the truck waits"
+   }
+  ],
+  "samples": 16
+ },
+ "result": {
+  "wide": {
+   "summary": {
+    "name": "smoke_industrial_wide",
+    "n": 6,
+    "fails": 2,
+    "warns": 0,
+    "passed": false
+   },
+   "cam": {
+    "shot": "WS",
+    "loc": [
+     15.583,
+     -44.158,
+     12.462
+    ],
+    "target": [
+     0.0,
+     14.0,
+     4.0
+    ],
+    "lens": 28.0,
+    "fstop": 8.0,
+    "focus": 60.801,
+    "dist": 60.801,
+    "fov_v": 47.94,
+    "purpose": "the whole yard",
+    "screen": [
+     0.5,
+     0.5
+    ],
+    "aspect": 0.5625,
+    "path": null
+   },
+   "measured": {
+    "sat": 0.025398489087820053,
+    "warm": 0.0823138888888889,
+    "std": 0.0809751918484387,
+    "empty": 0.4965277777777778,
+    "clip_hi": 0.0,
+    "clip_lo": 0.0
+   }
+  },
+  "truck": {
+   "summary": {
+    "name": "smoke_industrial_truck",
+    "n": 7,
+    "fails": 2,
+    "warns": 0,
+    "passed": false
+   },
+   "cam": {
+    "shot": "MS",
+    "loc": [
+     -16.344,
+     -9.917,
+     2.897
+    ],
+    "target": [
+     -6.0,
+     8.0,
+     1.45
+    ],
+    "lens": 42.5,
+    "fstop": 4.0,
+    "focus": 20.739,
+    "dist": 20.739,
+    "fov_v": 32.65,
+    "purpose": "the truck waits",
+    "screen": [
+     0.5,
+     0.5
+    ],
+    "aspect": 0.5625,
+    "path": null
+   },
+   "measured": {
+    "sat": 0.06341884285211563,
+    "warm": 0.038136111111111114,
+    "std": 0.14132844183857513,
+    "empty": 0.4670138888888889,
+    "clip_hi": 0.0,
+    "clip_lo": 2.777777777777778e-05
+   }
+  },
+  "_scene": {
+   "summary": {
+    "name": "smoke_industrial_scene",
+    "n": 3,
+    "fails": 1,
+    "warns": 0,
+    "passed": false
+   },
+   "layers": {
+    "geography": 1,
+    "terrain": 1,
+    "main_structures": 7,
+    "supporting_structures": 0,
+    "vegetation": 0,
+    "foreground": 0,
+    "midground": 0,
+    "background": 153,
+    "atmosphere": 1,
+    "lighting": 1
+   }
+  }
+ }
+}

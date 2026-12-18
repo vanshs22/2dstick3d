@@ -1,0 +1,37 @@
+{
+ "summary": {
+  "name": "smoke_exterior_scene",
+  "n": 3,
+  "fails": 0,
+  "warns": 0,
+  "passed": true
+ },
+ "findings": [
+  {
+   "stage": "environment",
+   "gate": "z_fight",
+   "sev": "info",
+   "why": "no coplanar overlapping faces",
+   "fix": "offset the coplanar faces by 2-5 mm along the normal, or delete the hidden one",
+   "data": {
+    "n": 0
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "count",
+   "sev": "info",
+   "why": "14448 mesh objects",
+   "fix": "",
+   "data": {}
+  },
+  {
+   "stage": "camera",
+   "gate": "shot",
+   "sev": "info",
+   "why": "WS lens 28.0 f/8.0 purpose: the cottage in its landscape",
+   "fix": "",
+   "data": {}
+  }
+ ]
+}

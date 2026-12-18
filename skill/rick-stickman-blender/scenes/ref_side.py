@@ -68,11 +68,19 @@ def our_framing(sb, shot):
             return dict(area=max(x1 - x0, 0) * max(y1 - y0, 0), cx=(x0 + x1) / 2, cy=(y0 + y1) / 2)
     return None
 
+# --split: which reference frames are a FAIR comparison (same subject domain, so every metric applies) and which are STYLE-ONLY (different content: only grade metrics apply).
+# component = the part of the pipeline that most plausibly causes a failing metric; a failure is never reported without it.
+FAIR_CLIPS = {'train'}
+STYLE_METRICS = ('sat', 'val', 'warm', 'palette')
+COMPONENT = dict(sat='materials / vegetation colours / grade (run tools/grade_diagnosis.py to split it by stage)', val='exposure: sun strength, fill, grade', warm='sun colour / grade warm shift / material hues (grade_diagnosis.py)',
+                 palette='hue mix: vegetation + material colours vs the reference hue histogram', detail='environment detail density: layers, foreground cover, texture scale', sky='sky share: camera pitch / horizon placement',
+                 horizon='camera pitch and height', balance='composition: fg / mid / bg distribution of detail', subject_size='camera distance / lens', subject_pos='camera aim / screen offset')
+
 TOL = dict(sat=0.15, val=0.15, warm=0.15, detail=0.25, sky=0.25)
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('ours'); ap.add_argument('refs'); ap.add_argument('out'); ap.add_argument('--film'); ap.add_argument('--sb')
-    ap.add_argument('--human'); ap.add_argument('--cols', type=int, default=3); ap.add_argument('--pairs'); a = ap.parse_args()
+    ap.add_argument('--human'); ap.add_argument('--cols', type=int, default=3); ap.add_argument('--pairs'); ap.add_argument('--split', action='store_true', help='score fair pairs on every metric, style-only pairs on grade metrics only, and name the causing component'); ap.add_argument('--fair-clips', default='train'); a = ap.parse_args()
     info = {}
     if a.film: pairs, info = refs_for(a.film)
     elif a.pairs: pairs = json.load(open(a.pairs))
@@ -91,8 +99,11 @@ def main():
         if fa and fb:
             m['subject_size'] = dict(ref=round(fa['area'], 2), ours=round(fb['area'], 2), ok=abs(fa['area'] - fb['area']) <= 0.25 or (fa['area'] > 0 and 0.5 <= fb['area'] / fa['area'] <= 2.0))
             dp = math.hypot(fa['cx'] - fb['cx'], fa['cy'] - fb['cy']); m['subject_pos'] = dict(ref=[round(fa['cx'], 2), round(fa['cy'], 2)], ours=[round(fb['cx'], 2), round(fb['cy'], 2)], ok=dp <= 0.25)
-        score = sum(v['ok'] for v in m.values()) / len(m)
+        fair = clip in set(a.fair_clips.split(','))
+        scored = {k: v for k, v in m.items() if (not a.split) or fair or k in STYLE_METRICS}
+        score = sum(v['ok'] for v in scored.values()) / len(scored)
         report[shot] = dict(ref=ref, size=info.get(shot, {}).get('size'), metrics=m, score=round(score, 2), human=human.get(shot, ''))
+        if a.split: report[shot].update(split='fair' if fair else 'style_only', failing={k: COMPONENT.get(k, '?') for k, v in scored.items() if not v['ok']})
         tile = Image.new('RGB', (2 * W + 6, H + 100), 'white'); tile.paste(A.resize((W, H)), (0, 0)); tile.paste(B.resize((W, H)), (W + 6, 0))
         d = ImageDraw.Draw(tile); d.text((4, H + 3), f"REF {ref}", fill='black'); d.text((W + 10, H + 3), f"OURS {shot[-3:]} {info.get(shot, {}).get('size', '')}  match {score:.0%}", fill='black')
         bad = [k for k, v in m.items() if not v['ok']]; d.text((4, H + 16), 'off: ' + (', '.join(bad) if bad else 'none'), fill='red' if bad else 'green')
@@ -103,5 +114,14 @@ def main():
     for i, t in enumerate(rows): S.paste(t, ((i % cols) * tw, (i // cols) * th))
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True); S.save(a.out, quality=88); json.dump(report, open(os.path.splitext(a.out)[0] + '.json', 'w'), indent=1)
     print(a.out, len(rows), 'pairs, mean match', round(sum(r['score'] for r in report.values()) / len(report), 2))
+    if a.split:
+        for grp in ('fair', 'style_only'):
+            g = [r for r in report.values() if r.get('split') == grp]
+            if g:
+                print(f'  {grp}: {len(g)} pairs, mean match {sum(r["score"] for r in g) / len(g):.2f}; metric means ours vs ref:', {k: (round(sum(r['metrics'][k]['ours'] for r in g) / len(g), 2), round(sum(r['metrics'][k]['ref'] for r in g) / len(g), 2)) for k in STYLE_METRICS + ('detail',) if k in g[0]['metrics'] and not isinstance(g[0]['metrics'][k]['ours'], list)})
+                cnt = {}
+                for r in g:
+                    for k in r['failing']: cnt[k] = cnt.get(k, 0) + 1
+                for k, n in sorted(cnt.items(), key=lambda x: -x[1]): print(f'    {k} fails in {n}/{len(g)} -> {COMPONENT.get(k)}')
 
 if __name__ == '__main__': main()

@@ -1,0 +1,37 @@
+{
+ "summary": {
+  "name": "roadside_scene",
+  "n": 3,
+  "fails": 1,
+  "warns": 0,
+  "passed": false
+ },
+ "findings": [
+  {
+   "stage": "environment",
+   "gate": "z_fight",
+   "sev": "fail",
+   "why": "4 coplanar overlapping face pairs between objects ([('truck_035', 'truck_070'), ('truck_035', 'truck_104'), ('truck_036', 'truck_087'), ('truck_036', 'truck_121')])",
+   "fix": "offset the coplanar faces by 2-5 mm along the normal, or delete the hidden one",
+   "data": {
+    "n": 4
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "count",
+   "sev": "info",
+   "why": "19644 mesh objects",
+   "fix": "",
+   "data": {}
+  },
+  {
+   "stage": "camera",
+   "gate": "shot",
+   "sev": "info",
+   "why": "WS lens 28.0 f/8.0 purpose: the truck on the road in its landscape",
+   "fix": "",
+   "data": {}
+  }
+ ]
+}

@@ -16,6 +16,7 @@ export type Setup = {
   dof?: number;          // override blur at infinity (px @1080)
   track?: number;        // subject smoothing half-window in frames (default 10 = +-0.33 s)
   smooth?: number;       // operator smoothing half-window in frames (default 5; 0 for snap moves)
+  eye?: [number, number, number]; aim?: [number, number, number];   // EXPLICIT camera (kit coords, from the shared film spec): position + aim point, bypasses the subject solver; `sub` still names the framed subject for the gates
   why?: string;
   // ---- continuous takes (v4): how the camera travels INTO this key from the previous key of the take ----
   move?: Move; lead?: number; dur?: number; bump?: number; blur?: number;

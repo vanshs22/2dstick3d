@@ -1,0 +1,325 @@
+{
+ "spec": {
+  "id": "vehicle",
+  "template": "vehicle_interior",
+  "theme": "bright_day",
+  "seed": 51,
+  "res": [
+   450,
+   800
+  ],
+  "ridge_opts": {
+   "dist": 120,
+   "base": "#7d9468",
+   "far": "#b3c0cc"
+  },
+  "ground": {
+   "kind": "concrete",
+   "color": "#44464a"
+  },
+  "design": {
+   "purpose": "two people sit in a car: faces, hands, dashboard readable",
+   "mood": "tense, close",
+   "layers": "car body+cabin (main), seats/dash/wheel (support), road backdrop (background)"
+  },
+  "assets": [
+   {
+    "kind": "car",
+    "at": [
+     0,
+     0
+    ],
+    "z": 0.0,
+    "yaw": 90,
+    "subject": true,
+    "opts": {
+     "color": "#2f62b0",
+     "interior": true
+    }
+   }
+  ],
+  "veg": [
+   {
+    "kinds": [
+     "tree_poplar",
+     "tree_oak"
+    ],
+    "n": 30,
+    "area": [
+     -40,
+     40,
+     12,
+     60
+    ],
+    "seed": 2
+   }
+  ],
+  "subjects": {
+   "front_seats": [
+    [
+     -0.75,
+     0.0,
+     0.7
+    ],
+    [
+     0.75,
+     0.5,
+     1.7
+    ]
+   ],
+   "driver": [
+    [
+     -0.44,
+     0.22,
+     1.0
+    ],
+    [
+     -0.44,
+     0.22,
+     1.6
+    ]
+   ],
+   "passenger": [
+    [
+     0.44,
+     0.22,
+     1.0
+    ],
+    [
+     0.44,
+     0.22,
+     1.6
+    ]
+   ]
+  },
+  "characters": [
+   {
+    "id": "dad",
+    "act": "sit_drive",
+    "expr": "worried",
+    "pos": [
+     -0.44,
+     0.02,
+     0.66
+    ],
+    "face": [
+     -0.44,
+     20
+    ],
+    "sit": true,
+    "scale": 0.85
+   },
+   {
+    "id": "maya",
+    "act": "sit_drive",
+    "expr": "neutral",
+    "pos": [
+     0.44,
+     0.02,
+     0.66
+    ],
+    "face": [
+     0.44,
+     20
+    ],
+    "sit": true,
+    "scale": 0.85
+   }
+  ],
+  "shots": [
+   {
+    "id": "dash",
+    "shot": "MCU",
+    "subject": "driver",
+    "camera": {
+     "loc": [
+      0.1,
+      1.0,
+      1.3
+     ],
+     "target": [
+      -0.44,
+      0.22,
+      1.3
+     ],
+     "lens": 20,
+     "fstop": 3.5
+    },
+    "purpose": "dash-cam close-up: the driver worries, the passenger is beside",
+    "faces": []
+   },
+   {
+    "id": "through",
+    "shot": "MS",
+    "subject": "front_seats",
+    "camera": {
+     "loc": [
+      -1.3,
+      3.3,
+      1.4
+     ],
+     "target": [
+      0.0,
+      0.2,
+      1.3
+     ],
+     "lens": 24,
+     "fstop": 5.6
+    },
+    "purpose": "through the windscreen, 3/4 view of the pair",
+    "see_through": true
+   },
+   {
+    "id": "passenger",
+    "shot": "MCU",
+    "subject": "passenger",
+    "camera": {
+     "loc": [
+      -0.1,
+      1.0,
+      1.3
+     ],
+     "target": [
+      0.44,
+      0.22,
+      1.3
+     ],
+     "lens": 20,
+     "fstop": 3.5
+    },
+    "purpose": "dash-cam close-up: the passenger answers, the driver is beside",
+    "faces": []
+   }
+  ],
+  "zfight": true,
+  "samples": 16
+ },
+ "result": {
+  "dash": {
+   "summary": {
+    "name": "vehicle_dash",
+    "n": 6,
+    "fails": 0,
+    "warns": 0,
+    "passed": true
+   },
+   "cam": {
+    "loc": [
+     0.1,
+     1.0,
+     1.3
+    ],
+    "target": [
+     -0.44,
+     0.22,
+     1.3
+    ],
+    "lens": 20,
+    "fstop": 3.5,
+    "shot": "MCU",
+    "purpose": "dash-cam close-up: the driver worries, the passenger is beside",
+    "aspect": 0.5625,
+    "focus": 0.9486832980505139
+   },
+   "measured": {
+    "sat": 0.1630868911743164,
+    "warm": 0.5862638888888889,
+    "std": 0.2694506455014098,
+    "empty": 0.5277777777777778,
+    "clip_hi": 0.0,
+    "clip_lo": 0.0006444444444444444
+   }
+  },
+  "through": {
+   "summary": {
+    "name": "vehicle_through",
+    "n": 6,
+    "fails": 0,
+    "warns": 0,
+    "passed": true
+   },
+   "cam": {
+    "loc": [
+     -1.3,
+     3.3,
+     1.4
+    ],
+    "target": [
+     0.0,
+     0.2,
+     1.3
+    ],
+    "lens": 24,
+    "fstop": 5.6,
+    "shot": "MS",
+    "purpose": "through the windscreen, 3/4 view of the pair",
+    "aspect": 0.5625,
+    "focus": 3.363034344160047
+   },
+   "measured": {
+    "sat": 0.22511173784732819,
+    "warm": 0.096275,
+    "std": 0.22409161478007167,
+    "empty": 0.5243055555555556,
+    "clip_hi": 0.0,
+    "clip_lo": 0.00034722222222222224
+   }
+  },
+  "passenger": {
+   "summary": {
+    "name": "vehicle_passenger",
+    "n": 6,
+    "fails": 1,
+    "warns": 0,
+    "passed": false
+   },
+   "cam": {
+    "loc": [
+     -0.1,
+     1.0,
+     1.3
+    ],
+    "target": [
+     0.44,
+     0.22,
+     1.3
+    ],
+    "lens": 20,
+    "fstop": 3.5,
+    "shot": "MCU",
+    "purpose": "dash-cam close-up: the passenger answers, the driver is beside",
+    "aspect": 0.5625,
+    "focus": 0.9486832980505139
+   },
+   "measured": {
+    "sat": 0.17487704753875732,
+    "warm": 0.5509388888888889,
+    "std": 0.2824898415578714,
+    "empty": 0.5746527777777778,
+    "clip_hi": 0.0,
+    "clip_lo": 0.0006583333333333334
+   }
+  },
+  "_scene": {
+   "summary": {
+    "name": "vehicle_scene",
+    "n": 3,
+    "fails": 0,
+    "warns": 0,
+    "passed": true
+   },
+   "layers": {
+    "geography": 1,
+    "terrain": 1,
+    "main_structures": 1,
+    "supporting_structures": 0,
+    "vegetation": 30,
+    "foreground": 0,
+    "midground": 0,
+    "background": 3,
+    "atmosphere": 1,
+    "lighting": 1
+   }
+  }
+ }
+}

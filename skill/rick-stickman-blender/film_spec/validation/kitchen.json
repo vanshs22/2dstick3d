@@ -1,0 +1,347 @@
+{
+ "id": "kitchen",
+ "template": "interior",
+ "theme": "warm_interior",
+ "seed": 5,
+ "res": [
+  540,
+  960
+ ],
+ "room": [
+  5.0,
+  4.2,
+  2.7
+ ],
+ "floor": "wood",
+ "floor_col": "#b98a58",
+ "wall_col": "#eadfc6",
+ "window": [
+  "right",
+  2.2,
+  0.95,
+  1.6,
+  1.2
+ ],
+ "design": {
+  "purpose": "a morning kitchen where someone cooks and someone waits",
+  "mood": "warm, domestic",
+  "layers": "room shell (geography), counters/fridge/stove (main), table+chairs (support), plant/cups (foreground props), window garden (background)"
+ },
+ "assets": [
+  {
+   "kind": "counter",
+   "at": [
+    -0.35,
+    3.89
+   ],
+   "opts": {
+    "L": 3.0
+   }
+  },
+  {
+   "kind": "stove",
+   "at": [
+    1.45,
+    3.89
+   ]
+  },
+  {
+   "kind": "fridge",
+   "at": [
+    2.15,
+    3.85
+   ]
+  },
+  {
+   "kind": "table",
+   "at": [
+    -0.2,
+    1.9
+   ],
+   "clear": 0.6,
+   "subject": true
+  },
+  {
+   "kind": "chair",
+   "at": [
+    -0.55,
+    1.15
+   ],
+   "yaw": 0,
+   "opts": {
+    "pad": "#a8553f"
+   }
+  },
+  {
+   "kind": "chair",
+   "at": [
+    0.15,
+    1.15
+   ],
+   "yaw": 0
+  },
+  {
+   "kind": "chair",
+   "at": [
+    -0.55,
+    2.65
+   ],
+   "yaw": 180
+  },
+  {
+   "kind": "chair",
+   "at": [
+    0.15,
+    2.65
+   ],
+   "yaw": 180
+  },
+  {
+   "kind": "shelf",
+   "at": [
+    -2.34,
+    3.2
+   ],
+   "yaw": 90
+  },
+  {
+   "kind": "plant",
+   "at": [
+    2.2,
+    0.6
+   ],
+   "layer": "foreground"
+  },
+  {
+   "kind": "cup",
+   "at": [
+    -0.45,
+    1.8
+   ],
+   "z": 0.76,
+   "layer": "foreground"
+  },
+  {
+   "kind": "pot",
+   "at": [
+    1.45,
+    3.89
+   ],
+   "z": 0.9,
+   "layer": "foreground"
+  },
+  {
+   "kind": "sofa",
+   "at": [
+    -2.0,
+    1.7
+   ],
+   "yaw": 90
+  },
+  {
+   "kind": "tiles",
+   "at": [
+    -0.35,
+    4.18
+   ],
+   "z": 0.9,
+   "layer": "supporting_structures",
+   "opts": {
+    "L": 3.0
+   }
+  },
+  {
+   "kind": "clock",
+   "at": [
+    0.9,
+    4.18
+   ],
+   "z": 2.0,
+   "layer": "foreground"
+  },
+  {
+   "kind": "picture",
+   "at": [
+    -2.0,
+    4.18
+   ],
+   "z": 1.55,
+   "layer": "foreground",
+   "opts": {
+    "seed": 2
+   }
+  },
+  {
+   "kind": "picture",
+   "at": [
+    -2.48,
+    3.4
+   ],
+   "z": 1.6,
+   "yaw": 90,
+   "layer": "foreground",
+   "opts": {
+    "seed": 5,
+    "w": 0.5,
+    "h": 0.7
+   }
+  },
+  {
+   "kind": "rug",
+   "at": [
+    -0.2,
+    1.9
+   ],
+   "opts": {
+    "w": 2.6,
+    "d": 1.9
+   }
+  }
+ ],
+ "subjects": {
+  "room": [
+   [
+    -1.2,
+    1.0,
+    0.0
+   ],
+   [
+    1.2,
+    3.9,
+    2.1
+   ]
+  ],
+  "dad": [
+   [
+    -1.0,
+    3.1,
+    0.5
+   ],
+   [
+    -1.0,
+    3.1,
+    1.7
+   ]
+  ],
+  "dad_face": [
+   [
+    -1.0,
+    3.1,
+    1.1
+   ],
+   [
+    -1.0,
+    3.1,
+    1.65
+   ]
+  ],
+  "maya": [
+   [
+    -0.2,
+    1.15,
+    0.3
+   ],
+   [
+    -0.2,
+    1.15,
+    1.55
+   ]
+  ],
+  "maya_face": [
+   [
+    -0.2,
+    1.15,
+    1.15
+   ],
+   [
+    -0.2,
+    1.15,
+    1.5
+   ]
+  ],
+  "table": [
+   [
+    -0.9,
+    1.5,
+    0.0
+   ],
+   [
+    0.5,
+    2.3,
+    0.9
+   ]
+  ]
+ },
+ "characters": [
+  {
+   "id": "dad",
+   "act": "phone",
+   "expr": "neutral",
+   "pos": [
+    -1.0,
+    3.1
+   ],
+   "face": [
+    -1.0,
+    -5
+   ]
+  },
+  {
+   "id": "maya",
+   "act": "sit_drive",
+   "expr": "neutral",
+   "pos": [
+    -0.2,
+    1.15,
+    0.48
+   ],
+   "face": [
+    -0.2,
+    -5
+   ],
+   "sit": true
+  }
+ ],
+ "shots": [
+  {
+   "id": "wide",
+   "shot": "MWS",
+   "subject": "room",
+   "az": 0,
+   "el": 6,
+   "lens": 20,
+   "screen": [
+    0.5,
+    0.52
+   ],
+   "purpose": "establish the kitchen: counter, table, window",
+   "also": [
+    "dad",
+    "maya"
+   ],
+   "faces": []
+  },
+  {
+   "id": "dad",
+   "shot": "MS",
+   "subject": "dad",
+   "az": -12,
+   "el": 2,
+   "purpose": "dad at the counter",
+   "faces": [
+    "dad_face"
+   ]
+  },
+  {
+   "id": "table",
+   "shot": "MWS",
+   "subject": "maya",
+   "az": -20,
+   "el": 4,
+   "purpose": "maya waits at the table",
+   "faces": [
+    "maya_face"
+   ]
+  }
+ ]
+}

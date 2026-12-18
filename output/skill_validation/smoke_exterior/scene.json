@@ -1,0 +1,241 @@
+{
+ "spec": {
+  "id": "smoke_exterior",
+  "template": "exterior",
+  "theme": "golden_hour",
+  "seed": 41,
+  "res": [
+   450,
+   800
+  ],
+  "veg_area": [
+   -40,
+   40,
+   4,
+   50
+  ],
+  "ridge_opts": {
+   "dist": 190,
+   "base": "#7a9166",
+   "far": "#b6c2c8"
+  },
+  "design": {
+   "purpose": "a lone cottage on a hill at golden hour",
+   "mood": "warm, still",
+   "layers": "hill ground, cottage (main), fence + bench (support), oaks + bushes (vegetation), tree belt + ridges (background)"
+  },
+  "assets": [
+   {
+    "kind": "house",
+    "at": [
+     0,
+     14
+    ],
+    "yaw": 180,
+    "subject": true,
+    "clear": 6,
+    "opts": {
+     "wall_col": "#d8c8a0",
+     "floors": 1,
+     "w": 7.5
+    }
+   },
+   {
+    "kind": "fence",
+    "at": [
+     -6,
+     8
+    ],
+    "opts": {
+     "L": 10
+    }
+   },
+   {
+    "kind": "bench",
+    "at": [
+     4,
+     9
+    ],
+    "yaw": 200
+   }
+  ],
+  "veg": [
+   {
+    "kinds": [
+     "tree_oak"
+    ],
+    "n": 14,
+    "area": [
+     -30,
+     30,
+     16,
+     50
+    ],
+    "seed": 2,
+    "zones": [
+     [
+      -18,
+      28,
+      12,
+      1.0
+     ]
+    ]
+   },
+   {
+    "kinds": [
+     "bush",
+     "flower_patch"
+    ],
+    "n": 30,
+    "area": [
+     -12,
+     12,
+     6,
+     24
+    ],
+    "seed": 3,
+    "layer": "foreground"
+   }
+  ],
+  "subjects": {
+   "house": [
+    [
+     -4,
+     14,
+     0
+    ],
+    [
+     4,
+     14,
+     6.5
+    ]
+   ]
+  },
+  "shots": [
+   {
+    "id": "wide",
+    "shot": "WS",
+    "subject": "house",
+    "az": 20,
+    "el": 6,
+    "purpose": "the cottage in its landscape"
+   },
+   {
+    "id": "low",
+    "shot": "LOW",
+    "subject": "house",
+    "az": -35,
+    "el": 3,
+    "purpose": "the cottage looms"
+   }
+  ],
+  "samples": 16
+ },
+ "result": {
+  "wide": {
+   "summary": {
+    "name": "smoke_exterior_wide",
+    "n": 6,
+    "fails": 0,
+    "warns": 0,
+    "passed": true
+   },
+   "cam": {
+    "shot": "WS",
+    "loc": [
+     9.417,
+     -11.874,
+     4.225
+    ],
+    "target": [
+     0.0,
+     14.0,
+     3.25
+    ],
+    "lens": 28.0,
+    "fstop": 8.0,
+    "focus": 27.552,
+    "dist": 27.687,
+    "fov_v": 47.94,
+    "purpose": "the cottage in its landscape",
+    "screen": [
+     0.5,
+     0.5
+    ],
+    "aspect": 0.5625,
+    "path": null
+   },
+   "measured": {
+    "sat": 0.6887913346290588,
+    "warm": 1.0,
+    "std": 0.1531942087182443,
+    "empty": 0.2743055555555556,
+    "clip_hi": 0.0,
+    "clip_lo": 3.611111111111111e-05
+   }
+  },
+  "low": {
+   "summary": {
+    "name": "smoke_exterior_low",
+    "n": 7,
+    "fails": 2,
+    "warns": 0,
+    "passed": false
+   },
+   "cam": {
+    "shot": "LOW",
+    "loc": [
+     -10.038,
+     -0.336,
+     0.975
+    ],
+    "target": [
+     0.0,
+     14.0,
+     3.25
+    ],
+    "lens": 27.0,
+    "fstop": 5.6,
+    "focus": 17.648,
+    "dist": 17.525,
+    "fov_v": 49.51,
+    "purpose": "the cottage looms",
+    "screen": [
+     0.5,
+     0.5
+    ],
+    "aspect": 0.5625,
+    "path": null
+   },
+   "measured": {
+    "sat": 0.6425575613975525,
+    "warm": 0.9999333333333333,
+    "std": 0.16909352541085543,
+    "empty": 0.3125,
+    "clip_hi": 0.0,
+    "clip_lo": 0.003533333333333333
+   }
+  },
+  "_scene": {
+   "summary": {
+    "name": "smoke_exterior_scene",
+    "n": 3,
+    "fails": 0,
+    "warns": 0,
+    "passed": true
+   },
+   "layers": {
+    "geography": 1,
+    "terrain": 1,
+    "main_structures": 3,
+    "supporting_structures": 0,
+    "vegetation": 14,
+    "foreground": 2984,
+    "midground": 0,
+    "background": 153,
+    "atmosphere": 1,
+    "lighting": 1
+   }
+  }
+ }
+}

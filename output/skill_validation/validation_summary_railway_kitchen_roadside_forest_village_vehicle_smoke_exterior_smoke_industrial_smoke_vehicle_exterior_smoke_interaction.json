@@ -1,0 +1,394 @@
+{
+ "railway": {
+  "wide": {
+   "name": "railway_wide",
+   "n": 7,
+   "fails": 1,
+   "warns": 0,
+   "passed": false
+  },
+  "low": {
+   "name": "railway_low",
+   "n": 6,
+   "fails": 1,
+   "warns": 0,
+   "passed": false
+  },
+  "detail": {
+   "name": "railway_detail",
+   "n": 6,
+   "fails": 0,
+   "warns": 0,
+   "passed": true
+  },
+  "_scene": {
+   "name": "railway_scene",
+   "n": 3,
+   "fails": 0,
+   "warns": 0,
+   "passed": true
+  },
+  "_layers": {
+   "geography": 1,
+   "terrain": 1,
+   "main_structures": 5,
+   "supporting_structures": 0,
+   "vegetation": 52,
+   "foreground": 3640,
+   "midground": 0,
+   "background": 153,
+   "atmosphere": 1,
+   "lighting": 1
+  }
+ },
+ "kitchen": {
+  "wide": {
+   "name": "kitchen_wide",
+   "n": 6,
+   "fails": 0,
+   "warns": 0,
+   "passed": true
+  },
+  "dad": {
+   "name": "kitchen_dad",
+   "n": 6,
+   "fails": 0,
+   "warns": 0,
+   "passed": true
+  },
+  "table": {
+   "name": "kitchen_table",
+   "n": 6,
+   "fails": 0,
+   "warns": 0,
+   "passed": true
+  },
+  "_scene": {
+   "name": "kitchen_scene",
+   "n": 3,
+   "fails": 0,
+   "warns": 0,
+   "passed": true
+  },
+  "_layers": {
+   "geography": 1,
+   "terrain": 0,
+   "main_structures": 15,
+   "supporting_structures": 1,
+   "vegetation": 0,
+   "foreground": 6,
+   "midground": 0,
+   "background": 3,
+   "atmosphere": 1,
+   "lighting": 1
+  }
+ },
+ "roadside": {
+  "wide": {
+   "name": "roadside_wide",
+   "n": 6,
+   "fails": 0,
+   "warns": 0,
+   "passed": true
+  },
+  "car": {
+   "name": "roadside_car",
+   "n": 6,
+   "fails": 0,
+   "warns": 0,
+   "passed": true
+  },
+  "high": {
+   "name": "roadside_high",
+   "n": 6,
+   "fails": 0,
+   "warns": 0,
+   "passed": true
+  },
+  "_scene": {
+   "name": "roadside_scene",
+   "n": 3,
+   "fails": 1,
+   "warns": 0,
+   "passed": false
+  },
+  "_layers": {
+   "geography": 1,
+   "terrain": 2,
+   "main_structures": 22,
+   "supporting_structures": 0,
+   "vegetation": 70,
+   "foreground": 5956,
+   "midground": 0,
+   "background": 153,
+   "atmosphere": 1,
+   "lighting": 1
+  }
+ },
+ "forest": {
+  "wide": {
+   "name": "forest_wide",
+   "n": 6,
+   "fails": 1,
+   "warns": 0,
+   "passed": false
+  },
+  "side": {
+   "name": "forest_side",
+   "n": 6,
+   "fails": 1,
+   "warns": 0,
+   "passed": false
+  },
+  "close": {
+   "name": "forest_close",
+   "n": 6,
+   "fails": 0,
+   "warns": 0,
+   "passed": true
+  },
+  "_scene": {
+   "name": "forest_scene",
+   "n": 50,
+   "fails": 0,
+   "warns": 47,
+   "passed": true
+  },
+  "_layers": {
+   "geography": 1,
+   "terrain": 1,
+   "main_structures": 0,
+   "supporting_structures": 0,
+   "vegetation": 183,
+   "foreground": 5913,
+   "midground": 0,
+   "background": 2,
+   "atmosphere": 1,
+   "lighting": 1
+  }
+ },
+ "village": {
+  "wide": {
+   "name": "village_wide",
+   "n": 6,
+   "fails": 1,
+   "warns": 0,
+   "passed": false
+  },
+  "walk": {
+   "name": "village_walk",
+   "n": 6,
+   "fails": 0,
+   "warns": 0,
+   "passed": true
+  },
+  "shop": {
+   "name": "village_shop",
+   "n": 7,
+   "fails": 1,
+   "warns": 0,
+   "passed": false
+  },
+  "_scene": {
+   "name": "village_scene",
+   "n": 3,
+   "fails": 1,
+   "warns": 0,
+   "passed": false
+  },
+  "_layers": {
+   "geography": 1,
+   "terrain": 2,
+   "main_structures": 31,
+   "supporting_structures": 0,
+   "vegetation": 0,
+   "foreground": 3,
+   "midground": 0,
+   "background": 153,
+   "atmosphere": 1,
+   "lighting": 1
+  }
+ },
+ "vehicle": {
+  "dash": {
+   "name": "vehicle_dash",
+   "n": 6,
+   "fails": 0,
+   "warns": 0,
+   "passed": true
+  },
+  "through": {
+   "name": "vehicle_through",
+   "n": 6,
+   "fails": 0,
+   "warns": 0,
+   "passed": true
+  },
+  "passenger": {
+   "name": "vehicle_passenger",
+   "n": 6,
+   "fails": 1,
+   "warns": 0,
+   "passed": false
+  },
+  "_scene": {
+   "name": "vehicle_scene",
+   "n": 3,
+   "fails": 0,
+   "warns": 0,
+   "passed": true
+  },
+  "_layers": {
+   "geography": 1,
+   "terrain": 1,
+   "main_structures": 1,
+   "supporting_structures": 0,
+   "vegetation": 30,
+   "foreground": 0,
+   "midground": 0,
+   "background": 3,
+   "atmosphere": 1,
+   "lighting": 1
+  }
+ },
+ "smoke_exterior": {
+  "wide": {
+   "name": "smoke_exterior_wide",
+   "n": 6,
+   "fails": 0,
+   "warns": 0,
+   "passed": true
+  },
+  "low": {
+   "name": "smoke_exterior_low",
+   "n": 7,
+   "fails": 2,
+   "warns": 0,
+   "passed": false
+  },
+  "_scene": {
+   "name": "smoke_exterior_scene",
+   "n": 3,
+   "fails": 0,
+   "warns": 0,
+   "passed": true
+  },
+  "_layers": {
+   "geography": 1,
+   "terrain": 1,
+   "main_structures": 3,
+   "supporting_structures": 0,
+   "vegetation": 14,
+   "foreground": 2984,
+   "midground": 0,
+   "background": 153,
+   "atmosphere": 1,
+   "lighting": 1
+  }
+ },
+ "smoke_industrial": {
+  "wide": {
+   "name": "smoke_industrial_wide",
+   "n": 6,
+   "fails": 2,
+   "warns": 0,
+   "passed": false
+  },
+  "truck": {
+   "name": "smoke_industrial_truck",
+   "n": 7,
+   "fails": 2,
+   "warns": 0,
+   "passed": false
+  },
+  "_scene": {
+   "name": "smoke_industrial_scene",
+   "n": 3,
+   "fails": 1,
+   "warns": 0,
+   "passed": false
+  },
+  "_layers": {
+   "geography": 1,
+   "terrain": 1,
+   "main_structures": 7,
+   "supporting_structures": 0,
+   "vegetation": 0,
+   "foreground": 0,
+   "midground": 0,
+   "background": 153,
+   "atmosphere": 1,
+   "lighting": 1
+  }
+ },
+ "smoke_vehicle_exterior": {
+  "three_quarter": {
+   "name": "smoke_vehicle_exterior_three_quarter",
+   "n": 6,
+   "fails": 0,
+   "warns": 0,
+   "passed": true
+  },
+  "low": {
+   "name": "smoke_vehicle_exterior_low",
+   "n": 7,
+   "fails": 2,
+   "warns": 0,
+   "passed": false
+  },
+  "_scene": {
+   "name": "smoke_vehicle_exterior_scene",
+   "n": 3,
+   "fails": 0,
+   "warns": 0,
+   "passed": true
+  },
+  "_layers": {
+   "geography": 1,
+   "terrain": 1,
+   "main_structures": 4,
+   "supporting_structures": 0,
+   "vegetation": 16,
+   "foreground": 2954,
+   "midground": 0,
+   "background": 153,
+   "atmosphere": 1,
+   "lighting": 1
+  }
+ },
+ "smoke_interaction": {
+  "two": {
+   "name": "smoke_interaction_two",
+   "n": 6,
+   "fails": 1,
+   "warns": 0,
+   "passed": false
+  },
+  "cu": {
+   "name": "smoke_interaction_cu",
+   "n": 6,
+   "fails": 0,
+   "warns": 0,
+   "passed": true
+  },
+  "_scene": {
+   "name": "smoke_interaction_scene",
+   "n": 3,
+   "fails": 0,
+   "warns": 0,
+   "passed": true
+  },
+  "_layers": {
+   "geography": 1,
+   "terrain": 1,
+   "main_structures": 3,
+   "supporting_structures": 0,
+   "vegetation": 12,
+   "foreground": 2968,
+   "midground": 0,
+   "background": 153,
+   "atmosphere": 1,
+   "lighting": 1
+  }
+ }
+}

@@ -35,3 +35,23 @@ story + narration ──► film/stalled_crossing/build_spec.py ──► shots.
 - Sun and sky are balanced by measurement (sun roughly 1:1 with sky before this round; now about 3:1 for warm_autumn).
 - No debug geometry in the film: geography uses cones and a chevron path, not coloured slabs.
 - Sign text comes from the story spec claim (Emergency Notification System sign: call the number, give the crossing ID). The phone number is a fictional 555 placeholder.
+
+## Reusable scene pipeline (any new scene, not only wrong_way)
+
+Every step names a tool that exists in `skill/rick-stickman-blender`. Env: `/tmp/bpyenv/bin/python` = bpy 4.2 (production). 5.0.1 smoke-tested; 5.3.1 not installed, so untested (see `docs/BLENDER_VERSION_COMPATIBILITY.md`).
+
+| # | Step | Command |
+|---|---|---|
+| 1 | Design spec (purpose, layers, density zones, camera per shot, `visual_event` per narration line) | write `film_spec/<id>.json`; schema in `film_spec/SCHEMA.md`; template list in `tools/scene_templates.py` (10 templates) |
+| 2 | Lint the story | `python3 tools/storyboard_schema.py film/<id>` (errors block; warnings name shots whose event shares no words with the narration) |
+| 3 | Lint cameras | `python3 tools/film_spec_check.py film/<id>`; `tools/camera_grammar.py` `project`/`check` for head-in-frame |
+| 4 | Assets | `scenes/asset_sheet.py` previews every `CATALOGUE` kind (`tools/assets_lib.py`); `scenes/export_catalogue.py` exports GLBs with z-fight fix, flat-baked materials, `check_export` |
+| 5 | Materials | `tools/materials_lib.py` (18 kinds, regions, styles, optional cavity); `scenes/material_eval.py` decides cavity per kind |
+| 6 | Build + render + gate | `scenes/validate_scenes.py --only <scene> --out <dir> --res 450x800 --samples 16` runs `scene_templates` then `qa_gates` (empty region, occlusion, z-fight, clipping, palette) per shot |
+| 7 | Grade diagnosis | `tools/grade_diagnosis.py` renders full / no_grade / sun_white / sky_neutral / mat_desat / veg_desat and names the stage that closes the saturation / warmth gap |
+| 8 | Contact sheets | `scenes/sheet.py out.jpg --cols N --cell W path:label ...` |
+| 9 | Reference compare | `scenes/ref_side.py --split --fair-clips train` (fair = same clip family; others scored on sat/val/warm/palette only; failing metric names its component) |
+| 10 | Kit camera parity | `python3 tools/spec_to_kit.py film/<id>` writes `takes_spec.ts` with explicit `eye/aim` for the kit |
+| 11 | Animation | `tools/animation_lib.py` (anticipate, follow-through, walk, reach, `contact_report`); the kit twin is `src/engine/core/tracks.ts`, same JSON |
+
+Ground rule from the validation work: never put two coplanar faces in a scene. `qa_gates.fix_zfight(None)` offsets overlapping faces across the whole scene before render and before export; the gate and the fixer use the same overlap test.

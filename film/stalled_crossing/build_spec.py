@@ -43,7 +43,7 @@ sh('sc01_hook', "and ran straight toward the oncoming train.",
    ST(-75, barrier='down', lamps=True, steam=True), must=['dad', 'maya', 'train'], comp='runners lower centre, the train head-on between them')
 # --- SC02 the stall ---
 sh('sc02_stall', "Seconds earlier, the engine had coughed", {},
-   'CU', 'ground level', 'slow push-in', C([-2.1, 2.7, 0.62], [-0.76, 0.95, 0.5], 32, 2.8), 'insert: front wheel stopped on the crossing, rail under the car, smoke from the bonnet',
+   'CU', 'ground level', 'slow push-in', C([-3.4, 2.4, 0.75], [-0.76, 0.95, 0.5], 28, 4.0), 'insert: front wheel stopped on the crossing, rail under the car, smoke from the bonnet',
    ST(barrier='up', bonnet_smoke=True), must=[], comp='rail runs across the frame, wheel fills the right half', min_dur=1.8)
 sh('sc02_stall', "and stopped, right between the rails.", seated('worried', 'neutral'),
    'WS', 'eye level, front', 'static', C([0.0, 10.5, 1.3], [0.0, 0.2, 0.95], 45, 8.0), 'car head-on in the middle of the crossing, both inside',
@@ -62,14 +62,14 @@ sh('sc03_train', "Down the line, a steam train whistled.", {},
    ST(-130, barrier='down', lamps=True, steam=True), must=['train'], comp='loco centre, rails converge to it')
 # --- SC04 inside the car ---
 sh('sc04_inside', "He tried the key once.", seated('worried', 'fearful'),
-   'MCU', 'inside, from the centre console', 'push-in', C([0.10, 0.80, 1.86], [-0.44, 0.22, 1.62], 14, 2.8), 'tension: dad at the wheel, roof and dome light over him (ref car 015)',
+   'MCU', 'inside, from the centre console', 'push-in', C([0.15, 1.05, 1.78], [-0.44, 0.22, 1.62], 22, 3.5), 'tension: dad at the wheel, roof and dome light over him (ref car 015)',
    ST(-90, barrier='down', lamps=True, steam=True), must=['dad'], comp='dad under the roof lining, A-pillar and steering wheel framing him')
 sh('sc04_inside', "Then he stopped trying.", seated('angry', 'fearful'),
-   'CU', 'inside, from the dashboard', 'static', C([0.20, 0.62, 1.80], [-0.44, 0.22, 1.60], 13, 2.8), 'decision on his face (ref car 017)',
+   'CU', 'inside, from the dashboard', 'static', C([-0.1, 1.0, 1.7], [-0.44, 0.22, 1.62], 32, 2.8), 'decision on his face (ref car 017)',
    ST(-80, barrier='down', lamps=True), must=['dad'], comp='face fills the upper half')
 sh('sc04_inside', "Get out. Now.", seated('angry', 'fearful'),
-   'MS', 'inside, two-shot from the console', 'quick push', C([0.0, 0.84, 1.95], [0.0, -0.30, 1.52], 11, 4.0), 'dialogue line, both faces readable under the roof',
-   ST(-75, barrier='down', lamps=True), must=['dad', 'maya'], comp='two faces side by side, headliner and dome light above', min_dur=1.4)
+   'MCU', 'inside, over Maya\'s shoulder', 'quick push', C([0.45, 1.05, 1.72], [-0.44, 0.22, 1.62], 22, 3.5), 'dialogue line: his order, her shoulder and hat in the foreground',
+   ST(-75, barrier='down', lamps=True), must=['dad'], comp='dad on the left two thirds, Maya\'s hat edge frames the right', min_dur=1.4)
 # --- SC05 the wrong instinct ---
 sh('sc05_wrongway', "Maya pulled the other way, down the line. Dad, it's coming!",
    {'maya': A([2.7, -2.2], [30, -3], 'run', 'fearful', t=0.25, target=[2.0, -2.25, 0.95]), 'dad': A([1.3, -2.3], [2.7, -2.2], 'hold_hand', 'angry', target=[2.0, -2.25, 0.95])},
@@ -111,8 +111,8 @@ sh('sc08_rule', "So you run toward the train and away from the tracks.",
    ST(75, car='debris', barrier='down'), must=['dad', 'maya'], comp='dad points out of frame left, Maya watches')
 # --- SC09 the call ---
 sh('sc09_call', "Then he called the number on the blue sign by the crossing,",
-   {'dad': A([-4.0, -4.5], [-5.1, -5.6], 'phone', 'neutral'), 'maya': A([-3.3, -4.0], [-5.1, -5.6], 'stand', 'neutral')},
-   'MS', 'eye level, three-quarter front', 'pan with the walk', C([-3.4, -9.8, 1.6], [-4.5, -5.3, 1.6], 30, 5.6), 'second rule: call the number on the sign',
+   {'dad': A([-4.6, -4.7], [-5.1, -5.6], 'point', 'neutral', target=[-5.1, -5.6, 1.9]), 'maya': A([-3.4, -4.4], [-5.1, -5.6], 'stand', 'neutral')},
+   'MS', 'eye level, three-quarter front', 'pan with the walk', C([-2.2, -8.8, 1.55], [-4.7, -5.4, 1.5], 30, 5.6), 'second rule: call the number on the sign',
    ST(75, car='debris', barrier='down'), must=['dad', 'ens'],
    keys=[dict(name='walk', characters={'dad': A([-2.9, -6.9], [-5.1, -5.6], 'walk', 'neutral', t=0.3)}), dict(name='phone')],
    comp='sign and dad on the right third')
@@ -128,6 +128,36 @@ sh('sc10_end', "She also knows every one of them.",
    {'dad': A([-1.2, -14.0], [-1.2, -40], 'walk', 'happy', t=0.2), 'maya': A([-0.4, -14.3], [-0.4, -40], 'walk', 'happy', t=0.7)},
    'WS', 'eye level, in front', 'pull back', C([-0.8, -22.0, 0.85], [-0.8, -8.0, 1.75], 42, 10.0), 'payoff: walking home together, the crossing behind them',
    ST(400, car='debris', barrier='up'), must=['dad', 'maya'], comp='two figures on the road centre, crossing behind', transition='fade out', min_dur=2.2)
+
+# --- storyboard schema fields (skill/rick-stickman-blender/film_spec/SCHEMA.md): what the viewer SEES at each narration line, the feeling, the sound
+EVENTS = [   # (visual_event, emotion, sfx, narration_relation)
+ ('the stalled car sits on the rails while two small figures run toward the oncoming train', 'dread', ['wind', 'distant horn'], 'illustrates'),
+ ('his hand closes around her hand behind the car', 'urgency', ['cloth', 'bells far'], 'illustrates'),
+ ('the two figures run straight at the train on the track', 'shock', ['footsteps', 'rumble'], 'illustrates'),
+ ('the engine coughs: smoke from the bonnet, the front wheel stops on the rail', 'unease', ['engine cough', 'stall'], 'precedes'),
+ ('the car stands motionless between the rails, both inside', 'trapped', ['tick of cooling metal'], 'illustrates'),
+ ('the twin red lamps on the signal post begin to flash while the bell rings', 'alarm', ['crossing bell'], 'illustrates'),
+ ('the barrier arm lowers across the road behind the car', 'inevitability', ['barrier motor', 'bell'], 'illustrates'),
+ ('a steam train comes round the line with steam and a whistle, far away', 'rising threat', ['steam whistle'], 'illustrates'),
+ ('his hand turns the key once; the dome light shows his tense face', 'tension', ['starter click'], 'illustrates'),
+ ('his hand drops from the key and his face goes still', 'resignation', ['silence'], 'illustrates'),
+ ('he turns to her and mouths the order; both faces readable', 'command', ['bell'], 'illustrates'),
+ ('she pulls away down the line while he pulls her toward the train', 'conflict', ['bell', 'her cry'], 'illustrates'),
+ ('he runs toward the train and off to the side, away from the rails', 'purpose', ['footsteps'], 'contrasts'),
+ ('the train strikes the car; the driver sees it too late through the cab side', 'impact', ['crash', 'brakes'], 'illustrates'),
+ ('wreckage flies forward along the line, the way the train was going', 'violence', ['debris'], 'illustrates'),
+ ('their faces as they look down the line at the wreck where she wanted to run', 'realisation', ['ringing silence'], 'illustrates'),
+ ('a diagram-like view: danger zone ahead of the train, safe zone beside the track', 'clarity', ['low drone'], 'illustrates'),
+ ('the braking train slides past, unable to stop', 'weight', ['brake screech'], 'illustrates'),
+ ('debris strewn ahead along the line', 'consequence', ['settling metal'], 'illustrates'),
+ ('he gestures: toward the train, away from the tracks', 'instruction', ['wind'], 'illustrates'),
+ ('he reads the number off the blue sign and phones it', 'responsibility', ['phone tones'], 'illustrates'),
+ ('close on the blue sign: the number and crossing ID, readable', 'focus', ['click'], 'follows'),
+ ('Maya rolls her eyes at him', 'wry', ['sigh'], 'contrasts'),
+ ('father and daughter walk home on the road, the crossing behind them', 'relief', ['birdsong'], 'illustrates'),
+]
+assert len(EVENTS) == len(S), (len(EVENTS), len(S))
+for s_, (ve, em, sf, rel) in zip(S, EVENTS): s_.update(purpose=s_['visual_objective'], subject=', '.join(s_['must_see']) or s_['visual_objective'].split(':')[0], environment=s_['location'] if 'location' in s_ else s_['scene'], emotion=em, sfx=sf, narration_relation=rel, visual_event=ve)
 
 REF = ['car/001', 'car/004', 'train/013', 'car/014', 'car/002', 'car/003', 'car/011', 'train/031', 'car/015', 'car/017', 'car/020', 'car/012',
        'car/010', 'train/024', 'train/003', 'train/022', 'car/022', 'train/015', 'car/013', 'car/011', 'car/004', 'car/021', 'car/017', 'train/004']   # look/framing reference per shot (docs/reference_analysis/reference_db.json)

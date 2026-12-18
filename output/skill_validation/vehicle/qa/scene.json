@@ -1,0 +1,37 @@
+{
+ "summary": {
+  "name": "vehicle_scene",
+  "n": 3,
+  "fails": 0,
+  "warns": 0,
+  "passed": true
+ },
+ "findings": [
+  {
+   "stage": "environment",
+   "gate": "z_fight",
+   "sev": "info",
+   "why": "no coplanar overlapping faces",
+   "fix": "offset the coplanar faces by 2-5 mm along the normal, or delete the hidden one",
+   "data": {
+    "n": 0
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "count",
+   "sev": "info",
+   "why": "1216 mesh objects",
+   "fix": "",
+   "data": {}
+  },
+  {
+   "stage": "camera",
+   "gate": "shot",
+   "sev": "info",
+   "why": "MCU lens 20 f/3.5 purpose: dash-cam close-up: the driver worries, the passenger is beside",
+   "fix": "",
+   "data": {}
+  }
+ ]
+}
