@@ -1,0 +1,25 @@
+==LOG== [0s] start branch=claude/peaceful-maxwell-y030s6 part=1-180 tag=fv res=405x720 samples=64
+NVIDIA GeForce RTX 3060, 570.211.01
+==LOG== [29s] source ok
+==LOG== [47s] apt Processing triggers for libc-bin (2.35-0ubuntu3.6) ...
+==LOG== [47s] blender: /opt/blender-4.2.3-linux-x64/blender 
+==LOG== [47s] render 1-180, 2106 s allowed
+python -m ensurepip: error: unrecognized arguments: -q
+[notice] To update, run: /opt/blender-4.2.3-linux-x64/4.2/python/bin/python3.11 -m pip install --upgrade pip
+==LOG== [64s] pillow: 13.0.0
+==LOG== [94s] frames 1/180 |  | 
+==LOG== [124s] frames 1/180 |  | Time: 
+==LOG== [154s] frames 1/180 |  | Time: 
+==LOG== [184s] frames 1/180 |  | Time: 
+==LOG== [214s] frames 2/180 |  | Time: 
+==LOG== [245s] frames 2/180 |  | Time:00:08.43 
+==LOG== [275s] frames 3/180 |  | Time:00:02.50 
+==LOG== [305s] frames 3/180 |  | Time: 
+==LOG== [335s] frames 3/180 |  | Time: 
+==LOG== [365s] frames 4/180 |  | Time:00:06.35 
+==LOG== [395s] frames 4/180 |  | Time: 
+==LOG== [425s] frames 5/180 |  | Time:00:02.32 
+==LOG== [455s] frames 6/180 | cycles device OPTIX ['NVIDIA GeForce RTX 3060'] cycles device OPTIX ['NVIDIA GeForce RTX 3060']  | Time: 
+==LOG== [455s] blender done: 6 frames; 
+==OUT== fv.render.log 2209
+==LOG== [456s] all done
