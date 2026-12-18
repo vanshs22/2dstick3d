@@ -7,7 +7,7 @@
 
 - camera/shot: MWS lens 35.0 f/5.6 purpose: walking beat with understory and trunks around
 - image/clip_hi: 0.0% pixels clipped to white
-- image/clip_lo: 20.7% pixels crushed to black
-- image/flat: luminance std 0.174
+- image/clip_lo: 18.2% pixels crushed to black
+- image/flat: luminance std 0.182
 - image/empty_region: 2% of the frame is flat / empty
-- image/palette: sat 0.87 warm 0.99
+- image/palette: sat 0.88 warm 0.98
