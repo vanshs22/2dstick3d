@@ -24,7 +24,7 @@ LEFT=$(( ${BOX_END_EPOCH:-$(( $(date +%s) + 1500 ))} - $(date +%s) - 150 )); log
 if [ "$SCENE" = film_from_spec.py ]; then XARGS="--spec $SPECJ"; else XARGS="--grass $GRASS"; fi
 if [ "$SCENE" = validate_scenes.py ]; then
   PYB=$(ls /opt/blender-*/*/python/bin/python3* 2>/dev/null | head -1); [ -n "$PYB" ] && { $PYB -m ensurepip -q 2>&1 | tail -1; $PYB -m pip install -q pillow 2>&1 | tail -1; }; log "pillow: $($PYB -c 'import PIL;print(PIL.__version__)' 2>&1 | tail -1)"   # scene-template validation stills on the GPU (Cycles): ONLY=forest,kitchen; each shot comes back as a JPG
-  ( timeout $LEFT $BL -b -noaudio -P /w/skill/rick-stickman-blender/scenes/validate_scenes.py -- --out /out/fr_$TAG --gpu --only ${ONLY:-forest} --res $RES --samples $SAMPLES ) >/tmp/bl.log 2>&1 &
+  ( timeout $LEFT $BL -b -noaudio -P /w/skill/rick-stickman-blender/scenes/validate_scenes.py -- --out /out/fr_$TAG --gpu ${SPECS:+--specs /w/skill/rick-stickman-blender/$SPECS} --only ${ONLY:-forest} --res $RES --samples $SAMPLES ) >/tmp/bl.log 2>&1 &
 else
 ( timeout $LEFT $BL -b -noaudio -P /w/skill/rick-stickman-blender/scenes/$SCENE -- --out /out/fr_$TAG --gpu --frames $PART --res $RES --samples $SAMPLES $XARGS ${NOMB:+--nomb} ) >/tmp/bl.log 2>&1 &
 fi
