@@ -1,15 +1,17 @@
 {
  "car": {
-  "builder": "rail_assets.car2",
+  "builder": "hero_assets.car3",
   "dims_m": [
-   3.96,
-   1.72,
-   1.45
+   4.47,
+   2.25,
+   1.86
   ],
   "states": [
    "stalled",
    "debris"
-  ]
+  ],
+  "seats": "hero_assets.CAR3_SEATS, cast at CAR_CAST_SCALE 0.85",
+  "glb": "assets/catalogue.json storycar"
  },
  "loco": {
   "builder": "rail_assets.locomotive + loco_details",
@@ -20,12 +22,16 @@
   ]
  },
  "carriage": {
-  "builder": "rail_assets.carriage",
+  "builder": "hero_assets.carriage2",
   "dims_m": [
-   10.5,
-   2.66,
-   3.6
+   12.96,
+   2.88,
+   3.81
   ]
+ },
+ "steam": {
+  "builder": "hero_assets.steam_plume",
+  "note": "volume puffs, deterministic in t"
  },
  "crossing": {
   "builder": "rail_assets.crossing(ens_side=-1)",

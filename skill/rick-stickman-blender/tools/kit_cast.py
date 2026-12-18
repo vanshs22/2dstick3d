@@ -28,7 +28,7 @@ def view_of(pos, yaw, cam):
 
 def actor_pose(cid, d):
     """(pos, yaw) the storyboard uses: seat / cab / pos+face"""
-    if d.get('seat'): return ((-0.38, 0.2 - 0.30, 0.8), 0.0 + math.pi) if d['seat'] == 'driver' else ((0.38, 0.2 - 0.30, 0.8), math.pi)   # car nose +Y: faces +Y
+    if d.get('seat'): return ((-0.44, 0.22, 1.06), math.pi) if d['seat'] == 'driver' else ((0.44, 0.22, 1.06), math.pi)   # car3 seats (hero_assets.CAR3_SEATS), nose +Y: faces +Y
     if d.get('cab'): return (None, math.pi / 2)
     x, y = d['pos']; f = d.get('face'); yaw = math.atan2(f[0] - x, -(f[1] - y)) if f else 0.0
     return ((x, y, 0), yaw)

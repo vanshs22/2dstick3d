@@ -207,44 +207,6 @@
 "who": "man",
 "act": "sit_chair",
 "expr": "angry",
-"view": "side",
-"dir": -1,
-"t": 0.0,
-"cast": {
-"era": "today",
-"outfit": "blazer",
-"body": {
-"height": 1.05,
-"hair": "part",
-"hairCol": "#3a2a22",
-"skin": 0.2
-}
-},
-"sit": 0.45
-},
-{
-"who": "youngwoman",
-"act": "sit_chair",
-"expr": "shock",
-"view": "side",
-"dir": -1,
-"t": 0.0,
-"cast": {
-"era": "today",
-"outfit": "sundress",
-"body": {
-"height": 0.8,
-"hair": "ponytail",
-"hairCol": "#6a3a1e",
-"skin": 0.2
-}
-},
-"sit": 0.45
-},
-{
-"who": "man",
-"act": "sit_chair",
-"expr": "angry",
 "view": "front",
 "dir": 1,
 "t": 0.0,
@@ -417,7 +379,7 @@
 "who": "man",
 "act": "talk",
 "expr": "worried",
-"view": "back",
+"view": "front",
 "dir": 1,
 "t": 0.0,
 "cast": {
@@ -435,7 +397,7 @@
 "who": "youngwoman",
 "act": "talk",
 "expr": "surprised",
-"view": "back",
+"view": "front",
 "dir": 1,
 "t": 0.0,
 "cast": {
@@ -489,8 +451,8 @@
 "who": "man",
 "act": "walk",
 "expr": "neutral",
-"view": "back",
-"dir": 1,
+"view": "side",
+"dir": -1,
 "t": 0.24,
 "cast": {
 "era": "today",
@@ -507,8 +469,8 @@
 "who": "youngwoman",
 "act": "talk",
 "expr": "neutral",
-"view": "side",
-"dir": -1,
+"view": "front",
+"dir": 1,
 "t": 0.0,
 "cast": {
 "era": "today",
@@ -525,7 +487,7 @@
 "who": "man",
 "act": "think",
 "expr": "neutral",
-"view": "back",
+"view": "front",
 "dir": 1,
 "t": 0.0,
 "cast": {
@@ -553,6 +515,24 @@
 "height": 0.8,
 "hair": "ponytail",
 "hairCol": "#6a3a1e",
+"skin": 0.2
+}
+}
+},
+{
+"who": "man",
+"act": "think",
+"expr": "neutral",
+"view": "side",
+"dir": -1,
+"t": 0.0,
+"cast": {
+"era": "today",
+"outfit": "blazer",
+"body": {
+"height": 1.05,
+"hair": "part",
+"hairCol": "#3a2a22",
 "skin": 0.2
 }
 }

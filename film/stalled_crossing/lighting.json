@@ -1,9 +1,6 @@
 {
  "preset": "autumn late afternoon",
- "sun": {
-  "az": -130,
-  "el": 32
- },
- "look": "Filmic Medium High Contrast, haze, warm key / cool sky fill",
- "continuity": "one sun for the whole film"
+ "theme": "warm_autumn (world_v2.THEMES)",
+ "look": "AgX Punchy, mist haze on geometry, warm key / cool sky fill, cards graded apart (white faces stay white)",
+ "continuity": "one sun and one theme for the whole film"
 }

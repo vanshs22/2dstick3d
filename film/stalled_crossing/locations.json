@@ -39,6 +39,6 @@
     0
    ]
   },
-  "world": "world_real.build(preset=autumn): terrain + flat rail corridor, 90 trees, 9k grass blades, far ridges, clouds, sun + haze"
+  "world": "world_v2.build(preset=autumn, theme=warm_autumn): terrain + rail corridor, GN forest/bush/grass/flowers with per-shot masks (shot_mask), far ridges, clouds, sun, haze, grade"
  }
 }

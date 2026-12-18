@@ -5,11 +5,13 @@ Usage: python3 storyboard.py --film <film dir with shots.json> --out <storyboard
 import sys, os, json, argparse, math, random, time, shutil, bpy
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.join(HERE, '..', 'tools'), os.path.join(HERE, '..', 'vendor', 'el4cteo')]
-import sbl, rail_assets as ra, world_v2 as wr, kit_cast as kc, camera_frame
+import sbl, rail_assets as ra, hero_assets as ha, world_v2 as wr, kit_cast as kc, camera_frame
 from mathutils import Vector
 
 ap = argparse.ArgumentParser(); ap.add_argument('--film', required=True); ap.add_argument('--out', required=True); ap.add_argument('--res', default='720x1280')
 ap.add_argument('--samples', type=int, default=24); ap.add_argument('--only', default=''); ap.add_argument('--dry', action='store_true')
+ap.add_argument('--theme', default='warm_autumn', help='world_v2.THEMES key')
+ap.add_argument('--ladder', action='store_true', help='render each shot as the 8-layer ladder (tools/layers.py) instead of one frame')
 a = ap.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:])
 W, H = map(int, a.res.split('x')); SPEC = json.load(open(os.path.join(a.film, 'shots.json')))
 for d in ('frames', 'keyframes', 'metadata'): os.makedirs(os.path.join(a.out, d), exist_ok=True)
@@ -17,25 +19,26 @@ for d in ('frames', 'keyframes', 'metadata'): os.makedirs(os.path.join(a.out, d)
 # ---------- location (built once) ----------
 t0 = time.time()
 sc = sbl.reset(fps=30, frames=1, res=(W, H)); sbl.render_settings(sc, samples=a.samples, gpu=False, motion_blur=False)
-world = wr.build(sc, 'autumn', stage=5); terr = world['terrain']   # staged world: docs/BLENDER_BUILD_GUIDE.md
+world = wr.build(sc, 'autumn', stage=5, theme=a.theme); terr = world['terrain']   # staged world: docs/BLENDER_BUILD_GUIDE.md
 ra.track(300); ROAD_Z = 0.395
 sbl.box('road', size=(7.0, 44, 0.1), loc=(0, 0, ROAD_Z - 0.05), mat=ra.M('asphalt', '#3d3d41', rough=0.9))
 for i in range(10):
     y = -21 + i * 4.6
     if abs(y) > 3.0: sbl.box(f'dash{i}', size=(0.14, 2.2, 0.012), loc=(0, y, ROAD_Z + 0.004), mat=ra.M('roadpaint', '#ece6d2', rough=0.6))
 xing = ra.crossing(ens_side=-1)
-car = ra.car2('car', cabin='open'); CAR_HOME = ((0.0, 0.2, ROAD_Z), (0, 0, math.pi / 2)); PAINT = bpy.data.materials['ra_paint_2f62b0']
-L = ra.locomotive(); ra.loco_details(L); C1 = ra.carriage('carriage1'); C2 = ra.carriage('carriage2')
+car = ha.car3('car'); CAR_HOME = ((0.0, 0.2, ROAD_Z), (0, 0, math.pi / 2)); PAINT = bpy.data.materials['ra_paint3_2f62b0']   # closed story car with interior (hero_assets)
+L = ra.locomotive(); ra.loco_details(L); C1 = ha.carriage2('carriage1', passengers=0.5, seed=3); C2 = ha.carriage2('carriage2', passengers=0.5, seed=4)
 def train_at(x):
-    L.root.location = (x, 0, 0.38); C1.root.location = (x - 15.2, 0, 0.38); C2.root.location = (x - 27.2, 0, 0.38)
-SMK = sbl.principled('steam', '#e9e9e9', rough=1.0, emit='#e9e9e9', emit_strength=0.35, alpha=0.75); rnd = random.Random(11)
-steam = []
-for i in range(12):   # plume trails back from the chimney (train moves +X) and climbs, parented so it travels with the loco
-    s_ = 0.45 + i * 0.28; o = sbl.sphere(f'steam{i}', r=(s_, s_ * 0.85, s_ * 0.8), loc=(5.2 - i * 1.25, rnd.uniform(-0.3, 0.3), 5.3 + i * 0.42), mat=SMK); o.parent = L.root; steam.append(o)
-bonnet = [sbl.sphere(f'bsmoke{i}', r=(0.25 + i * 0.1,) * 3, loc=(rnd.uniform(-0.3, 0.3), 2.05 + i * 0.1, 1.05 + i * 0.35), mat=SMK) for i in range(5)]
+    L.root.location = (x, 0, 0.38); C1.root.location = (x - 16.0, 0, 0.38); C2.root.location = (x - 29.4, 0, 0.38)
+    ha.loco_motion(L, x + 400.0)   # wheels and rods follow the distance run (deterministic per shot)
+SMK = sbl.principled('steam', '#e9e9e9', rough=1.0, emit='#e9e9e9', emit_strength=0.35, alpha=0.75); rnd = random.Random(11)   # kept for the zone/shard look
+def plume_objs(root): return [root] + list(root.children)
+sp = ha.steam_plume('steam', (5.4, 0, 5.0), direction=(-1, 0, 0.35), length=16, n=14, r0=0.45, r1=2.6, seed=7); sp.parent = L.root; sp.location = (5.4, 0, 5.0)   # volume puffs ride with the loco
+steam = plume_objs(sp)
+bp = ha.steam_plume('bonnet', (0.0, 2.15, 1.25), direction=(0, 0.25, 1), length=2.6, n=6, r0=0.18, r1=0.7, seed=3, density=1.4); bonnet = plume_objs(bp)
 ZR = sbl.principled('zone_red', '#ff2a1a', rough=1.0, emit='#ff2a1a', emit_strength=1.2, alpha=0.42); ZG = sbl.principled('zone_green', '#3ae05a', rough=1.0, emit='#3ae05a', emit_strength=1.2, alpha=0.42)
 zones = [sbl.box('zone_danger', size=(44, 12, 0.02), loc=(23, 0, 0.6), mat=ZR), sbl.box('zone_safe', size=(26, 13, 0.02), loc=(-18, -13.5, 0.4), mat=ZG)]
-SH_MATS = [PAINT, ra.BLACK(), bpy.data.materials['ra_car_glass_t'], ra.M('trim_black', '#1b1c1f')]
+SH_MATS = [PAINT, ra.BLACK(), bpy.data.materials['ra_car3_glass'], ra.M('trim_black', '#1b1c1f')]
 shards = []
 for i in range(34):
     sz = (rnd.uniform(0.12, 0.6), rnd.uniform(0.08, 0.5), rnd.uniform(0.03, 0.12)); shards.append(sbl.box(f'shard{i}', size=sz, loc=(0, 0, -20), mat=SH_MATS[i % 4], bevel=0.01))
@@ -70,14 +73,14 @@ def apply_state(st):
 def place(cid, d):
     act = d.get('act', 'stand'); tgt = d.get('target')
     if d.get('seat'):
-        loc = car.root.matrix_world @ Vector((-0.30, 0.38 if d['seat'] == 'driver' else -0.38, 0.80)); fwd = car.root.matrix_world.to_3x3() @ Vector((1, 0, 0))
+        loc = car.root.matrix_world @ Vector(ha.CAR3_SEATS[d['seat']]); fwd = car.root.matrix_world.to_3x3() @ Vector((1, 0, 0))   # cushion top; place() drops the root by SEAT_TOP
         pos = tuple(loc); yaw = math.atan2(fwd.x, -fwd.y)
     elif d.get('cab'):
         loc = L.root.matrix_world @ Vector((-2.6, -0.62, 1.98)); pos = tuple(loc); yaw = math.pi / 2
     else:
         x, y = d['pos']; pos = (x, y, ground(x, y)); yaw = yaw_to(pos, d['face']) if d.get('face') else 0.0
         if tgt is not None: tgt = (tgt[0], tgt[1], tgt[2] + pos[2])
-    KC.place(cid, d, pos, yaw, tuple(cam.location), SCALE[cid])
+    KC.place(cid, d, pos, yaw, tuple(cam.location), ha.CAR_CAST_SCALE if d.get('seat') else SCALE[cid])   # car_fit-checked scale inside car3
     lint = None
     if tgt is not None and act in ('point', 'reach', 'hold_hand'):
         fwd = Vector((math.sin(yaw), -math.cos(yaw), 0)); v = Vector(tgt) - Vector(pos); v.z = 0
@@ -96,7 +99,7 @@ def occluded(cid):
     """ray from the camera to the head: anything solid first (glass is skipped) = occluded"""
     hc = [o for o in KC.live.get(cid, [])[1:] if o.get('pk', '').startswith('head')]
     if not hc: return None
-    tgt = hc[0].matrix_world.translation.copy(); org = cam.matrix_world.translation.copy(); dg = bpy.context.evaluated_depsgraph_get()
+    tgt = hc[0].matrix_world @ (sum((Vector(c) for c in hc[0].bound_box), Vector()) / 8); org = cam.matrix_world.translation.copy(); dg = bpy.context.evaluated_depsgraph_get()   # head card centre, not its pivot
     for _ in range(6):
         d = tgt - org; dist = d.length
         hit, loc, nrm, idx, ob, mx = sc.ray_cast(dg, org, d.normalized(), distance=dist - 0.05)
@@ -121,7 +124,9 @@ for shot in SPEC['shots']:
         cm = k.get('camera', shot['camera']); cam.location = cm['loc']; cam.rotation_euler = cm['euler'] if 'euler' in cm else (Vector(cm['tgt']) - Vector(cm['loc'])).to_track_quat('-Z', 'Y').to_euler()
         bpy.context.view_layer.update()   # the cards face the camera: place it first
         lints = [l for c, d in chars.items() for l in [place(c, d)] if l]
-        cam_d.lens = cm['lens']; cam_d.dof.aperture_fstop = cm.get('fstop', 8.0); cam_d.dof.focus_distance = (Vector(cm['tgt']) - Vector(cm['loc'])).length
+        cam_d.lens = cm['lens']; wr.depth(cam, cm['tgt'], cm.get('fstop', 8.0))   # focus from the evaluated camera to the target
+        subj = [tuple(d['pos']) for d in chars.values() if d.get('pos')] + ([tuple(car.root.location[:2])] if 'car' in shot['must_see'] or any(d.get('seat') for d in chars.values()) else [])
+        wr.shot_mask(terr, cm['loc'], cm['tgt'], subj)   # no grass or trees over the subjects or in the lens
         for o in bpy.data.objects: o.visible_camera = not any(o.name.startswith(p) for p in shot.get('cutaway', []))
         bpy.context.view_layer.update()
         gate = []
@@ -138,7 +143,9 @@ for shot in SPEC['shots']:
             gate.append(dict(subject=m, ok=bool(ok), in_frame=bool(r['pass']), visible=round(float(vis), 2), fill=r['fill'], occluded_by=occ, bounds=r['bounds']))
         nm = shot['id'] if len(keys) == 1 else f"{shot['id']}_{k['name']}"
         path = os.path.join(a.out, 'keyframes' if len(keys) > 1 else 'frames', nm + '.png'); t1 = time.time()
-        if not a.dry:
+        if not a.dry and a.ladder:
+            import layers; os.makedirs(os.path.join(a.out, 'layers'), exist_ok=True); layers.Ladder(sc, world, cam).render_all(os.path.join(a.out, 'layers'), nm); layers.Ladder(sc, world, cam).apply(8)
+        elif not a.dry:
             sc.render.filepath = path; bpy.ops.render.render(write_still=True)
             if len(keys) > 1 and k['name'] == main: shutil.copy(path, os.path.join(a.out, 'frames', shot['id'] + '.png'))
         rec = dict(shot=shot['id'], key=k['name'], file=os.path.relpath(path, a.out), main=(k['name'] == main), gate=gate, lint=lints, seconds=round(time.time() - t1, 1))

@@ -7,7 +7,9 @@
    1280
   ],
   "samples": 24,
-  "denoise": true
+  "denoise": true,
+  "theme": "warm_autumn",
+  "blender": "4.2 (5.0 compatible via tools/bcompat.py)"
  },
  "final": {
   "res": [

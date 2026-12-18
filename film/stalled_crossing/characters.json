@@ -2,27 +2,27 @@
  "dad": {
   "name": "Dad",
   "role": "protagonist",
-  "base": "goldman canon (shared/character-specs/goldman.json)",
-  "scale": 1.2,
-  "look": "brown hat, round glasses, navy body, cream apron, red tie",
+  "source": "kit cast card dump (skill/rick-stickman-3d -> skill/rick-stickman-blender/film_spec/wrong_way_cast)",
+  "scale_outside": 1.25,
+  "scale_in_car": 0.85,
+  "look": "brown hat, round glasses, navy body, cream apron, red tie, white face",
   "personality": "rule-follower, calm under pressure",
-  "rig": "sbl.Stick two-bone IK arms/legs, 12+ face expressions"
+  "poses": "kit_cast index: run/talk/point/phone/sit_chair x front/back/side"
  },
  "maya": {
   "name": "Maya",
   "role": "daughter, POV of the wrong instinct",
-  "base": "goldman canon",
-  "scale": 0.84,
-  "look": "dark brown hair + ponytail, yellow body, light apron, no hat/glasses",
-  "personality": "sharp, eye-rolls at rules, learns fast",
-  "rig": "same rig"
+  "source": "kit cast card dump",
+  "scale_outside": 1.25,
+  "scale_in_car": 0.85,
+  "look": "dark brown hair + ponytail, yellow body, white face",
+  "personality": "sharp, eye-rolls at rules, learns fast"
  },
  "driver": {
   "name": "Engine driver",
   "role": "witness",
-  "base": "goldman canon",
-  "scale": 1.15,
-  "look": "navy cap and overalls",
-  "rig": "same rig"
+  "source": "kit cast card dump",
+  "scale_outside": 1.25,
+  "look": "navy cap and overalls"
  }
 }

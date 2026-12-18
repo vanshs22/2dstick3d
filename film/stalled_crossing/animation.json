@@ -1,0 +1,477 @@
+{
+ "note": "per-shot motion plan; storyboard renders the key poses, an animation render is not approved yet",
+ "shots": [
+  {
+   "shot": "shot_001",
+   "camera_move": "slow drift down",
+   "keys": [
+    "main"
+   ],
+   "actors": {
+    "dad": "run",
+    "maya": "run"
+   },
+   "train": {
+    "x": -120,
+    "wheels_and_rods": "hero_assets.loco_motion(L, dist=train_x + 400)",
+    "steam": "hero_assets.steam_plume(t=shot start)"
+   },
+   "crossing": {
+    "barrier": "down",
+    "lamps": true,
+    "driver": "hero_assets.crossing_anim"
+   }
+  },
+  {
+   "shot": "shot_002",
+   "camera_move": "handheld push-in",
+   "keys": [
+    "start",
+    "action",
+    "end"
+   ],
+   "actors": {
+    "dad": "reach",
+    "maya": "hold_hand"
+   },
+   "train": {
+    "x": -100,
+    "wheels_and_rods": "hero_assets.loco_motion(L, dist=train_x + 400)",
+    "steam": "hero_assets.steam_plume(t=shot start)"
+   },
+   "crossing": {
+    "barrier": "down",
+    "lamps": true,
+    "driver": "hero_assets.crossing_anim"
+   }
+  },
+  {
+   "shot": "shot_003",
+   "camera_move": "tracking follow",
+   "keys": [
+    "main"
+   ],
+   "actors": {
+    "dad": "run",
+    "maya": "run"
+   },
+   "train": {
+    "x": -75,
+    "wheels_and_rods": "hero_assets.loco_motion(L, dist=train_x + 400)",
+    "steam": "hero_assets.steam_plume(t=shot start)"
+   },
+   "crossing": {
+    "barrier": "down",
+    "lamps": true,
+    "driver": "hero_assets.crossing_anim"
+   }
+  },
+  {
+   "shot": "shot_004",
+   "camera_move": "slow push-in",
+   "keys": [
+    "main"
+   ],
+   "actors": {},
+   "train": null,
+   "crossing": {
+    "barrier": "up",
+    "lamps": false,
+    "driver": "hero_assets.crossing_anim"
+   }
+  },
+  {
+   "shot": "shot_005",
+   "camera_move": "static",
+   "keys": [
+    "main"
+   ],
+   "actors": {
+    "dad": "sit_drive",
+    "maya": "sit_drive"
+   },
+   "train": null,
+   "crossing": {
+    "barrier": "up",
+    "lamps": false,
+    "driver": "hero_assets.crossing_anim"
+   }
+  },
+  {
+   "shot": "shot_006",
+   "camera_move": "static, lamps flash",
+   "keys": [
+    "main"
+   ],
+   "actors": {},
+   "train": null,
+   "crossing": {
+    "barrier": "up",
+    "lamps": true,
+    "driver": "hero_assets.crossing_anim"
+   }
+  },
+  {
+   "shot": "shot_007",
+   "camera_move": "tilt down with the arm",
+   "keys": [
+    "start",
+    "action",
+    "end"
+   ],
+   "actors": {
+    "dad": "sit_drive",
+    "maya": "sit_drive"
+   },
+   "train": null,
+   "crossing": {
+    "barrier": "down",
+    "lamps": true,
+    "driver": "hero_assets.crossing_anim"
+   }
+  },
+  {
+   "shot": "shot_008",
+   "camera_move": "slow push",
+   "keys": [
+    "main"
+   ],
+   "actors": {},
+   "train": {
+    "x": -130,
+    "wheels_and_rods": "hero_assets.loco_motion(L, dist=train_x + 400)",
+    "steam": "hero_assets.steam_plume(t=shot start)"
+   },
+   "crossing": {
+    "barrier": "down",
+    "lamps": true,
+    "driver": "hero_assets.crossing_anim"
+   }
+  },
+  {
+   "shot": "shot_009",
+   "camera_move": "push-in",
+   "keys": [
+    "main"
+   ],
+   "actors": {
+    "dad": "sit_drive",
+    "maya": "sit_drive"
+   },
+   "train": {
+    "x": -90,
+    "wheels_and_rods": "hero_assets.loco_motion(L, dist=train_x + 400)",
+    "steam": "hero_assets.steam_plume(t=shot start)"
+   },
+   "crossing": {
+    "barrier": "down",
+    "lamps": true,
+    "driver": "hero_assets.crossing_anim"
+   }
+  },
+  {
+   "shot": "shot_010",
+   "camera_move": "static",
+   "keys": [
+    "main"
+   ],
+   "actors": {
+    "dad": "sit_drive",
+    "maya": "sit_drive"
+   },
+   "train": {
+    "x": -80,
+    "wheels_and_rods": "hero_assets.loco_motion(L, dist=train_x + 400)",
+    "steam": "hero_assets.steam_plume(t=shot start)"
+   },
+   "crossing": {
+    "barrier": "down",
+    "lamps": true,
+    "driver": "hero_assets.crossing_anim"
+   }
+  },
+  {
+   "shot": "shot_011",
+   "camera_move": "quick push",
+   "keys": [
+    "main"
+   ],
+   "actors": {
+    "dad": "sit_drive",
+    "maya": "sit_drive"
+   },
+   "train": {
+    "x": -75,
+    "wheels_and_rods": "hero_assets.loco_motion(L, dist=train_x + 400)",
+    "steam": "hero_assets.steam_plume(t=shot start)"
+   },
+   "crossing": {
+    "barrier": "down",
+    "lamps": true,
+    "driver": "hero_assets.crossing_anim"
+   }
+  },
+  {
+   "shot": "shot_012",
+   "camera_move": "static, slight handheld",
+   "keys": [
+    "main"
+   ],
+   "actors": {
+    "maya": "run",
+    "dad": "hold_hand"
+   },
+   "train": {
+    "x": -60,
+    "wheels_and_rods": "hero_assets.loco_motion(L, dist=train_x + 400)",
+    "steam": "hero_assets.steam_plume(t=shot start)"
+   },
+   "crossing": {
+    "barrier": "down",
+    "lamps": true,
+    "driver": "hero_assets.crossing_anim"
+   }
+  },
+  {
+   "shot": "shot_013",
+   "camera_move": "crane up",
+   "keys": [
+    "start",
+    "action",
+    "end"
+   ],
+   "actors": {
+    "dad": "run",
+    "maya": "run"
+   },
+   "train": {
+    "x": -40,
+    "wheels_and_rods": "hero_assets.loco_motion(L, dist=train_x + 400)",
+    "steam": "hero_assets.steam_plume(t=shot start)"
+   },
+   "crossing": {
+    "barrier": "down",
+    "lamps": true,
+    "driver": "hero_assets.crossing_anim"
+   }
+  },
+  {
+   "shot": "shot_014",
+   "camera_move": "shake",
+   "keys": [
+    "main"
+   ],
+   "actors": {
+    "driver": "recoil"
+   },
+   "train": {
+    "x": -16,
+    "wheels_and_rods": "hero_assets.loco_motion(L, dist=train_x + 400)",
+    "steam": "hero_assets.steam_plume(t=shot start)"
+   },
+   "crossing": {
+    "barrier": "down",
+    "lamps": true,
+    "driver": "hero_assets.crossing_anim"
+   }
+  },
+  {
+   "shot": "shot_015",
+   "camera_move": "static, debris passes",
+   "keys": [
+    "start",
+    "contact",
+    "debris"
+   ],
+   "actors": {},
+   "train": {
+    "x": -7.6,
+    "wheels_and_rods": "hero_assets.loco_motion(L, dist=train_x + 400)",
+    "steam": "hero_assets.steam_plume(t=shot start)"
+   },
+   "crossing": {
+    "barrier": "down",
+    "lamps": true,
+    "driver": "hero_assets.crossing_anim"
+   }
+  },
+  {
+   "shot": "shot_016",
+   "camera_move": "slow push",
+   "keys": [
+    "main"
+   ],
+   "actors": {
+    "dad": "stand",
+    "maya": "stand"
+   },
+   "train": {
+    "x": 45,
+    "wheels_and_rods": "hero_assets.loco_motion(L, dist=train_x + 400)",
+    "steam": "hero_assets.steam_plume(t=shot start)"
+   },
+   "crossing": {
+    "barrier": "down",
+    "lamps": true,
+    "driver": "hero_assets.crossing_anim"
+   }
+  },
+  {
+   "shot": "shot_017",
+   "camera_move": "static",
+   "keys": [
+    "main"
+   ],
+   "actors": {},
+   "train": {
+    "x": -30,
+    "wheels_and_rods": "hero_assets.loco_motion(L, dist=train_x + 400)",
+    "steam": "hero_assets.steam_plume(t=shot start)"
+   },
+   "crossing": {
+    "barrier": "up",
+    "lamps": false,
+    "driver": "hero_assets.crossing_anim"
+   }
+  },
+  {
+   "shot": "shot_018",
+   "camera_move": "tracking with the train",
+   "keys": [
+    "main"
+   ],
+   "actors": {},
+   "train": {
+    "x": 50,
+    "wheels_and_rods": "hero_assets.loco_motion(L, dist=train_x + 400)",
+    "steam": "hero_assets.steam_plume(t=shot start)"
+   },
+   "crossing": {
+    "barrier": "down",
+    "lamps": false,
+    "driver": "hero_assets.crossing_anim"
+   }
+  },
+  {
+   "shot": "shot_019",
+   "camera_move": "static",
+   "keys": [
+    "main"
+   ],
+   "actors": {},
+   "train": {
+    "x": 75,
+    "wheels_and_rods": "hero_assets.loco_motion(L, dist=train_x + 400)",
+    "steam": "hero_assets.steam_plume(t=shot start)"
+   },
+   "crossing": {
+    "barrier": "down",
+    "lamps": false,
+    "driver": "hero_assets.crossing_anim"
+   }
+  },
+  {
+   "shot": "shot_020",
+   "camera_move": "slow arc",
+   "keys": [
+    "main"
+   ],
+   "actors": {
+    "dad": "point",
+    "maya": "stand"
+   },
+   "train": {
+    "x": 75,
+    "wheels_and_rods": "hero_assets.loco_motion(L, dist=train_x + 400)",
+    "steam": "hero_assets.steam_plume(t=shot start)"
+   },
+   "crossing": {
+    "barrier": "down",
+    "lamps": false,
+    "driver": "hero_assets.crossing_anim"
+   }
+  },
+  {
+   "shot": "shot_021",
+   "camera_move": "pan with the walk",
+   "keys": [
+    "walk",
+    "phone"
+   ],
+   "actors": {
+    "dad": "phone",
+    "maya": "stand"
+   },
+   "train": {
+    "x": 75,
+    "wheels_and_rods": "hero_assets.loco_motion(L, dist=train_x + 400)",
+    "steam": "hero_assets.steam_plume(t=shot start)"
+   },
+   "crossing": {
+    "barrier": "down",
+    "lamps": false,
+    "driver": "hero_assets.crossing_anim"
+   }
+  },
+  {
+   "shot": "shot_022",
+   "camera_move": "static",
+   "keys": [
+    "main"
+   ],
+   "actors": {},
+   "train": {
+    "x": 75,
+    "wheels_and_rods": "hero_assets.loco_motion(L, dist=train_x + 400)",
+    "steam": "hero_assets.steam_plume(t=shot start)"
+   },
+   "crossing": {
+    "barrier": "down",
+    "lamps": false,
+    "driver": "hero_assets.crossing_anim"
+   }
+  },
+  {
+   "shot": "shot_023",
+   "camera_move": "push-in",
+   "keys": [
+    "main"
+   ],
+   "actors": {
+    "maya": "stand",
+    "dad": "phone"
+   },
+   "train": {
+    "x": 75,
+    "wheels_and_rods": "hero_assets.loco_motion(L, dist=train_x + 400)",
+    "steam": "hero_assets.steam_plume(t=shot start)"
+   },
+   "crossing": {
+    "barrier": "down",
+    "lamps": false,
+    "driver": "hero_assets.crossing_anim"
+   }
+  },
+  {
+   "shot": "shot_024",
+   "camera_move": "pull back",
+   "keys": [
+    "main"
+   ],
+   "actors": {
+    "dad": "walk",
+    "maya": "walk"
+   },
+   "train": {
+    "x": 400,
+    "wheels_and_rods": "hero_assets.loco_motion(L, dist=train_x + 400)",
+    "steam": "hero_assets.steam_plume(t=shot start)"
+   },
+   "crossing": {
+    "barrier": "up",
+    "lamps": false,
+    "driver": "hero_assets.crossing_anim"
+   }
+  }
+ ]
+}

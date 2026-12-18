@@ -33,7 +33,7 @@ sh('sc01_hook', "When their car died on a level crossing,",
    ST(-120, barrier='down', lamps=True, steam=True), must=['car', 'train'], comp='car lower third, track leads to the train smoke upper left')
 sh('sc01_hook', "Maya's dad grabbed her hand",
    {'dad': A([-1.4, -2.5], [-0.2, -4.5], 'reach', 'fearful', target=[-0.8, -2.75, 0.95]), 'maya': A([-0.2, -2.6], [-1.4, -4.5], 'hold_hand', 'surprised', target=[-0.8, -2.75, 0.95])},
-   'MS', 'eye level', 'handheld push-in', C([-0.8, -6.8, 2.4], [-0.8, -2.5, 1.15], 30, 4.0), 'action: he takes her hand behind the stalled car',
+   'MS', 'eye level', 'handheld push-in', C([-0.8, -7.6, 1.75], [-0.8, -2.6, 1.45], 30, 4.0), 'action: he takes her hand behind the stalled car',
    ST(-100, barrier='down', lamps=True, steam=True), must=['dad', 'maya'],
    keys=[dict(name='start', characters={'dad': A(act='stand', expr='fearful')}), dict(name='action'), dict(name='end', characters={'dad': A([-1.6, -2.7], RUN_TO, 'run', 'fearful', t=0.2, target=None)})],
    comp='dad left third, Maya right third, car behind them')
@@ -62,14 +62,14 @@ sh('sc03_train', "Down the line, a steam train whistled.", {},
    ST(-130, barrier='down', lamps=True, steam=True), must=['train'], comp='loco centre, rails converge to it')
 # --- SC04 inside the car ---
 sh('sc04_inside', "He tried the key once.", seated('worried', 'fearful'),
-   'MCU', 'eye level through the windscreen', 'push-in', C([-0.2, 3.6, 1.95], [-0.05, -0.1, 1.95], 38, 4.0), 'tension: dad at the wheel, Maya beside him',
-   ST(-90, barrier='down', lamps=True, steam=True), must=['dad', 'maya'], comp='dad left third, Maya right, red lamp glow behind')
+   'MCU', 'inside, from the centre console', 'push-in', C([0.10, 0.80, 1.86], [-0.44, 0.22, 1.76], 20, 2.8), 'tension: dad at the wheel, roof and dome light over him (ref car 015)',
+   ST(-90, barrier='down', lamps=True, steam=True), must=['dad'], comp='dad under the roof lining, A-pillar and steering wheel framing him')
 sh('sc04_inside', "Then he stopped trying.", seated('angry', 'fearful'),
-   'CU', 'eye level through the side window', 'static', C([-2.6, 0.9, 2.2], [-0.6, -0.1, 2.2], 45, 2.8), 'decision on his face',
+   'CU', 'inside, from the dashboard', 'static', C([0.20, 0.62, 1.80], [-0.44, 0.22, 1.74], 17, 2.8), 'decision on his face (ref car 017)',
    ST(-80, barrier='down', lamps=True), must=['dad'], comp='face fills the upper half')
 sh('sc04_inside', "Get out. Now.", seated('angry', 'fearful'),
-   'MS', 'eye level, two-shot', 'quick push', C([0.0, 3.0, 1.95], [0.0, -0.1, 1.9], 32, 4.0), 'dialogue line, both faces readable',
-   ST(-75, barrier='down', lamps=True), must=['dad', 'maya'], comp='two faces side by side through the glass', min_dur=1.4)
+   'MS', 'inside, two-shot from the console', 'quick push', C([0.0, 0.84, 1.95], [0.0, -0.30, 1.76], 11, 4.0), 'dialogue line, both faces readable under the roof',
+   ST(-75, barrier='down', lamps=True), must=['dad', 'maya'], comp='two faces side by side, headliner and dome light above', min_dur=1.4)
 # --- SC05 the wrong instinct ---
 sh('sc05_wrongway', "Maya pulled the other way, down the line. Dad, it's coming!",
    {'maya': A([2.7, -2.2], [30, -3], 'run', 'fearful', t=0.25, target=[2.0, -2.25, 0.95]), 'dad': A([1.3, -2.3], [2.7, -2.2], 'hold_hand', 'angry', target=[2.0, -2.25, 0.95])},
@@ -92,12 +92,12 @@ sh('sc06_impact', "and threw every piece forward, down the line,", {},
    comp='train left, debris spray right')
 sh('sc06_impact', "exactly where Maya wanted to run.",
    {'dad': A([-12.0, -12.0], [20, 2], 'stand', 'worried'), 'maya': A([-11.3, -12.5], [20, 2], 'stand', 'surprised')},
-   'MS', 'eye level, over the shoulder', 'slow push', C([-16.5, -15.2, 1.7], [4, -2, 1.0], 32, 5.6), 'realisation: they look down the line at the wreck',
-   ST(45, car='debris', barrier='down', lamps=True, steam=True), must=['dad', 'maya'], comp='two-shot from behind, wreck far right')
+   'MS', 'eye level, reverse on their faces', 'slow push', C([-6.2, -9.0, 1.6], [-11.6, -12.3, 1.55], 35, 4.0), 'realisation: their faces as they look down the line at the wreck',
+   ST(45, car='debris', barrier='down', lamps=True, steam=True), must=['dad', 'maya'], comp='two faces looking past camera toward the wreck')
 # --- SC07 explanation ---
 sh('sc07_explain', "You see, a train can't swerve,", {},
-   'EWS', "bird's-eye", 'static', dict(loc=[-6, -4, 80], tgt=[-6, -4, 0], lens=26, fstop=16, euler=[0, 0, 1.5708]), 'explanation: the danger zone ahead of the train, the safe zone toward it and away from the rails',
-   ST(-30, zones=True, steam=True), must=['car', 'train'], comp='track horizontal, red zone ahead of the train, green zone beside and behind')
+   'EWS', 'high oblique', 'static', dict(loc=[-28, -40, 46], tgt=[-4, -2, 0], lens=24, fstop=16), 'explanation: the danger zone ahead of the train, the safe zone toward it and away from the rails',
+   ST(-30, zones=True, steam=True), must=['car', 'train'], comp='track diagonal, red zone ahead of the train, green zone beside and behind, hills on the horizon')
 sh('sc07_explain', "and it can't stop quickly.", {},
    'WS', 'low, side', 'tracking with the train', C([42, -15, 1.3], [52, 0, 2.2], 32, 8.0), 'the braking train sliding past',
    ST(50, car='debris', steam=True, barrier='down'), must=['train'], comp='loco crossing the frame left to right')
@@ -111,8 +111,8 @@ sh('sc08_rule', "So you run toward the train and away from the tracks.",
    ST(75, car='debris', barrier='down'), must=['dad', 'maya'], comp='dad points out of frame left, Maya watches')
 # --- SC09 the call ---
 sh('sc09_call', "Then he called the number on the blue sign by the crossing,",
-   {'dad': A([-4.3, -5.55], [-5.1, -5.6], 'phone', 'neutral'), 'maya': A([-3.5, -4.7], [-5.1, -5.6], 'stand', 'neutral')},
-   'MS', 'eye level', 'pan with the walk', C([-1.0, -9.2, 1.6], [-4.6, -5.6, 1.55], 32, 5.6), 'second rule: call the number on the sign',
+   {'dad': A([-4.0, -4.5], [-5.1, -5.6], 'phone', 'neutral'), 'maya': A([-3.3, -4.0], [-5.1, -5.6], 'stand', 'neutral')},
+   'MS', 'eye level, three-quarter front', 'pan with the walk', C([-3.4, -9.8, 1.6], [-4.5, -5.3, 1.6], 30, 5.6), 'second rule: call the number on the sign',
    ST(75, car='debris', barrier='down'), must=['dad', 'ens'],
    keys=[dict(name='walk', characters={'dad': A([-2.9, -6.9], [-5.1, -5.6], 'walk', 'neutral', t=0.3)}), dict(name='phone')],
    comp='sign and dad on the right third')
@@ -121,7 +121,7 @@ sh('sc09_call', "so the railway could stop the next train.", {},
    ST(75, car='debris', barrier='down'), must=['ens'], comp='sign fills the frame centre')
 # --- SC10 payoff ---
 sh('sc10_end', "Maya still thinks his rules are embarrassing.",
-   {'maya': A([-3.6, -6.6], [-1.8, -8.6], 'stand', 'smug'), 'dad': A([-4.3, -5.55], [-5.1, -5.6], 'phone', 'neutral')},
+   {'maya': A([-3.6, -6.6], [-1.8, -8.6], 'stand', 'smug'), 'dad': A([-4.0, -4.5], [-5.1, -5.6], 'phone', 'neutral')},
    'MCU', 'slightly low', 'push-in', C([-1.9, -8.7, 1.05], [-3.6, -6.6, 1.1], 50, 2.8), 'character beat: her eye-roll',
    ST(75, car='debris', barrier='down'), must=['maya'], comp='Maya large, dad soft behind')
 sh('sc10_end', "She also knows every one of them.",
@@ -129,7 +129,10 @@ sh('sc10_end', "She also knows every one of them.",
    'WS', 'eye level, in front', 'pull back', C([-0.8, -24.0, 1.7], [-0.8, -8.0, 1.6], 35, 8.0), 'payoff: walking home together, the crossing behind them',
    ST(400, car='debris', barrier='up'), must=['dad', 'maya'], comp='two figures on the road centre, crossing behind', transition='fade out', min_dur=2.2)
 
+REF = ['car/001', 'car/004', 'train/013', 'car/014', 'car/002', 'car/003', 'car/011', 'train/031', 'car/015', 'car/017', 'car/020', 'car/012',
+       'car/010', 'train/024', 'train/003', 'train/022', 'car/022', 'train/015', 'car/013', 'car/011', 'car/004', 'car/021', 'car/017', 'train/004']   # look/framing reference per shot (docs/reference_analysis/reference_db.json)
 t = 0.0
+for s, r in zip(S, REF): s['ref'] = r
 for s in S:
     s['start'] = round(t, 2); s['duration'] = round(max(s.pop('min_dur'), len(s['narration'].split()) / WPS + 0.2), 2); t += s['duration']
     s['location'] = 'loc_crossing_4417'
@@ -147,20 +150,34 @@ FILES = {
               'conflict: her instinct vs his rule', 'impact: debris goes forward', 'You see: the mechanism', 'rule restated', 'second rule: the call', 'payoff closes the opening image']),
  'narration.json': dict(voice='warm narrator, light irony, 2.8 words/s', lines=[dict(shot=s['id'], start=s['start'], text=s['narration']) for s in S]),
  'characters.json': {
-   'dad': dict(name='Dad', role='protagonist', base='goldman canon (shared/character-specs/goldman.json)', scale=1.20, look='brown hat, round glasses, navy body, cream apron, red tie', personality='rule-follower, calm under pressure', rig='sbl.Stick two-bone IK arms/legs, 12+ face expressions'),
-   'maya': dict(name='Maya', role='daughter, POV of the wrong instinct', base='goldman canon', scale=0.84, look='dark brown hair + ponytail, yellow body, light apron, no hat/glasses', personality='sharp, eye-rolls at rules, learns fast', rig='same rig'),
-   'driver': dict(name='Engine driver', role='witness', base='goldman canon', scale=1.15, look='navy cap and overalls', rig='same rig')},
+   'dad': dict(name='Dad', role='protagonist', source='kit cast card dump (skill/rick-stickman-3d -> skill/rick-stickman-blender/film_spec/wrong_way_cast)', scale_outside=1.25, scale_in_car=0.85,
+               look='brown hat, round glasses, navy body, cream apron, red tie, white face', personality='rule-follower, calm under pressure', poses='kit_cast index: run/talk/point/phone/sit_chair x front/back/side'),
+   'maya': dict(name='Maya', role='daughter, POV of the wrong instinct', source='kit cast card dump', scale_outside=1.25, scale_in_car=0.85, look='dark brown hair + ponytail, yellow body, white face', personality='sharp, eye-rolls at rules, learns fast'),
+   'driver': dict(name='Engine driver', role='witness', source='kit cast card dump', scale_outside=1.25, look='navy cap and overalls')},
  'locations.json': {'loc_crossing_4417': dict(desc='rural single-line heritage railway crossing a two-lane country road, autumn', axes='track along +X (train travels +X), road along Y',
    anchors=dict(car=[0, 0.2, 0.395], ens_sign=[-5.1, -5.6, 0], barrier_a=[4.4, -4.2, 1.15], barrier_b=[-4.4, 4.2, 1.15], signal_a=[4.1, -2.8, 0], signal_b=[-4.1, 2.8, 0], safe_zone=[-12, -12, 0]),
-   world='world_real.build(preset=autumn): terrain + flat rail corridor, 90 trees, 9k grass blades, far ridges, clouds, sun + haze')},
- 'props.json': {'car': dict(builder='rail_assets.car2', dims_m=[3.96, 1.72, 1.45], states=['stalled', 'debris']), 'loco': dict(builder='rail_assets.locomotive + loco_details', dims_m=[13.6, 3.0, 4.9]),
-   'carriage': dict(builder='rail_assets.carriage', dims_m=[10.5, 2.66, 3.6]), 'crossing': dict(builder='rail_assets.crossing(ens_side=-1)', states=dict(barrier=['up', 'down', '0..1'], lamps=[True, False])),
+   world='world_v2.build(preset=autumn, theme=warm_autumn): terrain + rail corridor, GN forest/bush/grass/flowers with per-shot masks (shot_mask), far ridges, clouds, sun, haze, grade')},
+ 'props.json': {'car': dict(builder='hero_assets.car3', dims_m=[4.47, 2.25, 1.86], states=['stalled', 'debris'], seats='hero_assets.CAR3_SEATS, cast at CAR_CAST_SCALE 0.85', glb='assets/catalogue.json storycar'), 'loco': dict(builder='rail_assets.locomotive + loco_details', dims_m=[13.6, 3.0, 4.9]),
+   'carriage': dict(builder='hero_assets.carriage2', dims_m=[12.96, 2.88, 3.81]), 'steam': dict(builder='hero_assets.steam_plume', note='volume puffs, deterministic in t'), 'crossing': dict(builder='rail_assets.crossing(ens_side=-1)', states=dict(barrier=['up', 'down', '0..1'], lamps=[True, False])),
    'track': dict(builder='rail_assets.track(300)')},
  'scenes.json': [dict(id=k, shots=[s['id'] for s in S if s['scene'] == k]) for k in dict.fromkeys(s['scene'] for s in S)],
  'shots.json': dict(film='wrong_way', fps=30, aspect='9:16', total_s=TOTAL, shots=S),
  'camera.json': dict(grammar='docs/CAMERA_GRAMMAR.md', lens_guide=dict(establishing='18-30mm', story='32-50mm', portrait='50-85mm', telephoto_reveal='85mm'), sensor_fit='VERTICAL 36mm (9:16)',
    rules=['every shot has a visual objective', 'size changes by at least one step between cuts', 'escape direction always screen-left to keep the train side consistent', 'must_see subjects pass the camera_frame gate']),
- 'lighting.json': dict(preset='autumn late afternoon', sun=dict(az=-130, el=32), look='Filmic Medium High Contrast, haze, warm key / cool sky fill', continuity='one sun for the whole film'),
- 'render_config.json': dict(storyboard=dict(engine='CYCLES', device='CPU', res=[720, 1280], samples=24, denoise=True), final=dict(res=[1080, 1920], fps=30, note='not approved yet - no animation render'))}
+ 'lighting.json': dict(preset='autumn late afternoon', theme='warm_autumn (world_v2.THEMES)', look='AgX Punchy, mist haze on geometry, warm key / cool sky fill, cards graded apart (white faces stay white)', continuity='one sun and one theme for the whole film'),
+ 'animation.json': dict(note='per-shot motion plan; storyboard renders the key poses, an animation render is not approved yet',
+   shots=[dict(shot=s['id'], camera_move=s['movement'], keys=[k['name'] for k in s['keys']] or ['main'], actors={c: d.get('act', 'stand') for c, d in s['characters'].items()},
+               train=dict(x=s['state'].get('train_x'), wheels_and_rods='hero_assets.loco_motion(L, dist=train_x + 400)', steam='hero_assets.steam_plume(t=shot start)') if s['state'].get('train_x', -400) > -400 else None,
+               crossing=dict(barrier=s['state'].get('barrier'), lamps=s['state'].get('lamps'), driver='hero_assets.crossing_anim')) for s in S]),
+ 'audio.json': dict(voice=dict(style='warm narrator, light irony', pace_wps=WPS, lines=[dict(shot=s['id'], start=s['start'], text=s['narration']) for s in S]),
+   sfx=[dict(at='shot_004', cue='engine cough, splutter, silence'), dict(at='shot_006', cue='crossing bells, loop to shot_013'), dict(at='shot_007', cue='barrier motor whirr'),
+        dict(at='shot_008', cue='steam whistle, distant chuff'), dict(at='shot_009', cue='starter motor click x1'), dict(at='shot_014', cue='brakes screech, horn'),
+        dict(at='shot_015', cue='impact crunch, debris rain'), dict(at='shot_021', cue='phone dial tone'), dict(at='shot_024', cue='birdsong, wind in leaves')],
+   ambience='autumn countryside wind, birds; inside the car muffled', music='none in the hook; soft piano from shot_020 to the end', mix='narration -14 LUFS, sfx under voice'),
+ 'subtitles.json': dict(style='ref captions: 1-2 words per beat, bold white, centre at 62 % height, black outline', cues=[
+   dict(shot=s['id'], start=round(s['start'] + i * s['duration'] / max(1, (len(s['narration'].split()) + 1) // 2), 2),
+        end=round(s['start'] + (i + 1) * s['duration'] / max(1, (len(s['narration'].split()) + 1) // 2), 2), text=' '.join(s['narration'].split()[2 * i:2 * i + 2]))
+   for s in S for i in range((len(s['narration'].split()) + 1) // 2)]),
+ 'render_config.json': dict(storyboard=dict(engine='CYCLES', device='CPU', res=[720, 1280], samples=24, denoise=True, theme='warm_autumn', blender='4.2 (5.0 compatible via tools/bcompat.py)'), final=dict(res=[1080, 1920], fps=30, note='not approved yet - no animation render'))}
 for nm, d in FILES.items(): json.dump(d, open(os.path.join(HERE, nm), 'w'), indent=1)
 print(len(S), 'shots', TOTAL, 's', sum(max(1, len(s['keys'])) for s in S), 'frames')

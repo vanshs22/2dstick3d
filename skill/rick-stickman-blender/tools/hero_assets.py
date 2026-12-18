@@ -72,9 +72,9 @@ def car3(name='storycar', color='#2f62b0', interior=True, plate='WRG 744'):
         cut += [_extrude_profile(f'{name}_w{i}', w, W + 0.6, CUT) for i, w in enumerate(CAR3_WIN)]
         cut += [_extrude_profile(f'{name}_ws', [(1.05, 1.10), (1.50, 1.10), (1.50, 2.0), (0.80, 2.0), (0.58, 1.70)], W - 0.30, CUT, TB),          # windscreen
                 _extrude_profile(f'{name}_rw', [(-2.3, 1.14), (-1.9, 1.14), (-1.9, 1.74), (-2.3, 1.74)], W - 0.34, CUT)]                       # tailgate glass
-    _bevel([body], 0.06, 4)                       # soften the shell first: a bevel after the cuts is wider than the 4 cm walls and refills the windscreen
-    for c in cut:
+    for c in cut:   # exact booleans first; a bevel BEFORE them leaves a stray sheet inside the cabin (blocked the cast cameras), a wide one after them refills the glass openings
         m = body.modifiers.new('cut_' + c.name, 'BOOLEAN'); m.object = c; m.solver = 'EXACT'
+    bv = body.modifiers.new('soften', 'BEVEL'); bv.width = 0.015; bv.segments = 2; bv.limit_method = 'ANGLE'; bv.angle_limit = math.radians(40)
     for c in cut: c.hide_render = True; c.hide_viewport = True
     for s in (-1, 1):
         for i, w in enumerate(CAR3_WIN):
@@ -118,6 +118,8 @@ def car3(name='storycar', color='#2f62b0', interior=True, plate='WRG 744'):
         IN = M('car_interior', '#2c2d33', rough=0.8); SE = M('car_seat3', '#5a5650', rough=0.95); HL = M('headliner', '#cfcac0', rough=0.95); DASH = M('dash', '#26272c', rough=0.7)
         R.box((2.45, W - 0.18, 0.04), (-0.72, 0, 1.775), HL)                                                           # headliner
         R.box((0.22, 0.14, 0.03), (-0.6, 0, 1.75), M('dome', '#fff6dc', emit='#fff6dc', es=3.0), bevel=0.01)          # dome light
+        ld = bpy.data.lights.new(f'{name}_cabin', 'AREA'); ld.shape = 'RECTANGLE'; ld.size, ld.size_y = 1.6, 1.0; ld.energy = 30; ld.color = (1.0, 0.93, 0.82)
+        cl = bpy.data.objects.new(f'{name}_cabin', ld); sbl.link(cl); R._add(cl, (-0.1, 0, 1.70), (0, 0, 0))                               # warm cabin fill: interiors read like the refs
         R.box((3.1, W - 0.16, 0.06), (-0.45, 0, 0.485), M('carpet', '#1f2024', rough=1.0))                              # floor
         R.box((0.50, W - 0.20, 0.30), (0.88, 0, 0.98), DASH, bevel=0.06)                                               # dashboard
         R.box((0.30, 0.42, 0.16), (0.78, 0.44, 1.14), DASH, bevel=0.05)                                                # binnacle
