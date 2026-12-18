@@ -1,0 +1,13 @@
+==LOG== [0s] start branch=claude/peaceful-maxwell-y030s6 part=1-180 tag=val res=540x960 samples=64
+NVIDIA GeForce RTX 3060, 570.211.01
+==LOG== [48s] source ok
+==LOG== [48s] apt Processing triggers for libc-bin (2.35-0ubuntu3.6) ...
+==LOG== [48s] blender: /opt/blender-4.2.3-linux-x64/blender 
+==LOG== [48s] render 1-180, 2426 s allowed
+==LOG== [78s] frames 0/180 |  | 
+==LOG== [108s] frames 0/180 |  | 
+==LOG== [138s] frames 0/180 |  | 
+==LOG== [168s] frames 1/180 | ModuleNotFoundError: No module named 'cards_blender' cycles device OPTIX ['NVIDIA GeForce RTX 3060']  | 
+==LOG== [168s] blender done: 1 frames; Traceback (most recent call last): ModuleNotFoundError: No module named 'cards_blender' 
+==OUT== val.render.log 48
+==LOG== [168s] all done
