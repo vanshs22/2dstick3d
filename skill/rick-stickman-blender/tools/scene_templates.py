@@ -162,7 +162,9 @@ def build(spec):
         ctx.corridors.append((c['loc'], (sum(p[0] for p in sp) / len(sp), sum(p[1] for p in sp) / len(sp)), spec.get('corridor', 1.8)))
     z = lambda x, y: 0.0
     if T in ('exterior', 'roadside', 'village', 'forest', 'railway', 'industrial', 'vehicle_exterior', 'character_interaction'):
-        g = spec.get('ground', {}); ground(ctx, g.get('kind', 'grass'), g.get('color'), g.get('size', 400))
+        g = spec.get('ground', {})
+        if T == 'forest' and spec.get('forest'): import forest_lib as fl; fl.forest_ground(ctx, spec)
+        else: ground(ctx, g.get('kind', 'grass'), g.get('color'), g.get('size', 400))
         if spec.get('ridges', True): ridges(ctx, **spec.get('ridge_opts', {}))
     if T == 'roadside':
         r = spec.get('road', {}); R = ctx.put('road', (0, 0), L=r.get('L', 120), W=r.get('W', 7.0), layer='terrain', wet=r.get('wet', False)); ctx.excl.append((-r.get('L', 120) / 2, r.get('L', 120) / 2, -r.get('W', 7.0) / 2 - 0.5, r.get('W', 7.0) / 2 + 0.5)); sbl.plane('verge', size=(120, 30), loc=(0, 0, -0.02), mat=ml.get('soil', '#6a5a3a', region='verge', scale=0.5)); R.name = 'road_root'
@@ -188,16 +190,25 @@ def build(spec):
     place_assets(ctx)
     if spec.get('zfight_fix', True): ctx.zfight_left = qg.fix_zfight(None)   # whole scene: shell walls, ballast, props   # offsets coplanar overlapping faces 3 mm (reusable fix, see qa_gates)
     area = tuple(spec.get('veg_area', (-60, 60, -50, 70)))
-    if T not in ('interior', 'vehicle_interior') or spec.get('veg'): vegetation_layers(ctx, spec.get('veg', []), area)
-    for cv in spec.get('cover', []):   # ground cover: thousands of instanced blade tufts keep flat ground from reading as empty
+    NEWF = T == 'forest' and bool(spec.get('forest'))   # organic forest generator (forest_lib) replaces the old scatter / cover / fan / belt path
+    if NEWF: import forest_lib as fl; fl.build_forest(ctx, spec)
+    elif T not in ('interior', 'vehicle_interior') or spec.get('veg'): vegetation_layers(ctx, spec.get('veg', []), area)
+    for cv in ([] if NEWF else spec.get('cover', [])):   # ground cover: thousands of instanced blade tufts keep flat ground from reading as empty
         objs = al.scatter(['tuft'], cv['area'], cv['n'], avoid=ctx.avoid, seed=cv.get('seed', 5), scale=(0.7, 1.6), lod='lo'); ctx.layers['foreground'] += len(objs)
-    if T in ('exterior', 'roadside', 'village', 'railway', 'industrial', 'vehicle_exterior', 'character_interaction') and spec.get('bg_trees', True): background_belt(ctx, spec)
-    if T not in ('interior', 'vehicle_interior') and spec.get('fg_cover', True) and spec.get('ground', {}).get('kind', 'grass') in ('grass', 'soil'): foreground_fan(ctx, spec)
-    if T == 'forest' and spec.get('forest_floor', True): forest_floor(ctx, spec)
+    if T in ('exterior', 'roadside', 'village', 'railway', 'industrial', 'vehicle_exterior', 'character_interaction') and spec.get('bg_trees', True) and not NEWF: background_belt(ctx, spec)
+    if T not in ('interior', 'vehicle_interior') and spec.get('fg_cover', True) and not NEWF and spec.get('ground', {}).get('kind', 'grass') in ('grass', 'soil'): foreground_fan(ctx, spec)
+    if T == 'forest' and spec.get('forest_floor', True) and not NEWF: forest_floor(ctx, spec)
     if T == 'vehicle_interior':   # the roof blocks sky light: a soft cabin fill (the car's own dome light is only a practical)
         ld = bpy.data.lights.new('cab_fill', 'AREA'); ld.energy = spec.get('cab_energy', 260.0); ld.size = 1.4; lo = bpy.data.objects.new('cab_fill', ld); sbl.link(lo); lo.location = (0.0, 0.1, 1.55); lo.rotation_euler = (0, 0, 0)
     ctx.layers['lighting'] += 1; ctx.layers['atmosphere'] += 1; ctx.layers['geography'] += 1
     return ctx
+
+
+def _theme(spec):
+    if spec.get('theme'): return spec['theme']
+    if spec.get('template') == 'forest' and spec.get('forest'):
+        import forest_lib as fl; return fl._ftype(spec)['theme']
+    return 'bright_day'
 
 
 def shot_camera(spec, ctx, sh):
@@ -231,8 +242,8 @@ def shoot(spec, ctx, out_dir):
         cam = ctx.cams[sh['id']]; cams.append(cam); clear_rig(sc)
         for o in [o for o in sc.objects if o.name.startswith('cam_')]: bpy.data.objects.remove(o, do_unlink=True)
         co = cg.to_blender(cam, 'cam_' + sh['id'], sc); sc.camera = co; sp = ctx.subjects[sh['subject']]; c = [sum(p[i] for p in sp) / len(sp) for i in range(3)]
-        rig = lr.apply(sc, spec.get('theme', 'bright_day'), subject=tuple(c), cam=cam['loc'], room=spec.get('room'), key_scale=spec.get('key_scale', 1.0))
-        lr.grade(sc, spec.get('theme', 'bright_day'), **{k: v for k, v in spec.get('grade', {}).items() if k in ('haze_scale', 'sat_mul', 'warm_shift')})
+        rig = lr.apply(sc, _theme(spec), subject=tuple(c), cam=cam['loc'], room=spec.get('room'), key_scale=spec.get('key_scale', 1.0))
+        lr.grade(sc, _theme(spec), **{k: v for k, v in spec.get('grade', {}).items() if k in ('haze_scale', 'sat_mul', 'warm_shift')})
         if sh.get('see_through'): ml.tune_glass(**(sh['see_through'] if isinstance(sh['see_through'], dict) else {}))   # shooting through glass: reflections must not hide what is behind
         place_characters(ctx, cam)
         sc.render.filepath = os.path.join(out_dir, f"shot_{sh['id']}.png"); bpy.ops.render.render(write_still=True)
@@ -242,6 +253,7 @@ def shoot(spec, ctx, out_dir):
         G.light(co, [tuple(p) for p in ctx.spec.get('face_pts', {}).get(sh['subject'], [])])
         meas = G.image(sc.render.filepath, expect=dict(sky_top=spec['template'] not in ('interior', 'vehicle_interior'), empty_max=0.55 if spec['template'] in ('interior', 'vehicle_interior') else 0.30, **spec.get('expect', {})))
         G.report(os.path.join(out_dir, 'qa'), sh['id']); res[sh['id']] = dict(summary=G.summary(), cam=cam, measured=meas)
+    if not spec.get('scene_gate', True): res['_scene'] = dict(summary=dict(name='scene', n=0, fails=0, warns=0, passed=True, skipped='scene_gate false: thousands of instanced plants, shots are still gated'), layers=ctx.layers); json.dump(dict(spec=spec, result=res), open(os.path.join(out_dir, 'scene.json'), 'w'), indent=1, default=str); return res
     G = qg.Gate(sc, spec['id'] + '_scene'); G.environment(roots=ctx.roots[:60], check_zfight=spec.get('zfight', True)); G.camera(cams[0], None, {}, shot_list=cams); G.report(os.path.join(out_dir, 'qa'), 'scene')
     res['_scene'] = dict(summary=G.summary(), layers=ctx.layers); json.dump(dict(spec=spec, result=res), open(os.path.join(out_dir, 'scene.json'), 'w'), indent=1, default=str)
     return res

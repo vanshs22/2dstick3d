@@ -3,6 +3,7 @@
 import sys, os, json, math, argparse
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
 import bpy, sbl, materials_lib as ml, assets_lib as al, lighting_rigs as lr
+import forest_lib  # noqa: registers the organic species + understory kinds in the CATALOGUE
 from mathutils import Vector
 ap = argparse.ArgumentParser(); ap.add_argument('--out', required=True); ap.add_argument('--only', default=''); ap.add_argument('--res', default='360x300'); ap.add_argument('--samples', type=int, default=16)
 a = ap.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]); os.makedirs(a.out, exist_ok=True)

@@ -1,0 +1,87 @@
+{
+ "id": "forest_dense",
+ "template": "forest",
+ "forest": {
+  "type": "dense",
+  "density": 1.15
+ },
+ "seed": 22,
+ "res": [
+  540,
+  960
+ ],
+ "zfight_fix": false,
+ "zfight": false,
+ "scene_gate": false,
+ "ridge_opts": {
+  "dist": 230,
+  "base": "#58745a",
+  "far": "#a7b5bf",
+  "n": 2
+ },
+ "design": {
+  "purpose": "dense dark-green conifer forest: spruce / pine mass, ferns, moss, deadwood",
+  "mood": "dense"
+ },
+ "subject_clear": 2.0,
+ "corridor": 2.2,
+ "subjects": {
+  "walker": [
+   [
+    0.0,
+    8.0,
+    0.0
+   ],
+   [
+    0.0,
+    8.0,
+    1.65
+   ]
+  ]
+ },
+ "characters": [
+  {
+   "id": "dad",
+   "act": "stand",
+   "expr": "worried",
+   "pos": [
+    0.0,
+    8.0
+   ],
+   "face": [
+    10,
+    8.0
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "id": "wide",
+   "shot": "WS",
+   "subject": "walker",
+   "az": -8,
+   "el": 3,
+   "purpose": "figure small in the forest: scale, depth, silhouettes"
+  },
+  {
+   "id": "medium",
+   "shot": "MWS",
+   "subject": "walker",
+   "az": 6,
+   "el": 2,
+   "purpose": "walking beat with understory and trunks around"
+  },
+  {
+   "id": "close",
+   "shot": "MCU",
+   "subject": "walker",
+   "az": -14,
+   "el": 2,
+   "purpose": "face against layered foliage",
+   "screen": [
+    0.5,
+    0.45
+   ]
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+==LOG== [0s] start branch=claude/peaceful-maxwell-y030s6 part=1-180 tag=val res=405x720 samples=64
+NVIDIA GeForce RTX 3060, 570.211.01
+==LOG== [30s] source ok
+==LOG== [37s] apt Processing triggers for libc-bin (2.35-0ubuntu3.6) ...
+==LOG== [37s] blender: /opt/blender-4.2.3-linux-x64/blender 
+==LOG== [37s] render 1-180, 3035 s allowed
+python -m ensurepip: error: unrecognized arguments: -q
+[notice] To update, run: /opt/blender-4.2.3-linux-x64/4.2/python/bin/python3.11 -m pip install --upgrade pip
+==LOG== [40s] pillow: 13.0.0
+==LOG== [70s] frames 0/180 |  | 
+==LOG== [100s] frames 0/180 |  | 
+==LOG== [130s] frames 0/180 |  | 
+==LOG== [160s] frames 1/180 |  | Time:00:09.88 
+==LOG== [190s] frames 1/180 |  | Time:00:06.19 
+==LOG== [220s] frames 1/180 |  | Time: 
+==LOG== [250s] frames 1/180 |  | Time: 
+==LOG== [280s] frames 1/180 |  | Time: 
+==LOG== [310s] frames 1/180 |  | Time: 
+==LOG== [340s] frames 1/180 |  | Time: 
+==LOG== [370s] frames 1/180 |  | Time: 
+==LOG== [400s] frames 1/180 |  | Time: 
+==LOG== [430s] frames 1/180 |  | Time: 
+==LOG== [460s] frames 1/180 |  | Time: 
+==LOG== [490s] frames 1/180 |  | Time: 
+==LOG== [520s] frames 1/180 |  | Time: 
+==LOG== [550s] frames 1/180 |  | Time: 
+==LOG== [580s] frames 2/180 |  | Time: 
+==LOG== [610s] frames 3/180 |  | Time:00:00.18 

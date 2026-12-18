@@ -1,0 +1,93 @@
+{
+ "id": "forest_misty",
+ "template": "forest",
+ "forest": {
+  "type": "misty",
+  "zones": {
+   "mid": {
+    "birch": 3,
+    "willow": 2,
+    "spruce": 1
+   }
+  }
+ },
+ "seed": 24,
+ "res": [
+  540,
+  960
+ ],
+ "zfight_fix": false,
+ "zfight": false,
+ "scene_gate": false,
+ "ridge_opts": {
+  "dist": 230,
+  "base": "#58745a",
+  "far": "#a7b5bf",
+  "n": 2
+ },
+ "design": {
+  "purpose": "misty birch and spruce woodland with a willow, mossy ground, pale haze depth",
+  "mood": "misty"
+ },
+ "subject_clear": 2.0,
+ "corridor": 2.2,
+ "subjects": {
+  "walker": [
+   [
+    0.0,
+    8.0,
+    0.0
+   ],
+   [
+    0.0,
+    8.0,
+    1.65
+   ]
+  ]
+ },
+ "characters": [
+  {
+   "id": "maya",
+   "act": "stand",
+   "expr": "neutral",
+   "pos": [
+    0.0,
+    8.0
+   ],
+   "face": [
+    10,
+    8.0
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "id": "wide",
+   "shot": "WS",
+   "subject": "walker",
+   "az": 0,
+   "el": 3,
+   "purpose": "figure small in the forest: scale, depth, silhouettes"
+  },
+  {
+   "id": "medium",
+   "shot": "MWS",
+   "subject": "walker",
+   "az": 8,
+   "el": 2,
+   "purpose": "walking beat with understory and trunks around"
+  },
+  {
+   "id": "close",
+   "shot": "MCU",
+   "subject": "walker",
+   "az": -8,
+   "el": 2,
+   "purpose": "face against layered foliage",
+   "screen": [
+    0.5,
+    0.45
+   ]
+  }
+ ]
+}

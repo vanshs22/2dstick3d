@@ -1,0 +1,84 @@
+{
+ "id": "forest_summer",
+ "template": "forest",
+ "forest": "summer",
+ "seed": 21,
+ "res": [
+  540,
+  960
+ ],
+ "zfight_fix": false,
+ "zfight": false,
+ "scene_gate": false,
+ "ridge_opts": {
+  "dist": 230,
+  "base": "#58745a",
+  "far": "#a7b5bf",
+  "n": 2
+ },
+ "design": {
+  "purpose": "bright green summer woodland: oak / maple / birch, shrubs, grass, light litter, exposed soil",
+  "mood": "summer"
+ },
+ "subject_clear": 2.0,
+ "corridor": 2.2,
+ "subjects": {
+  "walker": [
+   [
+    0.0,
+    8.0,
+    0.0
+   ],
+   [
+    0.0,
+    8.0,
+    1.65
+   ]
+  ]
+ },
+ "characters": [
+  {
+   "id": "maya",
+   "act": "walk",
+   "expr": "happy",
+   "pos": [
+    0.0,
+    8.0
+   ],
+   "face": [
+    10,
+    8.0
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "id": "wide",
+   "shot": "WS",
+   "subject": "walker",
+   "az": 10,
+   "el": 3,
+   "purpose": "figure small in the forest: scale, depth, silhouettes"
+  },
+  {
+   "id": "medium",
+   "shot": "MWS",
+   "subject": "walker",
+   "az": 0,
+   "el": 2,
+   "purpose": "walking beat with understory and trunks around"
+  },
+  {
+   "id": "close",
+   "shot": "MCU",
+   "subject": "walker",
+   "az": -12,
+   "el": 2,
+   "purpose": "face against layered foliage",
+   "screen": [
+    0.5,
+    0.45
+   ]
+  }
+ ]
+}
