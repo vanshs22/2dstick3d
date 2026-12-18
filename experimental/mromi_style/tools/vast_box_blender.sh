@@ -22,7 +22,8 @@ if [ "$SCENE" = film_from_spec.py ]; then export MODELS=/w/models PBR=/w/pbr; py
 mkdir -p /out/fr_$TAG; A=${PART%-*}; B=${PART#*-}
 LEFT=$(( ${BOX_END_EPOCH:-$(( $(date +%s) + 1500 ))} - $(date +%s) - 150 )); log "render $PART, $LEFT s allowed"
 if [ "$SCENE" = film_from_spec.py ]; then XARGS="--spec $SPECJ"; else XARGS="--grass $GRASS"; fi
-if [ "$SCENE" = validate_scenes.py ]; then   # scene-template validation stills on the GPU (Cycles): ONLY=forest,kitchen; each shot comes back as a JPG
+if [ "$SCENE" = validate_scenes.py ]; then
+  PYB=$(ls /opt/blender-*/*/python/bin/python3* 2>/dev/null | head -1); [ -n "$PYB" ] && { $PYB -m ensurepip -q 2>&1 | tail -1; $PYB -m pip install -q pillow 2>&1 | tail -1; }; log "pillow: $($PYB -c 'import PIL;print(PIL.__version__)' 2>&1 | tail -1)"   # scene-template validation stills on the GPU (Cycles): ONLY=forest,kitchen; each shot comes back as a JPG
   ( timeout $LEFT $BL -b -noaudio -P /w/skill/rick-stickman-blender/scenes/validate_scenes.py -- --out /out/fr_$TAG --gpu --only ${ONLY:-forest} --res $RES --samples $SAMPLES ) >/tmp/bl.log 2>&1 &
 else
 ( timeout $LEFT $BL -b -noaudio -P /w/skill/rick-stickman-blender/scenes/$SCENE -- --out /out/fr_$TAG --gpu --frames $PART --res $RES --samples $SAMPLES $XARGS ${NOMB:+--nomb} ) >/tmp/bl.log 2>&1 &
@@ -31,7 +32,7 @@ PR=$!
 while kill -0 $PR 2>/dev/null; do sleep 30; log "frames $(ls /out/fr_$TAG 2>/dev/null | wc -l)/$(( B - A + 1 )) | $(grep -a -E '^\[t |cycles device|Error|Traceback' /tmp/bl.log | tail -2 | tr '\n' ' ' | cut -c1-200) | $(grep -a -o 'Time:[0-9:.]* ' /tmp/bl.log | tail -1)"; done
 log "blender done: $(ls /out/fr_$TAG | wc -l) frames; $(grep -a -E 'Error|Traceback' /tmp/bl.log | head -3 | tr '\n' ' ' | cut -c1-300)"
 grep -a -E "^\[t |cycles device|Saved:|Time:" /tmp/bl.log | tail -30 > /out/$TAG.render.log
-for f in /out/fr_$TAG/*/shot_*.png; do [ -f "$f" ] && ffmpeg -y -loglevel error -i "$f" -q:v 3 "/out/${TAG}_$(basename $(dirname $f))_$(basename ${f%.png}).jpg"; done
+for f in /out/fr_$TAG/*/shot_*.png; do [ -f "$f" ] && ffmpeg -y -loglevel error -i "$f" -q:v 5 "/out/${TAG}_$(basename $(dirname $f))_$(basename ${f%.png}).jpg"; done
 for f in /out/fr_$TAG/*/qa/*.md; do [ -f "$f" ] && cp "$f" "/out/${TAG}_$(basename $(dirname $(dirname $f)))_qa_$(basename $f)"; done
 N=$(ls /out/fr_$TAG/f_*.png 2>/dev/null | wc -l)
 if [ "$N" -gt 0 ]; then ffmpeg -y -loglevel error -framerate 30 -start_number $A -i /out/fr_$TAG/f_%04d.png -c:v libx264 -crf 16 -preset medium -pix_fmt yuv420p /out/$TAG.mp4; fi
