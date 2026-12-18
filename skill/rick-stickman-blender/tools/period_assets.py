@@ -24,14 +24,23 @@ def model_t_car(name='model_t_car', color='#16181a', top=True, seed=1):
     """open touring car c.1910: ladder frame, upright body with two bench seats, tall flat windscreen, brass radiator and lamps, running boards, wooden wheels"""
     R = Rig(name); body = _m('painted_metal', color, 'body'); blk = _m('painted_metal', '#101112', 'fender'); brass = _m('metal', '#b8903a', 'brass', rough=0.3); lea = _m('leather', '#3a2a1e', 'seat')
     R.box((3.2, 1.0, 0.1), (0, 0, 0.5), _m('metal', '#1d1d20', 'frame')); R.box((0.06, 1.5, 0.06), (1.05, 0, 0.42), _m('metal', '#1d1d20', 'axle')); R.box((0.06, 1.5, 0.06), (-0.95, 0, 0.42), _m('metal', '#1d1d20', 'axle'))
-    R.box((0.95, 0.76, 0.55), (1.05, 0, 0.95), body, bevel=0.05); R.box((0.18, 0.62, 0.62), (1.6, 0, 0.9), brass, bevel=0.03); R.box((0.04, 0.5, 0.5), (1.7, 0, 0.9), _m('metal', '#7a5a22', 'grille'))   # hood + radiator
+    # hood: narrow, slightly tapered, louvred sides; cowl behind it; tall narrow brass radiator shell with cap and honeycomb core
+    R.box((0.9, 0.56, 0.5), (0.98, 0, 0.98), body, bevel=0.05); R.box((0.5, 0.7, 0.42), (0.42, 0, 0.98), body, bevel=0.05)
+    for sgn in (-1, 1):
+        for k in range(7): R.box((0.025, 0.012, 0.22), (0.7 + k * 0.1, sgn * 0.285, 1.02), blk)
+    R.box((0.1, 0.44, 0.66), (1.5, 0, 1.0), brass, bevel=0.035); R.box((0.02, 0.36, 0.56), (1.56, 0, 0.99), _m('metal', '#2a2420', 'core'))
+    for k in range(8): R.box((0.012, 0.012, 0.54), (1.572, -0.16 + k * 0.046, 0.99), brass)
+    for k in range(5): R.box((0.012, 0.34, 0.012), (1.572, 0, 0.78 + k * 0.1), brass)
+    R.cyl(0.04, 0.05, (1.5, 0, 1.36), brass, axis='z', seg=14); R.cyl(0.018, 0.03, (1.5, 0, 1.4), brass, axis='z', seg=10)   # filler cap
+    R.box((0.04, 0.2, 0.05), (1.57, 0, 0.58), brass)   # crank slot
     R.box((1.55, 1.04, 0.5), (-0.55, 0, 0.88), body, bevel=0.04); R.box((1.5, 0.98, 0.04), (-0.55, 0, 1.15), lea)  # passenger body, bench
     R.box((0.1, 0.9, 0.72), (-0.05, 0, 1.4), lea, rot=(0, rad(-8), 0)); R.box((0.1, 0.9, 0.6), (-1.15, 0, 1.4), lea, rot=(0, rad(-8), 0))   # seat backs
     R.box((0.04, 0.84, 0.5), (0.6, 0, 1.45), _m('glass', None, 'wind')); [R.box((0.04, 0.04, 0.55), (0.6, s * 0.43, 1.45), brass) for s in (-1, 1)]; R.box((0.05, 0.9, 0.04), (0.6, 0, 1.72), brass)
     for s in (-1, 1):
         R.box((2.4, 0.22, 0.04), (0.1, s * 0.66, 0.55), blk, bevel=0.01)   # running board
         for x in (1.05, -0.95): R.box((0.62, 0.26, 0.04), (x, s * 0.7, 0.8), blk, rot=(0, rad(18 if x > 0 else -18) * 0, 0), bevel=0.02); R.box((0.62, 0.04, 0.3), (x, s * 0.84, 0.66), blk, bevel=0.01)   # fenders
-        R.sph(0.09, (1.65, s * 0.42, 1.12), brass); R.cyl(0.1, 0.1, (1.6, s * 0.42, 1.12), brass, axis='x', seg=16)   # head lamps
+        R.cyl(0.095, 0.15, (1.5, s * 0.40, 1.28), brass, axis='x', seg=24); R.cyl(0.075, 0.02, (1.585, s * 0.40, 1.28), _m('glass', None, 'lens'), axis='x', seg=24); R.box((0.03, 0.03, 0.14), (1.45, s * 0.34, 1.14), blk)   # head lamp
+        R.cyl(0.05, 0.1, (-1.55, s * 0.4, 1.0), brass, axis='x', seg=12)   # tail lamp
     for x, y in ((1.05, 1), (1.05, -1), (-0.95, 1), (-0.95, -1)): _wheel_w(R, 0.38, x, y * 0.82, 0.38, y)
     R.cyl(0.12, 0.03, (0.45, 0, 1.2), blk, axis='x', seg=24, r2=0.12); R.box((0.04, 0.04, 0.4), (0.55, 0, 1.0), blk, rot=(0, rad(35), 0))   # steering wheel + column
     R.cyl(0.02, 0.2, (1.78, 0, 0.55), _m('metal', '#8a8a8a', 'crank'), axis='x', seg=8)
@@ -180,21 +189,41 @@ def belt_machine(name='belt_machine', col='#3c5a48'):
     R.cyl(0.05, 4.0, (0.45, 0.0, 4.4), ir, 'y', seg=10); R.cyl(0.32, 0.14, (0.45, -0.06, 4.4), ir, 'y', seg=28); return R.root
 
 
-def assembly_line(name='assembly_line', L=14.0, n=7, progress=(0, 1, 2, 3, 4, 5, 6), rails=True, seed=1):
-    """moving chassis line c.1913: floor rails, chain, n chassis at increasing completeness: frame -> axles -> engine -> wheels -> radiator -> body -> finished"""
-    R = Rig(name); fr = _m('metal', '#232326', 'frame'); wood = _m('wood', '#8a6a3a', 'wood'); ch = _m('metal', '#6a6e74', 'chain'); bl = _m('mechanical', '#2c2e32', 'engine'); brass = _m('metal', '#b8903a', 'brass', rough=0.3)
-    if rails: R.box((L, 1.2, 0.04), (0, 0, 0.04), _m('concrete', '#6a665e', 'trench')); [R.box((L, 0.06, 0.06), (0, s * 0.55, 0.1), _m('metal', '#44474c', 'rail')) for s in (-1, 1)]; R.box((L, 0.05, 0.05), (0, 0, 0.14), ch)
+def _chassis(R, x, p, fr, wood):
+    """one Model T chassis at completeness p (0 trestles+frame, 1 axles+springs, 2 engine+gearbox, 3 wheels, 4 radiator+steering, 5 fenders+body tub, 6 seats, screen, lamps = finished): C-channel rails with flange lips,
+    cross members, transverse leaf springs, front/rear axles with diff housing, engine block + head + manifold, wooden wheels, brass radiator, steering column, running boards."""
+    bl = _m('mechanical', '#2c2e32', 'engine', wear=0.5); brass = _m('metal', '#b8903a', 'brass', rough=0.3); sp = _m('metal', '#3a3c40', 'spring', rough=0.45); blk = _m('painted_metal', '#15171a', 'bodyblk', wear=0.2)
+    for sy in (-1, 1):   # C-channel rails: web + two lips; kicked up over the axles
+        R.box((2.6, 0.012, 0.14), (x, sy * 0.38, 0.6), fr, bevel=0.004); R.box((2.6, 0.06, 0.012), (x, sy * 0.38 - sy * 0.03, 0.67), fr); R.box((2.6, 0.06, 0.012), (x, sy * 0.38 - sy * 0.03, 0.53), fr)
+    for dx in (-1.2, -0.45, 0.25, 0.75, 1.2): R.box((0.06, 0.8, 0.06), (x + dx, 0, 0.6), fr, bevel=0.004)
+    if p <= 1: [R.box((0.5, 0.4, 0.25), (x + dx, 0, 0.35), wood, bevel=0.01) for dx in (-0.8, 0.8)]   # trestles: the chassis still on blocks
+    if p >= 1:
+        for dx in (-0.8, 0.85):
+            R.cyl(0.03, 1.5, (x + dx, 0, 0.4), fr, 'y', seg=10)   # axle
+            for sy in (-1, 1): R.box((0.06, 0.06, 0.08), (x + dx, sy * 0.38, 0.5), fr); R.box((0.36, 0.05, 0.02), (x + dx, sy * 0.38, 0.56 + (0.02 if dx > 0 else 0)), sp, bevel=0.004)   # leaf spring stacks
+        R.sph((0.09, 0.09, 0.09), (x - 0.8, 0, 0.4), fr); R.cyl(0.02, 0.8, (x - 0.4, 0, 0.42), fr, 'x', seg=8)   # diff housing + propeller shaft
+    if p >= 2: R.box((0.62, 0.46, 0.38), (x + 0.72, 0, 0.88), bl, bevel=0.03); R.box((0.5, 0.4, 0.07), (x + 0.72, 0, 1.1), bl, bevel=0.02); R.cyl(0.03, 0.55, (x + 0.72, 0.22, 0.98), fr, 'x', seg=8); R.box((0.5, 0.35, 0.18), (x + 0.2, 0, 0.78), bl, bevel=0.03)   # block, head, manifold, gearbox
+    if p >= 3: [_wheel_w(R, 0.38, x + dx, s * 0.8, 0.38, s) for dx in (-0.8, 0.85) for s in (-1, 1)]
+    if p >= 4: R.box((0.22, 0.52, 0.62), (x + 1.28, 0, 0.95), brass, bevel=0.03); R.cyl(0.02, 0.9, (x - 0.15, 0.2, 1.1), fr, 'z', seg=8); R.cyl(0.18, 0.02, (x - 0.15, 0.2, 1.58), blk, 'z', seg=20)   # radiator + steering column + wheel
+    if p >= 5: R.box((1.3, 0.95, 0.5), (x - 0.4, 0, 1.0), blk, bevel=0.04); R.box((0.8, 0.5, 0.45), (x + 0.75, 0, 1.15), blk, bevel=0.05)
+    for sy in ((-1, 1) if p >= 5 else ()): R.box((0.5, 0.2, 0.03), (x + 1.15, sy * 0.62, 0.75), blk, rot=(0, 0.2, 0.0)); R.box((2.0, 0.22, 0.03), (x - 0.1, sy * 0.62, 0.66), blk)   # fenders + running board
+    if p >= 6: R.box((0.1, 0.9, 0.6), (x - 0.9, 0, 1.5), _m('leather', '#3a2a1e', 'seat'), rot=(0, rad(-8), 0)); R.box((0.04, 0.84, 0.5), (x + 0.35, 0, 1.5), _m('glass', None, 'wind')); [R.cyl(0.07, 0.05, (x + 1.25, sy * 0.4, 1.12), brass, 'x', seg=14) for sy in (-1, 1)]
+
+
+def assembly_line(name='assembly_line', L=14.0, n=7, progress=(0, 1, 2, 3, 4, 5, 6), rails=True, seed=1, rope=True):
+    """moving chassis line c.1913: floor rails, a hauling rope (or chain) with a winch drum at the far end, n chassis at increasing completeness (see _chassis), parts trolleys beside the line"""
+    R = Rig(name); fr = _m('painted_metal', '#26282b', 'frame', wear=0.3); wood = _m('wood', '#8a6a3a', 'wood'); ch = _m('metal', '#6a6e74', 'chain'); rp = _m('fabric', '#a58a5c', 'rope', variation=0.3)
+    if rails:
+        R.box((L + 0.6, 1.5, 0.03), (0, 0, 0.015), _m('concrete', '#5f5c56', 'trench', scale=0.8)); [R.box((L, 0.06, 0.08), (0, s * 0.6, 0.07), _m('metal', '#44474c', 'rail')) for s in (-1, 1)]
+        if rope:
+            R.cyl(0.028, L + 1.5, (0, 0, 0.22), rp, 'x', seg=10)   # rope
+            for k in range(int(L // 2)): R.box((0.08, 0.1, 0.1), (-L / 2 + 1 + k * 2.0, 0, 0.16), fr)   # rope guides
+            R.cyl(0.32, 0.9, (L / 2 + 1.4, 0, 0.55), _m('wood', '#6a4a2a', 'drum'), 'y', seg=24); R.cyl(0.06, 1.3, (L / 2 + 1.4, 0, 0.55), fr, 'y', seg=10)   # winch drum
+            for sy in (-1, 1): R.box((0.1, 0.1, 0.8), (L / 2 + 1.4, sy * 0.62, 0.4), fr)
+            R.box((0.06, 0.06, 0.8), (L / 2 + 1.4, 0.75, 0.9), fr, rot=(rad(60), 0, 0))   # crank handle
+        else: R.box((L, 0.05, 0.05), (0, 0, 0.14), ch)
     gap = L / n
-    for i in range(n):
-        x = -L / 2 + gap * (i + 0.5); p = progress[i]
-        R.box((2.5, 0.07, 0.1), (x, 0.38, 0.6), fr); R.box((2.5, 0.07, 0.1), (x, -0.38, 0.6), fr); [R.box((0.06, 0.8, 0.08), (x + dx, 0, 0.6), fr) for dx in (-1.2, -0.3, 0.7, 1.2)]
-        for dx in (-0.8, 0.7) if p >= 1 else (): R.box((0.06, 1.35, 0.06), (x + dx, 0, 0.45), fr)
-        if p >= 2: R.box((0.7, 0.5, 0.45), (x + 0.75, 0, 0.88), bl, bevel=0.04); R.cyl(0.14, 0.1, (x + 0.4, 0, 0.9), bl, 'x', seg=16)
-        if p >= 3: [_wheel_w(R, 0.38, x + dx, s * 0.78, 0.38, s) for dx in (-0.8, 0.7) for s in (-1, 1)]
-        if p >= 4: R.box((0.2, 0.55, 0.6), (x + 1.2, 0, 0.95), brass, bevel=0.02)
-        if p >= 5: R.box((1.3, 0.95, 0.5), (x - 0.35, 0, 0.98), _m('painted_metal', '#16181a', 'body'), bevel=0.04)
-        if p >= 6: R.box((0.1, 0.9, 0.6), (x - 0.9, 0, 1.45), _m('leather', '#3a2a1e', 'seat'), rot=(0, rad(-8), 0)); R.box((0.04, 0.84, 0.5), (x + 0.1, 0, 1.45), _m('glass', None, 'wind'))
-        if p <= 1: R.box((0.5, 0.4, 0.25), (x + 0.2, 0, 0.35), wood)   # trestle: chassis still on blocks
+    for i in range(n): _chassis(R, -L / 2 + gap * (i + 0.5), progress[i], fr, wood)
     return R.root
 
 
@@ -316,21 +345,30 @@ def cafe_table(name='cafe_table', col='#2a2a2c'):
 
 
 def kahn_factory(name='kahn_factory', w=48.0, d=22.0, floors=4, seed=1):
-    """reinforced-concrete frame factory c.1910 (Albert Kahn type, e.g. Highland Park): exposed piers and floor slabs, near-continuous steel-sash glazing in small panes, flat roof with water tank and parapet"""
-    R = Rig(name); fh = 4.6; H = fh * floors; cc = _m('concrete', '#a8a49a', 'pier'); gl = _m('glass', '#8fb0b8', 'pane', alpha=0.4, rough=0.08); fr = _m('metal', '#24302a', 'sash'); yf = -d / 2
-    R.box((w, d, H), (0, 0, H / 2), _m('concrete', '#8e8a80', 'core')); n = int(w // 4.5); pw = w / n
-    for k in range(floors + 1): R.box((w + 0.2, 0.34, 0.5), (0, yf - 0.12, k * fh + 0.25), cc)    # floor slabs
-    for i in range(n + 1): R.box((0.55, 0.4, H), (-w / 2 + i * pw, yf - 0.14, H / 2), cc)             # piers
+    """reinforced-concrete frame factory c.1910 (Albert Kahn type, e.g. Highland Park): exposed piers + floor slabs, brick spandrels under near-continuous steel-sash glazing (dark reflective glass over a lit interior),
+    stair/lift tower, parapet, roof sawtooth monitors, water tank on legs, loading dock with canopy and gates, painted name sign."""
+    R = Rig(name); rnd = random.Random(seed); fh = 4.6; H = fh * floors; cc = _m('concrete', '#b2aea2', 'pier', variation=0.25, wear=0.3); sp = _m('brick', '#8a4a38', 'spandrel', scale=0.22, variation=0.35, wear=0.3)
+    gl = _m('glass', '#4d6670', 'pane', alpha=0.55, rough=0.06); fr = _m('painted_metal', '#1d2a24', 'sash', rough=0.5); yf = -d / 2; inner = _m('plastic', '#5a5148', 'innerwall', variation=0.1, wear=0, bump=0)
+    R.box((w, d, H), (0, 0, H / 2), inner); n = int(w // 4.5); pw = w / n
+    for k in range(floors + 1): R.box((w + 0.3, 0.45, 0.6), (0, yf - 0.16, k * fh + 0.3), cc, bevel=0.02)    # floor slabs
+    for i in range(n + 1): R.box((0.7, 0.5, H), (-w / 2 + i * pw, yf - 0.18, H / 2), cc, bevel=0.02)       # piers
     for f in range(floors):
-        z0 = f * fh + 0.7; hh = fh - 1.2
+        z0 = f * fh + 1.1; hh = fh - 1.7
         for i in range(n):
-            x = -w / 2 + (i + 0.5) * pw; R.box((pw - 0.6, 0.05, hh), (x, yf - 0.02, z0 + hh / 2), gl)
-            for q in range(1, 4): R.box((0.04, 0.08, hh), (x - (pw - 0.6) / 2 + q * (pw - 0.6) / 4, yf - 0.06, z0 + hh / 2), fr)
-            for q in range(1, 5): R.box((pw - 0.6, 0.08, 0.04), (x, yf - 0.06, z0 + q * hh / 5), fr)
-    R.box((w + 0.5, d + 0.5, 0.5), (0, 0, H + 0.25), cc); R.box((w, 0.3, 0.9), (0, yf - 0.1, H + 0.9), cc)
-    R.cyl(2.2, 3.2, (w / 3, 3, H + 2.2), _m('wood', '#5a4a38', 'tank'), 'z', seg=24); [R.cyl(2.25, 0.08, (w / 3, 3, H + 0.9 + z), _m('metal', '#222222', 'hoop'), 'z', seg=24) for z in (0.6, 1.6, 2.6)]
-    R.box((3.0, 3.0, 3.4), (-w / 3, 4, H + 2.2), cc); R.box((5.0, 0.3, 3.0), (-w / 2 + 6, yf - 0.1, 1.5), _m('wood', '#2a2a22', 'gate')); R.box((5.4, 0.4, 0.4), (-w / 2 + 6, yf - 0.15, 3.2), cc)
-    t = sbl.text(f'{name}_sign', 'FORD MOTOR COMPANY', (0, yf - 0.28, H + 0.9), size=1.1, color='#e8e2d0', rot=(math.pi / 2, 0, 0)); t.location.x -= 9.8; R._add(t, tuple(t.location), tuple(t.rotation_euler)); return R.root
+            x = -w / 2 + (i + 0.5) * pw; gw = pw - 0.8
+            R.box((gw, 0.18, 0.55), (x, yf - 0.1, f * fh + 0.85), sp, bevel=0.01)   # brick spandrel panel under the glass
+            R.box((gw, 0.05, hh), (x, yf - 0.02, z0 + hh / 2), gl)
+            for q in range(1, 5): R.box((0.04, 0.08, hh), (x - gw / 2 + q * gw / 5, yf - 0.07, z0 + hh / 2), fr)
+            for q in range(1, 6): R.box((gw, 0.08, 0.04), (x, yf - 0.07, z0 + q * hh / 6), fr)
+            if rnd.random() < 0.35: R.box((gw * 0.5, 0.04, hh * 0.55), (x + gw * 0.15, yf - 0.1, z0 + hh * 0.55), _m('plastic', '#ffe3a0', 'lit', variation=0, wear=0, bump=0, rough=0.5), rot=(0, 0, 0))   # lit interior behind some panes
+    R.box((w + 0.8, d + 0.8, 0.5), (0, 0, H + 0.25), cc); R.box((w + 0.6, 0.35, 1.0), (0, yf - 0.25, H + 0.95), cc, bevel=0.02)
+    for i in range(3): R.box((w / 4, d * 0.34, 2.2), (-w / 3 + i * w / 3, d * 0.12, H + 1.35), cc, bevel=0.03); R.box((w / 4 - 0.4, 0.05, 1.6), (-w / 3 + i * w / 3, d * 0.12 + d * 0.17, H + 1.5), _m('glass', '#7a98a4', 'monitor', alpha=0.5))   # sawtooth monitors
+    R.box((4.2, 4.2, H + 4.0), (-w / 2 + 3.0, yf + 3.0, (H + 4.0) / 2), cc, bevel=0.03); R.box((3.6, 0.05, H * 0.7), (-w / 2 + 3.0, yf + 0.88, H * 0.45), gl)   # stair tower
+    for k in range(4): R.cyl(0.14, 3.0, (w / 3 + (k % 2) * 3.4 - 1.7, 3 + (k // 2) * 3.4 - 1.7, H + 1.5), _m('wood', '#5a4a38', 'leg'), 'z', seg=8)
+    R.cyl(2.3, 3.4, (w / 3, 3, H + 4.5), _m('wood', '#5a4a38', 'tank', scale=0.2), 'z', seg=28); [R.cyl(2.35, 0.08, (w / 3, 3, H + 3.2 + z), _m('metal', '#222222', 'hoop'), 'z', seg=28) for z in (0.5, 1.7, 2.9)]; R.cyl(2.5, 0.5, (w / 3, 3, H + 6.4), _m('painted_metal', '#3a342c', 'lid'), 'z', r2=0.3, seg=28)
+    R.box((w * 0.5, 4.0, 0.3), (w * 0.12, yf - 2.0, 4.4), _m('painted_metal', '#2a3a32', 'dockcanopy', rough=0.55), bevel=0.02); [R.cyl(0.1, 4.4, (w * 0.12 - w * 0.25 + k * w * 0.125, yf - 3.8, 2.2), _m('painted_metal', '#2a3a32', 'dockpost'), 'z', seg=10) for k in range(5)]   # loading dock canopy
+    for k in range(4): R.box((3.2, 0.2, 3.2), (-w / 2 + 11 + k * 3.8, yf - 0.1, 1.6), _m('wood', '#2a2a22', 'gate', scale=0.3), bevel=0.01)   # dock doors
+    R.box((w * 0.5, 1.2, 0.9), (w * 0.12, yf - 0.2, H + 0.95), _m('plastic', '#d9d3c0', 'signband', variation=0, wear=0.05, bump=0)); t = sbl.text(f'{name}_sign', 'FORD MOTOR COMPANY', (w * 0.12, yf - 0.62, H + 0.95), size=0.9, color='#1a1a1a', rot=(math.pi / 2, 0, 0)); R._add(t, tuple(t.location), tuple(t.rotation_euler)); return R.root
 
 
 def flywheel_magneto(name='flywheel_magneto', r=0.2, col='#2a2a2e'):
@@ -342,7 +380,27 @@ def flywheel_magneto(name='flywheel_magneto', r=0.2, col='#2a2a2e'):
     return R.root
 
 
+def factory_clock(name='factory_clock', r=0.5):
+    """large wall clock for a works: brass-black bezel, white enamel dial, 12 numerals, minute ticks, black spade hands + slim second hand, wall bracket"""
+    R = Rig(name); face = _m('ceramic', '#efeadb', 'dial'); bez = _m('metal', '#2a2a2a', 'bezel', rough=0.35)
+    R.cyl(r, 0.06, (0, 0, 0), face, 'y', seg=48); R.cyl(r * 1.08, 0.05, (0, 0.02, 0), bez, 'y', seg=48); R.cyl(r * 0.96, 0.03, (0, -0.035, 0), face, 'y', seg=48)
+    for k in range(60):
+        a = k * math.pi / 30; big = k % 5 == 0; ln = r * (0.1 if big else 0.05); R.box((0.008 if not big else 0.016, 0.004, ln), (math.sin(a) * r * (0.86 - ln / 2 / r + 0.04), -0.052, math.cos(a) * r * (0.86 - ln / 2 / r + 0.04)), _m('plastic', '#151515', 'tick', variation=0, wear=0, bump=0), rot=(0, a, 0))
+    for k in range(12):
+        a = k * math.pi / 6; num = str(12 if k == 0 else k); t = sbl.text(f'{name}_n{k}', num, (math.sin(a) * r * 0.68, -0.056, math.cos(a) * r * 0.68), size=r * 0.17, color='#151515', rot=(math.pi / 2, 0, 0)); R._add(t, tuple(t.location), tuple(t.rotation_euler))
+    R.box((0.03, 0.01, r * 0.5), (-r * 0.12, -0.06, r * 0.2), _m('plastic', '#111111', 'hand'), rot=(0, rad(35), 0)); R.box((0.02, 0.01, r * 0.72), (r * 0.2, -0.062, r * 0.1), _m('plastic', '#111111', 'hand'), rot=(0, rad(-70), 0)); R.box((0.008, 0.01, r * 0.8), (0.0, -0.064, -r * 0.2), _m('plastic', '#a01010', 'hand2'), rot=(0, rad(160), 0)); R.cyl(0.025, 0.02, (0, -0.066, 0), bez, 'y', seg=12)
+    return R.root
+
+
+def steam_loco(name='steam_loco', **k):
+    import rail_assets as ra; return ra.locomotive(name).root
+def carriage(name='carriage', L=10.5, **k):
+    import rail_assets as ra; return ra.carriage(name, L).root
+
+
 FAMILIES = {   # kind -> (builder, nominal (w,d,h) m, tags). 'era:' tags feed studio/catalogue.py
+ 'steam_loco': (steam_loco, (11, 2.8, 4.2), 'vehicle railway era:1900s transport'), 'carriage': (carriage, (10.5, 2.7, 3.4), 'vehicle railway era:1900s transport'),
+ 'factory_clock': (factory_clock, (1.1, 0.12, 1.1), 'interior industrial decor era:1900s'),
  'kahn_factory': (kahn_factory, (48, 22.6, 20), 'building industrial era:1910s'), 'flywheel_magneto': (flywheel_magneto, (0.4, 0.4, 0.1), 'machinery prop era:1910s'),
  'horse_carriage': (horse_carriage, (3.2, 1.3, 2.0), 'vehicle street era:1900s transport'), 'model_t_car': (model_t_car, (3.6, 1.7, 1.95), 'vehicle street road era:1900s transport'), 'gas_lamp': (gas_lamp, (0.5, 0.5, 4.1), 'street era:1900s lighting'),
  'period_shopfront': (period_shopfront, (6.5, 9, 11.5), 'building street shop era:1900s'), 'cobble_road': (cobble_road, (60, 8, 0.15), 'road terrain era:1900s'), 'telegraph_pole': (telegraph_pole, (1.6, 0.3, 7), 'street era:1900s'),

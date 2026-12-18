@@ -1,0 +1,47 @@
+{
+ "summary": {
+  "name": "interior_1940s_scene",
+  "n": 4,
+  "fails": 0,
+  "warns": 1,
+  "passed": true
+ },
+ "findings": [
+  {
+   "stage": "environment",
+   "gate": "z_fight",
+   "sev": "info",
+   "why": "no coplanar overlapping faces",
+   "fix": "offset the coplanar faces by 2-5 mm along the normal, or delete the hidden one",
+   "data": {
+    "n": 0
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "pendant_lamp: underside 0.83 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.829999876022339
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "count",
+   "sev": "info",
+   "why": "270 mesh objects",
+   "fix": "",
+   "data": {}
+  },
+  {
+   "stage": "camera",
+   "gate": "shot",
+   "sev": "info",
+   "why": "MWS lens 14.7 f/5.6 purpose: the whole parlour: sideboard, armchair, rug, lamp",
+   "fix": "",
+   "data": {}
+  }
+ ]
+}

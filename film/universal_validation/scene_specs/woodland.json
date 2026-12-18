@@ -1,0 +1,155 @@
+{
+ "id": "woodland",
+ "template": "forest",
+ "forest": "summer",
+ "seed": 54,
+ "res": [
+  540,
+  960
+ ],
+ "zfight_fix": false,
+ "zfight": false,
+ "scene_gate": false,
+ "ridge_opts": {
+  "dist": 230,
+  "base": "#58745a",
+  "far": "#a7b5bf",
+  "n": 2
+ },
+ "design": {
+  "purpose": "a summer woodland path: oak maple birch, shrubs, grass, light litter",
+  "mood": "summer"
+ },
+ "subject_clear": 1.0,
+ "corridor": 2.2,
+ "subjects": {
+  "walker": [
+   [
+    0.0,
+    8.0,
+    0.0
+   ],
+   [
+    0.0,
+    8.0,
+    1.65
+   ]
+  ]
+ },
+ "characters": [],
+ "shots": [
+  {
+   "id": "wide",
+   "shot": "WS",
+   "subject": "walker",
+   "camera": {
+    "loc": [
+     1.696,
+     1.197,
+     1.073
+    ],
+    "target": [
+     0.0,
+     8.0,
+     0.825
+    ],
+    "lens": 28.0,
+    "fstop": 8.0,
+    "focus": 7.015
+   },
+   "purpose": "the path through the wood",
+   "chars": [
+    {
+     "id": "dad",
+     "act": "walk",
+     "expr": "neutral",
+     "pos": [
+      0.0,
+      8.0,
+      0.0
+     ],
+     "face": [
+      10,
+      8.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "medium",
+   "shot": "MWS",
+   "subject": "walker",
+   "camera": {
+    "loc": [
+     -0.551,
+     2.761,
+     1.009
+    ],
+    "target": [
+     0.0,
+     8.0,
+     0.825
+    ],
+    "lens": 35.0,
+    "fstop": 5.6,
+    "focus": 5.271
+   },
+   "purpose": "dad walking",
+   "chars": [
+    {
+     "id": "dad",
+     "act": "walk",
+     "expr": "neutral",
+     "pos": [
+      0.0,
+      8.0,
+      0.0
+     ],
+     "face": [
+      10,
+      8.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "close",
+   "shot": "MCU",
+   "subject": "walker",
+   "camera": {
+    "loc": [
+     0.898,
+     2.905,
+     1.006
+    ],
+    "target": [
+     0.0,
+     8.0,
+     0.825
+    ],
+    "lens": 55.0,
+    "fstop": 2.8,
+    "focus": 5.177
+   },
+   "purpose": "a close look",
+   "chars": [
+    {
+     "id": "dad",
+     "act": "walk",
+     "expr": "neutral",
+     "pos": [
+      0.0,
+      8.0,
+      0.0
+     ],
+     "face": [
+      10,
+      8.0
+     ]
+    }
+   ]
+  }
+ ],
+ "cast_dir": "/home/user/2dstick3d/skill/rick-stickman-blender/film_spec/universal_validation/cast",
+ "bounds": null
+}

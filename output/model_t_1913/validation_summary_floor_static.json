@@ -1,0 +1,38 @@
+{
+ "floor_static": {
+  "shot_001": {
+   "name": "floor_static_shot_001",
+   "n": 8,
+   "fails": 2,
+   "warns": 0,
+   "passed": false
+  },
+  "shot_004": {
+   "name": "floor_static_shot_004",
+   "n": 6,
+   "fails": 0,
+   "warns": 0,
+   "passed": true
+  },
+  "_scene": {
+   "name": "scene",
+   "n": 0,
+   "fails": 0,
+   "warns": 0,
+   "passed": true,
+   "skipped": "scene_gate false: thousands of instanced plants, shots are still gated"
+  },
+  "_layers": {
+   "geography": 1,
+   "terrain": 0,
+   "main_structures": 14,
+   "supporting_structures": 3,
+   "vegetation": 0,
+   "foreground": 0,
+   "midground": 0,
+   "background": 0,
+   "atmosphere": 1,
+   "lighting": 1
+  }
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "street_modern": {
+  "wide": {
+   "name": "street_modern_wide",
+   "n": 6,
+   "fails": 0,
+   "warns": 0,
+   "passed": true
+  },
+  "medium": {
+   "name": "street_modern_medium",
+   "n": 7,
+   "fails": 1,
+   "warns": 0,
+   "passed": false
+  },
+  "close": {
+   "name": "street_modern_close",
+   "n": 6,
+   "fails": 0,
+   "warns": 0,
+   "passed": true
+  },
+  "_scene": {
+   "name": "street_modern_scene",
+   "n": 3,
+   "fails": 0,
+   "warns": 0,
+   "passed": true
+  },
+  "_layers": {
+   "geography": 1,
+   "terrain": 2,
+   "main_structures": 13,
+   "supporting_structures": 0,
+   "vegetation": 0,
+   "foreground": 7368,
+   "midground": 0,
+   "background": 153,
+   "atmosphere": 1,
+   "lighting": 1
+  }
+ }
+}

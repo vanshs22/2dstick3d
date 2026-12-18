@@ -48,8 +48,8 @@ hero objects 12-step modelling; background simplified at distance
 - foreman: bowler hat, waistcoat, bow tie
 
 ## Locations
-- floor_static: factory floor with chassis standing still on trestles
-- floor_line: the same hall with one moving chassis line along its length
-- bench: small workshop bench where the magneto line was first tried
+- floor_static: factory hall with chassis standing still on trestles, parts carried to them
+- floor_line: the same hall with one moving chassis line down its length
+- bench: a corner of the hall: the workbench where the magneto line was first tried
 - plant_exterior: the factory seen from a cobbled street c.1913
 

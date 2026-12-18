@@ -1,0 +1,44 @@
+{
+ "street_1905": {
+  "wide": {
+   "name": "street_1905_wide",
+   "n": 7,
+   "fails": 1,
+   "warns": 0,
+   "passed": false
+  },
+  "medium": {
+   "name": "street_1905_medium",
+   "n": 6,
+   "fails": 1,
+   "warns": 0,
+   "passed": false
+  },
+  "close": {
+   "name": "street_1905_close",
+   "n": 6,
+   "fails": 1,
+   "warns": 0,
+   "passed": false
+  },
+  "_scene": {
+   "name": "street_1905_scene",
+   "n": 5,
+   "fails": 3,
+   "warns": 0,
+   "passed": false
+  },
+  "_layers": {
+   "geography": 1,
+   "terrain": 2,
+   "main_structures": 20,
+   "supporting_structures": 0,
+   "vegetation": 0,
+   "foreground": 0,
+   "midground": 0,
+   "background": 3,
+   "atmosphere": 1,
+   "lighting": 1
+  }
+ }
+}

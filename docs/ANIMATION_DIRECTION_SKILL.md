@@ -1,0 +1,2 @@
+# Animation direction skill
+`film_spec.animation_tracks` writes per-shot tracks (camera moves, object motion: chassis chain, clock hands, carriage). Character acts: the kit vocabulary only (talk, walk, point, think, shrug, sit_chair). Overlay graphics (`studio/overlay.py`, `time_compare`) carry quantity claims. Not done: real animated renders of this film (storyboard stills only; no GPU render approved).

@@ -2,7 +2,7 @@
  "summary": {
   "name": "plant_exterior_shot_003",
   "n": 7,
-  "fails": 3,
+  "fails": 2,
   "warns": 0,
   "passed": false
  },
@@ -19,7 +19,7 @@
    "stage": "camera",
    "gate": "shot",
    "sev": "info",
-   "why": "EWS lens 21.0 f/11.0 purpose: geography: Ford's Highland Park plant opened in 1910 as a second home for the Mod",
+   "why": "WS lens 15 f/8.0 purpose: geography: Ford's Highland Park plant opened in 1910 as a second home for the Mod",
    "fix": "",
    "data": {}
   },
@@ -46,69 +46,69 @@
   {
    "stage": "image",
    "gate": "flat",
-   "sev": "fail",
-   "why": "luminance std 0.076",
+   "sev": "info",
+   "why": "luminance std 0.212",
    "fix": "add light/shadow contrast, depth haze, and material variation; the frame is a flat tone",
    "data": {
-    "v": 0.07617283449463008
+    "v": 0.21161775572440614
    }
   },
   {
    "stage": "image",
    "gate": "empty_region",
    "sev": "fail",
-   "why": "58% of the frame is flat / empty",
+   "why": "39% of the frame is flat / empty",
    "fix": "add geography / mid-ground / vegetation layer there (scatter with density zone) or reframe",
    "data": {
-    "frac": 0.578125,
+    "frac": 0.3871527777777778,
     "blocks": [
      [
       0.0,
       0.40625
      ],
      [
-      0.05555555555555555,
+      0.7777777777777778,
+      0.40625
+     ],
+     [
+      0.8333333333333334,
+      0.40625
+     ],
+     [
+      0.8888888888888888,
+      0.40625
+     ],
+     [
+      0.9444444444444444,
       0.40625
      ],
      [
       0.1111111111111111,
-      0.40625
+      0.4375
      ],
      [
       0.16666666666666666,
-      0.40625
+      0.4375
      ],
      [
-      0.2222222222222222,
-      0.40625
+      0.8333333333333334,
+      0.4375
      ],
      [
-      0.2777777777777778,
-      0.40625
+      0.8888888888888888,
+      0.4375
      ],
      [
-      0.3333333333333333,
-      0.40625
+      0.9444444444444444,
+      0.4375
      ],
      [
-      0.3888888888888889,
-      0.40625
+      0.0,
+      0.46875
      ],
      [
-      0.4444444444444444,
-      0.40625
-     ],
-     [
-      0.5,
-      0.40625
-     ],
-     [
-      0.5555555555555556,
-      0.40625
-     ],
-     [
-      0.6111111111111112,
-      0.40625
+      0.05555555555555555,
+      0.46875
      ]
     ]
    }
@@ -117,11 +117,11 @@
    "stage": "image",
    "gate": "palette",
    "sev": "info",
-   "why": "sat 0.58 warm 1.00",
+   "why": "sat 0.06 warm 0.52",
    "fix": "move the grade toward the reference (lighting_rigs.grade_toward) and check material colours first",
    "data": {
-    "sat": 0.5756874084472656,
-    "warm": 1.0
+    "sat": 0.05567068234086037,
+    "warm": 0.5235112847222222
    }
   }
  ]

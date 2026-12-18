@@ -1,0 +1,481 @@
+{
+ "spec": {
+  "id": "street_modern",
+  "template": "roadside",
+  "theme": "bright_day",
+  "seed": 53,
+  "res": [
+   360,
+   640
+  ],
+  "road": {
+   "L": 120,
+   "W": 7.0
+  },
+  "veg_area": [
+   -60,
+   60,
+   12,
+   60
+  ],
+  "ridge_opts": {
+   "dist": 200,
+   "base": "#8c9aa6",
+   "far": "#c4ced8"
+  },
+  "design": {
+   "purpose": "a modern city street: traffic light, LED lamps, glass towers, bus stop, cars",
+   "mood": "bright day",
+   "layers": "asphalt (terrain), cars towers (main), signals lamps stop bin cafe (support), ridge (background)"
+  },
+  "subject_clear": 1.0,
+  "corridor": 0.9,
+  "assets": [
+   {
+    "kind": "modern_sedan",
+    "at": [
+     -4.0,
+     -1.8
+    ],
+    "yaw": 0,
+    "subject": true,
+    "clear": 3.0,
+    "opts": {
+     "color": "#b3342a"
+    }
+   },
+   {
+    "kind": "modern_sedan",
+    "at": [
+     9.0,
+     1.8
+    ],
+    "yaw": 180,
+    "opts": {
+     "color": "#2f4f7f"
+    }
+   },
+   {
+    "kind": "traffic_light",
+    "at": [
+     6.0,
+     -4.7
+    ],
+    "yaw": 0
+   },
+   {
+    "kind": "street_light_led",
+    "at": [
+     -12,
+     -4.9
+    ],
+    "yaw": 0
+   },
+   {
+    "kind": "street_light_led",
+    "at": [
+     16,
+     -4.9
+    ],
+    "yaw": 0
+   },
+   {
+    "kind": "glass_tower",
+    "at": [
+     -14,
+     26
+    ]
+   },
+   {
+    "kind": "glass_tower",
+    "at": [
+     12,
+     32
+    ]
+   },
+   {
+    "kind": "glass_tower",
+    "at": [
+     34,
+     24
+    ]
+   },
+   {
+    "kind": "bus_stop",
+    "at": [
+     -6,
+     -5.6
+    ],
+    "yaw": 0
+   },
+   {
+    "kind": "bin_street",
+    "at": [
+     -1.8,
+     -5.4
+    ]
+   },
+   {
+    "kind": "cafe_table",
+    "at": [
+     2.4,
+     -6.2
+    ]
+   },
+   {
+    "kind": "cafe_table",
+    "at": [
+     3.6,
+     -6.4
+    ]
+   },
+   {
+    "kind": "neon_sign",
+    "at": [
+     -5.8,
+     -6.4
+    ],
+    "z": 2.4
+   }
+  ],
+  "subjects": {
+   "street": [
+    [
+     -18,
+     -7,
+     0
+    ],
+    [
+     20,
+     8,
+     12
+    ]
+   ],
+   "sedan": [
+    [
+     -6.3,
+     -2.8,
+     0
+    ],
+    [
+     -1.7,
+     -0.8,
+     1.7
+    ]
+   ],
+   "signal": [
+    [
+     5.5,
+     -5.2,
+     0
+    ],
+    [
+     6.5,
+     -4.2,
+     5.2
+    ]
+   ],
+   "dad": [
+    [
+     0.0,
+     -5.6,
+     0.0
+    ],
+    [
+     0.0,
+     -5.6,
+     1.78
+    ]
+   ]
+  },
+  "cast_dir": "/home/user/2dstick3d/skill/rick-stickman-blender/film_spec/universal_validation/cast",
+  "characters": [],
+  "bounds": null,
+  "shots": [
+   {
+    "id": "wide",
+    "shot": "WS",
+    "subject": "street",
+    "camera": {
+     "loc": [
+      -78.601,
+      -31.661,
+      7.8
+     ],
+     "target": [
+      1.0,
+      0.5,
+      6.0
+     ],
+     "lens": 28.0,
+     "fstop": 8.0,
+     "focus": 85.871
+    },
+    "purpose": "the street: cars, signals, towers, bus stop",
+    "chars": [
+     {
+      "id": "dad",
+      "act": "walk",
+      "expr": "neutral",
+      "pos": [
+       0.0,
+       -5.6,
+       0.0
+      ],
+      "face": [
+       10,
+       -5.6
+      ]
+     },
+     {
+      "id": "maya",
+      "act": "walk",
+      "expr": "happy",
+      "pos": [
+       -1.2,
+       -5.6,
+       0.0
+      ],
+      "face": [
+       10,
+       -5.6
+      ]
+     }
+    ]
+   },
+   {
+    "id": "medium",
+    "shot": "MWS",
+    "subject": "sedan",
+    "camera": {
+     "loc": [
+      -15.327,
+      -9.731,
+      1.575
+     ],
+     "target": [
+      -4.0,
+      -1.8,
+      0.85
+     ],
+     "lens": 35.0,
+     "fstop": 5.6,
+     "focus": 13.846
+    },
+    "purpose": "the red sedan at the lights",
+    "chars": [
+     {
+      "id": "dad",
+      "act": "walk",
+      "expr": "neutral",
+      "pos": [
+       0.0,
+       -5.6,
+       0.0
+      ],
+      "face": [
+       10,
+       -5.6
+      ]
+     },
+     {
+      "id": "maya",
+      "act": "walk",
+      "expr": "happy",
+      "pos": [
+       -1.2,
+       -5.6,
+       0.0
+      ],
+      "face": [
+       10,
+       -5.6
+      ]
+     }
+    ]
+   },
+   {
+    "id": "close",
+    "shot": "MCU",
+    "subject": "dad",
+    "camera": {
+     "loc": [
+      -1.909,
+      -10.845,
+      1.085
+     ],
+     "target": [
+      0.0,
+      -5.6,
+      0.89
+     ],
+     "lens": 55.0,
+     "fstop": 2.8,
+     "focus": 5.585
+    },
+    "purpose": "father and daughter walking by",
+    "chars": [
+     {
+      "id": "dad",
+      "act": "walk",
+      "expr": "neutral",
+      "pos": [
+       0.0,
+       -5.6,
+       0.0
+      ],
+      "face": [
+       10,
+       -5.6
+      ]
+     },
+     {
+      "id": "maya",
+      "act": "walk",
+      "expr": "happy",
+      "pos": [
+       -1.2,
+       -5.6,
+       0.0
+      ],
+      "face": [
+       10,
+       -5.6
+      ]
+     }
+    ]
+   }
+  ],
+  "samples": 16
+ },
+ "result": {
+  "wide": {
+   "summary": {
+    "name": "street_modern_wide",
+    "n": 6,
+    "fails": 0,
+    "warns": 0,
+    "passed": true
+   },
+   "cam": {
+    "loc": [
+     -71.8069839477539,
+     -44.99496841430664,
+     7.800000190734863
+    ],
+    "target": [
+     1.0,
+     0.5,
+     6.0
+    ],
+    "lens": 28.0,
+    "fstop": 8.0,
+    "focus": 85.871,
+    "shot": "WS",
+    "purpose": "the street: cars, signals, towers, bus stop",
+    "aspect": 0.5625,
+    "fov_v": 47.94,
+    "clear_note": "camera moved to clear column/prop (orbit 10 deg, dolly 1.00, lift 0.0)"
+   },
+   "measured": {
+    "sat": 0.41618818044662476,
+    "warm": 0.7275694444444445,
+    "std": 0.1913297891409702,
+    "empty": 0.1597222222222222,
+    "clip_hi": 0.0,
+    "clip_lo": 0.00453125
+   }
+  },
+  "medium": {
+   "summary": {
+    "name": "street_modern_medium",
+    "n": 7,
+    "fails": 1,
+    "warns": 0,
+    "passed": false
+   },
+   "cam": {
+    "loc": [
+     -15.327,
+     -9.731,
+     1.575
+    ],
+    "target": [
+     -4.0,
+     -1.8,
+     0.85
+    ],
+    "lens": 35.0,
+    "fstop": 5.6,
+    "focus": 13.846,
+    "shot": "MWS",
+    "purpose": "the red sedan at the lights",
+    "aspect": 0.5625
+   },
+   "measured": {
+    "sat": 0.3368266820907593,
+    "warm": 0.45559461805555557,
+    "std": 0.13559987052932615,
+    "empty": 0.1371527777777778,
+    "clip_hi": 0.0,
+    "clip_lo": 0.003459201388888889
+   }
+  },
+  "close": {
+   "summary": {
+    "name": "street_modern_close",
+    "n": 6,
+    "fails": 0,
+    "warns": 0,
+    "passed": true
+   },
+   "cam": {
+    "loc": [
+     -1.909,
+     -10.845,
+     1.085
+    ],
+    "target": [
+     0.0,
+     -5.6,
+     0.89
+    ],
+    "lens": 55.0,
+    "fstop": 2.8,
+    "focus": 5.585,
+    "shot": "MCU",
+    "purpose": "father and daughter walking by",
+    "aspect": 0.5625
+   },
+   "measured": {
+    "sat": 0.4045792520046234,
+    "warm": 0.5154470486111111,
+    "std": 0.15709840118350255,
+    "empty": 0.14583333333333334,
+    "clip_hi": 0.0,
+    "clip_lo": 0.00578125
+   }
+  },
+  "_scene": {
+   "summary": {
+    "name": "street_modern_scene",
+    "n": 3,
+    "fails": 0,
+    "warns": 0,
+    "passed": true
+   },
+   "layers": {
+    "geography": 1,
+    "terrain": 2,
+    "main_structures": 13,
+    "supporting_structures": 0,
+    "vegetation": 0,
+    "foreground": 7368,
+    "midground": 0,
+    "background": 153,
+    "atmosphere": 1,
+    "lighting": 1
+   }
+  }
+ }
+}

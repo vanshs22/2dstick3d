@@ -1,0 +1,576 @@
+{
+ "spec": {
+  "id": "street_1905",
+  "template": "village",
+  "theme": "warm_afternoon",
+  "seed": 51,
+  "res": [
+   360,
+   640
+  ],
+  "road": {
+   "kind": "cobble_road",
+   "L": 100,
+   "W": 6.0
+  },
+  "veg_area": [
+   -50,
+   50,
+   16,
+   60
+  ],
+  "bg_trees": false,
+  "fg_cover": false,
+  "ridge_opts": {
+   "dist": 210,
+   "base": "#8a9a78",
+   "far": "#c8c4b8"
+  },
+  "design": {
+   "purpose": "an English-style high street c.1905: cobbles, gas light, shopfronts, a horse carriage",
+   "mood": "warm afternoon",
+   "layers": "cobbles+pavement (terrain), shopfronts (main), lamps poles carts churns (support), ridge (background)"
+  },
+  "subject_clear": 1.0,
+  "corridor": 0.9,
+  "assets": [
+   {
+    "kind": "period_shopfront",
+    "at": [
+     -24,
+     6.6
+    ],
+    "yaw": 0,
+    "opts": {
+     "seed": 1
+    },
+    "clear": 0.0
+   },
+   {
+    "kind": "period_shopfront",
+    "at": [
+     -17,
+     6.6
+    ],
+    "yaw": 0,
+    "opts": {
+     "seed": 2
+    },
+    "clear": 0.0
+   },
+   {
+    "kind": "period_shopfront",
+    "at": [
+     -10,
+     6.6
+    ],
+    "yaw": 0,
+    "opts": {
+     "seed": 3
+    },
+    "clear": 0.0
+   },
+   {
+    "kind": "period_shopfront",
+    "at": [
+     -3,
+     6.6
+    ],
+    "yaw": 0,
+    "opts": {
+     "seed": 4
+    },
+    "clear": 0.0
+   },
+   {
+    "kind": "period_shopfront",
+    "at": [
+     4,
+     6.6
+    ],
+    "yaw": 0,
+    "opts": {
+     "seed": 5
+    },
+    "clear": 0.0
+   },
+   {
+    "kind": "period_shopfront",
+    "at": [
+     11,
+     6.6
+    ],
+    "yaw": 0,
+    "opts": {
+     "seed": 6
+    },
+    "clear": 0.0
+   },
+   {
+    "kind": "period_shopfront",
+    "at": [
+     18,
+     6.6
+    ],
+    "yaw": 0,
+    "opts": {
+     "seed": 7
+    },
+    "clear": 0.0
+   },
+   {
+    "kind": "gas_lamp",
+    "at": [
+     -16,
+     -3.7
+    ],
+    "yaw": 0
+   },
+   {
+    "kind": "gas_lamp",
+    "at": [
+     -2,
+     -3.7
+    ],
+    "yaw": 0
+   },
+   {
+    "kind": "gas_lamp",
+    "at": [
+     12,
+     -3.7
+    ],
+    "yaw": 0
+   },
+   {
+    "kind": "gas_lamp",
+    "at": [
+     -9,
+     3.7
+    ],
+    "yaw": 180
+   },
+   {
+    "kind": "gas_lamp",
+    "at": [
+     5,
+     3.7
+    ],
+    "yaw": 180
+   },
+   {
+    "kind": "gas_lamp",
+    "at": [
+     19,
+     3.7
+    ],
+    "yaw": 180
+   },
+   {
+    "kind": "telegraph_pole",
+    "at": [
+     -20,
+     4.9
+    ],
+    "yaw": 0
+   },
+   {
+    "kind": "telegraph_pole",
+    "at": [
+     14,
+     4.9
+    ],
+    "yaw": 0
+   },
+   {
+    "kind": "horse_carriage",
+    "at": [
+     2.0,
+     -1.4
+    ],
+    "yaw": 0,
+    "subject": true,
+    "clear": 3.0
+   },
+   {
+    "kind": "hand_cart",
+    "at": [
+     -8.0,
+     4.0
+    ],
+    "yaw": 15
+   },
+   {
+    "kind": "milk_churn",
+    "at": [
+     -10.4,
+     4.2
+    ]
+   },
+   {
+    "kind": "milk_churn",
+    "at": [
+     -10.9,
+     4.0
+    ]
+   },
+   {
+    "kind": "barrel",
+    "at": [
+     7.2,
+     4.3
+    ]
+   }
+  ],
+  "subjects": {
+   "street": [
+    [
+     -24,
+     -4,
+     0
+    ],
+    [
+     20,
+     8,
+     8
+    ]
+   ],
+   "carriage": [
+    [
+     -0.5,
+     -2.5,
+     0
+    ],
+    [
+     6.2,
+     -0.3,
+     2.4
+    ]
+   ],
+   "shopfront": [
+    [
+     -5,
+     6,
+     0
+    ],
+    [
+     6,
+     8,
+     5
+    ]
+   ],
+   "gent": [
+    [
+     -4.5,
+     3.6,
+     0.0
+    ],
+    [
+     -4.5,
+     3.6,
+     1.75
+    ]
+   ],
+   "lamp": [
+    [
+     -2.4,
+     -4.2,
+     0
+    ],
+    [
+     -1.6,
+     -3.2,
+     4.1
+    ]
+   ]
+  },
+  "cast_dir": "/home/user/2dstick3d/skill/rick-stickman-blender/film_spec/universal_validation/cast",
+  "characters": [],
+  "bounds": null,
+  "shots": [
+   {
+    "id": "wide",
+    "shot": "WS",
+    "subject": "street",
+    "camera": {
+     "loc": [
+      -94.324,
+      -35.301,
+      5.2
+     ],
+     "target": [
+      -2.0,
+      2.0,
+      4.0
+     ],
+     "lens": 28.0,
+     "fstop": 8.0,
+     "focus": 99.582
+    },
+    "purpose": "geography of the street: both rows, lamps, depth",
+    "chars": [
+     {
+      "id": "gentleman",
+      "act": "stand",
+      "expr": "neutral",
+      "pos": [
+       -4.6,
+       3.6,
+       0.0
+      ],
+      "face": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "id": "lady",
+      "act": "stand",
+      "expr": "happy",
+      "pos": [
+       -3.4,
+       3.6,
+       0.0
+      ],
+      "face": [
+       -4.6,
+       3.6
+      ]
+     }
+    ]
+   },
+   {
+    "id": "medium",
+    "shot": "MWS",
+    "subject": "carriage",
+    "camera": {
+     "loc": [
+      -28.062,
+      -17.516,
+      2.987
+     ],
+     "target": [
+      0.85,
+      0.55,
+      1.2
+     ],
+     "lens": 35.0,
+     "fstop": 5.6,
+     "focus": 34.14
+    },
+    "purpose": "carriage and the couple on the pavement",
+    "chars": [
+     {
+      "id": "gentleman",
+      "act": "stand",
+      "expr": "neutral",
+      "pos": [
+       -4.6,
+       3.6,
+       0.0
+      ],
+      "face": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "id": "lady",
+      "act": "stand",
+      "expr": "happy",
+      "pos": [
+       -3.4,
+       3.6,
+       0.0
+      ],
+      "face": [
+       -4.6,
+       3.6
+      ]
+     }
+    ]
+   },
+   {
+    "id": "close",
+    "shot": "MCU",
+    "subject": "gent",
+    "camera": {
+     "loc": [
+      -6.377,
+      -1.556,
+      1.067
+     ],
+     "target": [
+      -4.5,
+      3.6,
+      0.875
+     ],
+     "lens": 55.0,
+     "fstop": 2.8,
+     "focus": 5.491
+    },
+    "purpose": "the gentleman, shopfront behind him",
+    "chars": [
+     {
+      "id": "gentleman",
+      "act": "stand",
+      "expr": "neutral",
+      "pos": [
+       -4.6,
+       3.6,
+       0.0
+      ],
+      "face": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "id": "lady",
+      "act": "stand",
+      "expr": "happy",
+      "pos": [
+       -3.4,
+       3.6,
+       0.0
+      ],
+      "face": [
+       -4.6,
+       3.6
+      ]
+     }
+    ]
+   }
+  ],
+  "samples": 16
+ },
+ "result": {
+  "wide": {
+   "summary": {
+    "name": "street_1905_wide",
+    "n": 7,
+    "fails": 1,
+    "warns": 0,
+    "passed": false
+   },
+   "cam": {
+    "loc": [
+     -94.324,
+     -35.301,
+     5.2
+    ],
+    "target": [
+     -2.0,
+     2.0,
+     4.0
+    ],
+    "lens": 28.0,
+    "fstop": 8.0,
+    "focus": 99.582,
+    "shot": "WS",
+    "purpose": "geography of the street: both rows, lamps, depth",
+    "aspect": 0.5625
+   },
+   "measured": {
+    "sat": 0.28820231556892395,
+    "warm": 0.9786458333333333,
+    "std": 0.1168390195949747,
+    "empty": 0.2673611111111111,
+    "clip_hi": 0.0,
+    "clip_lo": 0.0
+   }
+  },
+  "medium": {
+   "summary": {
+    "name": "street_1905_medium",
+    "n": 6,
+    "fails": 1,
+    "warns": 0,
+    "passed": false
+   },
+   "cam": {
+    "loc": [
+     -28.062,
+     -17.516,
+     2.987
+    ],
+    "target": [
+     0.85,
+     0.55,
+     1.2
+    ],
+    "lens": 35.0,
+    "fstop": 5.6,
+    "focus": 34.14,
+    "shot": "MWS",
+    "purpose": "carriage and the couple on the pavement",
+    "aspect": 0.5625
+   },
+   "measured": {
+    "sat": 0.41390809416770935,
+    "warm": 0.9989453125,
+    "std": 0.12853191636416078,
+    "empty": 0.3003472222222222,
+    "clip_hi": 0.0,
+    "clip_lo": 0.0
+   }
+  },
+  "close": {
+   "summary": {
+    "name": "street_1905_close",
+    "n": 6,
+    "fails": 1,
+    "warns": 0,
+    "passed": false
+   },
+   "cam": {
+    "loc": [
+     -6.377,
+     -1.556,
+     1.067
+    ],
+    "target": [
+     -4.5,
+     3.6,
+     0.875
+    ],
+    "lens": 55.0,
+    "fstop": 2.8,
+    "focus": 5.491,
+    "shot": "MCU",
+    "purpose": "the gentleman, shopfront behind him",
+    "aspect": 0.5625,
+    "clear_note": "WARNING: view stays partly occluded (no clear camera found)"
+   },
+   "measured": {
+    "sat": 0.10814139991998672,
+    "warm": 0.84640625,
+    "std": 0.10382234330710986,
+    "empty": 0.4392361111111111,
+    "clip_hi": 0.0,
+    "clip_lo": 0.00047743055555555554
+   }
+  },
+  "_scene": {
+   "summary": {
+    "name": "street_1905_scene",
+    "n": 5,
+    "fails": 3,
+    "warns": 0,
+    "passed": false
+   },
+   "layers": {
+    "geography": 1,
+    "terrain": 2,
+    "main_structures": 20,
+    "supporting_structures": 0,
+    "vegetation": 0,
+    "foreground": 0,
+    "midground": 0,
+    "background": 3,
+    "atmosphere": 1,
+    "lighting": 1
+   }
+  }
+ }
+}

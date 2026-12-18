@@ -1,0 +1,287 @@
+{
+ "spec": {
+  "id": "woodland",
+  "template": "forest",
+  "forest": "summer",
+  "seed": 54,
+  "res": [
+   360,
+   640
+  ],
+  "zfight_fix": false,
+  "zfight": false,
+  "scene_gate": false,
+  "ridge_opts": {
+   "dist": 230,
+   "base": "#58745a",
+   "far": "#a7b5bf",
+   "n": 2
+  },
+  "design": {
+   "purpose": "a summer woodland path: oak maple birch, shrubs, grass, light litter",
+   "mood": "summer"
+  },
+  "subject_clear": 1.0,
+  "corridor": 2.2,
+  "subjects": {
+   "walker": [
+    [
+     0.0,
+     8.0,
+     0.0
+    ],
+    [
+     0.0,
+     8.0,
+     1.65
+    ]
+   ]
+  },
+  "characters": [],
+  "shots": [
+   {
+    "id": "wide",
+    "shot": "WS",
+    "subject": "walker",
+    "camera": {
+     "loc": [
+      1.696,
+      1.197,
+      1.073
+     ],
+     "target": [
+      0.0,
+      8.0,
+      0.825
+     ],
+     "lens": 28.0,
+     "fstop": 8.0,
+     "focus": 7.015
+    },
+    "purpose": "the path through the wood",
+    "chars": [
+     {
+      "id": "dad",
+      "act": "walk",
+      "expr": "neutral",
+      "pos": [
+       0.0,
+       8.0,
+       0.0
+      ],
+      "face": [
+       10,
+       8.0
+      ]
+     }
+    ]
+   },
+   {
+    "id": "medium",
+    "shot": "MWS",
+    "subject": "walker",
+    "camera": {
+     "loc": [
+      -0.551,
+      2.761,
+      1.009
+     ],
+     "target": [
+      0.0,
+      8.0,
+      0.825
+     ],
+     "lens": 35.0,
+     "fstop": 5.6,
+     "focus": 5.271
+    },
+    "purpose": "dad walking",
+    "chars": [
+     {
+      "id": "dad",
+      "act": "walk",
+      "expr": "neutral",
+      "pos": [
+       0.0,
+       8.0,
+       0.0
+      ],
+      "face": [
+       10,
+       8.0
+      ]
+     }
+    ]
+   },
+   {
+    "id": "close",
+    "shot": "MCU",
+    "subject": "walker",
+    "camera": {
+     "loc": [
+      0.898,
+      2.905,
+      1.006
+     ],
+     "target": [
+      0.0,
+      8.0,
+      0.825
+     ],
+     "lens": 55.0,
+     "fstop": 2.8,
+     "focus": 5.177
+    },
+    "purpose": "a close look",
+    "chars": [
+     {
+      "id": "dad",
+      "act": "walk",
+      "expr": "neutral",
+      "pos": [
+       0.0,
+       8.0,
+       0.0
+      ],
+      "face": [
+       10,
+       8.0
+      ]
+     }
+    ]
+   }
+  ],
+  "cast_dir": "/home/user/2dstick3d/skill/rick-stickman-blender/film_spec/universal_validation/cast",
+  "bounds": null,
+  "samples": 16
+ },
+ "result": {
+  "wide": {
+   "summary": {
+    "name": "woodland_wide",
+    "n": 6,
+    "fails": 0,
+    "warns": 0,
+    "passed": true
+   },
+   "cam": {
+    "loc": [
+     1.696,
+     1.197,
+     1.073
+    ],
+    "target": [
+     0.0,
+     8.0,
+     0.825
+    ],
+    "lens": 28.0,
+    "fstop": 8.0,
+    "focus": 7.015,
+    "shot": "WS",
+    "purpose": "the path through the wood",
+    "aspect": 0.5625
+   },
+   "measured": {
+    "sat": 0.821430504322052,
+    "warm": 0.92828125,
+    "std": 0.17424327003189494,
+    "empty": 0.041666666666666664,
+    "clip_hi": 0.0,
+    "clip_lo": 0.05290798611111111
+   }
+  },
+  "medium": {
+   "summary": {
+    "name": "woodland_medium",
+    "n": 6,
+    "fails": 0,
+    "warns": 0,
+    "passed": true
+   },
+   "cam": {
+    "loc": [
+     -0.551,
+     2.761,
+     1.009
+    ],
+    "target": [
+     0.0,
+     8.0,
+     0.825
+    ],
+    "lens": 35.0,
+    "fstop": 5.6,
+    "focus": 5.271,
+    "shot": "MWS",
+    "purpose": "dad walking",
+    "aspect": 0.5625
+   },
+   "measured": {
+    "sat": 0.7728089690208435,
+    "warm": 0.8996571180555556,
+    "std": 0.17645570115490333,
+    "empty": 0.013888888888888888,
+    "clip_hi": 0.0,
+    "clip_lo": 0.07908854166666666
+   }
+  },
+  "close": {
+   "summary": {
+    "name": "woodland_close",
+    "n": 6,
+    "fails": 0,
+    "warns": 0,
+    "passed": true
+   },
+   "cam": {
+    "loc": [
+     0.898,
+     2.905,
+     1.006
+    ],
+    "target": [
+     0.0,
+     8.0,
+     0.825
+    ],
+    "lens": 55.0,
+    "fstop": 2.8,
+    "focus": 5.177,
+    "shot": "MCU",
+    "purpose": "a close look",
+    "aspect": 0.5625
+   },
+   "measured": {
+    "sat": 0.7045860290527344,
+    "warm": 0.8597439236111111,
+    "std": 0.20946997958625999,
+    "empty": 0.057291666666666664,
+    "clip_hi": 0.0,
+    "clip_lo": 0.09828559027777778
+   }
+  },
+  "_scene": {
+   "summary": {
+    "name": "scene",
+    "n": 0,
+    "fails": 0,
+    "warns": 0,
+    "passed": true,
+    "skipped": "scene_gate false: thousands of instanced plants, shots are still gated"
+   },
+   "layers": {
+    "geography": 1,
+    "terrain": 1,
+    "main_structures": 0,
+    "supporting_structures": 0,
+    "vegetation": 344,
+    "foreground": 1420,
+    "midground": 0,
+    "background": 138,
+    "atmosphere": 1,
+    "lighting": 1
+   }
+  }
+ }
+}

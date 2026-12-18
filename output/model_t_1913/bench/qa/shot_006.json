@@ -11,7 +11,7 @@
    "stage": "camera",
    "gate": "partly_out",
    "sev": "fail",
-   "why": "worker: screen x -0.03..-0.03 y -0.22..1.38",
+   "why": "worker: screen x 2.13..2.20 y -0.37..1.16",
    "fix": "",
    "data": {}
   },
@@ -19,7 +19,7 @@
    "stage": "camera",
    "gate": "shot",
    "sev": "info",
-   "why": "ECU lens 97.5 f/1.8 purpose: detail: The first experiment was small: a flywheel magneto, moved down a line.",
+   "why": "ECU lens 91.6 f/1.8 purpose: detail: The first experiment was small: a flywheel magneto, moved down a line.",
    "fix": "",
    "data": {}
   },
@@ -37,78 +37,78 @@
    "stage": "image",
    "gate": "clip_lo",
    "sev": "info",
-   "why": "0.5% pixels crushed to black",
+   "why": "5.8% pixels crushed to black",
    "fix": "raise ambient / fill; large black areas lose the subject",
    "data": {
-    "v": 0.0050390625
+    "v": 0.058307291666666664
    }
   },
   {
    "stage": "image",
    "gate": "flat",
    "sev": "info",
-   "why": "luminance std 0.193",
+   "why": "luminance std 0.220",
    "fix": "add light/shadow contrast, depth haze, and material variation; the frame is a flat tone",
    "data": {
-    "v": 0.19255034884424435
+    "v": 0.22005734830761747
    }
   },
   {
    "stage": "image",
    "gate": "empty_region",
    "sev": "info",
-   "why": "36% of the frame is flat / empty",
+   "why": "53% of the frame is flat / empty",
    "fix": "add geography / mid-ground / vegetation layer there (scatter with density zone) or reframe",
    "data": {
-    "frac": 0.3645833333333333,
+    "frac": 0.5347222222222222,
     "blocks": [
      [
-      0.7222222222222222,
-      0.0
-     ],
-     [
-      0.8333333333333334,
-      0.0
-     ],
-     [
-      0.9444444444444444,
-      0.0
-     ],
-     [
       0.0,
-      0.03125
+      0.0
      ],
      [
       0.05555555555555555,
-      0.03125
+      0.0
      ],
      [
       0.1111111111111111,
-      0.03125
+      0.0
      ],
      [
       0.16666666666666666,
-      0.03125
+      0.0
      ],
      [
       0.2222222222222222,
-      0.03125
+      0.0
      ],
      [
       0.2777777777777778,
-      0.03125
+      0.0
      ],
      [
-      0.7222222222222222,
-      0.03125
+      0.3333333333333333,
+      0.0
+     ],
+     [
+      0.5555555555555556,
+      0.0
+     ],
+     [
+      0.6111111111111112,
+      0.0
+     ],
+     [
+      0.6666666666666666,
+      0.0
+     ],
+     [
+      0.7777777777777778,
+      0.0
      ],
      [
       0.8333333333333334,
-      0.03125
-     ],
-     [
-      0.9444444444444444,
-      0.03125
+      0.0
      ]
     ]
    }
@@ -117,11 +117,11 @@
    "stage": "image",
    "gate": "palette",
    "sev": "info",
-   "why": "sat 0.66 warm 1.00",
+   "why": "sat 0.28 warm 0.72",
    "fix": "move the grade toward the reference (lighting_rigs.grade_toward) and check material colours first",
    "data": {
-    "sat": 0.6606971621513367,
-    "warm": 1.0
+    "sat": 0.278274804353714,
+    "warm": 0.7227734375
    }
   }
  ]

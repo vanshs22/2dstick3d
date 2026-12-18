@@ -1,35 +1,37 @@
 {
  "floor_static": {
   "id": "floor_static",
-  "summary": "factory floor with chassis standing still on trestles",
+  "summary": "factory hall with chassis standing still on trestles, parts carried to them",
   "template": "interior",
-  "light": "warm_interior",
+  "light": "factory_daylight",
+  "bounds": [
+   -7.2,
+   7.2,
+   0.9,
+   43.0,
+   0.25,
+   6.4
+  ],
   "sources": [
-   "tungsten",
-   "daylight"
+   "daylight",
+   "tungsten"
   ],
   "ambience": "factory",
   "seed": 11,
   "template_opts": {
    "room": [
-    30,
-    20,
-    8
+    16,
+    44,
+    7.5
    ],
-   "floor": "concrete",
-   "floor_col": "#7c786f",
-   "wall_col": "#8a4a36",
-   "wall_mat": "brick",
-   "window": [
-    "back",
-    0,
-    2.6,
-    14,
-    3.4
-   ],
-   "omit": [
-    "front"
-   ]
+   "shell": {
+    "type": "factory_hall",
+    "w": 16,
+    "d": 44,
+    "h": 7.5,
+    "variant": "concrete_ford",
+    "seed": 11
+   }
   },
   "assets": [
    {
@@ -38,18 +40,19 @@
     "kind": "assembly_line",
     "location": "floor_static",
     "at": [
-     -8,
-     10
+     0,
+     16
     ],
+    "yaw": 90,
     "opts": {
-     "L": 3.0,
+     "L": 3.2,
      "n": 1,
      "progress": [
       1
      ],
      "rails": false
     },
-    "subject": false
+    "subject": true
    },
    {
     "id": "st2",
@@ -57,11 +60,12 @@
     "kind": "assembly_line",
     "location": "floor_static",
     "at": [
-     0,
-     10
+     4.2,
+     24
     ],
+    "yaw": 90,
     "opts": {
-     "L": 3.0,
+     "L": 3.2,
      "n": 1,
      "progress": [
       2
@@ -75,37 +79,82 @@
     "kind": "assembly_line",
     "location": "floor_static",
     "at": [
-     8,
-     10
+     -4.0,
+     31
     ],
+    "yaw": 90,
     "opts": {
-     "L": 3.0,
+     "L": 3.2,
      "n": 1,
      "progress": [
-      5
+      3
      ],
      "rails": false
     }
    },
    {
-    "id": "m1",
-    "need": "machine",
-    "kind": "belt_machine",
+    "id": "pb1",
+    "need": "parts",
+    "kind": "parts_bin",
     "location": "floor_static",
     "at": [
-     -12,
-     17
+     -6.0,
+     14.5
     ]
    },
    {
-    "id": "m2",
+    "id": "pb2",
+    "need": "parts",
+    "kind": "parts_bin",
+    "location": "floor_static",
+    "at": [
+     5.8,
+     21.5
+    ]
+   },
+   {
+    "id": "cs1",
+    "need": "crate",
+    "kind": "crate_stack",
+    "location": "floor_static",
+    "at": [
+     5.5,
+     25.0
+    ],
+    "yaw": 10
+   },
+   {
+    "id": "cs2",
+    "need": "crate",
+    "kind": "crate_stack",
+    "location": "floor_static",
+    "at": [
+     -5.9,
+     27.0
+    ],
+    "yaw": -8
+   },
+   {
+    "id": "bm1",
     "need": "machine",
     "kind": "belt_machine",
     "location": "floor_static",
     "at": [
-     -6,
-     18
-    ]
+     -6.4,
+     36
+    ],
+    "yaw": 90
+   },
+   {
+    "id": "bm2",
+    "need": "machine",
+    "kind": "belt_machine",
+    "location": "floor_static",
+    "at": [
+     6.4,
+     36
+    ],
+    "yaw": -90
    },
    {
     "id": "b1",
@@ -113,82 +162,59 @@
     "kind": "boiler",
     "location": "floor_static",
     "at": [
-     11,
-     17.5
+     0,
+     41.0
     ],
-    "yaw": 180
-   },
-   {
-    "id": "cr1",
-    "need": "crate",
-    "kind": "crate",
-    "location": "floor_static",
-    "at": [
-     -5,
-     5
-    ]
-   },
-   {
-    "id": "cr2",
-    "need": "crate",
-    "kind": "crate",
-    "location": "floor_static",
-    "at": [
-     4,
-     5.2
-    ],
-    "opts": {
-     "s": 0.6
-    }
+    "yaw": 90
    }
   ],
   "props": [],
   "subjects": {
    "static_floor": [
     [
-     -11,
-     6.5,
-     0
-    ],
-    [
-     11,
-     13.5,
-     2.2
-    ]
-   ],
-   "chassis": [
-    [
-     -1.5,
+     -6,
      9,
      0
     ],
     [
-     1.5,
-     11,
-     1.2
+     6,
+     32,
+     2.5
+    ]
+   ],
+   "chassis": [
+    [
+     -0.9,
+     14.5,
+     0
+    ],
+    [
+     0.9,
+     17.5,
+     1.4
     ]
    ],
    "worker": [
     [
-     -2.0,
-     7.0,
+     -1.9,
+     14.6,
      0.0
     ],
     [
-     -2.0,
-     7.0,
+     -1.9,
+     14.6,
      1.8
     ]
    ],
    "foreman": [
     [
-     6.0,
-     6.5,
+     2.6,
+     14.0,
      0.0
     ],
     [
-     6.0,
-     6.5,
+     2.6,
+     14.0,
      1.8
     ]
    ]
@@ -196,35 +222,37 @@
  },
  "floor_line": {
   "id": "floor_line",
-  "summary": "the same hall with one moving chassis line along its length",
+  "summary": "the same hall with one moving chassis line down its length",
   "template": "interior",
-  "light": "warm_interior",
+  "light": "factory_daylight",
+  "bounds": [
+   -7.2,
+   7.2,
+   0.9,
+   43.0,
+   0.25,
+   6.4
+  ],
   "sources": [
-   "tungsten",
-   "daylight"
+   "daylight",
+   "tungsten"
   ],
   "ambience": "factory",
   "seed": 12,
   "template_opts": {
    "room": [
-    30,
-    20,
-    8
+    16,
+    44,
+    7.5
    ],
-   "floor": "concrete",
-   "floor_col": "#7c786f",
-   "wall_col": "#8a4a36",
-   "wall_mat": "brick",
-   "window": [
-    "back",
-    0,
-    2.6,
-    14,
-    3.4
-   ],
-   "omit": [
-    "front"
-   ]
+   "shell": {
+    "type": "factory_hall",
+    "w": 16,
+    "d": 44,
+    "h": 7.5,
+    "variant": "concrete_ford",
+    "seed": 12
+   }
   },
   "assets": [
    {
@@ -234,11 +262,12 @@
     "location": "floor_line",
     "at": [
      0,
-     10
+     23.5
     ],
+    "yaw": 90,
     "opts": {
-     "L": 25.0,
-     "n": 8,
+     "L": 33.0,
+     "n": 10,
      "progress": [
       0,
       1,
@@ -247,138 +276,152 @@
       4,
       5,
       6,
+      6,
+      6,
       6
      ]
-    }
+    },
+    "subject": true
    },
    {
-    "id": "m1",
+    "id": "bm1",
     "need": "machine",
     "kind": "belt_machine",
     "location": "floor_line",
     "at": [
-     -12,
-     17.5
-    ]
-   },
-   {
-    "id": "m2",
-    "need": "machine",
-    "kind": "belt_machine",
-    "location": "floor_line",
-    "at": [
-     -8,
-     18
-    ]
-   },
-   {
-    "id": "b1",
-    "need": "boiler",
-    "kind": "boiler",
-    "location": "floor_line",
-    "at": [
-     12,
-     17.5
+     -6.2,
+     30
     ],
-    "yaw": 180
+    "yaw": 90
+   },
+   {
+    "id": "bm2",
+    "need": "machine",
+    "kind": "belt_machine",
+    "location": "floor_line",
+    "at": [
+     6.2,
+     24
+    ],
+    "yaw": -90
+   },
+   {
+    "id": "pb1",
+    "need": "parts",
+    "kind": "parts_bin",
+    "location": "floor_line",
+    "at": [
+     -3.9,
+     10
+    ]
+   },
+   {
+    "id": "pb2",
+    "need": "parts",
+    "kind": "parts_bin",
+    "location": "floor_line",
+    "at": [
+     3.9,
+     19
+    ]
+   },
+   {
+    "id": "cs1",
+    "need": "crate",
+    "kind": "crate_stack",
+    "location": "floor_line",
+    "at": [
+     -5.9,
+     14.0
+    ]
    },
    {
     "id": "clk",
     "need": "clock",
-    "kind": "clock",
+    "kind": "factory_clock",
     "location": "floor_line",
     "at": [
      0,
-     19.86
+     43.8
     ],
-    "z": 3.8,
+    "z": 5.4,
     "yaw": 0,
     "opts": {
-     "r": 0.28
+     "r": 0.5
     }
-   },
-   {
-    "id": "cr1",
-    "need": "crate",
-    "kind": "crate",
-    "location": "floor_line",
-    "at": [
-     -9,
-     5.5
-    ]
    }
   ],
   "props": [],
   "subjects": {
    "line": [
     [
-     -12.5,
-     8.5,
+     -2.2,
+     7,
      0
     ],
     [
-     12.5,
-     11.5,
+     2.2,
+     40,
      2.0
     ]
    ],
    "chain": [
     [
-     -2.5,
-     9.6,
-     0
+     -0.6,
+     16.2,
+     0.05
     ],
     [
-     2.5,
-     10.4,
-     0.5
+     0.6,
+     17.2,
+     0.55
     ]
    ],
    "clock": [
     [
-     -0.3,
-     19.7,
-     3.7
+     -0.5,
+     43.6,
+     4.9
     ],
     [
-     0.3,
-     19.95,
-     4.3
+     0.5,
+     43.9,
+     5.9
     ]
    ],
    "worker": [
     [
-     -3.0,
-     8.0,
+     -1.9,
+     16.0,
      0.0
     ],
     [
-     -3.0,
-     8.0,
+     -1.9,
+     16.0,
      1.8
     ]
    ],
    "foreman": [
     [
-     9.0,
-     7.6,
+     2.2,
+     13.5,
      0.0
     ],
     [
-     9.0,
-     7.6,
+     2.2,
+     13.5,
      1.8
     ]
    ],
    "line_end": [
     [
-     8,
-     8.5,
+     -1.5,
+     30,
      0
     ],
     [
-     12.5,
-     11.5,
+     1.5,
+     40,
      2.0
     ]
    ]
@@ -386,43 +429,51 @@
  },
  "bench": {
   "id": "bench",
-  "summary": "small workshop bench where the magneto line was first tried",
+  "summary": "a corner of the hall: the workbench where the magneto line was first tried",
   "template": "interior",
-  "light": "warm_interior",
+  "light": "factory_daylight",
+  "bounds": [
+   -7.2,
+   7.2,
+   0.9,
+   43.0,
+   0.25,
+   6.4
+  ],
   "sources": [
+   "daylight",
    "tungsten"
   ],
-  "ambience": "interior",
+  "ambience": "factory",
   "seed": 13,
   "template_opts": {
    "room": [
-    7,
-    5.5,
-    3.4
+    16,
+    44,
+    7.5
    ],
-   "floor": "wood",
-   "floor_col": "#6a4a2c",
-   "wall_col": "#8a4a36",
-   "wall_mat": "brick",
-   "omit": [
-    "front"
-   ]
+   "shell": {
+    "type": "factory_hall",
+    "w": 16,
+    "d": 44,
+    "h": 7.5,
+    "variant": "concrete_ford",
+    "seed": 13
+   }
   },
   "assets": [
    {
     "id": "bn",
     "need": "table",
-    "kind": "table",
+    "kind": "workbench",
     "location": "bench",
     "at": [
-     0,
-     3.2
+     -6.5,
+     20.0
     ],
+    "yaw": 90,
     "opts": {
-     "w": 3.4,
-     "d": 0.8,
-     "h": 0.76,
-     "wood": "#5a3a22"
+     "L": 2.8
     }
    },
    {
@@ -431,10 +482,10 @@
     "kind": "flywheel_magneto",
     "location": "bench",
     "at": [
-     -1.0,
-     3.2
+     -6.5,
+     19.2
     ],
-    "z": 0.76
+    "z": 0.935
    },
    {
     "id": "mg2",
@@ -442,10 +493,10 @@
     "kind": "flywheel_magneto",
     "location": "bench",
     "at": [
-     0.0,
-     3.2
+     -6.5,
+     20.0
     ],
-    "z": 0.76
+    "z": 0.935
    },
    {
     "id": "mg3",
@@ -453,10 +504,10 @@
     "kind": "flywheel_magneto",
     "location": "bench",
     "at": [
-     1.0,
-     3.2
+     -6.5,
+     20.8
     ],
-    "z": 0.76
+    "z": 0.935
    },
    {
     "id": "bm",
@@ -464,71 +515,58 @@
     "kind": "belt_machine",
     "location": "bench",
     "at": [
-     -2.5,
-     4.6
+     -6.4,
+     23.5
+    ],
+    "yaw": 90
+   },
+   {
+    "id": "pb",
+    "need": "parts",
+    "kind": "parts_bin",
+    "location": "bench",
+    "at": [
+     -6.2,
+     17.0
     ]
-   },
-   {
-    "id": "cr",
-    "need": "crate",
-    "kind": "crate",
-    "location": "bench",
-    "at": [
-     2.5,
-     4.4
-    ],
-    "opts": {
-     "s": 0.6
-    }
-   },
-   {
-    "id": "pl",
-    "need": "lamp",
-    "kind": "pendant_lamp",
-    "location": "bench",
-    "at": [
-     0,
-     3.2
-    ],
-    "z": 3.3
    }
   ],
   "props": [],
   "subjects": {
    "worker": [
     [
-     0.0,
-     1.9,
+     -5.3,
+     20.0,
      0.0
     ],
     [
-     0.0,
-     1.9,
+     -5.3,
+     20.0,
      1.8
     ]
    ],
    "magneto": [
     [
-     -0.3,
-     3.0,
-     0.76
+     -6.7,
+     19.7,
+     0.93
     ],
     [
-     0.3,
-     3.4,
-     0.86
+     -6.3,
+     20.3,
+     1.05
     ]
    ],
    "bench": [
     [
-     -1.6,
-     2.8,
+     -7.4,
+     18.6,
      0
     ],
     [
-     1.6,
-     3.6,
-     0.9
+     -5.6,
+     21.4,
+     1.0
     ]
    ]
   }
@@ -537,13 +575,22 @@
   "id": "plant_exterior",
   "summary": "the factory seen from a cobbled street c.1913",
   "template": "village",
-  "light": "golden_hour",
+  "light": "industrial_day",
+  "bounds": [
+   -70,
+   70,
+   -75,
+   60,
+   1.0,
+   38
+  ],
   "sources": [
    "sun"
   ],
   "ambience": "street",
   "seed": 14,
   "template_opts": {
+   "surroundings": "industrial",
    "road": {
     "kind": "cobble_road",
     "L": 100,
@@ -551,7 +598,7 @@
    },
    "ground": {
     "kind": "soil",
-    "color": "#6b5d4a"
+    "color": "#4e4a40"
    },
    "veg_area": [
     -50,
@@ -692,13 +739,13 @@
   "subjects": {
    "street_scene": [
     [
-     -18,
-     -4.5,
+     -22,
+     -3.0,
      0
     ],
     [
-     18,
-     31,
+     4,
+     26,
      21
     ]
    ],

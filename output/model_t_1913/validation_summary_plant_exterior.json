@@ -1,0 +1,38 @@
+{
+ "plant_exterior": {
+  "shot_003": {
+   "name": "plant_exterior_shot_003",
+   "n": 7,
+   "fails": 2,
+   "warns": 0,
+   "passed": false
+  },
+  "shot_015": {
+   "name": "plant_exterior_shot_015",
+   "n": 6,
+   "fails": 0,
+   "warns": 0,
+   "passed": true
+  },
+  "_scene": {
+   "name": "scene",
+   "n": 0,
+   "fails": 0,
+   "warns": 0,
+   "passed": true,
+   "skipped": "scene_gate false: thousands of instanced plants, shots are still gated"
+  },
+  "_layers": {
+   "geography": 1,
+   "terrain": 2,
+   "main_structures": 11,
+   "supporting_structures": 4,
+   "vegetation": 0,
+   "foreground": 3,
+   "midground": 0,
+   "background": 23,
+   "atmosphere": 1,
+   "lighting": 1
+  }
+ }
+}

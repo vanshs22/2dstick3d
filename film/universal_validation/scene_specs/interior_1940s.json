@@ -1,0 +1,284 @@
+{
+ "id": "interior_1940s",
+ "template": "interior",
+ "theme": "warm_interior",
+ "seed": 52,
+ "res": [
+  540,
+  960
+ ],
+ "room": [
+  5.0,
+  4.6,
+  2.7
+ ],
+ "floor": "wood",
+ "floor_col": "#8a5a34",
+ "wall_col": "#c9b48a",
+ "window": [
+  "right",
+  2.0,
+  0.95,
+  1.5,
+  1.2
+ ],
+ "design": {
+  "purpose": "a 1940s parlour with a wireless set, telephone, tungsten lamps",
+  "mood": "warm evening domestic",
+  "layers": "room shell (geography), sideboard armchair (main), radio phone lamp (props), pendant (lighting)"
+ },
+ "subject_clear": 0.8,
+ "corridor": 0.8,
+ "assets": [
+  {
+   "kind": "sideboard",
+   "at": [
+    -1.0,
+    4.2
+   ],
+   "yaw": 0,
+   "clear": 0.3
+  },
+  {
+   "kind": "bakelite_radio",
+   "at": [
+    -1.3,
+    4.2
+   ],
+   "z": 0.9
+  },
+  {
+   "kind": "rotary_phone",
+   "at": [
+    -0.4,
+    4.2
+   ],
+   "z": 0.9
+  },
+  {
+   "kind": "table_lamp_tungsten",
+   "at": [
+    0.1,
+    4.2
+   ],
+   "z": 0.9
+  },
+  {
+   "kind": "armchair_1940s",
+   "at": [
+    1.4,
+    2.4
+   ],
+   "yaw": 200,
+   "clear": 0.3
+  },
+  {
+   "kind": "pendant_lamp",
+   "at": [
+    0.0,
+    2.3
+   ],
+   "z": 2.7
+  },
+  {
+   "kind": "rug",
+   "at": [
+    0.0,
+    2.4
+   ],
+   "opts": {
+    "w": 2.6,
+    "d": 1.8
+   }
+  },
+  {
+   "kind": "picture",
+   "at": [
+    -1.0,
+    4.45
+   ],
+   "z": 1.5
+  },
+  {
+   "kind": "plant",
+   "at": [
+    -2.0,
+    3.9
+   ]
+  }
+ ],
+ "subjects": {
+  "room": [
+   [
+    -1.8,
+    1.0,
+    0
+   ],
+   [
+    1.8,
+    4.3,
+    2.3
+   ]
+  ],
+  "radio": [
+   [
+    -1.6,
+    4.0,
+    0.9
+   ],
+   [
+    -1.0,
+    4.4,
+    1.2
+   ]
+  ],
+  "wife": [
+   [
+    -0.6,
+    2.8,
+    0.0
+   ],
+   [
+    -0.6,
+    2.8,
+    1.62
+   ]
+  ]
+ },
+ "cast_dir": "/home/user/2dstick3d/skill/rick-stickman-blender/film_spec/universal_validation/cast",
+ "characters": [],
+ "bounds": [
+  -2.3,
+  2.3,
+  -3.6,
+  3.8,
+  0.25,
+  2.3
+ ],
+ "shots": [
+  {
+   "id": "wide",
+   "shot": "MWS",
+   "subject": "room",
+   "camera": {
+    "loc": [
+     0.857,
+     -3.453,
+     1.798
+    ],
+    "target": [
+     0.0,
+     2.65,
+     1.15
+    ],
+    "lens": 14.7,
+    "fstop": 5.6,
+    "focus": 6.197
+   },
+   "purpose": "the whole parlour: sideboard, armchair, rug, lamp",
+   "chars": [
+    {
+     "id": "housewife",
+     "act": "stand",
+     "expr": "neutral",
+     "pos": [
+      -0.6,
+      2.9,
+      0.0
+     ],
+     "face": [
+      -1.3,
+      4.2
+     ]
+    },
+    {
+     "id": "husband",
+     "act": "stand",
+     "expr": "neutral",
+     "pos": [
+      1.4,
+      1.9,
+      0.0
+     ],
+     "face": [
+      -0.6,
+      2.9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "medium",
+   "shot": "MS",
+   "subject": "wife",
+   "camera": {
+    "loc": [
+     2.293,
+     -0.093,
+     1.024
+    ],
+    "target": [
+     -0.6,
+     2.8,
+     0.81
+    ],
+    "lens": 42.5,
+    "fstop": 4.0,
+    "focus": 4.097
+   },
+   "purpose": "the housewife listening to the radio",
+   "chars": [
+    {
+     "id": "housewife",
+     "act": "stand",
+     "expr": "neutral",
+     "pos": [
+      -0.6,
+      2.9,
+      0.0
+     ],
+     "face": [
+      -1.3,
+      4.2
+     ]
+    },
+    {
+     "id": "husband",
+     "act": "stand",
+     "expr": "neutral",
+     "pos": [
+      1.4,
+      1.9,
+      0.0
+     ],
+     "face": [
+      -0.6,
+      2.9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "close",
+   "shot": "CU",
+   "subject": "radio",
+   "camera": {
+    "loc": [
+     -0.435,
+     0.128,
+     1.635
+    ],
+    "target": [
+     -1.3,
+     4.2,
+     1.05
+    ],
+    "lens": 72.5,
+    "fstop": 2.0,
+    "focus": 4.203
+   },
+   "purpose": "the Bakelite wireless set",
+   "chars": []
+  }
+ ]
+}

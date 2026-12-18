@@ -2,7 +2,7 @@
  "spec": {
   "id": "plant_exterior",
   "template": "village",
-  "theme": "golden_hour",
+  "theme": "industrial_day",
   "seed": 14,
   "res": [
    360,
@@ -12,13 +12,13 @@
   "subjects": {
    "street_scene": [
     [
-     -18,
-     -4.5,
+     -22,
+     -3.0,
      0
     ],
     [
-     18,
-     31,
+     4,
+     26,
      21
     ]
    ],
@@ -209,22 +209,22 @@
   "shots": [
    {
     "id": "shot_003",
-    "shot": "EWS",
+    "shot": "WS",
     "subject": "street_scene",
     "purpose": "geography: Ford's Highland Park plant opened in 1910 as a second home for the Mod",
     "camera": {
      "loc": [
-      -50.695,
-      -142.772,
-      53.908
+      -55.142,
+      -40.142,
+      15.953
      ],
      "target": [
       0.0,
-      13.25,
+      15.0,
       10.5
      ],
-     "lens": 21.0,
-     "fstop": 11.0
+     "lens": 15,
+     "fstop": 8.0
     },
     "faces": [],
     "also": [],
@@ -288,6 +288,15 @@
   "zfight_fix": false,
   "zfight": false,
   "scene_gate": false,
+  "bounds": [
+   -70,
+   70,
+   -75,
+   60,
+   1.0,
+   38
+  ],
+  "surroundings": "industrial",
   "road": {
    "kind": "cobble_road",
    "L": 100,
@@ -295,7 +304,7 @@
   },
   "ground": {
    "kind": "soil",
-   "color": "#6b5d4a"
+   "color": "#4e4a40"
   },
   "veg_area": [
    -50,
@@ -316,33 +325,33 @@
    "summary": {
     "name": "plant_exterior_shot_003",
     "n": 7,
-    "fails": 3,
+    "fails": 2,
     "warns": 0,
     "passed": false
    },
    "cam": {
     "loc": [
-     -50.695,
-     -142.772,
-     53.908
+     -55.142,
+     -40.142,
+     15.953
     ],
     "target": [
      0.0,
-     13.25,
+     15.0,
      10.5
     ],
-    "lens": 21.0,
-    "fstop": 11.0,
-    "shot": "EWS",
+    "lens": 15,
+    "fstop": 8.0,
+    "shot": "WS",
     "purpose": "geography: Ford's Highland Park plant opened in 1910 as a second home for the Mod",
     "aspect": 0.5625,
-    "focus": 169.69708887603227
+    "focus": 78.17298470059846
    },
    "measured": {
-    "sat": 0.5756874084472656,
-    "warm": 1.0,
-    "std": 0.07617283449463008,
-    "empty": 0.578125,
+    "sat": 0.05567068234086037,
+    "warm": 0.5235112847222222,
+    "std": 0.21161775572440614,
+    "empty": 0.3871527777777778,
     "clip_hi": 0.0,
     "clip_lo": 0.0
    }
@@ -357,8 +366,8 @@
    },
    "cam": {
     "loc": [
-     5.308,
-     -4.333,
+     5.668517112731934,
+     -2.98772931098938,
      1.0
     ],
     "target": [
@@ -371,15 +380,17 @@
     "shot": "ECU",
     "purpose": "detail: The car had not changed.",
     "aspect": 0.5625,
-    "focus": 7.989953253930839
+    "focus": 7.99,
+    "fov_v": 14.55,
+    "clear_note": "camera moved to clear column/prop (orbit 10 deg, dolly 1.00, lift 0.0)"
    },
    "measured": {
-    "sat": 0.6433823704719543,
-    "warm": 0.9911154513888889,
-    "std": 0.2249732977889006,
-    "empty": 0.1701388888888889,
+    "sat": 0.18208357691764832,
+    "warm": 0.5335416666666667,
+    "std": 0.29849743427670467,
+    "empty": 0.06076388888888889,
     "clip_hi": 0.0,
-    "clip_lo": 0.1314496527777778
+    "clip_lo": 0.07589409722222222
    }
   },
   "_scene": {
@@ -395,11 +406,11 @@
     "geography": 1,
     "terrain": 2,
     "main_structures": 11,
-    "supporting_structures": 0,
+    "supporting_structures": 4,
     "vegetation": 0,
-    "foreground": 0,
+    "foreground": 3,
     "midground": 0,
-    "background": 3,
+    "background": 23,
     "atmosphere": 1,
     "lighting": 1
    }

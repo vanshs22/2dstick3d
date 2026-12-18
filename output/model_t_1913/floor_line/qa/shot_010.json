@@ -2,7 +2,7 @@
  "summary": {
   "name": "floor_line_shot_010",
   "n": 7,
-  "fails": 3,
+  "fails": 1,
   "warns": 0,
   "passed": false
  },
@@ -11,7 +11,7 @@
    "stage": "camera",
    "gate": "partly_out",
    "sev": "fail",
-   "why": "worker: screen x -0.13..-0.13 y 0.48..0.65",
+   "why": "worker: screen x -0.63..-0.62 y 0.41..0.97",
    "fix": "",
    "data": {}
   },
@@ -37,78 +37,78 @@
    "stage": "image",
    "gate": "clip_lo",
    "sev": "info",
-   "why": "0.0% pixels crushed to black",
+   "why": "0.6% pixels crushed to black",
    "fix": "raise ambient / fill; large black areas lose the subject",
    "data": {
-    "v": 0.0
+    "v": 0.005967881944444444
    }
   },
   {
    "stage": "image",
    "gate": "flat",
-   "sev": "fail",
-   "why": "luminance std 0.074",
+   "sev": "info",
+   "why": "luminance std 0.190",
    "fix": "add light/shadow contrast, depth haze, and material variation; the frame is a flat tone",
    "data": {
-    "v": 0.07356064906390908
+    "v": 0.19025480967565786
    }
   },
   {
    "stage": "image",
    "gate": "empty_region",
-   "sev": "fail",
-   "why": "77% of the frame is flat / empty",
+   "sev": "info",
+   "why": "44% of the frame is flat / empty",
    "fix": "add geography / mid-ground / vegetation layer there (scatter with density zone) or reframe",
    "data": {
-    "frac": 0.7690972222222222,
+    "frac": 0.4409722222222222,
     "blocks": [
      [
       0.0,
       0.0
      ],
      [
-      0.05555555555555555,
+      0.7222222222222222,
       0.0
+     ],
+     [
+      0.7777777777777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.03125
      ],
      [
       0.1111111111111111,
-      0.0
+      0.03125
+     ],
+     [
+      0.7222222222222222,
+      0.03125
+     ],
+     [
+      0.7777777777777778,
+      0.03125
+     ],
+     [
+      0.0,
+      0.0625
+     ],
+     [
+      0.1111111111111111,
+      0.0625
      ],
      [
       0.16666666666666666,
-      0.0
+      0.0625
      ],
      [
       0.2222222222222222,
-      0.0
-     ],
-     [
-      0.2777777777777778,
-      0.0
-     ],
-     [
-      0.3333333333333333,
-      0.0
+      0.0625
      ],
      [
       0.3888888888888889,
-      0.0
-     ],
-     [
-      0.4444444444444444,
-      0.0
-     ],
-     [
-      0.5,
-      0.0
-     ],
-     [
-      0.5555555555555556,
-      0.0
-     ],
-     [
-      0.6111111111111112,
-      0.0
+      0.0625
      ]
     ]
    }
@@ -117,11 +117,11 @@
    "stage": "image",
    "gate": "palette",
    "sev": "info",
-   "why": "sat 0.61 warm 1.00",
+   "why": "sat 0.11 warm 0.72",
    "fix": "move the grade toward the reference (lighting_rigs.grade_toward) and check material colours first",
    "data": {
-    "sat": 0.6094079613685608,
-    "warm": 1.0
+    "sat": 0.10605348646640778,
+    "warm": 0.7245138888888889
    }
   }
  ]

@@ -39,8 +39,8 @@ def plan(story, beats, min_dur=1.2, loc_default='main'):
         for code, role, w, el, move, ev in tmpl:
             n += 1; d = span * w / tot
             shots.append(dict(id=f'shot_{n:03d}', start=round(t, 3), duration=round(d, 3), scene=b.get('scene', b.get('loc', loc_default)), location=b.get('loc', loc_default),
-                purpose=f'{role}: ' + sent['text'][:70], subject=b.get('subject_' + role) or b.get('subject'), agent=b.get('agent'), object=b.get('object'), shot=code, el=el, move=move, role=role,
-                act=b.get('act', 'stand'), expr=b.get('expr', 'neutral'), visual_event=b.get('event_' + role) or b.get('event') or fill(ev, b), narration=sent['text'], narration_relation='illustrates',
+                purpose=f'{role}: ' + sent['text'][:70], subject=b.get('subject_' + role) or b.get('subject'), agent=b.get('agent'), object=b.get('object'), shot=(b.get('shot') if code == tmpl[0][0] and b.get('shot') else code), el=b.get('el', el), lens=(b.get('lens') if code == tmpl[0][0] else None), move=move, role=role,
+                act=b.get('act', 'stand'), expr=b.get('expr', 'neutral'), visual_event=b.get('event_' + role) or b.get('event') or fill(ev, b), narration=sent['text'], overlay=b.get('overlay'), narration_relation='illustrates',
                 narration_i=sent['i'], sfx=sfx_for(sent['text'] + ' ' + b.get('event', ''), b.get('sfx')), light=b.get('light'), emotion=sent.get('delivery', ''), transition='cut', az=b.get('az', 0)))
             t += d
     for a, b2 in zip(shots, shots[1:]): b2['transition'] = 'dissolve' if a['location'] != b2['location'] else 'cut'

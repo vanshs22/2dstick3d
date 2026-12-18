@@ -12,7 +12,8 @@ import json, math, os, random, sys
 import bpy, bmesh
 from mathutils import Vector
 import sbl, materials_lib as ml, assets_lib as al, lighting_rigs as lr, camera_grammar as cg, qa_gates as qg
-import period_assets; period_assets.register()   # era families (1900s, 1940s, modern) join assets_lib.CATALOGUE
+import period_assets; period_assets.register()
+import industrial_lib; industrial_lib.register()   # era families (1900s, 1940s, modern) join assets_lib.CATALOGUE
 
 TEMPLATES = ['exterior', 'interior', 'roadside', 'village', 'forest', 'railway', 'industrial', 'vehicle_interior', 'vehicle_exterior', 'character_interaction']
 LAYERS = ['geography', 'terrain', 'main_structures', 'supporting_structures', 'vegetation', 'foreground', 'midground', 'background', 'atmosphere', 'lighting']
@@ -173,7 +174,9 @@ def build(spec):
         r = spec.get('road', {}); ctx.put(r.get('kind', 'road'), (0, 0), L=r.get('L', 120), W=r.get('W', 6.0), layer='terrain', **({} if r.get('kind') == 'cobble_road' else dict(kerb=True, lines=True))); ctx.excl.append((-r.get('L', 120) / 2, r.get('L', 120) / 2, -r.get('W', 6.0) / 2 - 3.6, r.get('W', 6.0) / 2 + 3.6))
         for s in (-1, 1): sbl.box(f'pavement{s}', size=(120, 2.2, 0.14), loc=(0, s * (r.get('W', 6.0) / 2 + 1.3), 0.0), mat=ml.get('stone', '#a49c90', region='pavement', scale=0.5, bump=0.4))
     if T == 'industrial': sbl.plane('yard', size=(120, 90), loc=(0, 8, 0.002), mat=ml.get('concrete', '#7e7c76', region='yard', scale=1.4))
-    if T == 'interior':
+    if T == 'interior' and spec.get('shell'):
+        sh = dict(spec['shell']); typ = sh.pop('type', 'factory_hall'); assert typ == 'factory_hall', typ; ctx.hall = industrial_lib.factory_hall(ctx, **sh)
+    elif T == 'interior':
         rm = spec['room']; room_shell(ctx, rm[0], rm[1], rm[2], floor=spec.get('floor', 'wood'), floor_col=spec.get('floor_col', '#a8743f'), wall_col=spec.get('wall_col', '#e6dcc4'), wall_mat=spec.get('wall_mat'), window=spec.get('window'), omit=tuple(spec.get('omit', ('front',))))
         if spec.get('window'):   # outside the window: sky + a hedge row so the glass is not a white hole
             u = spec['window']; side = u[0]; xo = rm[0] / 2 + 3.0 if side == 'right' else -rm[0] / 2 - 3.0
@@ -189,6 +192,7 @@ def build(spec):
             for o in (it if isinstance(it, (list, tuple)) else [getattr(it, 'root', it)]):
                 if o is not None and hasattr(o, 'children_recursive'): ctx.roots.append(o)   # so fix_zfight / gates see them
     place_assets(ctx)
+    if spec.get('surroundings') == 'industrial': industrial_lib.yard_surroundings(ctx, spec.get('seed', 5), **spec.get('yard_opts', {}))
     if spec.get('zfight_fix', True): ctx.zfight_left = qg.fix_zfight(None)   # whole scene: shell walls, ballast, props   # offsets coplanar overlapping faces 3 mm (reusable fix, see qa_gates)
     area = tuple(spec.get('veg_area', (-60, 60, -50, 70)))
     NEWF = T == 'forest' and bool(spec.get('forest'))   # organic forest generator (forest_lib) replaces the old scatter / cover / fan / belt path
@@ -220,6 +224,51 @@ def shot_camera(spec, ctx, sh):
     return cg.place(sh['shot'], pts, az=sh.get('az', 0), el=sh.get('el', 2), aspect=asp, purpose=sh.get('purpose', ''), screen=tuple(sh.get('screen', (0.5, 0.5))), lens=sh.get('lens'), fstop=sh.get('fstop'))
 
 
+def _blocked(ctx, loc, pts, right):
+    """true when real geometry (not glass / emitters, not the ground) sits between the camera and the subject, or the camera is inside a solid. Casts from the camera (and 0.3 m either side) to 5 subject sample points."""
+    sc = ctx.sc; dg = bpy.context.evaluated_depsgraph_get(); (x0, y0, z0), (x1, y1, z1) = cg._bounds(pts); cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    samples = [(cx, cy, (z0 + z1) / 2), (cx, cy, z0 + (z1 - z0) * 0.88), (cx, cy, z0 + (z1 - z0) * 0.25), (x0, cy, (z0 + z1) / 2), (x1, cy, (z0 + z1) / 2)]
+    size = max(x1 - x0, y1 - y0, z1 - z0); nb = 0; n = 0; cen = False
+    for dv in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)):   # camera inside / against a solid (column, crate, wall): short rays all round
+        ok, hl, hn, hi, ob, mw = sc.ray_cast(dg, Vector(loc), Vector(dv), distance=0.3)
+        if ok and not (ob.get('no_occlude') or ob.hide_render) and not (dv == (0, 0, -1) and ob.name in ('ground', 'floor')): return True
+    for off in (0.0, 0.3, -0.3):
+        o = Vector(loc) + Vector(right) * off
+        for k, sp in enumerate(samples):
+            d = Vector(sp) - o; dist = d.length
+            if dist < 0.3: continue
+            d.normalize(); org = o.copy(); left = dist - 0.12; hit = False; n += 1
+            for _ in range(8):
+                ok, hl, hn, hi, ob, mw = sc.ray_cast(dg, org, d, distance=left)
+                if not ok: break
+                inside = x0 - 0.3 <= hl.x <= x1 + 0.3 and y0 - 0.3 <= hl.y <= y1 + 0.3 and z0 - 0.3 <= hl.z <= z1 + 0.3   # the subject cannot occlude itself
+                if inside or ob.get('no_occlude') or ob.name.startswith('cam_') or ob.hide_render or (hl.z < 0.03 and ob.name in ('ground', 'floor')): org = hl + d * 0.02; left = (Vector(sp) - org).length - 0.12; continue
+                hit = True; break
+            if hit:
+                nb += 1
+                if k == 0 and off == 0.0: cen = True
+    if n == 0: return False
+    return cen or (nb > 0 if size < 2.5 else nb / n > 0.4)   # small subject: any blocked sample fails; a large one (a whole hall, a street) only fails when its middle or most of it is hidden
+
+
+def clear_view(ctx, cam, pts, bounds=None):
+    """camera collision + foreground-occlusion fix (reusable, geometry-based): if the solved camera is inside a column / crate or a solid blocks the line to the subject, search nearby cameras
+    (orbit +-60 deg about the subject, dolly 0.65-1.3x, small lift) and take the first clear one; lens re-fitted. Returns (cam, note)."""
+    c = dict(cam); bpy.context.view_layer.update(); ctr = Vector([sum(p[i] for p in pts) / len(pts) for i in range(3)]); loc0 = Vector(c['loc']); v0 = loc0 - ctr
+    def right_of(l): f = (Vector(c['target']) - Vector(l)).normalized(); r = f.cross(Vector((0, 0, 1))); return r.normalized() if r.length > 1e-6 else Vector((1, 0, 0))
+    if not _blocked(ctx, c['loc'], pts, right_of(c['loc'])): return c, ''
+    for sc_ in (1.0, 0.8, 1.25, 0.65, 1.0):
+        for da in (10, -10, 20, -20, 32, -32, 45, -45, 60, -60):
+            for dz in (0.0, 0.5):
+                a = math.radians(da); v = Vector((v0.x * math.cos(a) - v0.y * math.sin(a), v0.x * math.sin(a) + v0.y * math.cos(a), v0.z)) * sc_; l = ctr + v; l.z = max(0.5, loc0.z + dz) if v0.z < 3 else l.z
+                cc = dict(c); cc['loc'] = (l.x, l.y, l.z); cc['target'] = tuple(c['target'])
+                if bounds: cc, _ = cg.fit_in_bounds(cc, pts, bounds)
+                if not _blocked(ctx, cc['loc'], pts, right_of(cc['loc'])):
+                    cc['lens'] = round(max(14.0, c['lens'] * max(0.5, sc_)), 1); cc, _ = cg.fit_in_bounds(cc, pts, (-1e9, 1e9, -1e9, 1e9, -1e9, 1e9), margin=0.04); cc['focus'] = round(math.dist(cc['loc'], tuple(ctr)), 3)
+                    return cc, f'camera moved to clear {"column/prop"} (orbit {da} deg, dolly {sc_:.2f}, lift {dz})'
+    return c, 'WARNING: view stays partly occluded (no clear camera found)'
+
+
 def clear_rig(sc):
     for o in [o for o in sc.objects if o.name.startswith('rig_')]: bpy.data.objects.remove(o, do_unlink=True)
 
@@ -241,7 +290,12 @@ def place_characters(ctx, cam, chars=None):
 def shoot(spec, ctx, out_dir):
     os.makedirs(out_dir, exist_ok=True); sc = ctx.sc; res = {}; cams = []
     for sh in spec['shots']:
-        cam = ctx.cams[sh['id']]; cams.append(cam); clear_rig(sc)
+        cam = ctx.cams[sh['id']]
+        if spec.get('clear_view', True):
+            bd = spec.get('bounds') or ((lambda H: (-H['w'] / 2 + 0.8, H['w'] / 2 - 0.8, 0.9, H['d'] - 1.0, 0.9, H['h'] - 1.0))(ctx.hall) if getattr(ctx, 'hall', None) else None)
+            cam, note = clear_view(ctx, cam, ctx.subjects[sh['subject']], bd)
+            if note: cam['clear_note'] = note; ctx.cams[sh['id']] = cam; print('CLEAR_VIEW', sh['id'], note)
+        cams.append(cam); clear_rig(sc)
         for o in [o for o in sc.objects if o.name.startswith('cam_')]: bpy.data.objects.remove(o, do_unlink=True)
         co = cg.to_blender(cam, 'cam_' + sh['id'], sc); sc.camera = co; sp = ctx.subjects[sh['subject']]; c = [sum(p[i] for p in sp) / len(sp) for i in range(3)]
         rig = lr.apply(sc, _theme(spec), subject=tuple(c), cam=cam['loc'], room=spec.get('room'), key_scale=spec.get('key_scale', 1.0))

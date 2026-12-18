@@ -1,12 +1,12 @@
 {
-"worker|talk|neutral|back|1|0.0": 0,
-"worker|walk|neutral|back|1|0.0": 1,
-"worker|point|neutral|back|1|0.0": 2,
-"worker|walk|happy|back|1|0.0": 3,
-"foreman|talk|neutral|side|-1|0.0": 4,
-"foreman|point|smug|side|-1|0.0": 5,
-"foreman|talk|worried|back|1|0.0": 6,
-"foreman|talk|worried|front|1|0.0": 7,
-"worker|talk|neutral|front|1|0.0": 8,
-"foreman|talk|neutral|back|1|0.0": 9
+"worker|talk|neutral|side|1|0.0": 0,
+"worker|talk|neutral|back|1|0.0": 1,
+"worker|walk|neutral|front|1|0.0": 2,
+"worker|point|neutral|side|-1|0.0": 3,
+"worker|walk|happy|side|1|0.0": 4,
+"foreman|talk|neutral|back|1|0.0": 5,
+"worker|talk|neutral|front|1|0.0": 6,
+"worker|point|neutral|front|1|0.0": 7,
+"foreman|point|smug|front|1|0.0": 8,
+"foreman|talk|worried|front|1|0.0": 9
 }

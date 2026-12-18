@@ -1,0 +1,44 @@
+{
+ "railway_1905": {
+  "wide": {
+   "name": "railway_1905_wide",
+   "n": 6,
+   "fails": 0,
+   "warns": 0,
+   "passed": true
+  },
+  "medium": {
+   "name": "railway_1905_medium",
+   "n": 6,
+   "fails": 0,
+   "warns": 0,
+   "passed": true
+  },
+  "close": {
+   "name": "railway_1905_close",
+   "n": 7,
+   "fails": 1,
+   "warns": 0,
+   "passed": false
+  },
+  "_scene": {
+   "name": "railway_1905_scene",
+   "n": 4,
+   "fails": 2,
+   "warns": 0,
+   "passed": false
+  },
+  "_layers": {
+   "geography": 1,
+   "terrain": 2,
+   "main_structures": 9,
+   "supporting_structures": 0,
+   "vegetation": 0,
+   "foreground": 0,
+   "midground": 0,
+   "background": 3,
+   "atmosphere": 1,
+   "lighting": 1
+  }
+ }
+}

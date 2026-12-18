@@ -15,7 +15,17 @@ def compile_shots(world, shots, aspect=9 / 16):
     out = []
     for s in shots:
         loc = s['location']; subj = s['subject']; pts = _pts(world, subj, loc)
+        obj = s.get('object'); opts = world['locations'][loc]['subjects'].get(obj) if obj else None
+        if opts and obj != subj and s['shot'] in ('WS', 'MWS', 'MS', 'TWO', 'OTS', 'HIGH'): pts = list(pts) + [tuple(q) for q in opts]   # the story object is framed WITH the person acting on it
         cam = cg.place(s['shot'], pts, az=s.get('az', 0), el=s.get('el', 2), aspect=aspect, purpose=s['purpose'], screen=tuple(s.get('screen', (0.5, 0.5))), lens=s.get('lens'))
+        locd = world['locations'][loc]; notes = []
+        if s.get('subject') in world['characters'] and world['characters'][s['subject']]['at'].get(loc) and s['shot'] in ('MWS', 'MS', 'MCU', 'CU', 'TWO', 'OTS') and not s.get('az_abs'):
+            st = world['characters'][s['subject']]['at'][loc]; fx, fy = st['face'][0] - st['pos'][0], st['face'][1] - st['pos'][1]
+            if math.hypot(fx, fy) > 1e-3:   # character-facing: put the camera in front of where the character looks (3/4 view), never behind them. az: camera direction = (sin az, -cos az)
+                base = math.degrees(math.atan2(fx, -fy)); off = max(-40.0, min(40.0, float(s.get('az', 25) or 25))); az2 = base + (off if abs(off) >= 15 else (25 if off >= 0 else -25))
+                cam = cg.place(s['shot'], pts, az=az2, el=s.get('el', 2), aspect=aspect, purpose=s['purpose'], screen=tuple(s.get('screen', (0.5, 0.5))), lens=s.get('lens')); notes.append(f'camera faces character (az {az2:.0f})')
+        if locd.get('bounds'):
+            cam, nt = cg.fit_in_bounds(cam, pts, locd['bounds']); notes += [nt] if nt else []
         ch = {}
         for cid, c in world['characters'].items():
             st = c['at'].get(loc)
@@ -24,8 +34,8 @@ def compile_shots(world, shots, aspect=9 / 16):
         mv = s['move']; a = dict(loc=[round(v, 3) for v in cam['loc']], tgt=[round(v, 3) for v in cam['target']], lens=round(cam['lens'], 1), fstop=cam['fstop'])
         must = [subj] + ([s['agent']] if s.get('agent') and s['agent'] != subj and s['shot'] not in ('ECU', 'POV') else [])
         out.append(dict(id=s['id'], start=s['start'], duration=s['duration'], scene=s['scene'], location=loc, purpose=s['purpose'], visual_objective=s['purpose'], subject=subj, size=s['shot'] if s['shot'] in ('EWS', 'WS', 'MS', 'MCU', 'CU', 'ECU') else {'MWS': 'MS', 'HIGH': 'WS', 'LOW': 'WS', 'POV': 'MS', 'TWO': 'MS', 'OTS': 'MS'}[s['shot']],
-            shot=s['shot'], angle=ANGLE.get(s['shot'], 'eye'), movement=mv, camera=a, characters=ch, state=s.get('state', {}), must_see=must, keys=[], composition=f"{s['shot']} subject at {tuple(s.get('screen', (0.5, 0.5)))}", transition=s['transition'], lighting=s.get('light') or world['locations'][loc].get('light', 'bright_day'),
-            narration=s['narration'], narration_i=s['narration_i'], narration_relation=s['narration_relation'], visual_event=s['visual_event'], sfx=s['sfx'], emotion=s['emotion'], role=s['role'], action=dict(agent=s.get('agent'), act=s['act'], object=s.get('object'), event=s['visual_event'])))
+            shot=s['shot'], angle=ANGLE.get(s['shot'], 'eye'), movement=mv, camera=a, camera_notes=notes, characters=ch, state=s.get('state', {}), must_see=must, keys=[], composition=f"{s['shot']} subject at {tuple(s.get('screen', (0.5, 0.5)))}", transition=s['transition'], lighting=s.get('light') or world['locations'][loc].get('light', 'bright_day'),
+            narration=s['narration'], overlay=s.get('overlay'), narration_i=s['narration_i'], narration_relation=s['narration_relation'], visual_event=s['visual_event'], sfx=s['sfx'], emotion=s['emotion'], role=s['role'], action=dict(agent=s.get('agent'), act=s['act'], object=s.get('object'), event=s['visual_event'])))
     return out
 def animation_tracks(shots):
     A = {}

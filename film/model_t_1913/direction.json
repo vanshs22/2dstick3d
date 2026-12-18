@@ -1,0 +1,332 @@
+{
+ "sentences": [
+  {
+   "i": 0,
+   "text": "A Model T chassis once took twelve and a half hours to build.",
+   "shots": [
+    "shot_001"
+   ],
+   "narrative_purpose": "place the viewer: where and how big",
+   "main_subject": "static_floor",
+   "visual_event": "three chassis sit still on trestles in a huge hall while one small worker walks between them carrying a part",
+   "required_characters": [
+    "worker"
+   ],
+   "required_objects": [
+    "chassis"
+   ],
+   "environment": "floor_static",
+   "character_action": "worker: stand (neutral)",
+   "object_action": "three chassis sit still on trestles in a huge hall while one small worker walks between them carrying a part",
+   "camera_framing": "EWS 14.0mm",
+   "camera_movement": "push",
+   "duration_s": 5.44,
+   "sound_event": "clock tick; footsteps on boards",
+   "transition": "cut",
+   "comparison": true
+  },
+  {
+   "i": 1,
+   "text": "By 1914, the quoted time was ninety-three minutes.",
+   "shots": [
+    "shot_002"
+   ],
+   "narrative_purpose": "show the layout / state of things before it changes",
+   "main_subject": "line",
+   "visual_event": "a finished car at the far end of the line rolls forward while the wall clock above shows how little time has passed",
+   "required_characters": [
+    "worker"
+   ],
+   "required_objects": [
+    "clock"
+   ],
+   "environment": "floor_line",
+   "character_action": "worker: stand (neutral)",
+   "object_action": "a finished car at the far end of the line rolls forward while the wall clock above shows how little time has passed",
+   "camera_framing": "WS 14.0mm",
+   "camera_movement": "pan",
+   "duration_s": 3.83,
+   "sound_event": "clock tick",
+   "transition": "dissolve",
+   "comparison": true
+  },
+  {
+   "i": 2,
+   "text": "Ford's Highland Park plant opened in 1910 as a second home for the Model T.",
+   "shots": [
+    "shot_003"
+   ],
+   "narrative_purpose": "place the viewer: where and how big",
+   "main_subject": "street_scene",
+   "visual_event": "the long glazed factory with its chimney and water tank stands over a cobbled street while a Model T rolls past a horse carriage",
+   "required_characters": [
+    "worker"
+   ],
+   "required_objects": [
+    "factory"
+   ],
+   "environment": "plant_exterior",
+   "character_action": "worker: stand (neutral)",
+   "object_action": "the long glazed factory with its chimney and water tank stands over a cobbled street while a Model T rolls past a horse carriage",
+   "camera_framing": "WS 15mm",
+   "camera_movement": "push",
+   "duration_s": 5.87,
+   "sound_event": "hooves on cobbles",
+   "transition": "dissolve",
+   "comparison": false
+  },
+  {
+   "i": 3,
+   "text": "Back then the chassis stood still, and workers carried parts to it.",
+   "shots": [
+    "shot_004"
+   ],
+   "narrative_purpose": "show the task being done by a person",
+   "main_subject": "worker",
+   "visual_event": "the worker carries a heavy part to the standing chassis and bends to fit it, then turns back for more",
+   "required_characters": [
+    "worker"
+   ],
+   "required_objects": [
+    "chassis"
+   ],
+   "environment": "floor_static",
+   "character_action": "worker: walk (neutral)",
+   "object_action": "the worker carries a heavy part to the standing chassis and bends to fit it, then turns back for more",
+   "camera_framing": "MWS 29.1mm",
+   "camera_movement": "track",
+   "duration_s": 5.21,
+   "sound_event": "workshop murmur",
+   "transition": "dissolve",
+   "comparison": false
+  },
+  {
+   "i": 4,
+   "text": "The first experiment was small: a flywheel magneto, moved down a line.",
+   "shots": [
+    "shot_005",
+    "shot_006"
+   ],
+   "narrative_purpose": "show how the machine or method works",
+   "main_subject": "worker",
+   "visual_event": "the worker reaches along the bench toward a flywheel magneto / then the magneto slides along the bench from one position to the next as a hand pushes it on",
+   "required_characters": [
+    "worker"
+   ],
+   "required_objects": [
+    "magneto"
+   ],
+   "environment": "bench",
+   "character_action": "worker: point (neutral)",
+   "object_action": "the magneto slides along the bench from one position to the next as a hand pushes it on",
+   "camera_framing": "MWS 35.0mm -> ECU 97.5mm",
+   "camera_movement": "none -> push",
+   "duration_s": 5.29,
+   "sound_event": "workshop murmur",
+   "transition": "cut",
+   "comparison": false
+  },
+  {
+   "i": 5,
+   "text": "Each worker added a few parts and pushed it on. Soon one took five minutes.",
+   "shots": [
+    "shot_007"
+   ],
+   "narrative_purpose": "show the task being done by a person",
+   "main_subject": "worker",
+   "visual_event": "the worker fits a few parts to the magneto and pushes it on to the next place along the bench",
+   "required_characters": [
+    "worker"
+   ],
+   "required_objects": [
+    "magneto"
+   ],
+   "environment": "bench",
+   "character_action": "worker: walk (happy)",
+   "object_action": "the worker fits a few parts to the magneto and pushes it on to the next place along the bench",
+   "camera_framing": "MWS 35.0mm",
+   "camera_movement": "track",
+   "duration_s": 5.87,
+   "sound_event": "clock tick",
+   "transition": "cut",
+   "comparison": false
+  },
+  {
+   "i": 6,
+   "text": "Engines followed, then transmissions, and finally whole chassis in 1913.",
+   "shots": [
+    "shot_008"
+   ],
+   "narrative_purpose": "show the layout / state of things before it changes",
+   "main_subject": "line",
+   "visual_event": "frames at the near end carry only axles, further along engines appear, then bodies: the line shows the order of the work",
+   "required_characters": [
+    "foreman"
+   ],
+   "required_objects": [
+    "chassis"
+   ],
+   "environment": "floor_line",
+   "character_action": "foreman: stand (neutral)",
+   "object_action": "frames at the near end carry only axles, further along engines appear, then bodies: the line shows the order of the work",
+   "camera_framing": "WS 14.0mm",
+   "camera_movement": "pan",
+   "duration_s": 5.17,
+   "sound_event": "engine turning over",
+   "transition": "dissolve",
+   "comparison": false
+  },
+  {
+   "i": 7,
+   "text": "One account describes a rope and winch dragging frames past waiting workers.",
+   "shots": [
+    "shot_009",
+    "shot_010"
+   ],
+   "narrative_purpose": "show how the machine or method works",
+   "main_subject": "worker",
+   "visual_event": "a worker waits beside the line with a wrench in hand / then the rope pulls tight and a bare frame lurches forward past the waiting worker",
+   "required_characters": [
+    "worker"
+   ],
+   "required_objects": [
+    "rope"
+   ],
+   "environment": "floor_line",
+   "character_action": "worker: stand (neutral)",
+   "object_action": "the rope pulls tight and a bare frame lurches forward past the waiting worker",
+   "camera_framing": "MWS 35.0mm -> ECU 97.5mm",
+   "camera_movement": "none -> push",
+   "duration_s": 5.39,
+   "sound_event": "chain and rope creak; workshop murmur",
+   "transition": "cut",
+   "comparison": true
+  },
+  {
+   "i": 8,
+   "text": "Now the work came to the worker, and every worker repeated the same few tasks.",
+   "shots": [
+    "shot_011"
+   ],
+   "narrative_purpose": "show the task being done by a person",
+   "main_subject": "worker",
+   "visual_event": "the worker tightens a bolt on the frame as it passes, and reaches for the next one on the same spot",
+   "required_characters": [
+    "worker"
+   ],
+   "required_objects": [
+    "chassis"
+   ],
+   "environment": "floor_line",
+   "character_action": "worker: point (neutral)",
+   "object_action": "the worker tightens a bolt on the frame as it passes, and reaches for the next one on the same spot",
+   "camera_framing": "MWS 35.0mm",
+   "camera_movement": "track",
+   "duration_s": 6.16,
+   "sound_event": "room tone",
+   "transition": "cut",
+   "comparison": false
+  },
+  {
+   "i": 9,
+   "text": "The dates differ by source, August or October 1913, but the idea held.",
+   "shots": [
+    "shot_012"
+   ],
+   "narrative_purpose": "put a person to the idea",
+   "main_subject": "foreman",
+   "visual_event": "the foreman points down the length of the line and nods, satisfied with the idea",
+   "required_characters": [
+    "foreman"
+   ],
+   "required_objects": [
+    "line"
+   ],
+   "environment": "floor_line",
+   "character_action": "foreman: point (smug)",
+   "object_action": "the foreman points down the length of the line and nods, satisfied with the idea",
+   "camera_framing": "MS 14.0mm",
+   "camera_movement": "none",
+   "duration_s": 5.65,
+   "sound_event": "room tone",
+   "transition": "cut",
+   "comparison": false
+  },
+  {
+   "i": 10,
+   "text": "Historians still argue whether ninety-three minutes is labour time or time on the line.",
+   "shots": [
+    "shot_013",
+    "shot_014"
+   ],
+   "narrative_purpose": "two states side by side or in sequence so the claim can be checked",
+   "main_subject": "foreman",
+   "visual_event": "the foreman looks up at the wall clock and weighs the number / then the second hand of the clock moves round while the chassis keep moving below it",
+   "required_characters": [
+    "foreman"
+   ],
+   "required_objects": [
+    "the wall clock"
+   ],
+   "environment": "floor_line",
+   "character_action": "foreman: stand (worried)",
+   "object_action": "the second hand of the clock moves round while the chassis keep moving below it",
+   "camera_framing": "MS 42.5mm -> ECU 97.5mm",
+   "camera_movement": "none -> push",
+   "duration_s": 6.12,
+   "sound_event": "clock tick",
+   "transition": "cut",
+   "comparison": true
+  },
+  {
+   "i": 11,
+   "text": "The car had not changed.",
+   "shots": [
+    "shot_015"
+   ],
+   "narrative_purpose": "detail that proves the claim",
+   "main_subject": "car_front",
+   "visual_event": "the brass radiator of the finished Model T fills the frame and its lamps catch the light",
+   "required_characters": [
+    "worker"
+   ],
+   "required_objects": [
+    "radiator"
+   ],
+   "environment": "plant_exterior",
+   "character_action": "worker: stand (neutral)",
+   "object_action": "the brass radiator of the finished Model T fills the frame and its lamps catch the light",
+   "camera_framing": "ECU 97.5mm",
+   "camera_movement": "none",
+   "duration_s": 2.23,
+   "sound_event": "room tone",
+   "transition": "dissolve",
+   "comparison": false
+  },
+  {
+   "i": 12,
+   "text": "Only the way it was built had.",
+   "shots": [
+    "shot_016"
+   ],
+   "narrative_purpose": "state the conclusion visually",
+   "main_subject": "line",
+   "visual_event": "the whole hall opens up from above: car after car moves down the one line",
+   "required_characters": [
+    "foreman"
+   ],
+   "required_objects": [
+    "line"
+   ],
+   "environment": "floor_line",
+   "character_action": "foreman: stand (neutral)",
+   "object_action": "the whole hall opens up from above: car after car moves down the one line",
+   "camera_framing": "HIGH 14.0mm",
+   "camera_movement": "crane",
+   "duration_s": 3.37,
+   "sound_event": "room tone",
+   "transition": "dissolve",
+   "comparison": true
+  }
+ ]
+}

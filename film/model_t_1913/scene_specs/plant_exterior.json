@@ -1,7 +1,7 @@
 {
  "id": "plant_exterior",
  "template": "village",
- "theme": "golden_hour",
+ "theme": "industrial_day",
  "seed": 14,
  "res": [
   360,
@@ -11,13 +11,13 @@
  "subjects": {
   "street_scene": [
    [
-    -18,
-    -4.5,
+    -22,
+    -3.0,
     0
    ],
    [
-    18,
-    31,
+    4,
+    26,
     21
    ]
   ],
@@ -208,22 +208,22 @@
  "shots": [
   {
    "id": "shot_003",
-   "shot": "EWS",
+   "shot": "WS",
    "subject": "street_scene",
    "purpose": "geography: Ford's Highland Park plant opened in 1910 as a second home for the Mod",
    "camera": {
     "loc": [
-     -50.695,
-     -142.772,
-     53.908
+     -55.142,
+     -40.142,
+     15.953
     ],
     "target": [
      0.0,
-     13.25,
+     15.0,
      10.5
     ],
-    "lens": 21.0,
-    "fstop": 11.0
+    "lens": 15,
+    "fstop": 8.0
    },
    "faces": [],
    "also": [],
@@ -287,6 +287,15 @@
  "zfight_fix": false,
  "zfight": false,
  "scene_gate": false,
+ "bounds": [
+  -70,
+  70,
+  -75,
+  60,
+  1.0,
+  38
+ ],
+ "surroundings": "industrial",
  "road": {
   "kind": "cobble_road",
   "L": 100,
@@ -294,7 +303,7 @@
  },
  "ground": {
   "kind": "soil",
-  "color": "#6b5d4a"
+  "color": "#4e4a40"
  },
  "veg_area": [
   -50,

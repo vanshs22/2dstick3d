@@ -2,9 +2,9 @@
  "summary": {
   "name": "floor_line_shot_009",
   "n": 6,
-  "fails": 1,
+  "fails": 0,
   "warns": 0,
-  "passed": false
+  "passed": true
  },
  "findings": [
   {
@@ -29,37 +29,33 @@
    "stage": "image",
    "gate": "clip_lo",
    "sev": "info",
-   "why": "9.3% pixels crushed to black",
+   "why": "4.9% pixels crushed to black",
    "fix": "raise ambient / fill; large black areas lose the subject",
    "data": {
-    "v": 0.0931640625
+    "v": 0.049466145833333336
    }
   },
   {
    "stage": "image",
    "gate": "flat",
    "sev": "info",
-   "why": "luminance std 0.163",
+   "why": "luminance std 0.254",
    "fix": "add light/shadow contrast, depth haze, and material variation; the frame is a flat tone",
    "data": {
-    "v": 0.16259745162619557
+    "v": 0.25406704786969597
    }
   },
   {
    "stage": "image",
    "gate": "empty_region",
-   "sev": "fail",
-   "why": "81% of the frame is flat / empty",
+   "sev": "info",
+   "why": "31% of the frame is flat / empty",
    "fix": "add geography / mid-ground / vegetation layer there (scatter with density zone) or reframe",
    "data": {
-    "frac": 0.8072916666666666,
+    "frac": 0.3107638888888889,
     "blocks": [
      [
       0.0,
-      0.0
-     ],
-     [
-      0.05555555555555555,
       0.0
      ],
      [
@@ -79,19 +75,7 @@
       0.0
      ],
      [
-      0.3333333333333333,
-      0.0
-     ],
-     [
       0.3888888888888889,
-      0.0
-     ],
-     [
-      0.4444444444444444,
-      0.0
-     ],
-     [
-      0.5,
       0.0
      ],
      [
@@ -99,8 +83,24 @@
       0.0
      ],
      [
-      0.6111111111111112,
+      0.7222222222222222,
       0.0
+     ],
+     [
+      0.8333333333333334,
+      0.0
+     ],
+     [
+      0.9444444444444444,
+      0.0
+     ],
+     [
+      0.0,
+      0.03125
+     ],
+     [
+      0.1111111111111111,
+      0.03125
      ]
     ]
    }
@@ -109,11 +109,11 @@
    "stage": "image",
    "gate": "palette",
    "sev": "info",
-   "why": "sat 0.75 warm 0.99",
+   "why": "sat 0.15 warm 0.62",
    "fix": "move the grade toward the reference (lighting_rigs.grade_toward) and check material colours first",
    "data": {
-    "sat": 0.7536871433258057,
-    "warm": 0.9898177083333334
+    "sat": 0.15063044428825378,
+    "warm": 0.6185199652777778
    }
   }
  ]

@@ -1,0 +1,47 @@
+{
+ "summary": {
+  "name": "railway_1905_scene",
+  "n": 4,
+  "fails": 2,
+  "warns": 0,
+  "passed": false
+ },
+ "findings": [
+  {
+   "stage": "environment",
+   "gate": "z_fight",
+   "sev": "fail",
+   "why": "2 coplanar overlapping face pairs between objects ([('steam_loco_274', 'steam_loco_284'), ('steam_loco_291', 'steam_loco_301')])",
+   "fix": "offset the coplanar faces by 2-5 mm along the normal, or delete the hidden one",
+   "data": {
+    "n": 2
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "floating",
+   "sev": "fail",
+   "why": "milk_churn: underside 0.12 m above ground",
+   "fix": "drop the object to the ground / support (location.z -= gap) or add the support it rests on",
+   "data": {
+    "gap": 0.125
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "count",
+   "sev": "info",
+   "why": "648 mesh objects",
+   "fix": "",
+   "data": {}
+  },
+  {
+   "stage": "camera",
+   "gate": "shot",
+   "sev": "info",
+   "why": "WS lens 28.0 f/8.0 purpose: the station: loco, carriage, canopy, signal, water tower",
+   "fix": "",
+   "data": {}
+  }
+ ]
+}

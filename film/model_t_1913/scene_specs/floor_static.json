@@ -1,7 +1,7 @@
 {
  "id": "floor_static",
  "template": "interior",
- "theme": "warm_interior",
+ "theme": "factory_daylight",
  "seed": 11,
  "res": [
   360,
@@ -11,49 +11,49 @@
  "subjects": {
   "static_floor": [
    [
-    -11,
-    6.5,
-    0
-   ],
-   [
-    11,
-    13.5,
-    2.2
-   ]
-  ],
-  "chassis": [
-   [
-    -1.5,
+    -6,
     9,
     0
    ],
    [
-    1.5,
-    11,
-    1.2
+    6,
+    32,
+    2.5
+   ]
+  ],
+  "chassis": [
+   [
+    -0.9,
+    14.5,
+    0
+   ],
+   [
+    0.9,
+    17.5,
+    1.4
    ]
   ],
   "worker": [
    [
-    -2.0,
-    7.0,
+    -1.9,
+    14.6,
     0.0
    ],
    [
-    -2.0,
-    7.0,
+    -1.9,
+    14.6,
     1.8
    ]
   ],
   "foreman": [
    [
-    6.0,
-    6.5,
+    2.6,
+    14.0,
     0.0
    ],
    [
-    6.0,
-    6.5,
+    2.6,
+    14.0,
     1.8
    ]
   ]
@@ -62,33 +62,33 @@
   {
    "kind": "assembly_line",
    "at": [
-    -8,
-    10
+    0,
+    16
    ],
-   "yaw": 0,
+   "yaw": 90,
    "z": 0.0,
    "opts": {
-    "L": 3.0,
+    "L": 3.2,
     "n": 1,
     "progress": [
      1
     ],
     "rails": false
    },
-   "subject": false,
+   "subject": true,
    "clear": 0,
    "layer": "main_structures"
   },
   {
    "kind": "assembly_line",
    "at": [
-    0,
-    10
+    4.2,
+    24
    ],
-   "yaw": 0,
+   "yaw": 90,
    "z": 0.0,
    "opts": {
-    "L": 3.0,
+    "L": 3.2,
     "n": 1,
     "progress": [
      2
@@ -102,16 +102,16 @@
   {
    "kind": "assembly_line",
    "at": [
-    8,
-    10
+    -4.0,
+    31
    ],
-   "yaw": 0,
+   "yaw": 90,
    "z": 0.0,
    "opts": {
-    "L": 3.0,
+    "L": 3.2,
     "n": 1,
     "progress": [
-     5
+     3
     ],
     "rails": false
    },
@@ -120,10 +120,10 @@
    "layer": "main_structures"
   },
   {
-   "kind": "belt_machine",
+   "kind": "parts_bin",
    "at": [
-    -12,
-    17
+    -6.0,
+    14.5
    ],
    "yaw": 0,
    "z": 0.0,
@@ -133,12 +133,64 @@
    "layer": "main_structures"
   },
   {
-   "kind": "belt_machine",
+   "kind": "parts_bin",
    "at": [
-    -6,
-    18
+    5.8,
+    21.5
    ],
    "yaw": 0,
+   "z": 0.0,
+   "opts": {},
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  },
+  {
+   "kind": "crate_stack",
+   "at": [
+    5.5,
+    25.0
+   ],
+   "yaw": 10,
+   "z": 0.0,
+   "opts": {},
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  },
+  {
+   "kind": "crate_stack",
+   "at": [
+    -5.9,
+    27.0
+   ],
+   "yaw": -8,
+   "z": 0.0,
+   "opts": {},
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  },
+  {
+   "kind": "belt_machine",
+   "at": [
+    -6.4,
+    36
+   ],
+   "yaw": 90,
+   "z": 0.0,
+   "opts": {},
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  },
+  {
+   "kind": "belt_machine",
+   "at": [
+    6.4,
+    36
+   ],
+   "yaw": -90,
    "z": 0.0,
    "opts": {},
    "subject": false,
@@ -148,40 +200,12 @@
   {
    "kind": "boiler",
    "at": [
-    11,
-    17.5
+    0,
+    41.0
    ],
-   "yaw": 180,
+   "yaw": 90,
    "z": 0.0,
    "opts": {},
-   "subject": false,
-   "clear": 0,
-   "layer": "main_structures"
-  },
-  {
-   "kind": "crate",
-   "at": [
-    -5,
-    5
-   ],
-   "yaw": 0,
-   "z": 0.0,
-   "opts": {},
-   "subject": false,
-   "clear": 0,
-   "layer": "main_structures"
-  },
-  {
-   "kind": "crate",
-   "at": [
-    4,
-    5.2
-   ],
-   "yaw": 0,
-   "z": 0.0,
-   "opts": {
-    "s": 0.6
-   },
    "subject": false,
    "clear": 0,
    "layer": "main_structures"
@@ -196,15 +220,15 @@
    "camera": {
     "loc": [
      0.0,
-     -31.196,
-     12.0
+     1.476,
+     6.284
     ],
     "target": [
      0.0,
-     10.0,
-     1.1
+     20.5,
+     1.25
     ],
-    "lens": 21.0,
+    "lens": 14.0,
     "fstop": 11.0
    },
    "faces": [],
@@ -217,13 +241,13 @@
      "act": "stand",
      "expr": "neutral",
      "pos": [
-      -2.0,
-      7.0,
+      -1.9,
+      14.6,
       0.0
      ],
      "face": [
       0,
-      10
+      16
      ]
     }
    ]
@@ -235,16 +259,16 @@
    "purpose": "action: Back then the chassis stood still, and workers carried parts to it.",
    "camera": {
     "loc": [
-     -4.429,
-     1.792,
-     1.101
+     7.068,
+     22.668,
+     1.252
     ],
     "target": [
-     -2.0,
-     7.0,
+     -0.5,
+     16.0,
      0.9
     ],
-    "lens": 35.0,
+    "lens": 29.1,
     "fstop": 5.6
    },
    "faces": [],
@@ -255,13 +279,13 @@
      "act": "walk",
      "expr": "neutral",
      "pos": [
-      -2.0,
-      7.0,
+      -1.9,
+      14.6,
       0.0
      ],
      "face": [
       0,
-      10
+      16
      ]
     }
    ]
@@ -271,23 +295,25 @@
  "zfight_fix": false,
  "zfight": false,
  "scene_gate": false,
+ "bounds": [
+  -7.2,
+  7.2,
+  0.9,
+  43.0,
+  0.25,
+  6.4
+ ],
  "room": [
-  30,
-  20,
-  8
+  16,
+  44,
+  7.5
  ],
- "floor": "concrete",
- "floor_col": "#7c786f",
- "wall_col": "#8a4a36",
- "wall_mat": "brick",
- "window": [
-  "back",
-  0,
-  2.6,
-  14,
-  3.4
- ],
- "omit": [
-  "front"
- ]
+ "shell": {
+  "type": "factory_hall",
+  "w": 16,
+  "d": 44,
+  "h": 7.5,
+  "variant": "concrete_ford",
+  "seed": 11
+ }
 }

@@ -1,7 +1,7 @@
 {
  "id": "floor_line",
  "template": "interior",
- "theme": "warm_interior",
+ "theme": "factory_daylight",
  "seed": 12,
  "res": [
   360,
@@ -11,73 +11,73 @@
  "subjects": {
   "line": [
    [
-    -12.5,
-    8.5,
+    -2.2,
+    7,
     0
    ],
    [
-    12.5,
-    11.5,
+    2.2,
+    40,
     2.0
    ]
   ],
   "chain": [
    [
-    -2.5,
-    9.6,
-    0
+    -0.6,
+    16.2,
+    0.05
    ],
    [
-    2.5,
-    10.4,
-    0.5
+    0.6,
+    17.2,
+    0.55
    ]
   ],
   "clock": [
    [
-    -0.3,
-    19.7,
-    3.7
+    -0.5,
+    43.6,
+    4.9
    ],
    [
-    0.3,
-    19.95,
-    4.3
+    0.5,
+    43.9,
+    5.9
    ]
   ],
   "worker": [
    [
-    -3.0,
-    8.0,
+    -1.9,
+    16.0,
     0.0
    ],
    [
-    -3.0,
-    8.0,
+    -1.9,
+    16.0,
     1.8
    ]
   ],
   "foreman": [
    [
-    9.0,
-    7.6,
+    2.2,
+    13.5,
     0.0
    ],
    [
-    9.0,
-    7.6,
+    2.2,
+    13.5,
     1.8
    ]
   ],
   "line_end": [
    [
-    8,
-    8.5,
+    -1.5,
+    30,
     0
    ],
    [
-    12.5,
-    11.5,
+    1.5,
+    40,
     2.0
    ]
   ]
@@ -87,13 +87,13 @@
    "kind": "assembly_line",
    "at": [
     0,
-    10
+    23.5
    ],
-   "yaw": 0,
+   "yaw": 90,
    "z": 0.0,
    "opts": {
-    "L": 25.0,
-    "n": 8,
+    "L": 33.0,
+    "n": 10,
     "progress": [
      0,
      1,
@@ -102,9 +102,24 @@
      4,
      5,
      6,
+     6,
+     6,
      6
     ]
    },
+   "subject": true,
+   "clear": 0,
+   "layer": "main_structures"
+  },
+  {
+   "kind": "belt_machine",
+   "at": [
+    -6.2,
+    30
+   ],
+   "yaw": 90,
+   "z": 0.0,
+   "opts": {},
    "subject": false,
    "clear": 0,
    "layer": "main_structures"
@@ -112,8 +127,21 @@
   {
    "kind": "belt_machine",
    "at": [
-    -12,
-    17.5
+    6.2,
+    24
+   ],
+   "yaw": -90,
+   "z": 0.0,
+   "opts": {},
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  },
+  {
+   "kind": "parts_bin",
+   "at": [
+    -3.9,
+    10
    ],
    "yaw": 0,
    "z": 0.0,
@@ -123,10 +151,10 @@
    "layer": "main_structures"
   },
   {
-   "kind": "belt_machine",
+   "kind": "parts_bin",
    "at": [
-    -8,
-    18
+    3.9,
+    19
    ],
    "yaw": 0,
    "z": 0.0,
@@ -136,12 +164,12 @@
    "layer": "main_structures"
   },
   {
-   "kind": "boiler",
+   "kind": "crate_stack",
    "at": [
-    12,
-    17.5
+    -5.9,
+    14.0
    ],
-   "yaw": 180,
+   "yaw": 0,
    "z": 0.0,
    "opts": {},
    "subject": false,
@@ -149,29 +177,16 @@
    "layer": "main_structures"
   },
   {
-   "kind": "clock",
+   "kind": "factory_clock",
    "at": [
     0,
-    19.86
+    43.8
    ],
    "yaw": 0,
-   "z": 3.8,
+   "z": 5.4,
    "opts": {
-    "r": 0.28
+    "r": 0.5
    },
-   "subject": false,
-   "clear": 0,
-   "layer": "main_structures"
-  },
-  {
-   "kind": "crate",
-   "at": [
-    -9,
-    5.5
-   ],
-   "yaw": 0,
-   "z": 0.0,
-   "opts": {},
    "subject": false,
    "clear": 0,
    "layer": "main_structures"
@@ -185,16 +200,16 @@
    "purpose": "geography: By 1914, the quoted time was ninety-three minutes.",
    "camera": {
     "loc": [
-     -20.54,
-     -46.432,
-     5.199
+     -7.045,
+     6.094,
+     3.168
     ],
     "target": [
      0.0,
-     10.0,
-     1.0
+     25.45,
+     2.95
     ],
-    "lens": 28.0,
+    "lens": 14.0,
     "fstop": 8.0
    },
    "faces": [],
@@ -207,13 +222,13 @@
      "act": "stand",
      "expr": "neutral",
      "pos": [
-      -3.0,
-      8.0,
+      -1.9,
+      16.0,
       0.0
      ],
      "face": [
-      -3,
-      10
+      0,
+      16.3
      ]
     }
    ]
@@ -225,16 +240,16 @@
    "purpose": "geography: Engines followed, then transmissions, and finally whole chassis in 191",
    "camera": {
     "loc": [
-     15.543,
-     -48.007,
-     5.199
+     5.901,
+     1.478,
+     1.091
     ],
     "target": [
      0.0,
-     10.0,
+     23.5,
      1.0
     ],
-    "lens": 28.0,
+    "lens": 14.0,
     "fstop": 8.0
    },
    "faces": [],
@@ -247,13 +262,13 @@
      "act": "stand",
      "expr": "neutral",
      "pos": [
-      9.0,
-      7.6,
+      2.2,
+      13.5,
       0.0
      ],
      "face": [
-      3,
-      10
+      0,
+      18
      ]
     }
    ]
@@ -265,13 +280,13 @@
    "purpose": "context: One account describes a rope and winch dragging frames past waiting wo",
    "camera": {
     "loc": [
-     0.294,
-     3.296,
+     2.233,
+     19.987,
      1.201
     ],
     "target": [
-     -3.0,
-     8.0,
+     -1.9,
+     16.0,
      0.9
     ],
     "lens": 35.0,
@@ -285,13 +300,13 @@
      "act": "stand",
      "expr": "neutral",
      "pos": [
-      -3.0,
-      8.0,
+      -1.9,
+      16.0,
       0.0
      ],
      "face": [
-      -3,
-      10
+      0,
+      16.3
      ]
     }
    ]
@@ -303,14 +318,14 @@
    "purpose": "detail: One account describes a rope and winch dragging frames past waiting wo",
    "camera": {
     "loc": [
-     22.686,
-     -22.399,
-     0.25
+     7.067,
+     6.606,
+     0.3
     ],
     "target": [
      0.0,
-     10.0,
-     0.25
+     16.7,
+     0.3
     ],
     "lens": 97.5,
     "fstop": 1.8
@@ -325,13 +340,13 @@
      "act": "stand",
      "expr": "neutral",
      "pos": [
-      -3.0,
-      8.0,
+      -1.9,
+      16.0,
       0.0
      ],
      "face": [
-      -3,
-      10
+      0,
+      16.3
      ]
     }
    ]
@@ -343,13 +358,13 @@
    "purpose": "action: Now the work came to the worker, and every worker repeated the same fe",
    "camera": {
     "loc": [
-     -4.966,
-     2.6,
+     3.741,
+     14.901,
      1.101
     ],
     "target": [
-     -3.0,
-     8.0,
+     -1.9,
+     16.0,
      0.9
     ],
     "lens": 35.0,
@@ -363,13 +378,13 @@
      "act": "point",
      "expr": "neutral",
      "pos": [
-      -3.0,
-      8.0,
+      -1.9,
+      16.0,
       0.0
      ],
      "face": [
-      -3,
-      10
+      0,
+      16.3
      ]
     }
    ]
@@ -381,16 +396,16 @@
    "purpose": "human: The dates differ by source, August or October 1913, but the idea held.",
    "camera": {
     "loc": [
-     9.866,
-     2.688,
-     0.9
+     -7.063,
+     29.209,
+     1.0
     ],
     "target": [
-     9.0,
-     7.6,
-     0.9
+     0.0,
+     23.5,
+     1.0
     ],
-    "lens": 42.5,
+    "lens": 14.0,
     "fstop": 4.0
    },
    "faces": [],
@@ -401,13 +416,13 @@
      "act": "point",
      "expr": "smug",
      "pos": [
-      9.0,
-      7.6,
+      2.2,
+      13.5,
       0.0
      ],
      "face": [
-      3,
-      10
+      0,
+      18
      ]
     }
    ]
@@ -419,13 +434,13 @@
    "purpose": "human: Historians still argue whether ninety-three minutes is labour time or ",
    "camera": {
     "loc": [
-     13.086,
-     4.739,
+     -2.358,
+     15.524,
      0.9
     ],
     "target": [
-     9.0,
-     7.6,
+     2.2,
+     13.5,
      0.9
     ],
     "lens": 42.5,
@@ -439,13 +454,13 @@
      "act": "stand",
      "expr": "worried",
      "pos": [
-      9.0,
-      7.6,
+      2.2,
+      13.5,
       0.0
      ],
      "face": [
-      3,
-      10
+      0,
+      18
      ]
     }
    ]
@@ -457,14 +472,14 @@
    "purpose": "detail: Historians still argue whether ninety-three minutes is labour time or ",
    "camera": {
     "loc": [
-     3.888,
-     17.103,
-     4.0
+     6.48,
+     39.213,
+     5.4
     ],
     "target": [
      0.0,
-     19.825,
-     4.0
+     43.75,
+     5.4
     ],
     "lens": 97.5,
     "fstop": 1.8
@@ -479,13 +494,13 @@
      "act": "stand",
      "expr": "worried",
      "pos": [
-      9.0,
-      7.6,
+      2.2,
+      13.5,
       0.0
      ],
      "face": [
-      3,
-      10
+      0,
+      18
      ]
     }
    ]
@@ -497,16 +512,16 @@
    "purpose": "overview: Only the way it was built had.",
    "camera": {
     "loc": [
-     23.242,
-     -39.843,
-     25.486
+     5.1,
+     12.564,
+     6.372
     ],
     "target": [
      0.0,
-     10.0,
+     23.5,
      1.0
     ],
-    "lens": 28.0,
+    "lens": 14.0,
     "fstop": 8.0
    },
    "faces": [],
@@ -519,13 +534,13 @@
      "act": "stand",
      "expr": "neutral",
      "pos": [
-      9.0,
-      7.6,
+      2.2,
+      13.5,
       0.0
      ],
      "face": [
-      3,
-      10
+      0,
+      18
      ]
     }
    ]
@@ -535,23 +550,25 @@
  "zfight_fix": false,
  "zfight": false,
  "scene_gate": false,
+ "bounds": [
+  -7.2,
+  7.2,
+  0.9,
+  43.0,
+  0.25,
+  6.4
+ ],
  "room": [
-  30,
-  20,
-  8
+  16,
+  44,
+  7.5
  ],
- "floor": "concrete",
- "floor_col": "#7c786f",
- "wall_col": "#8a4a36",
- "wall_mat": "brick",
- "window": [
-  "back",
-  0,
-  2.6,
-  14,
-  3.4
- ],
- "omit": [
-  "front"
- ]
+ "shell": {
+  "type": "factory_hall",
+  "w": 16,
+  "d": 44,
+  "h": 7.5,
+  "variant": "concrete_ford",
+  "seed": 12
+ }
 }

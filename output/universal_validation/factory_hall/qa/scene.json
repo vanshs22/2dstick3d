@@ -1,0 +1,147 @@
+{
+ "summary": {
+  "name": "factory_hall_scene",
+  "n": 14,
+  "fails": 9,
+  "warns": 3,
+  "passed": false
+ },
+ "findings": [
+  {
+   "stage": "environment",
+   "gate": "z_fight",
+   "sev": "fail",
+   "why": "16 coplanar overlapping face pairs between objects ([('belt_machine_001', 'belt_machine_002'), ('belt_machine_001', 'belt_machine_003'), ('belt_machine_001.001', 'belt_machine_002.001'), ('belt_machine_001.001', 'belt_machine_003.001'), ('belt_machine_001.002', 'belt_machine_002.002'), ('belt_machine_001.002', 'belt_machine_003.002')])",
+   "fix": "offset the coplanar faces by 2-5 mm along the normal, or delete the hidden one",
+   "data": {
+    "n": 16
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "floating",
+   "sev": "fail",
+   "why": "tool_rack: underside 0.95 m above ground",
+   "fix": "drop the object to the ground / support (location.z -= gap) or add the support it rests on",
+   "data": {
+    "gap": 0.949999988079071
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "floating",
+   "sev": "fail",
+   "why": "tool_rack.001: underside 0.95 m above ground",
+   "fix": "drop the object to the ground / support (location.z -= gap) or add the support it rests on",
+   "data": {
+    "gap": 0.949999988079071
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "floating",
+   "sev": "fail",
+   "why": "tool_rack.002: underside 0.95 m above ground",
+   "fix": "drop the object to the ground / support (location.z -= gap) or add the support it rests on",
+   "data": {
+    "gap": 0.949999988079071
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "floating",
+   "sev": "fail",
+   "why": "tool_rack.003: underside 0.95 m above ground",
+   "fix": "drop the object to the ground / support (location.z -= gap) or add the support it rests on",
+   "data": {
+    "gap": 0.949999988079071
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "floating",
+   "sev": "fail",
+   "why": "tool_rack.004: underside 0.95 m above ground",
+   "fix": "drop the object to the ground / support (location.z -= gap) or add the support it rests on",
+   "data": {
+    "gap": 0.949999988079071
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "floating",
+   "sev": "fail",
+   "why": "tool_rack.005: underside 0.95 m above ground",
+   "fix": "drop the object to the ground / support (location.z -= gap) or add the support it rests on",
+   "data": {
+    "gap": 0.949999988079071
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "floating",
+   "sev": "fail",
+   "why": "tool_rack.006: underside 0.95 m above ground",
+   "fix": "drop the object to the ground / support (location.z -= gap) or add the support it rests on",
+   "data": {
+    "gap": 0.949999988079071
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "floating",
+   "sev": "fail",
+   "why": "tool_rack.007: underside 0.95 m above ground",
+   "fix": "drop the object to the ground / support (location.z -= gap) or add the support it rests on",
+   "data": {
+    "gap": 0.949999988079071
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "factory_hall_brick_mill: underside 0.20 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.20000000298023224
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "tool_rack.008: underside 0.45 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.44999998807907104
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "buried",
+   "sev": "warn",
+   "why": "factory_clock: underside 0.54 m below ground",
+   "fix": "raise the object so its underside is at the ground",
+   "data": {
+    "gap": -0.5399997711181639
+   }
+  },
+  {
+   "stage": "environment",
+   "gate": "count",
+   "sev": "info",
+   "why": "1150 mesh objects",
+   "fix": "",
+   "data": {}
+  },
+  {
+   "stage": "camera",
+   "gate": "shot",
+   "sev": "info",
+   "why": "WS lens 14.0 f/8.0 purpose: the working hall: shafting, machines, boiler at the end",
+   "fix": "",
+   "data": {}
+  }
+ ]
+}

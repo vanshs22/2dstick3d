@@ -72,7 +72,8 @@ class Cast:
         if key not in self.index:   # the live seat / cab position can tip the view the list predicted: take the nearest dumped view of the same pose
             pre = '|'.join(key.split('|')[:3]) + '|'; alt = [k for k in self.index if k.startswith(pre)]
             if not alt: raise KeyError(f'kit_cast: no dumped pose {key}: re-run kit_cast.py list and the CastDump render')
-            key = min(alt, key=lambda k: (k.split('|')[3] != view, k.split('|')[4] != str(dr)))
+            want = key; key = min(alt, key=lambda k: (k.split('|')[3] != view, k.split('|')[4] != str(dr)))
+            print(f'CAST_FALLBACK {cid}: wanted {want}, used {key} (re-run: studio.py cast)'); self.fallbacks = getattr(self, 'fallbacks', []) + [(want, key)]   # silent view swaps were the 'everyone faces away' bug
         bill = math.atan2(cam[0] - pos[0], -(cam[1] - pos[1]))   # turns local -Y (the kit camera side, kit +z) toward the camera
         z0 = -SEAT_TOP if d.get('seat') else 0.0
         return self.build(cid, self.index[key], Vector(pos) + Vector((0, 0, z0 * scale)), bill, scale)

@@ -89,6 +89,14 @@
  "beats": [
   {
    "s": 0,
+   "overlay": {
+    "type": "time_compare",
+    "a": [
+     750,
+     "12 h 30 min",
+     "static assembly (f3)"
+    ]
+   },
    "intent": "establish",
    "loc": "floor_static",
    "subject": "static_floor",
@@ -98,6 +106,19 @@
   },
   {
    "s": 1,
+   "overlay": {
+    "type": "time_compare",
+    "a": [
+     750,
+     "12 h 30 min",
+     "static assembly"
+    ],
+    "b": [
+     93,
+     "93 min",
+     "quoted for 1914 (f7: elapsed or labour, sources differ)"
+    ]
+   },
    "intent": "orient",
    "loc": "floor_line",
    "subject": "line",
@@ -114,8 +135,10 @@
    "agent": "worker",
    "object": "factory",
    "event": "the long glazed factory with its chimney and water tank stands over a cobbled street while a Model T rolls past a horse carriage",
-   "light": "golden_hour",
-   "az": -18
+   "az": -45,
+   "el": 4,
+   "lens": 15,
+   "shot": "WS"
   },
   {
    "s": 3,
@@ -225,7 +248,6 @@
    "agent": "worker",
    "object": "radiator",
    "event": "the brass radiator of the finished Model T fills the frame and its lamps catch the light",
-   "light": "golden_hour",
    "az": 70
   },
   {

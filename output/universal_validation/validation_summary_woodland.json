@@ -1,0 +1,45 @@
+{
+ "woodland": {
+  "wide": {
+   "name": "woodland_wide",
+   "n": 6,
+   "fails": 0,
+   "warns": 0,
+   "passed": true
+  },
+  "medium": {
+   "name": "woodland_medium",
+   "n": 6,
+   "fails": 0,
+   "warns": 0,
+   "passed": true
+  },
+  "close": {
+   "name": "woodland_close",
+   "n": 6,
+   "fails": 0,
+   "warns": 0,
+   "passed": true
+  },
+  "_scene": {
+   "name": "scene",
+   "n": 0,
+   "fails": 0,
+   "warns": 0,
+   "passed": true,
+   "skipped": "scene_gate false: thousands of instanced plants, shots are still gated"
+  },
+  "_layers": {
+   "geography": 1,
+   "terrain": 1,
+   "main_structures": 0,
+   "supporting_structures": 0,
+   "vegetation": 344,
+   "foreground": 1420,
+   "midground": 0,
+   "background": 138,
+   "atmosphere": 1,
+   "lighting": 1
+  }
+ }
+}

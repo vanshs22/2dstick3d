@@ -5,12 +5,12 @@
    "kind": "assembly_line",
    "location": "floor_static",
    "at": [
-    -8,
-    10
+    0,
+    16
    ],
-   "yaw": 0,
+   "yaw": 90,
    "opts": {
-    "L": 3.0,
+    "L": 3.2,
     "n": 1,
     "progress": [
      1
@@ -25,12 +25,12 @@
    "kind": "assembly_line",
    "location": "floor_static",
    "at": [
-    0,
-    10
+    4.2,
+    24
    ],
-   "yaw": 0,
+   "yaw": 90,
    "opts": {
-    "L": 3.0,
+    "L": 3.2,
     "n": 1,
     "progress": [
      2
@@ -45,15 +45,15 @@
    "kind": "assembly_line",
    "location": "floor_static",
    "at": [
-    8,
-    10
+    -4.0,
+    31
    ],
-   "yaw": 0,
+   "yaw": 90,
    "opts": {
-    "L": 3.0,
+    "L": 3.2,
     "n": 1,
     "progress": [
-     5
+     3
     ],
     "rails": false
    },
@@ -61,12 +61,12 @@
    "source": "tools/period_assets.py / assets_lib.py"
   },
   {
-   "id": "m1",
-   "kind": "belt_machine",
+   "id": "pb1",
+   "kind": "parts_bin",
    "location": "floor_static",
    "at": [
-    -12,
-    17
+    -6.0,
+    14.5
    ],
    "yaw": 0,
    "opts": {},
@@ -74,14 +74,66 @@
    "source": "tools/period_assets.py / assets_lib.py"
   },
   {
-   "id": "m2",
+   "id": "pb2",
+   "kind": "parts_bin",
+   "location": "floor_static",
+   "at": [
+    5.8,
+    21.5
+   ],
+   "yaw": 0,
+   "opts": {},
+   "decision": "REUSE",
+   "source": "tools/period_assets.py / assets_lib.py"
+  },
+  {
+   "id": "cs1",
+   "kind": "crate_stack",
+   "location": "floor_static",
+   "at": [
+    5.5,
+    25.0
+   ],
+   "yaw": 10,
+   "opts": {},
+   "decision": "REUSE",
+   "source": "tools/period_assets.py / assets_lib.py"
+  },
+  {
+   "id": "cs2",
+   "kind": "crate_stack",
+   "location": "floor_static",
+   "at": [
+    -5.9,
+    27.0
+   ],
+   "yaw": -8,
+   "opts": {},
+   "decision": "REUSE",
+   "source": "tools/period_assets.py / assets_lib.py"
+  },
+  {
+   "id": "bm1",
    "kind": "belt_machine",
    "location": "floor_static",
    "at": [
-    -6,
-    18
+    -6.4,
+    36
    ],
-   "yaw": 0,
+   "yaw": 90,
+   "opts": {},
+   "decision": "REUSE",
+   "source": "tools/period_assets.py / assets_lib.py"
+  },
+  {
+   "id": "bm2",
+   "kind": "belt_machine",
+   "location": "floor_static",
+   "at": [
+    6.4,
+    36
+   ],
+   "yaw": -90,
    "opts": {},
    "decision": "REUSE",
    "source": "tools/period_assets.py / assets_lib.py"
@@ -91,39 +143,11 @@
    "kind": "boiler",
    "location": "floor_static",
    "at": [
-    11,
-    17.5
+    0,
+    41.0
    ],
-   "yaw": 180,
+   "yaw": 90,
    "opts": {},
-   "decision": "REUSE",
-   "source": "tools/period_assets.py / assets_lib.py"
-  },
-  {
-   "id": "cr1",
-   "kind": "crate",
-   "location": "floor_static",
-   "at": [
-    -5,
-    5
-   ],
-   "yaw": 0,
-   "opts": {},
-   "decision": "REUSE",
-   "source": "tools/period_assets.py / assets_lib.py"
-  },
-  {
-   "id": "cr2",
-   "kind": "crate",
-   "location": "floor_static",
-   "at": [
-    4,
-    5.2
-   ],
-   "yaw": 0,
-   "opts": {
-    "s": 0.6
-   },
    "decision": "REUSE",
    "source": "tools/period_assets.py / assets_lib.py"
   },
@@ -133,12 +157,12 @@
    "location": "floor_line",
    "at": [
     0,
-    10
+    23.5
    ],
-   "yaw": 0,
+   "yaw": 90,
    "opts": {
-    "L": 25.0,
-    "n": 8,
+    "L": 33.0,
+    "n": 10,
     "progress": [
      0,
      1,
@@ -147,6 +171,8 @@
      4,
      5,
      6,
+     6,
+     6,
      6
     ]
    },
@@ -154,12 +180,38 @@
    "source": "tools/period_assets.py / assets_lib.py"
   },
   {
-   "id": "m1",
+   "id": "bm1",
    "kind": "belt_machine",
    "location": "floor_line",
    "at": [
-    -12,
-    17.5
+    -6.2,
+    30
+   ],
+   "yaw": 90,
+   "opts": {},
+   "decision": "REUSE",
+   "source": "tools/period_assets.py / assets_lib.py"
+  },
+  {
+   "id": "bm2",
+   "kind": "belt_machine",
+   "location": "floor_line",
+   "at": [
+    6.2,
+    24
+   ],
+   "yaw": -90,
+   "opts": {},
+   "decision": "REUSE",
+   "source": "tools/period_assets.py / assets_lib.py"
+  },
+  {
+   "id": "pb1",
+   "kind": "parts_bin",
+   "location": "floor_line",
+   "at": [
+    -3.9,
+    10
    ],
    "yaw": 0,
    "opts": {},
@@ -167,12 +219,12 @@
    "source": "tools/period_assets.py / assets_lib.py"
   },
   {
-   "id": "m2",
-   "kind": "belt_machine",
+   "id": "pb2",
+   "kind": "parts_bin",
    "location": "floor_line",
    "at": [
-    -8,
-    18
+    3.9,
+    19
    ],
    "yaw": 0,
    "opts": {},
@@ -180,60 +232,44 @@
    "source": "tools/period_assets.py / assets_lib.py"
   },
   {
-   "id": "b1",
-   "kind": "boiler",
+   "id": "cs1",
+   "kind": "crate_stack",
    "location": "floor_line",
    "at": [
-    12,
-    17.5
+    -5.9,
+    14.0
    ],
-   "yaw": 180,
+   "yaw": 0,
    "opts": {},
    "decision": "REUSE",
    "source": "tools/period_assets.py / assets_lib.py"
   },
   {
    "id": "clk",
-   "kind": "clock",
+   "kind": "factory_clock",
    "location": "floor_line",
    "at": [
     0,
-    19.86
+    43.8
    ],
    "yaw": 0,
    "opts": {
-    "r": 0.28
+    "r": 0.5
    },
    "decision": "REUSE",
    "source": "tools/period_assets.py / assets_lib.py"
   },
   {
-   "id": "cr1",
-   "kind": "crate",
-   "location": "floor_line",
-   "at": [
-    -9,
-    5.5
-   ],
-   "yaw": 0,
-   "opts": {},
-   "decision": "REUSE",
-   "source": "tools/period_assets.py / assets_lib.py"
-  },
-  {
    "id": "bn",
-   "kind": "table",
+   "kind": "workbench",
    "location": "bench",
    "at": [
-    0,
-    3.2
+    -6.5,
+    20.0
    ],
-   "yaw": 0,
+   "yaw": 90,
    "opts": {
-    "w": 3.4,
-    "d": 0.8,
-    "h": 0.76,
-    "wood": "#5a3a22"
+    "L": 2.8
    },
    "decision": "REUSE",
    "source": "tools/period_assets.py / assets_lib.py"
@@ -243,8 +279,8 @@
    "kind": "flywheel_magneto",
    "location": "bench",
    "at": [
-    -1.0,
-    3.2
+    -6.5,
+    19.2
    ],
    "yaw": 0,
    "opts": {},
@@ -256,8 +292,8 @@
    "kind": "flywheel_magneto",
    "location": "bench",
    "at": [
-    0.0,
-    3.2
+    -6.5,
+    20.0
    ],
    "yaw": 0,
    "opts": {},
@@ -269,8 +305,8 @@
    "kind": "flywheel_magneto",
    "location": "bench",
    "at": [
-    1.0,
-    3.2
+    -6.5,
+    20.8
    ],
    "yaw": 0,
    "opts": {},
@@ -282,36 +318,21 @@
    "kind": "belt_machine",
    "location": "bench",
    "at": [
-    -2.5,
-    4.6
+    -6.4,
+    23.5
    ],
-   "yaw": 0,
+   "yaw": 90,
    "opts": {},
    "decision": "REUSE",
    "source": "tools/period_assets.py / assets_lib.py"
   },
   {
-   "id": "cr",
-   "kind": "crate",
+   "id": "pb",
+   "kind": "parts_bin",
    "location": "bench",
    "at": [
-    2.5,
-    4.4
-   ],
-   "yaw": 0,
-   "opts": {
-    "s": 0.6
-   },
-   "decision": "REUSE",
-   "source": "tools/period_assets.py / assets_lib.py"
-  },
-  {
-   "id": "pl",
-   "kind": "pendant_lamp",
-   "location": "bench",
-   "at": [
-    0,
-    3.2
+    -6.2,
+    17.0
    ],
    "yaw": 0,
    "opts": {},
@@ -610,7 +631,7 @@
    "kind": "clock",
    "why": "approved catalogue asset valid for 1913",
    "id": "clock",
-   "what": "wall clock",
+   "what": "works wall clock",
    "importance": "support",
    "licence": "project-original"
   },

@@ -1,0 +1,12 @@
+{
+"gentleman|talk|neutral|side|1|0.0": 0,
+"lady|talk|happy|side|-1|0.0": 1,
+"housewife|talk|neutral|back|1|0.0": 2,
+"husband|talk|neutral|side|-1|0.0": 3,
+"dad|walk|neutral|side|1|0.0": 4,
+"maya|walk|happy|side|1|0.0": 5,
+"dad|walk|neutral|back|1|0.0": 6,
+"maya|walk|happy|back|1|0.0": 7,
+"worker|point|neutral|side|-1|0.0": 8,
+"gentleman|talk|neutral|front|1|0.0": 9
+}

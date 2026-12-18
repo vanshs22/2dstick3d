@@ -1,110 +1,113 @@
 {
  "shots": {
   "shot_001": {
-   "rig": "warm_interior",
+   "rig": "factory_daylight",
    "sources": [
-    "tungsten",
-    "daylight"
+    "daylight",
+    "tungsten"
    ]
   },
   "shot_002": {
-   "rig": "warm_interior",
+   "rig": "factory_daylight",
    "sources": [
-    "tungsten",
-    "daylight"
+    "daylight",
+    "tungsten"
    ]
   },
   "shot_003": {
-   "rig": "golden_hour",
+   "rig": "industrial_day",
    "sources": [
     "sun"
    ]
   },
   "shot_004": {
-   "rig": "warm_interior",
+   "rig": "factory_daylight",
    "sources": [
-    "tungsten",
-    "daylight"
+    "daylight",
+    "tungsten"
    ]
   },
   "shot_005": {
-   "rig": "warm_interior",
+   "rig": "factory_daylight",
    "sources": [
+    "daylight",
     "tungsten"
    ]
   },
   "shot_006": {
-   "rig": "warm_interior",
+   "rig": "factory_daylight",
    "sources": [
+    "daylight",
     "tungsten"
    ]
   },
   "shot_007": {
-   "rig": "warm_interior",
+   "rig": "factory_daylight",
    "sources": [
+    "daylight",
     "tungsten"
    ]
   },
   "shot_008": {
-   "rig": "warm_interior",
+   "rig": "factory_daylight",
    "sources": [
-    "tungsten",
-    "daylight"
+    "daylight",
+    "tungsten"
    ]
   },
   "shot_009": {
-   "rig": "warm_interior",
+   "rig": "factory_daylight",
    "sources": [
-    "tungsten",
-    "daylight"
+    "daylight",
+    "tungsten"
    ]
   },
   "shot_010": {
-   "rig": "warm_interior",
+   "rig": "factory_daylight",
    "sources": [
-    "tungsten",
-    "daylight"
+    "daylight",
+    "tungsten"
    ]
   },
   "shot_011": {
-   "rig": "warm_interior",
+   "rig": "factory_daylight",
    "sources": [
-    "tungsten",
-    "daylight"
+    "daylight",
+    "tungsten"
    ]
   },
   "shot_012": {
-   "rig": "warm_interior",
+   "rig": "factory_daylight",
    "sources": [
-    "tungsten",
-    "daylight"
+    "daylight",
+    "tungsten"
    ]
   },
   "shot_013": {
-   "rig": "warm_interior",
+   "rig": "factory_daylight",
    "sources": [
-    "tungsten",
-    "daylight"
+    "daylight",
+    "tungsten"
    ]
   },
   "shot_014": {
-   "rig": "warm_interior",
+   "rig": "factory_daylight",
    "sources": [
-    "tungsten",
-    "daylight"
+    "daylight",
+    "tungsten"
    ]
   },
   "shot_015": {
-   "rig": "golden_hour",
+   "rig": "industrial_day",
    "sources": [
     "sun"
    ]
   },
   "shot_016": {
-   "rig": "warm_interior",
+   "rig": "factory_daylight",
    "sources": [
-    "tungsten",
-    "daylight"
+    "daylight",
+    "tungsten"
    ]
   }
  }

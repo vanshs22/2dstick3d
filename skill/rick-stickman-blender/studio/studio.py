@@ -6,7 +6,7 @@
  A film module (make_story.py) exports BRIEF, SCRIPT, BEATS, WORLD, REFS, NEEDS and calls studio.produce(...)."""
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..'); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(ROOT, 'tools'))
-import story_intel as si, period_db as pdb, shot_director as sd, visual_bible as vb, film_spec as fs, asset_plan as ap, costume, research, audio_plan, router, qa_visual, catalogue
+import direction, story_intel as si, period_db as pdb, shot_director as sd, visual_bible as vb, film_spec as fs, asset_plan as ap, costume, research, audio_plan, router, qa_visual, catalogue
 def produce(M, out):
     """M = module/namespace with BRIEF SCRIPT BEATS WORLD REFS NEEDS ROLES. Returns the canonical dict (and writes it)."""
     B = M.BRIEF; year = B['year']
@@ -31,6 +31,8 @@ def produce(M, out):
     story_json = dict(story, logline=B['logline'], facts=[dict(f, source=f['source']) for f in story['facts']])
     canon['story'] = story_json
     fs.write(canon, out); research.write(M.REFS, os.path.join(out, 'research', 'period_reference.json')); json.dump(cast, open(os.path.join(out, 'cast.json'), 'w'), indent=1)
+    dr = direction.build(canon, M.BEATS); json.dump(dr, open(os.path.join(out, 'direction.json'), 'w'), indent=1); dp = direction.lint(dr)
+    if dp: print('DIRECTION LINT:', *dp, sep='\n  ')
     scene_specs(out, M, comp); qa_visual.review_template(out); return canon
 def scene_specs(out, M, comp):
     """one Blender scene design spec per location (scene_templates), shots carry explicit cameras + per-shot staging; run: validate_scenes.py --specs <out>/scene_specs --only <loc,...>"""
@@ -41,8 +43,11 @@ def scene_specs(out, M, comp):
             c = s['camera']; sh.append(dict(id=s['id'], shot=s['shot'], subject=s['subject'], purpose=s['purpose'], camera=dict(loc=c['loc'], target=c['tgt'], lens=c['lens'], fstop=c['fstop']), faces=[], also=[a for a in [s['action'].get('agent')] if a and a != s['subject'] and a in L['subjects']],
                 chars=[dict(id=k, act=v['act'], expr=v['expr'], pos=v['pos'], face=v['face']) for k, v in s['characters'].items()]))
         spec = dict(id=lid, template=L['template'], theme=L.get('light', 'bright_day'), seed=L.get('seed', 7), res=[360, 640], samples=24, subjects=L['subjects'], assets=[dict(kind=a['kind'], at=a['at'], yaw=a.get('yaw', 0), z=a.get('z', 0.0), opts=a.get('opts', {}), subject=a.get('subject', False), clear=a.get('clear', 0), layer=a.get('layer', 'main_structures')) for a in L['assets']],
-            shots=sh, cast_dir=M.WORLD.get('cast_dir'), zfight_fix=False, zfight=False, scene_gate=False, **L.get('template_opts', {}))
+            shots=sh, cast_dir=M.WORLD.get('cast_dir'), zfight_fix=False, zfight=False, scene_gate=False, bounds=L.get('bounds'), **L.get('template_opts', {}))
         json.dump(spec, open(os.path.join(d, lid + '.json'), 'w'), indent=1)
+HERE_T = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools')
+
+
 def main(a):
     if a[0] == 'build':
         import importlib.util; sp = importlib.util.spec_from_file_location('film_module', a[1]); M = importlib.util.module_from_spec(sp); sp.loader.exec_module(M); c = produce(M, M.OUT); print('built', M.OUT, len(c['shots']), 'shots', c['story']['duration_s'], 's')
@@ -52,6 +57,11 @@ def main(a):
         b = json.load(open(os.path.join(a[1], 'period.json'))); sh = json.load(open(os.path.join(a[1], 'assets.json'))); b['needs_text'] = ' '.join(x['kind'] for x in sh['assets']) + ' factory building street car machine'; b['characters'] = True
         for r in router.route(b): print(r['skill'], '->', ', '.join(r['tools']))
         print('missing tools:', router.verify())
+    elif a[0] == 'cast':   # cast <film_dir> <cast_dir>: list the poses the final cameras need, dump them from the kit (Remotion CastDump), pack for Blender. Re-run after any camera / staging change.
+        import subprocess; film, cd = a[1], a[2]; T = os.path.join(HERE_T, 'kit_cast.py'); sh = os.path.join(film, 'shots.json'); kit = os.path.abspath(os.path.join(HERE_T, '..', '..', '..', 'experimental', 'mromi_style', 'kit'))
+        subprocess.check_call([sys.executable, T, 'list', sh, cd, '--cast', os.path.join(film, 'cast.json')]); n = len(json.load(open(os.path.join(cd, 'index.json')))); log = os.path.join(cd, 'dump.log')
+        with open(log, 'w') as f: subprocess.check_call(['npx', 'remotion', 'render', 'src/index.ts', 'CastDump', os.path.join(cd, 'dump.mp4'), f'--frames=0-{n - 1}', f'--props={os.path.abspath(os.path.join(cd, "cast.json"))}', '--log=verbose', '--concurrency=1'], cwd=kit, env=dict(os.environ, VIDEO='25_toaster'), stdout=f, stderr=subprocess.STDOUT)
+        subprocess.check_call([sys.executable, os.path.join(HERE_T, 'chardump_pack.py'), cd, log]); print('cast packed', n, 'poses')
     elif a[0] == 'sheet':
         import storyboard_sheet as ss; print(ss.make(a[1], a[2], a[3]))
 if __name__ == '__main__': main(sys.argv[1:])

@@ -17,3 +17,6 @@ Round 4 details: `docs/PRODUCTION_QA_ROUND_4.md`. Pipeline: `docs/PRODUCTION_PIP
 
 ## Forest rebuild
 `tools/forest_lib.py` replaces the old cone/blob forest. 4 validation forests + attached scene in `output/forest_validation/`. See `docs/FOREST_QA_REPORT.md` (honest weaknesses listed) and `docs/FOREST_GENERATION_SKILL.md`.
+
+## Universal studio (paused, low credits)
+See `docs/STUDIO_CHECKLIST.md` for done / outstanding. Model T 1913 contact sheet: `output/model_t_1913/story_contact_sheet.jpg` (rebuild pending). GPU render NOT approved.

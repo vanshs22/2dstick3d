@@ -1,7 +1,7 @@
 {
  "summary": {
   "name": "floor_static_shot_001",
-  "n": 6,
+  "n": 8,
   "fails": 2,
   "warns": 0,
   "passed": false
@@ -9,9 +9,25 @@
  "findings": [
   {
    "stage": "camera",
+   "gate": "partly_out",
+   "sev": "fail",
+   "why": "static_floor: screen x -0.18..0.70 y 0.24..0.58",
+   "fix": "",
+   "data": {}
+  },
+  {
+   "stage": "camera",
+   "gate": "occluded",
+   "sev": "fail",
+   "why": "static_floor: line to a point is blocked",
+   "fix": "move the camera / the occluder; a foreground object must be motivated (frame or depth cue) and never cover subject or faces",
+   "data": {}
+  },
+  {
+   "stage": "camera",
    "gate": "shot",
    "sev": "info",
-   "why": "EWS lens 21.0 f/11.0 purpose: geography: A Model T chassis once took twelve and a half hours to build.",
+   "why": "EWS lens 14.0 f/11.0 purpose: geography: A Model T chassis once took twelve and a half hours to build.",
    "fix": "",
    "data": {}
   },
@@ -29,30 +45,30 @@
    "stage": "image",
    "gate": "clip_lo",
    "sev": "info",
-   "why": "0.0% pixels crushed to black",
+   "why": "0.4% pixels crushed to black",
    "fix": "raise ambient / fill; large black areas lose the subject",
    "data": {
-    "v": 0.0
+    "v": 0.004453125
    }
   },
   {
    "stage": "image",
    "gate": "flat",
-   "sev": "fail",
-   "why": "luminance std 0.064",
+   "sev": "info",
+   "why": "luminance std 0.145",
    "fix": "add light/shadow contrast, depth haze, and material variation; the frame is a flat tone",
    "data": {
-    "v": 0.0640657581493858
+    "v": 0.1450103774189684
    }
   },
   {
    "stage": "image",
    "gate": "empty_region",
-   "sev": "fail",
-   "why": "91% of the frame is flat / empty",
+   "sev": "info",
+   "why": "41% of the frame is flat / empty",
    "fix": "add geography / mid-ground / vegetation layer there (scatter with density zone) or reframe",
    "data": {
-    "frac": 0.90625,
+    "frac": 0.4131944444444444,
     "blocks": [
      [
       0.0,
@@ -87,19 +103,19 @@
       0.0
      ],
      [
-      0.4444444444444444,
-      0.0
-     ],
-     [
-      0.5,
-      0.0
-     ],
-     [
       0.5555555555555556,
       0.0
      ],
      [
       0.6111111111111112,
+      0.0
+     ],
+     [
+      0.6666666666666666,
+      0.0
+     ],
+     [
+      0.7222222222222222,
       0.0
      ]
     ]
@@ -109,11 +125,11 @@
    "stage": "image",
    "gate": "palette",
    "sev": "info",
-   "why": "sat 0.61 warm 1.00",
+   "why": "sat 0.09 warm 0.89",
    "fix": "move the grade toward the reference (lighting_rigs.grade_toward) and check material colours first",
    "data": {
-    "sat": 0.6051502823829651,
-    "warm": 1.0
+    "sat": 0.09066102653741837,
+    "warm": 0.8896701388888889
    }
   }
  ]

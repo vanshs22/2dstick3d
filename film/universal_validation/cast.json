@@ -1,0 +1,57 @@
+{
+ "gentleman": {
+  "who": "man",
+  "cast": {
+   "era": "1910s",
+   "outfit": "gentleman",
+   "body": {
+    "seed": "gent1",
+    "height": 1.04
+   }
+  }
+ },
+ "lady": {
+  "who": "youngwoman",
+  "cast": {
+   "era": "1910s",
+   "outfit": "lady",
+   "body": {
+    "seed": "lady1",
+    "height": 0.8
+   }
+  }
+ },
+ "husband": {
+  "who": "man",
+  "cast": {
+   "era": "1940s",
+   "outfit": "husband",
+   "body": {
+    "seed": "husb1",
+    "height": 1.02
+   }
+  }
+ },
+ "housewife": {
+  "who": "youngwoman",
+  "cast": {
+   "era": "1940s",
+   "outfit": "housewife",
+   "body": {
+    "seed": "wife1",
+    "height": 0.8
+   }
+  }
+ },
+ "worker": {
+  "who": "man",
+  "cast": {
+   "era": "1910s",
+   "outfit": "factory_worker",
+   "body": {
+    "seed": "ford_worker",
+    "height": 0.98
+   }
+  }
+ }
+}

@@ -4,6 +4,22 @@
 "who": "man",
 "act": "talk",
 "expr": "neutral",
+"view": "side",
+"dir": 1,
+"t": 0.0,
+"cast": {
+"era": "1910s",
+"outfit": "factory_worker",
+"body": {
+"seed": "ford_worker",
+"height": 0.98
+}
+}
+},
+{
+"who": "man",
+"act": "talk",
+"expr": "neutral",
 "view": "back",
 "dir": 1,
 "t": 0.0,
@@ -20,7 +36,7 @@
 "who": "man",
 "act": "walk",
 "expr": "neutral",
-"view": "back",
+"view": "front",
 "dir": 1,
 "t": 0.0,
 "cast": {
@@ -36,8 +52,8 @@
 "who": "man",
 "act": "point",
 "expr": "neutral",
-"view": "back",
-"dir": 1,
+"view": "side",
+"dir": -1,
 "t": 0.0,
 "cast": {
 "era": "1910s",
@@ -52,7 +68,7 @@
 "who": "man",
 "act": "walk",
 "expr": "happy",
-"view": "back",
+"view": "side",
 "dir": 1,
 "t": 0.0,
 "cast": {
@@ -68,8 +84,8 @@
 "who": "man",
 "act": "talk",
 "expr": "neutral",
-"view": "side",
-"dir": -1,
+"view": "back",
+"dir": 1,
 "t": 0.0,
 "cast": {
 "era": "1910s",
@@ -77,6 +93,38 @@
 "body": {
 "seed": "ford_foreman",
 "height": 1.06
+}
+}
+},
+{
+"who": "man",
+"act": "talk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"t": 0.0,
+"cast": {
+"era": "1910s",
+"outfit": "factory_worker",
+"body": {
+"seed": "ford_worker",
+"height": 0.98
+}
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"t": 0.0,
+"cast": {
+"era": "1910s",
+"outfit": "factory_worker",
+"body": {
+"seed": "ford_worker",
+"height": 0.98
 }
 }
 },
@@ -84,23 +132,7 @@
 "who": "man",
 "act": "point",
 "expr": "smug",
-"view": "side",
-"dir": -1,
-"t": 0.0,
-"cast": {
-"era": "1910s",
-"outfit": "foreman",
-"body": {
-"seed": "ford_foreman",
-"height": 1.06
-}
-}
-},
-{
-"who": "man",
-"act": "talk",
-"expr": "worried",
-"view": "back",
+"view": "front",
 "dir": 1,
 "t": 0.0,
 "cast": {
@@ -117,38 +149,6 @@
 "act": "talk",
 "expr": "worried",
 "view": "front",
-"dir": 1,
-"t": 0.0,
-"cast": {
-"era": "1910s",
-"outfit": "foreman",
-"body": {
-"seed": "ford_foreman",
-"height": 1.06
-}
-}
-},
-{
-"who": "man",
-"act": "talk",
-"expr": "neutral",
-"view": "front",
-"dir": 1,
-"t": 0.0,
-"cast": {
-"era": "1910s",
-"outfit": "factory_worker",
-"body": {
-"seed": "ford_worker",
-"height": 0.98
-}
-}
-},
-{
-"who": "man",
-"act": "talk",
-"expr": "neutral",
-"view": "back",
 "dir": 1,
 "t": 0.0,
 "cast": {

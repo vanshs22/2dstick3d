@@ -36,7 +36,7 @@ ERAS = {
 ALIASES = {'edwardian': 'edwardian_1900s', '1905': 'edwardian_1900s', '1913': 'edwardian_1900s', '1950s': '1940s'}
 # kind -> (first_year, last_year)  None = timeless. Used by check_kinds and by catalogue.json.
 ERA_KINDS = {
- 'kahn_factory': (1905, 1960), 'flywheel_magneto': (1905, 1935), 'horse_carriage': (1700, 1925), 'model_t_car': (1908, 1927), 'gas_lamp': (1815, 1930), 'period_shopfront': (1880, 1925), 'cobble_road': (1700, 1935),
+ 'kahn_factory': (1905, 1960), 'factory_clock': (1880, 1960), 'workbench': (1880, 1990), 'parts_bin': (1890, 1990), 'crate_stack': (1850, 2030), 'barrel': (1700, 2030), 'tool_rack': (1880, 2030), 'line_shaft': (1850, 1925), 'flywheel_magneto': (1905, 1935), 'horse_carriage': (1700, 1925), 'model_t_car': (1908, 1927), 'gas_lamp': (1815, 1930), 'period_shopfront': (1880, 1925), 'cobble_road': (1700, 1935),
  'telegraph_pole': (1850, 1960), 'milk_churn': (1850, 1960), 'hand_cart': (1500, 1960), 'sawtooth_factory': (1850, 1950), 'boiler': (1800, 2100),
  'belt_machine': (1850, 1935), 'assembly_line': (1913, 2100), 'chimney_stack': (1780, 2100), 'steam_loco': (1804, 1965), 'carriage': (1830, 1975),
  'station_canopy': (1850, 1950), 'semaphore_signal': (1840, 1980), 'water_tower': (1850, 2100), 'bakelite_radio': (1925, 1955), 'rounded_fridge': (1935, 1960),

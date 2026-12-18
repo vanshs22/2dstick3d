@@ -133,6 +133,37 @@ def variety(shots):
     return out
 
 
+def _inb(b, p): return b[0] <= p[0] <= b[1] and b[2] <= p[1] <= b[3] and b[4] <= p[2] <= b[5]
+
+
+def fit_in_bounds(cam, pts, bounds, min_lens=14.0, margin=0.05):
+    """keep the camera INSIDE an enclosed space (hall, room): bounds = (x0, x1, y0, y1, z0, z1) of where a camera may stand. A solved camera outside it is pulled along the line to the target until it is inside,
+    then the lens is widened (never below min_lens) until every subject-box corner is back in frame. Returns (new cam dict, note). Reusable fix for 'the establishing shot is taken from outside the building'."""
+    c = dict(cam); loc = tuple(cam['loc']); tg = tuple(min(max(cam['target'][i], bounds[2 * i]), bounds[2 * i + 1]) for i in range(3)); note = ''
+    if not _inb(bounds, loc) and _inb(bounds, (loc[0], loc[1], min(max(loc[2], bounds[4]), bounds[5]))):   # only the height is out of range: clamp it, keep the shot
+        loc = (loc[0], loc[1], round(min(max(loc[2], bounds[4]), bounds[5]), 3)); c['loc'] = loc; note = 'camera height clamped'
+    if not _inb(bounds, loc):
+        best = None   # orbit about the target first (keeps the shot size), then shrink along the ray: score = fraction of the distance kept, small orbits preferred
+        for da in (0, 15, -15, 30, -30, 45, -45, 60, -60, 90, -90, 120, -120, 150, -150, 180):
+            a = math.radians(da); vx, vy = loc[0] - tg[0], loc[1] - tg[1]; rx, ry = vx * math.cos(a) - vy * math.sin(a), vx * math.sin(a) + vy * math.cos(a); t = 1.0
+            while t > 0.04:
+                q = (tg[0] + rx * t, tg[1] + ry * t, tg[2] + (loc[2] - tg[2]) * t)
+                if _inb(bounds, q): break
+                t *= 0.97
+            if t > 0.04 and (best is None or t > best[0] + 0.12 or (t > best[0] - 0.001 and abs(da) < abs(best[1]))): best = (t, da, q)
+        t, da, q = best if best else (0.04, 0, tuple(tg)); loc = tuple(round(v, 3) for v in q); c['loc'] = loc; note = f'camera pulled inside bounds (orbit {da}, x{t:.2f})'
+        c['focus'] = round(math.dist(loc, c.get('target', tg)), 3)
+    (x0, y0, z0), (x1, y1, z1) = _bounds(pts); corners = [(x, y, z) for x in (x0, x1) for y in (y0, y1) for z in (z0, z1)]
+    lens0 = c['lens']; lens = lens0
+    for _ in range(60):
+        pr = [project(c, q) for q in corners]
+        if all(r[0] is not None and margin <= r[0][0] <= 1 - margin and -0.1 <= r[0][1] <= 1.1 for r in pr): break
+        if lens <= min_lens: break
+        lens = max(min_lens, lens * 0.94); c['lens'] = round(lens, 1)
+    if c['lens'] != lens0: note = (note + '; ' if note else '') + f"lens {lens0:g}->{c['lens']:g}"
+    c['fov_v'] = round(math.degrees(fov_v(c['lens'])), 2); return c, note
+
+
 def to_blender(cam, name='cam', sc=None):
     import sbl
     return sbl.make_camera(name, cam['loc'], cam['target'], focal=cam['lens'], fstop=cam['fstop'], focus=cam['focus'], sc=sc)

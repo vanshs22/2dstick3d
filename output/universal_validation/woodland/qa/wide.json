@@ -1,0 +1,120 @@
+{
+ "summary": {
+  "name": "woodland_wide",
+  "n": 6,
+  "fails": 0,
+  "warns": 0,
+  "passed": true
+ },
+ "findings": [
+  {
+   "stage": "camera",
+   "gate": "shot",
+   "sev": "info",
+   "why": "WS lens 28.0 f/8.0 purpose: the path through the wood",
+   "fix": "",
+   "data": {}
+  },
+  {
+   "stage": "image",
+   "gate": "clip_hi",
+   "sev": "info",
+   "why": "0.0% pixels clipped to white",
+   "fix": "lower exposure / sun energy; white clipping loses form",
+   "data": {
+    "v": 0.0
+   }
+  },
+  {
+   "stage": "image",
+   "gate": "clip_lo",
+   "sev": "info",
+   "why": "5.3% pixels crushed to black",
+   "fix": "raise ambient / fill; large black areas lose the subject",
+   "data": {
+    "v": 0.05290798611111111
+   }
+  },
+  {
+   "stage": "image",
+   "gate": "flat",
+   "sev": "info",
+   "why": "luminance std 0.174",
+   "fix": "add light/shadow contrast, depth haze, and material variation; the frame is a flat tone",
+   "data": {
+    "v": 0.17424327003189494
+   }
+  },
+  {
+   "stage": "image",
+   "gate": "empty_region",
+   "sev": "info",
+   "why": "4% of the frame is flat / empty",
+   "fix": "add geography / mid-ground / vegetation layer there (scatter with density zone) or reframe",
+   "data": {
+    "frac": 0.041666666666666664,
+    "blocks": [
+     [
+      0.0,
+      0.9375
+     ],
+     [
+      0.05555555555555555,
+      0.9375
+     ],
+     [
+      0.1111111111111111,
+      0.9375
+     ],
+     [
+      0.16666666666666666,
+      0.9375
+     ],
+     [
+      0.2222222222222222,
+      0.9375
+     ],
+     [
+      0.2777777777777778,
+      0.9375
+     ],
+     [
+      0.3333333333333333,
+      0.9375
+     ],
+     [
+      0.3888888888888889,
+      0.9375
+     ],
+     [
+      0.4444444444444444,
+      0.9375
+     ],
+     [
+      0.8333333333333334,
+      0.9375
+     ],
+     [
+      0.8888888888888888,
+      0.9375
+     ],
+     [
+      0.0,
+      0.96875
+     ]
+    ]
+   }
+  },
+  {
+   "stage": "image",
+   "gate": "palette",
+   "sev": "info",
+   "why": "sat 0.82 warm 0.93",
+   "fix": "move the grade toward the reference (lighting_rigs.grade_toward) and check material colours first",
+   "data": {
+    "sat": 0.821430504322052,
+    "warm": 0.92828125
+   }
+  }
+ ]
+}

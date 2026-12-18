@@ -1,0 +1,120 @@
+{
+ "summary": {
+  "name": "street_modern_close",
+  "n": 6,
+  "fails": 0,
+  "warns": 0,
+  "passed": true
+ },
+ "findings": [
+  {
+   "stage": "camera",
+   "gate": "shot",
+   "sev": "info",
+   "why": "MCU lens 55.0 f/2.8 purpose: father and daughter walking by",
+   "fix": "",
+   "data": {}
+  },
+  {
+   "stage": "image",
+   "gate": "clip_hi",
+   "sev": "info",
+   "why": "0.0% pixels clipped to white",
+   "fix": "lower exposure / sun energy; white clipping loses form",
+   "data": {
+    "v": 0.0
+   }
+  },
+  {
+   "stage": "image",
+   "gate": "clip_lo",
+   "sev": "info",
+   "why": "0.6% pixels crushed to black",
+   "fix": "raise ambient / fill; large black areas lose the subject",
+   "data": {
+    "v": 0.00578125
+   }
+  },
+  {
+   "stage": "image",
+   "gate": "flat",
+   "sev": "info",
+   "why": "luminance std 0.157",
+   "fix": "add light/shadow contrast, depth haze, and material variation; the frame is a flat tone",
+   "data": {
+    "v": 0.15709840118350255
+   }
+  },
+  {
+   "stage": "image",
+   "gate": "empty_region",
+   "sev": "info",
+   "why": "15% of the frame is flat / empty",
+   "fix": "add geography / mid-ground / vegetation layer there (scatter with density zone) or reframe",
+   "data": {
+    "frac": 0.14583333333333334,
+    "blocks": [
+     [
+      0.0,
+      0.40625
+     ],
+     [
+      0.1111111111111111,
+      0.40625
+     ],
+     [
+      0.2222222222222222,
+      0.40625
+     ],
+     [
+      0.3333333333333333,
+      0.40625
+     ],
+     [
+      0.3888888888888889,
+      0.40625
+     ],
+     [
+      0.7777777777777778,
+      0.40625
+     ],
+     [
+      0.8888888888888888,
+      0.40625
+     ],
+     [
+      0.9444444444444444,
+      0.40625
+     ],
+     [
+      0.2222222222222222,
+      0.4375
+     ],
+     [
+      0.7777777777777778,
+      0.4375
+     ],
+     [
+      0.8888888888888888,
+      0.4375
+     ],
+     [
+      0.9444444444444444,
+      0.4375
+     ]
+    ]
+   }
+  },
+  {
+   "stage": "image",
+   "gate": "palette",
+   "sev": "info",
+   "why": "sat 0.40 warm 0.52",
+   "fix": "move the grade toward the reference (lighting_rigs.grade_toward) and check material colours first",
+   "data": {
+    "sat": 0.4045792520046234,
+    "warm": 0.5154470486111111
+   }
+  }
+ ]
+}

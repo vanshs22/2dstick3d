@@ -1,0 +1,257 @@
+{
+ "id": "railway_1905",
+ "template": "village",
+ "theme": "warm_afternoon",
+ "seed": 56,
+ "res": [
+  540,
+  960
+ ],
+ "road": {
+  "kind": "cobble_road",
+  "L": 0.2,
+  "W": 0.2
+ },
+ "veg_area": [
+  -60,
+  60,
+  18,
+  60
+ ],
+ "bg_trees": false,
+ "fg_cover": false,
+ "ridge_opts": {
+  "dist": 220,
+  "base": "#7d9468",
+  "far": "#b3c0cc"
+ },
+ "design": {
+  "purpose": "a country station c.1905: platform canopy, steam locomotive, carriage, semaphore signal, water tower",
+  "mood": "soft afternoon",
+  "layers": "track platform (terrain), loco carriage canopy (main), signal tower (support), ridge (background)"
+ },
+ "subject_clear": 1.0,
+ "corridor": 0.9,
+ "assets": [
+  {
+   "kind": "station_canopy",
+   "at": [
+    0,
+    7.5
+   ],
+   "yaw": 0
+  },
+  {
+   "kind": "steam_loco",
+   "at": [
+    -9.0,
+    0.0
+   ],
+   "yaw": 0,
+   "subject": true,
+   "clear": 4.0
+  },
+  {
+   "kind": "carriage",
+   "at": [
+    7.0,
+    0.0
+   ],
+   "yaw": 0
+  },
+  {
+   "kind": "semaphore_signal",
+   "at": [
+    -24,
+    -3.2
+   ]
+  },
+  {
+   "kind": "water_tower",
+   "at": [
+    22,
+    12
+   ]
+  },
+  {
+   "kind": "milk_churn",
+   "at": [
+    -3.0,
+    5.0
+   ]
+  },
+  {
+   "kind": "hand_cart",
+   "at": [
+    3.0,
+    5.2
+   ],
+   "yaw": 10
+  },
+  {
+   "kind": "gas_lamp",
+   "at": [
+    -8,
+    4.2
+   ]
+  },
+  {
+   "kind": "gas_lamp",
+   "at": [
+    10,
+    4.2
+   ]
+  }
+ ],
+ "subjects": {
+  "station": [
+   [
+    -22,
+    -4,
+    0
+   ],
+   [
+    18,
+    10,
+    9
+   ]
+  ],
+  "loco": [
+   [
+    -14,
+    -1.5,
+    0
+   ],
+   [
+    -3.5,
+    1.5,
+    4.2
+   ]
+  ],
+  "cab": [
+   [
+    -10,
+    -1.4,
+    0.8
+   ],
+   [
+    -6,
+    1.4,
+    3.8
+   ]
+  ],
+  "man": [
+   [
+    -2.0,
+    4.6,
+    0.0
+   ],
+   [
+    -2.0,
+    4.6,
+    1.78
+   ]
+  ]
+ },
+ "cast_dir": "/home/user/2dstick3d/skill/rick-stickman-blender/film_spec/universal_validation/cast",
+ "characters": [],
+ "bounds": null,
+ "shots": [
+  {
+   "id": "wide",
+   "shot": "WS",
+   "subject": "station",
+   "camera": {
+    "loc": [
+     -81.793,
+     -39.426,
+     5.85
+    ],
+    "target": [
+     -2.0,
+     3.0,
+     4.5
+    ],
+    "lens": 28.0,
+    "fstop": 8.0,
+    "focus": 90.381
+   },
+   "purpose": "the station: loco, carriage, canopy, signal, water tower",
+   "chars": [
+    {
+     "id": "gentleman",
+     "act": "stand",
+     "expr": "neutral",
+     "pos": [
+      -2.0,
+      4.6,
+      0.0
+     ],
+     "face": [
+      -9,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "medium",
+   "shot": "MWS",
+   "subject": "loco",
+   "camera": {
+    "loc": [
+     -26.853,
+     -25.854,
+     3.754
+    ],
+    "target": [
+     -8.75,
+     0.0,
+     2.1
+    ],
+    "lens": 35.0,
+    "fstop": 5.6,
+    "focus": 31.605
+   },
+   "purpose": "the locomotive at the platform",
+   "chars": [
+    {
+     "id": "gentleman",
+     "act": "stand",
+     "expr": "neutral",
+     "pos": [
+      -2.0,
+      4.6,
+      0.0
+     ],
+     "face": [
+      -9,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "close",
+   "shot": "MCU",
+   "subject": "cab",
+   "camera": {
+    "loc": [
+     -25.252,
+     -14.476,
+     3.086
+    ],
+    "target": [
+     -8.0,
+     0.0,
+     2.3
+    ],
+    "lens": 55.0,
+    "fstop": 2.8,
+    "focus": 22.534
+   },
+   "purpose": "the cab: boiler end, brass, handrails",
+   "chars": []
+  }
+ ]
+}

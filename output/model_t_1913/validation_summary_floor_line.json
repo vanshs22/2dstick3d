@@ -1,0 +1,87 @@
+{
+ "floor_line": {
+  "shot_002": {
+   "name": "floor_line_shot_002",
+   "n": 8,
+   "fails": 2,
+   "warns": 0,
+   "passed": false
+  },
+  "shot_008": {
+   "name": "floor_line_shot_008",
+   "n": 8,
+   "fails": 2,
+   "warns": 0,
+   "passed": false
+  },
+  "shot_009": {
+   "name": "floor_line_shot_009",
+   "n": 6,
+   "fails": 0,
+   "warns": 0,
+   "passed": true
+  },
+  "shot_010": {
+   "name": "floor_line_shot_010",
+   "n": 7,
+   "fails": 1,
+   "warns": 0,
+   "passed": false
+  },
+  "shot_011": {
+   "name": "floor_line_shot_011",
+   "n": 6,
+   "fails": 0,
+   "warns": 0,
+   "passed": true
+  },
+  "shot_012": {
+   "name": "floor_line_shot_012",
+   "n": 6,
+   "fails": 0,
+   "warns": 0,
+   "passed": true
+  },
+  "shot_013": {
+   "name": "floor_line_shot_013",
+   "n": 6,
+   "fails": 0,
+   "warns": 0,
+   "passed": true
+  },
+  "shot_014": {
+   "name": "floor_line_shot_014",
+   "n": 7,
+   "fails": 2,
+   "warns": 0,
+   "passed": false
+  },
+  "shot_016": {
+   "name": "floor_line_shot_016",
+   "n": 8,
+   "fails": 2,
+   "warns": 0,
+   "passed": false
+  },
+  "_scene": {
+   "name": "scene",
+   "n": 0,
+   "fails": 0,
+   "warns": 0,
+   "passed": true,
+   "skipped": "scene_gate false: thousands of instanced plants, shots are still gated"
+  },
+  "_layers": {
+   "geography": 1,
+   "terrain": 0,
+   "main_structures": 11,
+   "supporting_structures": 3,
+   "vegetation": 0,
+   "foreground": 0,
+   "midground": 0,
+   "background": 0,
+   "atmosphere": 1,
+   "lighting": 1
+  }
+ }
+}

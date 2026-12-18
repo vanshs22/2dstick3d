@@ -1,0 +1,45 @@
+{
+ "bench": {
+  "shot_005": {
+   "name": "bench_shot_005",
+   "n": 6,
+   "fails": 0,
+   "warns": 0,
+   "passed": true
+  },
+  "shot_006": {
+   "name": "bench_shot_006",
+   "n": 7,
+   "fails": 1,
+   "warns": 0,
+   "passed": false
+  },
+  "shot_007": {
+   "name": "bench_shot_007",
+   "n": 6,
+   "fails": 0,
+   "warns": 0,
+   "passed": true
+  },
+  "_scene": {
+   "name": "scene",
+   "n": 0,
+   "fails": 0,
+   "warns": 0,
+   "passed": true,
+   "skipped": "scene_gate false: thousands of instanced plants, shots are still gated"
+  },
+  "_layers": {
+   "geography": 1,
+   "terrain": 0,
+   "main_structures": 10,
+   "supporting_structures": 3,
+   "vegetation": 0,
+   "foreground": 0,
+   "midground": 0,
+   "background": 0,
+   "atmosphere": 1,
+   "lighting": 1
+  }
+ }
+}

@@ -2,7 +2,7 @@
  "spec": {
   "id": "bench",
   "template": "interior",
-  "theme": "warm_interior",
+  "theme": "factory_daylight",
   "seed": 13,
   "res": [
    360,
@@ -12,55 +12,52 @@
   "subjects": {
    "worker": [
     [
-     0.0,
-     1.9,
+     -5.3,
+     20.0,
      0.0
     ],
     [
-     0.0,
-     1.9,
+     -5.3,
+     20.0,
      1.8
     ]
    ],
    "magneto": [
     [
-     -0.3,
-     3.0,
-     0.76
+     -6.7,
+     19.7,
+     0.93
     ],
     [
-     0.3,
-     3.4,
-     0.86
+     -6.3,
+     20.3,
+     1.05
     ]
    ],
    "bench": [
     [
-     -1.6,
-     2.8,
+     -7.4,
+     18.6,
      0
     ],
     [
-     1.6,
-     3.6,
-     0.9
+     -5.6,
+     21.4,
+     1.0
     ]
    ]
   },
   "assets": [
    {
-    "kind": "table",
+    "kind": "workbench",
     "at": [
-     0,
-     3.2
+     -6.5,
+     20.0
     ],
-    "yaw": 0,
+    "yaw": 90,
     "z": 0.0,
     "opts": {
-     "w": 3.4,
-     "d": 0.8,
-     "h": 0.76,
-     "wood": "#5a3a22"
+     "L": 2.8
     },
     "subject": false,
     "clear": 0,
@@ -69,11 +66,11 @@
    {
     "kind": "flywheel_magneto",
     "at": [
-     -1.0,
-     3.2
+     -6.5,
+     19.2
     ],
     "yaw": 0,
-    "z": 0.76,
+    "z": 0.935,
     "opts": {},
     "subject": false,
     "clear": 0,
@@ -82,11 +79,11 @@
    {
     "kind": "flywheel_magneto",
     "at": [
-     0.0,
-     3.2
+     -6.5,
+     20.0
     ],
     "yaw": 0,
-    "z": 0.76,
+    "z": 0.935,
     "opts": {},
     "subject": false,
     "clear": 0,
@@ -95,11 +92,11 @@
    {
     "kind": "flywheel_magneto",
     "at": [
-     1.0,
-     3.2
+     -6.5,
+     20.8
     ],
     "yaw": 0,
-    "z": 0.76,
+    "z": 0.935,
     "opts": {},
     "subject": false,
     "clear": 0,
@@ -108,10 +105,10 @@
    {
     "kind": "belt_machine",
     "at": [
-     -2.5,
-     4.6
+     -6.4,
+     23.5
     ],
-    "yaw": 0,
+    "yaw": 90,
     "z": 0.0,
     "opts": {},
     "subject": false,
@@ -119,28 +116,13 @@
     "layer": "main_structures"
    },
    {
-    "kind": "crate",
+    "kind": "parts_bin",
     "at": [
-     2.5,
-     4.4
+     -6.2,
+     17.0
     ],
     "yaw": 0,
     "z": 0.0,
-    "opts": {
-     "s": 0.6
-    },
-    "subject": false,
-    "clear": 0,
-    "layer": "main_structures"
-   },
-   {
-    "kind": "pendant_lamp",
-    "at": [
-     0,
-     3.2
-    ],
-    "yaw": 0,
-    "z": 3.3,
     "opts": {},
     "subject": false,
     "clear": 0,
@@ -155,13 +137,13 @@
     "purpose": "context: The first experiment was small: a flywheel magneto, moved down a line.",
     "camera": {
      "loc": [
-      1.486,
-      -3.647,
+      -4.514,
+      14.453,
       1.201
      ],
      "target": [
-      0.0,
-      1.9,
+      -6.0,
+      20.0,
       0.9
      ],
      "lens": 35.0,
@@ -175,13 +157,13 @@
       "act": "point",
       "expr": "neutral",
       "pos": [
-       0.0,
-       1.9,
+       -5.3,
+       20.0,
        0.0
       ],
       "face": [
-       0,
-       3.2
+       -6.5,
+       20.0
       ]
      }
     ]
@@ -193,14 +175,14 @@
     "purpose": "detail: The first experiment was small: a flywheel magneto, moved down a line.",
     "camera": {
      "loc": [
-      1.463,
-      -2.26,
-      0.81
+      -5.272,
+      15.415,
+      0.99
      ],
      "target": [
-      0.0,
-      3.2,
-      0.81
+      -6.5,
+      20.0,
+      0.99
      ],
      "lens": 97.5,
      "fstop": 1.8
@@ -215,13 +197,13 @@
       "act": "point",
       "expr": "neutral",
       "pos": [
-       0.0,
-       1.9,
+       -5.3,
+       20.0,
        0.0
       ],
       "face": [
-       0,
-       3.2
+       -6.5,
+       20.0
       ]
      }
     ]
@@ -233,13 +215,13 @@
     "purpose": "action: Each worker added a few parts and pushed it on. Soon one took five min",
     "camera": {
      "loc": [
-      -2.873,
-      -3.077,
+      -6.0,
+      25.747,
       1.101
      ],
      "target": [
-      0.0,
-      1.9,
+      -6.0,
+      20.0,
       0.9
      ],
      "lens": 35.0,
@@ -253,13 +235,13 @@
       "act": "walk",
       "expr": "happy",
       "pos": [
-       0.0,
-       1.9,
+       -5.3,
+       20.0,
        0.0
       ],
       "face": [
-       0,
-       3.2
+       -6.5,
+       20.0
       ]
      }
     ]
@@ -269,18 +251,27 @@
   "zfight_fix": false,
   "zfight": false,
   "scene_gate": false,
-  "room": [
-   7,
-   5.5,
-   3.4
+  "bounds": [
+   -7.2,
+   7.2,
+   0.9,
+   43.0,
+   0.25,
+   6.4
   ],
-  "floor": "wood",
-  "floor_col": "#6a4a2c",
-  "wall_col": "#8a4a36",
-  "wall_mat": "brick",
-  "omit": [
-   "front"
-  ]
+  "room": [
+   16,
+   44,
+   7.5
+  ],
+  "shell": {
+   "type": "factory_hall",
+   "w": 16,
+   "d": 44,
+   "h": 7.5,
+   "variant": "concrete_ford",
+   "seed": 13
+  }
  },
  "result": {
   "shot_005": {
@@ -293,13 +284,13 @@
    },
    "cam": {
     "loc": [
-     1.486,
-     -3.647,
+     -4.514,
+     14.453,
      1.201
     ],
     "target": [
-     0.0,
-     1.9,
+     -6.0,
+     20.0,
      0.9
     ],
     "lens": 35.0,
@@ -307,15 +298,15 @@
     "shot": "MWS",
     "purpose": "context: The first experiment was small: a flywheel magneto, moved down a line.",
     "aspect": 0.5625,
-    "focus": 5.750478762677069
+    "focus": 5.75047876267707
    },
    "measured": {
-    "sat": 0.8306118249893188,
-    "warm": 1.0,
-    "std": 0.11541814165506588,
-    "empty": 0.0763888888888889,
+    "sat": 0.16673028469085693,
+    "warm": 0.7947960069444444,
+    "std": 0.18882510091371663,
+    "empty": 0.3489583333333333,
     "clip_hi": 0.0,
-    "clip_lo": 0.0014366319444444444
+    "clip_lo": 0.017013888888888887
    }
   },
   "shot_006": {
@@ -328,29 +319,31 @@
    },
    "cam": {
     "loc": [
-     1.463,
-     -2.26,
-     0.81
+     -4.494479179382324,
+     15.697896957397461,
+     1.4900000095367432
     ],
     "target": [
-     0.0,
-     3.2,
-     0.81
+     -6.5,
+     20.0,
+     0.99
     ],
-    "lens": 97.5,
+    "lens": 91.6,
     "fstop": 1.8,
     "shot": "ECU",
     "purpose": "detail: The first experiment was small: a flywheel magneto, moved down a line.",
     "aspect": 0.5625,
-    "focus": 5.652607274523855
+    "focus": 4.773,
+    "fov_v": 15.48,
+    "clear_note": "camera moved to clear column/prop (orbit 10 deg, dolly 1.00, lift 0.5)"
    },
    "measured": {
-    "sat": 0.6606971621513367,
-    "warm": 1.0,
-    "std": 0.19255034884424435,
-    "empty": 0.3645833333333333,
+    "sat": 0.278274804353714,
+    "warm": 0.7227734375,
+    "std": 0.22005734830761747,
+    "empty": 0.5347222222222222,
     "clip_hi": 0.0,
-    "clip_lo": 0.0050390625
+    "clip_lo": 0.058307291666666664
    }
   },
   "shot_007": {
@@ -363,13 +356,13 @@
    },
    "cam": {
     "loc": [
-     -2.873,
-     -3.077,
+     -6.0,
+     25.747,
      1.101
     ],
     "target": [
-     0.0,
-     1.9,
+     -6.0,
+     20.0,
      0.9
     ],
     "lens": 35.0,
@@ -377,15 +370,15 @@
     "shot": "MWS",
     "purpose": "action: Each worker added a few parts and pushed it on. Soon one took five min",
     "aspect": 0.5625,
-    "focus": 5.750222517433565
+    "focus": 5.750513890079738
    },
    "measured": {
-    "sat": 0.8290744423866272,
-    "warm": 0.999921875,
-    "std": 0.1228656083545016,
-    "empty": 0.022569444444444444,
-    "clip_hi": 0.0,
-    "clip_lo": 0.0012152777777777778
+    "sat": 0.17710737884044647,
+    "warm": 0.7484027777777778,
+    "std": 0.17526280796277388,
+    "empty": 0.3854166666666667,
+    "clip_hi": 0.00017361111111111112,
+    "clip_lo": 0.014487847222222221
    }
   },
   "_scene": {
@@ -400,8 +393,8 @@
    "layers": {
     "geography": 1,
     "terrain": 0,
-    "main_structures": 11,
-    "supporting_structures": 0,
+    "main_structures": 10,
+    "supporting_structures": 3,
     "vegetation": 0,
     "foreground": 0,
     "midground": 0,

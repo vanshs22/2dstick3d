@@ -143,7 +143,7 @@
  "ambience": {
   "floor_static": "machine hall: belts, distant hammering, steam hiss",
   "floor_line": "machine hall: belts, distant hammering, steam hiss",
-  "bench": "room tone, clock tick",
+  "bench": "machine hall: belts, distant hammering, steam hiss",
   "plant_exterior": "street: hooves on cobbles, distant voices, wind"
  },
  "events": [

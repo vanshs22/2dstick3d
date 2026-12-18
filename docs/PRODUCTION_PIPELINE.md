@@ -55,3 +55,6 @@ Every step names a tool that exists in `skill/rick-stickman-blender`. Env: `/tmp
 | 11 | Animation | `tools/animation_lib.py` (anticipate, follow-through, walk, reach, `contact_report`); the kit twin is `src/engine/core/tracks.ts`, same JSON |
 
 Ground rule from the validation work: never put two coplanar faces in a scene. `qa_gates.fix_zfight(None)` offsets overlapping faces across the whole scene before render and before export; the gate and the fixer use the same overlap test.
+
+## Universal studio pipeline
+story -> `studio.py build` (direction.json, shots.json, scene_specs) -> `studio.py cast` -> `scenes/validate_scenes.py` (CPU) -> `studio/qa_run.py` -> human review -> `studio.py sheet`. Details: `docs/UNIVERSAL_STUDIO_ARCHITECTURE.md`.

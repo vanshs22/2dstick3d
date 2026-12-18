@@ -29,32 +29,36 @@
    "stage": "image",
    "gate": "clip_lo",
    "sev": "info",
-   "why": "13.1% pixels crushed to black",
+   "why": "7.6% pixels crushed to black",
    "fix": "raise ambient / fill; large black areas lose the subject",
    "data": {
-    "v": 0.1314496527777778
+    "v": 0.07589409722222222
    }
   },
   {
    "stage": "image",
    "gate": "flat",
    "sev": "info",
-   "why": "luminance std 0.225",
+   "why": "luminance std 0.298",
    "fix": "add light/shadow contrast, depth haze, and material variation; the frame is a flat tone",
    "data": {
-    "v": 0.2249732977889006
+    "v": 0.29849743427670467
    }
   },
   {
    "stage": "image",
    "gate": "empty_region",
    "sev": "info",
-   "why": "17% of the frame is flat / empty",
+   "why": "6% of the frame is flat / empty",
    "fix": "add geography / mid-ground / vegetation layer there (scatter with density zone) or reframe",
    "data": {
-    "frac": 0.1701388888888889,
+    "frac": 0.06076388888888889,
     "blocks": [
      [
+      0.8333333333333334,
+      0.40625
+     ],
+     [
       0.8888888888888888,
       0.40625
      ],
@@ -63,31 +67,11 @@
       0.40625
      ],
      [
-      0.2777777777777778,
+      0.7777777777777778,
       0.4375
      ],
      [
-      0.3333333333333333,
-      0.4375
-     ],
-     [
-      0.3888888888888889,
-      0.4375
-     ],
-     [
-      0.4444444444444444,
-      0.4375
-     ],
-     [
-      0.5,
-      0.4375
-     ],
-     [
-      0.5555555555555556,
-      0.4375
-     ],
-     [
-      0.6111111111111112,
+      0.8333333333333334,
       0.4375
      ],
      [
@@ -99,7 +83,23 @@
       0.4375
      ],
      [
-      0.2777777777777778,
+      0.0,
+      0.46875
+     ],
+     [
+      0.6666666666666666,
+      0.46875
+     ],
+     [
+      0.7222222222222222,
+      0.46875
+     ],
+     [
+      0.7777777777777778,
+      0.46875
+     ],
+     [
+      0.8333333333333334,
       0.46875
      ]
     ]
@@ -109,11 +109,11 @@
    "stage": "image",
    "gate": "palette",
    "sev": "info",
-   "why": "sat 0.64 warm 0.99",
+   "why": "sat 0.18 warm 0.53",
    "fix": "move the grade toward the reference (lighting_rigs.grade_toward) and check material colours first",
    "data": {
-    "sat": 0.6433823704719543,
-    "warm": 0.9911154513888889
+    "sat": 0.18208357691764832,
+    "warm": 0.5335416666666667
    }
   }
  ]

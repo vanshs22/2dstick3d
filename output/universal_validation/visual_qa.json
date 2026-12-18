@@ -1,0 +1,562 @@
+[
+ {
+  "path": "output/universal_validation/factory_hall/shot_wide.png",
+  "kind": "interior",
+  "size": "WS",
+  "metrics": {
+   "mean_lum": 0.353,
+   "blown": 0.001,
+   "crushed": 0.028,
+   "empty": 0.153,
+   "contrast": 0.737,
+   "edge": 0.025,
+   "sat": 0.171,
+   "depth_cue": -0.091,
+   "repeat": 0.045,
+   "size": [
+    360,
+    640
+   ]
+  },
+  "flags": [
+   [
+    "WARN",
+    "subject_too_large",
+    "WS: subject is 91% of frame height, expected <= 75%"
+   ]
+  ],
+  "passed": true,
+  "scene": "factory_hall",
+  "shot": "wide"
+ },
+ {
+  "path": "output/universal_validation/factory_hall/shot_medium.png",
+  "kind": "interior",
+  "size": "MWS",
+  "metrics": {
+   "mean_lum": 0.391,
+   "blown": 0.0,
+   "crushed": 0.006,
+   "empty": 0.215,
+   "contrast": 0.667,
+   "edge": 0.029,
+   "sat": 0.195,
+   "depth_cue": -0.118,
+   "repeat": 0.191,
+   "size": [
+    360,
+    640
+   ]
+  },
+  "flags": [],
+  "passed": true,
+  "scene": "factory_hall",
+  "shot": "medium"
+ },
+ {
+  "path": "output/universal_validation/factory_hall/shot_close.png",
+  "kind": "interior",
+  "size": "MS",
+  "metrics": {
+   "mean_lum": 0.29,
+   "blown": 0.0,
+   "crushed": 0.006,
+   "empty": 0.021,
+   "contrast": 0.456,
+   "edge": 0.019,
+   "sat": 0.27,
+   "depth_cue": -0.127,
+   "repeat": 0.336,
+   "size": [
+    360,
+    640
+   ]
+  },
+  "flags": [
+   [
+    "WARN",
+    "poor_depth",
+    "no front-to-back depth cue (-0.13)"
+   ],
+   [
+    "FAIL",
+    "subject_too_small",
+    "MS: subject is 27% of frame height, expected >= 45%"
+   ]
+  ],
+  "passed": false,
+  "scene": "factory_hall",
+  "shot": "close"
+ },
+ {
+  "path": "output/universal_validation/interior_1940s/shot_wide.png",
+  "kind": "interior",
+  "size": "MWS",
+  "metrics": {
+   "mean_lum": 0.473,
+   "blown": 0.0,
+   "crushed": 0.0,
+   "empty": 0.243,
+   "contrast": 0.6,
+   "edge": 0.013,
+   "sat": 0.615,
+   "depth_cue": 0.342,
+   "repeat": 0.805,
+   "size": [
+    360,
+    640
+   ]
+  },
+  "flags": [
+   [
+    "WARN",
+    "repeated_patches",
+    "80% of textured patches near-duplicate (copy-pasted geometry / foliage)"
+   ],
+   [
+    "FAIL",
+    "subject_too_small",
+    "MWS: subject is 31% of frame height, expected >= 35%"
+   ]
+  ],
+  "passed": false,
+  "scene": "interior_1940s",
+  "shot": "wide"
+ },
+ {
+  "path": "output/universal_validation/interior_1940s/shot_medium.png",
+  "kind": "interior",
+  "size": "MS",
+  "metrics": {
+   "mean_lum": 0.731,
+   "blown": 0.0,
+   "crushed": 0.0,
+   "empty": 0.451,
+   "contrast": 0.481,
+   "edge": 0.011,
+   "sat": 0.358,
+   "depth_cue": 0.072,
+   "repeat": 0.688,
+   "size": [
+    360,
+    640
+   ]
+  },
+  "flags": [
+   [
+    "WARN",
+    "repeated_patches",
+    "69% of textured patches near-duplicate (copy-pasted geometry / foliage)"
+   ]
+  ],
+  "passed": true,
+  "scene": "interior_1940s",
+  "shot": "medium"
+ },
+ {
+  "path": "output/universal_validation/interior_1940s/shot_close.png",
+  "kind": "closeup",
+  "size": "CU",
+  "metrics": {
+   "mean_lum": 0.346,
+   "blown": 0.0,
+   "crushed": 0.011,
+   "empty": 0.451,
+   "contrast": 0.393,
+   "edge": 0.007,
+   "sat": 0.758,
+   "depth_cue": 0.309,
+   "repeat": 0.897,
+   "size": [
+    360,
+    640
+   ]
+  },
+  "flags": [
+   [
+    "WARN",
+    "repeated_patches",
+    "90% of textured patches near-duplicate (copy-pasted geometry / foliage)"
+   ],
+   [
+    "FAIL",
+    "subject_too_small",
+    "CU: subject is 26% of frame height, expected >= 70%"
+   ]
+  ],
+  "passed": false,
+  "scene": "interior_1940s",
+  "shot": "close"
+ },
+ {
+  "path": "output/universal_validation/railway_1905/shot_wide.png",
+  "kind": "exterior",
+  "size": "WS",
+  "metrics": {
+   "mean_lum": 0.659,
+   "blown": 0.0,
+   "crushed": 0.0,
+   "empty": 0.431,
+   "contrast": 0.307,
+   "edge": 0.006,
+   "sat": 0.279,
+   "depth_cue": 0.408,
+   "repeat": 0.879,
+   "size": [
+    360,
+    640
+   ]
+  },
+  "flags": [
+   [
+    "WARN",
+    "flat_surfaces",
+    "edge/texture density 0.0064 very low (flat, untextured)"
+   ],
+   [
+    "WARN",
+    "repeated_patches",
+    "88% of textured patches near-duplicate (copy-pasted geometry / foliage)"
+   ],
+   [
+    "FAIL",
+    "subject_lost",
+    "wide shot where the subject is a speck in empty space"
+   ]
+  ],
+  "passed": false,
+  "scene": "railway_1905",
+  "shot": "wide"
+ },
+ {
+  "path": "output/universal_validation/railway_1905/shot_medium.png",
+  "kind": "exterior",
+  "size": "MWS",
+  "metrics": {
+   "mean_lum": 0.591,
+   "blown": 0.0,
+   "crushed": 0.0,
+   "empty": 0.333,
+   "contrast": 0.603,
+   "edge": 0.011,
+   "sat": 0.358,
+   "depth_cue": 0.397,
+   "repeat": 0.591,
+   "size": [
+    360,
+    640
+   ]
+  },
+  "flags": [
+   [
+    "WARN",
+    "flat_surfaces",
+    "edge/texture density 0.0108 very low (flat, untextured)"
+   ],
+   [
+    "WARN",
+    "repeated_patches",
+    "59% of textured patches near-duplicate (copy-pasted geometry / foliage)"
+   ],
+   [
+    "FAIL",
+    "subject_too_small",
+    "MWS: subject is 22% of frame height, expected >= 35%"
+   ]
+  ],
+  "passed": false,
+  "scene": "railway_1905",
+  "shot": "medium"
+ },
+ {
+  "path": "output/universal_validation/railway_1905/shot_close.png",
+  "kind": "exterior",
+  "size": "MCU",
+  "metrics": {
+   "mean_lum": 0.512,
+   "blown": 0.0,
+   "crushed": 0.004,
+   "empty": 0.194,
+   "contrast": 0.718,
+   "edge": 0.014,
+   "sat": 0.444,
+   "depth_cue": 0.278,
+   "repeat": 0.341,
+   "size": [
+    360,
+    640
+   ]
+  },
+  "flags": [
+   [
+    "FAIL",
+    "subject_too_small",
+    "MCU: subject is 33% of frame height, expected >= 60%"
+   ]
+  ],
+  "passed": false,
+  "scene": "railway_1905",
+  "shot": "close"
+ },
+ {
+  "path": "output/universal_validation/street_1905/shot_wide.png",
+  "kind": "exterior",
+  "size": "WS",
+  "metrics": {
+   "mean_lum": 0.651,
+   "blown": 0.0,
+   "crushed": 0.0,
+   "empty": 0.389,
+   "contrast": 0.307,
+   "edge": 0.007,
+   "sat": 0.288,
+   "depth_cue": 0.415,
+   "repeat": 0.833,
+   "size": [
+    360,
+    640
+   ]
+  },
+  "flags": [
+   [
+    "WARN",
+    "flat_surfaces",
+    "edge/texture density 0.0068 very low (flat, untextured)"
+   ],
+   [
+    "WARN",
+    "repeated_patches",
+    "83% of textured patches near-duplicate (copy-pasted geometry / foliage)"
+   ],
+   [
+    "FAIL",
+    "subject_lost",
+    "wide shot where the subject is a speck in empty space"
+   ]
+  ],
+  "passed": false,
+  "scene": "street_1905",
+  "shot": "wide"
+ },
+ {
+  "path": "output/universal_validation/street_1905/shot_medium.png",
+  "kind": "exterior",
+  "size": "MWS",
+  "metrics": {
+   "mean_lum": 0.545,
+   "blown": 0.0,
+   "crushed": 0.0,
+   "empty": 0.09,
+   "contrast": 0.423,
+   "edge": 0.019,
+   "sat": 0.414,
+   "depth_cue": 0.279,
+   "repeat": 0.546,
+   "size": [
+    360,
+    640
+   ]
+  },
+  "flags": [
+   [
+    "FAIL",
+    "subject_too_small",
+    "MWS: subject is 11% of frame height, expected >= 35%"
+   ]
+  ],
+  "passed": false,
+  "scene": "street_1905",
+  "shot": "medium"
+ },
+ {
+  "path": "output/universal_validation/street_1905/shot_close.png",
+  "kind": "exterior",
+  "size": "MCU",
+  "metrics": {
+   "mean_lum": 0.548,
+   "blown": 0.0,
+   "crushed": 0.0,
+   "empty": 0.222,
+   "contrast": 0.338,
+   "edge": 0.007,
+   "sat": 0.108,
+   "depth_cue": 0.163,
+   "repeat": 0.563,
+   "size": [
+    360,
+    640
+   ]
+  },
+  "flags": [
+   [
+    "WARN",
+    "flat_surfaces",
+    "edge/texture density 0.0068 very low (flat, untextured)"
+   ],
+   [
+    "WARN",
+    "repeated_patches",
+    "56% of textured patches near-duplicate (copy-pasted geometry / foliage)"
+   ]
+  ],
+  "passed": true,
+  "scene": "street_1905",
+  "shot": "close"
+ },
+ {
+  "path": "output/universal_validation/street_modern/shot_wide.png",
+  "kind": "exterior",
+  "size": "WS",
+  "metrics": {
+   "mean_lum": 0.386,
+   "blown": 0.0,
+   "crushed": 0.005,
+   "empty": 0.056,
+   "contrast": 0.688,
+   "edge": 0.012,
+   "sat": 0.417,
+   "depth_cue": -0.186,
+   "repeat": 0.3,
+   "size": [
+    360,
+    640
+   ]
+  },
+  "flags": [
+   [
+    "WARN",
+    "poor_depth",
+    "no front-to-back depth cue (-0.19)"
+   ]
+  ],
+  "passed": true,
+  "scene": "street_modern",
+  "shot": "wide"
+ },
+ {
+  "path": "output/universal_validation/street_modern/shot_medium.png",
+  "kind": "exterior",
+  "size": "MWS",
+  "metrics": {
+   "mean_lum": 0.468,
+   "blown": 0.0,
+   "crushed": 0.003,
+   "empty": 0.167,
+   "contrast": 0.451,
+   "edge": 0.023,
+   "sat": 0.338,
+   "depth_cue": 0.3,
+   "repeat": 0.329,
+   "size": [
+    360,
+    640
+   ]
+  },
+  "flags": [
+   [
+    "FAIL",
+    "subject_too_small",
+    "MWS: subject is 21% of frame height, expected >= 35%"
+   ]
+  ],
+  "passed": false,
+  "scene": "street_modern",
+  "shot": "medium"
+ },
+ {
+  "path": "output/universal_validation/street_modern/shot_close.png",
+  "kind": "exterior",
+  "size": "MCU",
+  "metrics": {
+   "mean_lum": 0.426,
+   "blown": 0.0,
+   "crushed": 0.006,
+   "empty": 0.049,
+   "contrast": 0.515,
+   "edge": 0.019,
+   "sat": 0.407,
+   "depth_cue": 0.255,
+   "repeat": 0.289,
+   "size": [
+    360,
+    640
+   ]
+  },
+  "flags": [],
+  "passed": true,
+  "scene": "street_modern",
+  "shot": "close"
+ },
+ {
+  "path": "output/universal_validation/woodland/shot_wide.png",
+  "kind": "exterior",
+  "size": "WS",
+  "metrics": {
+   "mean_lum": 0.268,
+   "blown": 0.0,
+   "crushed": 0.053,
+   "empty": 0.0,
+   "contrast": 0.548,
+   "edge": 0.047,
+   "sat": 0.841,
+   "depth_cue": -0.028,
+   "repeat": 0.033,
+   "size": [
+    360,
+    640
+   ]
+  },
+  "flags": [],
+  "passed": true,
+  "scene": "woodland",
+  "shot": "wide"
+ },
+ {
+  "path": "output/universal_validation/woodland/shot_medium.png",
+  "kind": "exterior",
+  "size": "MWS",
+  "metrics": {
+   "mean_lum": 0.237,
+   "blown": 0.0,
+   "crushed": 0.079,
+   "empty": 0.0,
+   "contrast": 0.541,
+   "edge": 0.037,
+   "sat": 0.804,
+   "depth_cue": -0.037,
+   "repeat": 0.0,
+   "size": [
+    360,
+    640
+   ]
+  },
+  "flags": [],
+  "passed": true,
+  "scene": "woodland",
+  "shot": "medium"
+ },
+ {
+  "path": "output/universal_validation/woodland/shot_close.png",
+  "kind": "exterior",
+  "size": "MCU",
+  "metrics": {
+   "mean_lum": 0.266,
+   "blown": 0.0,
+   "crushed": 0.098,
+   "empty": 0.007,
+   "contrast": 0.749,
+   "edge": 0.028,
+   "sat": 0.748,
+   "depth_cue": 0.009,
+   "repeat": 0.049,
+   "size": [
+    360,
+    640
+   ]
+  },
+  "flags": [],
+  "passed": true,
+  "scene": "woodland",
+  "shot": "close"
+ }
+]

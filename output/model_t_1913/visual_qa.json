@@ -1,0 +1,445 @@
+[
+ {
+  "path": "/home/user/2dstick3d/output/model_t_1913/bench/shot_shot_005.png",
+  "kind": "interior",
+  "size": "MWS",
+  "metrics": {
+   "mean_lum": 0.428,
+   "blown": 0.0,
+   "crushed": 0.017,
+   "empty": 0.028,
+   "contrast": 0.643,
+   "edge": 0.019,
+   "sat": 0.168,
+   "depth_cue": 0.029,
+   "repeat": 0.131,
+   "size": [
+    360,
+    640
+   ]
+  },
+  "flags": [],
+  "passed": true,
+  "scene": "bench",
+  "shot": "shot_005"
+ },
+ {
+  "path": "/home/user/2dstick3d/output/model_t_1913/bench/shot_shot_006.png",
+  "kind": "closeup",
+  "size": "ECU",
+  "metrics": {
+   "mean_lum": 0.329,
+   "blown": 0.0,
+   "crushed": 0.058,
+   "empty": 0.208,
+   "contrast": 0.684,
+   "edge": 0.009,
+   "sat": 0.283,
+   "depth_cue": 0.181,
+   "repeat": 0.288,
+   "size": [
+    360,
+    640
+   ]
+  },
+  "flags": [
+   [
+    "FAIL",
+    "subject_too_small",
+    "ECU: subject is 11% of frame height, expected >= 70%"
+   ]
+  ],
+  "passed": false,
+  "scene": "bench",
+  "shot": "shot_006"
+ },
+ {
+  "path": "/home/user/2dstick3d/output/model_t_1913/bench/shot_shot_007.png",
+  "kind": "interior",
+  "size": "MWS",
+  "metrics": {
+   "mean_lum": 0.352,
+   "blown": 0.0,
+   "crushed": 0.014,
+   "empty": 0.09,
+   "contrast": 0.488,
+   "edge": 0.016,
+   "sat": 0.18,
+   "depth_cue": 0.111,
+   "repeat": 0.201,
+   "size": [
+    360,
+    640
+   ]
+  },
+  "flags": [],
+  "passed": true,
+  "scene": "bench",
+  "shot": "shot_007"
+ },
+ {
+  "path": "/home/user/2dstick3d/output/model_t_1913/floor_line/shot_shot_002.png",
+  "kind": "interior",
+  "size": "WS",
+  "metrics": {
+   "mean_lum": 0.381,
+   "blown": 0.0,
+   "crushed": 0.009,
+   "empty": 0.132,
+   "contrast": 0.514,
+   "edge": 0.021,
+   "sat": 0.112,
+   "depth_cue": 0.019,
+   "repeat": 0.0,
+   "size": [
+    360,
+    640
+   ]
+  },
+  "flags": [],
+  "passed": true,
+  "scene": "floor_line",
+  "shot": "shot_002"
+ },
+ {
+  "path": "/home/user/2dstick3d/output/model_t_1913/floor_line/shot_shot_008.png",
+  "kind": "interior",
+  "size": "WS",
+  "metrics": {
+   "mean_lum": 0.398,
+   "blown": 0.001,
+   "crushed": 0.007,
+   "empty": 0.215,
+   "contrast": 0.584,
+   "edge": 0.019,
+   "sat": 0.104,
+   "depth_cue": -0.016,
+   "repeat": 0.019,
+   "size": [
+    360,
+    640
+   ]
+  },
+  "flags": [],
+  "passed": true,
+  "scene": "floor_line",
+  "shot": "shot_008"
+ },
+ {
+  "path": "/home/user/2dstick3d/output/model_t_1913/floor_line/shot_shot_009.png",
+  "kind": "interior",
+  "size": "MWS",
+  "metrics": {
+   "mean_lum": 0.45,
+   "blown": 0.0,
+   "crushed": 0.049,
+   "empty": 0.0,
+   "contrast": 0.769,
+   "edge": 0.02,
+   "sat": 0.155,
+   "depth_cue": -0.068,
+   "repeat": 0.029,
+   "size": [
+    360,
+    640
+   ]
+  },
+  "flags": [],
+  "passed": true,
+  "scene": "floor_line",
+  "shot": "shot_009"
+ },
+ {
+  "path": "/home/user/2dstick3d/output/model_t_1913/floor_line/shot_shot_010.png",
+  "kind": "closeup",
+  "size": "ECU",
+  "metrics": {
+   "mean_lum": 0.409,
+   "blown": 0.0,
+   "crushed": 0.006,
+   "empty": 0.306,
+   "contrast": 0.629,
+   "edge": 0.017,
+   "sat": 0.106,
+   "depth_cue": 0.01,
+   "repeat": 0.106,
+   "size": [
+    360,
+    640
+   ]
+  },
+  "flags": [
+   [
+    "FAIL",
+    "subject_too_small",
+    "ECU: subject is 17% of frame height, expected >= 70%"
+   ]
+  ],
+  "passed": false,
+  "scene": "floor_line",
+  "shot": "shot_010"
+ },
+ {
+  "path": "/home/user/2dstick3d/output/model_t_1913/floor_line/shot_shot_011.png",
+  "kind": "interior",
+  "size": "MWS",
+  "metrics": {
+   "mean_lum": 0.47,
+   "blown": 0.0,
+   "crushed": 0.033,
+   "empty": 0.021,
+   "contrast": 0.749,
+   "edge": 0.019,
+   "sat": 0.115,
+   "depth_cue": -0.123,
+   "repeat": 0.157,
+   "size": [
+    360,
+    640
+   ]
+  },
+  "flags": [
+   [
+    "WARN",
+    "poor_depth",
+    "no front-to-back depth cue (-0.12)"
+   ]
+  ],
+  "passed": true,
+  "scene": "floor_line",
+  "shot": "shot_011"
+ },
+ {
+  "path": "/home/user/2dstick3d/output/model_t_1913/floor_line/shot_shot_012.png",
+  "kind": "interior",
+  "size": "MS",
+  "metrics": {
+   "mean_lum": 0.416,
+   "blown": 0.0,
+   "crushed": 0.029,
+   "empty": 0.278,
+   "contrast": 0.692,
+   "edge": 0.019,
+   "sat": 0.104,
+   "depth_cue": -0.016,
+   "repeat": 0.016,
+   "size": [
+    360,
+    640
+   ]
+  },
+  "flags": [
+   [
+    "FAIL",
+    "subject_too_small",
+    "MS: subject is 6% of frame height, expected >= 45%"
+   ]
+  ],
+  "passed": false,
+  "scene": "floor_line",
+  "shot": "shot_012"
+ },
+ {
+  "path": "/home/user/2dstick3d/output/model_t_1913/floor_line/shot_shot_013.png",
+  "kind": "interior",
+  "size": "MS",
+  "metrics": {
+   "mean_lum": 0.471,
+   "blown": 0.0,
+   "crushed": 0.002,
+   "empty": 0.083,
+   "contrast": 0.643,
+   "edge": 0.016,
+   "sat": 0.143,
+   "depth_cue": -0.094,
+   "repeat": 0.242,
+   "size": [
+    360,
+    640
+   ]
+  },
+  "flags": [],
+  "passed": true,
+  "scene": "floor_line",
+  "shot": "shot_013"
+ },
+ {
+  "path": "/home/user/2dstick3d/output/model_t_1913/floor_line/shot_shot_014.png",
+  "kind": "closeup",
+  "size": "ECU",
+  "metrics": {
+   "mean_lum": 0.492,
+   "blown": 0.0,
+   "crushed": 0.027,
+   "empty": 0.347,
+   "contrast": 0.648,
+   "edge": 0.011,
+   "sat": 0.073,
+   "depth_cue": 0.012,
+   "repeat": 0.112,
+   "size": [
+    360,
+    640
+   ]
+  },
+  "flags": [
+   [
+    "FAIL",
+    "subject_too_small",
+    "ECU: subject is 53% of frame height, expected >= 70%"
+   ]
+  ],
+  "passed": false,
+  "scene": "floor_line",
+  "shot": "shot_014"
+ },
+ {
+  "path": "/home/user/2dstick3d/output/model_t_1913/floor_line/shot_shot_016.png",
+  "kind": "interior",
+  "size": "HIGH",
+  "metrics": {
+   "mean_lum": 0.414,
+   "blown": 0.0,
+   "crushed": 0.011,
+   "empty": 0.118,
+   "contrast": 0.439,
+   "edge": 0.017,
+   "sat": 0.089,
+   "depth_cue": 0.014,
+   "repeat": 0.0,
+   "size": [
+    360,
+    640
+   ]
+  },
+  "flags": [
+   [
+    "FAIL",
+    "subject_behind_camera",
+    "subject box is behind the camera"
+   ]
+  ],
+  "passed": false,
+  "scene": "floor_line",
+  "shot": "shot_016"
+ },
+ {
+  "path": "/home/user/2dstick3d/output/model_t_1913/floor_static/shot_shot_001.png",
+  "kind": "interior",
+  "size": "EWS",
+  "metrics": {
+   "mean_lum": 0.446,
+   "blown": 0.0,
+   "crushed": 0.004,
+   "empty": 0.09,
+   "contrast": 0.568,
+   "edge": 0.016,
+   "sat": 0.091,
+   "depth_cue": -0.0,
+   "repeat": 0.284,
+   "size": [
+    360,
+    640
+   ]
+  },
+  "flags": [],
+  "passed": true,
+  "scene": "floor_static",
+  "shot": "shot_001"
+ },
+ {
+  "path": "/home/user/2dstick3d/output/model_t_1913/floor_static/shot_shot_004.png",
+  "kind": "interior",
+  "size": "MWS",
+  "metrics": {
+   "mean_lum": 0.487,
+   "blown": 0.0,
+   "crushed": 0.001,
+   "empty": 0.118,
+   "contrast": 0.563,
+   "edge": 0.016,
+   "sat": 0.101,
+   "depth_cue": -0.008,
+   "repeat": 0.048,
+   "size": [
+    360,
+    640
+   ]
+  },
+  "flags": [
+   [
+    "FAIL",
+    "subject_too_small",
+    "MWS: subject is 17% of frame height, expected >= 35%"
+   ]
+  ],
+  "passed": false,
+  "scene": "floor_static",
+  "shot": "shot_004"
+ },
+ {
+  "path": "/home/user/2dstick3d/output/model_t_1913/plant_exterior/shot_shot_003.png",
+  "kind": "exterior",
+  "size": "WS",
+  "metrics": {
+   "mean_lum": 0.63,
+   "blown": 0.0,
+   "crushed": 0.0,
+   "empty": 0.396,
+   "contrast": 0.52,
+   "edge": 0.009,
+   "sat": 0.056,
+   "depth_cue": -0.203,
+   "repeat": 0.0,
+   "size": [
+    360,
+    640
+   ]
+  },
+  "flags": [
+   [
+    "WARN",
+    "flat_surfaces",
+    "edge/texture density 0.0095 very low (flat, untextured)"
+   ],
+   [
+    "WARN",
+    "poor_depth",
+    "no front-to-back depth cue (-0.20)"
+   ]
+  ],
+  "passed": true,
+  "scene": "plant_exterior",
+  "shot": "shot_003"
+ },
+ {
+  "path": "/home/user/2dstick3d/output/model_t_1913/plant_exterior/shot_shot_015.png",
+  "kind": "closeup",
+  "size": "ECU",
+  "metrics": {
+   "mean_lum": 0.46,
+   "blown": 0.0,
+   "crushed": 0.076,
+   "empty": 0.153,
+   "contrast": 0.859,
+   "edge": 0.03,
+   "sat": 0.19,
+   "depth_cue": -0.108,
+   "repeat": 0.255,
+   "size": [
+    360,
+    640
+   ]
+  },
+  "flags": [
+   [
+    "FAIL",
+    "subject_too_small",
+    "ECU: subject is 41% of frame height, expected >= 70%"
+   ]
+  ],
+  "passed": false,
+  "scene": "plant_exterior",
+  "shot": "shot_015"
+ }
+]

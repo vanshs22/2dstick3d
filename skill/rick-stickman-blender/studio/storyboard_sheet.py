@@ -14,7 +14,9 @@ def make(film_dir, images_dir, out, cols=6, cell=300, title=None, prefix='shot_'
     for i, s in enumerate(sh):
         x, y = 8 + (i % cols) * (cell + 8), T + 8 + (i // cols) * (ch + cap + 8); p = os.path.join(images_dir, f"{prefix}{s['id']}.png")
         if not os.path.exists(p): p = p.replace('.png', '.jpg')
-        im = Image.open(p).convert('RGB').resize((cell, ch)) if os.path.exists(p) else Image.new('RGB', (cell, ch), (40, 40, 48)); S.paste(im, (x, y))
+        im = Image.open(p).convert('RGB') if os.path.exists(p) else Image.new('RGB', (cell, ch), (40, 40, 48))
+        if s.get('overlay'): import overlay as _ov; im = _ov.draw(im, s['overlay'])
+        im = im.resize((cell, ch)); S.paste(im, (x, y))
         d.rectangle([x, y, x + 118, y + 18], fill=(0, 0, 0)); d.text((x + 3, y + 2), f"{s['id'][5:]} {s['shot']} {s['duration']:.1f}s", fill=(255, 214, 90), font=_f(13))
         yy = y + ch + 3
         for ln in textwrap.wrap('"' + s['narration'] + '"', 44)[:3]: d.text((x + 2, yy), ln, fill=(235, 235, 240), font=_f(12)); yy += 15
