@@ -66,7 +66,7 @@ def apply(sc, name, subject=(0, 0, 1.0), cam=(0, -6, 1.6), room=None, key_scale=
         if sun_on:
             sun = bpy.data.lights.new('rig_key', 'SUN'); sun.energy = en * key_scale; sun.angle = math.radians(soft); sun.color = hexlin(col)[:3]
             so = bpy.data.objects.new('rig_key', sun); sbl.link(so); so.rotation_euler = (-D).to_track_quat('-Z', 'Y').to_euler(); out['key'] = so
-        w.mist_settings.use_mist = True; w.mist_settings.start = 6.0; w.mist_settings.depth = 70.0; w.mist_settings.falloff = 'QUADRATIC'
+        w.mist_settings.use_mist = True; w.mist_settings.start, w.mist_settings.depth = R.get('mist', (6.0, 70.0)); w.mist_settings.falloff = 'QUADRATIC'
         sc.view_layers[0].use_pass_mist = True; sc.view_layers[0].use_pass_z = True
         fill_E = en * R['fill'] * 90.0
         fpos = S + Vector((cam[0] - S.x, cam[1] - S.y, 0)).normalized() * 3.0 + Vector((0, 0, 2.0))

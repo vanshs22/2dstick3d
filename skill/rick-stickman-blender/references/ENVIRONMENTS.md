@@ -13,6 +13,8 @@ Camera-aware placement: `Ctx.avoid` keeps camera corridors and subject discs cle
 Silhouette first (one read at thumbnail size), then topology (bevel every hard edge, `bevel=0.02` on boxes), components as separate material regions (`materials_lib.region_set`), origin on the ground at the footprint centre, real metres (`CATALOGUE` nominal size, `assets_lib.check` compares), LOD by `scatter(lod=…)`. Not a primitive stack: trees are 4 species with variants, houses have trim, glass, roof, base. `check()` returns size, min_z, regions, problems. Export gate: `scenes/export_catalogue.py` (z-fight fix, flat materials, `check_export`).
 
 ## Vegetation
+Forests: do not use the old scatter-of-trees recipe below. Use `tools/forest_lib.py` (`docs/FOREST_GENERATION_SKILL.md`): leaf-polygon foliage on a branch skeleton, 7 species, 4 LODs, zoned layout, real forest floor. The old recipe still fits small street trees.
+
 `scatter(kinds, area, n, avoid, seed, zones, ground_z, scale, lod)`: density zones thin toward the camera corridors, size varies per instance, three prototype meshes per kind (linked duplicates, cheap), ground cover (`tuft`, 9 blades, one mesh).
 
 ## Known traps

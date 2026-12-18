@@ -15,6 +15,7 @@ Copy a spec from `film_spec/validation/make_specs.py` (10 working examples: rail
 
 ## 2. Build in layers (`references/ENVIRONMENTS.md`)
 `scene_templates.build(spec)`: geography -> terrain -> main structures -> supporting structures -> vegetation (density zones, species with their own silhouettes) -> foreground fan (camera-aware cover) -> midground -> background (tree belt + ridges) -> atmosphere -> lighting. Templates: exterior, interior, roadside, village, forest, railway, industrial, vehicle_interior, vehicle_exterior, character_interaction.
+**Forests and natural environments:** use `tools/forest_lib.py` (set `spec['forest']`, template `forest`). Never stack icospheres on poles. Method, species, LOD, layout and the visual gates: `docs/FOREST_GENERATION_SKILL.md`. Examples: `film_spec/forest/make_forests.py`; render with `scenes/validate_scenes.py --specs film_spec/forest`.
 Assets: `tools/assets_lib.py` (`CATALOGUE`, `build`, `check`, `scatter`). Method and traps: `references/ENVIRONMENTS.md`. No primitive stacks: trees are branching skeletons with lit-top / shaded-belly foliage, the truck has cab profile, grille, mudguards and dual wheels, the road has crowned lanes, tyre wear, patches, cracks and gravel shoulders.
 
 ## 3. Materials (`references/MATERIALS.md`)

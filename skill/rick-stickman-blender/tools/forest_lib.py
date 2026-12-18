@@ -303,11 +303,11 @@ def register():
 # ---------------------------------------------------------------------------- lighting presets (added to lighting_rigs.RIGS)
 def _rigs():
     B = lr.RIGS
-    B['forest_bright'] = dict(B['bright_day'], key=(52, 50, 7.0, '#fff1d2', 1.2), amb=(1.5, '#d2e6bc'), haze=('#c8dcc0', .30), grade=((0.99, 1.0, .99), (1.04, 1.02, .95), 1.10), tod='day')
-    B['forest_dense'] = dict(B['bright_day'], key=(40, 38, 4.4, '#f4ecc8', 1.0), fill=.5, fill_col='#a9ccaa', amb=(1.0, '#aac8a0'), haze=('#9fb8a4', .50), grade=((.98, 1.0, .99), (1.03, 1.02, .96), 1.06), tod='day')
-    B['forest_autumn'] = dict(B['autumn'], key=(58, 26, 6.0, '#ffc47e', 1.4), amb=(.75, '#d9b88a'), haze=('#dcc7a0', .42), grade=((1.0, .99, .97), (1.06, 1.0, .90), 1.08))
-    B['forest_misty'] = dict(B['overcast'], key=(35, 62, 1.6, '#e6eee8', 10.0), fill=.55, fill_col='#d6e2dc', amb=(1.2, '#cfdad2'), haze=('#c6d4cf', .85), grade=((.99, 1.0, 1.01), (1.0, 1.01, 1.0), .90), tod='overcast')
-    B['forest_golden'] = dict(B['golden_hour'], haze=('#f0cf9a', .50))
+    B['forest_bright'] = dict(B['bright_day'], key=(52, 50, 8.0, '#fff1d2', 1.2), amb=(1.8, '#d2e6bc'), ev=.3, haze=('#c8dcc0', .30), grade=((0.99, 1.0, .99), (1.04, 1.02, .95), 1.10), tod='day')
+    B['forest_dense'] = dict(B['bright_day'], key=(40, 38, 6.0, '#f4ecc8', 1.0), fill=.55, fill_col='#a9ccaa', amb=(1.9, '#b4d4aa'), ev=.7, haze=('#9fb8a4', .45), grade=((.98, 1.0, .99), (1.04, 1.03, .97), 1.08), tod='day')
+    B['forest_autumn'] = dict(B['autumn'], key=(58, 26, 8.0, '#ffc47e', 1.4), amb=(1.5, '#e6c898'), ev=.6, haze=('#dcc7a0', .40), grade=((1.0, .99, .97), (1.06, 1.0, .90), 1.10))
+    B['forest_misty'] = dict(B['overcast'], key=(35, 62, 2.6, '#e6eee8', 10.0), fill=.6, fill_col='#d6e2dc', amb=(2.6, '#d8e4dc'), ev=.7, haze=('#d3dfda', .80), mist=(2.5, 34.0), grade=((.99, 1.0, 1.01), (1.0, 1.01, 1.0), .92), tod='overcast')
+    B['forest_golden'] = dict(B['golden_hour'], ev=.2, haze=('#f0cf9a', .50))
 _rigs()
 
 # ---------------------------------------------------------------------------- layout
@@ -425,8 +425,8 @@ def build_forest(ctx, spec):
         put('fern', 55 * fl['fern'], lambda v: al.fern(seed=v + ci, h=.55), 1.5, 12, True, (.8, 1.5)); put('shr', 11 * fl['shrub'], lambda v: shrub(seed=v + ci, species=rnd.choice(sps), r=rnd.uniform(.5, .9)), 3, 13, True, (.8, 1.4), 'vegetation')
         put('sap', 12, lambda v: sapling(seed=v + ci, species=rnd.choice(sps), h=rnd.uniform(1.4, 2.8)), 3, 14, True, (.8, 1.3), 'vegetation')
         put('rock', 9 * fl['rock'], lambda v: rock(seed=v + ci, r=rnd.uniform(.25, .6)), 2, 13, True, (.8, 1.5)); put('log', 3, lambda v: log(seed=v + ci, L=rnd.uniform(1.6, 2.8), r=rnd.uniform(.12, .2)), 3, 12, True, (.9, 1.2))
-        put('root', 14, lambda v: root(seed=v + ci, L=rnd.uniform(.9, 1.7)), 1.5, 12, False, (.8, 1.3)); put('twig', 50 * fl['twig'], lambda v: twig(seed=v + ci), .8, 10, False, (.8, 1.4)); put('mush', 8 * fl['mush'] * 6, lambda v: mushroom(seed=v + ci), 1.5, 10, False, (.9, 1.5))
-        put('moss', 26 * fl['moss'], lambda v: moss(seed=v + ci, r=rnd.uniform(.35, .9)), 1, 12, False, (.8, 1.5))
+        put('root', 14, lambda v: root(seed=v + ci, L=rnd.uniform(.9, 1.7)), 1.5, 12, False, (.8, 1.3)); put('twig', 50 * fl['twig'], lambda v: twig(seed=v + ci), .8, 10, False, (.8, 1.4)); put('mush', 8 * fl['mush'] * 2.5, lambda v: mushroom(seed=v + ci), 1.5, 10, False, (.9, 1.5))
+        put('moss', 40 * fl['moss'], lambda v: moss(seed=v + ci, r=rnd.uniform(.14, .34)), 1, 12, False, (.7, 1.2))
         blobs = [(spot(1, 11, False)) for _ in range(9)]; blobs = [b for b in blobs if b]   # litter in blotches, soil stays exposed between them
         for sp_i, sp in enumerate(set(sps) | {'oak'}):
             for _ in range(int(14 * fl['litter'] * (1.0 + au))):
