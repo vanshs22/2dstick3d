@@ -28,13 +28,13 @@
       "frozen": true
      },
      "t0": 0.0,
-     "t1": 3.343
+     "t1": 3.114
     },
     {
      "id": "drink",
      "event": "a glass of red ice with a stick standing in it",
      "t0": 0.0,
-     "t1": 3.343,
+     "t1": 3.114,
      "ease": "smooth"
     }
    ],
@@ -46,7 +46,7 @@
      "act": "lean",
      "expr": "happy",
      "t0": 0.0,
-     "t1": 2.788,
+     "t1": 3.91,
      "anticipation": 0.12,
      "action": "operate",
      "storyboard_phase": "contact",
@@ -66,7 +66,7 @@
        "phase": "anticipation"
       },
       {
-       "frame": 21,
+       "frame": 29,
        "act": "lean",
        "hands": {
         "R": [
@@ -79,7 +79,7 @@
        "phase": "main"
       },
       {
-       "frame": 50,
+       "frame": 70,
        "act": "lean",
        "roll": 6,
        "hands": {
@@ -93,7 +93,7 @@
        "phase": "contact"
       },
       {
-       "frame": 63,
+       "frame": 88,
        "act": "idle",
        "hands": {
         "R": [
@@ -129,7 +129,7 @@
      "id": "drink",
      "event": "a boy stirs a drink on a crate in a farmyard",
      "t0": 0.0,
-     "t1": 2.788,
+     "t1": 3.91,
      "ease": "smooth"
     }
    ],
@@ -141,7 +141,7 @@
      "act": "lean",
      "expr": "neutral",
      "t0": 0.0,
-     "t1": 1.417,
+     "t1": 1.586,
      "anticipation": 0.12,
      "action": "operate",
      "storyboard_phase": "contact",
@@ -161,7 +161,7 @@
        "phase": "anticipation"
       },
       {
-       "frame": 11,
+       "frame": 12,
        "act": "lean",
        "hands": {
         "R": [
@@ -174,7 +174,7 @@
        "phase": "main"
       },
       {
-       "frame": 26,
+       "frame": 29,
        "act": "lean",
        "roll": 6,
        "hands": {
@@ -188,7 +188,7 @@
        "phase": "contact"
       },
       {
-       "frame": 32,
+       "frame": 36,
        "act": "idle",
        "hands": {
         "R": [
@@ -224,7 +224,7 @@
      "id": "drink",
      "event": "he watches the drink turn",
      "t0": 0.0,
-     "t1": 1.417,
+     "t1": 1.586,
      "ease": "smooth"
     }
    ],
@@ -236,7 +236,7 @@
      "act": "walk",
      "expr": "tired",
      "t0": 0.0,
-     "t1": 3.725,
+     "t1": 3.38,
      "anticipation": 0.12,
      "action": "walk",
      "storyboard_phase": "main",
@@ -248,19 +248,19 @@
        "phase": "anticipation"
       },
       {
-       "frame": 28,
+       "frame": 25,
        "act": "walk",
        "t": 0.25,
        "phase": "main"
       },
       {
-       "frame": 67,
+       "frame": 61,
        "act": "walk",
        "t": 0.5,
        "phase": "contact"
       },
       {
-       "frame": 84,
+       "frame": 76,
        "act": "walk",
        "t": 0.75,
        "phase": "follow"
@@ -310,7 +310,7 @@
      "id": "crate",
      "event": "the glass stands alone in the dark yard",
      "t0": 0.0,
-     "t1": 1.979,
+     "t1": 1.911,
      "ease": "smooth"
     }
    ],
@@ -322,7 +322,7 @@
      "act": "lookSide",
      "expr": "surprised",
      "t0": 0.0,
-     "t1": 1.482,
+     "t1": 1.11,
      "anticipation": 0.12,
      "action": "look",
      "storyboard_phase": "main",
@@ -333,19 +333,19 @@
        "phase": "anticipation"
       },
       {
-       "frame": 11,
+       "frame": 8,
        "act": "lookSide",
        "t": 0.3,
        "phase": "main"
       },
       {
-       "frame": 27,
+       "frame": 20,
        "act": "lookSide",
        "t": 0.6,
        "phase": "contact"
       },
       {
-       "frame": 33,
+       "frame": 25,
        "act": "think",
        "phase": "follow"
       }
@@ -376,13 +376,13 @@
       "frozen": true
      },
      "t0": 0.0,
-     "t1": 1.482
+     "t1": 1.11
     },
     {
      "id": "drink",
      "event": "he finds the glass and his eyes widen",
      "t0": 0.0,
-     "t1": 1.482,
+     "t1": 1.11,
      "ease": "smooth"
     }
    ],
@@ -414,13 +414,13 @@
       "frozen": true
      },
      "t0": 0.0,
-     "t1": 0.835
+     "t1": 1.153
     },
     {
      "id": "drink",
      "event": "ice stands over the rim round the stick",
      "t0": 0.0,
-     "t1": 0.835,
+     "t1": 1.153,
      "ease": "smooth"
     }
    ],
@@ -432,7 +432,7 @@
      "act": "idle",
      "expr": "shock",
      "t0": 0.0,
-     "t1": 3.022,
+     "t1": 2.522,
      "anticipation": 0.12,
      "action": "hold_up",
      "storyboard_phase": "main",
@@ -452,7 +452,7 @@
        "phase": "anticipation"
       },
       {
-       "frame": 23,
+       "frame": 19,
        "act": "idle",
        "hands": {
         "R": {
@@ -466,7 +466,7 @@
        "phase": "main"
       },
       {
-       "frame": 54,
+       "frame": 45,
        "act": "idle",
        "hands": {
         "R": {
@@ -480,7 +480,7 @@
        "phase": "contact"
       },
       {
-       "frame": 68,
+       "frame": 57,
        "act": "proud",
        "hands": {
         "R": {
@@ -521,7 +521,7 @@
       "empty": true
      },
      "t0": 0.0,
-     "t1": 3.022
+     "t1": 2.522
     }
    ],
    "environment": []
@@ -532,7 +532,7 @@
      "act": "idle",
      "expr": "happy",
      "t0": 0.0,
-     "t1": 1.202,
+     "t1": 0.923,
      "anticipation": 0.12,
      "action": "hold_up",
      "storyboard_phase": "main",
@@ -552,7 +552,7 @@
        "phase": "anticipation"
       },
       {
-       "frame": 9,
+       "frame": 7,
        "act": "idle",
        "hands": {
         "R": {
@@ -566,7 +566,7 @@
        "phase": "main"
       },
       {
-       "frame": 22,
+       "frame": 17,
        "act": "idle",
        "hands": {
         "R": {
@@ -580,7 +580,7 @@
        "phase": "contact"
       },
       {
-       "frame": 27,
+       "frame": 21,
        "act": "proud",
        "hands": {
         "R": {
@@ -621,7 +621,7 @@
       "empty": true
      },
      "t0": 0.0,
-     "t1": 1.202
+     "t1": 0.923
     }
    ],
    "environment": []
@@ -632,7 +632,7 @@
      "act": "idle",
      "expr": "proud",
      "t0": 0.0,
-     "t1": 3.48,
+     "t1": 3.656,
      "anticipation": 0.12,
      "action": "hold_up",
      "storyboard_phase": "main",
@@ -652,7 +652,7 @@
        "phase": "anticipation"
       },
       {
-       "frame": 26,
+       "frame": 27,
        "act": "idle",
        "hands": {
         "R": {
@@ -666,7 +666,7 @@
        "phase": "main"
       },
       {
-       "frame": 63,
+       "frame": 66,
        "act": "idle",
        "hands": {
         "R": {
@@ -680,7 +680,7 @@
        "phase": "contact"
       },
       {
-       "frame": 78,
+       "frame": 82,
        "act": "proud",
        "hands": {
         "R": {
@@ -721,7 +721,7 @@
      "act": "idle",
      "expr": "grin",
      "t0": 0.0,
-     "t1": 2.987,
+     "t1": 3.705,
      "anticipation": 0.12,
      "action": "hold_up",
      "storyboard_phase": "main",
@@ -741,7 +741,7 @@
        "phase": "anticipation"
       },
       {
-       "frame": 22,
+       "frame": 28,
        "act": "idle",
        "hands": {
         "R": {
@@ -755,7 +755,7 @@
        "phase": "main"
       },
       {
-       "frame": 54,
+       "frame": 67,
        "act": "idle",
        "hands": {
         "R": {
@@ -769,7 +769,7 @@
        "phase": "contact"
       },
       {
-       "frame": 67,
+       "frame": 83,
        "act": "proud",
        "hands": {
         "R": {
@@ -788,7 +788,7 @@
      "act": "cheer",
      "expr": "happy",
      "t0": 0.0,
-     "t1": 2.987,
+     "t1": 3.705,
      "anticipation": 0.12,
      "action": "cheer",
      "storyboard_phase": "main",
@@ -801,21 +801,21 @@
        "phase": "anticipation"
       },
       {
-       "frame": 22,
+       "frame": 28,
        "act": "cheer",
        "expr": "happy",
        "t": 0.3,
        "phase": "main"
       },
       {
-       "frame": 54,
+       "frame": 67,
        "act": "cheer",
        "expr": "happy",
        "t": 0.5,
        "phase": "contact"
       },
       {
-       "frame": 67,
+       "frame": 83,
        "act": "bounce",
        "expr": "happy",
        "phase": "follow"

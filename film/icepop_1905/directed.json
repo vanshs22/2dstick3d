@@ -1,5 +1,5 @@
 {
- "source": "7bdfe2317479eb2c5abca0c70fa40e9014eed56c",
+ "source": "9109ffbd206d75c6ea9277fc8f71ec77f7e20cc4",
  "shots": [
   {
    "beat": 0,
@@ -55,7 +55,7 @@
    },
    "to": null,
    "move": "none",
-   "score": 1.27,
+   "score": 1.26,
    "note": "rich 0.87 layers 0.75 biggest 0.33 near 0.00 sky 0.01 az 0",
    "spec": {
     "size": "CU",
@@ -130,7 +130,7 @@
    "to": null,
    "move": "none",
    "score": 0.88,
-   "note": "rich 1.08 layers 1.00 biggest 0.23 near 0.00 sky 0.23 az 24",
+   "note": "rich 1.06 layers 1.00 biggest 0.24 near 0.00 sky 0.24 az 24",
    "spec": {
     "size": "WS",
     "who": {
@@ -210,7 +210,7 @@
    "to": null,
    "move": "none",
    "score": 0.78,
-   "note": "rich 1.13 layers 0.75 biggest 0.17 near 0.00 sky 0.17 az 24",
+   "note": "rich 1.11 layers 0.75 biggest 0.19 near 0.00 sky 0.19 az 24",
    "spec": {
     "at": "stirring",
     "size": "MCU",
@@ -282,8 +282,8 @@
    },
    "to": null,
    "move": "none",
-   "score": 0.54,
-   "note": "rich 0.98 layers 1.00 biggest 0.33 near 0.00 sky 0.33 az 312",
+   "score": 0.55,
+   "note": "rich 1.00 layers 1.00 biggest 0.32 near 0.00 sky 0.32 az 312",
    "spec": {
     "size": "MWS",
     "who": {
@@ -342,7 +342,7 @@
    "to": null,
    "move": "none",
    "score": 1.77,
-   "note": "rich 0.89 layers 1.00 biggest 0.32 near 0.00 sky 0.32 az 0",
+   "note": "rich 0.89 layers 1.00 biggest 0.31 near 0.00 sky 0.31 az 0",
    "spec": {
     "size": "WS",
     "focus": "crate",
@@ -422,7 +422,7 @@
    "to": null,
    "move": "none",
    "score": 0.76,
-   "note": "rich 0.90 layers 0.75 biggest 0.34 near 0.00 sky 0.34 az 264",
+   "note": "rich 0.91 layers 0.75 biggest 0.34 near 0.00 sky 0.34 az 264",
    "spec": {
     "size": "MS",
     "who": {
@@ -585,8 +585,8 @@
    },
    "to": null,
    "move": "none",
-   "score": 0.88,
-   "note": "rich 0.96 layers 1.00 biggest 0.30 near 0.00 sky 0.19 az 348",
+   "score": 0.87,
+   "note": "rich 0.95 layers 1.00 biggest 0.30 near 0.00 sky 0.20 az 348",
    "spec": {
     "size": "MS",
     "state": {

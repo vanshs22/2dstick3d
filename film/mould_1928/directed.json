@@ -1,5 +1,5 @@
 {
- "source": "df92e59caa3642bb3899979caae37eb263a6c28e",
+ "source": "0fc9fc925dd97f77bdfd25b851940b05b37491ea",
  "shots": [
   {
    "beat": 0,
@@ -94,16 +94,16 @@
    "assets": [],
    "cam": {
     "loc": [
-     -1.688,
-     -0.01,
-     1.23
+     -1.427,
+     -0.883,
+     0.991
     ],
     "target": [
-     0.012,
-     2.33,
-     1.285
+     -0.008,
+     2.306,
+     1.277
     ],
-    "lens": 16,
+    "lens": 20,
     "fstop": 8,
     "focus_on": [
      -0.01,
@@ -113,8 +113,8 @@
    },
    "to": null,
    "move": "none",
-   "score": 0.02,
-   "note": "rich 0.95 layers 0.75 biggest 0.25 near 0.11 sky 0.02 az 324",
+   "score": 1.25,
+   "note": "rich 0.89 layers 0.75 biggest 0.27 near 0.00 sky 0.02 az 336",
    "spec": {
     "size": "WS",
     "who": {
@@ -122,78 +122,6 @@
     },
     "event": "Fleming walks into the crowded laboratory",
     "understand": "he has been away"
-   }
-  },
-  {
-   "beat": 1,
-   "shot": 1,
-   "place": "lab",
-   "focus": "fleming",
-   "box": [
-    [
-     -0.51,
-     2.05,
-     0.6
-    ],
-    [
-     0.49,
-     2.55,
-     1.82
-    ]
-   ],
-   "people": {
-    "fleming": {
-     "expr": "worried",
-     "act": "lookSide",
-     "t": 0.3,
-     "action": "look",
-     "phase": "main",
-     "pos": [
-      -0.01,
-      2.3,
-      0.0
-     ],
-     "face": [
-      1.19,
-      -0.3
-     ]
-    }
-   },
-   "assets": [],
-   "cam": {
-    "loc": [
-     -0.01,
-     -0.49,
-     1.064
-    ],
-    "target": [
-     0.088,
-     2.3,
-     1.21
-    ],
-    "lens": 32,
-    "fstop": 3.2,
-    "focus_on": [
-     -0.01,
-     2.3,
-     1.27
-    ]
-   },
-   "to": null,
-   "move": "none",
-   "score": 1.08,
-   "note": "rich 0.99 layers 0.50 biggest 0.22 near 0.00 sky 0.00 az 0",
-   "spec": {
-    "at": "messy",
-    "size": "MCU",
-    "who": {
-     "fleming": {
-      "do": "look",
-      "expr": "worried"
-     }
-    },
-    "event": "he looks over the mess",
-    "understand": "he is not pleased"
    }
   },
   {
@@ -501,82 +429,6 @@
     },
     "event": "he points at the dish and his assistant leans in",
     "understand": "he shares it"
-   }
-  },
-  {
-   "beat": 5,
-   "shot": 0,
-   "place": "lab",
-   "focus": "helper",
-   "box": [
-    [
-     -0.15,
-     2.05,
-     0.36
-    ],
-    [
-     0.85,
-     2.55,
-     1.84
-    ]
-   ],
-   "people": {
-    "helper": {
-     "expr": "neutral",
-     "act": "talk",
-     "t": 0.3,
-     "action": "speak",
-     "phase": "main",
-     "pos": [
-      0.35,
-      2.3,
-      0.0
-     ],
-     "face": [
-      -0.97,
-      3.02
-     ]
-    }
-   },
-   "assets": [],
-   "cam": {
-    "loc": [
-     -1.452,
-     2.489,
-     1.132
-    ],
-    "target": [
-     0.361,
-     2.401,
-     1.1
-    ],
-    "lens": 20,
-    "fstop": 4,
-    "focus_on": [
-     0.35,
-     2.3,
-     1.27
-    ]
-   },
-   "to": null,
-   "move": "none",
-   "score": 1.05,
-   "note": "rich 0.90 layers 0.75 biggest 0.20 near 0.00 sky 0.02 az 264",
-   "spec": {
-    "size": "MS",
-    "move": "none",
-    "role": "human",
-    "event": "helper speaks or decides; the face tells what the line means",
-    "focus": "helper",
-    "who": {
-     "helper": {
-      "do": "speak",
-      "phase": "main",
-      "at": null,
-      "look": "fleming",
-      "expr": "neutral"
-     }
-    }
    }
   },
   {

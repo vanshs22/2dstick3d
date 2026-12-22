@@ -254,6 +254,7 @@
    "narration": "This man stood above a crowd, and ordered his own rope cut.",
    "overlay": null,
    "narration_i": 0,
+   "holds": [],
    "narration_relation": "illustrates",
    "visual_event": "over the heads of a crowd a man stands on a raised platform while a second man lifts an axe beside his rope",
    "sfx": [
@@ -412,6 +413,7 @@
    "narration": "This man stood above a crowd, and ordered his own rope cut.",
    "overlay": null,
    "narration_i": 0,
+   "holds": [],
    "narration_relation": "illustrates",
    "visual_event": "Otis points at the rope and the cutter holds his axe ready beside it",
    "sfx": [
@@ -625,6 +627,7 @@
    "narration": "In 1854, everyone knew what happened when a hoist rope broke.",
    "overlay": null,
    "narration_i": 1,
+   "holds": [],
    "narration_relation": "illustrates",
    "visual_event": "faces in the crowd look up and nobody moves",
    "sfx": [
@@ -760,6 +763,9 @@
    "narration": "In 1854, everyone knew what happened when a hoist rope broke.",
    "overlay": null,
    "narration_i": 1,
+   "holds": [
+    2
+   ],
    "narration_relation": "illustrates",
    "visual_event": "in a warehouse the rope parts, the loaded platform falls and smashes beside a worker who throws himself back",
    "sfx": [
@@ -869,6 +875,7 @@
    "narration": "But Elisha Otis had built something they could not see.",
    "overlay": null,
    "narration_i": 3,
+   "holds": [],
    "narration_relation": "illustrates",
    "visual_event": "Otis looks out over the hall, calm, with a small smile",
    "sfx": [
@@ -977,6 +984,7 @@
    "narration": "On top of the platform sat an old wagon spring.",
    "overlay": null,
    "narration_i": 4,
+   "holds": [],
    "narration_relation": "illustrates",
    "visual_event": "the camera climbs from his hat to a bowed spring on the crossbeam, held bent by the rope",
    "sfx": [
@@ -1071,6 +1079,7 @@
    "narration": "The pull of the rope kept it bent. And the rails had teeth.",
    "overlay": null,
    "narration_i": 5,
+   "holds": [],
    "narration_relation": "illustrates",
    "visual_event": "iron teeth run up the rail and the red catch waits a finger from them",
    "sfx": [
@@ -1225,6 +1234,7 @@
    "narration": "Then the blade came down.",
    "overlay": null,
    "narration_i": 6,
+   "holds": [],
    "narration_relation": "illustrates",
    "visual_event": "the cutter swings the axe through the rope and its two ends spring apart",
    "sfx": [
@@ -1390,6 +1400,7 @@
    "narration": "The rope snapped in two. The platform dropped a few inches, and stopped.",
    "overlay": null,
    "narration_i": 7,
+   "holds": [],
    "narration_relation": "illustrates",
    "visual_event": "the platform drops along the toothed rail, stops dead, and he lands with bent knees",
    "sfx": [
@@ -1500,6 +1511,7 @@
    "narration": "The spring had snapped flat, straight into the teeth.",
    "overlay": null,
    "narration_i": 8,
+   "holds": [],
    "narration_relation": "illustrates",
    "visual_event": "the same view as before: the spring snaps flat and the red catch jams in the teeth",
    "sfx": [
@@ -1609,6 +1621,7 @@
    "narration": "He called down that all was safe.",
    "overlay": null,
    "narration_i": 9,
+   "holds": [],
    "narration_relation": "illustrates",
    "visual_event": "Otis stands up and opens his arms to the people below",
    "sfx": [
@@ -1817,6 +1830,7 @@
    "narration": "Now people could trust a lift, and buildings began to climb.",
    "overlay": null,
    "narration_i": 10,
+   "holds": [],
    "narration_relation": "illustrates",
    "visual_event": "the same row of people now throws up its arms and cheers",
    "sfx": [
@@ -1916,6 +1930,7 @@
    "narration": "Now people could trust a lift, and buildings began to climb.",
    "overlay": null,
    "narration_i": 10,
+   "holds": [],
    "narration_relation": "illustrates",
    "visual_event": "glass towers rise over a street as a woman crosses in front of them",
    "sfx": [
@@ -2041,6 +2056,7 @@
    "narration": "Every time those doors close, you are trusting what he proved that day.",
    "overlay": null,
    "narration_i": 11,
+   "holds": [],
    "narration_relation": "illustrates",
    "visual_event": "the doors slide shut on her easy smile",
    "sfx": [

@@ -45,16 +45,16 @@
      "object": "dish",
      "cam": {
       "loc": [
-       -2.035,
-       1.161,
-       1.528
+       -0.892,
+       1.361,
+       1.483
       ],
       "target": [
        -1.545,
        2.26,
        0.941
       ],
-      "lens": 40,
+      "lens": 28,
       "fstop": 2.8,
       "focus_on": [
        -1.545,
@@ -64,9 +64,9 @@
      },
      "to": {
       "loc": [
-       -1.971,
-       1.304,
-       1.452
+       -0.977,
+       1.478,
+       1.412
       ]
      },
      "move": "push",
@@ -92,14 +92,14 @@
      "object": null,
      "cam": {
       "loc": [
-       -0.725,
-       -1.064,
-       0.99
+       -1.427,
+       -0.883,
+       0.991
       ],
       "target": [
-       -0.009,
+       -0.008,
        2.306,
-       1.273
+       1.277
       ],
       "lens": 20,
       "fstop": 8,
@@ -132,58 +132,6 @@
      "assets": [],
      "act": "walk",
      "expr": "neutral"
-    },
-    {
-     "at": "messy",
-     "event": "he looks over the mess",
-     "understand": "he is not pleased",
-     "shot": "MCU",
-     "loc": "lab",
-     "subject": "fleming#2",
-     "agent": "fleming",
-     "object": null,
-     "cam": {
-      "loc": [
-       -0.01,
-       -0.49,
-       1.064
-      ],
-      "target": [
-       0.088,
-       2.3,
-       1.21
-      ],
-      "lens": 32,
-      "fstop": 3.2,
-      "focus_on": [
-       -0.01,
-       2.3,
-       1.27
-      ]
-     },
-     "to": null,
-     "move": "none",
-     "people": {
-      "fleming": {
-       "expr": "worried",
-       "act": "lookSide",
-       "t": 0.3,
-       "action": "look",
-       "phase": "main",
-       "pos": [
-        -0.01,
-        2.3,
-        0.0
-       ],
-       "face": [
-        1.19,
-        -0.3
-       ]
-      }
-     },
-     "assets": [],
-     "act": "lookSide",
-     "expr": "worried"
     }
    ],
    "intent": "process",
@@ -197,14 +145,14 @@
      "understand": "he is about to clean it",
      "shot": "MS",
      "loc": "lab",
-     "subject": "fleming#3",
+     "subject": "fleming#2",
      "agent": "fleming",
      "object": "dish",
      "cam": {
       "loc": [
        -1.073,
-       -0.411,
-       0.937
+       -0.415,
+       1.154
       ],
       "target": [
        -1.073,
@@ -267,16 +215,16 @@
      "object": "dish",
      "cam": {
       "loc": [
-       -2.015,
-       1.204,
-       1.505
+       -2.011,
+       1.618,
+       1.561
       ],
       "target": [
        -1.545,
        2.26,
        0.941
       ],
-      "lens": 50,
+      "lens": 35,
       "fstop": 4,
       "focus_on": [
        -1.545,
@@ -286,9 +234,9 @@
      },
      "to": {
       "loc": [
-       -1.954,
-       1.342,
-       1.431
+       -1.951,
+       1.702,
+       1.48
       ]
      },
      "move": "push",
@@ -303,7 +251,7 @@
      "understand": "he sees it",
      "shot": "CU",
      "loc": "lab",
-     "subject": "fleming#4",
+     "subject": "fleming#3",
      "agent": "fleming",
      "object": "dish",
      "cam": {
@@ -361,7 +309,7 @@
      "understand": "he shares it",
      "shot": "TWO",
      "loc": "lab",
-     "subject": "fleming#5",
+     "subject": "fleming#4",
      "agent": "fleming",
      "object": "dish",
      "cam": {
@@ -372,8 +320,8 @@
       ],
       "target": [
        -0.473,
-       2.66,
-       1.07
+       2.672,
+       1.758
       ],
       "lens": 26,
       "fstop": 5.6,
@@ -435,63 +383,9 @@
   },
   {
    "s": 5,
-   "intent": "human",
-   "agent": "helper",
-   "object": "fleming",
-   "expr": "neutral",
-   "shots": [
-    {
-     "role": "human",
-     "event": "helper speaks or decides; the face tells what the line means",
-     "shot": "MS",
-     "loc": "lab",
-     "subject": "helper",
-     "agent": "helper",
-     "object": "fleming",
-     "cam": {
-      "loc": [
-       -1.386,
-       1.736,
-       1.004
-      ],
-      "target": [
-       0.318,
-       2.397,
-       1.1
-      ],
-      "lens": 20,
-      "fstop": 4,
-      "focus_on": [
-       0.35,
-       2.3,
-       1.27
-      ]
-     },
-     "to": null,
-     "move": "none",
-     "people": {
-      "helper": {
-       "expr": "neutral",
-       "act": "talk",
-       "t": 0.3,
-       "action": "speak",
-       "phase": "main",
-       "pos": [
-        0.35,
-        2.3,
-        0.0
-       ],
-       "face": [
-        -0.97,
-        3.02
-       ]
-      }
-     },
-     "assets": [],
-     "act": "talk",
-     "expr": "neutral"
-    }
-   ],
+   "hold": true,
+   "shots": [],
+   "intent": "process",
    "loc": null
   },
   {
@@ -502,19 +396,19 @@
      "understand": "this is the find of the century",
      "shot": "WS",
      "loc": "lab",
-     "subject": "fleming#6",
+     "subject": "fleming#5",
      "agent": "fleming",
      "object": null,
      "cam": {
       "loc": [
-       -0.255,
-       -0.344,
+       -0.251,
+       -0.362,
        0.99
       ],
       "target": [
        -0.971,
        3.026,
-       1.273
+       1.274
       ],
       "lens": 20,
       "fstop": 8,
@@ -533,7 +427,7 @@
        "hands": {
         "R": {
          "local": [
-          0.26,
+          0.34,
           1.05
          ]
         }
@@ -571,45 +465,45 @@
    "i": 0,
    "text": "One dirty dish saved millions of lives.",
    "t0": 0.1,
-   "t1": 2.048,
+   "t1": 2.506,
    "words": [
     {
      "w": "One",
      "t0": 0.1,
-     "t1": 0.309
+     "t1": 0.22
     },
     {
      "w": "dirty",
-     "t0": 0.309,
-     "t1": 0.565
+     "t0": 0.22,
+     "t1": 0.4
     },
     {
      "w": "dish",
-     "t0": 0.565,
-     "t1": 0.797
+     "t0": 0.4,
+     "t1": 0.78
     },
     {
      "w": "saved",
-     "t0": 0.797,
-     "t1": 1.052
+     "t0": 0.78,
+     "t1": 1.02
     },
     {
      "w": "millions",
-     "t0": 1.052,
-     "t1": 1.377
+     "t0": 1.02,
+     "t1": 1.38
     },
     {
      "w": "of",
-     "t0": 1.377,
-     "t1": 1.563
+     "t0": 1.38,
+     "t1": 1.8
     },
     {
      "w": "lives.",
-     "t0": 1.563,
-     "t1": 1.818
+     "t0": 1.8,
+     "t1": 2.04
     }
    ],
-   "pause_after": 0.28,
+   "pause_after": 0.22,
    "emphasis": [],
    "tension": 0.0,
    "delivery": "calm, warm"
@@ -617,71 +511,71 @@
   {
    "i": 1,
    "text": "In 1928, Alexander Fleming came back from holiday to a messy laboratory.",
-   "t0": 2.098,
-   "t1": 5.489,
+   "t0": 2.556,
+   "t1": 7.462,
    "words": [
     {
      "w": "In",
-     "t0": 2.098,
-     "t1": 2.285
+     "t0": 2.556,
+     "t1": 2.636
     },
     {
      "w": "1928,",
-     "t0": 2.285,
-     "t1": 2.517
+     "t0": 2.636,
+     "t1": 3.436
     },
     {
      "w": "Alexander",
-     "t0": 2.637,
-     "t1": 2.984
+     "t0": 3.836,
+     "t1": 4.056
     },
     {
      "w": "Fleming",
-     "t0": 2.984,
-     "t1": 3.286
+     "t0": 4.056,
+     "t1": 4.576
     },
     {
      "w": "came",
-     "t0": 3.286,
-     "t1": 3.518
+     "t0": 4.576,
+     "t1": 4.916
     },
     {
      "w": "back",
-     "t0": 3.518,
-     "t1": 3.75
+     "t0": 4.916,
+     "t1": 5.196
     },
     {
      "w": "from",
-     "t0": 3.75,
-     "t1": 3.983
+     "t0": 5.196,
+     "t1": 5.436
     },
     {
      "w": "holiday",
-     "t0": 3.983,
-     "t1": 4.284
+     "t0": 5.436,
+     "t1": 5.756
     },
     {
      "w": "to",
-     "t0": 4.284,
-     "t1": 4.47
+     "t0": 5.756,
+     "t1": 6.096
     },
     {
      "w": "a",
-     "t0": 4.47,
-     "t1": 4.634
+     "t0": 6.096,
+     "t1": 6.216
     },
     {
      "w": "messy",
-     "t0": 4.634,
-     "t1": 4.889
+     "t0": 6.216,
+     "t1": 6.476
     },
     {
      "w": "laboratory.",
-     "t0": 4.889,
-     "t1": 5.259
+     "t0": 6.476,
+     "t1": 6.916
     }
    ],
-   "pause_after": 0.28,
+   "pause_after": 0.22,
    "emphasis": [
     "1928,",
     "Alexander",
@@ -692,134 +586,134 @@
   },
   {
    "i": 2,
-   "text": "On his bench lay a dish he had forgotten to wash.",
-   "t0": 5.539,
-   "t1": 8.187,
+   "text": "But one dish on his bench was not like the others.",
+   "t0": 7.512,
+   "t1": 10.061,
    "words": [
     {
-     "w": "On",
-     "t0": 5.539,
-     "t1": 5.726
+     "w": "But",
+     "t0": 7.512,
+     "t1": 7.592
     },
     {
-     "w": "his",
-     "t0": 5.726,
-     "t1": 5.935
-    },
-    {
-     "w": "bench",
-     "t0": 5.935,
-     "t1": 6.19
-    },
-    {
-     "w": "lay",
-     "t0": 6.19,
-     "t1": 6.4
-    },
-    {
-     "w": "a",
-     "t0": 6.4,
-     "t1": 6.563
+     "w": "one",
+     "t0": 7.592,
+     "t1": 7.792
     },
     {
      "w": "dish",
-     "t0": 6.563,
-     "t1": 6.795
+     "t0": 7.792,
+     "t1": 8.032
     },
     {
-     "w": "he",
-     "t0": 6.795,
-     "t1": 6.982
+     "w": "on",
+     "t0": 8.032,
+     "t1": 8.252
     },
     {
-     "w": "had",
-     "t0": 6.982,
-     "t1": 7.191
+     "w": "his",
+     "t0": 8.252,
+     "t1": 8.392
     },
     {
-     "w": "forgotten",
-     "t0": 7.191,
-     "t1": 7.538
+     "w": "bench",
+     "t0": 8.392,
+     "t1": 8.572
     },
     {
-     "w": "to",
-     "t0": 7.538,
-     "t1": 7.725
+     "w": "was",
+     "t0": 8.572,
+     "t1": 8.792
     },
     {
-     "w": "wash.",
-     "t0": 7.725,
-     "t1": 7.957
+     "w": "not",
+     "t0": 8.792,
+     "t1": 8.952
+    },
+    {
+     "w": "like",
+     "t0": 8.952,
+     "t1": 9.172
+    },
+    {
+     "w": "the",
+     "t0": 9.172,
+     "t1": 9.332
+    },
+    {
+     "w": "others.",
+     "t0": 9.332,
+     "t1": 9.592
     }
    ],
-   "pause_after": 0.28,
+   "pause_after": 0.22,
    "emphasis": [],
    "tension": 0.62,
    "delivery": "driving, faster"
   },
   {
    "i": 3,
-   "text": "Mould had crept in, and around it every germ was dead.",
-   "t0": 8.237,
-   "t1": 11.097,
+   "text": "Mould had crept in, and around it, every germ was dead.",
+   "t0": 10.111,
+   "t1": 12.982,
    "words": [
     {
      "w": "Mould",
-     "t0": 8.237,
-     "t1": 8.492
+     "t0": 10.111,
+     "t1": 10.251
     },
     {
      "w": "had",
-     "t0": 8.492,
-     "t1": 8.702
+     "t0": 10.251,
+     "t1": 10.451
     },
     {
      "w": "crept",
-     "t0": 8.702,
-     "t1": 8.957
+     "t0": 10.451,
+     "t1": 10.671
     },
     {
      "w": "in,",
-     "t0": 8.957,
-     "t1": 9.143
+     "t0": 10.671,
+     "t1": 10.911
     },
     {
      "w": "and",
-     "t0": 9.263,
-     "t1": 9.473
+     "t0": 10.911,
+     "t1": 11.191
     },
     {
      "w": "around",
-     "t0": 9.473,
-     "t1": 9.751
+     "t0": 11.191,
+     "t1": 11.411
     },
     {
-     "w": "it",
-     "t0": 9.751,
-     "t1": 9.937
+     "w": "it,",
+     "t0": 11.411,
+     "t1": 11.631
     },
     {
      "w": "every",
-     "t0": 9.937,
-     "t1": 10.193
+     "t0": 11.791,
+     "t1": 11.931
     },
     {
      "w": "germ",
-     "t0": 10.193,
-     "t1": 10.425
+     "t0": 11.931,
+     "t1": 12.151
     },
     {
      "w": "was",
-     "t0": 10.425,
-     "t1": 10.634
+     "t0": 12.151,
+     "t1": 12.411
     },
     {
      "w": "dead.",
-     "t0": 10.634,
-     "t1": 10.867
+     "t0": 12.411,
+     "t1": 12.651
     }
    ],
-   "pause_after": 0.28,
+   "pause_after": 0.22,
    "emphasis": [],
    "tension": 0.85,
    "delivery": "driving, faster"
@@ -827,136 +721,131 @@
   {
    "i": 4,
    "text": "He called his assistant over to look.",
-   "t0": 11.147,
-   "t1": 13.049,
+   "t0": 13.032,
+   "t1": 14.85,
    "words": [
     {
      "w": "He",
-     "t0": 11.147,
-     "t1": 11.333
+     "t0": 13.032,
+     "t1": 13.092
     },
     {
      "w": "called",
-     "t0": 11.333,
-     "t1": 11.611
+     "t0": 13.092,
+     "t1": 13.292
     },
     {
      "w": "his",
-     "t0": 11.611,
-     "t1": 11.821
+     "t0": 13.292,
+     "t1": 13.532
     },
     {
      "w": "assistant",
-     "t0": 11.821,
-     "t1": 12.168
+     "t0": 13.532,
+     "t1": 13.832
     },
     {
      "w": "over",
-     "t0": 12.168,
-     "t1": 12.4
+     "t0": 14.092,
+     "t1": 14.272
     },
     {
      "w": "to",
-     "t0": 12.4,
-     "t1": 12.587
+     "t0": 14.272,
+     "t1": 14.452
     },
     {
      "w": "look.",
-     "t0": 12.587,
-     "t1": 12.819
+     "t0": 14.452,
+     "t1": 14.592
     }
    ],
-   "pause_after": 0.28,
+   "pause_after": 0.22,
    "emphasis": [],
    "tension": 0.97,
    "delivery": "hushed, slow"
   },
   {
    "i": 5,
-   "text": "Neither of them knew what it would become.",
-   "t0": 13.099,
-   "t1": 15.234,
+   "text": "What was killing them?",
+   "t0": 14.9,
+   "t1": 15.984,
    "words": [
     {
-     "w": "Neither",
-     "t0": 13.099,
-     "t1": 13.4
+     "w": "What",
+     "t0": 14.9,
+     "t1": 14.98
     },
     {
-     "w": "of",
-     "t0": 13.4,
-     "t1": 13.587
+     "w": "was",
+     "t0": 14.98,
+     "t1": 15.06
     },
     {
-     "w": "them",
-     "t0": 13.587,
-     "t1": 13.819
+     "w": "killing",
+     "t0": 15.06,
+     "t1": 15.32
     },
     {
-     "w": "knew",
-     "t0": 13.819,
-     "t1": 14.051
-    },
-    {
-     "w": "what",
-     "t0": 14.051,
-     "t1": 14.284
-    },
-    {
-     "w": "it",
-     "t0": 14.284,
-     "t1": 14.47
-    },
-    {
-     "w": "would",
-     "t0": 14.47,
-     "t1": 14.726
-    },
-    {
-     "w": "become.",
-     "t0": 14.726,
-     "t1": 15.004
+     "w": "them?",
+     "t0": 15.32,
+     "t1": 15.6
     }
    ],
-   "pause_after": 0.28,
+   "pause_after": 0.22,
    "emphasis": [],
    "tension": 1,
    "delivery": "hushed, slow"
   },
   {
    "i": 6,
-   "text": "That mould was penicillin.",
-   "t0": 15.284,
-   "t1": 16.581,
+   "text": "Then he gave it a name: penicillin.",
+   "t0": 16.034,
+   "t1": 18.164,
    "words": [
     {
-     "w": "That",
-     "t0": 15.284,
-     "t1": 15.516
+     "w": "Then",
+     "t0": 16.034,
+     "t1": 16.154
     },
     {
-     "w": "mould",
-     "t0": 15.516,
-     "t1": 15.771
+     "w": "he",
+     "t0": 16.154,
+     "t1": 16.274
     },
     {
-     "w": "was",
-     "t0": 15.771,
-     "t1": 15.981
+     "w": "gave",
+     "t0": 16.274,
+     "t1": 16.434
+    },
+    {
+     "w": "it",
+     "t0": 16.434,
+     "t1": 16.614
+    },
+    {
+     "w": "a",
+     "t0": 16.614,
+     "t1": 16.694
+    },
+    {
+     "w": "name:",
+     "t0": 16.694,
+     "t1": 17.054
     },
     {
      "w": "penicillin.",
-     "t0": 15.981,
-     "t1": 16.351
+     "t0": 17.374,
+     "t1": 17.814
     }
    ],
-   "pause_after": 0.28,
+   "pause_after": 0.22,
    "emphasis": [],
    "tension": 0.55,
    "delivery": "curious, even"
   }
  ],
- "duration_s": 17.13,
+ "duration_s": 18.91,
  "warnings": [],
  "audience": "general",
  "creative_reconstructions": [

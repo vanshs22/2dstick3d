@@ -97,6 +97,7 @@ def motion_list(shots):
                 if q.get('from'): e.update({'from': dict(act=act_of(q['from']['act']), expr=expr_of(q['from']['expr'])), 'k': round(q['k'], 3)})
                 if H and w > .01: r = dict(k=round(w, 3), grip=q['grip']); e.update(dict(reach2=dict(pA=H['L'], pB=H['R'], **r)) if len(H) == 2 else dict(reach=dict(p=next(iter(H.values())), hand=next(iter(H)), **r)))
                 ix.append(len(E)); E.append(e); HH.append(H)
+            if len(HH[mid]) == 2: [E[i]['reach2'].update(ref=dict(pA=HH[mid]['L'], pB=HH[mid]['R'])) for i in ix if 'reach2' in E[i]]   # one way to bend per shot
             T[s['id']][cid] = dict(e=ix, mid=mid, pos=[[round(v, 4) for v in q['pos']] for q in tr], dz=[round(q['dz'], 4) for q in tr], roll=[round(q['roll'] * dr, 3) for q in tr], dr=dr, H=HH, deg=[round(q['deg'], 2) for q in tr]); index[key_of(cid, d, view, dr, hand_points(d, pos, cam, sc, dr))] = ix[mid]
     return E, index, T
 

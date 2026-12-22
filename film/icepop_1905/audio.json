@@ -3,80 +3,80 @@
   {
    "i": 0,
    "t0": 0.1,
-   "t1": 3.293,
+   "t1": 3.064,
    "delivery": "calm, warm",
    "emphasis": [],
-   "pause_after": 0.28
+   "pause_after": 0.22
   },
   {
    "i": 1,
-   "t0": 3.343,
-   "t1": 7.498,
+   "t0": 3.114,
+   "t1": 8.56,
    "delivery": "calm, warm",
    "emphasis": [
     "1905,",
     "Frank",
     "Epperson"
    ],
-   "pause_after": 0.28
+   "pause_after": 0.22
   },
   {
    "i": 2,
-   "t0": 7.548,
-   "t1": 11.223,
+   "t0": 8.61,
+   "t1": 11.94,
    "delivery": "curious, even",
    "emphasis": [],
-   "pause_after": 0.28
+   "pause_after": 0.22
   },
   {
    "i": 3,
-   "t0": 11.273,
-   "t1": 13.202,
+   "t0": 11.99,
+   "t1": 13.851,
    "delivery": "driving, faster",
    "emphasis": [],
-   "pause_after": 0.28
+   "pause_after": 0.22
   },
   {
    "i": 4,
-   "t0": 13.252,
-   "t1": 15.519,
+   "t0": 13.901,
+   "t1": 16.114,
    "delivery": "driving, faster",
    "emphasis": [],
-   "pause_after": 0.28
+   "pause_after": 0.22
   },
   {
    "i": 5,
-   "t0": 15.569,
-   "t1": 18.541,
+   "t0": 16.164,
+   "t1": 18.636,
    "delivery": "hushed, slow",
    "emphasis": [],
-   "pause_after": 0.28
+   "pause_after": 0.22
   },
   {
    "i": 6,
-   "t0": 18.591,
-   "t1": 19.743,
+   "t0": 18.686,
+   "t1": 19.559,
    "delivery": "hushed, slow",
    "emphasis": [],
-   "pause_after": 0.28
+   "pause_after": 0.22
   },
   {
    "i": 7,
-   "t0": 19.793,
-   "t1": 23.223,
+   "t0": 19.609,
+   "t1": 23.215,
    "delivery": "hushed, slow",
    "emphasis": [],
-   "pause_after": 0.28
+   "pause_after": 0.22
   },
   {
    "i": 8,
-   "t0": 23.273,
-   "t1": 25.709,
+   "t0": 23.265,
+   "t1": 26.225,
    "delivery": "curious, even",
    "emphasis": [
     "Pop's"
    ],
-   "pause_after": 0.28
+   "pause_after": 0.22
   }
  ],
  "music": {
@@ -102,14 +102,39 @@
  "events": [
   {
    "shot": "shot_004",
-   "t": 7.7,
+   "t": 8.76,
    "sound": "footsteps on boards",
    "why": "he walks off and leaves the glass behind",
    "level_db": -12
   }
  ],
- "transitions": [],
+ "transitions": [
+  {
+   "at": 3.114,
+   "kind": "dissolve",
+   "sound": "soft low swell",
+   "shot": "shot_002"
+  },
+  {
+   "at": 11.99,
+   "kind": "dissolve",
+   "sound": "soft low swell",
+   "shot": "shot_005"
+  },
+  {
+   "at": 13.901,
+   "kind": "dissolve",
+   "sound": "soft low swell",
+   "shot": "shot_006"
+  },
+  {
+   "at": 19.609,
+   "kind": "dissolve",
+   "sound": "soft low swell",
+   "shot": "shot_010"
+  }
+ ],
  "ducking": "music and ambience duck 9 dB while narration plays; sfx peaks kept under narration level",
  "subtitle_sync": "subtitles.json words are narration word timestamps",
- "total_s": 26.26
+ "total_s": 26.97
 }

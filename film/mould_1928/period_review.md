@@ -6,12 +6,10 @@ Checklist per shot: [ ] vehicles  [ ] clothing  [ ] architecture  [ ] signage/ty
 
 - shot_001 (lab, CU): visible kinds -> petri_dish; review: ____
 - shot_002 (lab, WS): visible kinds -> petri_dish; review: ____
-- shot_003 (lab, MCU): visible kinds -> petri_dish; review: ____
-- shot_004 (lab, MS): visible kinds -> petri_dish; review: ____
-- shot_005 (lab, ECU): visible kinds -> petri_dish; review: ____
-- shot_006 (lab, CU): visible kinds -> petri_dish; review: ____
-- shot_007 (lab, TWO): visible kinds -> petri_dish; review: ____
-- shot_008 (lab, MS): visible kinds -> petri_dish; review: ____
-- shot_009 (lab, WS): visible kinds -> petri_dish; review: ____
+- shot_003 (lab, MS): visible kinds -> petri_dish; review: ____
+- shot_004 (lab, ECU): visible kinds -> petri_dish; review: ____
+- shot_005 (lab, CU): visible kinds -> petri_dish; review: ____
+- shot_006 (lab, TWO): visible kinds -> petri_dish; review: ____
+- shot_007 (lab, WS): visible kinds -> petri_dish; review: ____
 
 signed_off: false

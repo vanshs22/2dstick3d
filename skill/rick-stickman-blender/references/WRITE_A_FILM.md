@@ -9,7 +9,8 @@ A film is `film_spec/<id>/story.py`. You write the story, who does what to which
 5. Write `BEATS`, one per line, one to three shots each. `event` is what the viewer sees. `understand` is what he learns.
 6. Quick run: `N=6 RAYS=16 SIZE="--w 450 --h 800" bash ../rick-stickman-3d/film3d/film.sh film_spec/<id>/story.py <work dir>`. Read the `directed` lines: a score under 0.3 is a weak picture. Give another size, spot or angle.
 7. Open every still. Fault in the story: fix the module. Fault in a thing, place, light or camera choice: fix the builder or `studio/auto_direct.py`, so that the next film has it too.
-8. Full run without `N`, `RAYS` and `SIZE`, then `studio/sheets.py` for the contact sheet. No video before the contact sheet is approved.
+8. Make a moving preview here at full 30 pictures a second (`node render.mjs <work dir>/x --video drawn.mp4 --n 4 --w 270 --h 480 --fps 30`, then `final_check.py ... --film drawn.mp4`). Stills hide shaking and stiff motion. The person who asked approves this preview before any paid drawing.
+9. Full run without `N`, `RAYS` and `SIZE`, then `studio/sheets.py` for the contact sheet. No video before the contact sheet is approved.
 
 ## The parts of a shot
 
@@ -23,10 +24,25 @@ A film is `film_spec/<id>/story.py`. You write the story, who does what to which
 | `name`, `same` | give a camera a name and use it again: the strongest way to show a change |
 | `angle` | `front side behind low high`, only when the story needs it |
 | `move` | `push pull track crane tilt none` |
-| `at` | the word of the line on which the shot starts (not for the first shot) |
+| `at` | the word of the line on which the shot starts. On the first shot of a beat, the picture before runs on until that word |
+
+A beat may be `dict(s=5, hold=True)`: no new picture, the last one runs on under this line.
 
 `do='sit', at='sofa'` seats a person on any chair, bench or sofa. In a `TWO` shot people stand close together.
 Every shot needs `event`, with a verb: "he lifts the lid".
+
+## Rules the build enforces
+
+`studio.py build` stops and says what to change when one of these is broken. `BRIEF['rules'] = 1` keeps an old film on the old rules.
+
+- At most 26 pictures a minute, so 12 to 14 in 30 seconds. Each shows one clear action. None stands longer than 5.6 seconds, the first at most 3.6.
+- Never three pictures in a row without a person.
+- Something turns at least every 9 seconds: a "but", a "then", an "until", a question or a stake in the script. Aim for every 5.
+- No camera looks down on people by more than 17 degrees. The characters are drawn for eye level.
+- A new place melts in, the same place is a cut.
+- The moment the story turns on gets the closest and clearest picture.
+- The voice comes first: `studio/voice.py` speaks the lines and finds each word, and the pictures are timed to it. `film.sh` does this when `VOICE` is set.
+- Nobody trembles: `film3d/shake.py` follows every body part on every picture.
 
 ## Rules that make it a story
 

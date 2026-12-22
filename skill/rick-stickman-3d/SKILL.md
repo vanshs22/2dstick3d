@@ -10,6 +10,8 @@ Write one file without coordinates, `skill/rick-stickman-blender/film_spec/<id>/
 `bash skill/rick-stickman-3d/film3d/film.sh skill/rick-stickman-blender/film_spec/<id>/story.py <work dir>`
 
 How to write it: `skill/rick-stickman-blender/references/WRITE_A_FILM.md` (read it first, it is one page). What it may name: `bash skill/rick-stickman-3d/film3d/film.sh --list`.
+
+The run refuses films that shake, look down on people, cut too fast or tell nothing new for nine seconds. Show the person a moving 30 pictures a second preview and get a yes before drawing on a rented card.
 On a new machine the first run installs what is missing (`film3d/setup.sh`).
 One run: staging and directing (`studio/auto_direct.py`), story check, cast, models, realism gate, baked light, one picture per shot, voice, sound, final checks. It stops at the stage that fails and says why.
 Open every picture. Fix the builder and never the scene, run again. Then `studio/sheets.py` makes the contact sheet and all plans. No video render before the contact sheet is approved. Renderer details: `skill/rick-stickman-blender/skills/remotion-threejs/SKILL.md`.
@@ -120,7 +122,7 @@ camera's cut FRAME, not the second; a character appears only in the place of the
 
 ## Added 2026-12-16 (Drive master skill, camera grammar, finishing pass)
 - **Recorded voice:** `VOICE_FILE=take.mp3` with `tools/new_video.sh` aligns a real voice to the script (`tools/voice_from_file.py`). Story lint rule `voice`: filler and call-to-action phrases, sentences over 26 words, a closer of 15 words or more.
-- **Camera grammar:** soft gate HOLD (noun still on screen 0.3 s after its word), shot fields `roll` (Dutch tilt, at most 12 degrees, tension/shock/awe only) and `shift` (frame heights, -0.3..0.3), restless idle and per-frame line boil on the characters, first-frame guard in `render.sh`. Details in `references/CAMERA_DIRECTION.md`.
+- **Camera grammar:** soft gate HOLD (noun still on screen 0.3 s after its word), shot fields `roll` (Dutch tilt, at most 12 degrees, tension/shock/awe only) and `shift` (frame heights, -0.3..0.3), calm idle (no jitter, no restless sway: `film3d/shake.py` refuses trembling), first-frame guard in `render.sh`. Details in `references/CAMERA_DIRECTION.md`.
 - **Sound bed:** sparse music box, music 14 % of the voice RMS, SFX 22 %, room tone 0.06 (`tools/kit_sound.py`).
 - **Finishing pass:** `kit/tools/render.sh` ends with a light drift (brightness +-3 %, periods 3.1 s and 1.7 s) and a mild unsharp. `FINISH=0` skips it. The Remotion-side CSS filter did not reach the GPU render, so the pass is in ffmpeg. Delivery from the box is crf 18 (it was 30 and flattened the picture).
 - **Checker on the toaster (30 s):** gpu14 21 of 24, gpu18 19, gpu19 19, gpu19 with the finishing pass 22 of 24 (misses: shots per minute 21.8 against 10.7-21.6; camera moving 100 % against 92-100 %).

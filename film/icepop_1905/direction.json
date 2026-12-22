@@ -18,7 +18,7 @@
    "object_action": "a glass of red ice with a stick standing in it",
    "camera_framing": "CU 40mm",
    "camera_movement": "none",
-   "duration_s": 3.34,
+   "duration_s": 3.11,
    "sound_event": "room tone",
    "transition": "cut",
    "comparison": false
@@ -44,7 +44,7 @@
    "object_action": "a boy stirs a drink on a crate in a farmyard",
    "camera_framing": "WS 26mm -> MCU 32mm",
    "camera_movement": "none -> none",
-   "duration_s": 4.21,
+   "duration_s": 5.5,
    "sound_event": "room tone",
    "transition": "cut",
    "comparison": true
@@ -67,7 +67,7 @@
    "object_action": "he walks off and leaves the glass behind",
    "camera_framing": "MWS 24mm",
    "camera_movement": "none",
-   "duration_s": 3.73,
+   "duration_s": 3.38,
    "sound_event": "footsteps on boards",
    "transition": "cut",
    "comparison": false
@@ -90,9 +90,9 @@
    "object_action": "the glass stands alone in the dark yard",
    "camera_framing": "WS 20mm",
    "camera_movement": "none",
-   "duration_s": 1.98,
+   "duration_s": 1.91,
    "sound_event": "room tone",
-   "transition": "cut",
+   "transition": "dissolve",
    "comparison": false
   },
   {
@@ -116,7 +116,7 @@
    "object_action": "he finds the glass and his eyes widen",
    "camera_framing": "MS 38mm -> ECU 50mm",
    "camera_movement": "none -> none",
-   "duration_s": 2.32,
+   "duration_s": 2.26,
    "sound_event": "room tone",
    "transition": "cut",
    "comparison": false
@@ -139,7 +139,7 @@
    "object_action": "he holds the ice up by its stick",
    "camera_framing": "MS 28mm",
    "camera_movement": "none",
-   "duration_s": 3.02,
+   "duration_s": 2.52,
    "sound_event": "room tone",
    "transition": "cut",
    "comparison": false
@@ -162,7 +162,7 @@
    "object_action": "his face lights up beside the ice",
    "camera_framing": "CU 40mm",
    "camera_movement": "none",
-   "duration_s": 1.2,
+   "duration_s": 0.92,
    "sound_event": "room tone",
    "transition": "cut",
    "comparison": false
@@ -185,9 +185,9 @@
    "object_action": "a grown man holds up a sealed paper",
    "camera_framing": "MWS 24mm",
    "camera_movement": "none",
-   "duration_s": 3.48,
+   "duration_s": 3.66,
    "sound_event": "room tone",
-   "transition": "cut",
+   "transition": "dissolve",
    "comparison": false
   },
   {
@@ -209,7 +209,7 @@
    "object_action": "two children cheer with an ice pop",
    "camera_framing": "TWO 26mm",
    "camera_movement": "none",
-   "duration_s": 2.99,
+   "duration_s": 3.71,
    "sound_event": "room tone",
    "transition": "cut",
    "comparison": false

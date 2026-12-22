@@ -72,7 +72,27 @@
   {
    "i": 2,
    "text": "The platform fell, and everything on it.",
-   "shots": []
+   "shots": [
+    "shot_004"
+   ],
+   "narrative_purpose": "memory: In 1854, everyone knew what happened when a hoist rope broke.",
+   "main_subject": "bad_hoist",
+   "visual_event": "in a warehouse the rope parts, the loaded platform falls and smashes beside a worker who throws himself back",
+   "required_characters": [
+    "hand"
+   ],
+   "required_objects": [
+    "hoist"
+   ],
+   "environment": "warehouse",
+   "character_action": "hand: shrug (shock)",
+   "object_action": "in a warehouse the rope parts, the loaded platform falls and smashes beside a worker who throws himself back",
+   "camera_framing": "LOW 20mm",
+   "camera_movement": "push",
+   "duration_s": 3.23,
+   "sound_event": "heavy crash@1.42; rope snap@.67; wood splinters@1.5",
+   "transition": "dissolve",
+   "comparison": false
   },
   {
    "i": 3,

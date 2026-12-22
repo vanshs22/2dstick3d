@@ -32,7 +32,7 @@ export type PersonP = {
   reach?: {p: V3; k?: number; hand?: 'R' | 'L'; grip?: HandK};
   /** REACH2: both hands on two grip points of one object (world points pA, pB; which hand takes which is assignGrips: the point further
    *  right on screen goes to the right hand). Same solver as `reach` per hand, elbows kept open (interior angle >= ELBOW_MIN). */
-  reach2?: {pA: V3; pB: V3; k?: number; grip?: HandK};
+  reach2?: {pA: V3; pB: V3; k?: number; grip?: HandK; ref?: {pA: V3; pB: V3}};   // ref: the grips in the shot's staged pose. Which hand takes which, and which way each elbow bends, are decided there once: decided again on every frame, an elbow flips over in the middle of a swing
   /** background extra (culled far from camera) / sitting inside a car (checker: exempt from person-car overlap) */
   bg?: boolean; inCar?: boolean;
   /** cart held with both hands: world cart centre p, yaw ry (handle at local x=-0.3), scale sc, id = index in carts[], k = grip weight 0..1 */
@@ -432,16 +432,18 @@ export const elbowAngle = (a: Arm) => Math.PI - Math.abs(a[1]);
 /** REACH: one hand to a world point (projected onto the character's card plane along the camera ray, so hand and prop meet on screen).
  *  The HAND centre lands on the point (the wrist is solved so the hand, which extends 0.035 along the forearm, ends there); minB = smallest
  *  interior elbow angle allowed (a target nearer the shoulder than that is pushed out along the shoulder line). */
-function applyReach(p: Pose, c: PersonP, view: View, dir: number, cam: THREE.Vector3, S: number, r = c.reach!, minB = 0) {
+function applyReach(p: Pose, c: PersonP, view: View, dir: number, cam: THREE.Vector3, S: number, r = c.reach!, minB = 0, ref?: V3) {
   const k = sm(r.k ?? 1); if (k <= 0) return;
   const yaw = Math.atan2(cam.x - c.p[0], cam.z - c.p[2]), side = view === 'side', sq = Math.sqrt(p.sq), sx = dir * S / sq, sy = S * p.sq;
   const drop = (l: Leg) => SK.T * (1 - l[3]) * Math.cos(l[0]) + SK.S * Math.cos(l[0] + l[1]) + SK.FH;
   const hipY = Math.max(drop(p.lL), drop(p.lR)) + p.y, tr = -p.lean + p.tilt;
-  let [wx, wy, wz] = r.p; const nx = Math.sin(yaw), nz = Math.cos(yaw), den = (wx - cam.x) * nx + (wz - cam.z) * nz;
+  const local = (at: V3): [number, number] => {
+  let [wx, wy, wz] = at; const nx = Math.sin(yaw), nz = Math.cos(yaw), den = (wx - cam.x) * nx + (wz - cam.z) * nz;
   if (Math.abs(den) > 1e-4) { const q = Math.min(3, Math.max(0.3, ((c.p[0] - cam.x) * nx + (c.p[2] - cam.z) * nz) / den)); wx = cam.x + (wx - cam.x) * q; wz = cam.z + (wz - cam.z) * q; wy = cam.y + (wy - cam.y) * q; }
   wx -= c.p[0]; wz -= c.p[2];
   const x = (wx * Math.cos(yaw) - wz * Math.sin(yaw)) / sx - p.x, y = (wy - c.p[1]) / sy - hipY;
-  const t: [number, number] = [x * Math.cos(-tr) - y * Math.sin(-tr), x * Math.sin(-tr) + y * Math.cos(-tr)];
+  return [x * Math.cos(-tr) - y * Math.sin(-tr), x * Math.sin(-tr) + y * Math.cos(-tr)]; };
+  const t = local(r.p), t0 = ref && local(ref);
   const L = (r.hand ?? 'R') === 'L', s = L && !side ? -1 : 1, shx = side ? (L ? -0.025 : 0.02) : (L ? -SK.SX : SK.SX), st = L ? p.stL : p.stR;
   // work in the arm's own mirrored frame (the limb's "+x side"): shoulder sh, hand target T
   const sh: [number, number] = [s * shx, SK.SY * p.tsy + p.sh], T: [number, number] = [s * t[0], t[1]], L1 = SK.UA * st, L2 = SK.FA * st;
@@ -452,16 +454,16 @@ function applyReach(p: Pose, c: PersonP, view: View, dir: number, cam: THREE.Vec
   for (let it = 0; it < 4; it++) {   // the hand extends 0.035 along the FOREARM: aim the wrist at target - 0.035 * forearm direction (fixed point, 3-4 passes)
     let w: [number, number] = [T[0] - d[0] * 0.035, T[1] - d[1] * 0.035]; const dw = Math.hypot(w[0] - sh[0], w[1] - sh[1]);
     if (dw < dmin) w = [sh[0] + (w[0] - sh[0]) / (dw || 1) * dmin, sh[1] + (w[1] - sh[1]) / (dw || 1) * dmin];
-    if (it === 0) { const A1 = sol(w, 1), A2 = sol(w, -1); bend = side ? -1 : (A1.ey <= A2.ey + (minB > 0 ? 0.1 : 0) ? 1 : -1); }   // pick the branch once (reach2: the elbow stays OUTWARD unless the other is 10 cm lower)
+    if (it === 0) { const w0: [number, number] = t0 ? [s * t0[0], t0[1]] : w, A1 = sol(w0, 1), A2 = sol(w0, -1); bend = side ? -1 : (A1.ey <= A2.ey + (minB > 0 ? 0.1 : 0) ? 1 : -1); }   // pick the branch once (reach2: the elbow stays OUTWARD unless the other is 10 cm lower)
     best = sol(w, bend); const ang = best.u + best.e; d = [Math.sin(ang), -Math.cos(ang)];
   }
   const a: Arm = [best.u, best.e, 0]; if (L) { p.aL = blendArm(p.aL, a, k); p.hL = k > 0.6 ? (r.grip ?? 'fist') : p.hL; } else { p.aR = blendArm(p.aR, a, k); p.hR = k > 0.6 ? (r.grip ?? 'fist') : p.hR; }
 }
 /** REACH2: both hands to the two grip points of one object, elbows open (>= ELBOW_MIN) */
 function applyReach2(p: Pose, c: PersonP, view: View, dir: number, cam: THREE.Vector3, S: number) {
-  const r = c.reach2!, g = assignGrips(r.pA, r.pB, c.p, cam);
-  applyReach(p, c, view, dir, cam, S, {p: g.R, k: r.k, hand: 'R', grip: r.grip}, ELBOW_MIN);
-  applyReach(p, c, view, dir, cam, S, {p: g.L, k: r.k, hand: 'L', grip: r.grip}, ELBOW_MIN);
+  const r = c.reach2!, q = r.ref, g0 = q && assignGrips(q.pA, q.pB, c.p, cam), g = !q ? assignGrips(r.pA, r.pB, c.p, cam) : g0!.R === q.pA ? {R: r.pA, L: r.pB} : {R: r.pB, L: r.pA};
+  applyReach(p, c, view, dir, cam, S, {p: g.R, k: r.k, hand: 'R', grip: r.grip}, ELBOW_MIN, g0?.R);
+  applyReach(p, c, view, dir, cam, S, {p: g.L, k: r.k, hand: 'L', grip: r.grip}, ELBOW_MIN, g0?.L);
 }
 
 /** SIT on a seat of any height: feet stay on the floor, the hip lands on the seat top (+ body cushion). Front view: thighs

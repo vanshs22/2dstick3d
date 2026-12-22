@@ -3,7 +3,7 @@
   {
    "id": "shot_001",
    "start": 0.0,
-   "duration": 2.098,
+   "duration": 2.556,
    "scene": "lab",
    "location": "lab",
    "purpose": "process: One dirty dish saved millions of lives.",
@@ -15,18 +15,18 @@
    "movement": "push",
    "camera": {
     "loc": [
-     -2.035,
-     1.161,
-     1.528
+     -0.892,
+     1.361,
+     1.483
     ],
     "tgt": [
      -1.545,
      2.26,
      0.941
     ],
-    "lens": 40,
+    "lens": 28,
     "fstop": 2.8,
-    "focus": 1.339
+    "focus": 1.236
    },
    "camera_notes": [],
    "characters": {},
@@ -39,19 +39,20 @@
    "light_mod": null,
    "sfx_fx": null,
    "time_curve": null,
+   "still": null,
    "audio_lead": 0.0,
    "camera_end": {
     "loc": [
-     -1.971,
-     1.304,
-     1.452
+     -0.977,
+     1.478,
+     1.412
     ],
     "tgt": [
      -1.545,
      2.26,
      0.941
     ],
-    "lens": 40
+    "lens": 28
    },
    "assets": [],
    "spoken": "One dirty dish saved millions of lives.",
@@ -65,6 +66,7 @@
    "narration": "One dirty dish saved millions of lives.",
    "overlay": null,
    "narration_i": 0,
+   "holds": [],
    "narration_relation": "illustrates",
    "visual_event": "a glass culture dish lies forgotten on the bench",
    "sfx": [],
@@ -79,8 +81,8 @@
   },
   {
    "id": "shot_002",
-   "start": 2.098,
-   "duration": 2.466,
+   "start": 2.556,
+   "duration": 4.956,
    "scene": "lab",
    "location": "lab",
    "purpose": "process: In 1928, Alexander Fleming came back from holiday to a messy laborator",
@@ -92,18 +94,18 @@
    "movement": "none",
    "camera": {
     "loc": [
-     -0.725,
-     -1.064,
-     0.99
+     -1.427,
+     -0.883,
+     0.991
     ],
     "tgt": [
-     -0.009,
+     -0.008,
      2.306,
-     1.273
+     1.277
     ],
     "lens": 20,
     "fstop": 8,
-    "focus": 3.451
+    "focus": 3.495
    },
    "camera_notes": [],
    "characters": {
@@ -133,10 +135,11 @@
    "light_mod": null,
    "sfx_fx": null,
    "time_curve": null,
+   "still": null,
    "audio_lead": 0.0,
    "camera_end": null,
    "assets": [],
-   "spoken": "In 1928, Alexander Fleming came back from holiday to a",
+   "spoken": "In 1928, Alexander Fleming came back from holiday to a messy laboratory.",
    "notice": "",
    "understand": "he has been away",
    "change": "",
@@ -147,6 +150,7 @@
    "narration": "In 1928, Alexander Fleming came back from holiday to a messy laboratory.",
    "overlay": null,
    "narration_i": 1,
+   "holds": [],
    "narration_relation": "illustrates",
    "visual_event": "Fleming walks into the crowded laboratory",
    "sfx": [
@@ -164,96 +168,13 @@
   },
   {
    "id": "shot_003",
-   "start": 4.564,
-   "duration": 0.975,
+   "start": 7.512,
+   "duration": 2.599,
    "scene": "lab",
    "location": "lab",
-   "purpose": "process: In 1928, Alexander Fleming came back from holiday to a messy laborator",
-   "visual_objective": "process: In 1928, Alexander Fleming came back from holiday to a messy laborator",
+   "purpose": "process: But one dish on his bench was not like the others.",
+   "visual_objective": "process: But one dish on his bench was not like the others.",
    "subject": "fleming#2",
-   "size": "MCU",
-   "shot": "MCU",
-   "angle": "eye",
-   "movement": "none",
-   "camera": {
-    "loc": [
-     -0.01,
-     -0.49,
-     1.064
-    ],
-    "tgt": [
-     0.088,
-     2.3,
-     1.21
-    ],
-    "lens": 32,
-    "fstop": 3.2,
-    "focus": 2.798
-   },
-   "camera_notes": [],
-   "characters": {
-    "fleming": {
-     "act": "lookSide",
-     "expr": "worried",
-     "t": 0.3,
-     "action": "look",
-     "phase": "main",
-     "pos": [
-      -0.01,
-      2.3,
-      0.0
-     ],
-     "face": [
-      1.19,
-      -0.3
-     ]
-    }
-   },
-   "state": {},
-   "must_see": [
-    "fleming#2",
-    "fleming"
-   ],
-   "keys": [],
-   "craft": [],
-   "light_mod": null,
-   "sfx_fx": null,
-   "time_curve": null,
-   "audio_lead": 0.0,
-   "camera_end": null,
-   "assets": [],
-   "spoken": "messy laboratory.",
-   "notice": "",
-   "understand": "he is not pleased",
-   "change": "",
-   "char_scale": 1.2,
-   "composition": "MCU subject at (0.5, 0.5)",
-   "transition": "cut",
-   "lighting": "cool_interior",
-   "narration": "In 1928, Alexander Fleming came back from holiday to a messy laboratory.",
-   "overlay": null,
-   "narration_i": 1,
-   "narration_relation": "illustrates",
-   "visual_event": "he looks over the mess",
-   "sfx": [],
-   "emotion": "curious, even",
-   "role": "process",
-   "action": {
-    "agent": "fleming",
-    "act": "lookSide",
-    "object": null,
-    "event": "he looks over the mess"
-   }
-  },
-  {
-   "id": "shot_004",
-   "start": 5.539,
-   "duration": 2.698,
-   "scene": "lab",
-   "location": "lab",
-   "purpose": "process: On his bench lay a dish he had forgotten to wash.",
-   "visual_objective": "process: On his bench lay a dish he had forgotten to wash.",
-   "subject": "fleming#3",
    "size": "MS",
    "shot": "MS",
    "angle": "eye",
@@ -261,8 +182,8 @@
    "camera": {
     "loc": [
      -1.073,
-     -0.411,
-     0.937
+     -0.415,
+     1.154
     ],
     "tgt": [
      -1.073,
@@ -271,7 +192,7 @@
     ],
     "lens": 28,
     "fstop": 4,
-    "focus": 3.449
+    "focus": 3.439
    },
    "camera_notes": [],
    "characters": {
@@ -301,7 +222,7 @@
    },
    "state": {},
    "must_see": [
-    "fleming#3",
+    "fleming#2",
     "fleming"
    ],
    "keys": [],
@@ -309,10 +230,11 @@
    "light_mod": null,
    "sfx_fx": null,
    "time_curve": null,
+   "still": null,
    "audio_lead": 0.0,
    "camera_end": null,
    "assets": [],
-   "spoken": "On his bench lay a dish he had forgotten to wash.",
+   "spoken": "But one dish on his bench was not like the others.",
    "notice": "",
    "understand": "he is about to clean it",
    "change": "",
@@ -320,9 +242,10 @@
    "composition": "MS subject at (0.5, 0.5)",
    "transition": "cut",
    "lighting": "cool_interior",
-   "narration": "On his bench lay a dish he had forgotten to wash.",
+   "narration": "But one dish on his bench was not like the others.",
    "overlay": null,
    "narration_i": 2,
+   "holds": [],
    "narration_relation": "illustrates",
    "visual_event": "he reaches for the forgotten dish on the bench",
    "sfx": [],
@@ -336,13 +259,13 @@
    }
   },
   {
-   "id": "shot_005",
-   "start": 8.237,
-   "duration": 1.63,
+   "id": "shot_004",
+   "start": 10.111,
+   "duration": 1.61,
    "scene": "lab",
    "location": "lab",
-   "purpose": "process: Mould had crept in, and around it every germ was dead.",
-   "visual_objective": "process: Mould had crept in, and around it every germ was dead.",
+   "purpose": "process: Mould had crept in, and around it, every germ was dead.",
+   "visual_objective": "process: Mould had crept in, and around it, every germ was dead.",
    "subject": "dish",
    "size": "ECU",
    "shot": "ECU",
@@ -350,18 +273,18 @@
    "movement": "push",
    "camera": {
     "loc": [
-     -2.015,
-     1.204,
-     1.505
+     -2.011,
+     1.618,
+     1.561
     ],
     "tgt": [
      -1.545,
      2.26,
      0.941
     ],
-    "lens": 50,
+    "lens": 35,
     "fstop": 4,
-    "focus": 1.286
+    "focus": 1.007
    },
    "camera_notes": [],
    "characters": {},
@@ -374,22 +297,23 @@
    "light_mod": null,
    "sfx_fx": null,
    "time_curve": null,
+   "still": null,
    "audio_lead": 0.0,
    "camera_end": {
     "loc": [
-     -1.954,
-     1.342,
-     1.431
+     -1.951,
+     1.702,
+     1.48
     ],
     "tgt": [
      -1.545,
      2.26,
      0.941
     ],
-    "lens": 50
+    "lens": 35
    },
    "assets": [],
-   "spoken": "Mould had crept in, and around it",
+   "spoken": "Mould had crept in, and around it,",
    "notice": "",
    "understand": "something grew here",
    "change": "",
@@ -397,9 +321,10 @@
    "composition": "ECU subject at (0.5, 0.5)",
    "transition": "cut",
    "lighting": "cool_interior",
-   "narration": "Mould had crept in, and around it every germ was dead.",
+   "narration": "Mould had crept in, and around it, every germ was dead.",
    "overlay": null,
    "narration_i": 3,
+   "holds": [],
    "narration_relation": "illustrates",
    "visual_event": "the dish fills the frame, light goes through the glass",
    "sfx": [],
@@ -413,14 +338,14 @@
    }
   },
   {
-   "id": "shot_006",
-   "start": 9.867,
-   "duration": 1.28,
+   "id": "shot_005",
+   "start": 11.721,
+   "duration": 1.311,
    "scene": "lab",
    "location": "lab",
-   "purpose": "process: Mould had crept in, and around it every germ was dead.",
-   "visual_objective": "process: Mould had crept in, and around it every germ was dead.",
-   "subject": "fleming#4",
+   "purpose": "process: Mould had crept in, and around it, every germ was dead.",
+   "visual_objective": "process: Mould had crept in, and around it, every germ was dead.",
+   "subject": "fleming#3",
    "size": "CU",
    "shot": "CU",
    "angle": "eye",
@@ -461,7 +386,7 @@
    },
    "state": {},
    "must_see": [
-    "fleming#4",
+    "fleming#3",
     "fleming"
    ],
    "keys": [],
@@ -469,6 +394,7 @@
    "light_mod": null,
    "sfx_fx": null,
    "time_curve": null,
+   "still": null,
    "audio_lead": 0.0,
    "camera_end": null,
    "assets": [],
@@ -480,9 +406,10 @@
    "composition": "CU subject at (0.5, 0.5)",
    "transition": "cut",
    "lighting": "cool_interior",
-   "narration": "Mould had crept in, and around it every germ was dead.",
+   "narration": "Mould had crept in, and around it, every germ was dead.",
    "overlay": null,
    "narration_i": 3,
+   "holds": [],
    "narration_relation": "illustrates",
    "visual_event": "his eyes widen",
    "sfx": [],
@@ -496,14 +423,14 @@
    }
   },
   {
-   "id": "shot_007",
-   "start": 11.147,
-   "duration": 1.952,
+   "id": "shot_006",
+   "start": 13.032,
+   "duration": 3.002,
    "scene": "lab",
    "location": "lab",
    "purpose": "process: He called his assistant over to look.",
    "visual_objective": "process: He called his assistant over to look.",
-   "subject": "fleming#5",
+   "subject": "fleming#4",
    "size": "MS",
    "shot": "TWO",
    "angle": "eye",
@@ -516,8 +443,8 @@
     ],
     "tgt": [
      -0.473,
-     2.66,
-     1.07
+     2.672,
+     1.758
     ],
     "lens": 26,
     "fstop": 5.6,
@@ -566,7 +493,7 @@
    },
    "state": {},
    "must_see": [
-    "fleming#5",
+    "fleming#4",
     "fleming"
    ],
    "keys": [],
@@ -574,10 +501,11 @@
    "light_mod": null,
    "sfx_fx": null,
    "time_curve": null,
+   "still": null,
    "audio_lead": 0.0,
    "camera_end": null,
    "assets": [],
-   "spoken": "He called his assistant over to look.",
+   "spoken": "He called his assistant over to look. What was killing them?",
    "notice": "",
    "understand": "he shares it",
    "change": "",
@@ -588,6 +516,9 @@
    "narration": "He called his assistant over to look.",
    "overlay": null,
    "narration_i": 4,
+   "holds": [
+    5
+   ],
    "narration_relation": "illustrates",
    "visual_event": "he points at the dish and his assistant leans in",
    "sfx": [],
@@ -601,114 +532,32 @@
    }
   },
   {
-   "id": "shot_008",
-   "start": 13.099,
-   "duration": 2.185,
+   "id": "shot_007",
+   "start": 16.034,
+   "duration": 2.876,
    "scene": "lab",
    "location": "lab",
-   "purpose": "human: Neither of them knew what it would become.",
-   "visual_objective": "human: Neither of them knew what it would become.",
-   "subject": "helper",
-   "size": "MS",
-   "shot": "MS",
-   "angle": "eye",
-   "movement": "none",
-   "camera": {
-    "loc": [
-     -1.386,
-     1.736,
-     1.004
-    ],
-    "tgt": [
-     0.318,
-     2.397,
-     1.1
-    ],
-    "lens": 20,
-    "fstop": 4,
-    "focus": 1.845
-   },
-   "camera_notes": [],
-   "characters": {
-    "helper": {
-     "act": "talk",
-     "expr": "neutral",
-     "t": 0.3,
-     "action": "speak",
-     "phase": "main",
-     "pos": [
-      0.35,
-      2.3,
-      0.0
-     ],
-     "face": [
-      -0.97,
-      3.02
-     ]
-    }
-   },
-   "state": {},
-   "must_see": [
-    "helper"
-   ],
-   "keys": [],
-   "craft": [],
-   "light_mod": null,
-   "sfx_fx": null,
-   "time_curve": null,
-   "audio_lead": 0.0,
-   "camera_end": null,
-   "assets": [],
-   "spoken": "Neither of them knew what it would become.",
-   "notice": "",
-   "understand": "",
-   "change": "",
-   "char_scale": 1.2,
-   "composition": "MS subject at (0.5, 0.5)",
-   "transition": "cut",
-   "lighting": "cool_interior",
-   "narration": "Neither of them knew what it would become.",
-   "overlay": null,
-   "narration_i": 5,
-   "narration_relation": "illustrates",
-   "visual_event": "helper speaks or decides; the face tells what the line means",
-   "sfx": [],
-   "emotion": "hushed, slow",
-   "role": "human",
-   "action": {
-    "agent": "helper",
-    "act": "talk",
-    "object": "fleming",
-    "event": "helper speaks or decides; the face tells what the line means"
-   }
-  },
-  {
-   "id": "shot_009",
-   "start": 15.284,
-   "duration": 1.846,
-   "scene": "lab",
-   "location": "lab",
-   "purpose": "process: That mould was penicillin.",
-   "visual_objective": "process: That mould was penicillin.",
-   "subject": "fleming#6",
+   "purpose": "process: Then he gave it a name: penicillin.",
+   "visual_objective": "process: Then he gave it a name: penicillin.",
+   "subject": "fleming#5",
    "size": "WS",
    "shot": "WS",
    "angle": "eye",
    "movement": "none",
    "camera": {
     "loc": [
-     -0.255,
-     -0.344,
+     -0.251,
+     -0.362,
      0.99
     ],
     "tgt": [
      -0.971,
      3.026,
-     1.273
+     1.274
     ],
     "lens": 20,
     "fstop": 8,
-    "focus": 3.451
+    "focus": 3.469
    },
    "camera_notes": [],
    "characters": {
@@ -718,7 +567,7 @@
      "hands": {
       "R": {
        "local": [
-        0.26,
+        0.34,
         1.05
        ]
       }
@@ -744,7 +593,7 @@
    },
    "state": {},
    "must_see": [
-    "fleming#6",
+    "fleming#5",
     "fleming"
    ],
    "keys": [],
@@ -752,10 +601,11 @@
    "light_mod": null,
    "sfx_fx": null,
    "time_curve": null,
+   "still": null,
    "audio_lead": 0.0,
    "camera_end": null,
    "assets": [],
-   "spoken": "That mould was penicillin.",
+   "spoken": "Then he gave it a name: penicillin.",
    "notice": "",
    "understand": "this is the find of the century",
    "change": "",
@@ -763,9 +613,10 @@
    "composition": "WS subject at (0.5, 0.5)",
    "transition": "cut",
    "lighting": "cool_interior",
-   "narration": "That mould was penicillin.",
+   "narration": "Then he gave it a name: penicillin.",
    "overlay": null,
    "narration_i": 6,
+   "holds": [],
    "narration_relation": "illustrates",
    "visual_event": "he holds the flask up to the light",
    "sfx": [],
@@ -779,5 +630,5 @@
    }
   }
  ],
- "total_s": 17.13
+ "total_s": 18.91
 }

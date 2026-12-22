@@ -35,18 +35,6 @@
   ],
   "fleming#2": [
    [
-    -0.51,
-    2.05,
-    0.6
-   ],
-   [
-    0.49,
-    2.55,
-    1.82
-   ]
-  ],
-  "fleming#3": [
-   [
     -1.47,
     2.77,
     0.36
@@ -57,7 +45,7 @@
     1.84
    ]
   ],
-  "fleming#4": [
+  "fleming#3": [
    [
     -1.47,
     2.77,
@@ -69,7 +57,7 @@
     1.8
    ]
   ],
-  "fleming#5": [
+  "fleming#4": [
    [
     -1.35,
     2.77,
@@ -81,26 +69,14 @@
     1.84
    ]
   ],
-  "helper": [
+  "fleming#5": [
    [
-    -0.15,
-    2.05,
-    0.36
-   ],
-   [
-    0.85,
-    2.55,
-    1.84
-   ]
-  ],
-  "fleming#6": [
-   [
-    -1.47,
+    -1.63,
     2.77,
     0.0
    ],
    [
-    -0.47,
+    -0.31,
     3.27,
     1.86
    ]
@@ -129,18 +105,18 @@
    "purpose": "process: One dirty dish saved millions of lives.",
    "camera": {
     "loc": [
-     -2.035,
-     1.161,
-     1.528
+     -0.892,
+     1.361,
+     1.483
     ],
     "target": [
      -1.545,
      2.26,
      0.941
     ],
-    "lens": 40,
+    "lens": 28,
     "fstop": 2.8,
-    "focus": 1.339
+    "focus": 1.236
    },
    "faces": [],
    "also": [],
@@ -155,18 +131,18 @@
    "purpose": "process: In 1928, Alexander Fleming came back from holiday to a messy laborator",
    "camera": {
     "loc": [
-     -0.725,
-     -1.064,
-     0.99
+     -1.427,
+     -0.883,
+     0.991
     ],
     "target": [
-     -0.009,
+     -0.008,
      2.306,
-     1.273
+     1.277
     ],
     "lens": 20,
     "fstop": 8,
-    "focus": 3.451
+    "focus": 3.495
    },
    "faces": [],
    "also": [],
@@ -194,60 +170,14 @@
   },
   {
    "id": "shot_003",
-   "shot": "MCU",
-   "subject": "fleming#2",
-   "purpose": "process: In 1928, Alexander Fleming came back from holiday to a messy laborator",
-   "camera": {
-    "loc": [
-     -0.01,
-     -0.49,
-     1.064
-    ],
-    "target": [
-     0.088,
-     2.3,
-     1.21
-    ],
-    "lens": 32,
-    "fstop": 3.2,
-    "focus": 2.798
-   },
-   "faces": [],
-   "also": [
-    "fleming"
-   ],
-   "assets": [],
-   "narration": "In 1928, Alexander Fleming came back from holiday to a messy laboratory.",
-   "chars": [
-    {
-     "id": "fleming",
-     "act": "lookSide",
-     "expr": "worried",
-     "t": 0.3,
-     "action": "look",
-     "phase": "main",
-     "pos": [
-      -0.01,
-      2.3,
-      0.0
-     ],
-     "face": [
-      1.19,
-      -0.3
-     ]
-    }
-   ]
-  },
-  {
-   "id": "shot_004",
    "shot": "MS",
-   "subject": "fleming#3",
-   "purpose": "process: On his bench lay a dish he had forgotten to wash.",
+   "subject": "fleming#2",
+   "purpose": "process: But one dish on his bench was not like the others.",
    "camera": {
     "loc": [
      -1.073,
-     -0.411,
-     0.937
+     -0.415,
+     1.154
     ],
     "target": [
      -1.073,
@@ -256,14 +186,14 @@
     ],
     "lens": 28,
     "fstop": 4,
-    "focus": 3.449
+    "focus": 3.439
    },
    "faces": [],
    "also": [
     "fleming"
    ],
    "assets": [],
-   "narration": "On his bench lay a dish he had forgotten to wash.",
+   "narration": "But one dish on his bench was not like the others.",
    "chars": [
     {
      "id": "fleming",
@@ -292,36 +222,36 @@
    ]
   },
   {
-   "id": "shot_005",
+   "id": "shot_004",
    "shot": "ECU",
    "subject": "dish",
-   "purpose": "process: Mould had crept in, and around it every germ was dead.",
+   "purpose": "process: Mould had crept in, and around it, every germ was dead.",
    "camera": {
     "loc": [
-     -2.015,
-     1.204,
-     1.505
+     -2.011,
+     1.618,
+     1.561
     ],
     "target": [
      -1.545,
      2.26,
      0.941
     ],
-    "lens": 50,
+    "lens": 35,
     "fstop": 4,
-    "focus": 1.286
+    "focus": 1.007
    },
    "faces": [],
    "also": [],
    "assets": [],
-   "narration": "Mould had crept in, and around it every germ was dead.",
+   "narration": "Mould had crept in, and around it, every germ was dead.",
    "chars": []
   },
   {
-   "id": "shot_006",
+   "id": "shot_005",
    "shot": "CU",
-   "subject": "fleming#4",
-   "purpose": "process: Mould had crept in, and around it every germ was dead.",
+   "subject": "fleming#3",
+   "purpose": "process: Mould had crept in, and around it, every germ was dead.",
    "camera": {
     "loc": [
      -0.97,
@@ -342,7 +272,7 @@
     "fleming"
    ],
    "assets": [],
-   "narration": "Mould had crept in, and around it every germ was dead.",
+   "narration": "Mould had crept in, and around it, every germ was dead.",
    "chars": [
     {
      "id": "fleming",
@@ -364,9 +294,9 @@
    ]
   },
   {
-   "id": "shot_007",
+   "id": "shot_006",
    "shot": "TWO",
-   "subject": "fleming#5",
+   "subject": "fleming#4",
    "purpose": "process: He called his assistant over to look.",
    "camera": {
     "loc": [
@@ -376,8 +306,8 @@
     ],
     "target": [
      -0.473,
-     2.66,
-     1.07
+     2.672,
+     1.758
     ],
     "lens": 26,
     "fstop": 5.6,
@@ -433,75 +363,31 @@
    ]
   },
   {
-   "id": "shot_008",
-   "shot": "MS",
-   "subject": "helper",
-   "purpose": "human: Neither of them knew what it would become.",
-   "camera": {
-    "loc": [
-     -1.386,
-     1.736,
-     1.004
-    ],
-    "target": [
-     0.318,
-     2.397,
-     1.1
-    ],
-    "lens": 20,
-    "fstop": 4,
-    "focus": 1.845
-   },
-   "faces": [],
-   "also": [],
-   "assets": [],
-   "narration": "Neither of them knew what it would become.",
-   "chars": [
-    {
-     "id": "helper",
-     "act": "talk",
-     "expr": "neutral",
-     "t": 0.3,
-     "action": "speak",
-     "phase": "main",
-     "pos": [
-      0.35,
-      2.3,
-      0.0
-     ],
-     "face": [
-      -0.97,
-      3.02
-     ]
-    }
-   ]
-  },
-  {
-   "id": "shot_009",
+   "id": "shot_007",
    "shot": "WS",
-   "subject": "fleming#6",
-   "purpose": "process: That mould was penicillin.",
+   "subject": "fleming#5",
+   "purpose": "process: Then he gave it a name: penicillin.",
    "camera": {
     "loc": [
-     -0.255,
-     -0.344,
+     -0.251,
+     -0.362,
      0.99
     ],
     "target": [
      -0.971,
      3.026,
-     1.273
+     1.274
     ],
     "lens": 20,
     "fstop": 8,
-    "focus": 3.451
+    "focus": 3.469
    },
    "faces": [],
    "also": [
     "fleming"
    ],
    "assets": [],
-   "narration": "That mould was penicillin.",
+   "narration": "Then he gave it a name: penicillin.",
    "chars": [
     {
      "id": "fleming",
@@ -510,7 +396,7 @@
      "hands": {
       "R": {
        "local": [
-        0.26,
+        0.34,
         1.05
        ]
       }
