@@ -35,6 +35,10 @@ class T(unittest.TestCase):
             C, _ = costume.cast_for(y, {w: dict(who=w) for w in ('man', 'woman', 'boy', 'girl')})
             for w in C: b = C[w]['cast']['body']; self.assertGreaterEqual(b['skin'], .2); self.assertIn(b['hair'], costume.HAIR[w])
             for w in ('boy', 'girl'): self.assertIn('child', C[w]['cast']['outfit'])
+    def test_bake_folded_edge(self):
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'rick-stickman-3d', 'film3d')); import bake, numpy as np
+        q = dict(P=np.array([[0, 0, 0], [9., 0, 0], [0, 9., 0]]), N=np.array([[0, 0, 1.], [0, 0, -1.], [0, 0, 1.]]), U=np.zeros((3, 2)), F=np.array([[0, 1, 2]])); bake.refine(q, [np.zeros(3)])
+        self.assertGreater(len(q['P']), 3); self.assertTrue(np.allclose(np.linalg.norm(q['N'], axis=1), 1))
     def test_sit(self):
         p = run(B(who=dict(fleming=dict(do='sit', at='WoodenChair', expr='happy')), size='MWS', event='he sits on the chair'))['shots'][0]['people']['fleming']; self.assertEqual(p['act'], 'sit_chair')
 

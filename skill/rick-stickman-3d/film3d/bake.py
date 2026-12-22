@@ -89,12 +89,12 @@ def groups(g, B, eyes=()):
 
 
 def refine(q, eyes, rounds=9):
-    """split every edge longer than MAX_EDGE at its middle. The rule looks at the edge alone, so both triangles beside it agree and no crack opens"""
+    """split every edge longer than MAX_EDGE at its middle. The rule looks at the edge alone, so both triangles beside it agree and no crack opens. Between two opposite normals (a folded leaf) there is no middle: one of them is kept"""
     P, N, U, F = q['P'], q['N'], q['U'], q['F']
     for _ in range(rounds):
         E = np.sort(np.vstack([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]), axis=1); mid = (P[E[:, 0]] + P[E[:, 1]]) / 2; near = np.min([np.linalg.norm(mid - e, axis=1) for e in eyes], axis=0) if len(eyes) else np.zeros(len(mid)); long = np.linalg.norm(P[E[:, 0]] - P[E[:, 1]], axis=1) > np.maximum(MAX_EDGE, FAR * near)
         if not long.any(): break
-        ue, inv = np.unique(E[long, 0] * len(P) + E[long, 1], return_inverse=True); a, b = ue // len(P), ue % len(P); mid = np.full(len(E), -1); mid[long] = inv.ravel() + len(P); P, U = np.vstack([P, (P[a] + P[b]) / 2]), np.vstack([U, (U[a] + U[b]) / 2]); n = N[a] + N[b]; N = np.vstack([N, n / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9)])
+        ue, inv = np.unique(E[long, 0] * len(P) + E[long, 1], return_inverse=True); a, b = ue // len(P), ue % len(P); mid = np.full(len(E), -1); mid[long] = inv.ravel() + len(P); P, U = np.vstack([P, (P[a] + P[b]) / 2]), np.vstack([U, (U[a] + U[b]) / 2]); n = N[a] + N[b]; l = np.linalg.norm(n, axis=1, keepdims=True); N = np.vstack([N, np.where(l > 1e-3, n / np.maximum(l, 1e-9), N[a])])
         m = mid.reshape(3, -1).T; k = (m >= 0).sum(1); new = [F[k == 0]]
         T, X = F[k == 3], m[k == 3]; new += [np.c_[T[:, 0], X[:, 0], X[:, 2]], np.c_[X[:, 0], T[:, 1], X[:, 1]], np.c_[X[:, 2], X[:, 1], T[:, 2]], X]
         for c in (1, 2):   # turn each triangle so its cut edge (or its uncut one) comes first
