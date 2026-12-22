@@ -24,13 +24,13 @@ ACTIONS = {
  'sit': A(ph=(A(act='idle'), A(act='crouch', t=.5), A(act='sit_chair'), A(act='sit_lean_back'))),
  'stand': A(ph=(A(act='sit_chair'), A(act='crouch', t=.6), A(act='idle'), A(act='idle'))),
  'fall': A(ph=(A(act='shrug', expr='shock', roll=-10), A(act='cheer', expr='shock', roll=-35, dz=.12), A(act='sit_ground', expr='shock'), A(act='sit_ground', expr='worried')), moves=True),
- 'drop': A(ph=(A(act='idle', expr='worried'), A(act='cheer', expr='shock', dz=.14, t=.3), A(act='crouch', expr='shock', t=.4), A(act='proud', expr='happy'))),   # the floor under them falls: feet leave it, then land with bent knees
+ 'drop': A(ph=(A(act='idle', expr='worried'), A(act='cheer', expr='shock', dz=.14, t=.3), A(act='idle', expr='shock', hands=_h([.36, .58], [-.36, .58]), grip='open'), A(act='proud', expr='happy'))),   # the floor under them falls: feet leave it, then land with bent knees
  'react': A(ph=(A(act='idle', expr='surprised'), A(act='shrug', expr='shock', roll=-9), A(act='bounce', expr='shock', roll=-6), A(act='idle', expr='worried'))),
  'gasp': A(ph=(A(act='idle', expr='worried'), A(act='idle', expr='shock', hands=_h([.1, .92], [-.1, .92]), grip='open', roll=-5), A(act='idle', expr='shock', hands=_h([.12, .95], [-.12, .95]), grip='open'), A(act='idle', expr='surprised'))),
  'cheer': A(ph=(A(act='crouch', expr='happy', t=.3), A(act='cheer', expr='happy', t=.3), A(act='cheer', expr='happy', t=.5), A(act='bounce', expr='happy'))),
  'speak': A(ph=(A(act='idle'), A(act='talk', t=.3), A(act='present', t=.4), A(act='talk', t=.8))),
  'operate': A(ph=(A(act='idle', hands=_h([.2, .6])), A(act='lean', hands='R'), A(act='lean', roll=6, hands='R'), A(act='idle', hands='R')), target=True),   # lever, valve, switch, crank
- 'chop': A(ph=(A(act='idle', roll=-8, hands=_h([.02, 1.12], [-.1, 1.02]), prop_deg=-125), A(act='idle', roll=6, hands=_h([.3, 1.0], [.17, .93]), prop_deg=-35), A(act='lean', roll=12, hands=_h([.4, .66], [.28, .6]), prop_deg=12), A(act='idle', roll=2, hands=_h([.3, .5], [.17, .5]), prop_deg=35)), both=True, prop='axe'),
+ 'chop': A(ph=(A(act='idle', roll=-8, hands=_h([.02, 1.12], [-.1, 1.02]), prop_deg=-125), A(act='idle', roll=6, hands=_h([.3, 1.0], [.17, .93]), prop_deg=-35), A(act='lean', roll=12, hands=_h([.38, .82], [.26, .74]), prop_deg=8), A(act='idle', roll=2, hands=_h([.3, .5], [.17, .5]), prop_deg=35)), both=True, prop='axe'),
  'hold_up': A(ph=(A(act='idle', hands=_h([.15, .7])), A(act='idle', hands=_h([.26, 1.05])), A(act='idle', hands=_h([.24, 1.12])), A(act='proud', hands=_h([.24, 1.08])))),
  'read': A(ph=(A(act='idle', hands=_h([.2, .6], [-.04, .6])), ) * 4, both=True, prop='newspaper'),
  'tip_hat': A(ph=(A(act='idle', hands=_h([.1, .8])), A(act='idle', hands=_h([.16, 1.16]), expr='happy'), A(act='idle', hands=_h([.34, 1.0]), expr='happy'), A(act='idle', expr='happy')), prop='top_hat'),

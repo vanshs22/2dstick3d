@@ -308,9 +308,14 @@ def shoot(spec, ctx, out_dir):
         cams.append(cam); clear_rig(sc)
         for o in [o for o in sc.objects if o.name.startswith('cam_')]: bpy.data.objects.remove(o, do_unlink=True)
         co = cg.to_blender(cam, 'cam_' + sh['id'], sc); sc.camera = co; sp = ctx.subjects[sh['subject']]; c = [sum(p[i] for p in sp) / len(sp) for i in range(3)]
-        rig = lr.apply(sc, _theme(spec), subject=tuple(c), cam=cam['loc'], room=spec.get('room'), key_scale=spec.get('key_scale', getattr(ctx, 'env', {}).get('key_scale', 1.0)))
-        lr.grade(sc, _theme(spec), **{k: v for k, v in spec.get('grade', {}).items() if k in ('haze_scale', 'sat_mul', 'warm_shift')})
+        lm = sh.get('light_mod') or {}; th = lm.get('theme') or _theme(spec); gr = {**spec.get('grade', {}), **lm.get('grade', {})}   # craft light terms change one shot, not the place
+        rig = lr.apply(sc, th, subject=tuple(c), cam=cam['loc'], room=spec.get('room'), key_scale=spec.get('key_scale', getattr(ctx, 'env', {}).get('key_scale', 1.0)) * lm.get('key_scale', 1.0))
+        lr.grade(sc, th, **{k: v for k, v in gr.items() if k in ('haze_scale', 'sat_mul', 'warm_shift')})
         if sh.get('see_through'): ml.tune_glass(**(sh['see_through'] if isinstance(sh['see_through'], dict) else {}))   # shooting through glass: reflections must not hide what is behind
+        for o in getattr(ctx, 'shot_objs', []): bpy.data.objects.remove(o, do_unlink=True)
+        ctx.shot_objs = []; before = set(bpy.data.objects); nr = len(ctx.roots)
+        for a in sh.get('assets', []): ctx.put(a['kind'], a['at'], a.get('yaw', 0), a.get('z', 0.0), layer='main_structures', **a.get('opts', {}))   # the state of a machine in THIS shot (rope whole / cut, doors open / shut)
+        ctx.shot_objs = [o for o in bpy.data.objects if o not in before]; del ctx.roots[nr:]
         place_characters(ctx, cam, sh.get('chars'))
         sc.render.filepath = os.path.join(out_dir, f"shot_{sh['id']}.png"); bpy.ops.render.render(write_still=True)
         G = qg.Gate(sc, f"{spec['id']}_{sh['id']}")

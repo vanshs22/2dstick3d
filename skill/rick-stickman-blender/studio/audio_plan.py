@@ -5,7 +5,7 @@ AMBIENT = {'factory': 'machine hall: belts, distant hammering, steam hiss', 'str
 def plan(story, shots, locations, music='sparse strings under narration, tempo follows tension; drop out for the reveal line'):
     ev = []; 
     for s in shots:
-        for k, name in enumerate(s['sfx']): ev.append(dict(shot=s['id'], t=round(s['start'] + 0.15 + 0.35 * k, 2), sound=name, why=s['visual_event'][:80], level_db=-18 if k else -12))
+        for k, name in enumerate(s['sfx']): ev.append(dict(shot=s['id'], t=round(max(0, s['start'] - s.get('audio_lead', 0)) + 0.15 + 0.35 * k, 2), sound=name, why=s['visual_event'][:80], level_db=-18 if k else -12))
     amb = {lid: AMBIENT.get(l.get('ambience', 'street'), l.get('ambience', 'room tone')) for lid, l in locations.items()}
     tr = [dict(at=s['start'], kind='dissolve', sound='soft low swell', shot=s['id']) for s in shots if s['transition'] == 'dissolve']
     voice = [dict(i=n['i'], t0=n['t0'], t1=n['t1'], delivery=n['delivery'], emphasis=n['emphasis'], pause_after=n['pause_after']) for n in story['narration']]

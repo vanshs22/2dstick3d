@@ -1,0 +1,140 @@
+[
+ {
+  "rule": "R01",
+  "status": "LOOK",
+  "value": "",
+  "text": "Flat outlined characters stand in a lit, textured 3D world. The outline is on characters only."
+ },
+ {
+  "rule": "R02",
+  "status": "PASS",
+  "value": "median shot 1.37 s, longest 2.5 s",
+  "text": "A new framing arrives about every 1.6 s (median 1.60, 1.56, 1.55). It may be a cut or a camera move inside a take."
+ },
+ {
+  "rule": "R03",
+  "status": "FAIL",
+  "value": "shot_001 6 deg down",
+  "text": "Portrait establishing wide: camera high, looking down 20 to 45 degrees, ground fills the frame, horizon in the top third or out, the main line of the place runs up the frame."
+ },
+ {
+  "rule": "R04",
+  "status": "LOOK",
+  "value": "",
+  "text": "A wide has a near object cut by the bottom or side edge."
+ },
+ {
+  "rule": "R05",
+  "status": "LOOK",
+  "value": "",
+  "text": "Acting shots push slowly; explaining shots move more. Medium shots: median zoom under 20 % per second."
+ },
+ {
+  "rule": "R06",
+  "status": "PASS",
+  "value": "12 locked, 9 moving",
+  "text": "Lock the camera when the performance, a comparison or an entrance is the movement."
+ },
+ {
+  "rule": "R07",
+  "status": "PASS",
+  "value": "over-the-shoulder shots: ['shot_007']",
+  "text": "To show where to look, put the camera behind the heads."
+ },
+ {
+  "rule": "R08",
+  "status": "LOOK",
+  "value": "",
+  "text": "Round white head shaded as a ball: soft lavender on the side away from the key, whole card tinted by the place."
+ },
+ {
+  "rule": "R09",
+  "status": "LOOK",
+  "value": "",
+  "text": "Each person reads from hat or hair and one colour; a crowd is made of different people."
+ },
+ {
+  "rule": "R10",
+  "status": "LOOK",
+  "value": "",
+  "text": "Standing two-shot figures are about 40 to 50 % of the frame height; crowd figures 25 to 45 %."
+ },
+ {
+  "rule": "R11",
+  "status": "PASS",
+  "value": "open contacts: []",
+  "text": "Hands close on the object, hips meet the seat, feet drop a contact shadow."
+ },
+ {
+  "rule": "R12",
+  "status": "LOOK",
+  "value": "",
+  "text": "A hero object has at least three materials, bevel highlights, a recess around each opening and one readable label or plate."
+ },
+ {
+  "rule": "R13",
+  "status": "LOOK",
+  "value": "",
+  "text": "Ground is never one flat colour: grain, joints, marks, patches or plants."
+ },
+ {
+  "rule": "R14",
+  "status": "LOOK",
+  "value": "",
+  "text": "Exteriors have a near, action, middle and far layer and something alive in the background."
+ },
+ {
+  "rule": "R15",
+  "status": "LOOK",
+  "value": "",
+  "text": "One warm key from the side, cool blue-violet shadows, long shadows as shapes."
+ },
+ {
+  "rule": "R16",
+  "status": "PASS",
+  "value": "shots whose bright end is out of range: []",
+  "text": "Each chapter has its own colour script; dark chapters keep a bright local source."
+ },
+ {
+  "rule": "R17",
+  "status": "PASS",
+  "value": "first shot actions: [('cutter', 'chop')]",
+  "text": "The strange act is already under way in frame one."
+ },
+ {
+  "rule": "R18",
+  "status": "LOOK",
+  "value": "",
+  "text": "The mechanism is shown as a thing happening, never as a labelled diagram over the picture. A drawing is allowed when it is an object in the scene."
+ },
+ {
+  "rule": "R19",
+  "status": "LOOK",
+  "value": "",
+  "text": "An object planted early is the payoff."
+ },
+ {
+  "rule": "R20",
+  "status": "LOOK",
+  "value": "",
+  "text": "Still beat, action, reaction. The world warns before the event: cracks, empty net, held breath."
+ },
+ {
+  "rule": "R21",
+  "status": "LOOK",
+  "value": "",
+  "text": "Place names and time jumps are printed on objects in the scene."
+ },
+ {
+  "rule": "R22",
+  "status": "LOOK",
+  "value": "",
+  "text": "Backgrounds soften behind close subjects and stay readable behind wides."
+ },
+ {
+  "rule": "VARIETY",
+  "status": "PASS",
+  "text": "shot sizes vary",
+  "value": "10 shot sizes: EWS TWO MS LOW WS MCU OTS CU ECU ECU MS ECU WS MS ECU CU MWS MS LOW WS MS"
+ }
+]

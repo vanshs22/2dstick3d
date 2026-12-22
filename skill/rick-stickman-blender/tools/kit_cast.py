@@ -35,7 +35,7 @@ def actor_pose(cid, d):
     if d.get('seat'): return ((-0.44, 0.22, 1.06), math.pi) if d['seat'] == 'driver' else ((0.44, 0.22, 1.06), math.pi)   # car3 seats (hero_assets.CAR3_SEATS), nose +Y: faces +Y
     if d.get('cab'): return (None, math.pi / 2)
     x, y = d['pos'][:2]; f = d.get('face'); yaw = math.atan2(f[0] - x, -(f[1] - y)) if f else 0.0
-    return ((x, y, 0), yaw)
+    return ((x, y, (d['pos'][2] if len(d['pos']) > 2 else 0.0) + d.get('dz', 0.0)), yaw)
 
 def bill_of(pos, cam): return math.atan2(cam[0] - pos[0], -(cam[1] - pos[1]))   # turns local -Y (kit +z) toward the camera
 

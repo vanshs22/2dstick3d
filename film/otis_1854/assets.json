@@ -1,0 +1,152 @@
+{
+ "assets": [
+  {
+   "year": 1854,
+   "id": "hoist",
+   "kind": "hoist",
+   "location": "hall",
+   "at": [
+    -1.0,
+    14.0
+   ],
+   "yaw": 0,
+   "opts": {
+    "p": 4.9
+   },
+   "decision": "MODEL",
+   "source": "tools/period_assets.py / assets_lib.py"
+  },
+  {
+   "year": 1854,
+   "id": "bad",
+   "kind": "hoist",
+   "location": "warehouse",
+   "at": [
+    -0.5,
+    9.4
+   ],
+   "yaw": 0,
+   "opts": {
+    "safety": false
+   },
+   "decision": "MODEL",
+   "source": "tools/period_assets.py / assets_lib.py"
+  },
+  {
+   "year": 2024,
+   "id": "lift",
+   "kind": "lift_modern",
+   "location": "lobby",
+   "at": [
+    0,
+    6.0
+   ],
+   "yaw": 0,
+   "opts": {},
+   "decision": "MODEL",
+   "source": "tools/period_assets.py / assets_lib.py"
+  }
+ ],
+ "decisions": [
+  {
+   "decision": "MODEL",
+   "kind": "hoist",
+   "why": "no catalogue asset for a hero object: model it",
+   "steps": [
+    "reference collection (period_reference.json)",
+    "object analysis (parts + how it is constructed)",
+    "silhouette design",
+    "proportion spec (dimensions_m)",
+    "primary geometry",
+    "secondary geometry",
+    "tertiary detail",
+    "material assignment (materials_lib kinds)",
+    "texture work (bump/variation/wear)",
+    "lighting test (asset_sheet.py)",
+    "close-up validation (hero_preview.py)",
+    "multi-angle validation",
+    "export validation (export_assets.py + qa_gates.fix_zfight)"
+   ],
+   "references_needed": true,
+   "id": "hoist",
+   "what": "open-platform safety hoist with spring catch",
+   "importance": "hero",
+   "licence": "project-original"
+  },
+  {
+   "decision": "MODEL",
+   "kind": "lift_modern",
+   "why": "no catalogue asset for a hero object: model it",
+   "steps": [
+    "reference collection (period_reference.json)",
+    "object analysis (parts + how it is constructed)",
+    "silhouette design",
+    "proportion spec (dimensions_m)",
+    "primary geometry",
+    "secondary geometry",
+    "tertiary detail",
+    "material assignment (materials_lib kinds)",
+    "texture work (bump/variation/wear)",
+    "lighting test (asset_sheet.py)",
+    "close-up validation (hero_preview.py)",
+    "multi-angle validation",
+    "export validation (export_assets.py + qa_gates.fix_zfight)"
+   ],
+   "references_needed": true,
+   "id": "lift",
+   "what": "present-day lift bay",
+   "importance": "hero",
+   "licence": "project-original"
+  },
+  {
+   "decision": "MODEL",
+   "kind": "exhibition_hall",
+   "why": "no catalogue asset for a hero object: model it",
+   "steps": [
+    "reference collection (period_reference.json)",
+    "object analysis (parts + how it is constructed)",
+    "silhouette design",
+    "proportion spec (dimensions_m)",
+    "primary geometry",
+    "secondary geometry",
+    "tertiary detail",
+    "material assignment (materials_lib kinds)",
+    "texture work (bump/variation/wear)",
+    "lighting test (asset_sheet.py)",
+    "close-up validation (hero_preview.py)",
+    "multi-angle validation",
+    "export validation (export_assets.py + qa_gates.fix_zfight)"
+   ],
+   "references_needed": true,
+   "id": "hall",
+   "what": "iron-and-glass exhibition hall",
+   "importance": "hero",
+   "licence": "project-original"
+  },
+  {
+   "decision": "MODEL",
+   "kind": "axe",
+   "why": "no catalogue asset for a hero object: model it",
+   "steps": [
+    "reference collection (period_reference.json)",
+    "object analysis (parts + how it is constructed)",
+    "silhouette design",
+    "proportion spec (dimensions_m)",
+    "primary geometry",
+    "secondary geometry",
+    "tertiary detail",
+    "material assignment (materials_lib kinds)",
+    "texture work (bump/variation/wear)",
+    "lighting test (asset_sheet.py)",
+    "close-up validation (hero_preview.py)",
+    "multi-angle validation",
+    "export validation (export_assets.py + qa_gates.fix_zfight)"
+   ],
+   "references_needed": true,
+   "id": "axe",
+   "what": "felling axe",
+   "importance": "hero",
+   "licence": "project-original"
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "style": "cinematic_semi_realistic",
+ "style_reason": "historical reconstruction: believable period construction, painterly grade, cartoon characters kept as the one stylised layer",
+ "period": "victorian",
+ "year": 1854,
+ "palette": [
+  "#6e5a48",
+  "#4a4640",
+  "#8c7a5c"
+ ],
+ "grade": {
+  "grade": "cold grey-brown, soot haze",
+  "haze": "#a8a49a",
+  "rig": "overcast",
+  "sat": 0.7
+ },
+ "character_style": "existing illustrated cast cards (kit_cast); costume props from the period list",
+ "environment_style": "procedural hero construction with real materials; period asset families only",
+ "material_rules": [
+  "no flat single-colour props: every surface has roughness + normal/bump",
+  "period materials: brick, cast iron, slate, wool"
+ ],
+ "lighting": "overcast ; sources allowed: sun, gas lamp, oil lamp, candle",
+ "camera_language": "shot size follows information: wide for geography, close for faces and mechanisms; slow pushes for dread, static for facts",
+ "detail": "hero objects 12-step modelling; background simplified at distance",
+ "continuity": [
+  "same light direction within a location",
+  "one colour grade per film",
+  "characters keep costume per scene"
+ ],
+ "forbidden": [
+  "modern vehicles",
+  "modern signage",
+  "plastic objects",
+  "LED lighting"
+ ],
+ "characters": [
+  "otis: black stovepipe hat, blue frock coat, red cravat, moustache",
+  "cutter: cap, shirtsleeves, braces",
+  "lady: teal crinoline dress, straw bonnet",
+  "gent: brown coat, tall brown hat",
+  "rose: rose dress, pale bonnet",
+  "dandy: green coat, grey hat, pale trousers",
+  "kid: sailor suit",
+  "porter: work shirt and cap",
+  "showman: crimson coat, red tall hat",
+  "clerk: brown coat, spectacles",
+  "hand: work shirt and cap",
+  "rider: modern blazer"
+ ],
+ "locations": [
+  "hall: iron-and-glass exhibition hall, 1854, the hoist stands in the nave",
+  "warehouse: a brick goods warehouse, some years earlier",
+  "city: a present-day avenue of glass towers",
+  "lobby: a present-day lift lobby"
+ ]
+}

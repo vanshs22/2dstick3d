@@ -1,0 +1,171 @@
+{
+ "id": "lobby",
+ "template": "env",
+ "theme": "cool_interior",
+ "seed": 8,
+ "res": [
+  360,
+  640
+ ],
+ "samples": 24,
+ "subjects": {
+  "lift": [
+   [
+    -0.9,
+    5.8,
+    0
+   ],
+   [
+    0.9,
+    7.6,
+    2.4
+   ]
+  ]
+ },
+ "assets": [],
+ "shots": [
+  {
+   "id": "shot_020",
+   "shot": "WS",
+   "subject": "lift",
+   "purpose": "enter: Every time those doors close, you are trusting what he proved that day",
+   "camera": {
+    "loc": [
+     -0.9,
+     -0.9,
+     1.75
+    ],
+    "target": [
+     0.05,
+     6.4,
+     1.5
+    ],
+    "lens": 27,
+    "fstop": 5.6,
+    "focus": 7.366
+   },
+   "faces": [],
+   "also": [],
+   "assets": [
+    {
+     "id": "lift",
+     "kind": "lift_modern",
+     "at": [
+      0,
+      6.0
+     ],
+     "opts": {
+      "open": 0.9
+     }
+    }
+   ],
+   "narration": "Every time those doors close, you are trusting what he proved that day.",
+   "chars": [
+    {
+     "id": "rider",
+     "act": "walk",
+     "expr": "neutral",
+     "t": 0.25,
+     "pos": [
+      0.1,
+      4.5,
+      0
+     ],
+     "face": [
+      0,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_021",
+   "shot": "MS",
+   "subject": "lift",
+   "purpose": "close: Every time those doors close, you are trusting what he proved that day",
+   "camera": {
+    "loc": [
+     0,
+     2.6,
+     1.5
+    ],
+    "target": [
+     0,
+     6.9,
+     1.32
+    ],
+    "lens": 38,
+    "fstop": 4,
+    "focus": 4.304
+   },
+   "faces": [],
+   "also": [],
+   "assets": [
+    {
+     "id": "lift",
+     "kind": "lift_modern",
+     "at": [
+      0,
+      6.0
+     ],
+     "opts": {
+      "open": 0.42
+     }
+    }
+   ],
+   "narration": "Every time those doors close, you are trusting what he proved that day.",
+   "chars": [
+    {
+     "id": "rider",
+     "act": "idle",
+     "expr": "happy",
+     "pos": [
+      0,
+      6.95,
+      0.03
+     ],
+     "face": [
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "cast_dir": "/home/user/2dstick3d/skill/rick-stickman-blender/film_spec/otis_1854/../otis_cast",
+ "zfight_fix": false,
+ "zfight": false,
+ "scene_gate": false,
+ "bounds": null,
+ "env": {
+  "kind": "office_modern",
+  "opts": {
+   "size": [
+    5.6,
+    9.0,
+    3.6
+   ],
+   "dress": [
+    [
+     "cc0:potted_plant_02",
+     -2.1,
+     4.9,
+     0,
+     {
+      "height": 1.7
+     }
+    ],
+    [
+     "cc0:potted_plant_02",
+     2.1,
+     4.9,
+     40,
+     {
+      "height": 1.7
+     }
+    ]
+   ]
+  }
+ },
+ "clear_view": false
+}

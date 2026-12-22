@@ -1,0 +1,47 @@
+{
+ "span": [
+  1837,
+  1900
+ ],
+ "light": [
+  "sun",
+  "gas lamp",
+  "oil lamp",
+  "candle"
+ ],
+ "power": "steam, gas",
+ "transport": [
+  "horse carriage",
+  "steam locomotive",
+  "steamship",
+  "omnibus"
+ ],
+ "buildings": [
+  "brick terrace",
+  "mill",
+  "railway station"
+ ],
+ "clothing": [
+  "frock coat",
+  "top hat",
+  "bustle dress",
+  "bonnet"
+ ],
+ "materials": [
+  "brick",
+  "cast iron",
+  "slate",
+  "wool"
+ ],
+ "signs": "painted serif signboards",
+ "palette": [
+  "#6e5a48",
+  "#4a4640",
+  "#8c7a5c"
+ ],
+ "year": 1854,
+ "era": "victorian",
+ "region": "New York City, USA",
+ "notes": "early Victorian, world-fair iron and glass",
+ "verification": "studio/period_db.py tables + film research/period_reference.json"
+}

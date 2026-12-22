@@ -17,6 +17,7 @@ def cast_for(year, roles):
     """roles = {id: dict(outfit='factory_worker', who='man', body={...})}"""
     era, gap = era_for_year(year); E = eras()[era]; out = {}
     for cid, r in roles.items():
+        era = era_for_year(r.get('year', year))[0]; E = eras()[era]
         o = r.get('outfit') or list(E['outfits'])[0]
         if o not in E['outfits']: raise ValueError(f'{cid}: outfit {o} not in era {era}: {list(E["outfits"])}')
         out[cid] = dict(who=KIT_WHO.get(r.get('who', 'man'), r.get('who')), cast=dict(era=era, outfit=o, body=r.get('body', {})))
@@ -27,6 +28,6 @@ def check(cast, year):
     for cid, c in cast.items():
         e = c['cast'] and c['cast'].get('era')
         if not e: p.append(f'{cid}: no era set: the character wears the default modern outfit'); continue
-        d = eras().get(e)
-        if not d or not (d['from'] <= year <= d['to']): p.append(f'{cid}: wardrobe era {e} does not cover {year}')
+        d = eras().get(e); y = c.get('year', year)
+        if not d or not (d['from'] <= y <= d['to']): p.append(f'{cid}: wardrobe era {e} does not cover {y}')
     return p

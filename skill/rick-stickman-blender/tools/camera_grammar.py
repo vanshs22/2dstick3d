@@ -178,7 +178,9 @@ def fit_in_bounds(cam, pts, bounds, min_lens=14.0, margin=0.05):
 
 def to_blender(cam, name='cam', sc=None):
     import sbl
-    return sbl.make_camera(name, cam['loc'], cam['target'], focal=cam['lens'], fstop=cam['fstop'], focus=cam['focus'], sc=sc)
+    o = sbl.make_camera(name, cam['loc'], cam['target'], focal=cam['lens'], fstop=cam['fstop'], focus=cam['focus'], sc=sc)
+    if cam.get('roll'): o.rotation_euler.rotate_axis('Z', math.radians(cam['roll']))
+    return o
 
 
 if __name__ == '__main__':

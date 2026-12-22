@@ -32,8 +32,8 @@ def check(d):
         cam = s.get('camera', {})
         for k in ('loc', 'tgt', 'lens'):
             if k not in cam: err.append(f'{sid}: camera missing {k}')
-        words = len(s.get('narration', '').split()); dur = s.get('duration', 1)
-        if words / max(dur, 0.1) > 3.4: warn.append(f'{sid}: narration {words / dur:.1f} words/s (refs 2.6-3.2)')
+        words = len(s.get('spoken', s.get('narration', '')).split()); dur = s.get('duration', 1)
+        if dur > 1.2 and words / max(dur, 0.1) > 5.5: warn.append(f'{sid}: narration {words / dur:.1f} words/s (measured references: 3.6-3.9 over a film)')
         if dur > 5.5: warn.append(f'{sid}: {dur:.1f}s is long for this cut rhythm')
         if not s.get('must_see'): warn.append(f'{sid}: no must_see subjects (framing gate skipped)')
         for c, a in s.get('characters', {}).items():

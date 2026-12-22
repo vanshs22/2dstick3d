@@ -31,12 +31,12 @@ ROOMS = {
 }
 # A 9:16 frame sees only ~3.5 m across at 6 m: rooms are built narrow and tall, so the walls and their dressing stay in the picture
 FIT = dict(parlour=(4.0, 4.5), living_room=(4.2, 4.6), office_modern=(5.4, 9.0), laboratory=(4.6, 6.4), workshop=(4.8, 6.8), office_period=(4.2, 4.9))
-EXTRA = dict(parlour=[('picture', .45, 4.44, 0, dict(z=1.7, w=.5, h=.6)), ('bookcase', 1.45, 4.3, 0, dict(w=.9, h=2.1, seed=2)), ('table', -1.45, .2, 0, dict(w=.7, d=.6, h=.7)), ('cc0:brass_vase_01', -1.45, .2, 0, dict(z=.7, height=.34))],
-    living_room=[('bookcase', 1.45, 4.4, 0, dict(w=1.0, h=2.2, seed=5)), ('picture', -.1, 4.54, 0, dict(z=1.9, w=.4, h=.5)), ('cc0:brass_vase_02', -.25, 2.85, 0, dict(z=.42, height=.25))],
+EXTRA = dict(parlour=[('bookcase', 1.45, 4.3, 0, dict(w=.9, h=2.1, seed=2)), ('table', -1.45, .2, 0, dict(w=.7, d=.6, h=.7)), ('cc0:brass_vase_01', -1.45, .2, 0, dict(z=.7, height=.34))],
+    living_room=[('bookcase', 1.45, 4.4, 0, dict(w=1.0, h=2.2, seed=5)), ('cc0:brass_vase_02', -.25, 2.85, 0, dict(z=.42, height=.25))],
     office_modern=[('bookcase', -1.6, 8.8, 0, dict(w=1.3, h=2.1, seed=7)), ('bookcase', 1.6, 8.8, 0, dict(w=1.3, h=2.1, seed=8)), ('picture', 0, 8.94, 0, dict(z=1.6, w=1.1, h=.8))],
     laboratory=[('bookcase', -1.3, 6.2, 0, dict(w=1.3, h=2.3, seed=3, jars=True)), ('picture', .1, 6.34, 0, dict(z=2.5, w=.5, h=.6)), ('flasks', -1.7, 3.4, 90, dict(z=.92, seed=11))],
     workshop=[('bookcase', .3, 6.6, 0, dict(w=1.4, h=2.0, seed=4, jars=True)), ('cc0:wooden_bucket_01', -.9, 1.2, 0, dict(height=.35)), ('hay_bale', 9, 99, 0, {})][:2],
-    office_period=[('bookcase', .1, 4.75, 0, dict(w=1.2, h=2.2, seed=6)), ('bookcase', 1.45, 4.75, 0, dict(w=1.1, h=2.2, seed=9)), ('letters', -.2, 3.3, 0, dict(z=.79))])
+    office_period=[('bookcase', -1.45, 4.75, 0, dict(w=1.2, h=2.2, seed=6)), ('bookcase', 1.45, 4.75, 0, dict(w=1.1, h=2.2, seed=9)), ('letters', -.2, 3.3, 0, dict(z=.79))])
 for _k, (_w, _d) in FIT.items():
     _r = ROOMS[_k]; _a, _b, _c = _r['size']; _r['size'] = (_w, _d, _c); _r['stage'] = (_r['stage'][0], round(_r['stage'][1] * _d / _b, 2)); _r['win'] = [(q[0], round(q[1] * _d / _b, 2), q[2], round(min(q[3], 1.5), 2), q[4]) for q in _r['win']]
     _r['dress'] = [(k, round(x * _w / _a, 2), round(y * _d / _b, 2), yw, o) for k, x, y, yw, o in _r['dress'] if 'bookshelf' not in k and not (k.startswith('cc0:steel_frame'))] + EXTRA[_k]
@@ -58,7 +58,7 @@ ENVS = list(LAYOUT) + list(ROOMS)
 def layout(kind, **o):
     """numbers for shot design, no bpy. marks: A centre, B / C left and right of it (0.9 m), D behind, E foreground edge, F far."""
     if kind in ROOMS:
-        r = ROOMS[kind]; w, d, h = r['size']; sx, sy = r['stage']; m = dict(theme=r['theme'], era=r['era'], ext=False, line=((0, .4), (0, d - .5)), stage=(sx, sy), key_scale=.10, z=0.0, bounds=(-w / 2 + .25, w / 2 - .25, -4.2, d - .3, .25, h - .3), size=r['size'])
+        r = ROOMS[kind]; w, d, h = r['size']; sx, sy = r['stage']; m = dict(theme=r['theme'], era=r['era'], ext=False, line=((0, .4), (0, d - .5)), stage=(sx, sy), key_scale=.17, z=0.0, bounds=(-w / 2 + .25, w / 2 - .25, -4.2, d - .3, .25, h - .3), size=r['size'])
     else: m = dict(z=0.0, key_scale=1.0); m.update(LAYOUT[kind])
     m.update({k: v for k, v in o.items() if k in ('theme', 'stage', 'bounds', 'line')}); x, y = m['stage']
     m['marks'] = dict(A=(x, y), B=(x - .9, y + .1), C=(x + .9, y + .1), D=(x - .4, y + 1.6), E=(x + .8, y - 2.6), F=(x, y + 6.0)); m['kind'] = kind; return m
@@ -310,10 +310,10 @@ def exhibition_hall(ctx, d=42.0, w=20.0, trim='#b5483a', iron='#e9dcb8', accent=
                 R.box((.1, bay, 1.0), (s * w / 2, ym, .5), T); R.box((w / 2 - nave, .05, .05), (s * (nave + w / 2) / 2, ym, 8.5), I); R.box((w / 2 - nave, .07, .07), (s * (nave + w / 2) / 2, y, 8.5), I)
             for k in range(1, 12): a = math.radians(180 * k / 12); R.box((.045, bay, .045), (nave * math.cos(a), ym, top + nave * math.sin(a)), I)   # purlins
             for q in range(1, 4): arc(nave, y + q * bay / 4, top, .035, I, seg=12, dp=.035)   # glazing bars
-    ye = ys[-1]   # end screen: a fan window over a balcony with the banner
-    for k in range(-5, 6): zt = top + math.sqrt(max(0, nave ** 2 - (k * nave / 5.5) ** 2)); R.box((.07, .07, zt - gz), (k * nave / 5.5, ye, (zt + gz) / 2), I)
-    for r in (nave * .35, nave * .68): arc(r, ye, top, .07, T, dp=.09)
-    R.box((2 * nave, .3, .5), (0, ye, gz - .1), A); R.box((2 * nave, .14, gz - .4), (0, ye + .3, (gz - .4) / 2), ml.get('wood', '#6a2f2a', region='screen')); R.box((3.4, .1, 3.2), (0, ye + .2, 1.6), ml.get('wood', '#3a2418', region='door'))
+    for ye, sg in ((ys[-1], 1), (ys[0] - .1, -1)):   # both ends closed: a fan window over a balcony, a panelled screen and doors below
+        for k in range(-5, 6): zt = top + math.sqrt(max(0, nave ** 2 - (k * nave / 5.5) ** 2)); R.box((.07, .07, zt - gz), (k * nave / 5.5, ye, (zt + gz) / 2), I)
+        for r in (nave * .35, nave * .68): arc(r, ye, top, .07, T, dp=.09)
+        R.box((2 * nave, .3, .5), (0, ye, gz - .1), A); R.box((2 * nave, .14, gz - .4), (0, ye + sg * .3, (gz - .4) / 2), ml.get('wood', '#6a2f2a', region='screen')); R.box((3.4, .1, 3.2), (0, ye + sg * .2, 1.6), ml.get('wood', '#3a2418', region='door'))
     cols = ('#a63a30', '#e6dcc0', '#2f5a86')
     for i, y in enumerate(ys[1:-1]):
         for s in (-1, 1):

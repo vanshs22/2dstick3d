@@ -31,8 +31,11 @@ SKILLS = [
 ]
 def route(brief):
     return [dict(skill=s['skill'], why=s['why'], tools=s['tools'], doc=s['doc']) for s in SKILLS if s['when'](brief)]
+def film_skills():
+    """the 15 working skills: skills/<name>/SKILL.md with the modules each one drives"""
+    import json; return json.load(open(os.path.join(ROOT, 'skills', 'index.json')))
 def verify():
-    miss = []
+    miss = [(k, t) for k, v in film_skills().items() for t in v + [f'skills/{k}/SKILL.md'] if not os.path.exists(os.path.join(ROOT, t))]
     for s in SKILLS:
         for t in s['tools']:
             if not os.path.exists(os.path.join(ROOT, t)): miss.append((s['skill'], t))

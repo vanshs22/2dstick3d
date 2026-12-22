@@ -1,0 +1,79 @@
+{
+ "id": "city",
+ "template": "env",
+ "theme": "bright_day",
+ "seed": 7,
+ "res": [
+  360,
+  640
+ ],
+ "samples": 24,
+ "subjects": {
+  "towers": [
+   [
+    -14,
+    20,
+    0
+   ],
+   [
+    14,
+    46,
+    34
+   ]
+  ]
+ },
+ "assets": [],
+ "shots": [
+  {
+   "id": "shot_019",
+   "shot": "LOW",
+   "subject": "towers",
+   "purpose": "future: Now people could trust a lift, and buildings began to climb.",
+   "camera": {
+    "loc": [
+     0.2,
+     -4.5,
+     1.3
+    ],
+    "target": [
+     0.1,
+     30,
+     10.5
+    ],
+    "lens": 19,
+    "fstop": 11,
+    "focus": 35.706
+   },
+   "faces": [],
+   "also": [],
+   "assets": [],
+   "narration": "Now people could trust a lift, and buildings began to climb.",
+   "chars": [
+    {
+     "id": "rider",
+     "act": "walk",
+     "expr": "happy",
+     "t": 0.3,
+     "pos": [
+      -0.6,
+      1.0,
+      0
+     ],
+     "face": [
+      5,
+      1.6
+     ]
+    }
+   ]
+  }
+ ],
+ "cast_dir": "/home/user/2dstick3d/skill/rick-stickman-blender/film_spec/otis_1854/../otis_cast",
+ "zfight_fix": false,
+ "zfight": false,
+ "scene_gate": false,
+ "bounds": null,
+ "env": {
+  "kind": "street_modern"
+ },
+ "clear_view": false
+}

@@ -1,0 +1,277 @@
+{
+ "hall": {
+  "id": "hall",
+  "summary": "iron-and-glass exhibition hall, 1854, the hoist stands in the nave",
+  "template": "env",
+  "template_opts": {
+   "env": {
+    "kind": "exhibition_hall"
+   },
+   "clear_view": false
+  },
+  "light": "hall_daylight",
+  "sources": [
+   "daylight"
+  ],
+  "ambience": "hall",
+  "seed": 3,
+  "assets": [],
+  "states": [
+   {
+    "id": "hoist",
+    "need": "hoist",
+    "kind": "hoist",
+    "location": "hall",
+    "at": [
+     -1.0,
+     14.0
+    ],
+    "opts": {
+     "p": 4.9
+    }
+   }
+  ],
+  "subjects": {
+   "hoist": [
+    [
+     -2.4,
+     13.1,
+     0
+    ],
+    [
+     2.8200000000000003,
+     14.9,
+     8.6
+    ]
+   ],
+   "otis": [
+    [
+     -1.5,
+     13.8,
+     4.9
+    ],
+    [
+     -0.6,
+     14.2,
+     6.9
+    ]
+   ],
+   "crowd": [
+    [
+     -3.2,
+     7.2,
+     0
+    ],
+    [
+     3.0,
+     9.4,
+     1.9
+    ]
+   ],
+   "spring": [
+    [
+     -2.0,
+     13.9,
+     7.4
+    ],
+    [
+     0.0,
+     14.1,
+     7.75
+    ]
+   ],
+   "teeth": [
+    [
+     -0.05,
+     13.9,
+     7.2
+    ],
+    [
+     0.2,
+     14.1,
+     7.6
+    ]
+   ],
+   "cutter": [
+    [
+     1.0,
+     13.8,
+     5.3
+    ],
+    [
+     2.52,
+     14.2,
+     7.4
+    ]
+   ],
+   "rope": [
+    [
+     0.95,
+     13.95,
+     6.0
+    ],
+    [
+     1.05,
+     14.05,
+     6.7
+    ]
+   ]
+  }
+ },
+ "warehouse": {
+  "id": "warehouse",
+  "summary": "a brick goods warehouse, some years earlier",
+  "template": "env",
+  "template_opts": {
+   "env": {
+    "kind": "factory",
+    "opts": {
+     "d": 26
+    }
+   },
+   "clear_view": false
+  },
+  "light": "factory_daylight",
+  "sources": [
+   "daylight"
+  ],
+  "ambience": "factory",
+  "seed": 5,
+  "assets": [],
+  "states": [
+   {
+    "id": "bad",
+    "need": "hoist",
+    "kind": "hoist",
+    "location": "warehouse",
+    "at": [
+     -0.5,
+     9.4
+    ],
+    "opts": {
+     "safety": false
+    }
+   }
+  ],
+  "subjects": {
+   "bad_hoist": [
+    [
+     -1.9,
+     8.5,
+     0
+    ],
+    [
+     1.6,
+     10.3,
+     5.3
+    ]
+   ]
+  }
+ },
+ "city": {
+  "id": "city",
+  "summary": "a present-day avenue of glass towers",
+  "template": "env",
+  "template_opts": {
+   "env": {
+    "kind": "street_modern"
+   },
+   "clear_view": false
+  },
+  "light": "bright_day",
+  "sources": [
+   "sun"
+  ],
+  "ambience": "modern",
+  "seed": 7,
+  "year": 2024,
+  "assets": [],
+  "subjects": {
+   "towers": [
+    [
+     -14,
+     20,
+     0
+    ],
+    [
+     14,
+     46,
+     34
+    ]
+   ]
+  }
+ },
+ "lobby": {
+  "id": "lobby",
+  "summary": "a present-day lift lobby",
+  "template": "env",
+  "template_opts": {
+   "env": {
+    "kind": "office_modern",
+    "opts": {
+     "size": [
+      5.6,
+      9.0,
+      3.6
+     ],
+     "dress": [
+      [
+       "cc0:potted_plant_02",
+       -2.1,
+       4.9,
+       0,
+       {
+        "height": 1.7
+       }
+      ],
+      [
+       "cc0:potted_plant_02",
+       2.1,
+       4.9,
+       40,
+       {
+        "height": 1.7
+       }
+      ]
+     ]
+    }
+   },
+   "clear_view": false
+  },
+  "light": "cool_interior",
+  "sources": [
+   "daylight",
+   "led"
+  ],
+  "ambience": "modern",
+  "seed": 8,
+  "year": 2024,
+  "assets": [],
+  "states": [
+   {
+    "id": "lift",
+    "need": "lift",
+    "kind": "lift_modern",
+    "location": "lobby",
+    "at": [
+     0,
+     6.0
+    ]
+   }
+  ],
+  "subjects": {
+   "lift": [
+    [
+     -0.9,
+     5.8,
+     0
+    ],
+    [
+     0.9,
+     7.6,
+     2.4
+    ]
+   ]
+  }
+ }
+}

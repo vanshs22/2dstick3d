@@ -6,11 +6,13 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import period_db as pdb, costume
 def spec_checks(d):
     J = lambda n: json.load(open(os.path.join(d, n + '.json'))); per = J('period'); year = per['year']; out = []
-    kinds = [a['kind'] for a in J('assets')['assets']] + [p['kind'] for p in J('props')['props']]; out += pdb.check_kinds(kinds, year)
+    out += [x for a in J('assets')['assets'] for x in pdb.check_kinds([a['kind']], a.get('year', year))] + pdb.check_kinds([p['kind'] for p in J('props')['props']], year)
     for s in J('shots')['shots']: out += [f'{s["id"]}: ' + x for x in pdb.check_text(s['visual_event'] + ' ' + ' '.join(s['sfx']), year)]
-    ch = J('characters'); out += costume.check({k: dict(cast=v.get('cast')) for k, v in ch.items()}, year)
+    ch = J('characters'); out += costume.check({k: dict(cast=v.get('cast'), **({'year': v['year']} if v.get('year') else {})) for k, v in ch.items()}, year)
     lt = ' '.join(per.get('light', [])).lower()
-    for s in J('lighting')['shots'].values():
+    ly = {k: v.get('year', year) for k, v in J('locations').items()}; sl = {s['id']: ly[s['location']] for s in J('shots')['shots']}
+    for sid, s in J('lighting')['shots'].items():
+        year = sl[sid]
         for src in s.get('sources', []):
             if year < 1925 and src in ('led', 'neon', 'fluorescent'): out.append(f'lighting source {src} is anachronistic in {year}')
     return out

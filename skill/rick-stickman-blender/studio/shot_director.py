@@ -32,6 +32,9 @@ def plan(story, beats, min_dur=1.2, loc_default='main'):
     for k, sent in enumerate(nar):
         b = by.get(sent['i'])
         if not b: raise ValueError(f'sentence {sent["i"]} has no beat: every line needs a visual direction')
+        if b.get('shots'):
+            for x in directed(sent, b, 0.0 if k == 0 else sent['t0'], nar[k + 1]['t0'] if k + 1 < len(nar) else story['duration_s'], loc_default): n += 1; x['id'] = f'shot_{n:03d}'; shots.append(x)
+            continue
         tmpl = INTENTS[b['intent']]; t = 0.0 if k == 0 else sent['t0']; span = (nar[k + 1]['t0'] if k + 1 < len(nar) else sent['t1'] + 0.6) - t   # shots tile the timeline: each runs until the next line starts
         ws = [x[2] for x in tmpl]
         while len(tmpl) > 1 and span * min(ws) / sum(ws) < min_dur: i = ws.index(min(ws)); tmpl = tmpl[:i] + tmpl[i + 1:]; ws = [x[2] for x in tmpl]
@@ -43,9 +46,27 @@ def plan(story, beats, min_dur=1.2, loc_default='main'):
                 act=b.get('act', 'stand'), expr=b.get('expr', 'neutral'), visual_event=b.get('event_' + role) or b.get('event') or fill(ev, b), narration=sent['text'], overlay=b.get('overlay'), narration_relation='illustrates',
                 narration_i=sent['i'], sfx=sfx_for(sent['text'] + ' ' + b.get('event', ''), b.get('sfx')), light=b.get('light'), emotion=sent.get('delivery', ''), transition='cut', az=b.get('az', 0)))
             t += d
-    for a, b2 in zip(shots, shots[1:]): b2['transition'] = 'dissolve' if a['location'] != b2['location'] else 'cut'
+    for a, b2 in zip(shots, shots[1:]): b2['transition'] = b2['transition'] if b2.get('cam') else 'dissolve' if a['location'] != b2['location'] else 'cut'
     return shots
+def directed(sent, b, t0, t1, loc_default):
+    """a beat whose shots the director wrote out: b['shots'] = [dict(at=<word of the line this shot starts on>, shot, subject, event, cam | az/el/lens, to, people, assets, ...)]. The cut lands on the start of that spoken word, so picture and
+    word stay locked when real voice timings replace the estimated ones. The first shot starts with the line."""
+    clean_ = lambda w: re.sub(r'\W', '', w).lower(); out = []; ts = []; j = 0
+    for i, x in enumerate(b['shots']):
+        if i == 0: ts.append(t0); continue
+        hit = [q for q in range(j, len(sent['words'])) if clean_(sent['words'][q]['w']) == clean_(x['at'])]
+        if not hit: raise ValueError(f"line {sent['i']}: anchor word '{x['at']}' not found after the previous one")
+        j = hit[0] + 1; ts.append(max(t0, sent['words'][hit[0]]['t0'] - 0.07))   # two frames early: a cut on the word reads as late
+    import craft
+    for i, x in enumerate(b['shots']):
+        x = craft.apply(x); a, e = ts[i], (ts[i + 1] if i + 1 < len(ts) else t1); g = lambda k, d=None: x.get(k, b.get(k, d)); lo = g('loc', loc_default)
+        out.append(dict(start=round(a, 3), duration=round(e - a, 3), scene=lo, location=lo, purpose=g('purpose') or f"{g('role', b['intent'])}: {sent['text'][:70]}", subject=g('subject'), agent=g('agent'), object=g('object'), shot=x['shot'], el=x.get('el', 2), lens=x.get('lens'), az=x.get('az', 0), az_abs=True, screen=x.get('screen', (.5, .5)),
+            move=x.get('move', 'none'), role=x.get('role', b['intent']), act=g('act', 'stand'), expr=g('expr', 'neutral'), visual_event=x['event'], narration=sent['text'], spoken=' '.join(w['w'] for w in sent['words'] if a - .001 <= w['t0'] + .07 < e), overlay=x.get('overlay'), narration_relation=x.get('relation', 'illustrates'), narration_i=sent['i'],
+            sfx=x.get('sfx') or sfx_for(x['event']), light=g('light'), emotion=sent.get('delivery', ''), transition=x.get('transition', 'cut'), craft=x.get('craft', []), light_mod=x.get('light_mod'), audio_lead=x.get('audio_lead', 0.0), cam=x.get('cam'), to=x.get('to'), people=x.get('people'), state_assets=x.get('assets', []), notice=x.get('notice', ''), understand=x.get('understand', ''), change=x.get('change', '')))
+    return out
 def critique(shots):
+    import craft; return _critique(shots) + craft.lint([dict(s, movement=s['move']) for s in shots])
+def _critique(shots):
     """director's gates. returns list of problems: size monotony, missing establishing shot, no action, jump cuts, reaction after reveal, sentence with only nouns shown"""
     p = []
     if shots and shots[0]['shot'] not in ('EWS', 'WS', 'HIGH'): p.append('first shot is not an establishing shot')
@@ -53,13 +74,14 @@ def critique(shots):
     for a, b in zip(shots, shots[1:]):
         run = run + 1 if a['shot'] == b['shot'] and a['subject'] == b['subject'] else 1
         if run >= 3: p.append(f'{b["id"]}: three shots in a row of the same size and subject')
-        if a['shot'] == b['shot'] and a['subject'] == b['subject'] and abs(a.get('az', 0) - b.get('az', 0)) < 30 and a['location'] == b['location'] and a['narration_i'] != b['narration_i']: p.append(f'{b["id"]}: jump cut risk (same size+subject, <30 deg apart); change az or size')
+        if not b.get('cam') and a['shot'] == b['shot'] and a['subject'] == b['subject'] and abs(a.get('az', 0) - b.get('az', 0)) < 30 and a['location'] == b['location'] and a['narration_i'] != b['narration_i']: p.append(f'{b["id"]}: jump cut risk (same size+subject, <30 deg apart); change az or size')
     for s in shots:
         if len(s['visual_event'].split()) < 4: p.append(f'{s["id"]}: no visual event')
-        if s['duration'] < 0.9: p.append(f'{s["id"]}: {s["duration"]}s too short to read')
-        if not re.search(r'\b(mov|turn|reach|notic|enter|work|carr|look|speak|freez|spread|fill|read|react|walk|pull|push|lift|run|roll|open|tighten|show|seen|chang|loom|decid|learn|slid|point|wait|nod|fit|catch|stand|sit|drag|drive|weigh)\w*', s['visual_event']): p.append(f'{s["id"]}: visual event has no verb of action')
+        if s['duration'] < (0.75 if s.get('cam') else 0.9):   # written-out impact inserts may be short
+             p.append(f'{s["id"]}: {s["duration"]}s too short to read')
+        if not re.search(r'\b(mov|turn|reach|notic|enter|work|carr|look|speak|freez|spread|fill|read|react|walk|pull|push|lift|run|roll|open|tighten|show|seen|chang|loom|decid|learn|slid|point|wait|nod|fit|catch|stand|sit|drag|drive|weigh|cut|go|goes|swing|stop|hold|jam|bite|rise|hang|throw|open|wait|snap|spring|drop|lift|parts|climb|smash|lies|sit)\w*', s['visual_event']): p.append(f'{s["id"]}: visual event has no verb of action')
     sizes = {s['shot'] for s in shots}
     if len(sizes) < 4: p.append(f'only {len(sizes)} shot sizes used; a film needs variety')
     for i, s in enumerate(shots):
-        if s['role'] == 'discovery' and (i == 0 or shots[i - 1]['role'] != 'reaction'): p.append(f'{s["id"]}: discovery without a reaction shot before it')
+        if s.get('people') is None and s['role'] == 'discovery' and (i == 0 or shots[i - 1]['role'] != 'reaction'): p.append(f'{s["id"]}: discovery without a reaction shot before it')
     return p

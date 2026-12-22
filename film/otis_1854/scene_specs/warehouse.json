@@ -1,0 +1,187 @@
+{
+ "id": "warehouse",
+ "template": "env",
+ "theme": "factory_daylight",
+ "seed": 5,
+ "res": [
+  360,
+  640
+ ],
+ "samples": 24,
+ "subjects": {
+  "bad_hoist": [
+   [
+    -1.9,
+    8.5,
+    0
+   ],
+   [
+    1.6,
+    10.3,
+    5.3
+   ]
+  ]
+ },
+ "assets": [],
+ "shots": [
+  {
+   "id": "shot_004",
+   "shot": "LOW",
+   "subject": "bad_hoist",
+   "purpose": "memory: Everyone below knew what happened when a hoist rope broke.",
+   "camera": {
+    "loc": [
+     1.3,
+     3.6,
+     1.0
+    ],
+    "target": [
+     0.35,
+     9.2,
+     2.2
+    ],
+    "lens": 20,
+    "fstop": 8,
+    "roll": 11,
+    "focus": 5.805
+   },
+   "faces": [],
+   "also": [],
+   "assets": [
+    {
+     "id": "bad",
+     "kind": "hoist",
+     "at": [
+      -0.5,
+      9.4
+     ],
+     "opts": {
+      "p": 2.3,
+      "h": 5.3,
+      "rope": "broken",
+      "safety": false,
+      "staging": false,
+      "load": 4
+     }
+    }
+   ],
+   "narration": "Everyone below knew what happened when a hoist rope broke.",
+   "chars": [
+    {
+     "id": "hand",
+     "act": "shrug",
+     "expr": "shock",
+     "roll": -9,
+     "action": "react",
+     "phase": "main",
+     "pos": [
+      1.35,
+      7.9,
+      0
+     ],
+     "face": [
+      -0.5,
+      7.2
+     ]
+    }
+   ],
+   "light_mod": {
+    "grade": {
+     "sat_mul": 0.55
+    }
+   }
+  },
+  {
+   "id": "shot_005",
+   "shot": "WS",
+   "subject": "bad_hoist",
+   "purpose": "wreck: The platform fell, and everything on it.",
+   "camera": {
+    "loc": [
+     -0.9,
+     4.3,
+     2.3
+    ],
+    "target": [
+     0.35,
+     9.0,
+     0.85
+    ],
+    "lens": 22,
+    "fstop": 8,
+    "focus": 5.075
+   },
+   "faces": [],
+   "also": [],
+   "assets": [
+    {
+     "id": "bad",
+     "kind": "hoist",
+     "at": [
+      -0.5,
+      9.4
+     ],
+     "opts": {
+      "p": 0.16,
+      "h": 5.3,
+      "rope": "broken",
+      "safety": false,
+      "staging": false,
+      "load": 5
+     }
+    }
+   ],
+   "narration": "The platform fell, and everything on it.",
+   "chars": [
+    {
+     "id": "hand",
+     "act": "idle",
+     "expr": "shock",
+     "hands": {
+      "R": {
+       "local": [
+        0.12,
+        0.95
+       ]
+      },
+      "L": {
+       "local": [
+        -0.12,
+        0.95
+       ]
+      }
+     },
+     "grip": "open",
+     "action": "gasp",
+     "phase": "contact",
+     "pos": [
+      1.25,
+      8.1,
+      0
+     ],
+     "face": [
+      -0.6,
+      7.0
+     ]
+    }
+   ],
+   "light_mod": {
+    "grade": {
+     "sat_mul": 0.55
+    }
+   }
+  }
+ ],
+ "cast_dir": "/home/user/2dstick3d/skill/rick-stickman-blender/film_spec/otis_1854/../otis_cast",
+ "zfight_fix": false,
+ "zfight": false,
+ "scene_gate": false,
+ "bounds": null,
+ "env": {
+  "kind": "factory",
+  "opts": {
+   "d": 26
+  }
+ },
+ "clear_view": false
+}

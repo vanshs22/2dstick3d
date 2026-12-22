@@ -18,30 +18,41 @@ def compile_shots(world, shots, aspect=9 / 16):
         obj = s.get('object'); opts = world['locations'][loc]['subjects'].get(obj) if obj else None
         if opts and obj != subj and s['shot'] in ('WS', 'MWS', 'MS', 'TWO', 'OTS', 'HIGH'): pts = list(pts) + [tuple(q) for q in opts]   # the story object is framed WITH the person acting on it
         cam = cg.place(s['shot'], pts, az=s.get('az', 0), el=s.get('el', 2), aspect=aspect, purpose=s['purpose'], screen=tuple(s.get('screen', (0.5, 0.5))), lens=s.get('lens'))
-        locd = world['locations'][loc]; notes = []
-        if s.get('subject') in world['characters'] and world['characters'][s['subject']]['at'].get(loc) and s['shot'] in ('MWS', 'MS', 'MCU', 'CU', 'TWO', 'OTS') and not s.get('az_abs'):
+        locd = world['locations'][loc]; notes = []; end = None
+        if s.get('cam'): cam = _cam(s['cam'], s, aspect); end = _cam({**{k: v for k, v in s['cam'].items() if k not in s['to']}, **s['to']}, s, aspect) if s.get('to') else None
+        if s.get('subject') in world['characters'] and world['characters'][s['subject']]['at'].get(loc) and s['shot'] in ('MWS', 'MS', 'MCU', 'CU', 'TWO', 'OTS') and not s.get('az_abs') and not s.get('cam'):
             st = world['characters'][s['subject']]['at'][loc]; fx, fy = st['face'][0] - st['pos'][0], st['face'][1] - st['pos'][1]
             if math.hypot(fx, fy) > 1e-3:   # character-facing: put the camera in front of where the character looks (3/4 view), never behind them. az: camera direction = (sin az, -cos az)
                 base = math.degrees(math.atan2(fx, -fy)); off = max(-40.0, min(40.0, float(s.get('az', 25) or 25))); az2 = base + (off if abs(off) >= 15 else (25 if off >= 0 else -25))
                 cam = cg.place(s['shot'], pts, az=az2, el=s.get('el', 2), aspect=aspect, purpose=s['purpose'], screen=tuple(s.get('screen', (0.5, 0.5))), lens=s.get('lens')); notes.append(f'camera faces character (az {az2:.0f})')
-        if locd.get('bounds'):
+        if locd.get('bounds') and not s.get('cam'):
             cam, nt = cg.fit_in_bounds(cam, pts, locd['bounds']); notes += [nt] if nt else []
         ch = {}
         for cid, c in world['characters'].items():
             st = c['at'].get(loc)
             if not st: continue
             if s.get('agent') == cid or cid in s.get('cast', []) or (subj == cid): ch[cid] = dict(act=s['act'] if s.get('agent') == cid or subj == cid else 'stand', expr=s['expr'] if s.get('agent') == cid or subj == cid else 'neutral', pos=st['pos'], face=st['face'])
-        mv = s['move']; a = dict(loc=[round(v, 3) for v in cam['loc']], tgt=[round(v, 3) for v in cam['target']], lens=round(cam['lens'], 1), fstop=cam['fstop'])
-        must = [subj] + ([s['agent']] if s.get('agent') and s['agent'] != subj and s['shot'] not in ('ECU', 'POV') else [])
+        if s.get('people') is not None: ch = {cid: dict({'act': 'idle', 'expr': 'neutral'}, **world['characters'].get(cid, {}).get('base', {}), **v) for cid, v in s['people'].items()}
+        mv = s['move']; a = dict(loc=[round(v, 3) for v in cam['loc']], tgt=[round(v, 3) for v in cam['target']], lens=round(cam['lens'], 1), fstop=cam['fstop'], **({'focus': cam['focus']} if s.get('cam') and cam.get('focus') else {}), **({'roll': cam['roll']} if cam.get('roll') else {}))
+        must = [subj] + ([s['agent']] if s.get('agent') and s['agent'] != subj and s['agent'] in ch and s['shot'] not in ('ECU', 'POV') else [])
         out.append(dict(id=s['id'], start=s['start'], duration=s['duration'], scene=s['scene'], location=loc, purpose=s['purpose'], visual_objective=s['purpose'], subject=subj, size=s['shot'] if s['shot'] in ('EWS', 'WS', 'MS', 'MCU', 'CU', 'ECU') else {'MWS': 'MS', 'HIGH': 'WS', 'LOW': 'WS', 'POV': 'MS', 'TWO': 'MS', 'OTS': 'MS'}[s['shot']],
-            shot=s['shot'], angle=ANGLE.get(s['shot'], 'eye'), movement=mv, camera=a, camera_notes=notes, characters=ch, state=s.get('state', {}), must_see=must, keys=[], composition=f"{s['shot']} subject at {tuple(s.get('screen', (0.5, 0.5)))}", transition=s['transition'], lighting=s.get('light') or world['locations'][loc].get('light', 'bright_day'),
+            shot=s['shot'], angle=ANGLE.get(s['shot'], 'eye'), movement=mv, camera=a, camera_notes=notes, characters=ch, state=s.get('state', {}), must_see=must, keys=[], craft=s.get('craft', []), light_mod=s.get('light_mod'), audio_lead=s.get('audio_lead', 0.0), camera_end=dict(loc=[round(v, 3) for v in end['loc']], tgt=[round(v, 3) for v in end['target']], lens=round(end['lens'], 1)) if end else None, assets=s.get('state_assets', []), spoken=s.get('spoken', s['narration']), notice=s.get('notice', ''), understand=s.get('understand', ''), change=s.get('change', ''), char_scale=locd.get('char_scale', 1.2 if locd.get('template') == 'env' else 1.0), composition=f"{s['shot']} subject at {tuple(s.get('screen', (0.5, 0.5)))}", transition=s['transition'], lighting=s.get('light') or world['locations'][loc].get('light', 'bright_day'),
             narration=s['narration'], overlay=s.get('overlay'), narration_i=s['narration_i'], narration_relation=s['narration_relation'], visual_event=s['visual_event'], sfx=s['sfx'], emotion=s['emotion'], role=s['role'], action=dict(agent=s.get('agent'), act=s['act'], object=s.get('object'), event=s['visual_event'])))
     return out
+def _cam(c, s, aspect):
+    """a director's explicit camera: {crane: (near, far, {opts})} or loc / target / lens / fstop / focus_on"""
+    if c.get('crane'): n, f, o = c['crane']; return cg.crane(n, f, aspect=aspect, purpose=s['purpose'], **o)
+    fo = c.get('focus_on', c['target']); return dict(shot=s['shot'], loc=tuple(c['loc']), target=tuple(c['target']), lens=c['lens'], fstop=c.get('fstop', cg.SHOTS[s['shot']]['dof']), focus=round(math.dist(c['loc'], fo), 3), aspect=aspect, purpose=s['purpose'], roll=c.get('roll', 0))
 def animation_tracks(shots):
     A = {}
     for s in shots:
         tr = dict(characters={c: dict(act=v['act'], expr=v['expr'], t0=0.0, t1=s['duration'], anticipation=0.12 if v['act'] not in ('stand',) else 0.0) for c, v in s['characters'].items()},
-                  camera=dict(move=s['movement'], ease='smooth', start=s['camera']['loc'], end=_end(s['camera'], s['movement'])), objects=[], environment=[])
+                  camera=dict(move=s['movement'], ease='smooth', start=s['camera']['loc'], end=(s.get('camera_end') or {}).get('loc') or _end(s['camera'], s['movement']), end_target=(s.get('camera_end') or {}).get('tgt'), end_lens=(s.get('camera_end') or {}).get('lens')), objects=[], environment=[])
+        for c, v in s['characters'].items():   # four-phase keys for every named action (tools/actions.py)
+            if v.get('action'):
+                import actions; h = v.get('hands') or {}; tg = next((q for q in h.values() if not isinstance(q, dict)), None)
+                tr['characters'][c].update(action=v['action'], storyboard_phase=v['phase'], keys=[dict(frame=f, **{k: w for k, w in q.items() if k not in ('action',)}) for f, q in actions.track(v['action'], 0.0, s['duration'], target=tg or [v['pos'][0] + .4, v['pos'][1], (v['pos'] + [0])[2] + 1.0])])
+        for a in s.get('assets', []): tr['objects'].append(dict(id=a.get('id', a['kind']), kind=a['kind'], state=a.get('opts', {}), t0=0.0, t1=s['duration']))
         if s['action'].get('object'): tr['objects'].append(dict(id=s['action']['object'], event=s['action']['event'], t0=0.0, t1=s['duration'], ease='smooth'))
         A[s['id']] = tr
     return dict(fps=30, deterministic=True, shots=A)
@@ -83,8 +94,7 @@ def validate(d):
         if not str(r.get('source', '')).startswith('http'): err.append(f'research ref: source is not a URL: {r.get("source")}')
     for f in J['story']['facts']:
         if f['status'] != 'verified' and not f.get('uncertainty'): err.append(f'fact {f["id"]}: status {f["status"]} needs an uncertainty note')
-    kinds = [a['kind'] for a in J['assets']['assets']] + [p['kind'] for p in J['props']['props']]
-    for e in pdb.check_kinds(kinds, year): (err if e.startswith('ANACH') else warn).append('assets/props: ' + e)
+    for e in [x for a in J['assets']['assets'] for x in pdb.check_kinds([a['kind']], a.get('year', year))] + pdb.check_kinds([p['kind'] for p in J['props']['props']], year): (err if e.startswith('ANACH') else warn).append('assets/props: ' + e)
     for e in pdb.check_text(' '.join(n['text'] for n in J['story']['narration']), year): err.append('narration: ' + e)
     try: import lighting_rigs as lr; rigs = set(lr.RIGS)
     except Exception: rigs = None

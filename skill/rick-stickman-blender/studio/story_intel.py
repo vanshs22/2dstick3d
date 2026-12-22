@@ -88,7 +88,7 @@ def develop(brief, script_lines, beats):
     hook = pick_hook(brief); struct = choose_structure(brief); sents = script_lines
     e, w = lint_script([clean(s) for s in sents]); c = check_claims(sents, brief.get('facts', []))
     if e or c: raise ValueError('script rejected: ' + '; '.join(e + c))
-    tm, dur = timing(sents); tens = arc(len(sents))
+    tm, dur = timing(sents, **brief.get('voice', {})); tens = arc(len(sents))
     for t, k in zip(tm, tens): t['tension'] = k; t['delivery'] = delivery(t['text'], k)
     return dict(title=brief['title'], topic=brief['topic'], year=brief['year'], region=brief['region'], kind=classify(brief), structure=dict(name=struct, stages=STRUCTURES[struct]), hook=hook,
         facts=brief.get('facts', []), beats=beats, narration=tm, duration_s=dur, warnings=w, audience=brief.get('audience', 'general'), creative_reconstructions=brief.get('reconstructions', []))

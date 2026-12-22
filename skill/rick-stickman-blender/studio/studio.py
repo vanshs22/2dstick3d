@@ -15,14 +15,14 @@ def produce(M, out):
     cast, cinfo = costume.cast_for(year, M.ROLES)
     shots = sd.plan(story, M.BEATS); issues = sd.critique(shots)
     if issues: raise ValueError('shot director critique: ' + '; '.join(issues))
-    world = dict(locations=M.WORLD['locations'], characters={c: dict(at=M.WORLD['stage'][c]) for c in M.ROLES})
+    world = dict(locations=M.WORLD['locations'], characters={c: dict(at=M.WORLD.get('stage', {}).get(c, {})) for c in M.ROLES})
     comp = fs.compile_shots(world, shots)
     lights = {s['id']: dict(rig=s['lighting'], sources=M.WORLD['locations'][s['location']].get('sources', [])) for s in comp}
     locs = {k: dict(id=k, **{a: b for a, b in v.items() if a != 'subjects'}, subjects=v['subjects']) for k, v in M.WORLD['locations'].items()}
-    chars = {c: dict(id=c, role=M.ROLES[c].get('role', ''), costume=M.ROLES[c].get('costume', ''), cast=cast[c]['cast'], who=cast[c]['who'], age_range=M.ROLES[c].get('age', 'adult'), height_m=M.ROLES[c].get('height_m', 1.75), personality=M.ROLES[c].get('personality', ''), emotional_range=M.ROLES[c].get('range', ''),
+    chars = {c: dict(id=c, **({'year': M.ROLES[c]['year']} if M.ROLES[c].get('year') else {}), role=M.ROLES[c].get('role', ''), costume=M.ROLES[c].get('costume', ''), cast=cast[c]['cast'], who=cast[c]['who'], age_range=M.ROLES[c].get('age', 'adult'), height_m=M.ROLES[c].get('height_m', 1.75), personality=M.ROLES[c].get('personality', ''), emotional_range=M.ROLES[c].get('range', ''),
         distinctive=M.ROLES[c].get('distinct', ''), period_context=f'{year}, {B["region"]}; wardrobe era {cinfo["era"]}') for c in M.ROLES}
     plan_ = ap.plan(M.NEEDS, year)
-    assets = dict(assets=[dict(id=a['id'], kind=a['kind'], location=a['location'], at=a['at'], yaw=a.get('yaw', 0), opts=a.get('opts', {}), decision=next((d['decision'] for d in plan_ if d['id'] == a.get('need')), 'REUSE'), source='tools/period_assets.py / assets_lib.py') for l in M.WORLD['locations'].values() for a in l['assets']], decisions=plan_)
+    assets = dict(assets=[dict(year=l.get('year', year), id=a['id'], kind=a['kind'], location=a['location'], at=a['at'], yaw=a.get('yaw', 0), opts=a.get('opts', {}), decision=next((d['decision'] for d in plan_ if d['id'] == a.get('need')), 'REUSE'), source='tools/period_assets.py / assets_lib.py') for l in M.WORLD['locations'].values() for a in l['assets'] + l.get('states', [])], decisions=plan_)
     props = dict(props=[dict(id=p['id'], kind=p['kind'], location=p['location'], at=p['at']) for l in M.WORLD['locations'].values() for p in l.get('props', [])])
     bible = vb.make(B, story, list(chars.values()), list(locs.values()), out)
     canon = dict(story=story, research=dict(references=M.REFS, claims=[f for f in story['facts']]), period=period, visual_bible=bible, characters=chars, locations=locs, assets=assets, props=props,
@@ -41,7 +41,10 @@ def scene_specs(out, M, comp):
         sh = []
         for s in [x for x in comp if x['location'] == lid]:
             c = s['camera']; sh.append(dict(id=s['id'], shot=s['shot'], subject=s['subject'], purpose=s['purpose'], camera=dict(loc=c['loc'], target=c['tgt'], lens=c['lens'], fstop=c['fstop']), faces=[], also=[a for a in [s['action'].get('agent')] if a and a != s['subject'] and a in L['subjects']],
-                chars=[dict(id=k, act=v['act'], expr=v['expr'], pos=v['pos'], face=v['face']) for k, v in s['characters'].items()]))
+                assets=s.get('assets', []), narration=s['narration'], chars=[dict(id=k, **v) for k, v in s['characters'].items()]))
+            if s.get('light_mod'): sh[-1]['light_mod'] = s['light_mod']
+            if c.get('roll'): sh[-1]['camera']['roll'] = c['roll']
+            if c.get('focus'): sh[-1]['camera']['focus'] = c['focus']
         spec = dict(id=lid, template=L['template'], theme=L.get('light', 'bright_day'), seed=L.get('seed', 7), res=[360, 640], samples=24, subjects=L['subjects'], assets=[dict(kind=a['kind'], at=a['at'], yaw=a.get('yaw', 0), z=a.get('z', 0.0), opts=a.get('opts', {}), subject=a.get('subject', False), clear=a.get('clear', 0), layer=a.get('layer', 'main_structures')) for a in L['assets']],
             shots=sh, cast_dir=M.WORLD.get('cast_dir'), zfight_fix=False, zfight=False, scene_gate=False, bounds=L.get('bounds'), **L.get('template_opts', {}))
         json.dump(spec, open(os.path.join(d, lid + '.json'), 'w'), indent=1)
@@ -60,8 +63,16 @@ def main(a):
     elif a[0] == 'cast':   # cast <film_dir> <cast_dir>: list the poses the final cameras need, dump them from the kit (Remotion CastDump), pack for Blender. Re-run after any camera / staging change.
         import subprocess; film, cd = a[1], a[2]; T = os.path.join(HERE_T, 'kit_cast.py'); sh = os.path.join(film, 'shots.json'); kit = os.path.abspath(os.path.join(HERE_T, '..', '..', '..', 'experimental', 'mromi_style', 'kit'))
         subprocess.check_call([sys.executable, T, 'list', sh, cd, '--cast', os.path.join(film, 'cast.json')]); n = len(json.load(open(os.path.join(cd, 'index.json')))); log = os.path.join(cd, 'dump.log')
-        with open(log, 'w') as f: subprocess.check_call(['npx', 'remotion', 'render', 'src/index.ts', 'CastDump', os.path.join(cd, 'dump.mp4'), f'--frames=0-{n - 1}', f'--props={os.path.abspath(os.path.join(cd, "cast.json"))}', '--log=verbose', '--concurrency=1'], cwd=kit, env=dict(os.environ, VIDEO='25_toaster'), stdout=f, stderr=subprocess.STDOUT)
+        # three renders side by side over separate frame ranges, logs joined in order for the packer
+        k = max(1, min(3, n // 4)); R = [(n * i // k, n * (i + 1) // k - 1) for i in range(k)]; jobs = []
+        for i, (f0, f1) in enumerate(R):
+            f = open(f'{log}.{i}', 'w'); jobs.append((f, subprocess.Popen(['npx', 'remotion', 'render', 'src/index.ts', 'CastDump', os.path.abspath(os.path.join(cd, f'dump{i}.mp4')), f'--frames={f0}-{f1}', f'--props={os.path.abspath(os.path.join(cd, "cast.json"))}', '--log=verbose', '--concurrency=1'], cwd=kit, env=dict(os.environ, VIDEO='25_toaster'), stdout=f, stderr=subprocess.STDOUT)))
+        bad = [i for i, (f, j) in enumerate(jobs) if j.wait() != 0]
+        if bad: raise RuntimeError(f'cast dump part(s) {bad} failed: see {log}.N')
+        with open(log, 'w') as f: [f.write(open(f'{log}.{i}').read()) for i in range(k)]
         subprocess.check_call([sys.executable, os.path.join(HERE_T, 'chardump_pack.py'), cd, log]); print('cast packed', n, 'poses')
+    elif a[0] == 'approval':   # approval <film_dir> <images_dir> out.jpg : the storyboard contact sheet that is signed before a video render
+        import storyboard_sheet as ss; print(*ss.approval(a[1], a[2], a[3]))
     elif a[0] == 'sheet':
         import storyboard_sheet as ss; print(ss.make(a[1], a[2], a[3]))
 if __name__ == '__main__': main(sys.argv[1:])

@@ -1,0 +1,2783 @@
+{
+ "shots": [
+  {
+   "id": "shot_001",
+   "start": 0.0,
+   "duration": 2.513,
+   "scene": "hall",
+   "location": "hall",
+   "purpose": "hook: In 1854, a man stood high above a New York crowd and ordered his own r",
+   "visual_objective": "hook: In 1854, a man stood high above a New York crowd and ordered his own r",
+   "subject": "hoist",
+   "size": "EWS",
+   "shot": "EWS",
+   "angle": "high",
+   "movement": "push",
+   "camera": {
+    "loc": [
+     2.5,
+     -2.6,
+     5.9
+    ],
+    "tgt": [
+     -0.3,
+     14,
+     4.0
+    ],
+    "lens": 20,
+    "fstop": 11,
+    "focus": 16.941
+   },
+   "camera_notes": [],
+   "characters": {
+    "lady": {
+     "act": "idle",
+     "expr": "worried",
+     "t": 0.0,
+     "pos": [
+      -2.35,
+      8.3,
+      0
+     ],
+     "face": [
+      -1.0,
+      14.0
+     ]
+    },
+    "gent": {
+     "act": "idle",
+     "expr": "worried",
+     "t": 0.37,
+     "pos": [
+      -1.45,
+      7.5,
+      0
+     ],
+     "face": [
+      -1.0,
+      14.0
+     ]
+    },
+    "rose": {
+     "act": "idle",
+     "expr": "worried",
+     "t": 0.74,
+     "pos": [
+      0.35,
+      7.3,
+      0
+     ],
+     "face": [
+      -1.0,
+      14.0
+     ]
+    },
+    "dandy": {
+     "act": "idle",
+     "expr": "worried",
+     "t": 0.10999999999999988,
+     "pos": [
+      1.35,
+      8.2,
+      0
+     ],
+     "face": [
+      -1.0,
+      14.0
+     ]
+    },
+    "kid": {
+     "act": "idle",
+     "expr": "worried",
+     "t": 0.48,
+     "pos": [
+      -0.5,
+      8.6,
+      0
+     ],
+     "face": [
+      -1.0,
+      14.0
+     ]
+    },
+    "porter": {
+     "act": "idle",
+     "expr": "worried",
+     "t": 0.8500000000000001,
+     "pos": [
+      2.35,
+      7.4,
+      0
+     ],
+     "face": [
+      -1.0,
+      14.0
+     ]
+    },
+    "showman": {
+     "act": "idle",
+     "expr": "worried",
+     "t": 0.21999999999999975,
+     "pos": [
+      -3.2,
+      9.3,
+      0
+     ],
+     "face": [
+      -1.0,
+      14.0
+     ]
+    },
+    "clerk": {
+     "act": "idle",
+     "expr": "worried",
+     "t": 0.5899999999999999,
+     "pos": [
+      3.0,
+      9.0,
+      0
+     ],
+     "face": [
+      -1.0,
+      14.0
+     ]
+    },
+    "otis": {
+     "act": "proud",
+     "expr": "neutral",
+     "pos": [
+      -1.12,
+      14.0,
+      4.9
+     ],
+     "face": [
+      -1.0,
+      8.0
+     ]
+    },
+    "cutter": {
+     "act": "idle",
+     "expr": "neutral",
+     "roll": -8,
+     "hands": {
+      "R": {
+       "local": [
+        0.02,
+        1.12
+       ]
+      },
+      "L": {
+       "local": [
+        -0.1,
+        1.02
+       ]
+      }
+     },
+     "grip": "fist",
+     "held": {
+      "kind": "axe",
+      "hand": "R",
+      "deg": -125
+     },
+     "action": "chop",
+     "phase": "anticipation",
+     "pos": [
+      2.12,
+      14.0,
+      5.3
+     ],
+     "face": [
+      -1.88,
+      14.0
+     ],
+     "view": "side",
+     "dir": -1
+    }
+   },
+   "state": {},
+   "must_see": [
+    "hoist",
+    "otis"
+   ],
+   "keys": [],
+   "craft": [],
+   "light_mod": null,
+   "audio_lead": 0.0,
+   "camera_end": {
+    "loc": [
+     1.7,
+     0.2,
+     5.7
+    ],
+    "tgt": [
+     -0.3,
+     14,
+     4.0
+    ],
+    "lens": 20
+   },
+   "assets": [
+    {
+     "id": "hoist",
+     "kind": "hoist",
+     "at": [
+      -1.0,
+      14.0
+     ],
+     "opts": {
+      "p": 4.9,
+      "rope": "taut"
+     }
+    }
+   ],
+   "spoken": "In 1854, a man stood high above a New York crowd and",
+   "notice": "the small figure at the top",
+   "understand": "someone is about to do something dangerous, in public, on purpose",
+   "change": "the axe is already going up",
+   "char_scale": 1.2,
+   "composition": "EWS subject at (0.5, 0.5)",
+   "transition": "cut",
+   "lighting": "hall_daylight",
+   "narration": "In 1854, a man stood high above a New York crowd and ordered his own rope cut.",
+   "overlay": null,
+   "narration_i": 0,
+   "narration_relation": "illustrates",
+   "visual_event": "a man stands on a raised platform in a great glass hall while a second man lifts an axe beside his rope",
+   "sfx": [
+    "large hall murmur",
+    "rope creak"
+   ],
+   "emotion": "calm, warm",
+   "role": "hook",
+   "action": {
+    "agent": "otis",
+    "act": "stand",
+    "object": "hoist",
+    "event": "a man stands on a raised platform in a great glass hall while a second man lifts an axe beside his rope"
+   }
+  },
+  {
+   "id": "shot_002",
+   "start": 2.513,
+   "duration": 1.372,
+   "scene": "hall",
+   "location": "hall",
+   "purpose": "order: In 1854, a man stood high above a New York crowd and ordered his own r",
+   "visual_objective": "order: In 1854, a man stood high above a New York crowd and ordered his own r",
+   "subject": "hoist",
+   "size": "MS",
+   "shot": "TWO",
+   "angle": "eye",
+   "movement": "none",
+   "camera": {
+    "loc": [
+     0.55,
+     6.6,
+     4.6
+    ],
+    "tgt": [
+     0.6,
+     14,
+     6.0
+    ],
+    "lens": 22,
+    "fstop": 5.6,
+    "focus": 7.531
+   },
+   "camera_notes": [],
+   "characters": {
+    "otis": {
+     "act": "point",
+     "expr": "neutral",
+     "t": 0.6,
+     "pos": [
+      -1.12,
+      14.0,
+      4.9
+     ],
+     "face": [
+      4.0,
+      13.5
+     ]
+    },
+    "cutter": {
+     "act": "idle",
+     "expr": "neutral",
+     "roll": -8,
+     "hands": {
+      "R": {
+       "local": [
+        0.02,
+        1.12
+       ]
+      },
+      "L": {
+       "local": [
+        -0.1,
+        1.02
+       ]
+      }
+     },
+     "grip": "fist",
+     "held": {
+      "kind": "axe",
+      "hand": "R",
+      "deg": -125
+     },
+     "action": "chop",
+     "phase": "anticipation",
+     "pos": [
+      2.12,
+      14.0,
+      5.3
+     ],
+     "face": [
+      -1.88,
+      14.0
+     ],
+     "view": "side",
+     "dir": -1
+    }
+   },
+   "state": {},
+   "must_see": [
+    "hoist",
+    "otis"
+   ],
+   "keys": [],
+   "craft": [],
+   "light_mod": null,
+   "audio_lead": 0.0,
+   "camera_end": null,
+   "assets": [
+    {
+     "id": "hoist",
+     "kind": "hoist",
+     "at": [
+      -1.0,
+      14.0
+     ],
+     "opts": {
+      "p": 4.9,
+      "rope": "taut"
+     }
+    }
+   ],
+   "spoken": "ordered his own rope cut.",
+   "notice": "the pointing arm leads to the rope",
+   "understand": "he gives the order himself",
+   "change": "the order is given",
+   "char_scale": 1.2,
+   "composition": "TWO subject at (0.5, 0.5)",
+   "transition": "cut",
+   "lighting": "hall_daylight",
+   "narration": "In 1854, a man stood high above a New York crowd and ordered his own rope cut.",
+   "overlay": null,
+   "narration_i": 0,
+   "narration_relation": "illustrates",
+   "visual_event": "Otis points at the rope and the cutter holds his axe ready beside it",
+   "sfx": [
+    "rope creak",
+    "crowd hush"
+   ],
+   "emotion": "calm, warm",
+   "role": "order",
+   "action": {
+    "agent": "otis",
+    "act": "stand",
+    "object": "hoist",
+    "event": "Otis points at the rope and the cutter holds his axe ready beside it"
+   }
+  },
+  {
+   "id": "shot_003",
+   "start": 3.885,
+   "duration": 1.526,
+   "scene": "hall",
+   "location": "hall",
+   "purpose": "fear: Everyone below knew what happened when a hoist rope broke.",
+   "visual_objective": "fear: Everyone below knew what happened when a hoist rope broke.",
+   "subject": "crowd",
+   "size": "MS",
+   "shot": "MS",
+   "angle": "eye",
+   "movement": "push",
+   "camera": {
+    "loc": [
+     -0.75,
+     12.2,
+     1.95
+    ],
+    "tgt": [
+     -0.72,
+     8.0,
+     1.35
+    ],
+    "lens": 24,
+    "fstop": 4,
+    "focus": 4.243
+   },
+   "camera_notes": [],
+   "characters": {
+    "lady": {
+     "act": "idle",
+     "expr": "worried",
+     "t": 0.0,
+     "hands": {
+      "R": {
+       "local": [
+        0.1,
+        0.92
+       ]
+      },
+      "L": {
+       "local": [
+        -0.1,
+        0.92
+       ]
+      }
+     },
+     "grip": "open",
+     "roll": -5,
+     "action": "gasp",
+     "phase": "main",
+     "pos": [
+      -1.25,
+      8.35,
+      0
+     ],
+     "face": [
+      -1.0,
+      14.0
+     ]
+    },
+    "gent": {
+     "act": "idle",
+     "expr": "shock",
+     "t": 0.37,
+     "pos": [
+      -0.1,
+      8.1,
+      0
+     ],
+     "face": [
+      -1.0,
+      14.0
+     ]
+    },
+    "rose": {
+     "act": "idle",
+     "expr": "worried",
+     "t": 0.74,
+     "pos": [
+      0.42,
+      8.9,
+      0
+     ],
+     "face": [
+      -1.0,
+      14.0
+     ]
+    },
+    "dandy": {
+     "act": "idle",
+     "expr": "worried",
+     "t": 0.10999999999999988,
+     "pos": [
+      -0.72,
+      6.9,
+      0
+     ],
+     "face": [
+      -1.0,
+      14.0
+     ]
+    },
+    "kid": {
+     "act": "idle",
+     "expr": "shock",
+     "t": 0.48,
+     "pos": [
+      -0.55,
+      9.0,
+      0
+     ],
+     "face": [
+      -1.0,
+      14.0
+     ]
+    },
+    "porter": {
+     "act": "idle",
+     "expr": "surprised",
+     "t": 0.8500000000000001,
+     "pos": [
+      -1.85,
+      7.3,
+      0
+     ],
+     "face": [
+      -1.0,
+      14.0
+     ]
+    },
+    "showman": {
+     "act": "idle",
+     "expr": "worried",
+     "t": 0.21999999999999975,
+     "pos": [
+      0.62,
+      7.0,
+      0
+     ],
+     "face": [
+      -1.0,
+      14.0
+     ]
+    },
+    "clerk": {
+     "act": "idle",
+     "expr": "worried",
+     "t": 0.5899999999999999,
+     "pos": [
+      -1.5,
+      5.9,
+      0
+     ],
+     "face": [
+      -1.0,
+      14.0
+     ]
+    }
+   },
+   "state": {},
+   "must_see": [
+    "crowd",
+    "lady"
+   ],
+   "keys": [],
+   "craft": [
+    "dolly_in"
+   ],
+   "light_mod": null,
+   "audio_lead": 0.0,
+   "camera_end": {
+    "loc": [
+     -0.745,
+     11.528,
+     1.854
+    ],
+    "tgt": [
+     -0.72,
+     8.0,
+     1.35
+    ],
+    "lens": 24
+   },
+   "assets": [],
+   "spoken": "Everyone below knew what happened when a",
+   "notice": "the woman in the middle of the row",
+   "understand": "the danger is real to them",
+   "change": "murmur stops",
+   "char_scale": 1.2,
+   "composition": "MS subject at (0.5, 0.5)",
+   "transition": "cut",
+   "lighting": "hall_daylight",
+   "narration": "Everyone below knew what happened when a hoist rope broke.",
+   "overlay": null,
+   "narration_i": 1,
+   "narration_relation": "illustrates",
+   "visual_event": "faces in the crowd look up and nobody moves",
+   "sfx": [
+    "crowd hush"
+   ],
+   "emotion": "calm, warm",
+   "role": "fear",
+   "action": {
+    "agent": "lady",
+    "act": "stand",
+    "object": "hoist",
+    "event": "faces in the crowd look up and nobody moves"
+   }
+  },
+  {
+   "id": "shot_004",
+   "start": 5.411,
+   "duration": 0.996,
+   "scene": "warehouse",
+   "location": "warehouse",
+   "purpose": "memory: Everyone below knew what happened when a hoist rope broke.",
+   "visual_objective": "memory: Everyone below knew what happened when a hoist rope broke.",
+   "subject": "bad_hoist",
+   "size": "WS",
+   "shot": "LOW",
+   "angle": "low",
+   "movement": "none",
+   "camera": {
+    "loc": [
+     1.3,
+     3.6,
+     1.0
+    ],
+    "tgt": [
+     0.35,
+     9.2,
+     2.2
+    ],
+    "lens": 20,
+    "fstop": 8,
+    "focus": 5.805,
+    "roll": 11
+   },
+   "camera_notes": [],
+   "characters": {
+    "hand": {
+     "act": "shrug",
+     "expr": "shock",
+     "roll": -9,
+     "action": "react",
+     "phase": "main",
+     "pos": [
+      1.35,
+      7.9,
+      0
+     ],
+     "face": [
+      -0.5,
+      7.2
+     ]
+    }
+   },
+   "state": {},
+   "must_see": [
+    "bad_hoist",
+    "hand"
+   ],
+   "keys": [],
+   "craft": [
+    "dutch_angle",
+    "muted_memory"
+   ],
+   "light_mod": {
+    "grade": {
+     "sat_mul": 0.55
+    }
+   },
+   "audio_lead": 0.0,
+   "camera_end": null,
+   "assets": [
+    {
+     "id": "bad",
+     "kind": "hoist",
+     "at": [
+      -0.5,
+      9.4
+     ],
+     "opts": {
+      "p": 2.3,
+      "h": 5.3,
+      "rope": "broken",
+      "safety": false,
+      "staging": false,
+      "load": 4
+     }
+    }
+   ],
+   "spoken": "hoist rope broke.",
+   "notice": "the loose rope end",
+   "understand": "what a broken rope means",
+   "change": "rope whole to rope gone",
+   "char_scale": 1.2,
+   "composition": "LOW subject at (0.5, 0.5)",
+   "transition": "cut",
+   "lighting": "factory_daylight",
+   "narration": "Everyone below knew what happened when a hoist rope broke.",
+   "overlay": null,
+   "narration_i": 1,
+   "narration_relation": "illustrates",
+   "visual_event": "in a warehouse the rope parts and the loaded platform falls past a worker who throws himself back",
+   "sfx": [
+    "rope snap",
+    "wood creak"
+   ],
+   "emotion": "calm, warm",
+   "role": "memory",
+   "action": {
+    "agent": "hand",
+    "act": "stand",
+    "object": "hoist",
+    "event": "in a warehouse the rope parts and the loaded platform falls past a worker who throws himself back"
+   }
+  },
+  {
+   "id": "shot_005",
+   "start": 6.407,
+   "duration": 1.921,
+   "scene": "warehouse",
+   "location": "warehouse",
+   "purpose": "wreck: The platform fell, and everything on it.",
+   "visual_objective": "wreck: The platform fell, and everything on it.",
+   "subject": "bad_hoist",
+   "size": "WS",
+   "shot": "WS",
+   "angle": "eye",
+   "movement": "push",
+   "camera": {
+    "loc": [
+     -0.9,
+     4.3,
+     2.3
+    ],
+    "tgt": [
+     0.35,
+     9.0,
+     0.85
+    ],
+    "lens": 22,
+    "fstop": 8,
+    "focus": 5.075
+   },
+   "camera_notes": [],
+   "characters": {
+    "hand": {
+     "act": "idle",
+     "expr": "shock",
+     "hands": {
+      "R": {
+       "local": [
+        0.12,
+        0.95
+       ]
+      },
+      "L": {
+       "local": [
+        -0.12,
+        0.95
+       ]
+      }
+     },
+     "grip": "open",
+     "action": "gasp",
+     "phase": "contact",
+     "pos": [
+      1.25,
+      8.1,
+      0
+     ],
+     "face": [
+      -0.6,
+      7.0
+     ]
+    }
+   },
+   "state": {},
+   "must_see": [
+    "bad_hoist",
+    "hand"
+   ],
+   "keys": [],
+   "craft": [
+    "muted_memory"
+   ],
+   "light_mod": {
+    "grade": {
+     "sat_mul": 0.55
+    }
+   },
+   "audio_lead": 0.0,
+   "camera_end": {
+    "loc": [
+     -0.7,
+     4.8,
+     2.15
+    ],
+    "tgt": [
+     0.35,
+     9.0,
+     0.85
+    ],
+    "lens": 22
+   },
+   "assets": [
+    {
+     "id": "bad",
+     "kind": "hoist",
+     "at": [
+      -0.5,
+      9.4
+     ],
+     "opts": {
+      "p": 0.16,
+      "h": 5.3,
+      "rope": "broken",
+      "safety": false,
+      "staging": false,
+      "load": 5
+     }
+    }
+   ],
+   "spoken": "The platform fell, and everything on it.",
+   "notice": "broken boards",
+   "understand": "nobody would survive this",
+   "change": "cargo to wreckage",
+   "char_scale": 1.2,
+   "composition": "WS subject at (0.5, 0.5)",
+   "transition": "cut",
+   "lighting": "factory_daylight",
+   "narration": "The platform fell, and everything on it.",
+   "overlay": null,
+   "narration_i": 2,
+   "narration_relation": "illustrates",
+   "visual_event": "the platform lies smashed on the floor under burst crates and the worker stares at it",
+   "sfx": [
+    "heavy crash",
+    "wood splinters",
+    "dust settling"
+   ],
+   "emotion": "curious, even",
+   "role": "wreck",
+   "action": {
+    "agent": "hand",
+    "act": "stand",
+    "object": "hoist",
+    "event": "the platform lies smashed on the floor under burst crates and the worker stares at it"
+   }
+  },
+  {
+   "id": "shot_006",
+   "start": 8.328,
+   "duration": 0.764,
+   "scene": "hall",
+   "location": "hall",
+   "purpose": "hero: But Elisha Otis had built something they could not see.",
+   "visual_objective": "hero: But Elisha Otis had built something they could not see.",
+   "subject": "otis",
+   "size": "MCU",
+   "shot": "MCU",
+   "angle": "eye",
+   "movement": "push",
+   "camera": {
+    "loc": [
+     -0.15,
+     10.7,
+     6.45
+    ],
+    "tgt": [
+     -1.08,
+     14,
+     6.12
+    ],
+    "lens": 50,
+    "fstop": 2.8,
+    "focus": 3.444
+   },
+   "camera_notes": [],
+   "characters": {
+    "otis": {
+     "act": "idle",
+     "expr": "smirk",
+     "pos": [
+      -1.12,
+      14.0,
+      4.9
+     ],
+     "face": [
+      -0.4,
+      9.0
+     ]
+    }
+   },
+   "state": {},
+   "must_see": [
+    "otis"
+   ],
+   "keys": [],
+   "craft": [],
+   "light_mod": null,
+   "audio_lead": 0.0,
+   "camera_end": {
+    "loc": [
+     -0.25,
+     11.05,
+     6.4
+    ],
+    "tgt": [
+     -1.08,
+     14,
+     6.12
+    ],
+    "lens": 50
+   },
+   "assets": [
+    {
+     "id": "hoist",
+     "kind": "hoist",
+     "at": [
+      -1.0,
+      14.0
+     ],
+     "opts": {
+      "p": 4.9,
+      "rope": "taut"
+     }
+    }
+   ],
+   "spoken": "But Elisha Otis had",
+   "notice": "his calm face",
+   "understand": "he knows something they do not",
+   "change": "fear gives way to curiosity",
+   "char_scale": 1.2,
+   "composition": "MCU subject at (0.5, 0.5)",
+   "transition": "cut",
+   "lighting": "hall_daylight",
+   "narration": "But Elisha Otis had built something they could not see.",
+   "overlay": null,
+   "narration_i": 3,
+   "narration_relation": "illustrates",
+   "visual_event": "Otis looks out over the hall, calm, with a small smile",
+   "sfx": [
+    "hall murmur, distant"
+   ],
+   "emotion": "curious, even",
+   "role": "hero",
+   "action": {
+    "agent": "otis",
+    "act": "stand",
+    "object": "hoist",
+    "event": "Otis looks out over the hall, calm, with a small smile"
+   }
+  },
+  {
+   "id": "shot_007",
+   "start": 9.092,
+   "duration": 1.683,
+   "scene": "hall",
+   "location": "hall",
+   "purpose": "secret: But Elisha Otis had built something they could not see.",
+   "visual_objective": "secret: But Elisha Otis had built something they could not see.",
+   "subject": "crowd",
+   "size": "MS",
+   "shot": "OTS",
+   "angle": "eye",
+   "movement": "none",
+   "camera": {
+    "loc": [
+     -3.75,
+     17.3,
+     7.5
+    ],
+    "tgt": [
+     -1.75,
+     9.6,
+     2.9
+    ],
+    "lens": 21,
+    "fstop": 9,
+    "focus": 9.19
+   },
+   "camera_notes": [],
+   "characters": {
+    "lady": {
+     "act": "idle",
+     "expr": "worried",
+     "t": 0.0,
+     "pos": [
+      -2.35,
+      8.3,
+      0
+     ],
+     "face": [
+      -1.0,
+      14.0
+     ]
+    },
+    "gent": {
+     "act": "idle",
+     "expr": "worried",
+     "t": 0.37,
+     "pos": [
+      -1.45,
+      7.5,
+      0
+     ],
+     "face": [
+      -1.0,
+      14.0
+     ]
+    },
+    "rose": {
+     "act": "idle",
+     "expr": "worried",
+     "t": 0.74,
+     "pos": [
+      0.35,
+      7.3,
+      0
+     ],
+     "face": [
+      -1.0,
+      14.0
+     ]
+    },
+    "dandy": {
+     "act": "idle",
+     "expr": "worried",
+     "t": 0.10999999999999988,
+     "pos": [
+      1.35,
+      8.2,
+      0
+     ],
+     "face": [
+      -1.0,
+      14.0
+     ]
+    },
+    "kid": {
+     "act": "idle",
+     "expr": "worried",
+     "t": 0.48,
+     "pos": [
+      -0.5,
+      8.6,
+      0
+     ],
+     "face": [
+      -1.0,
+      14.0
+     ]
+    },
+    "porter": {
+     "act": "idle",
+     "expr": "worried",
+     "t": 0.8500000000000001,
+     "pos": [
+      2.35,
+      7.4,
+      0
+     ],
+     "face": [
+      -1.0,
+      14.0
+     ]
+    },
+    "showman": {
+     "act": "idle",
+     "expr": "worried",
+     "t": 0.21999999999999975,
+     "pos": [
+      -3.2,
+      9.3,
+      0
+     ],
+     "face": [
+      -1.0,
+      14.0
+     ]
+    },
+    "clerk": {
+     "act": "idle",
+     "expr": "worried",
+     "t": 0.5899999999999999,
+     "pos": [
+      3.0,
+      9.0,
+      0
+     ],
+     "face": [
+      -1.0,
+      14.0
+     ]
+    },
+    "otis": {
+     "act": "idle",
+     "expr": "neutral",
+     "pos": [
+      -1.12,
+      14.0,
+      4.9
+     ],
+     "face": [
+      -1.0,
+      8.0
+     ]
+    }
+   },
+   "state": {},
+   "must_see": [
+    "crowd",
+    "otis"
+   ],
+   "keys": [],
+   "craft": [],
+   "light_mod": null,
+   "audio_lead": 0.0,
+   "camera_end": null,
+   "assets": [
+    {
+     "id": "hoist",
+     "kind": "hoist",
+     "at": [
+      -1.0,
+      14.0
+     ],
+     "opts": {
+      "p": 4.9,
+      "rope": "taut"
+     }
+    }
+   ],
+   "spoken": "built something they could not see.",
+   "notice": "rows of upturned faces",
+   "understand": "they see a man and a rope, not the device",
+   "change": "we now stand on his side",
+   "char_scale": 1.2,
+   "composition": "OTS subject at (0.5, 0.5)",
+   "transition": "cut",
+   "lighting": "hall_daylight",
+   "narration": "But Elisha Otis had built something they could not see.",
+   "overlay": null,
+   "narration_i": 3,
+   "narration_relation": "illustrates",
+   "visual_event": "from behind his shoulder the whole crowd looks up at him and at nothing above him",
+   "sfx": [
+    "crowd hush"
+   ],
+   "emotion": "curious, even",
+   "role": "secret",
+   "action": {
+    "agent": "otis",
+    "act": "stand",
+    "object": "hoist",
+    "event": "from behind his shoulder the whole crowd looks up at him and at nothing above him"
+   }
+  },
+  {
+   "id": "shot_008",
+   "start": 10.775,
+   "duration": 2.282,
+   "scene": "hall",
+   "location": "hall",
+   "purpose": "device: On top of the platform sat an old wagon spring.",
+   "visual_objective": "device: On top of the platform sat an old wagon spring.",
+   "subject": "spring",
+   "size": "CU",
+   "shot": "CU",
+   "angle": "eye",
+   "movement": "push",
+   "camera": {
+    "loc": [
+     0.55,
+     11.9,
+     7.75
+    ],
+    "tgt": [
+     -1.0,
+     14,
+     7.5
+    ],
+    "lens": 30,
+    "fstop": 5.6,
+    "focus": 2.622
+   },
+   "camera_notes": [],
+   "characters": {},
+   "state": {},
+   "must_see": [
+    "spring"
+   ],
+   "keys": [],
+   "craft": [],
+   "light_mod": null,
+   "audio_lead": 0.0,
+   "camera_end": {
+    "loc": [
+     0.35,
+     12.2,
+     7.75
+    ],
+    "tgt": [
+     -1.0,
+     14,
+     7.5
+    ],
+    "lens": 30
+   },
+   "assets": [
+    {
+     "id": "hoist",
+     "kind": "hoist",
+     "at": [
+      -1.0,
+      14.0
+     ],
+     "opts": {
+      "p": 4.9,
+      "rope": "taut"
+     }
+    }
+   ],
+   "spoken": "On top of the platform sat an old wagon spring.",
+   "notice": "the curve of the spring",
+   "understand": "this is the hidden device",
+   "change": "object revealed",
+   "char_scale": 1.2,
+   "composition": "CU subject at (0.5, 0.5)",
+   "transition": "cut",
+   "lighting": "hall_daylight",
+   "narration": "On top of the platform sat an old wagon spring.",
+   "overlay": null,
+   "narration_i": 4,
+   "narration_relation": "illustrates",
+   "visual_event": "the bowed spring sits on the crossbeam over the platform with the rope pulling at its middle",
+   "sfx": [
+    "spring creak"
+   ],
+   "emotion": "driving, faster",
+   "role": "device",
+   "action": {
+    "agent": "otis",
+    "act": "stand",
+    "object": "hoist",
+    "event": "the bowed spring sits on the crossbeam over the platform with the rope pulling at its middle"
+   }
+  },
+  {
+   "id": "shot_009",
+   "start": 13.057,
+   "duration": 1.849,
+   "scene": "hall",
+   "location": "hall",
+   "purpose": "force: The pull of the rope kept it bent. And the rails had teeth.",
+   "visual_objective": "force: The pull of the rope kept it bent. And the rails had teeth.",
+   "subject": "spring",
+   "size": "ECU",
+   "shot": "ECU",
+   "angle": "eye",
+   "movement": "tilt",
+   "camera": {
+    "loc": [
+     -1.75,
+     12.6,
+     7.95
+    ],
+    "tgt": [
+     -1.0,
+     14,
+     7.82
+    ],
+    "lens": 46,
+    "fstop": 4,
+    "focus": 1.594
+   },
+   "camera_notes": [],
+   "characters": {},
+   "state": {},
+   "must_see": [
+    "spring"
+   ],
+   "keys": [],
+   "craft": [],
+   "light_mod": null,
+   "audio_lead": 0.0,
+   "camera_end": {
+    "loc": [
+     -1.75,
+     12.6,
+     7.95
+    ],
+    "tgt": [
+     -1.0,
+     14,
+     8.0
+    ],
+    "lens": 46
+   },
+   "assets": [
+    {
+     "id": "hoist",
+     "kind": "hoist",
+     "at": [
+      -1.0,
+      14.0
+     ],
+     "opts": {
+      "p": 4.9,
+      "rope": "taut"
+     }
+    }
+   ],
+   "spoken": "The pull of the rope kept it bent. And the",
+   "notice": "rope and clamp",
+   "understand": "rope tight means spring bent",
+   "change": "tension becomes visible",
+   "char_scale": 1.2,
+   "composition": "ECU subject at (0.5, 0.5)",
+   "transition": "cut",
+   "lighting": "hall_daylight",
+   "narration": "The pull of the rope kept it bent. And the rails had teeth.",
+   "overlay": null,
+   "narration_i": 5,
+   "narration_relation": "illustrates",
+   "visual_event": "the tight rope pulls the middle of the spring up and holds it bent",
+   "sfx": [
+    "rope strain"
+   ],
+   "emotion": "driving, faster",
+   "role": "force",
+   "action": {
+    "agent": "otis",
+    "act": "stand",
+    "object": "hoist",
+    "event": "the tight rope pulls the middle of the spring up and holds it bent"
+   }
+  },
+  {
+   "id": "shot_010",
+   "start": 14.906,
+   "duration": 0.976,
+   "scene": "hall",
+   "location": "hall",
+   "purpose": "teeth: The pull of the rope kept it bent. And the rails had teeth.",
+   "visual_objective": "teeth: The pull of the rope kept it bent. And the rails had teeth.",
+   "subject": "teeth",
+   "size": "ECU",
+   "shot": "ECU",
+   "angle": "eye",
+   "movement": "none",
+   "camera": {
+    "loc": [
+     -0.62,
+     12.5,
+     7.78
+    ],
+    "tgt": [
+     0.05,
+     14,
+     7.36
+    ],
+    "lens": 52,
+    "fstop": 4,
+    "focus": 1.696
+   },
+   "camera_notes": [],
+   "characters": {},
+   "state": {},
+   "must_see": [
+    "teeth"
+   ],
+   "keys": [],
+   "craft": [],
+   "light_mod": null,
+   "audio_lead": 0.0,
+   "camera_end": null,
+   "assets": [
+    {
+     "id": "hoist",
+     "kind": "hoist",
+     "at": [
+      -1.0,
+      14.0
+     ],
+     "opts": {
+      "p": 4.9,
+      "rope": "taut"
+     }
+    }
+   ],
+   "spoken": "rails had teeth.",
+   "notice": "the gap between catch and tooth",
+   "understand": "there is something to bite into",
+   "change": "gap established",
+   "char_scale": 1.2,
+   "composition": "ECU subject at (0.5, 0.5)",
+   "transition": "cut",
+   "lighting": "hall_daylight",
+   "narration": "The pull of the rope kept it bent. And the rails had teeth.",
+   "overlay": null,
+   "narration_i": 5,
+   "narration_relation": "illustrates",
+   "visual_event": "iron teeth run up the rail and the red catch waits a finger from them",
+   "sfx": [
+    "metal tick"
+   ],
+   "emotion": "driving, faster",
+   "role": "teeth",
+   "action": {
+    "agent": "otis",
+    "act": "stand",
+    "object": "hoist",
+    "event": "iron teeth run up the rail and the red catch waits a finger from them"
+   }
+  },
+  {
+   "id": "shot_011",
+   "start": 15.882,
+   "duration": 1.302,
+   "scene": "hall",
+   "location": "hall",
+   "purpose": "swing: Then the blade came down.",
+   "visual_objective": "swing: Then the blade came down.",
+   "subject": "cutter",
+   "size": "MS",
+   "shot": "MS",
+   "angle": "eye",
+   "movement": "none",
+   "camera": {
+    "loc": [
+     1.1,
+     10.2,
+     6.4
+    ],
+    "tgt": [
+     1.6,
+     14,
+     6.6
+    ],
+    "lens": 33,
+    "fstop": 4,
+    "focus": 3.838
+   },
+   "camera_notes": [],
+   "characters": {
+    "cutter": {
+     "act": "idle",
+     "expr": "angry",
+     "roll": 6,
+     "hands": {
+      "R": {
+       "local": [
+        0.3,
+        1.0
+       ]
+      },
+      "L": {
+       "local": [
+        0.17,
+        0.93
+       ]
+      }
+     },
+     "grip": "fist",
+     "held": {
+      "kind": "axe",
+      "hand": "R",
+      "deg": -35
+     },
+     "action": "chop",
+     "phase": "main",
+     "pos": [
+      2.12,
+      14.0,
+      5.3
+     ],
+     "face": [
+      -1.88,
+      14.0
+     ],
+     "view": "side",
+     "dir": -1
+    }
+   },
+   "state": {},
+   "must_see": [
+    "cutter"
+   ],
+   "keys": [],
+   "craft": [],
+   "light_mod": null,
+   "audio_lead": 0.0,
+   "camera_end": null,
+   "assets": [
+    {
+     "id": "hoist",
+     "kind": "hoist",
+     "at": [
+      -1.0,
+      14.0
+     ],
+     "opts": {
+      "p": 4.9,
+      "rope": "taut"
+     }
+    }
+   ],
+   "spoken": "Then the blade came down.",
+   "notice": "the blade",
+   "understand": "no way back",
+   "change": "raised to falling",
+   "char_scale": 1.2,
+   "composition": "MS subject at (0.5, 0.5)",
+   "transition": "cut",
+   "lighting": "hall_daylight",
+   "narration": "Then the blade came down.",
+   "overlay": null,
+   "narration_i": 6,
+   "narration_relation": "illustrates",
+   "visual_event": "the cutter swings the axe down toward the rope",
+   "sfx": [
+    "axe whoosh"
+   ],
+   "emotion": "hushed, slow",
+   "role": "swing",
+   "action": {
+    "agent": "cutter",
+    "act": "stand",
+    "object": "rope",
+    "event": "the cutter swings the axe down toward the rope"
+   }
+  },
+  {
+   "id": "shot_012",
+   "start": 17.184,
+   "duration": 1.139,
+   "scene": "hall",
+   "location": "hall",
+   "purpose": "cut: The rope snapped in two. The platform dropped a few inches, and stoppe",
+   "visual_objective": "cut: The rope snapped in two. The platform dropped a few inches, and stoppe",
+   "subject": "rope",
+   "size": "ECU",
+   "shot": "ECU",
+   "angle": "eye",
+   "movement": "none",
+   "camera": {
+    "loc": [
+     1.05,
+     11.9,
+     6.5
+    ],
+    "tgt": [
+     1.25,
+     14,
+     6.42
+    ],
+    "lens": 40,
+    "fstop": 5.6,
+    "focus": 2.111
+   },
+   "camera_notes": [],
+   "characters": {
+    "cutter": {
+     "act": "lean",
+     "expr": "angry",
+     "roll": 12,
+     "hands": {
+      "R": {
+       "local": [
+        0.38,
+        0.82
+       ]
+      },
+      "L": {
+       "local": [
+        0.26,
+        0.74
+       ]
+      }
+     },
+     "grip": "fist",
+     "held": {
+      "kind": "axe",
+      "hand": "R",
+      "deg": 8
+     },
+     "action": "chop",
+     "phase": "contact",
+     "pos": [
+      2.12,
+      14.0,
+      5.3
+     ],
+     "face": [
+      -1.88,
+      14.0
+     ],
+     "view": "side",
+     "dir": -1
+    }
+   },
+   "state": {},
+   "must_see": [
+    "rope"
+   ],
+   "keys": [],
+   "craft": [
+    "smash_cut"
+   ],
+   "light_mod": null,
+   "audio_lead": 0.0,
+   "camera_end": null,
+   "assets": [
+    {
+     "id": "hoist",
+     "kind": "hoist",
+     "at": [
+      -1.0,
+      14.0
+     ],
+     "opts": {
+      "p": 4.9,
+      "rope": "cut"
+     }
+    }
+   ],
+   "spoken": "The rope snapped in two. The",
+   "notice": "frayed ends",
+   "understand": "the rope is really gone",
+   "change": "one rope to two ends",
+   "char_scale": 1.2,
+   "composition": "ECU subject at (0.5, 0.5)",
+   "transition": "smash",
+   "lighting": "hall_daylight",
+   "narration": "The rope snapped in two. The platform dropped a few inches, and stopped.",
+   "overlay": null,
+   "narration_i": 7,
+   "narration_relation": "illustrates",
+   "visual_event": "the axe goes through and the two rope ends spring apart in loose strands",
+   "sfx": [
+    "axe thud",
+    "rope snap"
+   ],
+   "emotion": "hushed, slow",
+   "role": "cut",
+   "action": {
+    "agent": "cutter",
+    "act": "stand",
+    "object": "rope",
+    "event": "the axe goes through and the two rope ends spring apart in loose strands"
+   }
+  },
+  {
+   "id": "shot_013",
+   "start": 18.323,
+   "duration": 0.909,
+   "scene": "hall",
+   "location": "hall",
+   "purpose": "drop: The rope snapped in two. The platform dropped a few inches, and stoppe",
+   "visual_objective": "drop: The rope snapped in two. The platform dropped a few inches, and stoppe",
+   "subject": "hoist",
+   "size": "WS",
+   "shot": "WS",
+   "angle": "eye",
+   "movement": "none",
+   "camera": {
+    "loc": [
+     0.2,
+     3.4,
+     2.5
+    ],
+    "tgt": [
+     0.1,
+     14,
+     4.0
+    ],
+    "lens": 23,
+    "fstop": 8,
+    "focus": 10.706
+   },
+   "camera_notes": [],
+   "characters": {
+    "lady": {
+     "act": "idle",
+     "expr": "shock",
+     "t": 0.0,
+     "hands": {
+      "R": {
+       "local": [
+        0.1,
+        0.92
+       ]
+      },
+      "L": {
+       "local": [
+        -0.1,
+        0.92
+       ]
+      }
+     },
+     "grip": "open",
+     "roll": -5,
+     "action": "gasp",
+     "phase": "main",
+     "pos": [
+      -1.85,
+      8.700000000000001,
+      0
+     ],
+     "face": [
+      -1.0,
+      14.0
+     ]
+    },
+    "rose": {
+     "act": "idle",
+     "expr": "shock",
+     "t": 0.37,
+     "hands": {
+      "R": {
+       "local": [
+        0.1,
+        0.92
+       ]
+      },
+      "L": {
+       "local": [
+        -0.1,
+        0.92
+       ]
+      }
+     },
+     "grip": "open",
+     "roll": -5,
+     "action": "gasp",
+     "phase": "main",
+     "pos": [
+      0.85,
+      7.7,
+      0
+     ],
+     "face": [
+      -1.0,
+      14.0
+     ]
+    },
+    "dandy": {
+     "act": "idle",
+     "expr": "shock",
+     "t": 0.74,
+     "pos": [
+      1.85,
+      8.6,
+      0
+     ],
+     "face": [
+      -1.0,
+      14.0
+     ]
+    },
+    "gent": {
+     "act": "shrug",
+     "expr": "shock",
+     "t": 0.10999999999999988,
+     "roll": -9,
+     "action": "react",
+     "phase": "main",
+     "pos": [
+      -0.95,
+      7.9,
+      0
+     ],
+     "face": [
+      -1.0,
+      14.0
+     ]
+    },
+    "kid": {
+     "act": "idle",
+     "expr": "shock",
+     "t": 0.48,
+     "hands": {
+      "R": {
+       "local": [
+        0.1,
+        0.92
+       ]
+      },
+      "L": {
+       "local": [
+        -0.1,
+        0.92
+       ]
+      }
+     },
+     "grip": "open",
+     "roll": -5,
+     "action": "gasp",
+     "phase": "main",
+     "pos": [
+      0.0,
+      9.0,
+      0
+     ],
+     "face": [
+      -1.0,
+      14.0
+     ]
+    },
+    "otis": {
+     "act": "cheer",
+     "expr": "shock",
+     "dz": 0.14,
+     "t": 0.3,
+     "action": "drop",
+     "phase": "main",
+     "pos": [
+      -1.12,
+      14.0,
+      4.84
+     ],
+     "face": [
+      -1.0,
+      8.0
+     ]
+    },
+    "cutter": {
+     "act": "idle",
+     "expr": "shock",
+     "roll": 2,
+     "hands": {
+      "R": {
+       "local": [
+        0.3,
+        0.5
+       ]
+      },
+      "L": {
+       "local": [
+        0.17,
+        0.5
+       ]
+      }
+     },
+     "grip": "fist",
+     "held": {
+      "kind": "axe",
+      "hand": "R",
+      "deg": 35
+     },
+     "action": "chop",
+     "phase": "follow",
+     "pos": [
+      2.12,
+      14.0,
+      5.3
+     ],
+     "face": [
+      -1.88,
+      14.0
+     ],
+     "view": "side",
+     "dir": -1
+    }
+   },
+   "state": {},
+   "must_see": [
+    "hoist",
+    "cutter"
+   ],
+   "keys": [],
+   "craft": [],
+   "light_mod": null,
+   "audio_lead": 0.0,
+   "camera_end": null,
+   "assets": [
+    {
+     "id": "hoist",
+     "kind": "hoist",
+     "at": [
+      -1.0,
+      14.0
+     ],
+     "opts": {
+      "p": 4.84,
+      "rope": "cut"
+     }
+    }
+   ],
+   "spoken": "platform dropped a few",
+   "notice": "his feet off the deck",
+   "understand": "he is falling",
+   "change": "standing to falling",
+   "char_scale": 1.2,
+   "composition": "WS subject at (0.5, 0.5)",
+   "transition": "cut",
+   "lighting": "hall_daylight",
+   "narration": "The rope snapped in two. The platform dropped a few inches, and stopped.",
+   "overlay": null,
+   "narration_i": 7,
+   "narration_relation": "illustrates",
+   "visual_event": "the platform drops and Otis lifts off the boards while the crowd throws up its hands",
+   "sfx": [
+    "crowd gasp",
+    "timber rattle"
+   ],
+   "emotion": "hushed, slow",
+   "role": "drop",
+   "action": {
+    "agent": "cutter",
+    "act": "stand",
+    "object": "rope",
+    "event": "the platform drops and Otis lifts off the boards while the crowd throws up its hands"
+   }
+  },
+  {
+   "id": "shot_014",
+   "start": 19.232,
+   "duration": 1.158,
+   "scene": "hall",
+   "location": "hall",
+   "purpose": "stop: The rope snapped in two. The platform dropped a few inches, and stoppe",
+   "visual_objective": "stop: The rope snapped in two. The platform dropped a few inches, and stoppe",
+   "subject": "otis",
+   "size": "MS",
+   "shot": "MS",
+   "angle": "eye",
+   "movement": "none",
+   "camera": {
+    "loc": [
+     -0.1,
+     10.5,
+     5.75
+    ],
+    "tgt": [
+     -1.0,
+     14,
+     5.75
+    ],
+    "lens": 35,
+    "fstop": 4,
+    "focus": 3.614
+   },
+   "camera_notes": [],
+   "characters": {
+    "otis": {
+     "act": "idle",
+     "expr": "shock",
+     "hands": {
+      "R": {
+       "local": [
+        0.36,
+        0.58
+       ]
+      },
+      "L": {
+       "local": [
+        -0.36,
+        0.58
+       ]
+      }
+     },
+     "grip": "open",
+     "action": "drop",
+     "phase": "contact",
+     "pos": [
+      -1.12,
+      14.0,
+      4.78
+     ],
+     "face": [
+      -0.4,
+      9.0
+     ]
+    }
+   },
+   "state": {},
+   "must_see": [
+    "otis"
+   ],
+   "keys": [],
+   "craft": [],
+   "light_mod": null,
+   "audio_lead": 0.0,
+   "camera_end": null,
+   "assets": [
+    {
+     "id": "hoist",
+     "kind": "hoist",
+     "at": [
+      -1.0,
+      14.0
+     ],
+     "opts": {
+      "p": 4.78,
+      "rope": "cut"
+     }
+    }
+   ],
+   "spoken": "inches, and stopped.",
+   "notice": "he is still up there",
+   "understand": "it held",
+   "change": "falling to still",
+   "char_scale": 1.2,
+   "composition": "MS subject at (0.5, 0.5)",
+   "transition": "cut",
+   "lighting": "hall_daylight",
+   "narration": "The rope snapped in two. The platform dropped a few inches, and stopped.",
+   "overlay": null,
+   "narration_i": 7,
+   "narration_relation": "illustrates",
+   "visual_event": "the platform stops dead and he lands with bent knees",
+   "sfx": [
+    "metal clang",
+    "silence"
+   ],
+   "emotion": "hushed, slow",
+   "role": "stop",
+   "action": {
+    "agent": "cutter",
+    "act": "stand",
+    "object": "rope",
+    "event": "the platform stops dead and he lands with bent knees"
+   }
+  },
+  {
+   "id": "shot_015",
+   "start": 20.39,
+   "duration": 1.154,
+   "scene": "hall",
+   "location": "hall",
+   "purpose": "bite: The spring had snapped flat, straight into the teeth.",
+   "visual_objective": "bite: The spring had snapped flat, straight into the teeth.",
+   "subject": "teeth",
+   "size": "ECU",
+   "shot": "ECU",
+   "angle": "eye",
+   "movement": "none",
+   "camera": {
+    "loc": [
+     -0.62,
+     12.5,
+     7.78
+    ],
+    "tgt": [
+     0.05,
+     14,
+     7.36
+    ],
+    "lens": 52,
+    "fstop": 4,
+    "focus": 1.696
+   },
+   "camera_notes": [],
+   "characters": {},
+   "state": {},
+   "must_see": [
+    "teeth"
+   ],
+   "keys": [],
+   "craft": [],
+   "light_mod": null,
+   "audio_lead": 0.0,
+   "camera_end": null,
+   "assets": [
+    {
+     "id": "hoist",
+     "kind": "hoist",
+     "at": [
+      -1.0,
+      14.0
+     ],
+     "opts": {
+      "p": 4.78,
+      "rope": "cut"
+     }
+    }
+   ],
+   "spoken": "The spring had snapped flat,",
+   "notice": "the gap is closed",
+   "understand": "no rope, no bend, so the catch bites",
+   "change": "gap to contact",
+   "char_scale": 1.2,
+   "composition": "ECU subject at (0.5, 0.5)",
+   "transition": "cut",
+   "lighting": "hall_daylight",
+   "narration": "The spring had snapped flat, straight into the teeth.",
+   "overlay": null,
+   "narration_i": 8,
+   "narration_relation": "illustrates",
+   "visual_event": "the same view as before: the spring lies flat and the red catch is jammed in the teeth",
+   "sfx": [
+    "metal ring"
+   ],
+   "emotion": "hushed, slow",
+   "role": "bite",
+   "action": {
+    "agent": "otis",
+    "act": "stand",
+    "object": "hoist",
+    "event": "the same view as before: the spring lies flat and the red catch is jammed in the teeth"
+   }
+  },
+  {
+   "id": "shot_016",
+   "start": 21.544,
+   "duration": 1.246,
+   "scene": "hall",
+   "location": "hall",
+   "purpose": "flat: The spring had snapped flat, straight into the teeth.",
+   "visual_objective": "flat: The spring had snapped flat, straight into the teeth.",
+   "subject": "spring",
+   "size": "CU",
+   "shot": "CU",
+   "angle": "eye",
+   "movement": "none",
+   "camera": {
+    "loc": [
+     0.55,
+     11.9,
+     7.65
+    ],
+    "tgt": [
+     -1.0,
+     14,
+     7.4
+    ],
+    "lens": 30,
+    "fstop": 5.6,
+    "focus": 2.622
+   },
+   "camera_notes": [],
+   "characters": {},
+   "state": {},
+   "must_see": [
+    "spring"
+   ],
+   "keys": [],
+   "craft": [
+    "match_cut"
+   ],
+   "light_mod": null,
+   "audio_lead": 0.0,
+   "camera_end": null,
+   "assets": [
+    {
+     "id": "hoist",
+     "kind": "hoist",
+     "at": [
+      -1.0,
+      14.0
+     ],
+     "opts": {
+      "p": 4.78,
+      "rope": "cut"
+     }
+    }
+   ],
+   "spoken": "straight into the teeth.",
+   "notice": "flat where it was bowed",
+   "understand": "both sides hold",
+   "change": "curve to line",
+   "char_scale": 1.2,
+   "composition": "CU subject at (0.5, 0.5)",
+   "transition": "match",
+   "lighting": "hall_daylight",
+   "narration": "The spring had snapped flat, straight into the teeth.",
+   "overlay": null,
+   "narration_i": 8,
+   "narration_relation": "illustrates",
+   "visual_event": "the whole spring lies straight from rail to rail with the dead rope hanging loose above it",
+   "sfx": [
+    "spring hum"
+   ],
+   "emotion": "hushed, slow",
+   "role": "flat",
+   "action": {
+    "agent": "otis",
+    "act": "stand",
+    "object": "hoist",
+    "event": "the whole spring lies straight from rail to rail with the dead rope hanging loose above it"
+   }
+  },
+  {
+   "id": "shot_017",
+   "start": 22.79,
+   "duration": 1.677,
+   "scene": "hall",
+   "location": "hall",
+   "purpose": "safe: He called down that all was safe.",
+   "visual_objective": "safe: He called down that all was safe.",
+   "subject": "otis",
+   "size": "MS",
+   "shot": "MWS",
+   "angle": "eye",
+   "movement": "push",
+   "camera": {
+    "loc": [
+     -1.7,
+     9.9,
+     5.2
+    ],
+    "tgt": [
+     -1.0,
+     14,
+     5.95
+    ],
+    "lens": 36,
+    "fstop": 4,
+    "focus": 4.226
+   },
+   "camera_notes": [],
+   "characters": {
+    "otis": {
+     "act": "present",
+     "expr": "happy",
+     "t": 0.5,
+     "pos": [
+      -1.12,
+      14.0,
+      4.78
+     ],
+     "face": [
+      -1.4,
+      9.0
+     ]
+    }
+   },
+   "state": {},
+   "must_see": [
+    "otis"
+   ],
+   "keys": [],
+   "craft": [],
+   "light_mod": null,
+   "audio_lead": 0.0,
+   "camera_end": {
+    "loc": [
+     -1.6,
+     10.4,
+     5.3
+    ],
+    "tgt": [
+     -1.0,
+     14,
+     5.95
+    ],
+    "lens": 36
+   },
+   "assets": [
+    {
+     "id": "hoist",
+     "kind": "hoist",
+     "at": [
+      -1.0,
+      14.0
+     ],
+     "opts": {
+      "p": 4.78,
+      "rope": "cut"
+     }
+    }
+   ],
+   "spoken": "He called down that all was safe.",
+   "notice": "open hands",
+   "understand": "it was all under control",
+   "change": "tension released",
+   "char_scale": 1.2,
+   "composition": "MWS subject at (0.5, 0.5)",
+   "transition": "cut",
+   "lighting": "hall_daylight",
+   "narration": "He called down that all was safe.",
+   "overlay": null,
+   "narration_i": 9,
+   "narration_relation": "illustrates",
+   "visual_event": "Otis stands up and opens his arms to the people below",
+   "sfx": [
+    "one voice in a big hall"
+   ],
+   "emotion": "hushed, slow",
+   "role": "safe",
+   "action": {
+    "agent": "otis",
+    "act": "stand",
+    "object": "hoist",
+    "event": "Otis stands up and opens his arms to the people below"
+   }
+  },
+  {
+   "id": "shot_018",
+   "start": 24.467,
+   "duration": 1.502,
+   "scene": "hall",
+   "location": "hall",
+   "purpose": "relief: Now people could trust a lift, and buildings began to climb.",
+   "visual_objective": "relief: Now people could trust a lift, and buildings began to climb.",
+   "subject": "crowd",
+   "size": "MS",
+   "shot": "MS",
+   "angle": "eye",
+   "movement": "none",
+   "camera": {
+    "loc": [
+     -0.75,
+     12.2,
+     1.75
+    ],
+    "tgt": [
+     -0.72,
+     8.0,
+     1.5
+    ],
+    "lens": 24,
+    "fstop": 4,
+    "focus": 4.208
+   },
+   "camera_notes": [],
+   "characters": {
+    "lady": {
+     "act": "cheer",
+     "expr": "happy",
+     "t": 0.3,
+     "action": "cheer",
+     "phase": "main",
+     "pos": [
+      -1.25,
+      8.35,
+      0
+     ],
+     "face": [
+      -1.0,
+      14.0
+     ]
+    },
+    "gent": {
+     "act": "proud",
+     "expr": "grin",
+     "t": 0.37,
+     "pos": [
+      -0.1,
+      8.1,
+      0
+     ],
+     "face": [
+      -1.0,
+      14.0
+     ]
+    },
+    "rose": {
+     "act": "cheer",
+     "expr": "happy",
+     "t": 0.5,
+     "action": "cheer",
+     "phase": "contact",
+     "pos": [
+      0.42,
+      8.9,
+      0
+     ],
+     "face": [
+      -1.0,
+      14.0
+     ]
+    },
+    "dandy": {
+     "act": "cheer",
+     "expr": "happy",
+     "t": 0.3,
+     "action": "cheer",
+     "phase": "main",
+     "pos": [
+      -0.72,
+      6.9,
+      0
+     ],
+     "face": [
+      -1.0,
+      14.0
+     ]
+    },
+    "kid": {
+     "act": "cheer",
+     "expr": "happy",
+     "t": 0.5,
+     "action": "cheer",
+     "phase": "contact",
+     "pos": [
+      -0.55,
+      9.0,
+      0
+     ],
+     "face": [
+      -1.0,
+      14.0
+     ]
+    },
+    "porter": {
+     "act": "cheer",
+     "expr": "happy",
+     "t": 0.3,
+     "action": "cheer",
+     "phase": "main",
+     "pos": [
+      -1.85,
+      7.3,
+      0
+     ],
+     "face": [
+      -1.0,
+      14.0
+     ]
+    },
+    "showman": {
+     "act": "cheer",
+     "expr": "happy",
+     "t": 0.3,
+     "action": "cheer",
+     "phase": "main",
+     "pos": [
+      0.62,
+      7.0,
+      0
+     ],
+     "face": [
+      -1.0,
+      14.0
+     ]
+    },
+    "clerk": {
+     "act": "cheer",
+     "expr": "happy",
+     "t": 0.3,
+     "action": "cheer",
+     "phase": "main",
+     "pos": [
+      -1.5,
+      5.9,
+      0
+     ],
+     "face": [
+      -1.0,
+      14.0
+     ]
+    }
+   },
+   "state": {},
+   "must_see": [
+    "crowd",
+    "rose"
+   ],
+   "keys": [],
+   "craft": [
+    "match_cut"
+   ],
+   "light_mod": null,
+   "audio_lead": 0.0,
+   "camera_end": null,
+   "assets": [],
+   "spoken": "Now people could trust a lift, and",
+   "notice": "the same woman, now laughing",
+   "understand": "fear has turned into trust",
+   "change": "worried faces to joy",
+   "char_scale": 1.2,
+   "composition": "MS subject at (0.5, 0.5)",
+   "transition": "match",
+   "lighting": "hall_daylight",
+   "narration": "Now people could trust a lift, and buildings began to climb.",
+   "overlay": null,
+   "narration_i": 10,
+   "narration_relation": "illustrates",
+   "visual_event": "the same row of people now throws up its arms and cheers",
+   "sfx": [
+    "crowd cheer",
+    "applause"
+   ],
+   "emotion": "curious, even",
+   "role": "relief",
+   "action": {
+    "agent": "rose",
+    "act": "stand",
+    "object": "lift",
+    "event": "the same row of people now throws up its arms and cheers"
+   }
+  },
+  {
+   "id": "shot_019",
+   "start": 25.969,
+   "duration": 1.267,
+   "scene": "city",
+   "location": "city",
+   "purpose": "future: Now people could trust a lift, and buildings began to climb.",
+   "visual_objective": "future: Now people could trust a lift, and buildings began to climb.",
+   "subject": "towers",
+   "size": "WS",
+   "shot": "LOW",
+   "angle": "low",
+   "movement": "tilt",
+   "camera": {
+    "loc": [
+     0.2,
+     -4.5,
+     1.3
+    ],
+    "tgt": [
+     0.1,
+     30,
+     10.5
+    ],
+    "lens": 19,
+    "fstop": 11,
+    "focus": 35.706
+   },
+   "camera_notes": [],
+   "characters": {
+    "rider": {
+     "act": "walk",
+     "expr": "happy",
+     "t": 0.3,
+     "pos": [
+      -0.6,
+      1.0,
+      0
+     ],
+     "face": [
+      5,
+      1.6
+     ]
+    }
+   },
+   "state": {},
+   "must_see": [
+    "towers",
+    "rider"
+   ],
+   "keys": [],
+   "craft": [
+    "j_cut"
+   ],
+   "light_mod": null,
+   "audio_lead": 0.35,
+   "camera_end": {
+    "loc": [
+     0.2,
+     -4.5,
+     1.3
+    ],
+    "tgt": [
+     0.1,
+     30,
+     15
+    ],
+    "lens": 19
+   },
+   "assets": [],
+   "spoken": "buildings began to climb.",
+   "notice": "the height",
+   "understand": "tall cities followed",
+   "change": "1854 to today",
+   "char_scale": 1.2,
+   "composition": "LOW subject at (0.5, 0.5)",
+   "transition": "cut",
+   "lighting": "bright_day",
+   "narration": "Now people could trust a lift, and buildings began to climb.",
+   "overlay": null,
+   "narration_i": 10,
+   "narration_relation": "illustrates",
+   "visual_event": "glass towers rise over a street as a woman crosses in front of them",
+   "sfx": [
+    "city hum",
+    "low swell"
+   ],
+   "emotion": "curious, even",
+   "role": "future",
+   "action": {
+    "agent": "rider",
+    "act": "stand",
+    "object": "lift",
+    "event": "glass towers rise over a street as a woman crosses in front of them"
+   }
+  },
+  {
+   "id": "shot_020",
+   "start": 27.236,
+   "duration": 1.55,
+   "scene": "lobby",
+   "location": "lobby",
+   "purpose": "enter: Every time those doors close, you are trusting what he proved that day",
+   "visual_objective": "enter: Every time those doors close, you are trusting what he proved that day",
+   "subject": "lift",
+   "size": "WS",
+   "shot": "WS",
+   "angle": "eye",
+   "movement": "push",
+   "camera": {
+    "loc": [
+     -0.9,
+     -0.9,
+     1.75
+    ],
+    "tgt": [
+     0.05,
+     6.4,
+     1.5
+    ],
+    "lens": 27,
+    "fstop": 5.6,
+    "focus": 7.366
+   },
+   "camera_notes": [],
+   "characters": {
+    "rider": {
+     "act": "walk",
+     "expr": "neutral",
+     "t": 0.25,
+     "pos": [
+      0.1,
+      4.5,
+      0
+     ],
+     "face": [
+      0,
+      8
+     ]
+    }
+   },
+   "state": {},
+   "must_see": [
+    "lift",
+    "rider"
+   ],
+   "keys": [],
+   "craft": [],
+   "light_mod": null,
+   "audio_lead": 0.0,
+   "camera_end": {
+    "loc": [
+     -0.6,
+     0.3,
+     1.7
+    ],
+    "tgt": [
+     0.05,
+     6.4,
+     1.5
+    ],
+    "lens": 27
+   },
+   "assets": [
+    {
+     "id": "lift",
+     "kind": "lift_modern",
+     "at": [
+      0,
+      6.0
+     ],
+     "opts": {
+      "open": 0.9
+     }
+    }
+   ],
+   "spoken": "Every time those doors close, you are",
+   "notice": "open doors",
+   "understand": "we all do this every day",
+   "change": "outside to inside",
+   "char_scale": 1.2,
+   "composition": "WS subject at (0.5, 0.5)",
+   "transition": "cut",
+   "lighting": "cool_interior",
+   "narration": "Every time those doors close, you are trusting what he proved that day.",
+   "overlay": null,
+   "narration_i": 11,
+   "narration_relation": "illustrates",
+   "visual_event": "she walks into a waiting lift without a thought",
+   "sfx": [
+    "lift chime",
+    "footsteps"
+   ],
+   "emotion": "curious, even",
+   "role": "enter",
+   "action": {
+    "agent": "rider",
+    "act": "stand",
+    "object": "lift",
+    "event": "she walks into a waiting lift without a thought"
+   }
+  },
+  {
+   "id": "shot_021",
+   "start": 28.786,
+   "duration": 2.144,
+   "scene": "lobby",
+   "location": "lobby",
+   "purpose": "close: Every time those doors close, you are trusting what he proved that day",
+   "visual_objective": "close: Every time those doors close, you are trusting what he proved that day",
+   "subject": "lift",
+   "size": "MS",
+   "shot": "MS",
+   "angle": "eye",
+   "movement": "none",
+   "camera": {
+    "loc": [
+     0,
+     2.6,
+     1.5
+    ],
+    "tgt": [
+     0,
+     6.9,
+     1.32
+    ],
+    "lens": 38,
+    "fstop": 4,
+    "focus": 4.304
+   },
+   "camera_notes": [],
+   "characters": {
+    "rider": {
+     "act": "idle",
+     "expr": "happy",
+     "pos": [
+      0,
+      6.95,
+      0.03
+     ],
+     "face": [
+      0,
+      0
+     ]
+    }
+   },
+   "state": {},
+   "must_see": [
+    "lift",
+    "rider"
+   ],
+   "keys": [],
+   "craft": [
+    "locked_off",
+    "centred"
+   ],
+   "light_mod": null,
+   "audio_lead": 0.0,
+   "camera_end": null,
+   "assets": [
+    {
+     "id": "lift",
+     "kind": "lift_modern",
+     "at": [
+      0,
+      6.0
+     ],
+     "opts": {
+      "open": 0.42
+     }
+    }
+   ],
+   "spoken": "trusting what he proved that day.",
+   "notice": "her face between the doors",
+   "understand": "his proof is still at work above her head",
+   "change": "open to closing",
+   "char_scale": 1.2,
+   "composition": "MS subject at (0.5, 0.5)",
+   "transition": "cut",
+   "lighting": "cool_interior",
+   "narration": "Every time those doors close, you are trusting what he proved that day.",
+   "overlay": null,
+   "narration_i": 11,
+   "narration_relation": "illustrates",
+   "visual_event": "the doors slide shut on her easy smile",
+   "sfx": [
+    "doors slide",
+    "soft thud",
+    "room tone"
+   ],
+   "emotion": "curious, even",
+   "role": "close",
+   "action": {
+    "agent": "rider",
+    "act": "stand",
+    "object": "lift",
+    "event": "the doors slide shut on her easy smile"
+   }
+  }
+ ],
+ "total_s": 30.93
+}

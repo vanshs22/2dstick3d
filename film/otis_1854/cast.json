@@ -1,0 +1,146 @@
+{
+ "otis": {
+  "who": "man",
+  "cast": {
+   "era": "1850s",
+   "outfit": "inventor",
+   "body": {
+    "hairCol": "#3a2a22",
+    "seed": "otis",
+    "height": 1.04
+   }
+  }
+ },
+ "cutter": {
+  "who": "man",
+  "cast": {
+   "era": "1850s",
+   "outfit": "worker",
+   "body": {
+    "hairCol": "#3a2a22",
+    "seed": "otis_cutter",
+    "height": 1.0
+   }
+  }
+ },
+ "lady": {
+  "who": "youngwoman",
+  "cast": {
+   "era": "1850s",
+   "outfit": "lady",
+   "body": {
+    "hairCol": "#3a2a22",
+    "seed": "otis_lady",
+    "height": 0.96
+   }
+  }
+ },
+ "gent": {
+  "who": "man",
+  "cast": {
+   "era": "1850s",
+   "outfit": "gentleman",
+   "body": {
+    "hairCol": "#3a2a22",
+    "seed": "otis_gent",
+    "height": 1.05
+   }
+  }
+ },
+ "rose": {
+  "who": "youngwoman",
+  "cast": {
+   "era": "1850s",
+   "outfit": "lady_rose",
+   "body": {
+    "hairCol": "#3a2a22",
+    "seed": "otis_rose",
+    "height": 0.94
+   }
+  }
+ },
+ "dandy": {
+  "who": "man",
+  "cast": {
+   "era": "1850s",
+   "outfit": "dandy",
+   "body": {
+    "hairCol": "#3a2a22",
+    "seed": "otis_dandy",
+    "height": 1.02
+   }
+  }
+ },
+ "kid": {
+  "who": "kid",
+  "cast": {
+   "era": "1850s",
+   "outfit": "child",
+   "body": {
+    "hairCol": "#3a2a22",
+    "seed": "otis_kid",
+    "height": 1.0
+   }
+  }
+ },
+ "porter": {
+  "who": "man",
+  "cast": {
+   "era": "1850s",
+   "outfit": "worker",
+   "body": {
+    "hairCol": "#3a2a22",
+    "seed": "otis_porter",
+    "height": 1.03
+   }
+  }
+ },
+ "showman": {
+  "who": "man",
+  "cast": {
+   "era": "1850s",
+   "outfit": "showman",
+   "body": {
+    "hairCol": "#3a2a22",
+    "seed": "otis_showman",
+    "height": 1.06
+   }
+  }
+ },
+ "clerk": {
+  "who": "man",
+  "cast": {
+   "era": "1850s",
+   "outfit": "gentleman",
+   "body": {
+    "hairCol": "#3a2a22",
+    "seed": "otis_clerk",
+    "height": 0.99
+   }
+  }
+ },
+ "hand": {
+  "who": "man",
+  "cast": {
+   "era": "1850s",
+   "outfit": "worker",
+   "body": {
+    "hairCol": "#3a2a22",
+    "seed": "otis_hand",
+    "height": 1.0
+   }
+  }
+ },
+ "rider": {
+  "who": "youngwoman",
+  "cast": {
+   "era": "today",
+   "outfit": "blazer",
+   "body": {
+    "hairCol": "#3a2a22",
+    "seed": "otis_rider",
+    "height": 0.97
+   }
+  }
+ }
+}
