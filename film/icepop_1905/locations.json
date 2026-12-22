@@ -173,23 +173,23 @@
     "yaw": 0,
     "opts": {},
     "location": "morning"
-   },
+   }
+  ],
+  "states": [
    {
     "id": "drink",
     "kind": "soda_glass",
+    "location": "morning",
     "at": [
-     1.384,
-     9.01
+     0,
+     0
     ],
-    "z": 0.773,
-    "yaw": 0,
     "opts": {
      "frozen": true
     },
-    "location": "morning"
+    "need": "drink"
    }
   ],
-  "states": [],
   "subjects": {
    "drink": [
     [

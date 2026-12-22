@@ -41,7 +41,21 @@
    "time_curve": null,
    "audio_lead": 0.0,
    "camera_end": null,
-   "assets": [],
+   "assets": [
+    {
+     "id": "drink",
+     "kind": "soda_glass",
+     "at": [
+      1.384,
+      9.01
+     ],
+     "z": 0.773,
+     "yaw": 0,
+     "opts": {
+      "frozen": true
+     }
+    }
+   ],
    "spoken": "The ice pop was invented by a boy who forgot to clean up.",
    "notice": "",
    "understand": "this is an accident",
@@ -80,18 +94,18 @@
    "movement": "none",
    "camera": {
     "loc": [
-     2.173,
-     6.188,
-     0.717
+     2.166,
+     6.203,
+     0.989
     ],
     "tgt": [
-     0.901,
-     9.044,
-     0.902
+     0.893,
+     9.063,
+     0.9
     ],
     "lens": 26,
     "fstop": 8,
-    "focus": 3.153
+    "focus": 3.096
    },
    "camera_notes": [],
    "characters": {
@@ -170,18 +184,18 @@
    "movement": "none",
    "camera": {
     "loc": [
-     2.631,
-     5.017,
-     0.622
+     2.143,
+     6.113,
+     0.909
     ],
     "tgt": [
-     0.94,
-     9.085,
+     0.943,
+     9.086,
      0.853
     ],
-    "lens": 45,
+    "lens": 32,
     "fstop": 3.2,
-    "focus": 4.412
+    "focus": 3.168
    },
    "camera_notes": [],
    "characters": {
@@ -261,18 +275,18 @@
    "movement": "none",
    "camera": {
     "loc": [
-     3.039,
-     2.761,
-     0.807
+     -3.17,
+     5.967,
+     0.768
     ],
     "tgt": [
-     0.238,
-     9.051,
-     1.383
+     0.251,
+     9.047,
+     1.307
     ],
-    "lens": 32,
+    "lens": 24,
     "fstop": 5.6,
-    "focus": 7.199
+    "focus": 4.087
    },
    "camera_notes": [],
    "characters": {
@@ -288,8 +302,8 @@
       0.055
      ],
      "face": [
-      2.52,
-      7.84
+      -3.48,
+      9.64
      ]
     }
    },
@@ -454,7 +468,21 @@
    "time_curve": null,
    "audio_lead": 0.0,
    "camera_end": null,
-   "assets": [],
+   "assets": [
+    {
+     "id": "drink",
+     "kind": "soda_glass",
+     "at": [
+      1.384,
+      9.01
+     ],
+     "z": 0.773,
+     "yaw": 0,
+     "opts": {
+      "frozen": true
+     }
+    }
+   ],
    "spoken": "In the morning, the drink was",
    "notice": "",
    "understand": "something has changed",
@@ -519,7 +547,21 @@
    "time_curve": null,
    "audio_lead": 0.0,
    "camera_end": null,
-   "assets": [],
+   "assets": [
+    {
+     "id": "drink",
+     "kind": "soda_glass",
+     "at": [
+      1.384,
+      9.01
+     ],
+     "z": 0.773,
+     "yaw": 0,
+     "opts": {
+      "frozen": true
+     }
+    }
+   ],
    "spoken": "solid ice.",
    "notice": "",
    "understand": "the drink has frozen",
@@ -615,7 +657,22 @@
    "time_curve": null,
    "audio_lead": 0.0,
    "camera_end": null,
-   "assets": [],
+   "assets": [
+    {
+     "id": "drink",
+     "kind": "soda_glass",
+     "at": [
+      1.384,
+      9.01
+     ],
+     "z": 0.773,
+     "yaw": 0,
+     "opts": {
+      "frozen": true,
+      "empty": true
+     }
+    }
+   ],
    "spoken": "He pulled the stick, and the whole thing came with it.",
    "notice": "",
    "understand": "the stick is a handle",
@@ -654,9 +711,9 @@
    "movement": "none",
    "camera": {
     "loc": [
-     1.386,
-     5.343,
-     0.731
+     1.387,
+     5.338,
+     0.995
     ],
     "tgt": [
      0.496,
@@ -665,7 +722,7 @@
     ],
     "lens": 40,
     "fstop": 2.8,
-    "focus": 3.784
+    "focus": 3.786
    },
    "camera_notes": [],
    "characters": {
@@ -711,7 +768,22 @@
    "time_curve": null,
    "audio_lead": 0.0,
    "camera_end": null,
-   "assets": [],
+   "assets": [
+    {
+     "id": "drink",
+     "kind": "soda_glass",
+     "at": [
+      1.384,
+      9.01
+     ],
+     "z": 0.773,
+     "yaw": 0,
+     "opts": {
+      "frozen": true,
+      "empty": true
+     }
+    }
+   ],
    "spoken": "Then he licked it.",
    "notice": "",
    "understand": "it tastes good",

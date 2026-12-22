@@ -76,14 +76,14 @@
    "kind": "soda_glass",
    "location": "morning",
    "at": [
-    1.384,
-    9.01
+    0,
+    0
    ],
    "yaw": 0,
    "opts": {
     "frozen": true
    },
-   "decision": "REUSE",
+   "decision": "MODEL",
    "source": "tools/period_assets.py / assets_lib.py"
   }
  ],

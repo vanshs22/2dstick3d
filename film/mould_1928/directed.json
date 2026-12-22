@@ -22,16 +22,16 @@
    "assets": [],
    "cam": {
     "loc": [
-     -2.035,
-     1.161,
-     1.528
+     -0.892,
+     1.361,
+     1.483
     ],
     "target": [
      -1.545,
      2.26,
      0.941
     ],
-    "lens": 40,
+    "lens": 28,
     "fstop": 2.8,
     "focus_on": [
      -1.545,
@@ -41,14 +41,14 @@
    },
    "to": {
     "loc": [
-     -1.971,
-     1.304,
-     1.452
+     -0.977,
+     1.478,
+     1.412
     ]
    },
    "move": "push",
-   "score": 0.97,
-   "note": "rich 0.65 layers 1.00 biggest 0.53 near 0.00 sky 0.00 az 336",
+   "score": 0.81,
+   "note": "rich 0.72 layers 0.75 biggest 0.41 near 0.00 sky 0.00 az 36",
    "spec": {
     "size": "CU",
     "focus": "dish",
@@ -94,16 +94,16 @@
    "assets": [],
    "cam": {
     "loc": [
-     -0.725,
-     -1.064,
-     0.99
+     -1.688,
+     -0.01,
+     1.23
     ],
     "target": [
-     -0.009,
-     2.306,
-     1.273
+     0.012,
+     2.33,
+     1.285
     ],
-    "lens": 20,
+    "lens": 16,
     "fstop": 8,
     "focus_on": [
      -0.01,
@@ -113,8 +113,8 @@
    },
    "to": null,
    "move": "none",
-   "score": 1.29,
-   "note": "rich 0.91 layers 0.75 biggest 0.28 near 0.00 sky 0.01 az 348",
+   "score": 0.02,
+   "note": "rich 0.95 layers 0.75 biggest 0.25 near 0.11 sky 0.02 az 324",
    "spec": {
     "size": "WS",
     "who": {
@@ -182,7 +182,7 @@
    "to": null,
    "move": "none",
    "score": 1.08,
-   "note": "rich 1.03 layers 0.50 biggest 0.18 near 0.00 sky 0.00 az 0",
+   "note": "rich 0.99 layers 0.50 biggest 0.22 near 0.00 sky 0.00 az 0",
    "spec": {
     "at": "messy",
     "size": "MCU",
@@ -242,8 +242,8 @@
    "cam": {
     "loc": [
      -1.073,
-     -0.411,
-     0.937
+     -0.415,
+     1.154
     ],
     "target": [
      -1.073,
@@ -260,8 +260,8 @@
    },
    "to": null,
    "move": "none",
-   "score": 0.46,
-   "note": "rich 1.04 layers 0.75 biggest 0.15 near 0.01 sky 0.00 az 0",
+   "score": 0.36,
+   "note": "rich 1.06 layers 0.75 biggest 0.16 near 0.01 sky 0.00 az 0",
    "spec": {
     "size": "MS",
     "who": {
@@ -295,16 +295,16 @@
    "assets": [],
    "cam": {
     "loc": [
-     -2.015,
-     1.204,
-     1.505
+     -2.011,
+     1.618,
+     1.561
     ],
     "target": [
      -1.545,
      2.26,
      0.941
     ],
-    "lens": 50,
+    "lens": 35,
     "fstop": 4,
     "focus_on": [
      -1.545,
@@ -314,14 +314,14 @@
    },
    "to": {
     "loc": [
-     -1.954,
-     1.342,
-     1.431
+     -1.951,
+     1.702,
+     1.48
     ]
    },
    "move": "push",
-   "score": 0.92,
-   "note": "rich 0.63 layers 1.00 biggest 0.55 near 0.00 sky 0.00 az 336",
+   "score": 0.71,
+   "note": "rich 0.63 layers 1.00 biggest 0.52 near 0.00 sky 0.00 az 324",
    "spec": {
     "size": "ECU",
     "focus": "dish",
@@ -386,8 +386,8 @@
    },
    "to": null,
    "move": "none",
-   "score": 0.52,
-   "note": "rich 0.98 layers 0.50 biggest 0.27 near 0.00 sky 0.00 az 0",
+   "score": 0.5,
+   "note": "rich 0.95 layers 0.50 biggest 0.26 near 0.00 sky 0.00 az 0",
    "spec": {
     "at": "every",
     "size": "CU",
@@ -468,8 +468,8 @@
     ],
     "target": [
      -0.473,
-     2.66,
-     1.07
+     2.672,
+     1.758
     ],
     "lens": 26,
     "fstop": 5.6,
@@ -481,8 +481,8 @@
    },
    "to": null,
    "move": "none",
-   "score": 0.93,
-   "note": "rich 0.89 layers 0.75 biggest 0.32 near 0.00 sky 0.00 az 0",
+   "score": 0.95,
+   "note": "rich 0.91 layers 0.75 biggest 0.32 near 0.00 sky 0.00 az 0",
    "spec": {
     "size": "TWO",
     "who": {
@@ -541,13 +541,13 @@
    "assets": [],
    "cam": {
     "loc": [
-     -1.386,
-     1.736,
-     1.004
+     -1.452,
+     2.489,
+     1.132
     ],
     "target": [
-     0.318,
-     2.397,
+     0.361,
+     2.401,
      1.1
     ],
     "lens": 20,
@@ -560,8 +560,8 @@
    },
    "to": null,
    "move": "none",
-   "score": 1.12,
-   "note": "rich 1.02 layers 0.75 biggest 0.17 near 0.00 sky 0.02 az 288",
+   "score": 1.05,
+   "note": "rich 0.90 layers 0.75 biggest 0.20 near 0.00 sky 0.02 az 264",
    "spec": {
     "size": "MS",
     "move": "none",
@@ -586,12 +586,12 @@
    "focus": "fleming",
    "box": [
     [
-     -1.47,
+     -1.63,
      2.77,
      0.0
     ],
     [
-     -0.47,
+     -0.31,
      3.27,
      1.86
     ]
@@ -603,7 +603,7 @@
      "hands": {
       "R": {
        "local": [
-        0.26,
+        0.34,
         1.05
        ]
       }
@@ -630,14 +630,14 @@
    "assets": [],
    "cam": {
     "loc": [
-     -0.255,
-     -0.344,
+     -0.251,
+     -0.362,
      0.99
     ],
     "target": [
      -0.971,
      3.026,
-     1.273
+     1.274
     ],
     "lens": 20,
     "fstop": 8,
@@ -650,7 +650,7 @@
    "to": null,
    "move": "none",
    "score": 1.14,
-   "note": "rich 0.97 layers 0.75 biggest 0.21 near 0.00 sky 0.00 az 12",
+   "note": "rich 0.96 layers 0.75 biggest 0.21 near 0.00 sky 0.00 az 12",
    "spec": {
     "size": "WS",
     "who": {

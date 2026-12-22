@@ -71,21 +71,6 @@
    "subject": false,
    "clear": 0,
    "layer": "main_structures"
-  },
-  {
-   "kind": "soda_glass",
-   "at": [
-    1.384,
-    9.01
-   ],
-   "yaw": 0,
-   "z": 0.773,
-   "opts": {
-    "frozen": true
-   },
-   "subject": false,
-   "clear": 0,
-   "layer": "main_structures"
   }
  ],
  "shots": [
@@ -111,7 +96,21 @@
    },
    "faces": [],
    "also": [],
-   "assets": [],
+   "assets": [
+    {
+     "id": "drink",
+     "kind": "soda_glass",
+     "at": [
+      1.384,
+      9.01
+     ],
+     "z": 0.773,
+     "yaw": 0,
+     "opts": {
+      "frozen": true
+     }
+    }
+   ],
    "narration": "The ice pop was invented by a boy who forgot to clean up.",
    "chars": []
   },
@@ -137,7 +136,21 @@
    },
    "faces": [],
    "also": [],
-   "assets": [],
+   "assets": [
+    {
+     "id": "drink",
+     "kind": "soda_glass",
+     "at": [
+      1.384,
+      9.01
+     ],
+     "z": 0.773,
+     "yaw": 0,
+     "opts": {
+      "frozen": true
+     }
+    }
+   ],
    "narration": "In the morning, the drink was solid ice.",
    "chars": [
     {
@@ -181,7 +194,21 @@
    },
    "faces": [],
    "also": [],
-   "assets": [],
+   "assets": [
+    {
+     "id": "drink",
+     "kind": "soda_glass",
+     "at": [
+      1.384,
+      9.01
+     ],
+     "z": 0.773,
+     "yaw": 0,
+     "opts": {
+      "frozen": true
+     }
+    }
+   ],
    "narration": "In the morning, the drink was solid ice.",
    "chars": []
   },
@@ -209,7 +236,22 @@
    "also": [
     "frank"
    ],
-   "assets": [],
+   "assets": [
+    {
+     "id": "drink",
+     "kind": "soda_glass",
+     "at": [
+      1.384,
+      9.01
+     ],
+     "z": 0.773,
+     "yaw": 0,
+     "opts": {
+      "frozen": true,
+      "empty": true
+     }
+    }
+   ],
    "narration": "He pulled the stick, and the whole thing came with it.",
    "chars": [
     {
@@ -251,9 +293,9 @@
    "purpose": "process: Then he licked it.",
    "camera": {
     "loc": [
-     1.386,
-     5.343,
-     0.731
+     1.387,
+     5.338,
+     0.995
     ],
     "target": [
      0.496,
@@ -262,13 +304,28 @@
     ],
     "lens": 40,
     "fstop": 2.8,
-    "focus": 3.784
+    "focus": 3.786
    },
    "faces": [],
    "also": [
     "frank"
    ],
-   "assets": [],
+   "assets": [
+    {
+     "id": "drink",
+     "kind": "soda_glass",
+     "at": [
+      1.384,
+      9.01
+     ],
+     "z": 0.773,
+     "yaw": 0,
+     "opts": {
+      "frozen": true,
+      "empty": true
+     }
+    }
+   ],
    "narration": "Then he licked it.",
    "chars": [
     {

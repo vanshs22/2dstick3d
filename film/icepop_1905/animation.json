@@ -23,6 +23,15 @@
    "objects": [
     {
      "id": "drink",
+     "kind": "soda_glass",
+     "state": {
+      "frozen": true
+     },
+     "t0": 0.0,
+     "t1": 3.343
+    },
+    {
+     "id": "drink",
      "event": "a glass of red ice with a stick standing in it",
      "t0": 0.0,
      "t1": 3.343,
@@ -103,14 +112,14 @@
     "move": "none",
     "ease": "smooth",
     "start": [
-     2.173,
-     6.188,
-     0.717
+     2.166,
+     6.203,
+     0.989
     ],
     "end": [
-     2.173,
-     6.188,
-     0.717
+     2.166,
+     6.203,
+     0.989
     ],
     "end_target": null,
     "end_lens": null
@@ -198,14 +207,14 @@
     "move": "none",
     "ease": "smooth",
     "start": [
-     2.631,
-     5.017,
-     0.622
+     2.143,
+     6.113,
+     0.909
     ],
     "end": [
-     2.631,
-     5.017,
-     0.622
+     2.143,
+     6.113,
+     0.909
     ],
     "end_target": null,
     "end_lens": null
@@ -263,14 +272,14 @@
     "move": "none",
     "ease": "smooth",
     "start": [
-     3.039,
-     2.761,
-     0.807
+     -3.17,
+     5.967,
+     0.768
     ],
     "end": [
-     3.039,
-     2.761,
-     0.807
+     -3.17,
+     5.967,
+     0.768
     ],
     "end_target": null,
     "end_lens": null
@@ -362,6 +371,15 @@
    "objects": [
     {
      "id": "drink",
+     "kind": "soda_glass",
+     "state": {
+      "frozen": true
+     },
+     "t0": 0.0,
+     "t1": 1.482
+    },
+    {
+     "id": "drink",
      "event": "he finds the glass and his eyes widen",
      "t0": 0.0,
      "t1": 1.482,
@@ -389,6 +407,15 @@
     "end_lens": null
    },
    "objects": [
+    {
+     "id": "drink",
+     "kind": "soda_glass",
+     "state": {
+      "frozen": true
+     },
+     "t0": 0.0,
+     "t1": 0.835
+    },
     {
      "id": "drink",
      "event": "ice stands over the rim round the stick",
@@ -485,7 +512,18 @@
     "end_target": null,
     "end_lens": null
    },
-   "objects": [],
+   "objects": [
+    {
+     "id": "drink",
+     "kind": "soda_glass",
+     "state": {
+      "frozen": true,
+      "empty": true
+     },
+     "t0": 0.0,
+     "t1": 3.022
+    }
+   ],
    "environment": []
   },
   "shot_009": {
@@ -562,19 +600,30 @@
     "move": "none",
     "ease": "smooth",
     "start": [
-     1.386,
-     5.343,
-     0.731
+     1.387,
+     5.338,
+     0.995
     ],
     "end": [
-     1.386,
-     5.343,
-     0.731
+     1.387,
+     5.338,
+     0.995
     ],
     "end_target": null,
     "end_lens": null
    },
-   "objects": [],
+   "objects": [
+    {
+     "id": "drink",
+     "kind": "soda_glass",
+     "state": {
+      "frozen": true,
+      "empty": true
+     },
+     "t0": 0.0,
+     "t1": 1.202
+    }
+   ],
    "environment": []
   },
   "shot_010": {

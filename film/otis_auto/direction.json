@@ -272,7 +272,7 @@
    "environment": "hall",
    "character_action": "otis: present (happy)",
    "object_action": "Otis stands up and opens his arms to the people below",
-   "camera_framing": "MWS 24mm",
+   "camera_framing": "MWS 32mm",
    "camera_movement": "none",
    "duration_s": 1.68,
    "sound_event": "room tone",

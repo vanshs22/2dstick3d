@@ -263,16 +263,16 @@
    "assets": [],
    "cam": {
     "loc": [
-     -1.193,
-     2.286,
-     0.808
+     -3.17,
+     5.967,
+     0.768
     ],
     "target": [
-     0.245,
-     9.052,
-     1.386
+     0.251,
+     9.047,
+     1.307
     ],
-    "lens": 32,
+    "lens": 24,
     "fstop": 5.6,
     "focus_on": [
      -0.48,
@@ -282,8 +282,8 @@
    },
    "to": null,
    "move": "none",
-   "score": 0.27,
-   "note": "rich 0.92 layers 1.00 biggest 0.32 near 0.03 sky 0.32 az 348",
+   "score": 0.54,
+   "note": "rich 0.98 layers 1.00 biggest 0.33 near 0.00 sky 0.33 az 312",
    "spec": {
     "size": "MWS",
     "who": {

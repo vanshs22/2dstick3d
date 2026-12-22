@@ -31,18 +31,18 @@
    "purpose": "process: Now people could trust a lift, and buildings began to climb.",
    "camera": {
     "loc": [
-     6.137,
-     6.652,
-     0.596
+     7.734,
+     6.527,
+     0.603
     ],
     "target": [
-     7.187,
-     9.012,
-     1.205
+     7.206,
+     9.01,
+     1.202
     ],
     "lens": 20,
     "fstop": 7,
-    "focus": 2.72
+    "focus": 2.676
    },
    "faces": [],
    "also": [],
@@ -62,8 +62,8 @@
       0.08
      ],
      "face": [
-      4.2,
-      7.84
+      10.2,
+      9.64
      ]
     }
    ]

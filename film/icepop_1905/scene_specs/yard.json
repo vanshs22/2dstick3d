@@ -82,18 +82,18 @@
    "purpose": "process: In 1905, the story goes, Frank Epperson was eleven, and stirring himse",
    "camera": {
     "loc": [
-     2.173,
-     6.188,
-     0.717
+     2.166,
+     6.203,
+     0.989
     ],
     "target": [
-     0.901,
-     9.044,
-     0.902
+     0.893,
+     9.063,
+     0.9
     ],
     "lens": 26,
     "fstop": 8,
-    "focus": 3.153
+    "focus": 3.096
    },
    "faces": [],
    "also": [],
@@ -134,18 +134,18 @@
    "purpose": "process: In 1905, the story goes, Frank Epperson was eleven, and stirring himse",
    "camera": {
     "loc": [
-     2.631,
-     5.017,
-     0.622
+     2.143,
+     6.113,
+     0.909
     ],
     "target": [
-     0.94,
-     9.085,
+     0.943,
+     9.086,
      0.853
     ],
-    "lens": 45,
+    "lens": 32,
     "fstop": 3.2,
-    "focus": 4.412
+    "focus": 3.168
    },
    "faces": [],
    "also": [
@@ -188,18 +188,18 @@
    "purpose": "process: He got bored, and left it outside with the stick still in the glass.",
    "camera": {
     "loc": [
-     3.039,
-     2.761,
-     0.807
+     -3.17,
+     5.967,
+     0.768
     ],
     "target": [
-     0.238,
-     9.051,
-     1.383
+     0.251,
+     9.047,
+     1.307
     ],
-    "lens": 32,
+    "lens": 24,
     "fstop": 5.6,
-    "focus": 7.199
+    "focus": 4.087
    },
    "faces": [],
    "also": [
@@ -221,8 +221,8 @@
       0.055
      ],
      "face": [
-      2.52,
-      7.84
+      -3.48,
+      9.64
      ]
     }
    ]

@@ -361,7 +361,7 @@
     "lens": 32,
     "fstop": 3.2,
     "focus_on": [
-     -0.46,
+     -0.659,
      8.16,
      1.663
     ]
@@ -369,7 +369,7 @@
    "to": null,
    "move": "none",
    "score": 0.99,
-   "note": "rich 0.75 layers 0.75 biggest 0.28 near 0.00 sky 0.28 az 108",
+   "note": "rich 0.75 layers 0.75 biggest 0.29 near 0.00 sky 0.29 az 108",
    "spec": {
     "at": "he",
     "size": "MCU",
@@ -485,12 +485,12 @@
    "assets": [],
    "cam": {
     "loc": [
-     2.269,
+     -0.549,
      1.17,
      4.368
     ],
     "target": [
-     0.758,
+     0.962,
      8.278,
      2.447
     ],
@@ -504,8 +504,8 @@
    },
    "to": null,
    "move": "none",
-   "score": 0.99,
-   "note": "rich 0.61 layers 1.00 biggest 0.36 near 0.00 sky 0.35 az 12",
+   "score": 1.0,
+   "note": "rich 0.62 layers 1.00 biggest 0.36 near 0.00 sky 0.33 az 348",
    "spec": {
     "size": "HIGH",
     "who": {
@@ -570,14 +570,14 @@
    "assets": [],
    "cam": {
     "loc": [
-     0.004,
-     5.705,
-     1.279
+     1.489,
+     5.818,
+     1.284
     ],
     "target": [
-     0.505,
-     8.064,
-     1.266
+     0.49,
+     8.063,
+     1.271
     ],
     "lens": 20,
     "fstop": 8,
@@ -589,8 +589,8 @@
    },
    "to": null,
    "move": "none",
-   "score": 0.62,
-   "note": "rich 0.53 layers 1.00 biggest 0.47 near 0.00 sky 0.47 az 348",
+   "score": 0.64,
+   "note": "rich 0.54 layers 1.00 biggest 0.45 near 0.00 sky 0.45 az 24",
    "spec": {
     "size": "WS",
     "move": "pull",
