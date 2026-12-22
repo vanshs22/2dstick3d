@@ -21,6 +21,8 @@ STAGE="realism gate"; say $STAGE; "$GEO" gate.py "$W/x"
 STAGE="does anybody shake"; say $STAGE; "$GEO" shake.py "$W/x"
 STAGE="light"; say $STAGE; "$GEO" bake.py "$W/x" $(python3 -c "import json,sys;print(*json.load(open(sys.argv[1]))['places'])" "$W/x/manifest.json") --rays "${RAYS:-48}"
 STAGE="pictures"; say $STAGE; node render.mjs "$W/x" --stills all --n "${N:-24}" $SIZE --out "$W/x/st"
+STAGE="the critic"; say $STAGE; "$GEO" "$SB/studio/critic.py" "$FILM" "$W/x" --stills "$W/x/st" --out "$W/critic.md"
 if [ -n "$VOICE" ] && [ -n "$SFX" ]; then STAGE="voice, sound, final checks"; say $STAGE; (cd "$SB" && python3 studio/final_check.py "$FILM" "$W/x/st" "$W/check" --voice-model "$VOICE" --earshot "$SFX"); else say "voice and sound skipped: set VOICE and SFX"; fi
+say "a moving preview, free: node render.mjs $W/x --video preview.mp4 --n 3 --w 270 --h 480 --fps 30"
 say "the film itself: python3 gpu.py $W/x drawn.mp4 on a rented card (costs money: ask first) or node render.mjs $W/x --video drawn.mp4 here, then final_check.py ... --film drawn.mp4"
 say "done. Now open every picture in $W/x/st: the gate finds missing, floating, flat and black things, it cannot see ugly"

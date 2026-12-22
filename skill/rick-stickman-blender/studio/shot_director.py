@@ -88,7 +88,7 @@ def directed(sent, b, t0, t1, loc_default):
         x = craft.apply(x); a, e = ts[i], (ts[i + 1] if i + 1 < len(ts) else t1); g = lambda k, d=None: x.get(k, b.get(k, d)); lo = g('loc', loc_default)
         out.append(dict(start=round(a, 3), duration=round(e - a, 3), scene=lo, location=lo, purpose=g('purpose') or f"{g('role', b['intent'])}: {sent['text'][:70]}", subject=g('subject'), agent=g('agent'), object=g('object'), shot=x['shot'], el=x.get('el', 2), lens=x.get('lens'), az=x.get('az', 0), az_abs=True, screen=x.get('screen', (.5, .5)),
             move=x.get('move', 'none'), role=x.get('role', b['intent']), act=g('act', 'stand'), expr=g('expr', 'neutral'), visual_event=x['event'], narration=sent['text'], spoken=' '.join(w['w'] for w in sent['words'] if a - .001 <= w['t0'] + .07 < e), overlay=x.get('overlay'), narration_relation=x.get('relation', 'illustrates'), narration_i=sent['i'],
-            sfx=[n + (f'@{when(sent, t, x, a, e)}' if t else '') for q in x['sfx'] for n, _, t in [q.partition('@')]] if x.get('sfx') is not None else sfx_for(x['event']), light=g('light'), emotion=sent.get('delivery', ''), transition=x.get('transition'), craft=x.get('craft', []), light_mod=x.get('light_mod'), audio_lead=x.get('audio_lead', 0.0), still=x.get('still'), path=route(sent, x, a, e, 0), fx=[dict(f, t=when(sent, f.get('t', 'hit'), x, a, e)) for f in x.get('fx') or []], talk=x.get('talk') and said(sent, a, e), settle=x.get('settle', False), energy=b.get('energy', 3), cam=x.get('cam'), to=x.get('to'), people=x.get('people'), state_assets=x.get('assets', []), notice=x.get('notice', ''), understand=x.get('understand', ''), change=x.get('change', '')))
+            sfx=[n + (f'@{when(sent, t, x, a, e)}' if t else '') for q in x['sfx'] for n, _, t in [q.partition('@')]] if x.get('sfx') is not None else sfx_for(x['event']), light=g('light'), emotion=sent.get('delivery', ''), transition=x.get('transition'), craft=x.get('craft', []), light_mod=x.get('light_mod'), audio_lead=x.get('audio_lead', 0.0), still=x.get('still'), path=route(sent, x, a, e, 0), fx=[dict(f, t=when(sent, f.get('t', 'hit'), x, a, e)) for f in x.get('fx') or []], talk=x.get('talk') and said(sent, a, e), settle=x.get('settle', False), energy=b.get('energy', 3), cam=x.get('cam'), to=x.get('to'), people={c: timed(p, sent, x, a, e) for c, p in (x.get('people') or {}).items()} if x.get('people') is not None else None, state_assets=[timed(q, sent, x, a, e) for q in x.get('assets', [])], notice=x.get('notice', ''), understand=x.get('understand', ''), change=x.get('change', '')))
     return out
 def route(sent, x, a, e, j):
     """the framings a camera passes through, in seconds of the shot. at = word (or its number in the line) on which that framing has arrived; without a word they are spread evenly"""
@@ -102,6 +102,10 @@ def when(sent, t, x, a, e):
     if t == 'hit': import motion; st = x.get('still') or .5; return round((e - a) * st * (1 if any(p.get('action') in motion.STRIKE for p in (x.get('people') or {}).values()) else .72), 3)
     try: return round(float(t), 3)
     except ValueError: return round(max(0, anchor(sent, int(t[1:]) if re.match(r'#\d+$', t) else t, 0)[1] + .07 - a), 3)
+def timed(q, sent, x, a, e):
+    """moves written in seconds, words or 'hit' (auto_direct) become fractions of the shot"""
+    if q.get('clock') != 's': return q
+    return {**{k: v for k, v in q.items() if k != 'clock'}, 'moves': [[round(min(.9, when(sent, m[0], x, a, e) / (e - a)), 3) if m[0] else 0, *m[1:2], *[round(min(.8, v / (e - a)), 3) for v in m[2:3]], *m[3:]] for m in q['moves']]}
 def said(sent, a, e):
     """the words a person in the picture speaks: those between quotation marks. Seconds of the shot"""
     on = False; out = []

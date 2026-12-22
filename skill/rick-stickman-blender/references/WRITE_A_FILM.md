@@ -1,3 +1,5 @@
+> Making a film? Use [START_HERE.md](START_HERE.md) instead. This page is the longer way, for a film that needs exact control of every picture.
+
 # Write a film: one file, no coordinates
 
 A film is `film_spec/<id>/story.py`. You write the story, who does what to which thing, and how big the shot is. The skill finds the floor, the poses, the camera and the light. Copy `film_spec/mould_1928/story.py` (one room), `film_spec/beach_2004/story.py` (child, outdoors) or `film_spec/otis_auto/story.py` (crowd, falling platform, two centuries) and change it.

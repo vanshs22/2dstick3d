@@ -33,7 +33,14 @@ def life(b): return {c: dict(do=('talk', 'walk', 'idle')[i % 3], look='away' if 
 def fx(b, t='hit', on=None):
     h = b.get('hit'); return [dict(kind=HIT[h][0], t=t, on=on or b.get('thing') or 'hit', power=.7 + .12 * b['energy'])] if h else []
 def feel(b, who, face, t=.15): return [dict(kind=FEEL[face], t=t, on=who)] if face in FEEL and b['energy'] > 2 else []
-def noise(b, t='hit'): return ([f'{HIT[b["hit"]][1]}@{t}'] if b.get('hit') else []) + [s if '@' in s or not s else f'{s}@{t}' for s in ([b['sound']] if isinstance(b.get('sound'), str) else b.get('sound', []))]
+STEPS = dict(farm='grass', forest='leaves', mountain='gravel', beach='sand', street_1900s='stone', street_modern='concrete', station='stone', factory='concrete', workshop='wood', exhibition_hall='wood', parlour='wood', living_room='wood', office_modern='tile', office_period='wood', laboratory='tile')
+HANDS = {'operate': 'hands at work', 'grab': 'hand takes it', 'pull': 'wood creak', 'push': 'wood creak', 'open': 'door opens', 'close': 'door shuts', 'read': 'paper page', 'sit': 'cloth rustle', 'cheer': 'crowd cheer', 'fall': 'soft thud', 'carry': 'cloth rustle', 'point': 'sleeve whoosh', 'hold_up': 'sleeve whoosh', 'present': 'sleeve whoosh', 'react': 'jump back', 'run': 'running', 'walk': 'footsteps'}
+def foley(b):
+    """what the body itself sounds like when the form names no sound"""
+    d = b.get('do', '').partition(':')[0]; s = HANDS.get(d); t = b.get('thing') or ''; s = b['touch'] if d == 'operate' and b.get('touch') else s
+    return [] if not s else [f"{s} on {STEPS.get(b.get('kind'), 'stone')}@0.1"] if d in ('walk', 'run') else [f'{s}@0.3'] if d not in ('operate',) else [f'{s}@0.2', f'{s}@1.1']
+def noise(b, t='hit'): return _noise(b, t) or foley(b)
+def _noise(b, t='hit'): return ([f'{HIT[b["hit"]][1]}@{t}'] if b.get('hit') else []) + [s if '@' in s or not s else f'{s}@{t}' for s in ([b['sound']] if isinstance(b.get('sound'), str) else b.get('sound', []))]
 def sh(size, focus, event, **k): return {q: v for q, v in dict(size=size, focus=focus, event=event, **k).items() if v is not None}
 def then(b, d): return b.get('then') or d
 N = lambda b, k: b.get('names', {}).get(b.get(k), (b.get(k) or '').replace('_', ' '))
@@ -42,7 +49,7 @@ N = lambda b, k: b.get('names', {}).get(b.get(k), (b.get(k) or '').replace('_', 
 def odd_object(b):   # the strange thing first, then who it belongs to
     t = f"#{at_of(b, .5)}"; return [sh('CU', b['thing'], b['shows'], who=cast(b) if b.get('who') else None, crowd=b.get('crowd'), fx=[dict(kind='glint', t=.25, on=b['thing'])] + fx(b, t), sfx=['bright sting@0.2'] + noise(b, t), path=[dict(at=at_of(b, .5), size='MWS' if b.get('who') else 'WS', focus=b.get('who') or b['thing'], also=[b['thing']] if b.get('who') else [])])]
 def walk_in(b):   # someone comes into a place, the camera meets him
-    return [sh('WS', b['who'], b['shows'], who=cast(b, do=b.get('do', 'walk')), sfx=['footsteps@0.1'] + noise(b, '0.6'), fx=fx(b), path=[dict(at=share(b, .55), size='MS', focus=b['who'])])]
+    return [sh('WS', b['who'], b['shows'], who=cast(b, do=b.get('do', 'walk')), sfx=noise(b, '0.6'), fx=fx(b), path=[dict(at=share(b, .55), size='MS', focus=b['who'])])]
 def at_work(b):   # hands on the thing, then the thing itself
     k = at_of(b, .5); return [sh('MWS', b['who'], b['shows'], who=cast(b), state=b.get('state'), fx=fx(b), sfx=noise(b), path=[dict(at=k, size='CU', focus=b['thing'])])]
 def how_it_works(b):   # one take over the parts of a machine, one part per phrase, and back out
@@ -71,7 +78,7 @@ def discover(b):   # a face that sees something, then what it sees
 def show_off(b):   # someone holds it up: this is the answer
     return [sh('MCU', b['who'], b['shows'], angle='front', who=cast(b), crowd=b.get('crowd'), state=b.get('state'), fx=fx(b, f'#{at_of(b, .4)}') or [dict(kind='glint', t=.4, on='hit')], sfx=['big reveal@0'] + noise(b, f'#{at_of(b, .4)}'), path=[dict(at=share(b, .5), size='MWS', focus=b['who'], also=[b['other']] if b.get('other') else [])])]
 def hurry(b):   # someone runs or works against time: short, near, moving with him
-    k = at_of(b, .5); return [sh('MWS', b['who'], b['shows'], who=cast(b, do=b.get('do', 'run')), move='track', fx=[dict(kind='dust', t=.15, on=b['who'], power=.6)] + fx(b), sfx=['footsteps@0.05'] + noise(b)), sh('MCU', b['who'], then(b, f"{N(b, 'who')} pants and worries"), at=k, who=cast(b, do='idle', at=None, expr=b.get('then_face', 'worried')), fx=[dict(kind='sweat', t=.1, on=b['who'])], sfx=[], move='push')]
+    k = at_of(b, .5); return [sh('MWS', b['who'], b['shows'], who=cast(b, do=b.get('do', 'run')), move='track', fx=[dict(kind='dust', t=.15, on=b['who'], power=.6)] + fx(b), sfx=noise(b)), sh('MCU', b['who'], then(b, f"{N(b, 'who')} pants and worries"), at=k, who=cast(b, do='idle', at=None, expr=b.get('then_face', 'worried')), fx=[dict(kind='sweat', t=.1, on=b['who'])], sfx=[], move='push')]
 def last_look(b):   # the end: back to what we began with, the camera comes to rest
     f = b.get('thing') or b['who']; return [sh('MCU' if b.get('who') else 'CU', b.get('who') or f, b['shows'], who=cast(b) if b.get('who') else None, state=b.get('state'), settle=True, fx=[dict(kind='glint', t='#' + str(len(b['say'].split()) - 1), on=f if not b.get('hold') else 'hit')] + fx(b), sfx=noise(b, '#' + str(len(b['say'].split()) - 1)) or ['bright sting#'.replace('#', '@#' + str(len(b['say'].split()) - 1))], path=[dict(at=share(b, .5), size='WS' if b['energy'] > 3 else 'MWS', focus=b.get('who') or f, also=[b['other']] if b.get('other') else [])])]
 

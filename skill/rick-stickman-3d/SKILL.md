@@ -5,13 +5,13 @@ description: Make a 30 s vertical story short in the Rick's Clips style with the
 
 ## Default route for a new film (three.js pictures, no Blender render)
 
-Write one file without coordinates, `skill/rick-stickman-blender/film_spec/<id>/story.py`, then:
+Read one page, `skill/rick-stickman-blender/references/START_HERE.md`, fill in one form, `skill/rick-stickman-blender/film_spec/<id>/form.py`, then:
 
-`bash skill/rick-stickman-3d/film3d/film.sh skill/rick-stickman-blender/film_spec/<id>/story.py <work dir>`
+`bash skill/rick-stickman-3d/film3d/film.sh skill/rick-stickman-blender/film_spec/<id>/form.py <work dir>`
 
-How to write it: `skill/rick-stickman-blender/references/WRITE_A_FILM.md` (read it first, it is one page). What it may name: `bash skill/rick-stickman-3d/film3d/film.sh --list`.
+Nothing else has to be read to make a film. The other guides are for changing the skill itself. What it may name: `bash skill/rick-stickman-3d/film3d/film.sh --list`.
 
-The run refuses films that shake, look down on people, cut too fast or tell nothing new for nine seconds. Show the person a moving 30 pictures a second preview and get a yes before drawing on a rented card.
+The run refuses scripts with a missing part and films that shake, look down on people, cut too fast or tell nothing new for nine seconds. Show the person a moving 30 pictures a second preview and get a yes before drawing on a rented card.
 On a new machine the first run installs what is missing (`film3d/setup.sh`).
 One run: staging and directing (`studio/auto_direct.py`), story check, cast, models, realism gate, baked light, one picture per shot, voice, sound, final checks. It stops at the stage that fails and says why.
 Open every picture. Fix the builder and never the scene, run again. Then `studio/sheets.py` makes the contact sheet and all plans. No video render before the contact sheet is approved. Renderer details: `skill/rick-stickman-blender/skills/remotion-threejs/SKILL.md`.

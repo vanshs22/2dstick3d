@@ -143,7 +143,7 @@ const FX = {
   sparks: ['streak', 22, .55, [3.2, 1.9, .7], 1, (i, u, t, p, q) => { const a = q(1) * 6.28, v = (1.2 + 3 * q(2)) * p, vy = (1 + 2.6 * q(3)) * p, x = Math.cos(a) * v; return [x * t, vy * t - 4.9 * t * t, Math.sin(a) * v * t * .5, .14 * (1 - .5 * u), Math.atan2(-x, vy - 9.8 * t), 1 - u * u]; }],
   glint: ['star', 1, .7, [2.2, 2.1, 1.8], 1, (i, u, t, p) => [0, 0, 0, .34 * p * Math.sin(Math.PI * Math.min(1, u * 1.05)) ** .7, u * .9, 1]],
   sweat: ['drop', 3, .95, [1, 1, 1], 0, (i, u, t, p, q) => { const s = i - 1 || .35; return [s * (.27 + .3 * u), .22 + .5 * u - .9 * u * u + .06 * i, .05, .085 * Math.min(1, u * 8), -s * .7, u < .75 ? 1 : 4 * (1 - u)]; }],
-  shock: ['line', 9, .5, [1, 1, 1], 0, (i, u, t, p) => { const a = (i - 4) * .33, r = .43 + .17 * (1 - Math.exp(-7 * u)); return [Math.sin(a) * r * p, Math.cos(a) * r * p, .03, .19 * p * (1 - .4 * u), -a, u < .6 ? 1 : 2.5 * (1 - u)]; }],
+  shock: ['line', 9, .5, [.03, .02, .02], 0, (i, u, t, p) => { const a = (i - 4) * .33, r = .5 + .2 * (1 - Math.exp(-7 * u)); return [Math.sin(a) * r * p, Math.cos(a) * r * p, .03, .27 * p * (1 - .4 * u), -a, u < .6 ? 1 : 2.5 * (1 - u)]; }],
   motes: ['dot', 70, 1e9, [1.0, .93, .78], 0, (i, u, t, p, q) => [(q(1) - .5) * 5 + .15 * Math.sin(t * .5 + i), (q(2) - .5) * 4 + .1 * Math.sin(t * .4 + 2 * i), (q(3) - .5) * 7, .012 + .02 * q(4), 0, .5 * (.55 + .45 * Math.sin(t * .9 + i))]],
   snow: ['dot', 130, 1e9, [1.1, 1.12, 1.2], 0, (i, u, t, p, q) => [(q(1) - .5) * 7 + .25 * Math.sin(t * .8 + i), 2.6 - (q(2) * 5.2 + t * (.5 + .4 * q(5))) % 5.2, (q(3) - .5) * 9, .025 + .035 * q(4), 0, .85]]};
 function stageFx(s) {

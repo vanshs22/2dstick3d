@@ -11,7 +11,7 @@ Code: `../rick-stickman-3d/film3d/` (`film.sh`, `gate.py`, `bake.py`, `relief.py
 
 ## Procedure
 
-1. Write the film without coordinates (`references/WRITE_A_FILM.md`) and run `film.sh`. It stages the people, chooses the cameras, builds the story, draws the cast, exports the models, runs the realism gate, bakes the light and draws one still per shot.
+1. Fill in the form (`references/START_HERE.md`) and run `film.sh`. It stages the people, chooses the cameras, builds the story, draws the cast, exports the models, runs the realism gate, bakes the light and draws one still per shot.
 2. The stage that fails stops the run and is named. Fix the builder it points to, then run again.
 3. Open every still at full size. Write each fault with the builder that made it.
 4. Fix builders, exporter or renderer. A film module holds only the story, who does what, and the size of each shot.

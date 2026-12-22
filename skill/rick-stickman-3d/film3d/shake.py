@@ -29,10 +29,16 @@ def shot(x, s):
     mv = s.get('move')
     if not mv: return []
     B = boxes(os.path.join(x, s['id'] + '.glb')); A = np.fromfile(os.path.join(x, s['id'] + '.move.bin'), 'f4').reshape(len(mv['names']), mv['frames'], 4, 3); e, t = np.array(s['a']['eye']), np.array(s['a']['aim']); f = (t - e) / np.linalg.norm(t - e); r = np.cross(f, (0, 1, 0)); r /= np.linalg.norm(r); u = np.cross(r, f); bad = {}
+    C = np.array(s['cam'])[np.minimum(np.arange(mv['frames']), len(s['cam']) - 1)] if s.get('cam') else None   # a travelling camera: each step is measured from where the camera is then, and only while the part is in the picture
+    if C is not None: ff = C[:, 3:6] - C[:, :3]; ff /= np.linalg.norm(ff, axis=1)[:, None]; rr = np.cross(ff, (0, 1, 0)); rr /= np.linalg.norm(rr, axis=1)[:, None]; uu = np.cross(rr, ff)
     for n, M in zip(mv['names'], A):
         b = B.get('x_' + n, B.get(n))
         if b is None: continue
         for p in b:
+            if C is not None:
+                Q = np.einsum('ncd,c->nd', M[:, :3], p) + M[:, 3]; W = Q - C[:, :3]; z = (W * ff).sum(1); k = 1920 * C[:, 6] / 24.9 / np.maximum(z, .1); X, Y = (W * rr).sum(1) * k, (W * uu).sum(1) * k; on = (z > .1) & (abs(X) < 560) & (abs(Y) < 980); d = np.diff(Q, axis=0, prepend=Q[:1]) * on[:, None]; T = turns(np.cumsum(np.nan_to_num(np.stack([(d * rr).sum(1) * k, (d * uu).sum(1) * k], 1)), 0)); who = n.rsplit('_', 1)[0].replace('KC_', '')
+                if T >= TURNS: bad[who] = max(bad.get(who, 0), T)
+                continue
             W = np.einsum('ncd,c->nd', M[:, :3], p) + M[:, 3] - e; z = W @ f
             if np.nanmin(z) < .1: continue
             k = 1920 * s['a']['lens'] / 24.9; T = turns(np.stack([W @ r / z * k, W @ u / z * k], 1)); who = n.rsplit('_', 1)[0].replace('KC_', '')

@@ -169,8 +169,8 @@ def stand(P, cid, d, taken, lead):
     elif old and np.hypot(*(cells - old[:2]).T).min() < .3: return old
     elif d.get('look') in P.things and not taken:   # he watches a thing: beside it and a little in front, so that both are in the picture
         b = P.box(d['look']); base = np.array([b[1][0] + .55 if (b[0][0] + b[1][0]) / 2 <= stage[0] else b[0][0] - .55, b[0][1] - .3])
-    else: base = stage + np.array([(0, 0), (-1.0, .15), (1.0, .2), (-.5, 1.1), (.6, 1.2), (1.6, .9), (-1.6, .9)][len(taken) % 7])
-    k = int(np.argmin(np.hypot(*(cells - base).T) + np.maximum(0, .78 - far) * 9)); return [*map(float, cells[k]), float(g[k])]
+    else: base = stage + np.array([(0, 0), (-1.0, .15), (1.0, .2), (-.5, 1.1), (.6, 1.2), (1.6, .9), (-1.6, .9)][len(taken) % 7]) * ([.55 + .15 * d.get('tall', 1), 1] if d.get('close') else [1, 1])
+    k = int(np.argmin(np.hypot(*(cells - base).T) + np.maximum(0, (.55 + .13 * d.get('tall', 1) if d.get('close') else .78) - far) * 9)); return [*map(float, cells[k]), float(g[k])]
 
 
 def crowd(P, c, taken):
@@ -358,8 +358,11 @@ def direct(path):
             if pid not in M.PLACES: raise SystemExit(f"{tag}: place '{pid}' is not in PLACES")
             P = PL.get(pid) or PL.setdefault(pid, Place(pid, M.PLACES[pid], pr)); prev = prev if pid == place else None; place = pid; size = sh['size']
             if size not in BODY: raise SystemExit(f"{tag}: size '{size}' is not one of {', '.join(BODY)}")
+            was = {}
             for n, q in (sh.get('state') or {}).items():
                 if n not in P.things: raise SystemExit(f"{tag}: state for '{n}', which is not one of the things of '{pid}'")
+                now = {**P.things[n].get('opts', {}), **(P.state.get(n) or {})}; old = {k: now[k] for k in q if k in now and now[k] != q[k]}
+                if old and M.BRIEF.get('rules', 2) > 2 and not was and sh.get('transition') != 'dissolve': was[n] = old   # it changes in front of our eyes, at the hit
                 P.state[n] = {**(P.state.get(n) or {}), **q}; P.mem = {}
             if not sh.get('event') or not has_action(sh['event']): raise SystemExit(f"{tag}: event {sh.get('event')!r} has no verb: say what happens in the picture, as in 'he lifts the lid'")
             W = {c: who_of(v) for c, v in (sh.get('who') or {}).items()}; bad = [c for c in list(W) + list((sh.get('crowd') or {}).get('ids', [])) if c not in M.ROLES]
@@ -392,7 +395,7 @@ def direct(path):
                 if sh.get('crowd'):
                     q = sh['crowd']; cp, ca = crowd(P, q, list(pos.values())); faces = q.get('expr', 'neutral'); faces = [faces] if isinstance(faces, str) else faces
                     for i, (c, p) in enumerate(cp.items()): d = who_of(q.get('do', 'idle')); d['expr'] = faces[i % len(faces)]; people[c] = person(P, c, d, p, ca, talls[c]); people[c]['t'] = round((i * .37) % 1, 2)
-                reach = lambda c: max([.38 if size == 'TWO' else .5] + [abs(q['local'][0]) + .32 for q in (people[c].get('hands') or {}).values() if 'local' in q and people[c].get('held') and (size in ('MS', 'MWS', 'WS', 'LOW') or size == 'MCU' and 'shaft' in people[c]['held'])])   # what he swings is in the picture with him
+                reach = lambda c: max([.38 if size == 'TWO' else .78 if people[c].get('action') == 'point' and size in ('MS', 'MWS') else .5] + [abs(q['local'][0]) + .32 for q in (people[c].get('hands') or {}).values() if 'local' in q and people[c].get('held') and (size in ('MS', 'MWS', 'WS', 'LOW') or size == 'MCU' and 'shaft' in people[c]['held'])])   # what he swings is in the picture with him
                 box = lambda c: (lambda x, y, z, h, B: (np.array([x - reach(c), y - .25, z + B[0] * h]), np.array([x + reach(c), y + .25, z + B[1] * h])))(*people[c]['pos'], talls[c], BODY[size])
                 focus = sh.get('focus') or (next(iter(W)) if W else 'crowd' if sh.get('crowd') else 'place'); also = list(sh.get('also', [])) + [d['at'] for c, d in W.items() if d.get('at') and d['at'] not in W and c == focus and size in ('WS', 'MWS', 'MS', 'TWO', 'EWS')] + ([c for c in W if c != focus and not W[c].get('extra')] if size in ('TWO', 'OTS', 'WS', 'MWS', 'EWS') and focus in W else []); key = focus
                 if focus == 'crowd': ids = sh['crowd']['ids']; bb = [box(c) for c in ids]; first = (np.min([q[0] for q in bb], 0), np.max([q[1] for q in bb], 0)); w_ = np.array([1.0, 9, 9]) if size not in WIDE else 9; m_ = (first[0] + first[1]) / 2; first = (np.maximum(first[0], m_ - w_), np.minimum(first[1], m_ + w_)); key = ids[min(len(ids), max(3, math.ceil(math.sqrt(len(ids) * 2.0)))) // 2]   # faces near enough to read: the ends of the rows may leave the frame
@@ -436,6 +439,10 @@ def direct(path):
                 n = f.get('on', focus); hand = next((h for p in people.values() for h in (p.get('hands') or {}).values() if not isinstance(h, dict)), None); b_ = None if n in people or n == 'hit' and hand else frame(n if n != 'hit' else focus, size); q = E.head(n, talls) + [0, 0, .1 if f['kind'] == 'shock' else 0] if n in people else np.array(hand) if b_ is None else np.array([*(b_[0] + b_[1])[:2] / 2, b_[0][2] + .03 if f['kind'] == 'dust' else b_[1][2] if f['kind'] != 'glint' else b_[0][2] * .25 + b_[1][2] * .75]); q = np.array([*(np.array(c['loc'])[:2] * .45 + np.array(c['target'])[:2] * .55), P.z + 1.5]) if f['kind'] in ('motes', 'snow') else q; fx.append(dict(f, pos=[round(float(x), 3) for x in q]))
             fs = {**dict(EWS=11, WS=8, HIGH=8, LOW=7, MWS=5.6, TWO=5.6, OTS=4.5, POV=5.6, MS=4, MCU=3.2, CU=2.8, ECU=4)}[size]; focus_on = mid
             moving = {n: dict(id=n, kind=t['kind'], at=[round(x, 3) for x in t['pos'][:2]], z=round(t['pos'][2], 3), yaw=t.get('yaw', 0), opts={**t.get('opts', {}), **(P.state.get(n) or {})}) for n, t in P.things.items() if n in changing(M, pid)}
+            for n, old in was.items():
+                F = sh.get('fx') or []; at = next((f['t'] for f in F if 't' in f), 'hit') if F else .5; dur, ez = (.24, 'in') if any(f['kind'] in ('debris', 'dust', 'shock', 'sparks') for f in F) else (1.5, 'both'); moving[n].update(clock='s', moves=[[0, old], [at, {}, dur, ez]])
+                for c, d in W.items():   # who stands on it goes with it
+                    if 'p' in old and str(d.get('on', '')).startswith(n + '.') and isinstance(d.get('on'), str) and d['on'].endswith('deck'): x, y, z = people[c]['pos']; people[c].update(clock='s', moves=[[0, dict(pos=[x, y, z + old['p'] - P.state[n]['p']])], [at, dict(pos=[x, y, z]), dur, ez]])
             if M.BRIEF.get('rules', 2) > 2 and size not in ('ECU', 'CU', 'POV') and not sh.get('same') and (q := near_thing(E, [c] + [dict(k['cam'], focus=1) for k in (route or [])[1:]] + ([dict(to and {**c, **to})] if to else []), [first] + boxes[1:] + [frame(k['focus'], k['size']) for k in (route or [])[1:]], len(res))): moving['near'] = q
             res.append(dict(beat=bi, shot=si, place=pid, focus=focus, box=[[round(float(x), 3) for x in q] for q in first], people=people, assets=list(moving.values()), cam=dict(loc=[round(float(x), 3) for x in c['loc']], target=[round(float(x), 3) for x in c['target']], lens=c['lens'], fstop=fs, focus_on=[round(float(x), 3) for x in focus_on]), path=route, fx=fx, to=to, move=mv if to or mv == 'none' else 'none', score=round(float(score), 2), note=note, spec={k: v for k, v in sh.items() if k[0] != '_'}))
             print(f"{tag:16} {size:4}{focus:14} score {score:5.2f}  lens {c['lens']}  {note}", flush=True)
@@ -463,7 +470,7 @@ def apply(M, path):
             'cam': r['cam'], 'path': r.get('path'), 'fx': r.get('fx'), 'to': r['to'], 'move': r['move'], 'people': r['people'], 'assets': r['assets'], 'act': lead_do.get('act', 'stand'), 'expr': lead_do.get('expr', 'neutral')})
     L = {}
     for pid, p in M.PLACES.items():
-        sp = place_spec(pid, p); L[pid] = dict(summary=p.get('summary', p['kind'].replace('_', ' ')), template=sp['template'], template_opts=dict(env=dict(sp['env'], clear=D.get('clear', {}).get(pid, [])), clear_view=False, **({'forest': sp['forest']} if sp['template'] == 'forest' else {})), light=sp['theme'], sources=p.get('sources', ['daylight']), ambience=p.get('ambience', SOUND.get(p['kind'], p['kind'])), seed=sp['seed'], assets=[dict(a, location=pid) for a in D['things'].get(pid, [])], states=[dict(id=n, kind=t['kind'], location=pid, at=[0, 0], opts=t.get('opts', {}), need=n) for n, t in p.get('things', {}).items() if n in changing(M, pid)], subjects=subj[pid] or dict(stage=sp['subjects']['stage']), **({'year': p['year']} if p.get('year') else {}))
+        sp = place_spec(pid, p); L[pid] = dict(summary=p.get('summary', p['kind'].replace('_', ' ')), template=sp['template'], template_opts=dict(env=dict(sp['env'], clear=D.get('clear', {}).get(pid, [])), clear_view=False, **({'forest': sp['forest']} if sp['template'] == 'forest' else {})), light=sp['theme'], sources=p.get('sources', ['daylight']), ambience=p.get('ambience', SOUND.get(p['kind'], p['kind']) + (' at night' if p.get('light') == 'night' else '')), seed=sp['seed'], assets=[dict(a, location=pid) for a in D['things'].get(pid, [])], states=[dict(id=n, kind=t['kind'], location=pid, at=[0, 0], opts=t.get('opts', {}), need=n) for n, t in p.get('things', {}).items() if n in changing(M, pid)], subjects=subj[pid] or dict(stage=sp['subjects']['stage']), **({'year': p['year']} if p.get('year') else {}))
     M.BEATS = B; M.OUT = out; M.WORLD = dict(cast_dir=getattr(M, 'CAST_DIR', os.path.join(out, 'cast')), locations=L); M.REFS = getattr(M, 'REFS', None) or refs_of(M.BRIEF); M.NEEDS = getattr(M, 'NEEDS', None) or [dict(id=n, what=n, category='prop', importance='hero', kind=t['kind']) for p in M.PLACES.values() for n, t in p.get('things', {}).items()]; return M
 
 
