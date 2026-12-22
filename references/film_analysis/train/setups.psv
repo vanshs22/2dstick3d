@@ -1,0 +1,34 @@
+# shot|setup|start|end|size|subject|screen_position|camera_height|camera_angle|movement|lens_class|focus|foreground|midground|background|lighting|visual_event|transition_in
+1|a|0.0|0.8|CU|guard in brake van window|centre, head ~40% width|eye level|front|static, tiny drift|normal|face|window frame|guard|dark van interior|warm key left, dark interior behind|Face runs stern, blink, effort squeeze, ring eyes in 0.7 s while he pulls the pin|start
+2|a|0.8|1.53|MACRO|brass coupling hook|centre|coupling height|side|slight push|normal, close|hook metal|blurred buffer|hook and link separating|blurred coaches|hard sun, brass highlight|The link lifts off the hook: the act itself in close-up|cut
+3|a|1.53|2.4|WS|steam locomotive|centre, fills ~70%|low, near rail height|front three-quarter|track with loco|wide|loco front|rails and ballast|loco, headlamps, copper chimney|streaked cloud, hills|golden side key, blue-violet shadow side|Engine drives away, does not know|cut
+4|a|2.4|3.8|MS|passengers in coach windows|centre band|window height|side-on|lateral track|normal|windows|blurred lineside|coach side with faces|warm lit compartment|warm interior glow against red paint|Row of unaware faces: stakes|cut
+5|a|3.8|5.17|EWS|viaduct with train splitting|train on diagonal, upper half|aerial|high|slow drift|long feel|train|autumn tree tops|viaduct, gap opening|river, village, haze|sunlit, atmospheric haze|The gap between engine and coaches opens|cut
+6|a|5.17|7.3|MS|husband on leather bench|centre|seated eye level|front|slow push|normal|face|luggage and seat edge|man, buttoned green bench, carpet, rose in hand|window landscape passing|window key from right|Expression changes on the word; hand lands on the sill|cut
+7|a|7.3|9.53|MCU|husband through window with rose|centre, frame within frame|window height|front from outside|lateral track|normal|face, rose|window frame|man leaning out|motion-blurred countryside|full sun, rim on hair|He looks down the line; rose close to camera|cut
+8|a|9.53|11.9|ECU to WS|porter hat, then station WILLOW END|centre|eye level|front|fast pull-out|wide|hat then sign|hat fills frame, then platform edge|porter, clock, sign|station building, trees|sun with dappled shade|The pull-out reveals the place name|cut
+9|a|11.9|14.57|MS|wife with letter|centre right|eye level|front three-quarter|slow push|normal|face|platform edge|wife, letter held all shot|station wall, dappled light|dappled key|She talks: a mouth shape per syllable, one arm gesture opens and closes|cut
+10|a|14.57|16.53|MS|porter|centre|eye level|front|slow push|normal|face|none|porter, hand on brim|station|dappled key|Tips cap with whole-body tilt, then laughs|cut
+11|a|16.53|18.43|WS|wife and porter|left and right thirds, 45-50% tall|eye level|front|slow drift|wide|both|long shadows|two figures on platform|station and line|low sun, long blue-violet shadows left|Exchange of the joke: mocking beat|cut
+12|a|18.43|20.0|CU|wife under the sign|centre low, sign cropped above|slightly low|front|slow push|normal|face|none|wife, hand to hat|sign, blurred|sun key, soft lavender face shade|Ends in ring-eyed doubt|cut
+13|a|20.0|22.37|EWS|locomotive on curve|starts far, grows|very low at rail|front three-quarter|static while loco approaches|wide|loco|yellow grass blades|curved track as leading line|hills and cloud|golden side key|The engine arrives alone|cut
+14|a|22.37|23.8|MS|wife waving|centre|eye level|front|slow push|normal|face, hand|none|wife|platform|sun key|Wave starts, hand rises to brim|cut
+15|a|23.8|24.83|WS|train rushing past|full width|platform height|side|static with whip blur|wide|none (blur)|leaves and smoke|loco streak|platform|sun flicker|Speed sold by blur, leaves, smoke|cut
+16|a|24.83|26.3|MCU|wife in slipstream|centre|eye level|front|slight shake|normal|face|leaves|wife holding hat|platform|sun|Eyes shut, ring eyes, then flat|cut
+17|a|26.3|27.67|MS|coach windows sweeping|full frame|eye level|side POV|fast lateral|normal|none (blur)|none|windows|interior|warm windows|She searches every window|cut
+18|a|27.67|29.0|CU|wife|centre|eye level|front|slow push|normal|face|none|wife|blurred station|sun key|She has not found him|cut
+19|a|29.0|30.87|WS|last coach leaves, empty track|centre to vacant|platform height|along track|static|wide|track|platform edge|coach exits frame|line to horizon|sun|Reveal by removal: track is empty|cut
+20|a|30.87|32.57|WS|porter walks|centre|eye level|side to back|slow drift|wide|porter|platform|porter turning, planted steps|station|sun, long shadow|Turns front to side to back and walks away|cut
+21|a|32.57|34.17|MCU|porter listening|centre|eye level|front three-quarter|slow push|normal|face, hand|none|hand cupped to ear|station|sun|Hears something|cut
+22|a|34.17|35.77|EWS|empty track|vanishing point centre|platform height|along track|slow push|wide|rails|platform edge|rails|hills|sun|Suspense by absence|cut
+23|a|35.77|36.93|CU|guard in van window|centre|window height|front|push|normal|face|window frame|guard|dark van|warm key|He looks ahead, calm|cut
+24|a|36.93|38.63|POV|track ahead through van window|centre|eye level|forward|push through frame|wide|track|window frame then gone|track|station ahead|bright exterior, dark frame|We see what he sees|cut
+25|a|38.63|39.73|MACRO|brake wheel and gloved hand|centre|hand height|side|static|normal, close|hand on rim|none|wheel spokes, glove|blurred van|warm key, metal highlight|Hand grips and turns the wheel|cut
+26|a|39.73|41.13|WS|coaches rolling with no engine|diagonal|low|front three-quarter|track|wide|van front|rail|coaches|dusk hills|low dusk key|Proof: no engine|cut
+27|a|41.13|43.13|CU|guard at wheel|centre|eye level|front|locked on face|normal|face|wheel rim|guard|moving landscape|warm key|Nearly still face while the world moves: thinking|cut
+28|a|43.13|44.67|MACRO|driving wheel and rods|centre|wheel height|side|track|normal, close|wheel|steam|rods in motion blur|polished green boiler|hard key, metal highlight|Mechanism starts on "You see"|cut
+29|a|44.67|46.13|MS|old lady seated|centre|seated eye level|front|slow push|normal|face|seat edge|passenger|window|window key|Who benefits: a person, not a diagram|cut
+30|a|46.13|47.77|MS to WS|guard's van plate GUARD|centre|eye level|side|lateral track and pull-out|normal|plate|rail|van side|countryside|sun|Names the vehicle by its own signage|cut
+31|a|47.77|50.33|EWS|coaches alone|diagonal|aerial|high|slow drift|long feel|train|tree tops|coaches; engine leaves frame|fields|sun, haze|Mechanism shown as geography|cut
+32|a|50.33|51.93|MS|guard then husband with rose|moves across|window height|side|lateral track|normal|faces|window frames|two windows|coach side|warm windows|Links helper and hero in one move|cut
+33|a|51.93|54.1|MS|husband and wife, the rose|left and right|eye level|front|slow push|normal|rose, faces|platform edge|window and wife|station|sun key|She steps in from right, rose passes hand to hand, smile: payoff object set up at 5.2 s|cut

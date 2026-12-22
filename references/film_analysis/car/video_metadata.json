@@ -1,0 +1,59 @@
+{
+ "source": "2df0e905-Car_Stuck_on_Train_Tracks__Why_He_Ran_Toward_the_Train.mp4",
+ "probe": {
+  "programs": [],
+  "streams": [
+   {
+    "codec_name": "h264",
+    "codec_type": "video",
+    "width": 720,
+    "height": 1280,
+    "r_frame_rate": "30/1"
+   },
+   {
+    "codec_name": "aac",
+    "codec_type": "audio",
+    "sample_rate": "44100",
+    "channels": 2,
+    "r_frame_rate": "0/0"
+   }
+  ],
+  "format": {
+   "duration": "84.019909",
+   "size": "13723897",
+   "bit_rate": "1306728"
+  }
+ },
+ "summary": {
+  "shots": 23,
+  "setups": 48,
+  "shot_s": {
+   "median": 2.13,
+   "min": 0.86,
+   "max": 19.9
+  },
+  "setup_s": {
+   "median": 1.56,
+   "min": 0.3,
+   "max": 4.0
+  },
+  "sizes": {
+   "CU": 5,
+   "EWS": 7,
+   "EWS to MS": 1,
+   "MACRO": 1,
+   "MCU": 2,
+   "MS": 17,
+   "MWS": 1,
+   "WS": 13,
+   "WS to MS": 1
+  },
+  "transitions": {
+   "start": 1,
+   "cut": 21,
+   "jump cut": 1
+  },
+  "words_per_s": 3.65,
+  "cuts_within_80ms_of_a_word": 0.73
+ }
+}

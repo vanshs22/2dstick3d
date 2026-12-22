@@ -1,0 +1,22 @@
+# name|t|box x0,y0,x1,y1 (0-1)|shows
+push_hook|0.1|0,0,1,1|act in frame one, deck edge, depth
+fall_topdown|1.2|0,0,1,1|converging tower, tiny cars
+fall_props|2.9|0,0,1,1|cap, pigeon, tears in layers
+bored_face|5.6|0,0,1,1|half lids: joke in the face
+eye_zoom|7.2|0,0,1,1|pupil opens to next set
+brain_desk|7.8|0,0,1,1|idea as a worker
+slow_pigeon|10.4|0,0,1,1|two speeds in one frame
+survivor_ring|11.8|0,0,1,1|high view of a group
+toy_crash|14.1|0,0,1,1|miniature, focus falloff
+strap_device|16.0|0,0,1,1|hands on prop, two-shot
+display_glow|19.8|0,0,1,1|red light on surroundings
+blueprint|22.8|0,0,1,1|line drawing with detail circle
+empty_net|23.9|0,0,1,1|beam foreground, empty stage
+arms_wide|26.8|0,0,1,1|gesture measures length
+stopwatch|28.3|0,0,1,1|contradiction prop
+lineup|30.2|0,0,1,1|dark room, balloons, practical lamp
+door_head|32.1|0,0,1,1|door into the head
+panic_red|33.4|0,0,1,1|colour change as event
+stacks|35.0|0,0,1,1|size comparison
+flipbook|37.6|0,0,1,1|sunset rim, held book, edge figures
+loop_page|39.8|0,0,1,1|last frame equals first

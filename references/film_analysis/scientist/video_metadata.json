@@ -1,0 +1,59 @@
+{
+ "source": "fbb384c8-The_Scientists_Insane_Time_Test.mp4",
+ "probe": {
+  "programs": [],
+  "streams": [
+   {
+    "codec_name": "h264",
+    "codec_type": "video",
+    "width": 720,
+    "height": 1280,
+    "r_frame_rate": "30/1"
+   },
+   {
+    "codec_name": "aac",
+    "codec_type": "audio",
+    "sample_rate": "44100",
+    "channels": 2,
+    "r_frame_rate": "0/0"
+   }
+  ],
+  "format": {
+   "duration": "40.087755",
+   "size": "7488815",
+   "bit_rate": "1494484"
+  }
+ },
+ "summary": {
+  "shots": 9,
+  "setups": 24,
+  "shot_s": {
+   "median": 3.65,
+   "min": 3.1,
+   "max": 7.4
+  },
+  "setup_s": {
+   "median": 1.55,
+   "min": 0.6,
+   "max": 3.1
+  },
+  "sizes": {
+   "CU to ECU": 1,
+   "MACRO": 1,
+   "MS": 10,
+   "MS to ECU": 3,
+   "WS": 8,
+   "WS to CU": 1
+  },
+  "transitions": {
+   "start": 1,
+   "match zoom through pupil": 1,
+   "dissolve": 4,
+   "cut": 1,
+   "match zoom through door": 1,
+   "cut on matching object": 1
+  },
+  "words_per_s": 3.62,
+  "cuts_within_80ms_of_a_word": 0.88
+ }
+}

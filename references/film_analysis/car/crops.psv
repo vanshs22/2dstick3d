@@ -1,0 +1,27 @@
+# name|t|box x0,y0,x1,y1 (0-1)|shows
+hook_wide|0.05|0,0,1,1|crane wide: subject 25% width, rails to frame bottom
+car_detail|1.6|0,0.3,1,0.75|tyre, arch, lamp, rail contact
+heads_turn|3.4|0,0,1,1|backs turned to show where to look
+carry|6.0|0,0,1,1|carried child, feet off ground
+crowd|8.4|0,0,1,1|four silhouettes, barrier cut by edges
+push_lean|10.2|0,0,1,1|body lean, hands on bonnet
+impact|14.0|0,0,1,1|sparks, crushed car, flying door
+fallen|17.7|0,0,1,1|hands and hips on the ground
+debris_map|19.7|0,0,1,1|high view of mechanism
+meadow|21.0|0,0,1,1|flowers in lower third
+fridge_papers|23.8|0,0,1,1|paper print detail, magnets, tilt
+kitchen|25.6|0,0,1,1|chair foreground, checker floor
+beach_wide|26.6|0,0,1,1|banner foreground, dressed beach
+sea_pair|31.0|0,0,1,1|water contact, foam, linked arms
+rip_aerial|37.6|0,0,1,1|mechanism as colour shape
+lake_wide|41.4|0,0,1,1|sign foreground, sledge tracks
+ice_break|43.4|0,0,1,1|chunks, splash, cracks
+flat_crawl|56.6|0,0,1,1|long shadow, flat bodies
+branch_line|58.8|0,0,1,1|branch joins hands
+bridge_storm|60.6|0,0,1,1|rain, tail lights, truss portal
+river_fall|62.8|0,0,1,1|headlight only warm
+car_seat|67.0|0,0,1,1|seat contact, roof lamp, console
+water_in|71.3|0,0,1,1|water sheet
+buckle|76.4|0,0,1,1|hand on red button
+under_water|77.6|0,0,1,1|colour script green, overlap of bodies
+rules_final|83.6|0,0,1,1|closing image

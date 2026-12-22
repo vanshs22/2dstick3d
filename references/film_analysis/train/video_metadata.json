@@ -1,0 +1,58 @@
+{
+ "source": "a9e35737-How_Did_Trains_Drop_Off_Passengers_Without_Stopping_.mp4",
+ "probe": {
+  "programs": [],
+  "streams": [
+   {
+    "codec_name": "h264",
+    "codec_type": "video",
+    "width": 720,
+    "height": 1280,
+    "r_frame_rate": "30/1"
+   },
+   {
+    "codec_name": "aac",
+    "codec_type": "audio",
+    "sample_rate": "44100",
+    "channels": 2,
+    "r_frame_rate": "0/0"
+   }
+  ],
+  "format": {
+   "duration": "54.182268",
+   "size": "14410116",
+   "bit_rate": "2127650"
+  }
+ },
+ "summary": {
+  "shots": 33,
+  "setups": 33,
+  "shot_s": {
+   "median": 1.6,
+   "min": 0.73,
+   "max": 2.67
+  },
+  "setup_s": {
+   "median": 1.6,
+   "min": 0.73,
+   "max": 2.67
+  },
+  "sizes": {
+   "CU": 5,
+   "ECU to WS": 1,
+   "EWS": 4,
+   "MACRO": 3,
+   "MCU": 3,
+   "MS": 9,
+   "MS to WS": 1,
+   "POV": 1,
+   "WS": 6
+  },
+  "transitions": {
+   "start": 1,
+   "cut": 32
+  },
+  "words_per_s": 3.89,
+  "cuts_within_80ms_of_a_word": 0.38
+ }
+}
