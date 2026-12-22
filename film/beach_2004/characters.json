@@ -9,7 +9,8 @@
    "body": {
     "seed": "tilly",
     "hairCol": "#c08a3e",
-    "hair": "bob"
+    "hair": "bob",
+    "skin": 0.56
    }
   },
   "who": "kid",
@@ -28,7 +29,9 @@
    "era": "today",
    "outfit": "hoodie",
    "body": {
-    "seed": "dad"
+    "seed": "dad",
+    "hair": "curly",
+    "skin": 0.35
    }
   },
   "who": "man",
@@ -47,7 +50,9 @@
    "era": "today",
    "outfit": "sundress",
    "body": {
-    "seed": "mum"
+    "seed": "mum",
+    "hair": "ponytail",
+    "skin": 0.72
    }
   },
   "who": "youngwoman",
@@ -66,7 +71,9 @@
    "era": "today",
    "outfit": "lifeguard",
    "body": {
-    "seed": "guard"
+    "seed": "guard",
+    "hair": "curly",
+    "skin": 0.39
    }
   },
   "who": "man",
@@ -85,7 +92,9 @@
    "era": "today",
    "outfit": "sundress",
    "body": {
-    "seed": "guest"
+    "seed": "guest",
+    "hair": "long",
+    "skin": 0.4
    }
   },
   "who": "youngwoman",

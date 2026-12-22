@@ -266,11 +266,21 @@ def beach(ctx):
     ctx.layers['foreground'] += len(al.scatter(['rock'], (-10, 10, -6, 12), 14, avoid=lambda x, y: abs(x) < 2.6, seed=3, scale=(.25, .7), ground_z=fn)) + len(al.scatter(['tuft'], (-14, 14, -9, 3), 260, avoid=lambda x, y: abs(x) < 3, seed=4, scale=(1, 2), ground_z=fn)); ctx.layers['terrain'] += 1; ctx.layers['background'] += 2; ctx.ground_fn = fn
 
 
+def cart_track(name, y0, y1, soil, wet, step=.35):
+    """an earth road worn by wheels: one piece of ground with a crown and two shallow ruts whose edges wander, not dark planks laid on a slab"""
+    import sbl
+    X = [(-1.75, -.02), (-1.45, .05), (-1.02, .055), (-.86, .03), (-.64, .03), (-.48, .055), (0, .07), (.48, .055), (.64, .03), (.86, .03), (1.02, .055), (1.45, .05), (1.75, -.02)]; n = int((y1 - y0) / step) + 1; k = len(X)
+    V = [(x + .16 * _n2(x * 3, y0 + j * step, .9, 3.0) + .1 * _n2(0, y0 + j * step, .22), y0 + j * step, z + .012 * _n2(x, y0 + j * step, 1.7)) for j in range(n) for x, z in X]; F = [(j * k + i, j * k + i + 1, (j + 1) * k + i + 1, (j + 1) * k + i) for j in range(n - 1) for i in range(k - 1)]
+    o = sbl.mesh_obj(name, V, F, mat=soil); o.data.materials.append(wet)
+    for q, f in zip(o.data.polygons, F): q.material_index = int(f[0] % k in (3, 8))
+    return o
+
+
 def farm(ctx):
     """farmyard: track running to a red barn, farmhouse, windpump, crop rows, haystacks, fences, trough and churns"""
     import materials_lib as ml, assets_lib as al, sbl
     clear = lambda x, y: abs(x) < 1.9 and y < 34 or 4 < x < 20 and 14 < y < 32 or -20 < x < -4.5 and 12 < y < 52
-    fn = _countryside(ctx, clear=clear, tufts=1300); sbl.box('track', size=(3.4, 52, .04), loc=(0, 10, .0), mat=ml.get('soil', '#a58258', region='track')); [sbl.box('rut', size=(.35, 52, .012), loc=(s * .75, 10, .02), mat=ml.get('soil', '#7d5d3c', region='rut')) for s in (-1, 1)]
+    fn = _countryside(ctx, clear=clear, tufts=1300); cart_track('track', -16, 36, ml.get('soil', '#a58258', region='track'), ml.get('soil', '#7d5d3c', region='rut'))
     sbl.box('yard', size=(30, 16, .05), loc=(6, 31, .0), mat=ml.get('soil', '#9a7a54', region='yard')); ctx.put('barn', (0.5, 40), 0, layer='main_structures'); ctx.put('house', (12.5, 25), -70, wall='brick', wall_col='#e4d8bf', roof_col='#8a4634', floors=2, seed=2, layer='main_structures'); ctx.put('windpump', (-7.5, 33), 20, layer='background')
     crop = ml.get('grass', '#c9a83e', region='crop', tsize=1.2)
     for i in range(14): sbl.box('row', size=(.75, 30, .55), loc=(-6.0 - i * 1.15, 14, .2), mat=crop, bevel=.16)

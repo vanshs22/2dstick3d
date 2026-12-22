@@ -8,7 +8,9 @@
    "outfit": "child",
    "body": {
     "hairCol": "#a8442a",
-    "seed": "frank"
+    "seed": "frank",
+    "hair": "curly",
+    "skin": 0.29
    }
   },
   "who": "kid",
@@ -29,7 +31,9 @@
    "outfit": "gentleman",
    "body": {
     "hairCol": "#8a3a26",
-    "seed": "frankold"
+    "seed": "frankold",
+    "hair": "curly",
+    "skin": 0.36
    }
   },
   "who": "man",
@@ -50,7 +54,9 @@
    "outfit": "child",
    "body": {
     "hairCol": "#3a2a22",
-    "seed": "son"
+    "seed": "son",
+    "hair": "part",
+    "skin": 0.56
    }
   },
   "who": "kid",
@@ -65,14 +71,15 @@
   "id": "girl",
   "year": 1923,
   "role": "his daughter",
-  "costume": "shirt",
+  "costume": "dress",
   "cast": {
    "era": "1920s",
-   "outfit": "child",
+   "outfit": "girl_child",
    "body": {
     "hairCol": "#e0b050",
-    "hair": "pigtails",
-    "seed": "girl"
+    "seed": "girl",
+    "hair": "bob",
+    "skin": 0.71
    }
   },
   "who": "kid",

@@ -75,7 +75,8 @@ def groups(g, B, eyes=()):
         if 'mesh' not in n: continue
         M = mat4(n); R = np.linalg.inv(M[:3, :3]).T; flip = np.linalg.det(M[:3, :3]) < 0
         for p in g['meshes'][n['mesh']]['primitives']:
-            m = p.get('material'); at = p['attributes']; P = acc(g, B, at['POSITION']) @ M[:3, :3].T + M[:3, 3]; N = acc(g, B, at['NORMAL']) @ R.T; N = N / np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9); F = acc(g, B, p['indices']).reshape(-1, 3).astype('i8'); F = F[:, ::-1] if flip else F
+            # a leaf folded to a line has no normal: it looks up, or its light is not a number
+            m = p.get('material'); at = p['attributes']; P = acc(g, B, at['POSITION']) @ M[:3, :3].T + M[:3, 3]; N = acc(g, B, at['NORMAL']) @ R.T; N = np.nan_to_num(N); l_ = np.linalg.norm(N, axis=1, keepdims=True); N = np.where(l_ > 1e-6, N / np.maximum(l_, 1e-9), (0., 1., 0.)); F = acc(g, B, p['indices']).reshape(-1, 3).astype('i8'); F = F[:, ::-1] if flip else F
             card = m is not None and g['materials'][m]['name'].startswith('card_'); k = (m, len(D)) if card else (m, 0); D.setdefault(k, []).append((P, N, acc(g, B, at['TEXCOORD_0']) if 'TEXCOORD_0' in at else np.zeros((len(P), 2)), F, acc(g, B, at['_BAKE']).astype(float) if '_BAKE' in at else None))
     out = []
     for (m, _), L in D.items():

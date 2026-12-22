@@ -192,11 +192,19 @@
    "camera_notes": [],
    "characters": {
     "mum": {
-     "act": "point",
+     "act": "idle",
      "expr": "neutral",
      "t": 0.3,
      "action": "point",
      "phase": "main",
+     "hands": {
+      "L": [
+       0.048,
+       7.76,
+       0.99
+      ]
+     },
+     "grip": "point",
      "pos": [
       0.31,
       7.22,
@@ -238,7 +246,7 @@
    "role": "process",
    "action": {
     "agent": "mum",
-    "act": "point",
+    "act": "idle",
     "object": "map",
     "event": "a teacher points at the board"
    }
@@ -258,9 +266,9 @@
    "movement": "none",
    "camera": {
     "loc": [
-     -2.718,
-     11.868,
-     1.172
+     -2.907,
+     10.736,
+     1.21
     ],
     "tgt": [
      0.02,
@@ -269,7 +277,7 @@
     ],
     "lens": 26,
     "fstop": 5.6,
-    "focus": 5.002
+    "focus": 4.345
    },
    "camera_notes": [],
    "characters": {

@@ -62,7 +62,7 @@
     "map"
    ],
    "environment": "home",
-   "character_action": "mum: point (neutral)",
+   "character_action": "mum: idle (neutral)",
    "object_action": "a teacher points at the board",
    "camera_framing": "MS 20mm",
    "camera_movement": "none",

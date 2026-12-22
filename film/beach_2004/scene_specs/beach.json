@@ -35,12 +35,12 @@
   ],
   "girl#3": [
    [
-    0.0,
+    0.12,
     7.79,
     0.6
    ],
    [
-    1.0,
+    0.88,
     8.29,
     1.647
    ]
@@ -165,9 +165,9 @@
    "purpose": "process: She told her father, and he believed her.",
    "camera": {
     "loc": [
-     -2.718,
-     11.868,
-     1.172
+     -2.907,
+     10.736,
+     1.21
     ],
     "target": [
      0.02,
@@ -176,7 +176,7 @@
     ],
     "lens": 26,
     "fstop": 5.6,
-    "focus": 5.002
+    "focus": 4.345
    },
    "faces": [],
    "also": [
@@ -425,7 +425,8 @@
  "bounds": null,
  "env": {
   "kind": "beach",
-  "opts": {}
+  "opts": {},
+  "clear": []
  },
  "clear_view": false
 }

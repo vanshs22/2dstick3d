@@ -1,5 +1,5 @@
 {
- "source": "c0e522342372a95b35364286fc68f8df8e76ebe1",
+ "source": "9837f6af06e8a7f1e2280d5bc62b0a6ea3a3f8b6",
  "shots": [
   {
    "beat": 0,
@@ -235,7 +235,7 @@
     ]
    },
    "move": "push",
-   "score": 1.35,
+   "score": 1.22,
    "note": "rich 0.80 layers 1.00 biggest 0.42 near 0.01 sky 0.42 az 0",
    "spec": {
     "size": "EWS",
@@ -278,12 +278,12 @@
    "focus": "otis",
    "box": [
     [
-     1.713,
+     1.833,
      13.79,
      5.6
     ],
     [
-     2.713,
+     2.593,
      14.29,
      7.14
     ]
@@ -371,8 +371,8 @@
    "cam": {
     "loc": [
      2.497,
-     9.296,
-     6.422
+     10.558,
+     6.4
     ],
     "target": [
      2.497,
@@ -389,8 +389,8 @@
    },
    "to": null,
    "move": "none",
-   "score": 0.89,
-   "note": "rich 1.02 layers 0.75 biggest 0.23 near 0.00 sky 0.23 az 0",
+   "score": 0.85,
+   "note": "rich 0.90 layers 0.50 biggest 0.23 near 0.00 sky 0.23 az 0",
    "spec": {
     "at": "ordered",
     "size": "TWO",
@@ -418,12 +418,12 @@
    "focus": "crowd",
    "box": [
     [
-     -0.74,
+     0.08,
      9.71,
      0.267
     ],
     [
-     2.9,
+     2.08,
      11.05,
      1.862
     ]
@@ -704,16 +704,16 @@
    ],
    "cam": {
     "loc": [
-     3.716,
-     22.781,
-     1.286
+     -0.336,
+     17.043,
+     1.183
     ],
     "target": [
-     1.08,
-     10.38,
-     1.064
+     1.083,
+     10.367,
+     1.852
     ],
-    "lens": 38,
+    "lens": 28,
     "fstop": 4,
     "focus_on": [
      1.08,
@@ -723,8 +723,8 @@
    },
    "to": null,
    "move": "none",
-   "score": 0.67,
-   "note": "rich 0.86 layers 1.00 biggest 0.31 near 0.15 sky 0.17 az 168",
+   "score": -0.68,
+   "note": "rich 0.87 layers 1.00 biggest 0.31 near 0.00 sky 0.31 az 192",
    "spec": {
     "size": "MS",
     "name": "faces",
@@ -810,14 +810,14 @@
    ],
    "cam": {
     "loc": [
-     5.435,
-     1.261,
-     1.314
+     -0.023,
+     1.839,
+     1.687
     ],
     "target": [
-     0.058,
-     8.661,
-     3.652
+     -0.023,
+     8.67,
+     3.432
     ],
     "lens": 16,
     "fstop": 7,
@@ -829,8 +829,8 @@
    },
    "to": null,
    "move": "none",
-   "score": 1.11,
-   "note": "rich 0.98 layers 0.75 biggest 0.30 near 0.15 sky 0.00 az 36",
+   "score": 0.83,
+   "note": "rich 1.09 layers 0.75 biggest 0.22 near 0.00 sky 0.00 az 0",
    "spec": {
     "at": "hoist",
     "place": "warehouse",
@@ -922,14 +922,14 @@
    ],
    "cam": {
     "loc": [
-     -4.789,
-     1.304,
-     4.956
+     -1.006,
+     1.848,
+     4.437
     ],
     "target": [
-     0.556,
-     8.66,
-     3.855
+     0.438,
+     8.643,
+     3.596
     ],
     "lens": 16,
     "fstop": 8,
@@ -941,14 +941,14 @@
    },
    "to": {
     "loc": [
-     -4.099,
-     2.253,
-     4.814
+     -0.82,
+     2.725,
+     4.329
     ]
    },
    "move": "push",
-   "score": 1.11,
-   "note": "rich 1.00 layers 0.75 biggest 0.32 near 0.24 sky 0.00 az 324",
+   "score": 0.62,
+   "note": "rich 1.00 layers 0.75 biggest 0.30 near 0.04 sky 0.00 az 348",
    "spec": {
     "size": "WS",
     "focus": "bad",
@@ -1239,7 +1239,7 @@
    },
    "to": null,
    "move": "none",
-   "score": 0.86,
+   "score": 0.8,
    "note": "rich 0.92 layers 1.00 biggest 0.34 near 0.00 sky 0.34 az 84",
    "spec": {
     "at": "built",
@@ -1479,12 +1479,12 @@
    "focus": "cutter",
    "box": [
     [
-     2.28,
+     2.16,
      13.17,
      5.61
     ],
     [
-     3.28,
+     3.4,
      13.67,
      7.09
     ]
@@ -1555,13 +1555,13 @@
    ],
    "cam": {
     "loc": [
-     1.628,
-     10.832,
-     6.399
+     1.409,
+     10.342,
+     6.409
     ],
     "target": [
-     2.676,
-     13.466,
+     2.657,
+     13.475,
      6.35
     ],
     "lens": 28,
@@ -1574,8 +1574,8 @@
    },
    "to": null,
    "move": "none",
-   "score": 1.15,
-   "note": "rich 0.98 layers 0.75 biggest 0.22 near 0.00 sky 0.22 az 336",
+   "score": 1.17,
+   "note": "rich 1.03 layers 0.75 biggest 0.25 near 0.00 sky 0.25 az 336",
    "spec": {
     "size": "MS",
     "who": {
@@ -2368,13 +2368,13 @@
    ],
    "cam": {
     "loc": [
-     0.193,
-     12.221,
+     0.629,
+     11.86,
      6.277
     ],
     "target": [
-     2.129,
-     14.135,
+     2.112,
+     14.115,
      6.286
     ],
     "lens": 24,
@@ -2387,8 +2387,8 @@
    },
    "to": null,
    "move": "none",
-   "score": 1.18,
-   "note": "rich 0.89 layers 1.00 biggest 0.26 near 0.00 sky 0.26 az 312",
+   "score": 1.17,
+   "note": "rich 1.01 layers 0.75 biggest 0.22 near 0.00 sky 0.22 az 324",
    "spec": {
     "size": "MWS",
     "who": {
@@ -2410,12 +2410,12 @@
    "focus": "crowd",
    "box": [
     [
-     -0.74,
+     0.08,
      9.71,
      0.267
     ],
     [
-     2.9,
+     2.08,
      11.05,
      1.862
     ]
@@ -2568,16 +2568,16 @@
    ],
    "cam": {
     "loc": [
-     3.716,
-     22.781,
-     1.286
+     -0.336,
+     17.043,
+     1.183
     ],
     "target": [
-     1.08,
-     10.38,
-     1.064
+     1.083,
+     10.367,
+     1.852
     ],
-    "lens": 38,
+    "lens": 28,
     "fstop": 4,
     "focus_on": [
      1.08,
@@ -2672,8 +2672,8 @@
    },
    "to": null,
    "move": "none",
-   "score": 1.42,
-   "note": "rich 1.13 layers 1.00 biggest 0.22 near 0.00 sky 0.01 az 336",
+   "score": 1.39,
+   "note": "rich 1.09 layers 1.00 biggest 0.22 near 0.00 sky 0.00 az 336",
    "spec": {
     "at": "buildings",
     "place": "city",
@@ -2716,8 +2716,8 @@
      "action": "walk",
      "phase": "main",
      "pos": [
-      -0.29,
-      4.7,
+      1.87,
+      1.58,
       0.0
      ],
      "face": [
@@ -2743,16 +2743,16 @@
    ],
    "cam": {
     "loc": [
-     -0.05,
-     -4.104,
-     2.171
+     1.402,
+     -3.491,
+     2.138
     ],
     "target": [
-     -0.05,
-     3.394,
-     2.392
+     -0.063,
+     3.402,
+     2.52
     ],
-    "lens": 20,
+    "lens": 16,
     "fstop": 8,
     "focus_on": [
      -0.05,
@@ -2762,22 +2762,21 @@
    },
    "to": {
     "loc": [
-     -0.05,
-     -3.134,
-     2.199
+     1.213,
+     -2.601,
+     2.188
     ]
    },
    "move": "push",
-   "score": -0.41,
-   "note": "rich 0.73 layers 0.50 biggest 0.38 near 0.30 sky 0.00 az 0",
+   "score": -0.18,
+   "note": "rich 0.75 layers 0.50 biggest 0.42 near 0.33 sky 0.00 az 12",
    "spec": {
     "size": "WS",
     "focus": "lift",
     "who": {
      "rider": {
       "do": "walk",
-      "look": "lift",
-      "spot": "back"
+      "look": "lift"
      }
     },
     "event": "she walks into a waiting lift without a thought",
@@ -2835,15 +2834,15 @@
    "cam": {
     "loc": [
      -0.05,
-     1.081,
-     1.001
+     1.745,
+     1.036
     ],
     "target": [
-     0.049,
+     0.051,
      3.54,
      1.13
     ],
-    "lens": 28,
+    "lens": 20,
     "fstop": 4,
     "focus_on": [
      -0.05,
@@ -2853,8 +2852,8 @@
    },
    "to": null,
    "move": "none",
-   "score": 0.27,
-   "note": "rich 0.69 layers 0.75 biggest 0.32 near 0.00 sky 0.00 az 0",
+   "score": 0.13,
+   "note": "rich 0.69 layers 0.50 biggest 0.35 near 0.00 sky 0.00 az 0",
    "spec": {
     "at": "trusting",
     "size": "MS",
@@ -2882,5 +2881,6 @@
   "warehouse": [],
   "city": [],
   "lobby": []
- }
+ },
+ "clear": {}
 }

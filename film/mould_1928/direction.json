@@ -91,7 +91,7 @@
    "environment": "lab",
    "character_action": "none (insert / environment shot)",
    "object_action": "the dish fills the frame, light goes through the glass",
-   "camera_framing": "ECU 35mm -> CU 40mm",
+   "camera_framing": "ECU 50mm -> CU 40mm",
    "camera_movement": "push -> none",
    "duration_s": 2.91,
    "sound_event": "room tone",

@@ -20,7 +20,7 @@ Checked by: film3d/gate.py and a look at every frame
 - frank: cap and braces (flat cap, red hair)
 - pop: suit (red hair, hat)
 - son: shorts (dark hair)
-- girl: shirt (fair hair)
+- girl: dress (fair hair)
 - hat or hair plus one colour tells each person apart at thumbnail size
 
 Checked by: cast sheet, tools/contacts.py

@@ -18,8 +18,8 @@
 "porter|idle|surprised|front|1|0.85|L-0.10,0.92;R0.10,0.92open": 16,
 "showman|idle|worried|front|1|0.22|L-0.10,0.92;R0.10,0.92open": 17,
 "clerk|idle|shock|front|1|0.59|L-0.10,0.92;R0.10,0.92open": 18,
-"hand|shrug|shock|front|1|0.0": 19,
-"hand|idle|shock|front|1|0.0|L-0.10,0.92;R0.10,0.92open": 20,
+"hand|shrug|shock|back|1|0.0": 19,
+"hand|idle|shock|side|-1|0.0|L0.10,0.92;R-0.10,0.92open": 20,
 "otis|idle|smirk|front|1|0.39": 21,
 "otis|idle|neutral|back|1|0.39": 22,
 "lady|idle|neutral|front|1|0.0": 23,
@@ -52,6 +52,6 @@
 "showman|cheer|happy|front|1|0.22": 50,
 "clerk|cheer|grin|front|1|0.59": 51,
 "rider|walk|happy|front|1|0.25": 52,
-"rider|walk|neutral|front|1|0.25": 53,
+"rider|walk|neutral|back|1|0.25": 53,
 "rider|idle|happy|front|1|0.58": 54
 }

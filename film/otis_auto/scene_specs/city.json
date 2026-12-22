@@ -76,7 +76,8 @@
  "bounds": null,
  "env": {
   "kind": "street_modern",
-  "opts": {}
+  "opts": {},
+  "clear": []
  },
  "clear_view": false
 }

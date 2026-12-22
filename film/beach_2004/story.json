@@ -179,10 +179,18 @@
      "people": {
       "mum": {
        "expr": "neutral",
-       "act": "point",
+       "act": "idle",
        "t": 0.3,
        "action": "point",
        "phase": "main",
+       "hands": {
+        "L": [
+         0.048,
+         7.76,
+         0.99
+        ]
+       },
+       "grip": "point",
        "pos": [
         0.31,
         7.22,
@@ -195,7 +203,7 @@
       }
      },
      "assets": [],
-     "act": "point",
+     "act": "idle",
      "expr": "neutral"
     }
    ],
@@ -216,9 +224,9 @@
      "object": null,
      "cam": {
       "loc": [
-       -2.718,
-       11.868,
-       1.172
+       -2.907,
+       10.736,
+       1.21
       ],
       "target": [
        0.02,

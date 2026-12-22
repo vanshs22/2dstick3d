@@ -8,7 +8,9 @@
    "outfit": "scientist",
    "body": {
     "hairCol": "#8a8580",
-    "seed": "fleming"
+    "seed": "fleming",
+    "hair": "curly",
+    "skin": 0.25
    }
   },
   "who": "man",
@@ -28,7 +30,9 @@
    "outfit": "clerk",
    "body": {
     "hairCol": "#2a2018",
-    "seed": "helper"
+    "seed": "helper",
+    "hair": "curly",
+    "skin": 0.78
    }
   },
   "who": "man",

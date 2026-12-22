@@ -267,6 +267,45 @@
     }
    ],
    "hem": 0.02
+  },
+    "girl_child": {
+      "shape": "dress",
+      "main": "#3f7f8a",
+      "second": "#f4f0ea",
+      "accent": "#f4f0ea",
+      "shoe": "#f4ead6",
+      "hem": 0.02,
+      "hat": null,
+      "hair": [
+        "pigtails",
+        "bob",
+        "ponytail"
+      ],
+      "mustache": false,
+      "glasses": 0.1,
+      "layers": [
+        {
+          "k": "shirt",
+          "col": "#3f7f8a",
+          "collar": "round"
+        },
+        {
+          "k": "skirt",
+          "col": "#3f7f8a",
+          "from": -0.17,
+          "pleats": true
+        },
+        {
+          "k": "belt",
+          "col": "#f4f0ea",
+          "buckle": "#d8c070"
+        }
+      ],
+      "body": {
+        "height": 0.66,
+        "head": 1.12,
+        "torso": 1.0
+      }
+    }
   }
- }
 }

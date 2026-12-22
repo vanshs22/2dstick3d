@@ -63,7 +63,7 @@
   "shot_003": {
    "characters": {
     "mum": {
-     "act": "point",
+     "act": "idle",
      "expr": "neutral",
      "t0": 0.0,
      "t1": 3.257,
@@ -188,14 +188,14 @@
     "move": "none",
     "ease": "smooth",
     "start": [
-     -2.718,
-     11.868,
-     1.172
+     -2.907,
+     10.736,
+     1.21
     ],
     "end": [
-     -2.718,
-     11.868,
-     1.172
+     -2.907,
+     10.736,
+     1.21
     ],
     "end_target": null,
     "end_lens": null

@@ -6,7 +6,8 @@
   "template_opts": {
    "env": {
     "kind": "beach",
-    "opts": {}
+    "opts": {},
+    "clear": []
    },
    "clear_view": false
   },
@@ -45,12 +46,12 @@
    ],
    "girl#3": [
     [
-     0.0,
+     0.12,
      7.79,
      0.6
     ],
     [
-     1.0,
+     0.88,
      8.29,
      1.647
     ]
@@ -88,7 +89,8 @@
   "template_opts": {
    "env": {
     "kind": "office_modern",
-    "opts": {}
+    "opts": {},
+    "clear": []
    },
    "clear_view": false
   },

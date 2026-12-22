@@ -229,7 +229,7 @@ def soda_glass(name='soda_glass', h=.24, col='#e2503a', frozen=False, stick=True
     R.cyl(r * .84, h * .72, (0, 0, h * .4), dr, 'z', r2=r * .95, seg=40); R.cyl(r * .9, h * .05, (0, 0, h * .025), g, 'z', seg=40); n = 40
     V = [(q * math.cos(i * math.tau / n), q * math.sin(i * math.tau / n), z) for q, z in ((r * .9, 0), (r * 1.06, h), (r * 1.0, h), (r * .86, h * .05)) for i in range(n)]; mesh(R, V, [(k * n + i, k * n + (i + 1) % n, (k + 1) * n + (i + 1) % n, (k + 1) * n + i) for k in range(3) for i in range(n)], g, True)
     if frozen:
-        R.sph((r * .97, r * .97, h * .16), (0, 0, h * .79), dr); fr = _m('ceramic', '#fbe3dc', 'frost', rough=.75); N = 56   # a ragged collar of frost where the ice left the glass, and rime at the foot
+        R.sph((r * .97, r * .97, h * .16), (0, 0, h * .79), dr); fr = _m('ceramic', '#fbe3dc', 'frost', rough=.75); N = 150   # a ragged collar of frost where the ice left the glass, and rime at the foot
         for z0, z1, q0 in ((.8, .9, .955), (.02, .12, .93)): V = [(r * (q0 + .012 + .08 * (z0 + (z1 - z0) * u)) * math.cos(t), r * (q0 + .012 + .08 * (z0 + (z1 - z0) * u)) * math.sin(t), h * (z0 + (z1 - z0) * u * (.5 + .5 * rnd.random()))) for u in (0, 1) for t in [i * math.tau / N for i in range(N)]]; mesh(R, V, [(i, (i + 1) % N, N + (i + 1) % N, N + i) for i in range(N)], fr, True)
     if stick: R.box((h * .075, h * .03, h * 1.15), (r * .12, 0, h * .98), _m('wood', '#d9b27a', 'stick', tsize=.4), rot=(0, .1, 0), bevel=.003)
     return R.root

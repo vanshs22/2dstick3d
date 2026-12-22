@@ -156,7 +156,7 @@ def stand(P, cid, d, taken, lead):
         if gap[k] > 1.35: raise SystemExit(f"{cid} cannot get to '{d['at']}' in '{P.id}': nearest free floor is {gap[k]:.1f} m away")
         return [*map(float, cells[k]), float(g[k])]
     if d.get('at') in lead: base = np.array(lead[d['at']][:2]) + np.array([-.95 if lead[d['at']][0] >= stage[0] else .95, .1])
-    elif d.get('spot'): base = stage + np.array(SPOTS[d['spot']]) * ([.52, 1] if d.get('close') else [1, 1])
+    elif d.get('spot'): base = stage + np.array(SPOTS[d['spot']]) * ([.24 + .1 * d.get('tall', 1), 1] if d.get('close') else [1, 1])
     elif old and np.hypot(*(cells - old[:2]).T).min() < .3: return old
     elif d.get('look') in P.things and not taken:   # he watches a thing: beside it and a little in front, so that both are in the picture
         b = P.box(d['look']); base = np.array([b[1][0] + .55 if (b[0][0] + b[1][0]) / 2 <= stage[0] else b[0][0] - .55, b[0][1] - .3])
@@ -216,11 +216,12 @@ def corners(b): return [(b[i][0], b[j][1], b[k][2]) for i in (0, 1) for j in (0,
 
 def solve(E, sh, focus, boxes, talls, lookdir, prev, axis):
     """the best camera for one shot. boxes: [(lo, hi)] that must be in the frame, the first is the subject. Returns (camera, score, notes)"""
-    np = E.np; P = E.P; size = sh['size']; man = focus in E.people; lo = np.min([b[0] for b in boxes], 0); hi = np.max([b[1] for b in boxes], 0); C = (lo + hi) / 2; span = hi - lo; fill = BODY[size][2] if man else THING[size]; mid = MID.get(size, .5); want = sh.get('angle', ''); cand = []; b = P.b; why = {}
+    np = E.np; P = E.P; size = sh['size']; man = focus in E.people; lo = np.min([b[0] for b in boxes], 0); hi = np.max([b[1] for b in boxes], 0); C = (lo + hi) / 2; span = hi - lo; fill = BODY[size][2] if man else THING[size]; mid = MID.get(size, .5); want = sh.get('angle', ''); cand = []; b = P.b; why = {}; key_crowd = bool(sh.get('crowd')) and sh.get('focus', 'crowd' if not sh.get('who') else '') == 'crowd'
     H0 = max((boxes[0][1][2] - boxes[0][0][2]) / fill if man else 0, span[2] / (fill if len(boxes) == 1 else .84)); face = math.degrees(math.atan2(lookdir[0], -lookdir[1])) if lookdir is not None else None   # azimuth of a camera that looks him in the eyes
     el = ((26, 38, 50) if not man and size not in WIDE and want != 'low' and span[2] < .22 * max(span[:2]) else (-9, -5) if size == 'LOW' or want == 'low' else (24, 34) if size == 'HIGH' or want == 'high' else (3, 10, 20) if size == 'EWS' else (-3, 1, 6) if man else (4, 14, 26)); scr = (.5,) if size in WIDE or not man or len(boxes) > 1 else (.5, .42, .58)
     for az in range(0, 360, 12):
         a = math.radians(az); width = abs(span[0] * math.cos(a)) + abs(span[1] * math.sin(a)); deep = abs(span[0] * math.sin(a)) + abs(span[1] * math.cos(a)); H = max(H0, width / (9 / 16 * (.86 if man or len(boxes) > 1 else 1.1 if size == 'ECU' else min(.92, fill + .2))))
+        mid = min(MID.get(size, .5), .37) if man and H > 1.45 * H0 and len(boxes) + key_crowd > 1 else MID.get(size, .5)   # a wide group in a tall frame stands low in it: the place over their heads is worth more than bare floor
         for e in el:
             for lens in LENS[size]:
                 for k in (1.0, 1.22) if size not in WIDE or man else (1.0, 1.22, .82, .66, .54):   # a tall thing in a small place: closer, cropped at the top at worst
@@ -248,8 +249,9 @@ def solve(E, sh, focus, boxes, talls, lookdir, prev, axis):
         if s + 1.2 < best[1] or n > 260: break
         n += 1; e = c['loc']; v = c['target'] - e; back = -f[:2]
         if man:   # the drawn head is a card that faces the lens
-            r = np.cross(f, (0, 0, 1)); r /= np.linalg.norm(r); ring = np.array([hd + r * .24 * math.cos(q) + np.array([0, 0, .27]) * math.sin(q) for q in np.linspace(0, 6.28, 9)[:-1]] + [hd]); q = E.seen(e, ring, own); chest = E.seen(e, np.array([hd + r * x - [0, 0, z] for x in (-.18, 0, .18) for z in (.4, .55, .7, .85)]), own)
-            if q < (.99 if size != 'EWS' else .7): no('the face is covered'); continue
+            r = np.cross(f, (0, 0, 1)); r /= np.linalg.norm(r); ring = np.array([hd + r * .24 * w_ * math.cos(q) + np.array([0, 0, .27]) * w_ * math.sin(q) for w_ in (.25, .5, .75, 1) for q in np.linspace(0, 6.28, 17)[:-1]] + [hd]); q = E.seen(e, ring, own); chest = E.seen(e, np.array([hd + r * x - [0, 0, z] for x in (-.18, 0, .18) for z in (.4, .55, .7, .85)]), own)
+            if q < (.93 if size != 'EWS' else .7): no('the face is covered'); continue   # a rope down the middle of a face hides a tenth of it
+            s -= 4 * (1 - q)
             s -= .9 * (1 - chest)
         else:
             q = E.seen(e, pts[0], own)
@@ -266,13 +268,13 @@ def solve(E, sh, focus, boxes, talls, lookdir, prev, axis):
             void = float(((X[:, 1] < b[2] - .2) & ~((np.abs(X[:, 0]) > P.m['size'][0] / 2 + .1))).mean() + (~hit).mean() * .5)
             if void > .015: no('the lens looks out of the open side of the room'); continue
         g = np.where(hit, E.grp[np.maximum(w, 0)], -1); _, m = np.unique(g, return_counts=True); m = m / len(g); rich = float(-(m * np.log2(m)).sum()) / 3.6; big = float(m.max()); sky = float((~hit).mean()); z = [float(((d >= a_) & (d < b_)).mean()) for a_, b_ in ((0, .75 * c['focus']), (.75 * c['focus'], 1.35 * c['focus']), (1.35 * c['focus'], 3.5 * c['focus']), (3.5 * c['focus'], 1e9))]; lay = sum(q > .05 for q in z) / 4
-        s += .75 * min(rich, 1) + .35 * lay - 1.6 * max(0, big - .36) - (1.3 * max(0, sky - .42) if P.m['ext'] else 0) - .8 * max(0, near - .12)
+        s += .75 * min(rich, 1) + .35 * lay - 1.6 * max(0, big - .36) - (1.3 * max(0, sky - .42) if P.m['ext'] else 0) - .8 * max(0, near - .12) - 1.8 * max(0, float(((d < .8 * c['focus']) & (X[:, 2] > P.z + .25) & hit & ~np.isin(w, own)).mean()) - .05)
         for o in E.people:   # another head cut by the edge of the frame, or a head in front of the subject
             if o == focus: continue
             q, zz = cg.project(dict(loc=e, target=c['target'], lens=c['lens'], aspect=9 / 16), E.head(o, talls))
-            if q and zz > .2: rr = .3 / (zz * 24.9 / c['lens']); edge = min(abs(q[0]), abs(1 - q[0])) * 9 / 16; s -= .9 if edge < rr and -.02 < q[1] < 1.02 else 0
-            if o in (sh.get('who') or {}):   # everybody the story names in this shot is in it, with his head free
-                out_ = not (q and zz > .2 and 0 < q[0] < 1 and 0 < q[1] < 1); h_ = np.array(E.head(o, talls)); s -= (.5 if size in WIDE or size in ('TWO', 'MWS') else 0) if out_ else 1.2 * (1 - E.seen(e, np.array([h_, h_ + [0, 0, .22], h_ - [0, 0, .2]]), [E.pid[o], E.pid[o] + 1]))
+            if q and zz > .2: rr = .3 / (zz * 24.9 / c['lens']); edge = min(abs(q[0]), abs(1 - q[0])) * 9 / 16; s -= (.15 if key_crowd else .9) if edge < rr and -.02 < q[1] < 1.02 else 0
+            if o in (sh.get('who') or {}) or key_crowd and o in sh['crowd']['ids']:   # everybody the story names in this shot is in it, with his head free
+                out_ = not (q and zz > .2 and 0 < q[0] < 1 and 0 < q[1] < 1); h_ = np.array(E.head(o, talls)); s -= (.5 if size in WIDE or size in ('TWO', 'MWS') else 0) if out_ else (1.2 if not key_crowd else .15) * (1 - E.seen(e, np.array([h_ + np.cross(f, (0, 0, 1)) * x_ + [0, 0, z_] for x_ in (-.2, -.1, 0, .1, .2) for z_ in (-.18, 0, .2)]), [E.pid[o], E.pid[o] + 1]))
         if s > best[1]: best = (dict(c, dir=f, az=az), s, f'rich {rich:.2f} layers {lay:.2f} biggest {big:.2f} near {near:.2f} sky {sky:.2f} az {az}')
     if best[0] is None: return None, -9, max(tried, key=tried.get) if tried else 'no camera'
     return best
@@ -329,7 +331,7 @@ def direct(path):
             best = None; tries = 4 if any(d.get('at') and d['at'] not in W for d in W.values()) and not sh.get('same') else 1
             for alt in range(tries):   # a person at a thing can stand on several sides of it: take the side that gives the best picture
                 pos = {}
-                for c, d in W.items(): pos[c] = stand(P, c, dict(d, alt=alt, close=size == 'TWO'), list(pos.values()), pos)   # two people in one frame stand together
+                for c, d in W.items(): pos[c] = stand(P, c, dict(d, alt=alt, close=size == 'TWO', tall=talls[c]), list(pos.values()), pos)   # two people in one frame stand together
                 people = {}; talk = [c for c in W]
                 def aim(c, d, sh=sh):
                     l = d.get('look') or (d.get('at') if d.get('at') else None)
@@ -351,9 +353,10 @@ def direct(path):
                 if sh.get('crowd'):
                     q = sh['crowd']; cp, ca = crowd(P, q, list(pos.values())); faces = q.get('expr', 'neutral'); faces = [faces] if isinstance(faces, str) else faces
                     for i, (c, p) in enumerate(cp.items()): d = who_of(q.get('do', 'idle')); d['expr'] = faces[i % len(faces)]; people[c] = person(P, c, d, p, ca, talls[c]); people[c]['t'] = round((i * .37) % 1, 2)
-                box = lambda c: (lambda x, y, z, h, B: (np.array([x - .5, y - .25, z + B[0] * h]), np.array([x + .5, y + .25, z + B[1] * h])))(*people[c]['pos'], talls[c], BODY[size])
+                reach = lambda c: max([.38 if size == 'TWO' else .5] + [abs(q['local'][0]) + .32 for q in (people[c].get('hands') or {}).values() if 'local' in q and people[c].get('held') and size in ('MS', 'MWS', 'WS', 'LOW')])   # what he swings is in the picture with him
+                box = lambda c: (lambda x, y, z, h, B: (np.array([x - reach(c), y - .25, z + B[0] * h]), np.array([x + reach(c), y + .25, z + B[1] * h])))(*people[c]['pos'], talls[c], BODY[size])
                 focus = sh.get('focus') or (next(iter(W)) if W else 'crowd' if sh.get('crowd') else 'place'); also = list(sh.get('also', [])) + [d['at'] for c, d in W.items() if d.get('at') and d['at'] not in W and c == focus and size in ('WS', 'MWS', 'MS', 'TWO', 'EWS')] + ([c for c in W if c != focus] if size in ('TWO', 'OTS', 'WS', 'MWS', 'EWS') and focus in W else []); key = focus
-                if focus == 'crowd': ids = sh['crowd']['ids']; bb = [box(c) for c in ids]; first = (np.min([q[0] for q in bb], 0), np.max([q[1] for q in bb], 0)); first = (first[0], first[1]); key = ids[0]
+                if focus == 'crowd': ids = sh['crowd']['ids']; bb = [box(c) for c in ids]; first = (np.min([q[0] for q in bb], 0), np.max([q[1] for q in bb], 0)); w_ = np.array([1.0, 9, 9]) if size not in WIDE else 9; m_ = (first[0] + first[1]) / 2; first = (np.maximum(first[0], m_ - w_), np.minimum(first[1], m_ + w_)); key = ids[min(len(ids), max(3, math.ceil(math.sqrt(len(ids) * 2.0)))) // 2]   # faces near enough to read: the ends of the rows may leave the frame
                 elif focus == 'place': x, y = P.m['stage']; q = P.m['line'][1]; first = (np.array([x - 1.8, y - .5, P.z]), np.array([x + 1.8, y + .5, P.z + 3.0]))
                 elif focus in people: first = box(focus)
                 else: first = P.box(focus)
@@ -366,7 +369,7 @@ def direct(path):
                 if lead or focus == 'crowd': c = lead or key; v = np.array(people[c]['face']) - people[c]['pos'][:2]; ld = v / (np.hypot(*v) + 1e-6)
                 ak = '|'.join(sorted(W)) or focus; axis = (people[lead]['pos'], ld, P.side.get(ak)) if lead else None; c = None
                 if sh.get('same'):
-                    if sh['same'] not in names: raise SystemExit(f"{tag}: same='{sh['same']}': no earlier shot has that name")
+                    if sh['same'] not in names: raise SystemExit('\n'.join(errs + [f"{tag}: same='{sh['same']}': no earlier shot has that name, or it found no camera"]))
                     c = names[sh['same']]; note = 'camera of ' + sh['same']; score = 0
                 else: c, score, note = solve(E, sh, focus if focus != 'crowd' else key, boxes, talls, ld, prev, axis)
                 if best is None or score > best[0]: best = (score, c, note, pos, people, talk, looks, boxes, first, E, axis)

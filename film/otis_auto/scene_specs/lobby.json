@@ -43,18 +43,18 @@
    "purpose": "process: Every time those doors close, you are trusting what he proved that day",
    "camera": {
     "loc": [
-     -0.05,
-     -4.104,
-     2.171
+     1.402,
+     -3.491,
+     2.138
     ],
     "target": [
-     -0.05,
-     3.394,
-     2.392
+     -0.063,
+     3.402,
+     2.52
     ],
-    "lens": 20,
+    "lens": 16,
     "fstop": 8,
-    "focus": 7.464
+    "focus": 7.003
    },
    "faces": [],
    "also": [
@@ -85,8 +85,8 @@
      "action": "walk",
      "phase": "main",
      "pos": [
-      -0.29,
-      4.46,
+      1.87,
+      1.58,
       0.0
      ],
      "face": [
@@ -160,7 +160,8 @@
  "bounds": null,
  "env": {
   "kind": "office_modern",
-  "opts": {}
+  "opts": {},
+  "clear": []
  },
  "clear_view": false
 }

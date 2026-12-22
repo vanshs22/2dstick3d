@@ -12,13 +12,15 @@
 "outfit": "child",
 "body": {
 "hairCol": "#a8442a",
-"seed": "frank"
+"seed": "frank",
+"hair": "curly",
+"skin": 0.29
 }
 },
 "reach": {
 "p": [
 0.373,
-0.65,
+0.622,
 0.0
 ],
 "k": 1,
@@ -38,13 +40,15 @@
 "outfit": "child",
 "body": {
 "hairCol": "#a8442a",
-"seed": "frank"
+"seed": "frank",
+"hair": "curly",
+"skin": 0.29
 }
 },
 "reach": {
 "p": [
-0.375,
-0.651,
+0.368,
+0.625,
 0.0
 ],
 "k": 1,
@@ -64,7 +68,9 @@
 "outfit": "child",
 "body": {
 "hairCol": "#a8442a",
-"seed": "frank"
+"seed": "frank",
+"hair": "curly",
+"skin": 0.29
 }
 }
 },
@@ -80,7 +86,9 @@
 "outfit": "child",
 "body": {
 "hairCol": "#a8442a",
-"seed": "frank"
+"seed": "frank",
+"hair": "curly",
+"skin": 0.29
 }
 }
 },
@@ -96,7 +104,9 @@
 "outfit": "child",
 "body": {
 "hairCol": "#a8442a",
-"seed": "frank"
+"seed": "frank",
+"hair": "curly",
+"skin": 0.29
 }
 },
 "reach": {
@@ -122,7 +132,9 @@
 "outfit": "child",
 "body": {
 "hairCol": "#a8442a",
-"seed": "frank"
+"seed": "frank",
+"hair": "curly",
+"skin": 0.29
 }
 },
 "reach": {
@@ -148,7 +160,9 @@
 "outfit": "gentleman",
 "body": {
 "hairCol": "#8a3a26",
-"seed": "frankold"
+"seed": "frankold",
+"hair": "curly",
+"skin": 0.36
 }
 },
 "reach": {
@@ -174,7 +188,9 @@
 "outfit": "child",
 "body": {
 "hairCol": "#3a2a22",
-"seed": "son"
+"seed": "son",
+"hair": "part",
+"skin": 0.56
 }
 },
 "reach": {
@@ -197,11 +213,12 @@
 "t": 0.24,
 "cast": {
 "era": "1920s",
-"outfit": "child",
+"outfit": "girl_child",
 "body": {
 "hairCol": "#e0b050",
-"hair": "pigtails",
-"seed": "girl"
+"seed": "girl",
+"hair": "bob",
+"skin": 0.71
 }
 }
 }

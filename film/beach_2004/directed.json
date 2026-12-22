@@ -228,12 +228,12 @@
    "focus": "girl",
    "box": [
     [
-     0.0,
+     0.12,
      7.79,
      0.6
     ],
     [
-     1.0,
+     0.88,
      8.29,
      1.647
     ]
@@ -273,9 +273,9 @@
    "assets": [],
    "cam": {
     "loc": [
-     -3.201,
-     11.0,
-     1.189
+     -2.907,
+     10.736,
+     1.21
     ],
     "target": [
      0.02,
@@ -292,8 +292,8 @@
    },
    "to": null,
    "move": "none",
-   "score": 0.9,
-   "note": "rich 0.73 layers 1.00 biggest 0.34 near 0.00 sky 0.18 az 228",
+   "score": 0.91,
+   "note": "rich 0.75 layers 1.00 biggest 0.32 near 0.00 sky 0.18 az 228",
    "spec": {
     "size": "TWO",
     "who": {
@@ -624,5 +624,6 @@
     "opts": {}
    }
   ]
- }
+ },
+ "clear": {}
 }

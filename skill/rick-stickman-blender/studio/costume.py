@@ -16,6 +16,7 @@ KIT_WHO = {'man': 'man', 'woman': 'youngwoman', 'kid': 'kid', 'boy': 'kid', 'gir
 WOMEN = ('lady', 'housewife', 'poodle', 'sundress', 'power_suit', 'hippie', 'preppy', 'maid')
 def default_outfit(who, outfits):
     """a role that names no outfit still gets clothes of its own kind and time"""
+    if who == 'girl' and 'girl_child' in outfits: return 'girl_child'
     f = lambda o: any(w in o for w in WOMEN); c = [o for o in outfits if 'child' in o] if who in ('kid', 'boy', 'girl') else [o for o in outfits if f(o)] if who == 'woman' else [o for o in outfits if not f(o) and 'child' not in o]
     return (c or [o for o in outfits if who != 'man' or not f(o)] or list(outfits))[0]
 HAIR = dict(man=('part', 'slick', 'buzz', 'curly', 'part'), woman=('bob', 'wave', 'bun', 'long', 'ponytail'), kid=('kid',), boy=('kid', 'part', 'curly'), girl=('pigtails', 'bob', 'ponytail'))

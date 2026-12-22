@@ -453,7 +453,7 @@
 "who": "man",
 "act": "shrug",
 "expr": "shock",
-"view": "front",
+"view": "back",
 "dir": 1,
 "t": 0.0,
 "cast": {
@@ -470,8 +470,8 @@
 "who": "man",
 "act": "idle",
 "expr": "shock",
-"view": "front",
-"dir": 1,
+"view": "side",
+"dir": -1,
 "t": 0.0,
 "cast": {
 "era": "1850s",
@@ -484,12 +484,12 @@
 },
 "reach2": {
 "pA": [
--0.1,
+0.1,
 0.92,
 0.0
 ],
 "pB": [
-0.1,
+-0.1,
 0.92,
 0.0
 ],
@@ -1201,7 +1201,7 @@
 "who": "youngwoman",
 "act": "walk",
 "expr": "neutral",
-"view": "front",
+"view": "back",
 "dir": 1,
 "t": 0.2,
 "cast": {

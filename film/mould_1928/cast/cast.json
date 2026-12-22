@@ -12,7 +12,9 @@
 "outfit": "scientist",
 "body": {
 "hairCol": "#8a8580",
-"seed": "fleming"
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
 }
 }
 },
@@ -28,7 +30,9 @@
 "outfit": "scientist",
 "body": {
 "hairCol": "#8a8580",
-"seed": "fleming"
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
 }
 }
 },
@@ -44,7 +48,9 @@
 "outfit": "scientist",
 "body": {
 "hairCol": "#8a8580",
-"seed": "fleming"
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
 }
 },
 "reach": {
@@ -54,7 +60,7 @@
 0.0
 ],
 "k": 1,
-"hand": "R",
+"hand": "L",
 "grip": "fist"
 }
 },
@@ -70,7 +76,9 @@
 "outfit": "scientist",
 "body": {
 "hairCol": "#8a8580",
-"seed": "fleming"
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
 }
 }
 },
@@ -86,13 +94,15 @@
 "outfit": "scientist",
 "body": {
 "hairCol": "#8a8580",
-"seed": "fleming"
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
 }
 },
 "reach": {
 "p": [
--0.364,
-0.784,
+-0.361,
+0.783,
 0.0
 ],
 "k": 1,
@@ -112,7 +122,9 @@
 "outfit": "clerk",
 "body": {
 "hairCol": "#2a2018",
-"seed": "helper"
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
 }
 }
 },
@@ -128,7 +140,9 @@
 "outfit": "clerk",
 "body": {
 "hairCol": "#2a2018",
-"seed": "helper"
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
 }
 }
 },
@@ -144,7 +158,9 @@
 "outfit": "scientist",
 "body": {
 "hairCol": "#8a8580",
-"seed": "fleming"
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
 }
 },
 "reach": {

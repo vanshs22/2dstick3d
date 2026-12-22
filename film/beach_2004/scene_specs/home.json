@@ -65,11 +65,19 @@
    "chars": [
     {
      "id": "mum",
-     "act": "point",
+     "act": "idle",
      "expr": "neutral",
      "t": 0.3,
      "action": "point",
      "phase": "main",
+     "hands": {
+      "L": [
+       0.048,
+       7.76,
+       0.99
+      ]
+     },
+     "grip": "point",
      "pos": [
       0.31,
       7.22,
@@ -90,7 +98,8 @@
  "bounds": null,
  "env": {
   "kind": "office_modern",
-  "opts": {}
+  "opts": {},
+  "clear": []
  },
  "clear_view": false
 }

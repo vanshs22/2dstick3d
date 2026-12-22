@@ -13,7 +13,8 @@
 "body": {
 "seed": "tilly",
 "hairCol": "#c08a3e",
-"hair": "bob"
+"hair": "bob",
+"skin": 0.56
 }
 }
 },
@@ -30,13 +31,14 @@
 "body": {
 "seed": "tilly",
 "hairCol": "#c08a3e",
-"hair": "bob"
+"hair": "bob",
+"skin": 0.56
 }
 }
 },
 {
 "who": "youngwoman",
-"act": "point",
+"act": "idle",
 "expr": "neutral",
 "view": "front",
 "dir": 1,
@@ -45,8 +47,20 @@
 "era": "today",
 "outfit": "sundress",
 "body": {
-"seed": "mum"
+"seed": "mum",
+"hair": "ponytail",
+"skin": 0.72
 }
+},
+"reach": {
+"p": [
+-0.314,
+0.831,
+0.0
+],
+"k": 1,
+"hand": "L",
+"grip": "point"
 }
 },
 {
@@ -62,7 +76,8 @@
 "body": {
 "seed": "tilly",
 "hairCol": "#c08a3e",
-"hair": "bob"
+"hair": "bob",
+"skin": 0.56
 }
 }
 },
@@ -77,7 +92,9 @@
 "era": "today",
 "outfit": "hoodie",
 "body": {
-"seed": "dad"
+"seed": "dad",
+"hair": "curly",
+"skin": 0.35
 }
 }
 },
@@ -92,7 +109,9 @@
 "era": "today",
 "outfit": "hoodie",
 "body": {
-"seed": "dad"
+"seed": "dad",
+"hair": "curly",
+"skin": 0.35
 }
 }
 },
@@ -107,7 +126,9 @@
 "era": "today",
 "outfit": "lifeguard",
 "body": {
-"seed": "guard"
+"seed": "guard",
+"hair": "curly",
+"skin": 0.39
 }
 }
 },
@@ -124,7 +145,8 @@
 "body": {
 "seed": "tilly",
 "hairCol": "#c08a3e",
-"hair": "bob"
+"hair": "bob",
+"skin": 0.56
 }
 }
 },
@@ -139,7 +161,9 @@
 "era": "today",
 "outfit": "hoodie",
 "body": {
-"seed": "dad"
+"seed": "dad",
+"hair": "curly",
+"skin": 0.35
 }
 }
 },
@@ -154,7 +178,9 @@
 "era": "today",
 "outfit": "sundress",
 "body": {
-"seed": "mum"
+"seed": "mum",
+"hair": "ponytail",
+"skin": 0.72
 }
 }
 },
@@ -169,7 +195,9 @@
 "era": "today",
 "outfit": "sundress",
 "body": {
-"seed": "guest"
+"seed": "guest",
+"hair": "long",
+"skin": 0.4
 }
 }
 },
@@ -186,7 +214,8 @@
 "body": {
 "seed": "tilly",
 "hairCol": "#c08a3e",
-"hair": "bob"
+"hair": "bob",
+"skin": 0.56
 }
 }
 }

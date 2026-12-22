@@ -6,7 +6,8 @@
   "template_opts": {
    "env": {
     "kind": "exhibition_hall",
-    "opts": {}
+    "opts": {},
+    "clear": []
    },
    "clear_view": false
   },
@@ -213,7 +214,8 @@
     "kind": "factory",
     "opts": {
      "d": 26
-    }
+    },
+    "clear": []
    },
    "clear_view": false
   },
@@ -278,7 +280,8 @@
   "template_opts": {
    "env": {
     "kind": "street_modern",
-    "opts": {}
+    "opts": {},
+    "clear": []
    },
    "clear_view": false
   },
@@ -313,7 +316,8 @@
   "template_opts": {
    "env": {
     "kind": "office_modern",
-    "opts": {}
+    "opts": {},
+    "clear": []
    },
    "clear_view": false
   },

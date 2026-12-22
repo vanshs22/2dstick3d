@@ -71,24 +71,24 @@
   ],
   "fleming#5": [
    [
-    -1.47,
+    -1.35,
     2.77,
     0.3
    ],
    [
-    -0.47,
+    -0.59,
     3.27,
     1.84
    ]
   ],
   "helper": [
    [
-    0.09,
+    -0.15,
     2.05,
     0.36
    ],
    [
-    1.09,
+    0.85,
     2.55,
     1.84
    ]
@@ -129,9 +129,9 @@
    "purpose": "process: One dirty dish saved millions of lives.",
    "camera": {
     "loc": [
-     -1.77,
-     1.203,
-     1.468
+     -2.035,
+     1.161,
+     1.528
     ],
     "target": [
      -1.545,
@@ -140,7 +140,7 @@
     ],
     "lens": 40,
     "fstop": 2.8,
-    "focus": 1.202
+    "focus": 1.339
    },
    "faces": [],
    "also": [],
@@ -298,18 +298,18 @@
    "purpose": "process: Mould had crept in, and around it every germ was dead.",
    "camera": {
     "loc": [
-     -1.85,
-     1.575,
-     1.527
+     -2.015,
+     1.204,
+     1.505
     ],
     "target": [
      -1.545,
      2.26,
      0.941
     ],
-    "lens": 35,
+    "lens": 50,
     "fstop": 4,
-    "focus": 0.952
+    "focus": 1.286
    },
    "faces": [],
    "also": [],
@@ -370,18 +370,18 @@
    "purpose": "process: He called his assistant over to look.",
    "camera": {
     "loc": [
-     -0.293,
-     -3.643,
-     1.18
+     -0.473,
+     -2.866,
+     1.166
     ],
     "target": [
-     -0.293,
+     -0.473,
      2.66,
      1.07
     ],
     "lens": 26,
     "fstop": 5.6,
-    "focus": 6.698
+    "focus": 5.908
    },
    "faces": [],
    "also": [
@@ -421,7 +421,7 @@
      "expr": "surprised",
      "t": 0.8,
      "pos": [
-      0.59,
+      0.35,
       2.3,
       0.0
      ],
@@ -439,18 +439,18 @@
    "purpose": "human: Neither of them knew what it would become.",
    "camera": {
     "loc": [
-     -1.212,
-     2.489,
-     1.132
+     -1.386,
+     1.736,
+     1.004
     ],
     "target": [
-     0.601,
-     2.401,
+     0.318,
+     2.397,
      1.1
     ],
     "lens": 20,
     "fstop": 4,
-    "focus": 1.817
+    "focus": 1.845
    },
    "faces": [],
    "also": [],
@@ -465,7 +465,7 @@
      "action": "speak",
      "phase": "main",
      "pos": [
-      0.59,
+      0.35,
       2.3,
       0.0
      ],
@@ -543,7 +543,41 @@
  "bounds": null,
  "env": {
   "kind": "laboratory",
-  "opts": {}
+  "opts": {},
+  "clear": [
+   "chemistry_set_part",
+   "chemistry_set_part.001",
+   "chemistry_set_part.002",
+   "chemistry_set_part.025",
+   "chemistry_set_part.026",
+   "chemistry_set_part.027",
+   "chemistry_set_part.028",
+   "chemistry_set_part.032",
+   "chemistry_set_part.033",
+   "chemistry_set_part.034",
+   "chemistry_set_part.035",
+   "chemistry_set_part.037",
+   "chemistry_set_part.038",
+   "chemistry_set_part.039",
+   "chemistry_set_part.040",
+   "chemistry_set_part.041",
+   "chemistry_set_part.042",
+   "chemistry_set_part.043",
+   "chemistry_set_part.044",
+   "chemistry_set_part.045",
+   "chemistry_set_part.046",
+   "chemistry_set_part.047",
+   "chemistry_set_part.049",
+   "flasks_013.001",
+   "flasks_014.001",
+   "flasks_015.001",
+   "flasks_016.001",
+   "flasks_017.001",
+   "flasks_018.001",
+   "flasks_019.001",
+   "flasks_020.001",
+   "flasks_021.001"
+  ]
  },
  "clear_view": false
 }

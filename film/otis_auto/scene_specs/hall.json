@@ -2087,7 +2087,8 @@
  "bounds": null,
  "env": {
   "kind": "exhibition_hall",
-  "opts": {}
+  "opts": {},
+  "clear": []
  },
  "clear_view": false
 }
