@@ -470,43 +470,35 @@
   "shot_008": {
    "characters": {
     "doctor": {
-     "act": "point",
+     "act": "talk",
      "expr": "worried",
      "t0": 0.0,
      "t1": 2.569,
      "anticipation": 0.12,
-     "action": "point",
+     "action": "speak",
      "storyboard_phase": "main",
      "keys": [
       {
        "frame": 0,
        "act": "idle",
-       "hands": {
-        "R": {
-         "local": [
-          0.12,
-          0.62
-         ]
-        }
-       },
-       "grip": "point",
        "phase": "anticipation"
       },
       {
        "frame": 19,
-       "act": "point",
+       "act": "talk",
        "t": 0.3,
        "phase": "main"
       },
       {
        "frame": 46,
-       "act": "point",
-       "t": 0.6,
+       "act": "present",
+       "t": 0.4,
        "phase": "contact"
       },
       {
        "frame": 58,
        "act": "talk",
+       "t": 0.8,
        "phase": "follow"
       }
      ]
@@ -668,39 +660,35 @@
   "shot_011": {
    "characters": {
     "child": {
-     "act": "cheer",
+     "act": "talk",
      "expr": "happy",
      "t0": 0.0,
      "t1": 1.53,
      "anticipation": 0.12,
-     "action": "cheer",
+     "action": "speak",
      "storyboard_phase": "main",
      "keys": [
       {
        "frame": 0,
-       "act": "crouch",
-       "expr": "happy",
-       "t": 0.3,
+       "act": "idle",
        "phase": "anticipation"
       },
       {
        "frame": 11,
-       "act": "cheer",
-       "expr": "happy",
+       "act": "talk",
        "t": 0.3,
        "phase": "main"
       },
       {
        "frame": 28,
-       "act": "cheer",
-       "expr": "happy",
-       "t": 0.5,
+       "act": "present",
+       "t": 0.4,
        "phase": "contact"
       },
       {
        "frame": 34,
-       "act": "bounce",
-       "expr": "happy",
+       "act": "talk",
+       "t": 0.8,
        "phase": "follow"
       }
      ]

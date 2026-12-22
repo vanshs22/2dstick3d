@@ -1,6 +1,6 @@
 {
- "key": "0cde18306b6b08167ed87a520d3716e5dc834ee5",
- "source": "23950d6744797390d898960206ac3b9f00e1df00",
+ "key": "3e1cbac35ad2edfc8bc6fcf7495b5744fb41eeaa",
+ "source": "d2ee1a264925b5a799697481c28c924fcb65a334",
  "shots": [
   {
    "beat": 0,
@@ -1005,9 +1005,9 @@
    "people": {
     "doctor": {
      "expr": "worried",
-     "act": "point",
+     "act": "talk",
      "t": 0.3,
-     "action": "point",
+     "action": "speak",
      "phase": "main",
      "pos": [
       -0.97,
@@ -1064,7 +1064,7 @@
     "event": "the doctor speaks",
     "who": {
      "doctor": {
-      "do": "point",
+      "do": "speak:main",
       "expr": "worried",
       "look": "helper"
      }
@@ -1431,9 +1431,9 @@
    "people": {
     "child": {
      "expr": "happy",
-     "act": "cheer",
+     "act": "talk",
      "t": 0.3,
-     "action": "cheer",
+     "action": "speak",
      "phase": "main",
      "pos": [
       0.05,
@@ -1490,7 +1490,7 @@
     "event": "the girl speaks",
     "who": {
      "child": {
-      "do": "cheer",
+      "do": "speak:main",
       "expr": "happy",
       "look": "nurse"
      }

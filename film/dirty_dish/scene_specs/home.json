@@ -75,10 +75,10 @@
    "chars": [
     {
      "id": "child",
-     "act": "cheer",
+     "act": "talk",
      "expr": "happy",
      "t": 0.3,
-     "action": "cheer",
+     "action": "speak",
      "phase": "main",
      "pos": [
       0.05,

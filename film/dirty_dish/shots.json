@@ -958,10 +958,10 @@
    "camera_notes": [],
    "characters": {
     "doctor": {
-     "act": "point",
+     "act": "talk",
      "expr": "worried",
      "t": 0.3,
-     "action": "point",
+     "action": "speak",
      "phase": "main",
      "pos": [
       -0.97,
@@ -1034,7 +1034,7 @@
    "role": "worse",
    "action": {
     "agent": "doctor",
-    "act": "point",
+    "act": "talk",
     "object": null,
     "event": "the doctor speaks"
    }
@@ -1360,10 +1360,10 @@
    "camera_notes": [],
    "characters": {
     "child": {
-     "act": "cheer",
+     "act": "talk",
      "expr": "happy",
      "t": 0.3,
-     "action": "cheer",
+     "action": "speak",
      "phase": "main",
      "pos": [
       0.05,
@@ -1426,7 +1426,7 @@
    "role": "after",
    "action": {
     "agent": "child",
-    "act": "cheer",
+    "act": "talk",
     "object": null,
     "event": "the girl speaks"
    }

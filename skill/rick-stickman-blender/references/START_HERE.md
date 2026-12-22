@@ -45,7 +45,7 @@ Energy is how loud the row feels, 1 to 5. Go up and down. One row is 5. The row 
 | before_after | the same view, changed | thing, state |
 | pull_reveal | close first, then the whole place | who or thing |
 | one_take | one long moving shot | who, thing |
-| says | someone speaks | who, other |
+| says | someone speaks: `who` is the one who says the words in quotes, his mouth moves on them | who, other |
 | crowd | many people | crowd |
 | alone | quiet, dark, one thing | thing |
 | discover | a face sees it, then we see it | who, thing |

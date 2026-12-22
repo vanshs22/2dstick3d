@@ -211,7 +211,7 @@
    ],
    "required_objects": [],
    "environment": "home",
-   "character_action": "child: cheer (happy)",
+   "character_action": "child: talk (happy)",
    "object_action": "the girl speaks",
    "camera_framing": "MCU 32mm -> TWO 20mm",
    "camera_movement": "none -> none",

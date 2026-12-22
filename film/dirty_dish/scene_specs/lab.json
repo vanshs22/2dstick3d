@@ -483,10 +483,10 @@
    "chars": [
     {
      "id": "doctor",
-     "act": "point",
+     "act": "talk",
      "expr": "worried",
      "t": 0.3,
-     "action": "point",
+     "action": "speak",
      "phase": "main",
      "pos": [
       -0.97,

@@ -1,6 +1,6 @@
 {
- "key": "9d602b6dc13cd2e28f69a51a466d10af8b4649ea",
- "source": "e4aa40df143edfdd8776e8631d23576ff1974633",
+ "key": "bf7b271075c4cfdc8f317d7aecb4d0a08ff2ea7f",
+ "source": "18ffe084ff75b0ddb1d54dba2bf3308c0a0289df",
  "shots": [
   {
    "beat": 0,
@@ -588,8 +588,8 @@
    ],
    "to": null,
    "move": "none",
-   "score": 1.61,
-   "note": "rich 0.96 layers 0.75 biggest 0.32 near 0.00 sky 0.32 az 0",
+   "score": 1.6,
+   "note": "rich 0.94 layers 0.75 biggest 0.33 near 0.00 sky 0.33 az 0",
    "spec": {
     "size": "WS",
     "focus": "drink",
@@ -695,8 +695,8 @@
    ],
    "to": null,
    "move": "none",
-   "score": 0.97,
-   "note": "rich 1.00 layers 1.00 biggest 0.25 near 0.00 sky 0.25 az 72",
+   "score": 0.98,
+   "note": "rich 1.04 layers 1.00 biggest 0.23 near 0.00 sky 0.23 az 72",
    "spec": {
     "size": "MCU",
     "focus": "boy",
@@ -1169,8 +1169,8 @@
    ],
    "to": null,
    "move": "none",
-   "score": 0.93,
-   "note": "rich 0.94 layers 1.00 biggest 0.19 near 0.00 sky 0.14 az 324",
+   "score": 0.94,
+   "note": "rich 0.96 layers 1.00 biggest 0.19 near 0.00 sky 0.14 az 324",
    "spec": {
     "size": "MCU",
     "focus": "boy",
@@ -1336,10 +1336,10 @@
    "people": {
     "son": {
      "expr": "grin",
-     "act": "present",
-     "t": 0.4,
+     "act": "talk",
+     "t": 0.3,
      "action": "speak",
-     "phase": "contact",
+     "phase": "main",
      "pos": [
       0.05,
       2.21,
@@ -1388,14 +1388,14 @@
    "to": null,
    "move": "none",
    "score": 1.12,
-   "note": "rich 1.00 layers 0.75 biggest 0.17 near 0.00 sky 0.01 az 288",
+   "note": "rich 1.01 layers 0.75 biggest 0.17 near 0.00 sky 0.01 az 288",
    "spec": {
     "size": "MCU",
     "focus": "son",
     "event": "his son speaks",
     "who": {
      "son": {
-      "do": "speak:contact",
+      "do": "speak:main",
       "expr": "grin",
       "look": "girl"
      }

@@ -639,13 +639,13 @@
   "shot_010": {
    "characters": {
     "son": {
-     "act": "present",
+     "act": "talk",
      "expr": "grin",
      "t0": 0.0,
      "t1": 1.134,
      "anticipation": 0.12,
      "action": "speak",
-     "storyboard_phase": "contact",
+     "storyboard_phase": "main",
      "keys": [
       {
        "frame": 0,

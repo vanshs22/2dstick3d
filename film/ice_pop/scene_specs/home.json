@@ -158,11 +158,11 @@
    "chars": [
     {
      "id": "son",
-     "act": "present",
+     "act": "talk",
      "expr": "grin",
-     "t": 0.4,
+     "t": 0.3,
      "action": "speak",
-     "phase": "contact",
+     "phase": "main",
      "pos": [
       0.05,
       2.21,

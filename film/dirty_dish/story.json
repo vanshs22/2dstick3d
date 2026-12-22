@@ -894,9 +894,9 @@
      "people": {
       "doctor": {
        "expr": "worried",
-       "act": "point",
+       "act": "talk",
        "t": 0.3,
-       "action": "point",
+       "action": "speak",
        "phase": "main",
        "pos": [
         -0.97,
@@ -922,7 +922,7 @@
        "opts": {}
       }
      ],
-     "act": "point",
+     "act": "talk",
      "expr": "worried"
     }
    ],
@@ -1243,9 +1243,9 @@
      "people": {
       "child": {
        "expr": "happy",
-       "act": "cheer",
+       "act": "talk",
        "t": 0.3,
-       "action": "cheer",
+       "action": "speak",
        "phase": "main",
        "pos": [
         0.05,
@@ -1271,7 +1271,7 @@
        "opts": {}
       }
      ],
-     "act": "cheer",
+     "act": "talk",
      "expr": "happy"
     },
     {

@@ -1161,10 +1161,10 @@
      "people": {
       "son": {
        "expr": "grin",
-       "act": "present",
-       "t": 0.4,
+       "act": "talk",
+       "t": 0.3,
        "action": "speak",
-       "phase": "contact",
+       "phase": "main",
        "pos": [
         0.05,
         2.21,
@@ -1189,7 +1189,7 @@
        "opts": {}
       }
      ],
-     "act": "present",
+     "act": "talk",
      "expr": "grin"
     }
    ],
