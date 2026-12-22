@@ -159,8 +159,11 @@ export function castBehind(g: G, H: Host, L: any, view: string, rx: number, ry: 
   if (st === 'pigtails') {
     const tails: number[] = view === 'side' ? [-1] : [-1, 1];
     for (const s of tails) { const x0 = view === 'side' ? -rx * 0.9 : s * rx * 1.05, y0 = view === 'side' ? -ry * 0.15 : -ry * 0.05;
-      const P = () => { g.moveTo(x0, y0); g.bezierCurveTo(x0 + s * rx * 0.75, y0 + ry * 0.1, x0 + s * rx * 0.65, y0 + ry * 1.0, x0 + s * rx * 0.1, y0 + ry * 1.12); g.bezierCurveTo(x0 - s * rx * 0.3, y0 + ry * 0.7, x0 - s * rx * 0.1, y0 + ry * 0.3, x0, y0); g.closePath(); };
-      hairDone(g, H, col, P); g.beginPath(); g.arc(x0, y0, 0.026, 0, 7); H.fillInk(g, L.accent ?? '#d0532f', 0.006); }
+      // a braid: plaits that get smaller, a ribbon, a loose brush of hair at the end
+      const at = (i: number): Pt => [x0 + s * rx * (0.2 + 0.05 * i), y0 + ry * (0.22 + 0.27 * i)], [ex, ey] = at(3.4);
+      hairDone(g, H, col, () => { g.moveTo(ex - rx * 0.09, ey); g.quadraticCurveTo(ex - rx * 0.16, ey + ry * 0.26, ex + s * rx * 0.05, ey + ry * 0.36); g.quadraticCurveTo(ex + rx * 0.18, ey + ry * 0.2, ex + rx * 0.09, ey); g.closePath(); });
+      for (const i of [3, 2, 1, 0]) { const [cx, cy] = at(i), k = 1 - 0.13 * i; hairDone(g, H, col, () => { g.ellipse(cx, cy, rx * 0.2 * k, ry * 0.2 * k, s * (i % 2 ? -0.5 : 0.5), 0, Math.PI * 2); }); }
+      g.beginPath(); g.arc(ex, ey, 0.024, 0, 7); H.fillInk(g, L.accent ?? '#d0532f', 0.006); }
   } else if (st === 'ponytail' && view !== 'back') {
     const s = view === 'side' ? -1 : 1, x0 = view === 'side' ? -rx * 0.75 : rx * 0.5, y0 = -ry * 0.82;
     const P = () => { g.moveTo(x0, y0); g.bezierCurveTo(x0 + s * rx * 1.1, y0 - ry * 0.35, x0 + s * rx * 1.5, y0 + ry * 0.4, x0 + s * rx * 0.9, y0 + ry * 1.5);

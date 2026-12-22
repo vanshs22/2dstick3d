@@ -27,7 +27,7 @@ def rope_end(R): r = m('fabric', '#cfae72', 'rope'); [_bar(R, (0, 0, -.1 * i), (
 def suitcase(R): l = m('leather', '#8a5a34', 'case'); R.box((.46, .15, .32), (0, 0, -.22), l, bevel=.02); R.box((.13, .03, .03), (0, 0, -.02), m('leather', '#3a2216', 'handle'), bevel=.01); [R.box((.03, .155, .325), (x, 0, -.22), m('leather', '#3a2216', 'strap')) for x in (-.13, .13)]
 def bucket(R): R.cyl(.1, .22, (0, 0, -.25), m('metal', '#9aa3a8', 'zinc'), 'z', r2=.13, seg=24); [_bar(R, a, b, .006, m('metal', '#5a6066', 'wire')) for a, b in (((-.125, 0, -.15), (0, 0, 0)), ((0, 0, 0), (.125, 0, -.15)))]
 def flask(R): R.cyl(.075, .13, (0, 0, .0), m('ceramic', '#3fa0c8', 'liquid', rough=.1), 'z', r2=.04, seg=20); R.cyl(.08, .16, (0, 0, .02), m('glass', '#e2f1f3', 'glassware'), 'z', r2=.024, seg=20); R.cyl(.024, .08, (0, 0, .13), m('glass', '#e2f1f3', 'glassware'), 'z', seg=16)
-def ice_pop(R): R.box((.03, .012, .16), (0, 0, .02), m('wood', '#d9b27a', 'stick'), bevel=.003); c = m('snow', '#e2503a', 'ice', tsize=.25); R.box((.12, .055, .2), (0, 0, .2), c, bevel=.025); R.sph((.06, .0275, .05), (0, 0, .3), c)
+def ice_pop(R): R.box((.03, .012, .16), (0, 0, .02), m('wood', '#d9b27a', 'stick'), bevel=.003); c = m('ceramic', '#e2503a', 'ice', rough=.2); R.box((.12, .055, .2), (0, 0, .2), c, bevel=.025); R.sph((.06, .0275, .05), (0, 0, .3), c)
 def phone(R): R.box((.075, .012, .15), (0, 0, .03), m('plastic', '#16181c', 'phone', rough=.15), bevel=.008); R.box((.066, .004, .135), (0, -.007, .03), sbl.principled('screen', '#9fd0ff', emit='#7fb8ff', emit_strength=1.4))
 
 

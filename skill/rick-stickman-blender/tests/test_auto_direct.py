@@ -29,6 +29,12 @@ class T(unittest.TestCase):
         for e in ('a boy stirs a drink', 'his face lights up', 'he lifts the lid'): self.assertTrue(h(e), e)
         for e in ('two glasses on a table', 'the empty laboratory at night'): self.assertFalse(h(e), e)
         with self.assertRaisesRegex(SystemExit, 'has no verb'): run(B(who=dict(fleming='idle'), event='the laboratory at night'))
+    def test_looks(self):
+        import costume
+        for y in (1720, 1850, 1905, 1930, 1965, 2020):
+            C, _ = costume.cast_for(y, {w: dict(who=w) for w in ('man', 'woman', 'boy', 'girl')})
+            for w in C: b = C[w]['cast']['body']; self.assertGreaterEqual(b['skin'], .2); self.assertIn(b['hair'], costume.HAIR[w])
+            for w in ('boy', 'girl'): self.assertIn('child', C[w]['cast']['outfit'])
     def test_sit(self):
         p = run(B(who=dict(fleming=dict(do='sit', at='WoodenChair', expr='happy')), size='MWS', event='he sits on the chair'))['shots'][0]['people']['fleming']; self.assertEqual(p['act'], 'sit_chair')
 

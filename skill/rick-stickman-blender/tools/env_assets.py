@@ -94,7 +94,7 @@ def barn(name='barn', w=10.0, d=13.0, h=4.6, col='#a5382c'):
     for (ax, az), (bx, bz) in zip(prof, prof[1:]):
         L = math.hypot(bx - ax, bz - az); a = math.atan2(bz - az, bx - ax); R.box((L + .3, d + 1.0, .12), ((ax + bx) / 2, 0, (az + bz) / 2 + .08), rf, rot=(0, -a, 0)); R.box((L + .3, .1, .26), ((ax + bx) / 2, -d / 2 - .5, (az + bz) / 2 + .02), wh, rot=(0, -a, 0))
     yf = -d / 2 - .06
-    for s in (-1, 1): R.box((1.75, .1, 3.3), (s * .9, yf, 1.65), wl, bevel=.01); [R.box((1.75, .08, .16), (s * .9, yf - .07, z), wh) for z in (.1, 1.65, 3.2)]; [R.box((.16, .08, 3.3), (s * .9 + q, yf - .07, 1.65), wh) for q in (-.8, .8)]; [R.box((.13, .07, 2.15), (s * .9, yf - .06, z), wh, rot=(0, rad(47) * q, 0)) for z, q in ((.88, 1), (2.42, -1))]; R.box((.2, .12, h), (s * (w / 2 - .05), yf + .02, h / 2), wh); _w(R, s * 3.4, -d / 2, 2.0, 1.0, 1.0, wh, _m('ceramic', '#2b3a48', 'pane'), -1)
+    for s in (-1, 1): R.box((1.75, .1, 3.3), (s * .9, yf, 1.65), wl, bevel=.01); [R.box((1.75, .08, .16), (s * .9, yf - .07, z), wh) for z in (.1, 1.65, 3.2)]; [R.box((.16, .08, 3.3), (s * .9 + q, yf - .07, 1.65), wh) for q in (-.8, .8)]; [R.box((.13, .07, 2.15), (s * .9, yf - .06, z), wh, rot=(0, rad(47) * q, 0)) for z, q in ((.88, 1), (2.42, -1))]; R.box((.2, .12, h), (s * (w / 2 - .05), yf + .02, h / 2), wh); _w(R, s * 3.4, -d / 2, 2.0, 1.0, 1.0, wh, _m('metal', '#5f7688', 'pane', rough=.1), -1)
     R.box((1.6, .1, 1.5), (0, yf, h + 1.5), _m('planks', '#3a2418', 'loft')); [R.box((.14, .12, 1.6), (q, yf - .04, h + 1.5), wh) for q in (-.8, .8)]; R.box((1.8, .12, .14), (0, yf - .04, h + 2.3), wh); R.box((.16, 1.6, .18), (0, yf - .6, h + 3.0), _m('wood', '#4a3020', 'hoist')); R.cyl(.02, 1.2, (0, yf - 1.2, h + 2.4), _m('fabric', '#c9b07a', 'rope'), 'z', seg=6)
     R.box((1.4, 1.4, 1.2), (0, 0, h + 4.5), wh); R.cyl(1.25, .9, (0, 0, h + 5.5), rf, 'z', r2=.02, seg=4).rotation_euler = (0, 0, rad(45)); return R.root
 
@@ -225,12 +225,12 @@ def petri_dish(name='petri_dish', r=.13, seed=1, mould=True):
 
 def soda_glass(name='soda_glass', h=.24, col='#e2503a', frozen=False, stick=True):
     """a tumbler of coloured soda with a stirring stick, larger than life; frozen=True: a dome of ice stands over the rim, frost on the glass"""
-    rnd = random.Random(3); R = Rig(name); r = h * .32; g = _m('glass', '#dff0f2', 'glassware'); dr = _m('snow' if frozen else 'ceramic', col, 'ice' if frozen else 'soda', **(dict(tsize=.25) if frozen else dict(rough=.12)))
+    rnd = random.Random(3); R = Rig(name); r = h * .32; g = _m('glass', '#dff0f2', 'glassware'); dr = _m('ceramic', col, 'ice' if frozen else 'soda', rough=.2 if frozen else .12)
     R.cyl(r * .84, h * .72, (0, 0, h * .4), dr, 'z', r2=r * .95, seg=40); R.cyl(r * .9, h * .05, (0, 0, h * .025), g, 'z', seg=40); n = 40
     V = [(q * math.cos(i * math.tau / n), q * math.sin(i * math.tau / n), z) for q, z in ((r * .9, 0), (r * 1.06, h), (r * 1.0, h), (r * .86, h * .05)) for i in range(n)]; mesh(R, V, [(k * n + i, k * n + (i + 1) % n, (k + 1) * n + (i + 1) % n, (k + 1) * n + i) for k in range(3) for i in range(n)], g, True)
     if frozen:
-        R.sph((r * .97, r * .97, h * .16), (0, 0, h * .79), dr); fr = _m('snow', '#f2f8ff', 'frost', tsize=.2)
-        for k in range(60): a, z = rnd.uniform(0, 6.28), h * rnd.random() ** 1.6 * .8; q = r * (.92 + .16 * z / h); R.sph(r * rnd.uniform(.03, .08), (q * math.cos(a), q * math.sin(a), z + .01), fr)
+        R.sph((r * .97, r * .97, h * .16), (0, 0, h * .79), dr); fr = _m('ceramic', '#fbe3dc', 'frost', rough=.75); N = 56   # a ragged collar of frost where the ice left the glass, and rime at the foot
+        for z0, z1, q0 in ((.8, .9, .955), (.02, .12, .93)): V = [(r * (q0 + .012 + .08 * (z0 + (z1 - z0) * u)) * math.cos(t), r * (q0 + .012 + .08 * (z0 + (z1 - z0) * u)) * math.sin(t), h * (z0 + (z1 - z0) * u * (.5 + .5 * rnd.random()))) for u in (0, 1) for t in [i * math.tau / N for i in range(N)]]; mesh(R, V, [(i, (i + 1) % N, N + (i + 1) % N, N + i) for i in range(N)], fr, True)
     if stick: R.box((h * .075, h * .03, h * 1.15), (r * .12, 0, h * .98), _m('wood', '#d9b27a', 'stick', tsize=.4), rot=(0, .1, 0), bevel=.003)
     return R.root
 

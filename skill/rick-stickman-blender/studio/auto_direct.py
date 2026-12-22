@@ -310,7 +310,7 @@ def probes(M, out):
 
 
 def direct(path):
-    M = load(path); out = os.path.realpath(out_of(M, path)); os.makedirs(out, exist_ok=True); import numpy as np; pr = probes(M, out); talls = {c: r.get('tall', .68 if r.get('who') == 'kid' else 1.0) for c, r in M.ROLES.items()}; PL = {}; res = []; errs = []; names = {}; prev = None; place = None
+    M = load(path); out = os.path.realpath(out_of(M, path)); os.makedirs(out, exist_ok=True); import numpy as np; pr = probes(M, out); talls = {c: r.get('tall', .68 if r.get('who') in ('kid', 'boy', 'girl') else 1.0) for c, r in M.ROLES.items()}; PL = {}; res = []; errs = []; names = {}; prev = None; place = None
     clean = [re.sub(r'\s*\{[^}]*\}', '', x) for x in M.SCRIPT]
     for bi, b in enumerate(M.BEATS):
         for si, sh in enumerate(written(b, clean[b['s']])):

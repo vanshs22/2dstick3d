@@ -35,4 +35,5 @@ Every shot needs `event`, with a verb: "he lifts the lid".
 - What `event` says must be drawn: a person who "points" needs `do='point'`. The run stops when it is not.
 - The same place at another hour is a second entry in `PLACES` with the same `kind` and `things` and its own `light` (`night`, `dawn`, `rain`, ...).
 - One place per beat. A flashback gets its own place.
+- `ROLES`: `who` is `man`, `woman`, `boy` or `girl`. Leave `outfit`, hair and skin out and each person still gets clothes of the year and looks of his own; `body` sets them.
 - Modern coda: give the place and the person a `year`.
