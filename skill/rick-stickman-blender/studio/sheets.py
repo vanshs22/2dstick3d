@@ -1,5 +1,5 @@
 """sheets: the pages a producer signs besides the storyboard: every person from three sides, every built object from four sides and close, every place without people.
-    python3 studio/sheets.py castfilm <film dir> <new dir>                a one-location film with everybody in a row, seen from the front, the side and the back. Then: studio.py cast, export_shots.py, bake.py, render.mjs --w 1920 --h 560
+    python3 studio/sheets.py castfilm <film dir> <new dir>                a one-location film with everybody in a row, seen from the front, the side and the back. Then: studio.py cast, export_shots.py, bake.py, render.mjs --w 1920 --h 405 (twelve people fit)
     python3 studio/sheets.py views <film dir> <export dir> <views.json>   cameras for the objects and places of an exported film. Then: render.mjs <export> --views views.json --w 960 --h 540
     python3 studio/sheets.py package <film dir> <stills> <cast stills> <view stills> <check dir> <out dir>   puts everything together with the plans read from the film files"""
 import copy, json, math, os, shutil, sys
@@ -10,7 +10,7 @@ J = lambda f, n: json.load(open(os.path.join(f, n + '.json')))
 def castfilm(film, out):
     os.makedirs(out + '/scene_specs', exist_ok=True); C = J(film, 'cast'); base = copy.deepcopy(J(film, 'shots')['shots'][0]); ids = list(C); n = len(ids); X = [(i - (n - 1) / 2) * .98 for i in range(n)]; S = []
     for k, (sid, turn) in enumerate((('front', (0, -40)), ('side', (40, 0)), ('back', (0, 40)))):
-        ppl = {i: dict(act='idle', expr='neutral', t=.3, pos=[x, 7.0, 0], face=[x + turn[0], 7.0 + turn[1]], **(dict(view='side', dir=1) if sid == 'side' else {})) for i, x in zip(ids, X)}; cam = dict(loc=[0, -6, 1.25], tgt=[0, 7.0, 1.02], lens=round(12.45 * 13 / 1.25), fstop=11, focus=13)
+        ppl = {i: dict(act='idle', expr='neutral', t=.3, pos=[x, 7.0, 0], face=[x + turn[0], 7.0 + turn[1]], **(dict(view='side', dir=1) if sid == 'side' else {})) for i, x in zip(ids, X)}; cam = dict(loc=[0, -6, 1.25], tgt=[0, 7.0, 1.08], lens=round(12.45 * 13 / 1.28), fstop=11, focus=13)
         s = copy.deepcopy(base); s.update(id=sid, start=k * 2.0, duration=2.0, scene='studio', location='studio', subject=ids[0], shot='WS', movement='none', camera=cam, camera_end=None, characters=ppl, assets=[], keys=[], must_see=[], craft=[], light_mod=None, transition='cut'); S.append(s)
     json.dump(dict(shots=S), open(out + '/shots.json', 'w'), indent=1); shutil.copy(film + '/cast.json', out + '/cast.json')
     f = next(os.path.join(film, 'scene_specs', x) for x in sorted(os.listdir(film + '/scene_specs'))); sp = json.load(open(f)); keep = {k: sp[k] for k in ('res', 'samples', 'zfight_fix', 'zfight', 'scene_gate')}

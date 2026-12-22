@@ -7,6 +7,14 @@ description: Art-directed production workflow for stylised 3D cartoon shorts in 
 
 The kit's own cast cards are the characters (`tools/kit_cast.py`, `film_spec/wrong_way_cast`); everything else is built by these tools. Every instruction below names a tool that exists and runs.
 
+## Default route for a new film (three.js pictures, no Blender render)
+
+`BPY=<python with bpy 4.2> GEO=<python with embreex, scipy> bash skill/rick-stickman-3d/film3d/film.sh <make_story.py> <work dir>`
+
+One run: story and cameras, cast, models, realism gate, baked light, one picture per shot, then voice, sound and final checks. It stops at the stage that fails.
+Write only the film module (`skill/rick-stickman-blender/film_spec/otis_1854/make_story.py` is the example). Look at every picture, fix the builder and never the scene, run again.
+Then `studio/sheets.py` makes the contact sheet, cast, object and place sheets and all plans. Details: `skill/rick-stickman-blender/skills/remotion-threejs/SKILL.md`. No video render before the contact sheet is approved.
+
 ## 0. One-line workflow
 spec -> `tools/storyboard_schema.py` -> `scenes/validate_scenes.py` (build + shoot + QA) -> read the sheet -> fix at the tool level -> `tools/spec_to_kit.py` + `scenes/export_catalogue.py` for the kit -> `scenes/ref_side.py --split`.
 

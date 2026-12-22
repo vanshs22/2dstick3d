@@ -45,12 +45,10 @@ class Dump(unittest.TestCase):
             self.assertGreater(min(z['head']), max(z['body']), f'{key}: head not over the body')
 
 class Billboard(unittest.TestCase):
-    def bill(self, pos, cam): return math.atan2(cam[0] - pos[0], -(cam[1] - pos[1]))   # same formula as kit_cast.Cast.place
     def test_card_front_faces_camera(self):
-        import kit_cast, inspect
-        self.assertIn('math.atan2(cam[0] - pos[0], -(cam[1] - pos[1]))', inspect.getsource(kit_cast.Cast.place), 'billboard formula changed: update this test')
+        import kit_cast   # the function the builder really calls
         for cam in [(0, -10, 2), (10, 0, 2), (-7, 7, 2), (3, 12, 1), (-12, -1, 5)]:
-            pos = (1.0, 2.0, 0.0); b = self.bill(pos, cam)
+            pos = (1.0, 2.0, 0.0); b = kit_cast.bill_of(pos, cam)
             front = (math.sin(b), -math.cos(b))   # local -Y after Rz(b)
             to_cam = (cam[0] - pos[0], cam[1] - pos[1]); n = math.hypot(*to_cam)
             self.assertGreater((front[0] * to_cam[0] + front[1] * to_cam[1]) / n, 0.999, cam)

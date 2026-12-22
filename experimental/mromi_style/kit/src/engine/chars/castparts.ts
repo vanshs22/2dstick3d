@@ -114,7 +114,8 @@ export function newHat(g: G, H: Host, kind: string, {rx, ry, by, sd, col, band}:
     crown(C); bandIn(C, by - 0.05, by - 0.004);
     for (const s of [-1, 1]) { g.beginPath(); g.moveTo(rx * 0.55, by - 0.04); g.quadraticCurveTo(rx * (0.55 + 0.42 * s), by - 0.15, rx * (0.55 + 0.2 * s), by + 0.02); g.closePath(); H.fillInk(g, band, 0.006); }   // bow loops
     g.beginPath(); g.arc(rx * 0.55, by - 0.04, 0.014, 0, 7); H.fillInk(g, band, 0.005);
-    g.beginPath(); g.moveTo(-rx * 0.3, by - 0.17); g.quadraticCurveTo(-rx * 0.9, by - 0.34, -rx * 1.1, by - 0.1); g.quadraticCurveTo(-rx * 0.6, by - 0.2, -rx * 0.3, by - 0.17); H.fillInk(g, band, 0.005);   // feather
+    g.beginPath(); g.moveTo(-rx * 0.42, by - 0.03); g.bezierCurveTo(-rx * 0.5, by - 0.2, -rx * 0.95, by - 0.3, -rx * 1.22, by - 0.16); g.bezierCurveTo(-rx * 1.0, by - 0.14, -rx * 0.85, by - 0.06, -rx * 0.42, by - 0.03); H.fillInk(g, band, 0.006);   // feather: its foot is tucked behind the ribbon
+    g.beginPath(); g.moveTo(-rx * 0.45, by - 0.04); g.quadraticCurveTo(-rx * 0.75, by - 0.17, -rx * 1.12, by - 0.17); g.lineWidth = 0.004; g.strokeStyle = 'rgba(36,23,38,.55)'; g.stroke();
     lens(sd * 0.02, rx * 1.38, 0.034, 0.03, true);
   } else if (kind === 'beanie') {
     const C = () => { g.moveTo(-rx * 1.04, by + 0.04); g.bezierCurveTo(-rx * 1.2, -ry * 1.5, rx * 1.2, -ry * 1.5, rx * 1.04, by + 0.04); g.lineTo(-rx * 1.04, by + 0.04); g.closePath(); };
@@ -176,8 +177,8 @@ export function castHairFront(g: G, H: Host, L: any, rx: number, ry: number): bo
     P = () => { scallop(g, 0, -ry * 0.1, rx * 1.12, ry * 1.12, Math.PI, Math.PI * 2, 9, 1.13, true); g.lineTo(rx * 1.2, ry * 0.3); g.quadraticCurveTo(rx * 1.02, ry * 0.12, rx * 1.0, -ry * 0.1);
       g.bezierCurveTo(rx * 0.95, -ry * 0.3, rx * 0.5, -ry * 0.5, 0, -ry * 0.5); g.bezierCurveTo(-rx * 0.5, -ry * 0.5, -rx * 0.95, -ry * 0.3, -rx * 1.0, -ry * 0.1); g.quadraticCurveTo(-rx * 1.02, ry * 0.12, -rx * 1.2, ry * 0.3); g.closePath(); };
   } else {   // long: centre part, falls past the chin on both sides
-    P = () => { g.moveTo(-rx * 1.1, ry * 1.2); g.lineTo(-rx * 1.14, -ry * 0.1); g.ellipse(0, -ry * 0.08, rx * 1.1, ry * 1.06, 0, Math.PI, Math.PI * 2); g.lineTo(rx * 1.1, ry * 1.2); g.lineTo(rx * 0.84, ry * 1.2);
-      g.quadraticCurveTo(rx * 0.9, ry * 0.3, rx * 0.8, -ry * 0.12); g.quadraticCurveTo(rx * 0.4, -ry * 0.5, 0, -ry * 0.62); g.quadraticCurveTo(-rx * 0.4, -ry * 0.5, -rx * 0.8, -ry * 0.12); g.quadraticCurveTo(-rx * 0.9, ry * 0.3, -rx * 0.84, ry * 1.2); g.closePath(); };
+    P = () => { g.moveTo(-rx * 0.98, ry * 1.3); g.bezierCurveTo(-rx * 1.3, ry * 1.0, -rx * 1.12, ry * 0.4, -rx * 1.12, -ry * 0.1); g.ellipse(0, -ry * 0.08, rx * 1.1, ry * 1.06, 0, Math.PI, Math.PI * 2); g.bezierCurveTo(rx * 1.12, ry * 0.4, rx * 1.3, ry * 1.0, rx * 0.98, ry * 1.3);
+      g.bezierCurveTo(rx * 0.7, ry * 1.0, rx * 0.98, ry * 0.4, rx * 0.8, -ry * 0.12); g.quadraticCurveTo(rx * 0.4, -ry * 0.5, 0, -ry * 0.62); g.quadraticCurveTo(-rx * 0.4, -ry * 0.5, -rx * 0.8, -ry * 0.12); g.bezierCurveTo(-rx * 0.98, ry * 0.4, -rx * 0.7, ry * 1.0, -rx * 0.98, ry * 1.3); g.closePath(); };
   }
   hairDone(g, H, col, P!);
   if (st === 'long') for (const s of [-1, 1]) { H.brush(g, [s * rx * 0.95, -ry * 0.2], [s * rx * 1.02, ry * 0.5], [s * rx * 0.98, ry * 1.1], 0.002, 0.008, 0.001, SC); }
@@ -197,7 +198,8 @@ export function castHairSideBack(g: G, H: Host, L: any, rx: number, ry: number, 
     hairDone(g, H, col, () => { g.moveTo(-rx * 1.12, -ry * 0.1); g.ellipse(0, -ry * 0.06, rx * 1.12, ry * 1.04, 0, Math.PI, Math.PI * 2); g.lineTo(rx * 1.15, ry * 1.25); g.quadraticCurveTo(0, ry * 1.4, -rx * 1.15, ry * 1.25); g.closePath(); });
     g.lineWidth = 0.006; g.strokeStyle = 'rgba(255,255,255,.13)'; for (const x of [-0.7, -0.38, -0.08, 0.3, 0.66]) { g.beginPath(); g.moveTo(rx * x * 0.5, -ry * 0.85); g.quadraticCurveTo(rx * x * 1.15, 0, rx * x, ry * 1.12); g.stroke(); }
     return true; }
-  if (st === 'long') { H.hairSideBack(g, {...L, hairStyle: 'bob'}, rx, ry, view); return true; }
+  if (st === 'long') { hairDone(g, H, col, () => { g.moveTo(-rx * 0.96, -ry * 0.3); g.bezierCurveTo(-rx * 1.22, ry * 0.4, -rx * 1.2, ry * 0.95, -rx * 0.86, ry * 1.32); g.bezierCurveTo(-rx * 0.45, ry * 1.2, -rx * 0.3, ry * 0.8, -rx * 0.4, ry * 0.2); g.closePath(); }); H.hairSideBack(g, {...L, hairStyle: 'bob'}, rx, ry, view); return true; }
+  if (st === 'bald' && view === 'back' && L.hat) { H.hairSideBack(g, {...L, hairStyle: 'part'}, rx, ry, view); return true; }   // under a hat only the hair below the brim shows: a bare band there reads as a bandage
   let P: () => void;
   if (st === 'bald') P = view === 'back' ? () => { g.moveTo(-rx * 1.0, ry * 0.0); g.quadraticCurveTo(-rx * 0.6, ry * 0.12, 0, ry * 0.12); g.quadraticCurveTo(rx * 0.6, ry * 0.12, rx * 1.0, ry * 0.0); g.lineTo(rx * 0.97, ry * 0.5); g.quadraticCurveTo(rx * 0.68, ry * 0.97, 0, ry * 1.0); g.quadraticCurveTo(-rx * 0.68, ry * 0.97, -rx * 0.97, ry * 0.5); g.closePath(); }
     : () => { g.moveTo(-rx * 0.5, ry * 0.0); g.quadraticCurveTo(-rx * 1.0, ry * 0.05, -rx * 1.02, -ry * 0.1); g.quadraticCurveTo(-rx * 1.0, ry * 0.5, -rx * 0.55, ry * 0.58); g.quadraticCurveTo(-rx * 0.45, ry * 0.3, -rx * 0.5, ry * 0.0); g.closePath(); };

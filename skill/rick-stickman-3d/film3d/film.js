@@ -9,7 +9,7 @@ const Q = new URLSearchParams(location.search), W = +(Q.get('w') || 540), H = +(
 const R = new THREE.WebGLRenderer({preserveDrawingBuffer: true, antialias: false, stencil: true}); R.setSize(W, H); R.toneMapping = THREE.NoToneMapping; R.outputColorSpace = THREE.LinearSRGBColorSpace; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.shadowMap.autoUpdate = false; document.body.append(R.domElement);
 const gl = R.getContext(), dbg = gl.getExtension('WEBGL_debug_renderer_info'); window.GPU = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : '?';
 const target = (w, h, depth, type = THREE.HalfFloatType) => new THREE.WebGLRenderTarget(w, h, {type, depthBuffer: depth, stencilBuffer: depth, generateMipmaps: false}), one = target(W, H, true), sum = target(W, H, false, THREE.FloatType), g1 = target(W >> 2, H >> 2, false), g2 = target(W >> 2, H >> 2, false), g3 = target(W >> 4, H >> 4, false), g4 = target(W >> 4, H >> 4, false);
-const halton = (i, b) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; }, ease = (x) => x * x * (3 - 2 * x);
+const halton = (i, b) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; }, ease = (x, curve) => curve === 'ramp' ? x ** 3 : x * x * (3 - 2 * x);   // ramp: slow into the hit
 
 // ---- surfaces
 const air = {uAir: {value: 0}, uAirCol: {value: new THREE.Color()}, uBeam: {value: new THREE.Color()}, uSunM: {value: new THREE.Matrix4()}, uK: {value: 0}, uProbe: {value: 1}, uSunK: {value: 1}};
@@ -125,7 +125,7 @@ window.shoot = async (id, t, n, fps = 30) => {   // t: seconds inside the shot
   if (sun) { lamp.uL.value.copy(sun.dir).negate().normalize(); lamp.uWarm.value.copy(sun.color); }
   for (const c of cards) { c.u.uVis.value = Math.min(1, sun?.isSpotLight ? c.sun * sun.intensity / Math.PI : c.sun);   // drawn people keep readable faces: light moves them between .78 and 1 and lends a third of its colour
     const E = c.E.clone().multiplyScalar(1 / Math.PI); if (sun) E.add(new THREE.Vector3(sun.color.r, sun.color.g, sun.color.b).multiplyScalar(sun.intensity * .5 / Math.PI * c.sun)); const l = Math.max(1e-4, E.x * .2126 + E.y * .7152 + E.z * .0722); c.u.uE.value.copy(E).multiplyScalar(1 / l).lerp(new THREE.Vector3(1, 1, 1), .67).multiplyScalar(THREE.MathUtils.clamp(.6 + .5 * l * e, .78, 1) / e); }
-  for (let k = 0; k < n; k++) { const L = lens(s, ease(Math.min(1, Math.max(0, (t + ((k + .5) / n - .5) * .5 / fps) / s.duration))), k, n); air.uK.value = (k * .61803398875) % 1;
+  for (let k = 0; k < n; k++) { const L = lens(s, ease(Math.min(1, Math.max(0, (t + ((k + .5) / n - .5) * .5 / fps) / s.duration)), s.curve), k, n); air.uK.value = (k * .61803398875) % 1;
     if (sun) { aimSun(L.eye.clone().lerp(L.aim, Math.min(1, L.F / L.eye.distanceTo(L.aim)) * .8), L.F, k, n); R.shadowMap.needsUpdate = true; }
     if (sun) { sun.shadow.updateMatrices(sun); air.uSunM.value = sun.shadow.matrix; } R.setRenderTarget(one); R.render(S, cam); add.u.t.value = one.texture; add.u.w.value = 1 / n; R.autoClear = false; run(add, sum); R.autoClear = true; }
   const step = (q, from, to, dx, dy, cut) => { q.u.t.value = from.texture; q.u.d.value.set(dx, dy); q.u.cut.value = cut; q.u.e.value = e; run(q, to); }; step(blur, sum, g2, 1.5 / g1.width, 0, 1.1); step(blur, g2, g1, 0, 1.5 / g1.height, 0); step(blur, g1, g4, 1.2 / g3.width, 0, 0); step(blur, g4, g3, 0, 1.2 / g3.height, 0);

@@ -3,6 +3,14 @@ name: rick-stickman-3d
 description: Make a 30 s vertical story short in the Rick's Clips style with the Remotion + three.js kit (`experimental/mromi_style/kit`) - real CC0 models lit by one HDRI, 2D stickman cards on top, a camera that lands on every spoken noun, about 100 words of narration (3.5 words/s, like the references), word captions. Use for "Rick's Clips style", "stickman 3D short", "2D stickman in a 3D world", or a story/explainer short in that look. The older `stickworld/` engine is not for kit videos: references/LEGACY_STICKWORLD.md.
 ---
 
+## Default route for a new film (three.js pictures, no Blender render)
+
+`BPY=<python with bpy 4.2> GEO=<python with embreex, scipy> bash skill/rick-stickman-3d/film3d/film.sh <make_story.py> <work dir>`
+
+One run: story and cameras, cast, models, realism gate, baked light, one picture per shot, then voice, sound and final checks. It stops at the stage that fails.
+Write only the film module (`skill/rick-stickman-blender/film_spec/otis_1854/make_story.py` is the example). Look at every picture, fix the builder and never the scene, run again.
+Then `studio/sheets.py` makes the contact sheet, cast, object and place sheets and all plans. Details: `skill/rick-stickman-blender/skills/remotion-threejs/SKILL.md`. No video render before the contact sheet is approved.
+
 # KIT-VIDEO QUICKSTART (the only pipeline for kit videos; follow it start to finish)
 Two tool folders exist and the text always names the one it means: `$SK/tools` (plan tools: new_video.sh, catalog_coverage.mjs, place_scaffold.mjs,
 plan_lint.mjs, plan_build.mjs, story_lint.mjs) and `$K/tools` (gate.sh, cams.sh, stills.sh, review.sh, render.sh, ship.sh). Run everything from the repo root.

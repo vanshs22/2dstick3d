@@ -19,6 +19,10 @@ Date of study: 22 December 2026. "Read" means opened and read, "listed" means th
 | 8 | `arjun988/blender-skills` @7b6c2b1 | cloned | list of skills; an earlier audit is in `docs/BLENDER_SKILLS_AUDIT.md` | most skill texts, not read in this round |
 | 9 | `ahujasid/mcp-for-blender` @ed60f22 | cloned | README, licence, tool list | |
 | 10 | Three reference videos | opened | every 10 fps frame, on 45 sheets | sound was measured, not heard |
+| 11 | `promptingatlas.com` | opened, term lists read | names of camera, framing, light, transition, style and motion terms | its example pictures were not kept |
+| 12 | `3d-animator` and `blender-shorts` skill zips | unpacked and read | skill texts, renderer notes | |
+| 13 | `Leonxlnx/earshot` | cloned | recipes, `make`, licence | |
+| 14 | Scouty scroll test | opened | the panel method | the service itself was not used |
 
 No link failed. The mapping of the four folder links to 6a to 6d is by content; the folders were opened one at a time.
 
@@ -34,6 +38,9 @@ No link failed. The mapping of the four folder links to 6a to 6d is by content; 
 | AI Playbook models | CC0 (Kenney, KayKit, pm kits); horse MIT | may be used with credit; low-poly, so background only |
 | Poly Haven | CC0 | textures and HDRI may be used |
 | Playbook sounds | mixed, listed in its catalogue; `user-*` files belong to that channel | `user-*` files not used |
+| promptingatlas.com | none stated | only common film terms are used; every definition and number in `studio/craft.py` is ours |
+| 3d-animator, blender-shorts | no licence file | technique only, nothing copied |
+| Earshot | MIT (Leon Lin, 2026) | used as an installed tool; it makes every effect in `studio/sound_mix.py` |
 | The three films and the Google docs | belong to their makers | studied; frames kept as evidence, no scene, character or story copied |
 
 ## Techniques and where they went
@@ -53,6 +60,10 @@ Status of each target file is in `docs/STUDIO_STATUS.md`; a file named here may 
 | Establish silhouette and one known dimension before panels; a rim and a recess for each opening | EL4CTEO hard surface | asset procedure |
 | Front, side, rear, three-quarter and close review sheet | EL4CTEO asset QA | `tools/asset_review.py` |
 | Terrain from ridged noise, flatten disc, scatter by slope | EL4CTEO environment kits | `tools/env_builders.py` |
+| A library of film terms, each with what it does to a viewer and the numbers that carry it out | promptingatlas.com for the names | `studio/craft.py` |
+| Average many samples of one frame for soft shadow, lens blur and clean edges in three.js | 3d-animator, own work | `rick-stickman-3d/film3d/film.js` |
+| Effects made from recipes, one per visible event | Earshot | `studio/sound_mix.py` |
+| Ten first-time viewers, a reason counts when three share it | Scouty | `rick-stickman-3d/references/VIEWER_PANEL.md`, `studio/final_check.py` |
 
 ## Where the sources disagree with the films
 

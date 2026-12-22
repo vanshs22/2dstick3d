@@ -1,4 +1,4 @@
-"""export_shots: a staged film written for the three.js film renderer (skill/rick-stickman-3d/film3d). No Blender render: bpy is only the modelling library here.
+"""export_shots: a staged film written for the three.js film renderer (skill/rick-stickman-3d/film3d). No Blender picture is used: bpy is the modelling library here. The one thing it renders is the empty sky, a small panorama that lights outdoor sets.
     <bpy python> scenes/export_shots.py film/<id> all|shot_001,shot_013 <out dir>
 Per place: set_<place>.glb (what never changes) and sky_<place>.hdr. Per shot: <shot>.glb (machine states, held things, people). manifest.json has cameras, lamps, times. glTF cannot hold our node shaders, so each material gets a twin: the same CC0 texture tinted to the same colour, a normal map made from its height map, and box UVs in metres."""
 import bpy, json, math, os, sys
@@ -136,6 +136,6 @@ if __name__ == '__main__':
             k = write_glb(sc, os.path.join(out, f'set_{loc}.glb'), tmp, lambda o: o in fixed, eyes); write_sky(sc, os.path.join(out, f'sky_{loc}.hdr')); print('SET', loc, k, 'objects', flush=True)
             k = (sh.get('light_mod') or {}).get('key_scale', 1); M['places'][loc] = dict(theme=th, tint=R['grade'][1], sat=R['grade'][2], lamps=[{**l, 'intensity': l['intensity'] / k} if l['type'] == 'SUN' else l for l in lamps(sc)], exposure=2 ** sc.view_settings.exposure, interior=R['kind'] == 'int', own_sun=bool(R.get('env_sun')))
         write_glb(sc, os.path.join(out, s['id'] + '.glb'), tmp, lambda o: o not in fixed, eyes); c, e = s['camera'], {**s['camera'], **(s.get('camera_end') or {})}; cam = lambda q: dict(eye=kit(q['loc']), aim=kit(q['tgt']), lens=q['lens'], roll=q.get('roll', 0)); lm = sh.get('light_mod') or {}
-        M['shots'] = sorted([x for x in M['shots'] if x['id'] != s['id']] + [dict(id=s['id'], place=loc, start=s['start'], duration=s['duration'], a=cam(c), b=cam(e), fstop=c['fstop'], focus=c['focus'], sat=(lm.get('grade') or {}).get('sat_mul', 1), haze=(lm.get('grade') or {}).get('haze_scale', 1), key=lm.get('key_scale', 1))], key=lambda x: x['start'])
+        M['shots'] = sorted([x for x in M['shots'] if x['id'] != s['id']] + [dict(id=s['id'], place=loc, start=s['start'], duration=s['duration'], a=cam(c), b=cam(e), fstop=c['fstop'], focus=c['focus'], sat=(lm.get('grade') or {}).get('sat_mul', 1), haze=(lm.get('grade') or {}).get('haze_scale', 1), key=lm.get('key_scale', 1), curve=s.get('time_curve'))], key=lambda x: x['start'])
         json.dump(M, open(mf, 'w'), indent=1); print('SHOT', s['id'], flush=True)
     sys.stdout.flush(); os._exit(0)
