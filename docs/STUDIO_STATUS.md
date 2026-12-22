@@ -44,8 +44,10 @@ Faults still seen:
 
 ## Open on `otis_1854`
 
-- `output/final_30_second_test/film.mp4` was drawn before years were timed as spoken. Its second line is spoken about 1.3 times too fast. The story files are already retimed (30.8 s); the film needs one more drawing to match.
-- Rick's Clips check: 14 of 23. Cuts are twice as frequent as theirs, no dissolves, slower camera, softer picture.
+- Recut to 14 shots over 34.6 s, timed to the spoken voice. `film3d/shake.py`: 53 faults on the old tracks, 0 on the new ones. Every shot was looked at in a low-resolution moving preview (270x480, 30 pictures a second).
+- `output/final_30_second_test/film.mp4` is still the old cut. The new one is drawn on a rented card after the preview is approved.
+- Rick's Clips check on the preview, before shots 1 and 8 were reframed: 16 of 24 (14 of 23 before). Still outside: new pictures per second (11.0 against 18.7 to 25.5), light change inside a shot, slightly too many shots a minute, a softer picture (the preview is enlarged four times).
+- `icepop_1905` and `mould_1928` pass the model gate and the shake check. Their moving previews have not been looked at yet. The script of `mould_1928` was rewritten because the build refused it: nothing turned.
 
 ## Limits
 
