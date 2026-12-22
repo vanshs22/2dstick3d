@@ -121,7 +121,7 @@
    "environment": "hall",
    "character_action": "otis: idle (smirk)",
    "object_action": "Otis looks out over the hall, calm, with a small smile",
-   "camera_framing": "MCU 50mm -> OTS 21mm",
+   "camera_framing": "MCU 50mm -> OTS 20mm",
    "camera_movement": "push -> none",
    "duration_s": 2.45,
    "sound_event": "crowd hush; hall murmur, distant",

@@ -94,11 +94,68 @@ C = {
  'sub_rumble': E('sound', 'felt more than heard', 'weight, dread before a fall', sfx=['low rumble']),
  'heartbeat': E('sound', 'slow pulse under held breath', 'waiting for a result', sfx=['heartbeat']),
  'room_tone': E('sound', 'the quiet sound of the place itself', 'every scene, below all else', sfx=['room tone']),
+ # ---- second pass over the outside word list: only terms this studio can really carry out
+ 'hip_level': E('angle', 'lens at belt height; hands and tools get the frame', 'work, a grip, something passed from hand to hand', lambda c: dict(c, loc=(c['loc'][0], c['loc'][1], c['target'][2] - .55))),
+ 'knee_level': E('angle', 'lens at the knees; steps and small things turn large', 'an approach, a child, something dropped', lambda c: dict(c, loc=(c['loc'][0], c['loc'][1], .5))),
+ 'security_high': E('angle', 'high corner, wide lens, nobody notices the camera', 'a theft, an empty room before something happens', lambda c: dolly_zoom(.6)(elev(38)(c))),
+ 'rear_view': E('angle', 'we see what the person sees and not what they feel', 'walking into a new place; the last shot of a leaving', orbit(180)),
+ 'converging_verticals': E('angle', 'close, low and wide, so upright lines lean together', 'towers, trees, a court', lambda c: tilt(14)(dolly_zoom(.6)(elev(-8)(c)))),
+ 'pedestal_down': E('move', 'camera sinks without tilting', 'from a face to what the hands hide', end=lift(-.7), move='pedestal'),
+ 'crane_down': E('move', 'camera comes down out of the place and lands on one person', 'openings: first where, then who', crane_up(3.0, 1.3), lambda c: crane_up(-3.0, 1 / 1.3)(c), move='crane'),
+ 'push_through': E('move', 'camera passes between near things on its way to the subject', 'entering a place; put a post, a crowd or a doorway at the start', dolly(1.5), dolly(.55), move='push'),
+ 'lead': E('move', 'camera backs off in front of a walking person at their speed', 'talk on the move, pride, a march', end=dolly(1.12), move='track'),
+ 'slow_zoom': E('move', 'the lens alone creeps in; the space does not shift', 'an old photograph, cold watching', end=zoom(1.18), move='zoom'),
+ 'roll_shot': E('move', 'the horizon turns during the shot', 'losing control; once', end=roll(16), move='roll'),
+ 'drift': E('move', 'a slide of a hand width that nobody notices', 'any shot that must hold but may not look frozen', truck(-.06), truck(.12), move='truck'),
+ 'macro': E('lens', 'a small thing fills the frame and everything else melts', 'a mechanism, a clue, texture; then 5 mm of real detail must exist', lambda c: stop(4)(dolly(.45)(c))),
+ 'compressed_background': E('lens', 'far things stand large right behind the person', 'a mountain, a tower, a coming train', dolly_zoom(2.4)),
+ 'foreground_blur': E('lens', 'a soft shape close to the lens at one edge', 'spying, depth in a flat place; keep it under a quarter of the frame', lambda c: stop(2.0)(shift(dx=.1)(c))),
+ 'fill_the_frame': E('composition', 'nothing but the subject', 'texture, faces, dread', dolly(.55)),
+ 'negative_space': E('composition', 'one small subject, three quarters of nothing', 'loneliness, scale, a pause before a joke', lambda c: shift(dx=-.12, dy=-.14)(dolly(1.7)(c))),
+ 'high_horizon': E('composition', 'ground fills the frame, a strip of sky', 'a long way to go, weight', tilt(-10)),
+ 'low_horizon': E('composition', 'sky fills the frame', 'freedom, danger from above', tilt(11)),
+ 'headroom_tight': E('composition', 'eyes on the upper third line, hair may touch the edge', 'every face shot in a tall frame', shift(dy=-.06)),
+ 'leading_lines': E('composition', 'floor boards, rails or walls run to the subject; stand on their axis, camera low', 'halls, streets, tracks', lambda c: dict(c, loc=(c['loc'][0], c['loc'][1], max(.5, c['loc'][2] * .55)))),
+ 'moonlight': E('light', 'blue key, black shade, one warm lamp for contrast', 'night outdoors that must stay readable', light_mod=dict(theme='night')),
+ 'day_for_night': E('light', 'a day set turned dark and drained', 'when no night rig fits the place', light_mod=dict(key_scale=.3, grade=dict(sat_mul=.6))),
+ 'fog': E('light', 'each distance is a paler step', 'forests, harbours, a machine coming into view', light_mod=dict(grade=dict(haze_scale=6))),
+ 'light_shafts': E('light', 'sun beams stand in dusty air', 'halls, barns, churches; needs openings between sun and floor', light_mod=dict(grade=dict(haze_scale=3.2))),
+ 'bleach_bypass': E('light', 'hard, grey, metallic', 'war, factories, a disaster', light_mod=dict(key_scale=1.1, grade=dict(sat_mul=.42))),
+ 'jump_cut': E('edit', 'same frame, a piece of time gone', 'trying again and again, boredom; keep the camera equal', transition='jump'),
+ 'match_on_colour': E('edit', 'the next picture opens on the same colour in the same spot', 'between places that have nothing else in common', transition='match'),
+ 'contrast_cut': E('edit', 'still to fast, dark to bright, wide to tight', 'to wake the viewer; the default between scenes', transition='cut'),
+ 'object_wipe': E('edit', 'something passes the lens and the cut hides in it', 'crowds, trains, doors', transition='wipe'),
+ 'whip_cut': E('edit', 'one smear out, one smear in', 'same second, other place', transition='whip'),
+ 'dip_to_white': E('edit', 'a breath of white', 'a blast, a memory, waking', transition='dip_white'),
+ 'freeze_frame': E('edit', 'the picture stops, the voice goes on', 'to introduce someone at the worst moment', move='none', transition='cut'),
+ 'speed_ramp': E('edit', 'slow into the hit, then normal', 'the half second before contact; once', time_curve='ramp'),
+ 'loop_end': E('edit', 'last picture leads into the first', 'short vertical films that repeat; give both the same camera', transition='match'),
+ 'muffled': E('sound', 'highs cut away, as through a wall or water', 'shock, being inside a cabin, a memory', sfx_fx=dict(lowpass=700)),
+ 'telephone': E('sound', 'only the middle left', 'radio, telephone, loudspeaker', sfx_fx=dict(highpass=400, lowpass=3000)),
+ 'big_room': E('sound', 'every hit leaves a tail', 'halls and stations; the tail tells the size of the place', sfx_fx=dict(room=1.8)),
+ 'small_room': E('sound', 'short, near, dry', 'cabins, cellars, secrets', sfx_fx=dict(room=.25)),
+ 'riser': E('sound', 'a tone that climbs and never arrives', 'the two seconds before the turn; cut it dead', sfx=['riser']),
+ 'offscreen_sound': E('sound', 'we hear it before we see it', 'arrivals, threats', sfx=['footsteps, distant']),
+ 'reverse_swell': E('sound', 'a sound pulled backwards into the cut', 'jumps into memory', sfx=['reversed swell']),
+}
+# ---- acting and motion: rules for the animator. what = how it looks, how = the numbers to key at 30 fps
+MOTION = {
+ 'overshoot': ('goes past the pose and settles back', '6 to 10 % past, back in 4 to 6 frames'), 'moving_hold': ('a held pose that still breathes', '1 to 2 % drift over the hold; never two equal frames for more than 8 frames'),
+ 'overlap': ('hat, hair, coat and arms arrive after the body', 'arms 2 to 3 frames late, hat 3 to 4, cloth 4 to 6'), 'squash_stretch': ('weight shows in the shape', 'squash 8 % for 2 frames on landing, stretch 5 % at top speed; area stays equal'),
+ 'eye_dart': ('eyes move before the head', 'eyes 3 frames, head follows 4 to 6 frames later'), 'blink': ('a thought ends with a blink', '2 frames shut, one per 2 to 4 s, always on a head turn'), 'delayed_blink': ('stares too long, then blinks', '12 to 18 frames of nothing first; for a joke'),
+ 'secondary_action': ('hands do something while the face talks', 'one small loop, never bigger than the main action'), 'arcs': ('hands and heads travel on curves', 'bow the middle key 10 % off the straight line'), 'smear': ('one stretched drawing in the fastest frame', '1 frame, only where the thing moves more than its own width'),
+ 'staggered': ('a crowd reacts in a wave', 'nearest first, 2 to 4 frames apart, no two alike'), 'pendulum': ('hanging things swing and die out', 'each swing 75 % of the last; period 2 s per metre of rope'), 'sneak': ('high knees, long holds', '20 to 24 frames per step, body low'), 'strut': ('chest leads', '14 frames per step, 6 % body rise'),
+ 'limp': ('one step short, one long', '10 and 18 frames'), 'impact_shake': ('the camera takes the hit', '1.5 % of frame, 5 frames, halved each frame'), 'breath': ('shoulders rise and fall', '1.5 % over 75 frames; 30 frames when afraid'),
 }
 # performance words live in tools/actions.py (four phases each); this maps the outside vocabulary to it
 ALIAS = {'dolly in': 'dolly_in', 'push in': 'dolly_in', 'dolly out': 'dolly_out', 'low angle shot': 'low_angle', 'high angle shot': 'high_angle', 'eye level shot': 'eye_level', 'overhead shot': 'overhead', "bird's eye view": 'overhead', "god's eye shot": 'overhead', 'ground level shot': 'ground_level', 'profile shot': 'profile',
          'three quarter rear view': 'three_quarter_rear', 'locked off shot': 'locked_off', 'truck shot': 'truck', 'parallel tracking': 'truck', 'parallax move': 'truck', 'pan shot': 'pan', 'camera tilt': 'tilt_up', 'pedestal up': 'pedestal_up', 'boom down': 'pedestal_up', 'crane shot': 'crane_up', 'rise and reveal': 'crane_up', 'arc shot': 'arc', 'orbit motion': 'arc', 'camera shake': 'handheld', 'focus pull': 'rack_focus', 'reveal shot': 'pullback_reveal',
          'symmetrical framing': 'centred', 'lower third framing': 'lower_third', 'high key lighting': 'high_key', 'low key lighting': 'low_key', 'cross dissolve': 'dissolve', 'fade to black': 'dip_to_black', 'match on action': 'match_cut', 'match on shape': 'match_cut', 'sound bridge': 'j_cut', 'sub bass rumble': 'sub_rumble', 'heartbeat effect': 'heartbeat', 'soft background separation': 'shallow_focus', 'smash cut': 'smash_cut'}
+ALIAS.update({'hip-level shot': 'hip_level', 'hip level shot': 'hip_level', 'knee level shot': 'knee_level', 'shoulder level shot': 'eye_level', 'overhead security angle': 'security_high', 'rear view shot': 'rear_view', 'push through': 'push_through', 'leading shot': 'lead', 'optical zoom': 'slow_zoom', 'reframing': 'drift', 'macro photography': 'macro', 'probe lens': 'macro', 'lens compression': 'compressed_background',
+         'moonlight effect': 'moonlight', 'light leak overlay': 'dip_to_white', 'atmospheric haze': 'practical_haze', 'god rays': 'light_shafts', 'crepuscular rays': 'light_shafts', 'fog photography': 'fog', 'golden hour': 'magic_hour', 'rule of thirds': 'thirds_left', 'center composition': 'centred', 'match on color': 'match_on_colour', 'graphic contrast cut': 'contrast_cut', 'whip pan transition': 'whip_cut', 'seamless loop edit': 'loop_end',
+         'low pass filter': 'muffled', 'band pass filter': 'telephone', 'high pass filter': 'telephone', 'reverb': 'big_room', 'early reflections': 'small_room', 'shepard tone': 'riser', 'filter sweep': 'riser', 'distant footsteps': 'offscreen_sound', 'reverse playback': 'reverse_swell', 'reverse reverb': 'reverse_swell', 'offscreen space': 'offscreen_sound', 'bokeh': 'shallow_focus', 'forced perspective': 'compressed_background', 'desaturation': 'muted_memory',
+         'frame edge tension': 'short_siding', 'look off': 'short_siding', 'planar composition': 'centred', 'tableau shot': 'centred', 'flat staging': 'centred', 'digital punch in': 'crash_zoom', 'zoom transition': 'crash_zoom', 'cutaway edit': 'hard_cut', 'insert shot edit': 'hard_cut', 'roll shot': 'roll_shot', 'dutch angle edit': 'dutch_angle', 'pool of light': 'low_key', 'film noir lighting': 'low_key'})
+MOTION_ALIAS = {'overlapping action': 'overlap', 'squash and stretch': 'squash_stretch', 'smear frame': 'smear', 'staggered timing': 'staggered', 'pendulum motion': 'pendulum', 'sneak cycle': 'sneak', 'tiptoe walk': 'sneak', 'strut cycle': 'strut', 'limp cycle': 'limp', 'breathing cycle': 'breath'}
 ELSEWHERE = {   # term -> the module that already does it
  'camera_grammar.SHOTS': 'extreme wide shot;wide shot;full shot;medium wide shot;cowboy shot;medium shot;medium close-up;close-up;choker shot;extreme close-up;insert shot;establishing shot;over-the-shoulder shot;two-shot;three-shot;group shot;crowd shot;point-of-view shot;master shot;reaction shot;clean single;dirty single;cutaway shot;tracking shot;follow shot',
  'actions.ACTIONS': 'anticipation;follow through;pose to pose;walk cycle;head turn;jaw drop;shoulder shrug;weight shift;foot plant;double take;hold;staging;blocking', 'camera_grammar.ease': 'ease in;ease out;ease in and out;easing;linear interpolation',
@@ -134,7 +191,7 @@ def apply(shot):
 def lint(shots):
     """overuse is the usual way craft goes wrong"""
     P = []; use = [set(s.get('craft') or []) for s in shots]
-    for n, m in (('dolly_zoom', 1), ('crash_zoom', 1), ('dutch_angle', 2), ('whip_pan', 2), ('flash_frame', 1)): k = sum(n in u for u in use); k > m and P.append(f'{n} used {k} times (at most {m} in a short film)')
+    for n, m in (('dolly_zoom', 1), ('crash_zoom', 1), ('roll_shot', 1), ('speed_ramp', 1), ('freeze_frame', 1), ('riser', 2), ('dutch_angle', 2), ('whip_pan', 2), ('flash_frame', 1)): k = sum(n in u for u in use); k > m and P.append(f'{n} used {k} times (at most {m} in a short film)')
     for a, b in zip(shots, shots[1:]):
         if a.get('movement') == b.get('movement') == 'push' and a['location'] == b['location'] and a.get('subject') == b.get('subject'): P.append(f"{b['id']}: two pushes in a row on the same subject")
     return P
@@ -142,7 +199,7 @@ def lint(shots):
 
 def coverage(names):
     els = {norm(t): m for m, L in ELSEWHERE.items() for t in L.split(';')}; out = []
-    for n in names: k = norm(n); a = ALIAS.get(k, k.replace(' ', '_')); out.append((n, 'craft.' + a if a in C else els.get(k, 'not supported')))
+    for n in names: k = norm(n); a = ALIAS.get(k, k.replace(' ', '_')); mo = MOTION_ALIAS.get(k, k.replace(' ', '_')); out.append((n, 'craft.' + a if a in C else 'craft.MOTION.' + mo if mo in MOTION else els.get(k, 'not supported')))
     return out
 
 
@@ -152,4 +209,5 @@ if __name__ == '__main__':
     else:
         q = set(norm(' '.join(a[1:])).split()) - set('a the to of in make it him her them look and is'.split()) if a[0] == 'find' else None
         L = [(len(q & set(norm(k.replace('_', ' ') + ' ' + e['what'] + ' ' + e['when']).split())) if q is not None else 1, k, e) for k, e in C.items() if a[0] == 'find' or len(a) < 2 or e['group'] == a[1]]
+        if a[0] == 'list' and (len(a) < 2 or a[1] == 'motion'): [print(f'motion       {k:20} {w}. How: {h}') for k, (w, h) in MOTION.items()]
         [print(f"{e['group']:12} {k:20} {e['what']}. Use: {e['when']}") for n, k, e in (sorted(L, key=lambda t: -t[0])[:6] if q is not None else L) if n]

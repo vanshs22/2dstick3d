@@ -20,15 +20,23 @@ const AIR = {pars: 'varying vec3 vW; uniform float uAir, uK; uniform vec3 uAirCo
       vec3 p = cameraPosition + r * fract(hash2(gl_FragCoord.xy) + uK); vec4 c = uSunM * vec4(p, 1.); beam = getShadow(directionalShadowMap[0], vec2(2048.), 1., 0., 1., c);
     #endif
     gl_FragColor.rgb = mix(gl_FragColor.rgb, uAirCol, f) + uBeam * beam * f; }`};
-function surface(m, white) {
+const WEAR = `float n3(vec3 p) { vec3 i = floor(p), f = fract(p); f *= f * (3. - 2. * f); vec4 a = vec4(0., 1., 0., 1.); #define Z(q) rand(q.xy + q.z * 37.)
+  return mix(mix(mix(Z(i), Z((i + a.yxx)), f.x), mix(Z((i + a.xyx)), Z((i + a.yyx)), f.x), f.y), mix(mix(Z((i + a.xxy)), Z((i + a.yxy)), f.x), mix(Z((i + a.xyy)), Z((i + a.yyy)), f.x), f.y), f.z); }`.replace(' #define', '\n#define');
+function surface(m) {
+  const leaf = /leaf|leaves|foliage|frond/i.test(m.name), glass = m.transparent && !m.map; if (glass) Object.assign(m, {depthWrite: false, roughness: Math.min(m.roughness, .06), blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor});
   m.side = THREE.DoubleSide; for (const k of ['map', 'normalMap', 'roughnessMap']) if (m[k]) m[k].anisotropy = 8; if (m.normalMap) m.normalScale.setScalar(1.3);
   m.onBeforeCompile = (s) => { Object.assign(s.uniforms, air);
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 bake; varying vec3 vBake, vW;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvBake = bake; vW = (modelMatrix * vec4(position, 1.)).xyz;');
-    s.fragmentShader = s.fragmentShader.replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n' + AIR.pars + 'varying vec3 vBake; uniform float uProbe;')
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 bake; varying vec3 vBake, vW, vO;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvBake = bake; vO = position; vW = (modelMatrix * vec4(position, 1.)).xyz;');
+    s.fragmentShader = s.fragmentShader.replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n' + AIR.pars + 'varying vec3 vBake, vO; uniform float uProbe;\n' + WEAR)
+      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + (leaf ? `#if NUM_DIR_LIGHTS > 0
+        { diffuseColor.rgb *= .72 + .7 * n3(vO * 1.7) + .25 * (n3(vO * 9.) - .5); float b = dot(normal, directionalLights[0].direction); if (b < 0.) { normal = normalize(normal - 2. * b * directionalLights[0].direction); diffuseColor.rgb *= vec3(1.05, .95, .45) * .8; } }   // light comes through a leaf, yellower
+      #endif` : ''))
+      .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>\n${glass ? '' : `{ float a = n3(vO * 5.3), b = n3(vO * 23.), c = n3(vO * vec3(210., 210., 14.)); roughnessFactor = clamp(roughnessFactor + .22 * (a * .6 + b * .4 - .5) + ${(m.metalness > .5 ? .16 : .05).toFixed(2)} * (c - .5), .05, 1.); ${m.map ? '' : 'diffuseColor.rgb *= 1. + .16 * (a - .5) + .09 * (b - .5);'} }`}`)
       .replace('#include <shadowmap_pars_fragment>', '#include <shadowmap_pars_fragment>')
       .replace('#include <lights_fragment_maps>', THREE.ShaderChunk.lights_fragment_maps.replace('iblIrradiance += getIBLIrradiance( geometryNormal );', '') + `
         irradiance += vBake; radiance *= clamp(dot(vBake, vec3(.333)) / uProbe, .05, 1.4);`)   // a corner no light reaches must not mirror the bright room
-      .replace('#include <opaque_fragment>', '#include <opaque_fragment>\n' + AIR.main); };
+      .replace('#include <opaque_fragment>', (glass ? `vec3 sp = reflectedLight.directSpecular + reflectedLight.indirectSpecular; float body = diffuseColor.a * .28, fr = .04 + .96 * pow(1. - abs(dot(normal, normalize(vViewPosition))), 5.), cover = clamp(body + fr, 0., 1.);
+        gl_FragColor = vec4(reflectedLight.indirectDiffuse * body + reflectedLight.directDiffuse * body + sp, cover);` : '#include <opaque_fragment>') + '\n' + (glass ? '' : AIR.main)); };
   return m;
 }
 const cards = [], SPEC = {head: .10, hat: .16, limb: .22, hand: .2, foot2: .3, body: .05, sec: .04}, FAR = {hat: .055, head: .06, body: .035, limb: .022, hand: .022, sec: .014, acc2: .01, foot2: .012};
@@ -79,7 +87,7 @@ async function goShot(id) {
   // what shiny things mirror: the real room, seen from between the eye and the subject
   S.environment = null; air.uAir.value = 0; const cube = new THREE.WebGLCubeRenderTarget(128, {type: THREE.HalfFloatType}), cc = new THREE.CubeCamera(.1, 400, cube), eye = V(s.a.eye), aim = V(s.a.aim).sub(eye).setLength(s.focus); cc.position.copy(eye).addScaledVector(aim, .6); props.visible = false; if (sun) { aimSun(eye.clone().add(aim), s.focus, 0, 1); R.shadowMap.needsUpdate = true; } cc.update(R, S); props.visible = true; env?.dispose(); env = pm.fromCubemap(cube.texture); S.environment = env.texture;
   const px = new Uint16Array(128 * 128 * 4), mean = new THREE.Color(0, 0, 0); let n = 0; for (let f = 0; f < 6; f++) { R.readRenderTargetPixels(cube, 0, 0, 128, 128, px, f); for (let i = 0; i < px.length; i += 28) { mean.r += Math.min(8, THREE.DataUtils.fromHalfFloat(px[i])); mean.g += Math.min(8, THREE.DataUtils.fromHalfFloat(px[i + 1])); mean.b += Math.min(8, THREE.DataUtils.fromHalfFloat(px[i + 2])); n++; } } mean.multiplyScalar(1 / n); air.uProbe.value = Math.PI * (mean.r + mean.g + mean.b) / 3; cube.dispose();
-  air.uAirCol.value.copy(mean); air.air = P.air ?? (P.interior ? .0025 : .0012); air.uBeam.value.set(...(sun ? [sun.color.r, sun.color.g, sun.color.b] : [0, 0, 0])).multiplyScalar(sun?.isDirectionalLight ? sun.intensity * (P.beam ?? .1) : 0);
+  air.uAirCol.value.copy(mean); air.air = (P.air ?? (P.interior ? .0025 : .0012)) * (s.haze ?? 1); air.uBeam.value.set(...(sun ? [sun.color.r, sun.color.g, sun.color.b] : [0, 0, 0])).multiplyScalar(sun?.isDirectionalLight ? sun.intensity * (P.beam ?? .1) : 0);
   S.updateMatrixWorld(true);
 }
 function aimSun(at, reach, k, n) {   // the map covers what this lens can see and no more

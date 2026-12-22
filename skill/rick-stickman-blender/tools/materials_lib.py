@@ -45,6 +45,7 @@ KINDS = {
 # image textures (tools/cc0.py, Poly Haven CC0): kind -> (texture id, size of one tile in m, how much of the texture's own hue is kept 0..1, relief in m).
 # The texture is divided by its mean colour and multiplied by the asked colour, so a palette colour stays that colour and only gains real detail.
 TEX = {
+    'rope': ('hessian_230', .12, 0.1, 0.001),
     'wood': ('wood_table_001', 0.9, 0.0, 0.002), 'floorboards': ('old_wood_floor', 2.2, 0.15, 0.006), 'planks': ('weathered_planks', 2.0, 0.1, 0.008), 'parquet': ('herringbone_parquet', 1.6, 0.2, 0.003),
     'brick': ('red_brick_03', 1.5, 0.35, 0.012), 'stone': ('brushed_concrete', 2.0, 0.0, 0.004), 'stone_block': ('castle_brick_07', 3.0, 0.3, 0.03), 'concrete': ('concrete_floor_02', 3.0, 0.1, 0.004),
     'cobble': ('cobblestone_floor_04', 2.4, 0.3, 0.04), 'asphalt': ('asphalt_02', 2.5, 0.2, 0.006), 'roof_tile': ('clay_roof_tiles_02', 2.0, 0.3, 0.04), 'slate': ('grey_roof_tiles', 2.0, 0.2, 0.025), 'corrugated': ('corrugated_iron_02', 1.6, 0.3, 0.02),
@@ -54,7 +55,7 @@ TEX = {
 }
 for _k, _b in dict(floorboards=('wood', '#7a5636'), planks=('wood', '#8a6a48'), parquet=('wood', '#9a6a3c'), stone_block=('stone', '#a49a88'), cobble=('stone', '#77726c'), asphalt=('concrete', '#4a4b50'), roof_tile=('brick', '#9a5236'), slate=('stone', '#565c66'),
                    corrugated=('metal', '#8a9096'), marble=('ceramic', '#e6e2da'), floor_tile=('ceramic', '#cfc8ba'), aged_paint=('painted_metal', '#5a7a78'), aged_metal=('mechanical', '#7a5a46'), painted_wood=('wood', '#5f8a8a'), sand=('soil', '#d9c08c'),
-                   wet_sand=('soil', '#a88a60'), snow=('soil', '#eef2f8'), plaster=('concrete', '#e2d6bf'), rock=('stone', '#7d766c'), gravel=('soil', '#8d8578'), paving=('stone', '#a59d90'), carpet=('fabric', '#8a3a36')).items():
+                   wet_sand=('soil', '#a88a60'), snow=('soil', '#eef2f8'), plaster=('concrete', '#e2d6bf'), rock=('stone', '#7d766c'), gravel=('soil', '#8d8578'), paving=('stone', '#a59d90'), rope=('fabric', '#c9a366'), carpet=('fabric', '#8a3a36')).items():
     KINDS[_k] = dict(KINDS[_b[0]], color=_b[1]); [KINDS[_k].pop(x, None) for x in ('bricks', 'grain', 'weave')]
 for _k, _v in dict(corrugated=dict(metal=0.6, rough=0.5), aged_metal=dict(rough=0.7, metal=0.5), aged_paint=dict(coat=0.0, rough=0.6), wet_sand=dict(rough=0.35, spec=0.5), marble=dict(rough=0.2), snow=dict(rough=0.8)).items(): KINDS[_k].update(_v)
 _missing = set()

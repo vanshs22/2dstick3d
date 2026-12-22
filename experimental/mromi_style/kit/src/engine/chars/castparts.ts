@@ -197,7 +197,7 @@ export function castHairSideBack(g: G, H: Host, L: any, rx: number, ry: number, 
   let P: () => void;
   if (st === 'bald') P = view === 'back' ? () => { g.moveTo(-rx * 1.0, ry * 0.05); g.quadraticCurveTo(-rx * 0.8, ry * 0.5, 0, ry * 0.58); g.quadraticCurveTo(rx * 0.8, ry * 0.5, rx * 1.0, ry * 0.05); g.quadraticCurveTo(rx * 0.7, ry * 0.2, 0, ry * 0.22); g.quadraticCurveTo(-rx * 0.7, ry * 0.2, -rx * 1.0, ry * 0.05); g.closePath(); }
     : () => { g.moveTo(-rx * 0.5, ry * 0.0); g.quadraticCurveTo(-rx * 1.0, ry * 0.05, -rx * 1.02, -ry * 0.1); g.quadraticCurveTo(-rx * 1.0, ry * 0.5, -rx * 0.55, ry * 0.58); g.quadraticCurveTo(-rx * 0.45, ry * 0.3, -rx * 0.5, ry * 0.0); g.closePath(); };
-  else if (view === 'back') P = () => { scallop(g, 0, -ry * 0.04, rx * 1.1, ry * 1.08, Math.PI * 0.97, Math.PI * 2.03, 10, 1.12, true); g.lineTo(rx * 1.0, ry * 0.4); g.quadraticCurveTo(0, ry * 0.6, -rx * 1.0, ry * 0.4); g.closePath(); };
+  else if (view === 'back') P = () => { scallop(g, 0, -ry * 0.04, rx * 1.1, ry * 1.08, Math.PI * 0.97, Math.PI * 2.03, 10, 1.12, true); g.lineTo(rx * 0.98, ry * 0.5); g.quadraticCurveTo(rx * 0.72, ry * 0.98, 0, ry * 1.02); g.quadraticCurveTo(-rx * 0.72, ry * 0.98, -rx * 0.98, ry * 0.5); g.closePath(); };
   else P = () => { scallop(g, 0, -ry * 0.04, rx * 1.1, ry * 1.08, Math.PI * 0.6, Math.PI * 1.85, 8, 1.13, true); g.quadraticCurveTo(rx * 0.3, -ry * 0.5, -rx * 0.1, -ry * 0.1); g.quadraticCurveTo(-rx * 0.3, ry * 0.2, -rx * 0.45, ry * 0.55); g.closePath(); };
   hairDone(g, H, col, P);
   return true;

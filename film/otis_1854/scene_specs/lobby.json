@@ -145,23 +145,31 @@
     9.0,
     3.6
    ],
+   "floor": [
+    "floor_tile",
+    "#b9ad98"
+   ],
+   "wall": [
+    "plaster",
+    "#cfc6b4"
+   ],
    "dress": [
     [
      "cc0:potted_plant_02",
-     -2.1,
-     4.9,
+     -1.5,
+     5.35,
      0,
      {
-      "height": 1.7
+      "height": 1.35
      }
     ],
     [
      "cc0:potted_plant_02",
-     2.1,
-     4.9,
+     1.62,
+     5.45,
      40,
      {
-      "height": 1.7
+      "height": 1.25
      }
     ]
    ]

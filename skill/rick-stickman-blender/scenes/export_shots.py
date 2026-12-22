@@ -59,18 +59,39 @@ def thin(me, most=9000):
     import bmesh; o = bpy.data.objects.new('thin', me); bpy.context.scene.collection.objects.link(o); d = o.modifiers.new('d', 'DECIMATE'); d.ratio = most / n; dg = bpy.context.evaluated_depsgraph_get(); q = bpy.data.meshes.new_from_object(o.evaluated_get(dg)); b = bmesh.new(); b.from_mesh(q); b.to_mesh(me); b.free(); bpy.data.objects.remove(o); bpy.data.meshes.remove(q)
 
 
-def write_glb(sc, path, tmp, keep):
-    dg = bpy.context.evaluated_depsgraph_get(); dg.update(); new = []; cache = {}; out = bpy.data.scenes.new('export')
+def tidy(items, eyes):
+    """what no real object has: faces turned inside out, curves made of flats, edges with no radius. items: [(mesh, world matrix)]. Edges are rounded only where a camera comes close"""
+    import bmesh; tmp = bpy.data.scenes.new('tidy'); todo = []
+    for me, mw in items:
+        if not len(me.polygons) or len(me.polygons) > 9000 or any(m and m.name.startswith('card_') for m in me.materials): continue
+        b = bmesh.new(); b.from_mesh(me); shut = all(e.is_manifold for e in b.edges); n = len(b.faces)
+        if shut: bmesh.ops.recalc_face_normals(b, faces=b.faces); b.to_mesh(me)
+        b.free(); me.polygons.foreach_set('use_smooth', [True] * n); me.set_sharp_from_angle(angle=math.radians(46)); d = [abs(a - z) for a, z in zip(*[[f(v.co[i] for v in me.vertices) * abs(mw.to_scale()[i]) for i in range(3)] for f in (min, max)])]; near = min([(mw @ (sum((v.co for v in me.vertices), Vector()) / len(me.vertices)) - e).length - max(d) / 2 for e in eyes] or [99])
+        if shut and len(me.vertices) <= 48 and near < 8 and min(d) > .008: o = bpy.data.objects.new('t', me); tmp.collection.objects.link(o); v = o.modifiers.new('b', 'BEVEL'); v.width = min(.007, .16 * min(d)) / max(1e-3, abs(mw.to_scale()[0])); v.segments = 2; v.limit_method = 'ANGLE'; v.angle_limit = math.radians(47); v.harden_normals = True; todo.append((me, o))
+    new = {}
+    if todo:
+        with bpy.context.temp_override(scene=tmp, view_layer=tmp.view_layers[0]): dg = bpy.context.evaluated_depsgraph_get(); dg.update(); new = {me: bpy.data.meshes.new_from_object(o.evaluated_get(dg), preserve_all_data_layers=True, depsgraph=dg) for me, o in todo}
+    bpy.data.batch_remove([o for _, o in todo]); bpy.data.scenes.remove(tmp); return new
+
+
+def write_glb(sc, path, tmp, keep, eyes=()):
+    dg = bpy.context.evaluated_depsgraph_get(); dg.update(); new = []; cache = {}; sizes = {}; at = {}; out = bpy.data.scenes.new('export')
     for i in dg.object_instances:
         o = i.object
         if not keep((i.parent if i.is_instance else o).original.name) or o.type != 'MESH' or o.hide_render or o.original.hide_render or not (i.show_self or i.is_instance): continue
         k = o.original.name if not i.is_instance else 'i_' + o.name
         if k not in cache:
             me = bpy.data.meshes.new_from_object(o, depsgraph=dg); tw = [twin(m, tmp) if m and m.node_tree else (m, None) for m in me.materials]
-            if any(z for _, z in tw): box_uv(me, [z for _, z in tw])
             for j, (t, _) in enumerate(tw): me.materials[j] = t
-            thin(me); cache[k] = me
+            cache[k] = me; sizes[k] = [z for _, z in tw]; at[k] = i.matrix_world.copy()
         new.append((k, cache[k], i.matrix_world.copy()))
+    soft = tidy([(me, at[k]) for k, me in cache.items()], eyes)
+    for k, me in list(cache.items()):
+        cache[k] = q = soft.get(me, me)
+        if q is not me: bpy.data.meshes.remove(me)
+        if any(sizes[k]): box_uv(q, sizes[k])
+        thin(q)
+    new = [(k, cache[k], mw) for k, _, mw in new]
     for k, me, mw in new:
         if len(me.polygons): q = bpy.data.objects.new('x_' + k, me); q.matrix_world = mw; out.collection.objects.link(q)
     bpy.context.window.scene = out; bpy.ops.export_scene.gltf(filepath=path, use_active_scene=True, export_yup=True, export_apply=False, export_animations=False, export_image_format='AUTO')
@@ -101,7 +122,7 @@ if __name__ == '__main__':
     tmp = os.path.join(out, 'tmp'); os.makedirs(tmp, exist_ok=True); mf = os.path.join(out, 'manifest.json'); locs = list(dict.fromkeys(s['location'] for s in shots if s['id'] in ids))
     if len(locs) > 1:   # one process per place: bpy 4.2 crashes when a scene is rebuilt after an export
         import subprocess; sys.exit(max([abs(subprocess.call([sys.executable, __file__, film, ','.join(s['id'] for s in shots if s['id'] in ids and s['location'] == l), out])) for l in locs]))
-    loc = locs[0]; sp = json.load(open(os.path.join(film, 'scene_specs', loc + '.json'))); sp['shots'] = [s for s in sp['shots'] if s['id'] in ids]; ctx = st.build(sp); sc = ctx.sc; fixed = {o.name for o in bpy.data.objects}; at = {}
+    loc = locs[0]; sp = json.load(open(os.path.join(film, 'scene_specs', loc + '.json'))); sp['shots'] = [s for s in sp['shots'] if s['id'] in ids]; ctx = st.build(sp); sc = ctx.sc; fixed = {o.name for o in bpy.data.objects}; at = {}; eyes = [Vector(q['loc']) for s in shots if s['location'] == loc for q in (s['camera'], s.get('camera_end') or {}) if q.get('loc')]
     M = json.load(open(mf)) if os.path.exists(mf) else dict(film=os.path.basename(film.rstrip('/')), places={}, shots=[])
     for n, sh in enumerate(sp['shots']):
         s = next(x for x in shots if x['id'] == sh['id']); st.stage_shot(sp, ctx, sh, ctx.cams[sh['id']]); bpy.context.view_layer.update(); th = (sh.get('light_mod') or {}).get('theme') or st._theme(sp); R = lr.RIGS[th]
@@ -109,9 +130,9 @@ if __name__ == '__main__':
             if o.name in fixed and o.type == 'MESH': k = (tuple(round(x, 4) for r in o.matrix_world for x in r), o.hide_render); assert at.setdefault(o.name, k) == k, f'{o.name} belongs to the set but changes in {sh["id"]}: build it in the shot'
         M['places'].get(loc, {}).get('theme', th) == th or print('WARN', sh['id'], 'asks for light', th, 'but its place is lit as', M['places'][loc]['theme'], flush=True)
         if n == 0:   # one light for the whole place: shots of one place must agree
-            k = write_glb(sc, os.path.join(out, f'set_{loc}.glb'), tmp, lambda o: o in fixed); write_sky(sc, os.path.join(out, f'sky_{loc}.hdr')); print('SET', loc, k, 'objects', flush=True)
+            k = write_glb(sc, os.path.join(out, f'set_{loc}.glb'), tmp, lambda o: o in fixed, eyes); write_sky(sc, os.path.join(out, f'sky_{loc}.hdr')); print('SET', loc, k, 'objects', flush=True)
             k = (sh.get('light_mod') or {}).get('key_scale', 1); M['places'][loc] = dict(theme=th, tint=R['grade'][1], sat=R['grade'][2], lamps=[{**l, 'intensity': l['intensity'] / k} if l['type'] == 'SUN' else l for l in lamps(sc)], exposure=2 ** sc.view_settings.exposure, interior=R['kind'] == 'int', own_sun=bool(R.get('env_sun')))
-        write_glb(sc, os.path.join(out, s['id'] + '.glb'), tmp, lambda o: o not in fixed); c, e = s['camera'], {**s['camera'], **(s.get('camera_end') or {})}; cam = lambda q: dict(eye=kit(q['loc']), aim=kit(q['tgt']), lens=q['lens'], roll=q.get('roll', 0)); lm = sh.get('light_mod') or {}
-        M['shots'] = sorted([x for x in M['shots'] if x['id'] != s['id']] + [dict(id=s['id'], place=loc, start=s['start'], duration=s['duration'], a=cam(c), b=cam(e), fstop=c['fstop'], focus=c['focus'], sat=(lm.get('grade') or {}).get('sat_mul', 1), key=lm.get('key_scale', 1))], key=lambda x: x['start'])
+        write_glb(sc, os.path.join(out, s['id'] + '.glb'), tmp, lambda o: o not in fixed, eyes); c, e = s['camera'], {**s['camera'], **(s.get('camera_end') or {})}; cam = lambda q: dict(eye=kit(q['loc']), aim=kit(q['tgt']), lens=q['lens'], roll=q.get('roll', 0)); lm = sh.get('light_mod') or {}
+        M['shots'] = sorted([x for x in M['shots'] if x['id'] != s['id']] + [dict(id=s['id'], place=loc, start=s['start'], duration=s['duration'], a=cam(c), b=cam(e), fstop=c['fstop'], focus=c['focus'], sat=(lm.get('grade') or {}).get('sat_mul', 1), haze=(lm.get('grade') or {}).get('haze_scale', 1), key=lm.get('key_scale', 1))], key=lambda x: x['start'])
         json.dump(M, open(mf, 'w'), indent=1); print('SHOT', s['id'], flush=True)
     sys.stdout.flush(); os._exit(0)

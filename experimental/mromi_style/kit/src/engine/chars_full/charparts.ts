@@ -559,12 +559,11 @@ function hairSideBack(g: G, L: Look, rx: number, ry: number, view: View) {
   if (castHairSideBack(g, CH, L, rx, ry, view)) return;   // CAST
   const P = () => {
     if (view === 'back') {
-      if (L.hairStyle === 'bob' || L.hairStyle === 'wave') { g.moveTo(-rx * 1.14, ry * 0.5); g.ellipse(0, -ry * 0.08, rx * 1.12, ry * 1.04, 0, Math.PI * 0.85, Math.PI * 2.15); g.lineTo(rx * 0.5, ry * 0.42); g.lineTo(0, ry * 0.56); g.lineTo(-rx * 0.5, ry * 0.42); g.closePath(); }
+      if (L.hairStyle === 'bob' || L.hairStyle === 'wave') { g.moveTo(-rx * 1.14, ry * 0.5); g.ellipse(0, -ry * 0.08, rx * 1.12, ry * 1.04, 0, Math.PI * 0.85, Math.PI * 2.15); g.quadraticCurveTo(rx * 0.8, ry * 1.04, 0, ry * 1.06); g.quadraticCurveTo(-rx * 0.8, ry * 1.04, -rx * 1.0, ry * 0.5); g.closePath(); }
       else { // FACES: RC back of head = white ball under a dark hair CAP: lower edge at ear height with a pointed nape, crown whorl
-        const lo = L.hat ? 0.36 : 0.4;   // rounded hairline below the equator, short point at the nape (no up-notch -> no "mask")
-        g.moveTo(-rx * 1.0, ry * lo); g.ellipse(0, -ry * 0.04, rx * 1.04, ry * 1.0, 0, Math.PI * 0.97, Math.PI * 2.03);
-        g.quadraticCurveTo(rx * 0.6, ry * (lo + 0.24), rx * 0.12, ry * (lo + 0.3)); g.lineTo(0, ry * (lo + 0.38)); g.lineTo(-rx * 0.12, ry * (lo + 0.3));
-        g.quadraticCurveTo(-rx * 0.6, ry * (lo + 0.24), -rx * 1.0, ry * lo); }
+        const lo = 0.5;   // the hair closes at the nape: a pale band under it reads as a second face
+        g.moveTo(-rx * 1.0, ry * lo); g.ellipse(0, -ry * 0.04, rx * 1.04, ry * 1.0, 0, Math.PI * 0.97, Math.PI * 2.03); g.lineTo(rx * 0.96, ry * lo);
+        g.quadraticCurveTo(rx * 0.66, ry * 0.96, 0, ry * 1.0); g.quadraticCurveTo(-rx * 0.66, ry * 0.96, -rx * 0.96, ry * lo); }
     } else {
       const long = L.hairStyle === 'bob' || L.hairStyle === 'wave';
       g.moveTo(rx * 0.55, -ry * 0.82);
@@ -605,7 +604,6 @@ export function headTex(who: Who, view: View): PartTex {
       else hairSideBack(g, L, rx, ry, view); } finally { inkSil = null; } }
     if (view === 'side') { g.beginPath(); ell(g, -rx * 0.18, ry * 0.12, 0.03 * k * ek, 0.042 * k * ek); fillInk(g, L.skin, 0.009); g.beginPath(); g.arc(-rx * 0.18, ry * 0.12, 0.016 * k, -1.2, 1.2); g.lineWidth = 0.005; g.stroke(); }
     if (view === 'back' && L.hairStyle !== 'bob' && L.hairStyle !== 'wave' && L.hairStyle !== 'long') for (const sx of [-1, 1]) { g.beginPath(); ell(g, sx * rx * 1.0, ry * 0.12, 0.028 * k * ek, 0.04 * k * ek); fillInk(g, L.face ?? FACE, 0.009); }   // FACES: ears = "back of the head" cue
-    if (view === 'back') { g.beginPath(); g.moveTo(-0.05, ry * 0.86); g.quadraticCurveTo(0, ry * 0.68, 0.05, ry * 0.75); g.lineWidth = 0.005; g.strokeStyle = 'rgba(36,23,38,.4)'; g.stroke(); }
   });
 }
 /** hats: anchor = head centre (same frame as the head texture) */

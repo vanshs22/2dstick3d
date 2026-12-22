@@ -310,10 +310,31 @@ def exhibition_hall(ctx, d=42.0, w=20.0, trim='#b5483a', iron='#e9dcb8', accent=
                 R.box((.1, bay, 1.0), (s * w / 2, ym, .5), T); R.box((w / 2 - nave, .05, .05), (s * (nave + w / 2) / 2, ym, 8.5), I); R.box((w / 2 - nave, .07, .07), (s * (nave + w / 2) / 2, y, 8.5), I)
             for k in range(1, 12): a = math.radians(180 * k / 12); R.box((.045, bay, .045), (nave * math.cos(a), ym, top + nave * math.sin(a)), I)   # purlins
             for q in range(1, 4): arc(nave, y + q * bay / 4, top, .035, I, seg=12, dp=.035)   # glazing bars
+    from env_assets import mesh; rn = random.Random(11); gl = ml.get('glass', '#cfe2e6', region='pane');
+    def panes(name, quads):   # each pane sits a little out of true in its frame, so the hall and the sky break up in it as in old glass
+        V = []
+        for c, u, v in quads: n = u.cross(v).normalized(); t0, t1 = rn.gauss(0, .012), rn.gauss(0, .012); V += [tuple(c + u * a + v * b_ + n * (a * t0 * u.length * 2 + b_ * t1 * v.length * 2)) for a, b_ in ((-.5, -.5), (.5, -.5), (.5, .5), (-.5, .5))]
+        mesh(R, V, [tuple(range(4 * i, 4 * i + 4)) for i in range(len(quads))], gl)
+    from mathutils import Vector as Ve
+    for y in ys[:-1]:
+        q = [(Ve((nave * math.cos(a), y + (j + .5) * bay / 4, top + nave * math.sin(a))), Ve((-math.sin(a), 0, math.cos(a))) * (nave * math.pi / 12), Ve((0, bay / 4, 0))) for i in range(12) for a in [math.pi * (i + .5) / 12] for j in range(4)]; panes('vault', q)
+        zz = (1.0, 2.2, 3.4, 5.6, 6.8, 8.4); q = [(Ve((s * w / 2, y + (j + .5) * bay / 5, (z0 + z1) / 2)), Ve((0, bay / 5, 0)), Ve((0, 0, z1 - z0))) for s in (-1, 1) for z0, z1 in zip(zz, zz[1:]) for j in range(5)]; panes('side', q)
     for ye, sg in ((ys[-1], 1), (ys[0] - .1, -1)):   # both ends closed: a fan window over a balcony, a panelled screen and doors below
         for k in range(-5, 6): zt = top + math.sqrt(max(0, nave ** 2 - (k * nave / 5.5) ** 2)); R.box((.07, .07, zt - gz), (k * nave / 5.5, ye, (zt + gz) / 2), I)
         for r in (nave * .35, nave * .68): arc(r, ye, top, .07, T, dp=.09)
-        R.box((2 * nave, .3, .5), (0, ye, gz - .1), A); R.box((2 * nave, .14, gz - .4), (0, ye + sg * .3, (gz - .4) / 2), ml.get('wood', '#6a2f2a', region='screen')); R.box((3.4, .1, 3.2), (0, ye + sg * .2, 1.6), ml.get('wood', '#3a2418', region='door'))
+        R.box((2 * nave, .3, .5), (0, ye, gz - .1), A); sc = ml.get('wood', '#7a3a30', region='screen'); dr = ml.get('wood', '#4a2e1c', region='door'); cr = ml.get('painted_metal', iron, region='iron', rough=.45); yf = ye - sg * .05; f = lambda z: yf - sg * z
+        R.box((2 * nave, .14, gz - .4), (0, ye + sg * .3, (gz - .4) / 2), sc); R.box((2 * nave, .3, .3), (0, ye + sg * .15, .15), dr, bevel=.02); R.box((2 * nave, .34, .16), (0, ye + sg * .1, gz - .48), cr, bevel=.02); R.box((2 * nave, .2, .07), (0, ye + sg * .16, 3.42), G, bevel=.01)
+        for k in range(-3, 4):   # pilasters with caps, framed panels between them, a double door in the middle with a clock over it
+            x = k * nave / 3.5
+            for q in (-1, 1): X = x + q * .74 if k else q * 1.78; R.box((.2, .16, gz - .8), (X, ye + sg * .16, (gz - .5) / 2), cr, bevel=.012); R.box((.3, .22, .14), (X, ye + sg * .14, gz - .66), G, bevel=.015)
+            if k == 0: continue
+            for z, h in ((.98, 1.05), (2.45, 1.6), (3.82, .5)): R.box((1.1, .05, h), (x, ye + sg * .21, z), cr, bevel=.012); R.box((.96, .06, h - .14), (x, ye + sg * .195, z), sc, bevel=.02); R.box((.74, .06, h - .36), (x, ye + sg * .175, z), ml.get('fabric', '#2f5a86' if k % 2 else '#8a2f2c', region='panel'), bevel=.012)
+        for q in (-1, 1):
+            R.box((1.5, .08, 3.0), (q * .77, ye + sg * .16, 1.5), dr, bevel=.012)
+            for z, h in ((.6, .8), (1.55, .8), (2.45, .7)): R.box((1.1, .05, h), (q * .77, ye + sg * .115, z), sc, bevel=.02); R.box((.9, .05, h - .2), (q * .77, ye + sg * .1, z), dr, bevel=.02)
+            R.cyl(.02, .4, (q * .12, ye + sg * .06, 1.35), G, 'z', seg=12)
+        R.cyl(.5, .1, (0, ye + sg * .05, gz + .2), G, 'y', seg=40); R.cyl(.43, .12, (0, ye + sg * .045, gz + .2), ml.get('ceramic', '#f1ead8', region='dial'), 'y', seg=40); [R.box((.03, .02, .09), (.35 * math.sin(k * math.pi / 6), ye - sg * .02, gz + .2 + .35 * math.cos(k * math.pi / 6)), dr, rot=(0, k * math.pi / 6, 0)) for k in range(12)]
+        [R.box((w0, .015, L0), (L0 / 2 * math.sin(a), ye - sg * .03, gz + .2 + L0 / 2 * math.cos(a)), dr, rot=(0, a, 0)) for a, L0, w0 in ((5.4, .24, .035), (1.1, .34, .022))]
     cols = ('#a63a30', '#e6dcc0', '#2f5a86')
     for i, y in enumerate(ys[1:-1]):
         for s in (-1, 1):
