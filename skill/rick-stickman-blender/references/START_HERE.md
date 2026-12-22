@@ -41,7 +41,7 @@ Energy is how loud the row feels, 1 to 5. Go up and down. One row is 5. The row 
 | walk_in | someone arrives | who |
 | at_work | hands do something | who, do, thing |
 | how_it_works | the reason, over the parts of a thing, ending on the person who understands it | thing, parts, who |
-| danger | it goes wrong, then the face | who, thing, hit |
+| danger | it goes wrong, then the face. For a thing taller than a person name in `parts` the part that breaks, so the crash fills the picture | who, thing, parts, hit |
 | before_after | the same view, changed | thing, state |
 | pull_reveal | close first, then the whole place | who or thing |
 | one_take | one long moving shot | who, thing |
