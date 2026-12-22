@@ -13,9 +13,10 @@ import bpy, bmesh
 from mathutils import Vector
 import sbl, materials_lib as ml, assets_lib as al, lighting_rigs as lr, camera_grammar as cg, qa_gates as qg
 import period_assets; period_assets.register()
+import env_assets, mech_assets; env_assets.register(); mech_assets.register()
 import industrial_lib; industrial_lib.register()   # era families (1900s, 1940s, modern) join assets_lib.CATALOGUE
 
-TEMPLATES = ['exterior', 'interior', 'roadside', 'village', 'forest', 'railway', 'industrial', 'vehicle_interior', 'vehicle_exterior', 'character_interaction']
+TEMPLATES = ['exterior', 'interior', 'roadside', 'village', 'forest', 'railway', 'industrial', 'vehicle_interior', 'vehicle_exterior', 'character_interaction', 'env']
 LAYERS = ['geography', 'terrain', 'main_structures', 'supporting_structures', 'vegetation', 'foreground', 'midground', 'background', 'atmosphere', 'lighting']
 HERE = os.path.dirname(os.path.abspath(__file__)); CAST_DIR = os.path.join(HERE, '..', 'film_spec', 'wrong_way_cast')
 
@@ -125,7 +126,7 @@ def place_assets(ctx):
 
 def room_shell(ctx, w, d, h, floor='wood', floor_col='#a8743f', wall_col='#e6dcc4', window=None, omit=('front',), wall_mat=None):
     """room centred on x=0, y=0..d (back wall at y=d). window=(wall 'right'|'back'|'left', centre_u, sill, width, height). omit walls the camera sits behind."""
-    t = 0.12; wm = ml.get(wall_mat, wall_col, region='wall') if wall_mat else ml.get('plastic', wall_col, region='wall', variation=0.12, wear=0.08, bump=0.02, rough=0.9); fl = ml.get(floor, floor_col, region='floor', scale=0.6, variation=0.3, bricks=True, mortar='#4a321c') if floor == 'wood' else ml.get(floor, floor_col, region='floor', scale=0.6, variation=0.3)
+    t = 0.12; wm = ml.get(wall_mat, wall_col, region='wall') if wall_mat else ml.get('plaster', wall_col, region='wall'); fl = ml.get('floorboards' if floor == 'wood' else floor, floor_col, region='floor')
     sbl.box('floor', size=(w + 2 * t, d + 2 * t + 9.0, 0.1), loc=(0, d / 2 - 4.5, -0.05), mat=fl)   # floor runs on past the omitted front wall so the camera never sees the void; ctx.layers['geography'] += 1
     sbl.box('skirt_back', size=(w, 0.02, 0.1), loc=(0, d - 0.01, 0.05), mat=ml.get('wood', '#efe6d2', region='skirt'))
     def wall(name, c, size, win=None):
@@ -170,10 +171,13 @@ def build(spec):
         if spec.get('ridges', True): ridges(ctx, **spec.get('ridge_opts', {}))
     if T == 'roadside':
         r = spec.get('road', {}); R = ctx.put(r.get('kind', 'road'), (0, 0), L=r.get('L', 120), W=r.get('W', 7.0), layer='terrain', wet=r.get('wet', False)); ctx.excl.append((-r.get('L', 120) / 2, r.get('L', 120) / 2, -r.get('W', 7.0) / 2 - 0.5, r.get('W', 7.0) / 2 + 0.5)); sbl.plane('verge', size=(120, 30), loc=(0, 0, -0.02), mat=ml.get('soil', '#6a5a3a', region='verge', scale=0.5)); R.name = 'road_root'
+        if r.get('urban'):   # city street: raised paving to the building line on both sides, no lawn and no ground cover
+            pw = r.get('pavement', 9.0); W_ = r.get('W', 7.0); ctx.excl.append((-200, 200, -W_ / 2 - pw, W_ / 2 + pw)); [sbl.box(f'pavement{s_}', size=(r.get('L', 120), pw, 0.14), loc=(0, s_ * (W_ / 2 + 0.22 + pw / 2), 0.03), mat=ml.get('paving', '#b3aca0', region='pavement')) for s_ in (-1, 1)]
     if T == 'village':
         r = spec.get('road', {}); ctx.put(r.get('kind', 'road'), (0, 0), L=r.get('L', 120), W=r.get('W', 6.0), layer='terrain', **({} if r.get('kind') == 'cobble_road' else dict(kerb=True, lines=True))); ctx.excl.append((-r.get('L', 120) / 2, r.get('L', 120) / 2, -r.get('W', 6.0) / 2 - 3.6, r.get('W', 6.0) / 2 + 3.6))
-        for s in (-1, 1): sbl.box(f'pavement{s}', size=(120, 2.2, 0.14), loc=(0, s * (r.get('W', 6.0) / 2 + 1.3), 0.0), mat=ml.get('stone', '#a49c90', region='pavement', scale=0.5, bump=0.4))
-    if T == 'industrial': sbl.plane('yard', size=(120, 90), loc=(0, 8, 0.002), mat=ml.get('concrete', '#7e7c76', region='yard', scale=1.4))
+        for s in (-1, 1): sbl.box(f'pavement{s}', size=(120, 2.2, 0.14), loc=(0, s * (r.get('W', 6.0) / 2 + 1.3), 0.0), mat=ml.get('paving', '#a49c90', region='pavement'))
+    if T == 'industrial': sbl.plane('yard', size=(120, 90), loc=(0, 8, 0.002), mat=ml.get('concrete', '#7e7c76', region='yard'))
+    if T == 'env': import env_builders as eb; ctx.env = eb.build(ctx, spec['env']['kind'], **spec['env'].get('opts', {}))
     if T == 'interior' and spec.get('shell'):
         sh = dict(spec['shell']); typ = sh.pop('type', 'factory_hall'); assert typ == 'factory_hall', typ; ctx.hall = industrial_lib.factory_hall(ctx, **sh)
     elif T == 'interior':
@@ -186,8 +190,8 @@ def build(spec):
         g = spec.get('ground', {}); ground(ctx, g.get('kind', 'concrete'), g.get('color', '#44464a'), 200); ridges(ctx, **spec.get('ridge_opts', {}))
     if T == 'railway':
         import rail_assets as ra, hero_assets as ha
-        ra.track(160.0); xing = ra.crossing('crossing', road_w=7.0); ctx.layers['main_structures'] += 2; ctx.excl += [(-80, 80, -2.4, 2.4), (-3.8, 3.8, -21.0, 21.0)]; sbl.box('ballast', size=(160, 4.2, 0.2), loc=(0, 0, 0.1), mat=ml.get('soil', '#6a6a66', region='ballast', scale=0.1, bump=0.9, variation=0.3))
-        sbl.box('roadbed', size=(7.0, 42, 0.2), loc=(0, 0, 0.106), mat=ml.get('concrete', '#74757a', region='asphalt', scale=1.2))
+        ra.track(160.0); xing = ra.crossing('crossing', road_w=7.0); ctx.layers['main_structures'] += 2; ctx.excl += [(-80, 80, -2.4, 2.4), (-3.8, 3.8, -21.0, 21.0)]; sbl.box('ballast', size=(160, 4.2, 0.2), loc=(0, 0, 0.1), mat=ml.get('gravel', '#6a6a66', region='ballast'))
+        sbl.box('roadbed', size=(7.0, 42, 0.2), loc=(0, 0, 0.106), mat=ml.get('asphalt', '#5c5e64', region='asphalt'))
         for it in (xing, bpy.data.objects.get('ballast'), bpy.data.objects.get('roadbed')):
             for o in (it if isinstance(it, (list, tuple)) else [getattr(it, 'root', it)]):
                 if o is not None and hasattr(o, 'children_recursive'): ctx.roots.append(o)   # so fix_zfight / gates see them
@@ -197,11 +201,11 @@ def build(spec):
     area = tuple(spec.get('veg_area', (-60, 60, -50, 70)))
     NEWF = T == 'forest' and bool(spec.get('forest'))   # organic forest generator (forest_lib) replaces the old scatter / cover / fan / belt path
     if NEWF: import forest_lib as fl; fl.build_forest(ctx, spec)
-    elif T not in ('interior', 'vehicle_interior') or spec.get('veg'): vegetation_layers(ctx, spec.get('veg', []), area)
+    elif T not in ('interior', 'vehicle_interior', 'env') or spec.get('veg'): vegetation_layers(ctx, spec.get('veg', []), area)
     for cv in ([] if NEWF else spec.get('cover', [])):   # ground cover: thousands of instanced blade tufts keep flat ground from reading as empty
         objs = al.scatter(['tuft'], cv['area'], cv['n'], avoid=ctx.avoid, seed=cv.get('seed', 5), scale=(0.7, 1.6), lod='lo'); ctx.layers['foreground'] += len(objs)
     if T in ('exterior', 'roadside', 'village', 'railway', 'industrial', 'vehicle_exterior', 'character_interaction') and spec.get('bg_trees', True) and not NEWF: background_belt(ctx, spec)
-    if T not in ('interior', 'vehicle_interior') and spec.get('fg_cover', True) and not NEWF and spec.get('ground', {}).get('kind', 'grass') in ('grass', 'soil'): foreground_fan(ctx, spec)
+    if T not in ('interior', 'vehicle_interior', 'env') and spec.get('fg_cover', True) and not NEWF and spec.get('ground', {}).get('kind', 'grass') in ('grass', 'soil'): foreground_fan(ctx, spec)
     if T == 'forest' and spec.get('forest_floor', True) and not NEWF: forest_floor(ctx, spec)
     if T == 'vehicle_interior':   # the roof blocks sky light: a soft cabin fill (the car's own dome light is only a practical)
         ld = bpy.data.lights.new('cab_fill', 'AREA'); ld.energy = spec.get('cab_energy', 260.0); ld.size = 1.4; lo = bpy.data.objects.new('cab_fill', ld); sbl.link(lo); lo.location = (0.0, 0.1, 1.55); lo.rotation_euler = (0, 0, 0)
@@ -211,6 +215,7 @@ def build(spec):
 
 def _theme(spec):
     if spec.get('theme'): return spec['theme']
+    if spec.get('env'): import env_builders as eb; return eb.layout(spec['env']['kind'])['theme']
     if spec.get('template') == 'forest' and spec.get('forest'):
         import forest_lib as fl; return fl._ftype(spec)['theme']
     return 'bright_day'
@@ -283,8 +288,13 @@ def place_characters(ctx, cam, chars=None):
     for c in ch:
         pos = tuple(c['pos']) if len(c['pos']) == 3 else (c['pos'][0], c['pos'][1], 0.0); f = c.get('face'); yaw = math.atan2(f[0] - pos[0], -(f[1] - pos[1])) if f else math.radians(c.get('yaw', 0))
         d = dict(act=c.get('act', 'stand'), expr=c.get('expr', 'neutral'), t=c.get('t', 0.0)); d['seat'] = 'seat' if c.get('sit') else None
-        try: ctx.cast.place(c['id'], d, pos, yaw, tuple(cam['loc']), scale=c.get('scale', 1.0))
-        except KeyError as e: print('cast', e)
+        d.update({k: c[k] for k in ('hands', 'grip', 'roll', 'view', 'dir') if k in c}); sc_ = c.get('scale', ctx.spec.get('char_scale', 1.2 if ctx.spec.get('env') else 1.0))
+        if c.get('dz'): pos = (pos[0], pos[1], pos[2] + c['dz'])
+        try: ctx.cast.place(c['id'], d, pos, yaw, tuple(cam['loc']), scale=c.get('scale', ctx.spec.get('char_scale', 1.2 if ctx.spec.get('env') else 1.0)))
+        except KeyError as e: print('cast', e); continue
+        if c.get('held'):
+            import props_held; v, dr = kit_cast.view_of(pos, yaw, cam['loc']); props_held.attach(ctx.cast, c['id'], c['held'], tuple(cam['loc']), sc_, c.get('dir', dr))
+    import contacts; ctx.contacts = contacts.check(ctx.cast, ch, tuple(cam['loc'])); [print('CONTACT_FAIL', r) for r in ctx.contacts if not r['ok']]
 
 
 def shoot(spec, ctx, out_dir):
@@ -298,7 +308,7 @@ def shoot(spec, ctx, out_dir):
         cams.append(cam); clear_rig(sc)
         for o in [o for o in sc.objects if o.name.startswith('cam_')]: bpy.data.objects.remove(o, do_unlink=True)
         co = cg.to_blender(cam, 'cam_' + sh['id'], sc); sc.camera = co; sp = ctx.subjects[sh['subject']]; c = [sum(p[i] for p in sp) / len(sp) for i in range(3)]
-        rig = lr.apply(sc, _theme(spec), subject=tuple(c), cam=cam['loc'], room=spec.get('room'), key_scale=spec.get('key_scale', 1.0))
+        rig = lr.apply(sc, _theme(spec), subject=tuple(c), cam=cam['loc'], room=spec.get('room'), key_scale=spec.get('key_scale', getattr(ctx, 'env', {}).get('key_scale', 1.0)))
         lr.grade(sc, _theme(spec), **{k: v for k, v in spec.get('grade', {}).items() if k in ('haze_scale', 'sat_mul', 'warm_shift')})
         if sh.get('see_through'): ml.tune_glass(**(sh['see_through'] if isinstance(sh['see_through'], dict) else {}))   # shooting through glass: reflections must not hide what is behind
         place_characters(ctx, cam, sh.get('chars'))
@@ -308,7 +318,7 @@ def shoot(spec, ctx, out_dir):
         G.camera(cam, co, {n: ctx.subjects[n] for n in [sh['subject']] + list(sh.get('also', [])) + list(faces)}, faces=faces, props=tuple(sh.get('props', ())))
         G.light(co, [tuple(p) for p in ctx.spec.get('face_pts', {}).get(sh['subject'], [])])
         meas = G.image(sc.render.filepath, expect=dict(sky_top=spec['template'] not in ('interior', 'vehicle_interior'), empty_max=0.55 if spec['template'] in ('interior', 'vehicle_interior') else 0.30, **spec.get('expect', {})))
-        G.report(os.path.join(out_dir, 'qa'), sh['id']); res[sh['id']] = dict(summary=G.summary(), cam=cam, measured=meas)
+        G.report(os.path.join(out_dir, 'qa'), sh['id']); res[sh['id']] = dict(summary=G.summary(), cam=cam, measured=meas, contacts=getattr(ctx, 'contacts', []) if sh.get('chars') else [])
     if not spec.get('scene_gate', True): res['_scene'] = dict(summary=dict(name='scene', n=0, fails=0, warns=0, passed=True, skipped='scene_gate false: thousands of instanced plants, shots are still gated'), layers=ctx.layers); json.dump(dict(spec=spec, result=res), open(os.path.join(out_dir, 'scene.json'), 'w'), indent=1, default=str); return res
     G = qg.Gate(sc, spec['id'] + '_scene'); G.environment(roots=ctx.roots[:60], check_zfight=spec.get('zfight', True)); G.camera(cams[0], None, {}, shot_list=cams); G.report(os.path.join(out_dir, 'qa'), 'scene')
     res['_scene'] = dict(summary=G.summary(), layers=ctx.layers); json.dump(dict(spec=spec, result=res), open(os.path.join(out_dir, 'scene.json'), 'w'), indent=1, default=str)

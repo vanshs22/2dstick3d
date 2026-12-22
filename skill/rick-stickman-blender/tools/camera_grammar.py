@@ -69,6 +69,18 @@ def place(shot, pts, az=0.0, el=0.0, aspect=9 / 16, purpose='', screen=(0.5, 0.5
                 fov_v=round(math.degrees(fv), 2), purpose=purpose or S['use'], screen=screen, aspect=aspect, path=None)
 
 
+def crane(near, far, height=6.0, back=7.0, side=0.0, horizon=0.80, lens=22.0, aspect=9 / 16, roll_side=0.0, purpose='', fstop=11.0):
+    """portrait establishing shot measured on the reference wides (car 0.1, 26.6, 41.4 s; scientist 11.8 s): the camera stands `height` m up, `back` m behind `near`, and looks along the main line of the place
+    (near -> far, ground points) so the line runs UP the frame. horizon = where the horizon lands (0 bottom .. 1 top; >1 = out of frame, only ground). side = metres to the camera's right of the line.
+    A street seen from eye height gives a thin strip of place between empty ground and empty sky; this fills the frame with the place."""
+    dx, dy = far[0] - near[0], far[1] - near[1]; n = math.hypot(dx, dy) or 1.0; ux, uy = dx / n, dy / n; rx, ry = uy, -ux
+    loc = (near[0] - ux * back + rx * side, near[1] - uy * back + ry * side, height)
+    pitch = math.atan((horizon - 0.5) * 2 * math.tan(fov_v(lens) / 2)); aim = (near[0] + dx * 0.55, near[1] + dy * 0.55); hx, hy = aim[0] - loc[0], aim[1] - loc[1]; h = math.hypot(hx, hy)
+    d = height / math.tan(pitch) if pitch > 0.02 else h; target = (loc[0] + hx / h * d, loc[1] + hy / h * d, 0.0 if pitch > 0.02 else height - h * math.tan(pitch)); fd = math.hypot(math.hypot(near[0] - loc[0], near[1] - loc[1]), height)
+    return dict(shot='EWS', loc=tuple(round(v, 3) for v in loc), target=tuple(round(v, 3) for v in target), lens=lens, fstop=fstop, focus=round(fd * 1.4, 3), dist=round(fd, 3), fov_v=round(math.degrees(fov_v(lens)), 2),
+                purpose=purpose or 'the whole situation in one picture', screen=(0.5, 0.5), aspect=aspect, path=None, pitch=round(math.degrees(pitch), 1))
+
+
 def _norm(v):
     n = math.sqrt(sum(x * x for x in v)) or 1.0; return tuple(x / n for x in v)
 

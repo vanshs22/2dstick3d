@@ -42,6 +42,48 @@ KINDS = {
     'paper':      dict(color='#efe8d6', rough=0.9, metal=0.0, spec=0.1, bump=0.05, scale=0.2, variation=0.08, wear=0.10),
     'mechanical': dict(color='#4a4d52', rough=0.45, metal=0.85, spec=0.5, bump=0.12, scale=0.3, variation=0.25, wear=0.40),
 }
+# image textures (tools/cc0.py, Poly Haven CC0): kind -> (texture id, size of one tile in m, how much of the texture's own hue is kept 0..1, relief in m).
+# The texture is divided by its mean colour and multiplied by the asked colour, so a palette colour stays that colour and only gains real detail.
+TEX = {
+    'wood': ('wood_table_001', 0.9, 0.0, 0.002), 'floorboards': ('old_wood_floor', 2.2, 0.15, 0.006), 'planks': ('weathered_planks', 2.0, 0.1, 0.008), 'parquet': ('herringbone_parquet', 1.6, 0.2, 0.003),
+    'brick': ('red_brick_03', 1.5, 0.35, 0.012), 'stone': ('brushed_concrete', 2.0, 0.0, 0.004), 'stone_block': ('castle_brick_07', 3.0, 0.3, 0.03), 'concrete': ('concrete_floor_02', 3.0, 0.1, 0.004),
+    'cobble': ('cobblestone_floor_04', 2.4, 0.3, 0.04), 'asphalt': ('asphalt_02', 2.5, 0.2, 0.006), 'roof_tile': ('clay_roof_tiles_02', 2.0, 0.3, 0.04), 'slate': ('grey_roof_tiles', 2.0, 0.2, 0.025), 'corrugated': ('corrugated_iron_02', 1.6, 0.3, 0.02),
+    'marble': ('marble_01', 1.6, 0.2, 0.0), 'floor_tile': ('floor_tiles_06', 2.0, 0.2, 0.003), 'aged_paint': ('rusty_painted_metal', 1.4, 0.25, 0.003), 'aged_metal': ('rusty_metal_02', 1.2, 0.5, 0.003), 'painted_wood': ('blue_painted_planks', 2.0, 0.0, 0.006),
+    'paving': ('concrete_pavement_02', 2.4, 0.2, 0.01), 'sand': ('coast_sand_01', 3.0, 0.3, 0.02), 'wet_sand': ('damp_beach_sand', 3.0, 0.3, 0.015), 'snow': ('snow_03', 3.0, 0.1, 0.03), 'leather': ('brown_leather', 0.6, 0.0, 0.002), 'fabric': ('hessian_230', 0.35, 0.0, 0.001),
+    'plaster': ('beige_wall_001', 2.5, 0.0, 0.003), 'rock': ('rock_face', 4.0, 0.4, 0.15), 'soil': ('brown_mud_02', 2.5, 0.3, 0.03), 'grass': ('leafy_grass', 3.0, 0.35, 0.03), 'gravel': ('gravel_floor_02', 2.0, 0.3, 0.03), 'carpet': ('dirty_carpet', 1.5, 0.0, 0.004),
+}
+for _k, _b in dict(floorboards=('wood', '#7a5636'), planks=('wood', '#8a6a48'), parquet=('wood', '#9a6a3c'), stone_block=('stone', '#a49a88'), cobble=('stone', '#77726c'), asphalt=('concrete', '#4a4b50'), roof_tile=('brick', '#9a5236'), slate=('stone', '#565c66'),
+                   corrugated=('metal', '#8a9096'), marble=('ceramic', '#e6e2da'), floor_tile=('ceramic', '#cfc8ba'), aged_paint=('painted_metal', '#5a7a78'), aged_metal=('mechanical', '#7a5a46'), painted_wood=('wood', '#5f8a8a'), sand=('soil', '#d9c08c'),
+                   wet_sand=('soil', '#a88a60'), snow=('soil', '#eef2f8'), plaster=('concrete', '#e2d6bf'), rock=('stone', '#7d766c'), gravel=('soil', '#8d8578'), paving=('stone', '#a59d90'), carpet=('fabric', '#8a3a36')).items():
+    KINDS[_k] = dict(KINDS[_b[0]], color=_b[1]); [KINDS[_k].pop(x, None) for x in ('bricks', 'grain', 'weave')]
+for _k, _v in dict(corrugated=dict(metal=0.6, rough=0.5), aged_metal=dict(rough=0.7, metal=0.5), aged_paint=dict(coat=0.0, rough=0.6), wet_sand=dict(rough=0.35, spec=0.5), marble=dict(rough=0.2), snow=dict(rough=0.8)).items(): KINDS[_k].update(_v)
+_missing = set()
+
+
+def _image_detail(nt, b, ctl, tid, size, keep, relief, oc):
+    """wire a CC0 texture set in object space (box projection, no UVs needed). Returns the colour socket or None when the files are absent."""
+    import cc0
+    T = cc0.tex(tid)
+    if not T:
+        if tid not in _missing: _missing.add(tid); print(f'materials_lib: texture {tid} not fetched, procedural shader used (python3 tools/cc0.py fetch)')
+        return None
+    mp = _n(nt, 'ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1.0 / size,) * 3; nt.links.new(oc, mp.inputs['Vector'])
+    def img(m, data):
+        t = _n(nt, 'ShaderNodeTexImage'); t.image = bpy.data.images.load(T[m], check_existing=True); t.projection = 'BOX'; t.projection_blend = 0.2; nt.links.new(mp.outputs[0], t.inputs['Vector'])
+        if data: t.image.colorspace_settings.name = 'Non-Color'
+        return t.outputs['Color']
+    want = hexlin(ctl['color'])[:3]; mean = T['mean']; lum = sum(mean) / 3
+    base = img('Diffuse', False)
+    g = _n(nt, 'ShaderNodeHueSaturation'); g.inputs['Saturation'].default_value = 0.25 + 0.75 * keep; nt.links.new(base, g.inputs['Color']); base = g.outputs[0]   # keep = share of the texture's hue that survives the tint
+    gain = [w / max(lum * (1 - keep) + m * keep, 0.01) for w, m in zip(want, mean)]
+    mx = _n(nt, 'ShaderNodeVectorMath'); mx.operation = 'MULTIPLY'; nt.links.new(base, mx.inputs[0]); mx.inputs[1].default_value = gain
+    if 'Rough' in T:   # texture roughness swings around the kind's own value
+        r = _n(nt, 'ShaderNodeMath'); r.operation = 'MULTIPLY_ADD'; r.use_clamp = True; nt.links.new(img('Rough', True), r.inputs[0]); r.inputs[1].default_value = 0.5; r.inputs[2].default_value = max(0.02, ctl['rough'] - 0.3); nt.links.new(r.outputs[0], b.inputs['Roughness'])
+    if relief > 0 and 'Displacement' in T:
+        bm = _n(nt, 'ShaderNodeBump'); bm.inputs['Strength'].default_value = 0.8; bm.inputs['Distance'].default_value = relief; nt.links.new(img('Displacement', True), bm.inputs['Height']); nt.links.new(bm.outputs['Normal'], b.inputs['Normal'])
+    return mx.outputs[0]
+
+
 STYLES = {   # multipliers on (variation, wear, bump) and cavity default
     'clean':   dict(var=0.35, wear=0.0, bump=0.3, cavity=False, rough_add=0.05),
     'soft':    dict(var=1.0, wear=1.0, bump=1.0, cavity=False, rough_add=0.0),
@@ -105,8 +147,11 @@ def get(kind, color=None, region='', style_name=None, cavity=None, **over):
     var = ctl['variation'] * st['var']; wear = ctl['wear'] * st['wear']
     col = _n(nt, 'ShaderNodeRGB'); col.outputs[0].default_value = hexlin(ctl['color'])
     last = col.outputs[0]
+    tx = TEX.get(ctl.get('tex_kind', kind)) if ctl.get('tex', True) and (style_name or _state['style']) != 'clean' else None
+    pic = _image_detail(nt, b, ctl, tx[0], ctl.get('tsize', tx[1]), tx[2], tx[3] * ctl.get('relief', 1.0), oc) if tx else None
+    if pic is not None: last = pic; var *= 0.45; ctl['bricks'] = False   # the picture carries the detail; a weak large-scale noise still breaks tiling
     if var > 0.001:
-        nz = _n(nt, 'ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 1.0 / max(ctl['scale'], 1e-3); nz.inputs['Detail'].default_value = 4; nt.links.new(oc, nz.inputs['Vector'])
+        nz = _n(nt, 'ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 1.0 / max(ctl['scale'] if pic is None else tx[1] * 1.7, 1e-3); nz.inputs['Detail'].default_value = 4; nt.links.new(oc, nz.inputs['Vector'])
         ramp = _n(nt, 'ShaderNodeValToRGB'); ramp.color_ramp.elements[0].color = (1 - 0.55 * var,) * 3 + (1,); ramp.color_ramp.elements[1].color = (1 + 0.15 * var,) * 3 + (1,)
         ramp.color_ramp.elements[0].position = 0.35; ramp.color_ramp.elements[1].position = 0.65; nt.links.new(nz.outputs['Fac'], ramp.inputs['Fac'])
         mx = _Mix(nt); mx.fac.default_value = 1.0; nt.links.new(last, mx.a); nt.links.new(ramp.outputs['Color'], mx.b); last = mx.out
@@ -127,7 +172,7 @@ def get(kind, color=None, region='', style_name=None, cavity=None, **over):
         nt.links.new(ao.outputs['AO'], cr.inputs['Fac']); mx3 = _Mix(nt); mx3.fac.default_value = 1.0; nt.links.new(last, mx3.a); nt.links.new(cr.outputs['Color'], mx3.b); last = mx3.out
     nt.links.new(last, b.inputs['Base Color'])
     bump = ctl['bump'] * st['bump']
-    if bump > 0.01: _bump_chain(nt, None, bump, ctl['scale'] * (0.25 if ctl.get('weave') or ctl.get('grain') else 1.0), b.inputs['Normal'], oc)
+    if bump > 0.01 and pic is None: _bump_chain(nt, None, bump, ctl['scale'] * (0.25 if ctl.get('weave') or ctl.get('grain') else 1.0), b.inputs['Normal'], oc)
     if ctl.get('normal'):   # optional normal map image; sits on top of the procedural bump
         try:
             im = bpy.data.images.load(ctl['normal']); im.colorspace_settings.name = 'Non-Color'; t = _n(nt, 'ShaderNodeTexImage'); t.image = im

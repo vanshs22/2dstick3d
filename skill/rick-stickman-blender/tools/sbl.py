@@ -313,6 +313,8 @@ def compositor(sc, haze='#bcd4ee', haze_amount=0.62, lift=(0.985, 0.99, 1.03), g
     rl = N.new('CompositorNodeRLayers')
     hz = N.new('CompositorNodeRGB'); hz.outputs[0].default_value = hexlin(haze)
     ms = bcompat.math(nt, 'MULTIPLY', haze_amount, clamp=True); L.new(rl.outputs['Mist'], ms.inputs[0])
+    if 'Depth' in rl.outputs and rl.outputs['Depth'].enabled:   # the sky already has its own horizon colour: haze only real geometry (this multiply was the cause of grey skies)
+        near = bcompat.math(nt, 'LESS_THAN', 50000.0); L.new(rl.outputs['Depth'], near.inputs[0]); m2 = bcompat.math(nt, 'MULTIPLY', 1.0); L.new(ms.outputs[0], m2.inputs[0]); L.new(near.outputs[0], m2.inputs[1]); ms = m2
     mx = bcompat.Mix(nt); L.new(ms.outputs[0], mx.fac); L.new(rl.outputs['Image'], mx.a); L.new(hz.outputs[0], mx.b); last = mx.out
     if glare:
         _, gi, go = bcompat.glare_fog(nt, threshold=1.4, amount=0.15); L.new(last, gi); last = go

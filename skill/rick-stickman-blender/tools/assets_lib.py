@@ -40,7 +40,9 @@ def _window(R, x, y, z, w, h, mat_frame, mat_glass, face=-1, shutters=None, sill
     f = 0.05; ax = abs(face) == 2; s = 1 if face > 0 else -1
     def b(su, so, sz, u, o, dz, mat):   # su along the wall, so out of the wall
         R.box((so, su, sz) if ax else (su, so, sz), (x + s * o if ax else x + u, y + u if ax else y + s * o, z + dz), mat, bevel=0.006)
-    b(w, depth * 0.4, h, 0, 0, 0, mat_glass)
+    b(w, depth * 0.4, h, 0, 0, 0, ml.get('ceramic', '#34485a', region='pane', rough=0.12) if (mat_glass and mat_glass.get('ml_region') == 'glass') else mat_glass)   # a dark glossy pane: clear glass over a solid wall showed the wall
+    if not ax:
+        for du in (-w * 0.38, w * 0.38): b(w * 0.2, 0.01, h * 0.96, du, depth * 0.22, 0, ml.get('fabric', '#e6dcc6', region='net'))   # curtains
     for dz in (-h / 2 - f / 2, h / 2 + f / 2): b(w + 2 * f, depth, f, 0, depth / 2, dz, mat_frame)
     for du in (-w / 2 - f / 2, w / 2 + f / 2): b(f, depth, h, du, depth / 2, 0, mat_frame)
     b(0.03, depth * 0.8, h, 0, depth / 2, 0, mat_frame); b(w, depth * 0.8, 0.03, 0, depth / 2, 0, mat_frame)
@@ -382,8 +384,8 @@ def road(name='road', L=60.0, W=7.0, kerb=True, lines=True, wet=False, seed=3, s
     """worn country / town road: crowned asphalt (two lane slabs meeting at a raised centre seam), darker tyre-wear strips in each lane, tar patches and hairline cracks at random,
     gravel shoulders both sides, worn edge + centre lines (broken, uneven length), optional kerbs and puddles when wet. All surface layers sit 3-6 mm apart (no z-fight)."""
     R = Rig(name); rnd = random.Random(seed); wetc = wet
-    asp = _mat('concrete', '#74757a', 'asphalt') if not wet else ml.get('concrete', '#4a4d54', region='wet', rough=0.25, wear=0.2); dark = ml.get('concrete', '#62636a' if not wet else '#3c3f46', region='wear', scale=1.0, variation=0.5)
-    patch = ml.get('concrete', '#55565b', region='tar', scale=2.0, variation=0.3); grav = ml.get('soil', '#9a9285', region='gravel', scale=0.12, bump=1.2, variation=0.5); line = _mat('plastic', '#e4e0cc', 'line')
+    asp = ml.get('asphalt', '#5c5e64', region='asphalt') if not wet else ml.get('asphalt', '#3c3f46', region='wet', rough=0.25); dark = ml.get('asphalt', '#53555b' if not wet else '#34373d', region='wear')
+    patch = ml.get('asphalt', '#48494e', region='tar'); grav = ml.get('gravel', '#9a9285', region='gravel'); line = _mat('plastic', '#e4e0cc', 'line')
     R.box((L, W, 0.1), (0, 0, -0.05), asp)
     for sy in (-1, 1):
         R.box((L, shoulder, 0.09), (0, sy * (W / 2 + shoulder / 2 + (0.22 if kerb else 0) - 0.02), -0.049), grav)                                   # gravel shoulder, slightly lower

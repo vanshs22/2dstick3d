@@ -30,10 +30,34 @@ RIGS = {
     'warm_interior': dict(kind='int', key=(40, 45, 900.0, '#ffd9a0', 1.2), fill=0.35, fill_col='#ffe9c8', rim=0.15, rim_col='#ffe0b0', amb=(0.12, '#d8b890'), ev=0.3, haze=('#ead4b0', 0.10), grade=((1.0, 0.99, 0.97), (1.04, 1.0, 0.92), 1.00), tod='interior', practicals=True),
     'industrial_day': dict(kind='ext', key=(52, 36, 5.0, '#fff0d8', 1.8), fill=0.35, fill_col='#cfe0f2', rim=0.28, rim_col='#fff0d8', amb=(0.9, '#bcd0e6'), ev=0.0, haze=('#c9d6e4', 0.22), grade=((1.0, 1.0, 1.01), (1.03, 1.0, 0.96), 1.0), tod='afternoon'),
     'factory_daylight': dict(kind='int', key=(40, 45, 700.0, '#fff0d8', 2.0), fill=0.4, fill_col='#dfe8f5', rim=0.25, rim_col='#fff0d8', amb=(0.25, '#b9c6d6'), ev=0.0, haze=('#b9b8b2', 0.14), grade=((1.0, 1.0, 1.01), (1.03, 1.0, 0.96), 1.0), tod='interior'),
+    'warm_afternoon_int': dict(kind='int', key=(40, 45, 420.0, '#ffd9a0', 1.6), fill=0.5, fill_col='#ffe9c8', rim=0.3, rim_col='#ffe0b0', amb=(0.30, '#d8c4a4'), ev=0.2, haze=('#e8cfa4', 0.10), grade=((1.0, 0.99, 0.98), (1.04, 1.0, 0.93), 1.05), tod='interior'),
+    'hall_daylight': dict(kind='ext', env_sun=True, key=(55, 48, 2.2, '#fff4e0', 1.5), fill=0.5, fill_col='#fff1dc', rim=0.45, rim_col='#fff4e0', amb=(1.0, '#bcd4ee'), ev=0.1, haze=('#dfe6ea', 0.22), grade=((1.0, 0.995, 0.99), (1.03, 1.0, 0.96), 1.05), tod='day', mist=(12.0, 90.0)),
     'cool_interior': dict(kind='int', key=(40, 45, 700.0, '#e6f0ff', 1.5), fill=0.45, fill_col='#dce8f8', rim=0.15, rim_col='#d0e0ff', amb=(0.15, '#b8c8dc'), ev=0.2, haze=('#c8d4e4', 0.10), grade=((0.99, 1.0, 1.02), (0.98, 1.0, 1.04), 0.90), tod='interior'),
     'dramatic_interior': dict(kind='int', key=(85, 30, 1100.0, '#ffcf90', 0.6), fill=0.10, fill_col='#506080', rim=0.50, rim_col='#ffcf90', amb=(0.04, '#303850'), ev=0.4, haze=('#241c18', 0.12), grade=((0.98, 0.985, 1.0), (1.06, 1.0, 0.90), 1.05), tod='interior', practicals=True),
 }
 NAMES = list(RIGS)
+# painted sky per time of day: (zenith, middle, horizon, cloud lit side, cloud shade, cloud amount 0..1). The references never show a grey or empty sky (car 26.6 s, 20.0 s; train 21.0 s; scientist 37.6 s).
+SKY = {'day': ('#1f6fd0', '#5aa7ea', '#cfe8f7', '#ffffff', '#b9cde6', 0.50), 'afternoon': ('#2f78c8', '#7db6e6', '#f3e2c4', '#fff6e4', '#c3c6dc', 0.52), 'golden': ('#3c6fb4', '#a9b9d6', '#ffcf92', '#ffe6bf', '#b79fb4', 0.55),
+       'sunset': ('#5a3f8e', '#d8658c', '#ffc25e', '#ffb38a', '#8e4f8a', 0.55), 'dawn': ('#6f9ad4', '#c9c4e4', '#ffd9c4', '#fff0e8', '#b6b2d6', 0.50), 'overcast': ('#aebccb', '#c3ced9', '#dde4ea', '#e9eef2', '#a9b6c4', 0.75),
+       'rain': ('#4f6076', '#74869b', '#a3b0bd', '#8c9aab', '#4c5a6e', 0.85), 'night': ('#070d26', '#101c44', '#243a6a', '#31477a', '#0e1a3c', 0.45)}
+
+
+def painted_sky(w, tod, strength=1.0, seed=0.0):
+    """gradient sky + soft-edged painted cumulus in the world shader (no meshes, no image file). The camera sees it at full strength, surfaces receive it as fill light."""
+    zen, mid, hor, lit, shade, amt = SKY[tod]; w.use_nodes = True; nt = w.node_tree; nt.nodes.clear(); N, L = nt.nodes.new, nt.links.new
+    tc = N('ShaderNodeTexCoord'); sp = N('ShaderNodeSeparateXYZ'); L(tc.outputs['Generated'], sp.inputs[0])
+    gr = N('ShaderNodeValToRGB'); e = gr.color_ramp.elements; e[0].position = 0.0; e[0].color = hexlin(hor); e[1].position = 0.75; e[1].color = hexlin(zen); m = e.new(0.22); m.color = hexlin(mid); L(sp.outputs['Z'], gr.inputs['Fac'])
+    # clouds: direction / (z + k) flattens them toward the horizon like a real cloud deck
+    k = N('ShaderNodeMath'); k.operation = 'ADD'; k.inputs[1].default_value = 0.28; L(sp.outputs['Z'], k.inputs[0])
+    dv = N('ShaderNodeVectorMath'); dv.operation = 'DIVIDE'; L(tc.outputs['Generated'], dv.inputs[0]); L(k.outputs[0], dv.inputs[1])
+    def noise(scale, off, detail):
+        mp = N('ShaderNodeMapping'); mp.inputs['Location'].default_value = (seed + off, seed * 1.7, off * 2); L(dv.outputs[0], mp.inputs['Vector']); n = N('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = scale; n.inputs['Detail'].default_value = detail; n.inputs['Roughness'].default_value = 0.52; L(mp.outputs[0], n.inputs['Vector']); return n.outputs['Fac']
+    body = noise(2.1, 0.0, 5); edge = N('ShaderNodeValToRGB'); q = edge.color_ramp.elements; q[0].position = 1.02 - amt; q[0].color = (0, 0, 0, 1); q[1].position = min(0.99, 1.02 - amt + 0.045); q[1].color = (1, 1, 1, 1); L(body, edge.inputs['Fac'])
+    core = N('ShaderNodeValToRGB'); q = core.color_ramp.elements; q[0].position = 1.03 - amt; q[0].color = hexlin(lit); q[1].position = 1.20 - amt; q[1].color = hexlin(shade); L(noise(2.1, 0.035, 5), core.inputs['Fac'])
+    fade = N('ShaderNodeMapRange'); fade.inputs['From Min'].default_value = 0.0; fade.inputs['From Max'].default_value = 0.10; L(sp.outputs['Z'], fade.inputs['Value']); fm = N('ShaderNodeMath'); fm.operation = 'MULTIPLY'; L(edge.outputs[0], fm.inputs[0]); L(fade.outputs[0], fm.inputs[1])
+    mx = N('ShaderNodeMix'); mx.data_type = 'RGBA'; L(fm.outputs[0], mx.inputs['Factor']); L(gr.outputs[0], mx.inputs[6]); L(core.outputs[0], mx.inputs[7])
+    bg = N('ShaderNodeBackground'); bg.inputs['Strength'].default_value = strength; L(mx.outputs[2], bg.inputs['Color']); out = N('ShaderNodeOutputWorld'); L(bg.outputs[0], out.inputs[0])
+    return w
 
 
 def _lamp(name, kind, loc, energy, color, size=1.0, target=None, spot=None):
@@ -59,16 +83,11 @@ def apply(sc, name, subject=(0, 0, 1.0), cam=(0, -6, 1.6), room=None, key_scale=
     D = key_dir(cam, subject, az, el); S = Vector(subject)
     sc.view_settings.exposure = R['ev']
     if R['kind'] == 'ext':
-        w = bpy.data.worlds.new('rig_sky'); sc.world = w; w.use_nodes = True; nt = w.node_tree; nt.nodes.clear()
-        elev = math.radians(max(el, 3)); sk = nt.nodes.new('ShaderNodeTexSky'); bcompat.sky_physical(sk, air=1.3, dust=1.8 if R['tod'] not in ('rain', 'overcast') else 5.0, ozone=1.0)
-        sk.sun_elevation = elev; sk.sun_rotation = math.atan2(D.x, D.y) + math.pi; sk.sun_disc = False
-        bg = nt.nodes.new('ShaderNodeBackground'); bg.inputs['Strength'].default_value = R['amb'][0]
-        tint = nt.nodes.new('ShaderNodeMix'); tint.data_type = 'RGBA'; tint.blend_type = 'MULTIPLY'; tint.inputs['Factor'].default_value = 0.5; tint.inputs[7].default_value = hexlin(R['amb'][1])
-        outn = nt.nodes.new('ShaderNodeOutputWorld'); nt.links.new(sk.outputs[0], tint.inputs[6]); nt.links.new(tint.outputs[2], bg.inputs['Color']); nt.links.new(bg.outputs[0], outn.inputs[0])
-        if sun_on:
+        w = bpy.data.worlds.new('rig_sky'); sc.world = w; painted_sky(w, R['tod'], strength=R['amb'][0] * (1.15 if R['tod'] != 'night' else 6.0), seed=R.get('sky_seed', 3.0))
+        if sun_on and not R.get('env_sun'):   # env_sun: the environment owns its sun, so shadows stay put between shots
             sun = bpy.data.lights.new('rig_key', 'SUN'); sun.energy = en * key_scale; sun.angle = math.radians(soft); sun.color = hexlin(col)[:3]
             so = bpy.data.objects.new('rig_key', sun); sbl.link(so); so.rotation_euler = (-D).to_track_quat('-Z', 'Y').to_euler(); out['key'] = so
-        w.mist_settings.use_mist = True; w.mist_settings.start, w.mist_settings.depth = R.get('mist', (6.0, 70.0)); w.mist_settings.falloff = 'QUADRATIC'
+        w.mist_settings.use_mist = True; w.mist_settings.start, w.mist_settings.depth = R.get('mist', (25.0, 420.0)); w.mist_settings.falloff = 'QUADRATIC'
         sc.view_layers[0].use_pass_mist = True; sc.view_layers[0].use_pass_z = True
         fill_E = en * R['fill'] * 90.0
         fpos = S + Vector((cam[0] - S.x, cam[1] - S.y, 0)).normalized() * 3.0 + Vector((0, 0, 2.0))
@@ -78,14 +97,14 @@ def apply(sc, name, subject=(0, 0, 1.0), cam=(0, -6, 1.6), room=None, key_scale=
             out['rim'] = _lamp('rig_rim', 'AREA', rp, en * R['rim'] * 120.0, R['rim_col'], size=1.5, target=S + Vector((0, 0, 1.0)))
     else:
         w = bpy.data.worlds.new('rig_room'); sc.world = w; w.use_nodes = True; bgn = w.node_tree.nodes['Background']; bgn.inputs['Color'].default_value = hexlin(R['amb'][1]); bgn.inputs['Strength'].default_value = R['amb'][0]
-        rw, rd, rh = room or (5.0, 4.5, 2.6)
+        rw, rd, rh = room or (5.0, 4.5, 2.6); en = en * key_scale; key_scale, ks = 1.0, key_scale   # key_scale dims the whole rig when the room owns windows, lamps and sun (env_builders)
         wp = Vector((S.x + (rw / 2 - 0.1) * (1 if D.x >= 0 else -1), S.y + D.y * 1.5, rh * 0.62))
         out['key'] = _lamp('rig_key', 'AREA', wp, en * key_scale, col, size=max(0.8, rw * 0.25 * soft), target=S + Vector((0, 0, 0.9)))
         out['fill'] = _lamp('rig_fill', 'AREA', S + Vector((cam[0] - S.x, cam[1] - S.y, 0)).normalized() * 2.0 + Vector((0, 0, 1.8)), en * R['fill'] * 0.55, R['fill_col'], size=2.0, target=S + Vector((0, 0, 1)))
         if R['rim'] > 0.01:
             out['rim'] = _lamp('rig_rim', 'AREA', S + Vector((-D.x, -D.y, 0)).normalized() * 2.0 + Vector((0, 0, 2.0)), en * R['rim'] * 0.5, R['rim_col'], size=1.0, target=S + Vector((0, 0, 1)))
         if R.get('practicals'):
-            out['lamp'] = _lamp('rig_practical', 'POINT', (S.x - rw * 0.3, S.y + rd * 0.2, rh * 0.55), 120.0 if name == 'warm_interior' else 80.0, '#ffcf90', size=0.12)
+            out['lamp'] = _lamp('rig_practical', 'POINT', (S.x - rw * 0.3, S.y + rd * 0.2, rh * 0.55), (120.0 if name == 'warm_interior' else 80.0) * ks, '#ffcf90', size=0.12)
     if R['kind'] == 'int':   # interiors: short mist range so the compositor haze pass exists and tints far walls only
         sc.world.mist_settings.use_mist = True; sc.world.mist_settings.start = 3.0; sc.world.mist_settings.depth = 40.0; sc.view_layers[0].use_pass_mist = True; sc.view_layers[0].use_pass_z = True
     out['grade'] = R['grade']; out['haze'] = R['haze']

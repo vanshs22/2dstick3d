@@ -9,8 +9,12 @@
  ],
  "road": {
   "L": 120,
-  "W": 7.0
+  "W": 7.0,
+  "urban": true
  },
+ "clear_view": false,
+ "bg_trees": false,
+ "fg_cover": false,
  "veg_area": [
   -60,
   60,
@@ -193,22 +197,22 @@
  "shots": [
   {
    "id": "wide",
-   "shot": "WS",
+   "shot": "EWS",
    "subject": "street",
    "camera": {
     "loc": [
-     -78.601,
-     -31.661,
-     7.8
-    ],
-    "target": [
-     1.0,
-     0.5,
+     -17.0,
+     -1.0,
      6.0
     ],
-    "lens": 28.0,
-    "fstop": 8.0,
-    "focus": 85.871
+    "target": [
+     4.193,
+     -0.291,
+     0.0
+    ],
+    "lens": 22.0,
+    "fstop": 11.0,
+    "focus": 15.208
    },
    "purpose": "the street: cars, signals, towers, bus stop",
    "chars": [

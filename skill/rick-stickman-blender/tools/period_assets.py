@@ -49,13 +49,17 @@ def model_t_car(name='model_t_car', color='#16181a', top=True, seed=1):
 
 
 def horse(R, x=0, y=0, col='#6a4326'):
-    c = _m('fabric', col, 'horse', rough=0.8); R.sph((0.62, 0.24, 0.3), (x, y, 1.1), c); R.sph((0.22, 0.22, 0.28), (x + 0.52, y, 1.25), c)   # barrel + chest
-    R.box((0.22, 0.17, 0.62), (x + 0.7, y, 1.52), c, rot=(0, rad(-32), 0)); R.box((0.42, 0.15, 0.17), (x + 0.98, y, 1.8), c, rot=(0, rad(18), 0)); R.box((0.12, 0.13, 0.13), (x + 1.2, y, 1.74), _m('fabric', '#2a1e14', 'muzzle'))   # neck, head, muzzle
-    R.box((0.07, 0.05, 0.62), (x + 0.6, y, 1.56), _m('fabric', '#1c140c', 'mane'), rot=(0, rad(-32), 0)); R.box((0.04, 0.04, 0.1), (x + 0.86, y + 0.06, 1.93), c); R.box((0.04, 0.04, 0.1), (x + 0.86, y - 0.06, 1.93), c)
-    R.box((0.3, 0.3, 0.1), (x + 0.3, y, 1.42), _m('leather', '#2a1e16', 'harness'))
-    for dx in (0.4, -0.45):
-        for dy in (-0.12, 0.12): R.cyl(0.05, 0.9, (x + dx, y + dy, 0.5), c, axis='z', r2=0.03, seg=8); R.cyl(0.035, 0.12, (x + dx, y + dy, 0.05), _m('metal', '#222222', 'hoof'), axis='z', seg=8)
-    R.box((0.05, 0.1, 0.55), (x - 0.72, y, 1.0), _m('fabric', '#1c140c', 'tail'), rot=(0, rad(15), 0))
+    """one smooth body (env_assets.organic), legs with joints, mane, tail, harness. Faces +X"""
+    from env_assets import organic, _bar
+    c = _m('leather', col, 'horse', rough=0.65); dk = _m('fabric', '#1c140c', 'mane'); hn = _m('leather', '#2a1e16', 'harness'); B = [((0, 0, 1.15), (.62, .27, .30), 0), ((-.42, 0, 1.2), (.34, .28, .32), 0), ((.42, 0, 1.2), (.32, .25, .33), 0), ((.66, 0, 1.45), (.34, .14, .2), -52), ((.84, 0, 1.7), (.26, .11, .15), -58), ((1.02, 0, 1.83), (.24, .11, .13), 28), ((1.2, 0, 1.72), (.16, .085, .09), 34)]
+    for dx, dy in ((.46, .13), (.5, -.13), (-.5, .13), (-.44, -.13)): B += [((dx, dy, .85), (.13, .1, .26), 0), ((dx + .02, dy, .52), (.065, .06, .24), 0), ((dx, dy, .22), (.05, .05, .2), 0)]
+    o = organic('horse_body', B, c); R._add(o, (x, y, 0), (0, 0, 0))
+    for dx, dy in ((.46, .13), (.5, -.13), (-.5, .13), (-.44, -.13)): R.cyl(.065, .1, (x + dx + .01, y + dy, .05), _m('rubber', '#1a1512', 'hoof'), axis='z', r2=.05, seg=14)
+    for k in range(9): t = k / 8; R.sph((.07, .035, .1), (x + .56 + .36 * t, y, 1.62 + .36 * t), dk)
+    for k in range(6): t = k / 5; R.sph((.07 - .02 * t, .06, .13), (x - .78 - .1 * math.sin(t * 2), y, 1.25 - .62 * t), dk)
+    for s_ in (-1, 1): R.box((.05, .035, .13), (x + .97, y + s_ * .065, 2.0), c, rot=(0, rad(-10), 0), bevel=.015); R.sph(.022, (x + 1.08, y + s_ * .105, 1.86), _m('ceramic', '#120c08', 'eye', rough=.1))
+    R.cyl(.31, .1, (x + .5, y, 1.3), hn, axis='x', r2=.29, seg=28).rotation_euler = (0, rad(68), 0); R.cyl(.3, .07, (x + .02, y, 1.16), hn, axis='x', seg=28)
+    for s_ in (-1, 1): _bar(R, (x + .55, y + s_ * .3, 1.2), (x - .75, y + s_ * .33, 1.0), .018, hn)
 
 
 def horse_carriage(name='horse_carriage', color='#2a3a2e', with_horse=True, seed=1):
@@ -83,15 +87,16 @@ def gas_lamp(name='gas_lamp', h=3.6, lit=True):
     return R.root
 
 
-def period_shopfront(name='period_shopfront', w=6.5, d=9.0, floors=3, wall_col='#8a4a36', fascia='#1f3a2c', sign='G. HOLLOWAY  GROCER', seed=1):
-    """brick terrace shop c.1905: pilasters, gilt fascia, recessed door, tall sash windows with stone lintels, bracketed cornice, chimney stacks"""
+def period_shopfront(name='period_shopfront', w=6.5, d=9.0, floors=3, wall_col='#8a4a36', fascia='#1f3a2c', sign='G. HOLLOWAY  GROCER', seed=1, awning=None):
+    """brick terrace shop c.1905: glazed front with stock behind the glass, optional striped awning, pilasters, gilt fascia, recessed door, tall sash windows with stone lintels, bracketed cornice, chimney stacks"""
     R = Rig(name); fh = 3.6; H = fh + 3.1 * (floors - 1); wm = _m('brick', wall_col, 'wall'); st = _m('stone', '#b8ad98', 'stone'); wd = _m('wood', '#e8dfc8', 'sash'); dk = _m('wood', fascia, 'fascia'); gl = _m('glass', None, 'glass'); yf = -d / 2
-    R.box((w, d, H), (0, 0, H / 2), wm); R.box((w + 0.12, d + 0.1, 0.35), (0, 0, 0.18), st, bevel=0.02)
-    R.box((w - 0.5, 0.08, 2.5), (-0.5, yf - 0.02, 1.7), gl); R.box((1.0, 0.12, 2.3), (w / 2 - 1.0, yf - 0.1, 1.55), _m('wood', '#1f3a2c', 'door'), bevel=0.01); R.box((0.5, 0.06, 0.8), (w / 2 - 1.0, yf - 0.17, 2.1), gl)   # window, door, door light
-    R.box((0.04, 0.06, 2.5), (-0.5, yf - 0.06, 1.7), wd); [R.box((w - 0.5, 0.06, 0.04), (-0.5, yf - 0.06, z), wd) for z in (0.45, 1.3, 2.95)]; R.box((w - 0.5, 0.24, 0.05), (-0.5, yf - 0.14, 0.5), wd)   # mullions, transom, stall riser sill
+    from env_assets import _front, _awning
+    R.box((w, d, H - fh), (0, 0, fh + (H - fh) / 2), wm); R.box((w, d - 1.3, fh), (0, 0.65, fh / 2), wm); [R.box((0.3, 1.4, fh), (s_ * (w / 2 - 0.15), yf + 0.65, fh / 2), wm) for s_ in (-1, 1)]; R.box((w + 0.12, d - 1.2, 0.35), (0, 0.6, 0.18), st, bevel=0.02)
+    _front(R, w, yf, 2.95, dk, seed)
+    if awning: _awning(R, w * 0.9, yf - 0.2, 3.0, awning)
     for x in (-w / 2 + 0.16, w / 2 - 0.16): R.box((0.3, 0.22, 3.4), (x, yf - 0.1, 1.85), st, bevel=0.02)   # pilasters
     R.box((w, 0.2, 0.6), (0, yf - 0.1, fh - 0.3), dk, bevel=0.02); R.box((w, 0.1, 0.08), (0, yf - 0.16, fh - 0.62), _m('metal', '#b8903a', 'gilt')); R.box((w, 0.1, 0.08), (0, yf - 0.16, fh - 0.0), _m('metal', '#b8903a', 'gilt'))
-    t = sbl.text(f'{name}_sign', sign, (0, yf - 0.215, fh - 0.4), size=0.28, color='#d8b24a', rot=(math.pi / 2, 0, 0)); t.location.x -= len(sign) * 0.105; R._add(t, tuple(t.location), tuple(t.rotation_euler))
+    t = sbl.text(f'{name}_sign', sign, (0, yf - 0.215, fh - 0.4), size=min(0.34, (w - 0.8) / max(6, len(sign)) * 1.35), color='#ecc65a', rot=(math.pi / 2, 0, 0)); R._add(t, tuple(t.location), tuple(t.rotation_euler))
     for fl in range(1, floors):
         z = fh + 3.1 * (fl - 1) + 1.5
         for wx in (-w * 0.28, w * 0.28):
@@ -99,25 +104,17 @@ def period_shopfront(name='period_shopfront', w=6.5, d=9.0, floors=3, wall_col='
         R.box((w + 0.06, 0.06, 0.1), (0, yf - 0.03, fh + 3.1 * (fl - 1)), st)
     R.box((w + 0.5, d + 0.4, 0.22), (0, 0, H + 0.11), st, bevel=0.02)
     for i in range(9): R.box((0.16, 0.22, 0.3), (-w / 2 + 0.3 + i * (w - 0.6) / 8, yf - 0.12, H - 0.15), st)   # cornice brackets
-    R.box((w - 0.4, d - 0.5, 0.5), (0, 0, H + 0.45), _m('stone', '#4e5058', 'slate')); R.box((0.7, 0.7, 1.4), (-w / 3, 0.5, H + 1.0), wm); R.box((0.8, 0.8, 0.1), (-w / 3, 0.5, H + 1.7), st); R.box((0.7, 0.7, 1.2), (w / 3, 1.0, H + 0.9), wm)
+    R.box((w - 0.4, d - 0.5, 0.5), (0, 0, H + 0.45), _m('slate', '#4e5058', 'slate')); R.box((0.7, 0.7, 1.4), (-w / 3, 0.5, H + 1.0), wm); R.box((0.8, 0.8, 0.1), (-w / 3, 0.5, H + 1.7), st); R.box((0.7, 0.7, 1.2), (w / 3, 1.0, H + 0.9), wm)
     R.box((1.0, 0.04, 0.5), (w / 2 + 0.01, yf - 0.4, fh + 0.3), _m('painted_metal', '#2a2a2a', 'bracket'))   # hanging sign bracket
     return R.root
 
 
 def cobble_road(name='cobble_road', L=60.0, W=7.0, seed=3, wet=False, **_):
-    """granite setts laid in staggered courses with a gutter and stone kerbs (one mesh, ~12k quads); replaces the asphalt road for pre-1920 scenes"""
-    rnd = random.Random(seed); bm = bmesh.new(); cs = 0.19; rows = int(W / cs); R = Rig(name)
-    base = sbl.box('cobble_base', size=(L, W, 0.12), loc=(0, 0, 0.0), mat=_m('soil', '#3a352e', 'grout')); R._add(base, (0, 0, 0.0), (0, 0, 0))
-    cols = [('#7d7a74', .0), ('#6f6c66', .0), ('#8b8780', .0), ('#76726b', .0)]
-    for j in range(rows):
-        y = -W / 2 + (j + 0.5) * cs; x = -L / 2 + (0.5 * cs if j % 2 else 0.0)
-        while x < L / 2 - cs:
-            w = cs * rnd.uniform(0.9, 1.15); h = rnd.uniform(0.0, 0.018); cam = 0.012 if abs(y) > 0.2 else 0
-            for (a, b) in ((x + 0.008, y + 0.008),): pass
-            v = [bm.verts.new((x + 0.008, y - cs / 2 + 0.008, 0.062 + h)), bm.verts.new((x + w - 0.008, y - cs / 2 + 0.008, 0.062 + h)), bm.verts.new((x + w - 0.008, y + cs / 2 - 0.008, 0.062 + h)), bm.verts.new((x + 0.008, y + cs / 2 - 0.008, 0.062 + h - 0.004))]
-            bm.faces.new(v); x += w
-    me = bpy.data.meshes.new('setts'); bm.to_mesh(me); bm.free(); ob = bpy.data.objects.new('setts', me); sbl.link(ob); ob.data.materials.append(_m('stone', '#827e76', 'setts', scale=0.18, bump=0.9, variation=0.5)); R._add(ob, (0, 0, 0), (0, 0, 0))
-    for s in (-1, 1): R.box((L, 0.22, 0.2), (0, s * (W / 2 + 0.11), 0.08), _m('stone', '#a29c90', 'kerb'), bevel=0.02); R.box((L, 0.5, 0.1), (0, s * (W / 2 + 0.55), 0.08), _m('stone', '#9a9488', 'flag'), bevel=0.01)
+    """granite setts (image texture with relief), gutter course, stone kerbs and flags; replaces the asphalt road for pre-1920 scenes"""
+    R = Rig(name); mat = _m('cobble', '#7d776e', 'setts', **(dict(rough=0.3, spec=0.6) if wet else {}))
+    R.box((L, W, 0.12), (0, 0, 0.005), mat)   # top at 0.065, same as the old modelled setts
+    for s in (-1, 1): R.box((L, 0.34, 0.012), (0, s * (W / 2 - 0.17), 0.066), _m('cobble', '#5d574f', 'gutter', tsize=1.6))   # darker gutter course
+    for s in (-1, 1): R.box((L, 0.22, 0.2), (0, s * (W / 2 + 0.11), 0.08), _m('stone', '#a29c90', 'kerb'), bevel=0.02); R.box((L, 0.5, 0.1), (0, s * (W / 2 + 0.55), 0.08), _m('paving', '#9a9488', 'flag'), bevel=0.01)
     return R.root
 
 
@@ -304,7 +301,10 @@ def table_lamp_tungsten(name='table_lamp_tungsten', h=0.42, col='#d8c9a0'):
 
 
 # ---------------------------------------------------------------- modern
-def modern_sedan(name='modern_sedan', color='#c4262a', interior=False): return al.car(name=name, color=color, interior=interior)
+def modern_sedan(name='modern_sedan', color='#c4262a', interior=True):
+    """hero_assets.car3 (real body panels, cabin, lamps) turned to the catalogue convention: nose +X"""
+    import hero_assets as ha
+    r = ha.car3(name=name + '_body', color=color, interior=interior); r = getattr(r, 'root', r); top = bpy.data.objects.new(name, None); sbl.link(top); r.parent = top; return top
 
 
 def traffic_light(name='traffic_light', h=5.2):

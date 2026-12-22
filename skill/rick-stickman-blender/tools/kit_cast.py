@@ -14,6 +14,10 @@ CAST = {   # who = kit character id; cast = era / outfit / body (kit castparts.t
     'driver': dict(who='cop', cast=None),   # navy uniform, cap, moustache: the guard of the reference
 }
 ACT = {'run': 'run', 'stand': 'talk', 'walk': 'walk', 'sit_drive': 'sit_chair', 'hold_hand': 'point', 'reach': 'point', 'point': 'point', 'phone': 'think', 'recoil': 'shrug'}   # kit ActName (rig.tsx ACTS): it has no idle and no reach
+KIT_ACTS = set('idle walk talk push point cross flex shrug slump bounce cheer tired tiredWalk pull wink lookSide think present proud eureka wave run crouch kneel dig carry lean step_up sit_ground sit_chair sit_desk sit_lean_back sit_side'.split())
+KIT_EXPR = set('neutral happy fake sad smirk worried surprised closed wink angry smug tired proud rage grin shock'.split())
+def act_of(a): return ACT.get(a) or (a if a in KIT_ACTS else 'talk')
+def expr_of(e): return EXPR.get(e) or (e if e in KIT_EXPR else 'neutral')
 EXPR = {'fearful': 'shock', 'thinking': 'worried', 'neutral': 'neutral', 'surprised': 'surprised', 'angry': 'angry', 'happy': 'happy', 'smug': 'smug', 'worried': 'worried'}
 SEAT_TOP = 0.45   # kit seat height used for the dump; Blender lowers the card group by it onto the real seat
 
@@ -33,8 +37,29 @@ def actor_pose(cid, d):
     x, y = d['pos'][:2]; f = d.get('face'); yaw = math.atan2(f[0] - x, -(f[1] - y)) if f else 0.0
     return ((x, y, 0), yaw)
 
-def key_of(cid, d, view, dr):
-    return f"{cid}|{ACT.get(d.get('act', 'stand'), 'talk')}|{EXPR.get(d.get('expr', 'neutral'), 'neutral')}|{view}|{dr}|{round(d.get('t', 0.0), 2)}"
+def bill_of(pos, cam): return math.atan2(cam[0] - pos[0], -(cam[1] - pos[1]))   # turns local -Y (kit +z) toward the camera
+
+def hand_points(d, pos, cam, scale=1.0, dr=1):
+    """hand targets in the kit's own frame, on the card plane. d['hands'] = {'R': [x,y,z] world, 'L': ...} (a real thing to touch: the point is slid along the camera ray onto the card plane, so hand and object
+    meet on screen) or {'R': {'local': [forward, up]}} (metres in the character's own size: a pose without an object). d['grip'] = fist | open | point | thumb."""
+    out = {}; b = bill_of(pos, cam); c, s = math.cos(b), math.sin(b)
+    for h, p in (d.get('hands') or {}).items():
+        if isinstance(p, dict): out[h] = [round(p['local'][0] * dr, 3), round(p['local'][1], 3), 0.0]; continue
+        L = []
+        for q in (p, cam):
+            x, y, z = q[0] - pos[0], q[1] - pos[1], q[2] - pos[2]; L.append(((x * c + y * s) / scale, (-x * s + y * c) / scale, z / scale))
+        (px, py, pz), (cx, cy, cz) = L; u = cy / (cy - py) if abs(cy - py) > 1e-6 else 1.0   # ray camera -> point meets the plane y = 0
+        out[h] = [round(cx + (px - cx) * u, 3), round(cz + (pz - cz) * u, 3), 0.0]
+    return out
+
+def reach_of(d, pos, cam, scale=1.0, dr=1):
+    H = hand_points(d, pos, cam, scale, dr); g = d.get('grip', 'fist')
+    if len(H) == 2: return dict(reach2=dict(pA=H['L'], pB=H['R'], k=1, grip=g))
+    return dict(reach=dict(p=next(iter(H.values())), k=1, hand=next(iter(H)), grip=g)) if H else {}
+
+def key_of(cid, d, view, dr, H=None):
+    k = f"{cid}|{act_of(d.get('act', 'stand'))}|{expr_of(d.get('expr', 'neutral'))}|{view}|{dr}|{round(d.get('t', 0.0), 2)}"
+    return k + '|' + ';'.join(f'{h}{p[0]:.2f},{p[1]:.2f}' for h, p in sorted(H.items())) + d.get('grip', 'fist') if H else k
 
 def cast_list(shots, cab_loc=(-18.6, -0.62, 3.4)):
     entries, index = [], {}
@@ -44,10 +69,11 @@ def cast_list(shots, cab_loc=(-18.6, -0.62, 3.4)):
             for c, over in k.get('characters', {}).items(): chars.setdefault(c, {}).update(over)
             for cid, d in chars.items():
                 pos, yaw = actor_pose(cid, d); pos = pos or cab_loc
-                view, dr = view_of(pos, yaw, cm['loc']); key = key_of(cid, d, view, dr)
+                view, dr = view_of(pos, yaw, cm['loc']); view, dr = d.get('view', view), d.get('dir', dr); sc = d.get('scale', shot.get('char_scale', 1.0)); H = hand_points(d, pos, cm['loc'], sc, dr); key = key_of(cid, d, view, dr, H)
                 if key in index: continue
-                act = ACT.get(d.get('act', 'stand'), 'talk'); e = dict(who=CAST[cid]['who'], act=act, expr=EXPR.get(d.get('expr', 'neutral'), 'neutral'), view=view, dir=dr, t=d.get('t', 0.0) * 0.8, cast=CAST[cid]['cast'])
-                if act == 'sit_chair': e['sit'] = SEAT_TOP
+                act = act_of(d.get('act', 'stand')); e = dict(who=CAST[cid]['who'], act=act, expr=expr_of(d.get('expr', 'neutral')), view=view, dir=dr, t=d.get('t', 0.0) * 0.8, cast=CAST[cid]['cast'])
+                if act.startswith('sit_'): e['sit'] = SEAT_TOP
+                e.update(reach_of(d, pos, cm['loc'], sc, dr))
                 index[key] = len(entries); entries.append(e)
     return entries, index
 
@@ -68,15 +94,26 @@ class Cast:
         import bpy
         from mathutils import Matrix, Vector
         import cards_blender as cb
-        self.clear(cid); view, dr = view_of(pos, yaw, cam); key = key_of(cid, d, view, dr)
+        self.clear(cid); view, dr = view_of(pos, yaw, cam); view, dr = d.get('view', view), d.get('dir', dr); H = hand_points(d, pos, cam, scale, dr); key = key_of(cid, d, view, dr, H)
         if key not in self.index:   # the live seat / cab position can tip the view the list predicted: take the nearest dumped view of the same pose
             pre = '|'.join(key.split('|')[:3]) + '|'; alt = [k for k in self.index if k.startswith(pre)]
             if not alt: raise KeyError(f'kit_cast: no dumped pose {key}: re-run kit_cast.py list and the CastDump render')
             want = key; key = min(alt, key=lambda k: (k.split('|')[3] != view, k.split('|')[4] != str(dr)))
             print(f'CAST_FALLBACK {cid}: wanted {want}, used {key} (re-run: studio.py cast)'); self.fallbacks = getattr(self, 'fallbacks', []) + [(want, key)]   # silent view swaps were the 'everyone faces away' bug
-        bill = math.atan2(cam[0] - pos[0], -(cam[1] - pos[1]))   # turns local -Y (the kit camera side, kit +z) toward the camera
+        bill = bill_of(pos, cam)
         z0 = -SEAT_TOP if d.get('seat') else 0.0
-        return self.build(cid, self.index[key], Vector(pos) + Vector((0, 0, z0 * scale)), bill, scale)
+        r = self.build(cid, self.index[key], Vector(pos) + Vector((0, 0, z0 * scale)), bill, scale)
+        if d.get('roll'): r.matrix_world = r.matrix_world @ Matrix.Rotation(math.radians(d['roll']) * dr, 4, 'Y')   # falls, slips: the whole body tips in the picture plane about the feet
+        bpy.context.view_layer.update(); return r
+
+    def hand(self, cid, which, target=None):
+        """world centre of a hand card. The kit draws right / left by screen side, so with a target the nearer hand is the one meant."""
+        from mathutils import Vector
+        hs = [o for o in self.live.get(cid, []) if str(o.get('pk', '')).startswith('hand')]
+        if not hs: return None
+        root = self.live[cid][0]; P = [o.matrix_world.translation.copy() for o in hs]
+        if target is not None: return min(P, key=lambda p: (p - Vector(target)).length)
+        inv = root.matrix_world.inverted(); return (max if which == 'R' else min)(P, key=lambda p: (inv @ p).x)
 
     def build(self, cid, f, pos, bill, scale=1.0):
         """the cards of dump frame f under a new root at pos, turned bill about Z"""

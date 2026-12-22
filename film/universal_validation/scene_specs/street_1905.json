@@ -32,6 +32,7 @@
  },
  "subject_clear": 1.0,
  "corridor": 0.9,
+ "clear_view": false,
  "assets": [
   {
    "kind": "period_shopfront",
@@ -116,6 +117,76 @@
     "seed": 7
    },
    "clear": 0.0
+  },
+  {
+   "kind": "period_shopfront",
+   "at": [
+    -6,
+    -9.6
+   ],
+   "yaw": 180,
+   "opts": {
+    "seed": 11,
+    "wall_col": "#9a5a40",
+    "fascia": "#5a1f1f",
+    "sign": "E. PRICE  DRAPER"
+   }
+  },
+  {
+   "kind": "period_shopfront",
+   "at": [
+    1,
+    -9.6
+   ],
+   "yaw": 180,
+   "opts": {
+    "seed": 12,
+    "wall_col": "#8a7a60",
+    "fascia": "#1f2f4a",
+    "sign": "BELL & SON  CHEMIST"
+   }
+  },
+  {
+   "kind": "period_shopfront",
+   "at": [
+    8,
+    -9.6
+   ],
+   "yaw": 180,
+   "opts": {
+    "seed": 13,
+    "wall_col": "#a0563e",
+    "fascia": "#3a2a1a",
+    "sign": "J. COLE  BAKER"
+   }
+  },
+  {
+   "kind": "period_shopfront",
+   "at": [
+    15,
+    -9.6
+   ],
+   "yaw": 180,
+   "opts": {
+    "seed": 14,
+    "wall_col": "#7a4236",
+    "fascia": "#1f3a2c",
+    "sign": "HART  IRONMONGER"
+   }
+  },
+  {
+   "kind": "period_shopfront",
+   "at": [
+    22,
+    -9.6
+   ],
+   "yaw": 180,
+   "opts": {
+    "seed": 15,
+    "wall_col": "#93583f",
+    "fascia": "#4a2a10",
+    "sign": "T. WARD  TOBACCO"
+   }
   },
   {
    "kind": "gas_lamp",
@@ -289,22 +360,22 @@
  "shots": [
   {
    "id": "wide",
-   "shot": "WS",
+   "shot": "EWS",
    "subject": "street",
    "camera": {
     "loc": [
-     -94.324,
-     -35.301,
-     5.2
+     -16.0,
+     -0.6,
+     5.5
     ],
     "target": [
-     -2.0,
-     2.0,
-     4.0
+     1.35,
+     -0.193,
+     0.0
     ],
-    "lens": 28.0,
-    "fstop": 8.0,
-    "focus": 99.582
+    "lens": 22.0,
+    "fstop": 11.0,
+    "focus": 13.617
    },
    "purpose": "geography of the street: both rows, lamps, depth",
    "chars": [

@@ -10,13 +10,13 @@ Date of study: 22 December 2026. "Read" means opened and read, "listed" means th
 | 2 | `WinkLore/cartoon-shorts-kit` @168c535 | cloned | SKILL.md, look_and_light, camera_and_cuts, acting_and_poses, character_sheet, character_techniques, script, known_errors, NOTICE, contacts.ts header | full example scene code |
 | 3 | `nocodehack/animation-engine` @6f31782 | cloned | prompts (story, direction, review), checks, SCENE_API, NOTICE | effects and lighting shaders in detail |
 | 4 | Faceless Shorts skill pack (Google Doc) | opened | whole text | |
-| 5 | Tideframe quick start (Google Doc) and `tideframe-1.0.2.zip` | opened, downloaded | doc, SKILL.md, DIRECTION, STUDY | BUILD.md and scripts only skimmed |
+| 5 | Tideframe quick start (Google Doc) and `tideframe-1.0.2.zip` | opened, downloaded | doc, SKILL.md, DIRECTION, STUDY | BUILD.md and the scripts |
 | 6a | Drive folder `1AEh...` and others, "Ricks Claude Workflow" | opened | STORY_TO_FILM, CLAUDE.md, START HERE, check.py header, folder tree | skia engine source in full, story samples |
 | 6b | Drive folder with free-lunch café kit | opened, downloaded | README, master prompt, scene API | every scene file |
 | 6c | Drive folder "AI Playbook" (Viral Bits) | opened, downloaded | SKILL.md script skeleton, credits, model list | decisions log in full, 10 example videos |
 | 6d | Drive folder with x3k zip | opened, downloaded | paper-cutout-shorts, retention auditor | |
 | 7 | `EL4CTEO/blender-skills` @164b01d | cloned | environment-kits, hardsurface-modeling, asset-qa, weather-fx, core | the other skills |
-| 8 | `arjun988/blender-skills` @7b6c2b1 | cloned | index, modelling and lighting skills in an earlier session | style and genre skills |
+| 8 | `arjun988/blender-skills` @7b6c2b1 | cloned | list of skills; an earlier audit is in `docs/BLENDER_SKILLS_AUDIT.md` | most skill texts, not read in this round |
 | 9 | `ahujasid/mcp-for-blender` @ed60f22 | cloned | README, licence, tool list | |
 | 10 | Three reference videos | opened | every 10 fps frame, on 45 sheets | sound was measured, not heard |
 
@@ -37,6 +37,8 @@ No link failed. The mapping of the four folder links to 6a to 6d is by content; 
 | The three films and the Google docs | belong to their makers | studied; frames kept as evidence, no scene, character or story copied |
 
 ## Techniques and where they went
+
+Status of each target file is in `docs/STUDIO_STATUS.md`; a file named here may be planned rather than built.
 
 | Technique | From | Integrated in |
 |---|---|---|
