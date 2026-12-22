@@ -216,7 +216,7 @@ def corners(b): return [(b[i][0], b[j][1], b[k][2]) for i in (0, 1) for j in (0,
 
 def solve(E, sh, focus, boxes, talls, lookdir, prev, axis):
     """the best camera for one shot. boxes: [(lo, hi)] that must be in the frame, the first is the subject. Returns (camera, score, notes)"""
-    np = E.np; P = E.P; size = sh['size']; man = focus in E.people; lo = np.min([b[0] for b in boxes], 0); hi = np.max([b[1] for b in boxes], 0); C = (lo + hi) / 2; span = hi - lo; fill = BODY[size][2] if man else THING[size]; mid = MID.get(size, .5); want = sh.get('angle', ''); cand = []; b = P.b; why = {}; key_crowd = bool(sh.get('crowd')) and sh.get('focus', 'crowd' if not sh.get('who') else '') == 'crowd'
+    np = E.np; P = E.P; size = sh['size']; man = focus in E.people; lo = np.min([b[0] for b in boxes], 0); hi = np.max([b[1] for b in boxes], 0); C = (lo + hi) / 2; span = hi - lo; fill = BODY[size][2] if man else THING[size]; mid = MID.get(size, .5); want = sh.get('angle') or ('side' if man and E.people[focus].get('act') in ('walk', 'run') and size not in ('ECU', 'CU', 'OTS') else ''); cand = []; b = P.b; why = {}; key_crowd = bool(sh.get('crowd')) and sh.get('focus', 'crowd' if not sh.get('who') else '') == 'crowd'
     H0 = max((boxes[0][1][2] - boxes[0][0][2]) / fill if man else 0, span[2] / (fill if len(boxes) == 1 else .84)); face = math.degrees(math.atan2(lookdir[0], -lookdir[1])) if lookdir is not None else None   # azimuth of a camera that looks him in the eyes
     el = ((26, 38, 50) if not man and size not in WIDE and want != 'low' and span[2] < .22 * max(span[:2]) else (-9, -5) if size == 'LOW' or want == 'low' else (24, 34) if size == 'HIGH' or want == 'high' else (3, 10, 20) if size == 'EWS' else (-3, 1, 6) if man else (4, 14, 26)); scr = (.5,) if size in WIDE or not man or len(boxes) > 1 else (.5, .42, .58)
     for az in range(0, 360, 12):
@@ -340,6 +340,7 @@ def direct(path):
                     if l in pos and l != c: return np.array(pos[l][:2])
                     if l in M.ROLES:   # someone who is not in this shot: where he was last
                         return np.array(P.at[l][:2]) if l in P.at else None
+                    if l == 'away' and W.get(c, {}).get('do') in ('walk', 'run'): return np.array(pos[c][:2]) + [-3.0 if pos[c][0] < P.m['stage'][0] else 3.0, .6]   # he leaves: out of the nearer side
                     if l == 'away': return np.array(pos[c][:2]) + [3.0 if pos[c][0] < P.m['stage'][0] else -3.0, -1.2]
                     if l:
                         x = P.box(l); m = (x[0] + x[1])[:2] / 2; w = (x[1] - x[0])[:2]

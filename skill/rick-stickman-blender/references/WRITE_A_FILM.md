@@ -19,7 +19,7 @@ A film is `film_spec/<id>/story.py`. You write the story, who does what to which
 | `who` | `{'anna': dict(do='grab', at='clock', look='clock', expr='happy', hold='flask', spot='left', on='hoist.deck')}`. Actions marked `*` touch the thing in `at`. A person stays where he was until told otherwise. |
 | `crowd` | `dict(ids=[...], look='hoist', do='gasp', expr=['shock', 'worried'], spot='right')` |
 | `focus` | person, thing, part of a thing (`'hoist.spring'`), `'crowd'` or `'place'` |
-| `state` | `{'hoist': dict(rope='cut')}`: builder options of a thing from this shot on |
+| `state` | `{'hoist': dict(rope='cut')}`: builder options of a thing from this shot on. Who lifts something out of a thing leaves it empty: `{'drink': dict(empty=True)}`, or the picture shows it twice |
 | `name`, `same` | give a camera a name and use it again: the strongest way to show a change |
 | `angle` | `front side behind low high`, only when the story needs it |
 | `move` | `push pull track crane tilt none` |

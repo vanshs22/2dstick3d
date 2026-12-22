@@ -93,7 +93,7 @@ async function goShot(id) {
 function meter(s) {   // the camera's light meter: a dark place (deep forest, cellar) is exposed until its middle tone can be read; one reading per shot, so it never flickers
   const w = 45, h = 80, rt = new THREE.WebGLRenderTarget(w, h, {type: THREE.HalfFloatType}), px = new Uint16Array(w * h * 4), l = [], L = lens(s, 0, 0, 1); if (sun) { aimSun(L.eye.clone().lerp(L.aim, Math.min(1, L.F / L.eye.distanceTo(L.aim)) * .8), L.F, 0, 1); R.shadowMap.needsUpdate = true; sun.shadow.updateMatrices(sun); air.uSunM.value = sun.shadow.matrix; }
   R.setRenderTarget(rt); R.setClearColor(0, 1); R.clear(); R.render(S, cam); R.readRenderTargetPixels(rt, 0, 0, w, h, px); R.setRenderTarget(null); rt.dispose(); for (let i = 0; i < px.length; i += 4) l.push(THREE.DataUtils.fromHalfFloat(px[i]) * .2126 + THREE.DataUtils.fromHalfFloat(px[i + 1]) * .7152 + THREE.DataUtils.fromHalfFloat(px[i + 2]) * .0722); l.sort((a, b) => a - b);
-  s.mid = l[l.length >> 1] * M.places[s.place].exposure * 1.6 * (s.key ?? 1); s.lift = M.places[s.place].theme === 'night' ? 1 : THREE.MathUtils.clamp((METER / Math.max(1e-4, s.mid)) ** .7, 1, 2.4);
+  s.mid = l[l.length >> 1] * M.places[s.place].exposure * 1.6 * (s.key ?? 1); s.lift = M.places[s.place].theme === 'night' ? THREE.MathUtils.clamp((METER * .45 / Math.max(1e-4, s.mid)) ** .7, 1, 2.4) : THREE.MathUtils.clamp((METER / Math.max(1e-4, s.mid)) ** .7, 1, 2.4);
 }
 const METER = .1;
 function aimSun(at, reach, k, n) {   // the map covers what this lens can see and no more
