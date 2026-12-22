@@ -185,7 +185,7 @@
    "environment": "hall",
    "character_action": "cutter: lean (angry)",
    "object_action": "the cutter swings the axe through the rope and its two ends spring apart",
-   "camera_framing": "MS 30mm",
+   "camera_framing": "MS 26mm",
    "camera_movement": "push",
    "duration_s": 2.75,
    "sound_event": "axe thud@1.62; axe whoosh@1.35; rope snap@1.68",

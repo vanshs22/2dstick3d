@@ -6,7 +6,10 @@
 "expr": "neutral",
 "view": "front",
 "dir": 1,
-"t": 0.2,
+"f": 96,
+"lf": 20,
+"pace": 1.2949793797213767,
+"seed": 4.06,
 "cast": {
 "era": "1920s",
 "outfit": "scientist",
@@ -20,11 +23,3101 @@
 },
 {
 "who": "man",
-"act": "lookSide",
-"expr": "worried",
+"act": "walk",
+"expr": "neutral",
 "view": "front",
 "dir": 1,
-"t": 0.24,
+"f": 97,
+"lf": 21,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 98,
+"lf": 22,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 99,
+"lf": 23,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 100,
+"lf": 24,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 101,
+"lf": 25,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 102,
+"lf": 26,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 103,
+"lf": 27,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 104,
+"lf": 28,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 105,
+"lf": 29,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 106,
+"lf": 30,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 107,
+"lf": 31,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 108,
+"lf": 32,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 109,
+"lf": 33,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 110,
+"lf": 34,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 111,
+"lf": 35,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 112,
+"lf": 36,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 113,
+"lf": 37,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 114,
+"lf": 38,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 115,
+"lf": 39,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 116,
+"lf": 40,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 117,
+"lf": 41,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 118,
+"lf": 42,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 119,
+"lf": 43,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 120,
+"lf": 44,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 121,
+"lf": 45,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 122,
+"lf": 46,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 123,
+"lf": 47,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 124,
+"lf": 48,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 125,
+"lf": 49,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 126,
+"lf": 50,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 127,
+"lf": 51,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 128,
+"lf": 52,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 129,
+"lf": 53,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 130,
+"lf": 54,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 131,
+"lf": 55,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 132,
+"lf": 56,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 133,
+"lf": 57,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 134,
+"lf": 58,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 135,
+"lf": 59,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 136,
+"lf": 60,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 137,
+"lf": 61,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 138,
+"lf": 62,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 139,
+"lf": 63,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 140,
+"lf": 64,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 141,
+"lf": 65,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 142,
+"lf": 66,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 143,
+"lf": 67,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 144,
+"lf": 68,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 145,
+"lf": 69,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 146,
+"lf": 70,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 147,
+"lf": 71,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 148,
+"lf": 72,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 149,
+"lf": 73,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 150,
+"lf": 74,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 151,
+"lf": 75,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 152,
+"lf": 76,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 153,
+"lf": 77,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 154,
+"lf": 78,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 155,
+"lf": 79,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 156,
+"lf": 80,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 157,
+"lf": 81,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 158,
+"lf": 82,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 159,
+"lf": 83,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 160,
+"lf": 84,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 161,
+"lf": 85,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 162,
+"lf": 86,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 163,
+"lf": 87,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 164,
+"lf": 88,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 165,
+"lf": 89,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 166,
+"lf": 90,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 167,
+"lf": 91,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 168,
+"lf": 92,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 169,
+"lf": 93,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 170,
+"lf": 94,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 171,
+"lf": 95,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 172,
+"lf": 96,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 173,
+"lf": 97,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 174,
+"lf": 98,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 175,
+"lf": 99,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 176,
+"lf": 100,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 177,
+"lf": 101,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 178,
+"lf": 102,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 179,
+"lf": 103,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 180,
+"lf": 104,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 181,
+"lf": 105,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 182,
+"lf": 106,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 183,
+"lf": 107,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 184,
+"lf": 108,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 185,
+"lf": 109,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 186,
+"lf": 110,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 187,
+"lf": 111,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 188,
+"lf": 112,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 189,
+"lf": 113,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 190,
+"lf": 114,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 191,
+"lf": 115,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 192,
+"lf": 116,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 193,
+"lf": 117,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 194,
+"lf": 118,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 195,
+"lf": 119,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 196,
+"lf": 120,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 197,
+"lf": 121,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 198,
+"lf": 122,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 199,
+"lf": 123,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 200,
+"lf": 124,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 201,
+"lf": 125,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 202,
+"lf": 126,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 203,
+"lf": 127,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 204,
+"lf": 128,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 205,
+"lf": 129,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 206,
+"lf": 130,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 207,
+"lf": 131,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 208,
+"lf": 132,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 209,
+"lf": 133,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 210,
+"lf": 134,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 211,
+"lf": 135,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 212,
+"lf": 136,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 213,
+"lf": 137,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 214,
+"lf": 138,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 215,
+"lf": 139,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 216,
+"lf": 140,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 217,
+"lf": 141,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 218,
+"lf": 142,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 219,
+"lf": 143,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 220,
+"lf": 144,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 221,
+"lf": 145,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 222,
+"lf": 146,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 223,
+"lf": 147,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 224,
+"lf": 148,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 225,
+"lf": 149,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 226,
+"lf": 150,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 227,
+"lf": 151,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 228,
+"lf": 152,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 229,
+"lf": 153,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 230,
+"lf": 154,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 231,
+"lf": 155,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 232,
+"lf": 156,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 233,
+"lf": 157,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 234,
+"lf": 158,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 235,
+"lf": 159,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 236,
+"lf": 160,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 237,
+"lf": 161,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 238,
+"lf": 162,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 239,
+"lf": 163,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 240,
+"lf": 164,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 241,
+"lf": 165,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 242,
+"lf": 166,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 243,
+"lf": 167,
+"pace": 1.2949793797213767,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "walk",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 244,
+"lf": 168,
+"pace": 1.2949793797213767,
+"seed": 4.06,
 "cast": {
 "era": "1920s",
 "outfit": "scientist",
@@ -42,7 +3135,10 @@
 "expr": "neutral",
 "view": "front",
 "dir": 1,
-"t": 0.0,
+"f": 90,
+"lf": 20,
+"pace": 1.45,
+"seed": 4.06,
 "cast": {
 "era": "1920s",
 "outfit": "scientist",
@@ -53,15 +3149,3697 @@
 "skin": 0.25
 }
 },
-"reach": {
-"p": [
+"reach2": {
+"pA": [
 -0.437,
-0.78,
+0.738,
+0.0
+],
+"pB": [
+0.28,
+0.7,
 0.0
 ],
 "k": 1,
-"hand": "L",
-"grip": "fist"
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 91,
+"lf": 21,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.28,
+0.7,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 92,
+"lf": 22,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.28,
+0.7,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 93,
+"lf": 23,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.28,
+0.7,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 94,
+"lf": 24,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.28,
+0.7,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 95,
+"lf": 25,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.28,
+0.7,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 96,
+"lf": 26,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.28,
+0.7,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 97,
+"lf": 27,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.28,
+0.7,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 98,
+"lf": 28,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.28,
+0.7,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 99,
+"lf": 29,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.28,
+0.7,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 100,
+"lf": 30,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.28,
+0.7,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 101,
+"lf": 31,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.28,
+0.7,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 102,
+"lf": 32,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.28,
+0.7,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 103,
+"lf": 33,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.28,
+0.7,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 104,
+"lf": 34,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.28,
+0.7,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 105,
+"lf": 35,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.28,
+0.7,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 106,
+"lf": 36,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.28,
+0.7,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 107,
+"lf": 37,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.28,
+0.7,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 108,
+"lf": 38,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.28,
+0.7,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 109,
+"lf": 39,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.28,
+0.7,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 110,
+"lf": 40,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.28,
+0.7,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 111,
+"lf": 41,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.28,
+0.7,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 112,
+"lf": 42,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.28,
+0.7,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 113,
+"lf": 43,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.28,
+0.7,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 114,
+"lf": 44,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.28,
+0.7,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 115,
+"lf": 45,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.28,
+0.7,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 116,
+"lf": 46,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.28,
+0.7,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 117,
+"lf": 47,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.28,
+0.7,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 118,
+"lf": 48,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.28,
+0.7,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 119,
+"lf": 49,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 120,
+"lf": 50,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 121,
+"lf": 51,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 122,
+"lf": 52,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 123,
+"lf": 53,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 124,
+"lf": 54,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 125,
+"lf": 55,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 126,
+"lf": 56,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 127,
+"lf": 57,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 128,
+"lf": 58,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 129,
+"lf": 59,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 130,
+"lf": 60,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 131,
+"lf": 61,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 132,
+"lf": 62,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 133,
+"lf": 63,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 134,
+"lf": 64,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 135,
+"lf": 65,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 136,
+"lf": 66,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 137,
+"lf": 67,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 138,
+"lf": 68,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 139,
+"lf": 69,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 140,
+"lf": 70,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 141,
+"lf": 71,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 142,
+"lf": 72,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 143,
+"lf": 73,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 144,
+"lf": 74,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 145,
+"lf": 75,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 146,
+"lf": 76,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 147,
+"lf": 77,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 148,
+"lf": 78,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 149,
+"lf": 79,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 150,
+"lf": 80,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 151,
+"lf": 81,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 152,
+"lf": 82,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 153,
+"lf": 83,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 154,
+"lf": 84,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 155,
+"lf": 85,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 156,
+"lf": 86,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 157,
+"lf": 87,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 158,
+"lf": 88,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 159,
+"lf": 89,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 160,
+"lf": 90,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 161,
+"lf": 91,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 162,
+"lf": 92,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 163,
+"lf": 93,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 164,
+"lf": 94,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 165,
+"lf": 95,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 166,
+"lf": 96,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 167,
+"lf": 97,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"f": 168,
+"lf": 98,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+],
+"k": 1,
+"grip": "fist",
+"ref": {
+"pA": [
+-0.437,
+0.738,
+0.0
+],
+"pB": [
+0.18,
+0.72,
+0.0
+]
+}
 }
 },
 {
@@ -70,7 +6848,904 @@
 "expr": "surprised",
 "view": "front",
 "dir": 1,
-"t": 0.24,
+"f": 97,
+"lf": 20,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "surprised"
+},
+"k": 0.15
+},
+{
+"who": "man",
+"act": "lookSide",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 98,
+"lf": 21,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "surprised"
+},
+"k": 0.162
+},
+{
+"who": "man",
+"act": "lookSide",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 99,
+"lf": 22,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "surprised"
+},
+"k": 0.196
+},
+{
+"who": "man",
+"act": "lookSide",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 100,
+"lf": 23,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "surprised"
+},
+"k": 0.248
+},
+{
+"who": "man",
+"act": "lookSide",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 101,
+"lf": 24,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "surprised"
+},
+"k": 0.315
+},
+{
+"who": "man",
+"act": "lookSide",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 102,
+"lf": 25,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "surprised"
+},
+"k": 0.393
+},
+{
+"who": "man",
+"act": "lookSide",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 103,
+"lf": 26,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "surprised"
+},
+"k": 0.479
+},
+{
+"who": "man",
+"act": "lookSide",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 104,
+"lf": 27,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "surprised"
+},
+"k": 0.568
+},
+{
+"who": "man",
+"act": "lookSide",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 105,
+"lf": 28,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "surprised"
+},
+"k": 0.657
+},
+{
+"who": "man",
+"act": "lookSide",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 106,
+"lf": 29,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "surprised"
+},
+"k": 0.744
+},
+{
+"who": "man",
+"act": "lookSide",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 107,
+"lf": 30,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "surprised"
+},
+"k": 0.823
+},
+{
+"who": "man",
+"act": "lookSide",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 108,
+"lf": 31,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "surprised"
+},
+"k": 0.892
+},
+{
+"who": "man",
+"act": "lookSide",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 109,
+"lf": 32,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "surprised"
+},
+"k": 0.947
+},
+{
+"who": "man",
+"act": "lookSide",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 110,
+"lf": 33,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "surprised"
+},
+"k": 0.984
+},
+{
+"who": "man",
+"act": "lookSide",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 111,
+"lf": 34,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "surprised"
+},
+"k": 1.0
+},
+{
+"who": "man",
+"act": "lookSide",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 112,
+"lf": 35,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "lookSide",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 113,
+"lf": 36,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "lookSide",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 114,
+"lf": 37,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "lookSide",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 115,
+"lf": 38,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "lookSide",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 116,
+"lf": 39,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "lookSide",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 117,
+"lf": 40,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "lookSide",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 118,
+"lf": 41,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "lookSide",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 119,
+"lf": 42,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "lookSide",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 120,
+"lf": 43,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "lookSide",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 121,
+"lf": 44,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "lookSide",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 122,
+"lf": 45,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "lookSide",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 123,
+"lf": 46,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "lookSide",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 124,
+"lf": 47,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "lookSide",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 125,
+"lf": 48,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "lookSide",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 126,
+"lf": 49,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "lookSide",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 127,
+"lf": 50,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "lookSide",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 128,
+"lf": 51,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "lookSide",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 129,
+"lf": 52,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "lookSide",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 130,
+"lf": 53,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "lookSide",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 131,
+"lf": 54,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "lookSide",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 132,
+"lf": 55,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "lookSide",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 133,
+"lf": 56,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "lookSide",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 134,
+"lf": 57,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "lookSide",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 135,
+"lf": 58,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+}
+},
+{
+"who": "man",
+"act": "lookSide",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 136,
+"lf": 59,
+"pace": 1.45,
+"seed": 4.06,
 "cast": {
 "era": "1920s",
 "outfit": "scientist",
@@ -88,7 +7763,10 @@
 "expr": "happy",
 "view": "front",
 "dir": 1,
-"t": 0.24,
+"f": 97,
+"lf": 20,
+"pace": 1.45,
+"seed": 4.06,
 "cast": {
 "era": "1920s",
 "outfit": "scientist",
@@ -99,14 +7777,3226 @@
 "skin": 0.25
 }
 },
+"reach2": {
+"pA": [
+-0.361,
+0.783,
+0.0
+],
+"pB": [
+0.12,
+0.62,
+0.0
+],
+"k": 1,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 98,
+"lf": 21,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.361,
+0.783,
+0.0
+],
+"pB": [
+0.12,
+0.62,
+0.0
+],
+"k": 1,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 99,
+"lf": 22,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.361,
+0.783,
+0.0
+],
+"pB": [
+0.12,
+0.62,
+0.0
+],
+"k": 1,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 100,
+"lf": 23,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.361,
+0.783,
+0.0
+],
+"pB": [
+0.12,
+0.62,
+0.0
+],
+"k": 1,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 101,
+"lf": 24,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.361,
+0.783,
+0.0
+],
+"pB": [
+0.12,
+0.62,
+0.0
+],
+"k": 1,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 102,
+"lf": 25,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.361,
+0.783,
+0.0
+],
+"pB": [
+0.12,
+0.62,
+0.0
+],
+"k": 1,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 103,
+"lf": 26,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.361,
+0.783,
+0.0
+],
+"pB": [
+0.12,
+0.62,
+0.0
+],
+"k": 1,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 104,
+"lf": 27,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.361,
+0.783,
+0.0
+],
+"pB": [
+0.12,
+0.62,
+0.0
+],
+"k": 1,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 105,
+"lf": 28,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.361,
+0.783,
+0.0
+],
+"pB": [
+0.12,
+0.62,
+0.0
+],
+"k": 1,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 106,
+"lf": 29,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.361,
+0.783,
+0.0
+],
+"pB": [
+0.12,
+0.62,
+0.0
+],
+"k": 1,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 107,
+"lf": 30,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.361,
+0.783,
+0.0
+],
+"pB": [
+0.12,
+0.62,
+0.0
+],
+"k": 1,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 108,
+"lf": 31,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.361,
+0.783,
+0.0
+],
+"pB": [
+0.12,
+0.62,
+0.0
+],
+"k": 1,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 109,
+"lf": 32,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.361,
+0.783,
+0.0
+],
+"pB": [
+0.12,
+0.62,
+0.0
+],
+"k": 1,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 110,
+"lf": 33,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.361,
+0.783,
+0.0
+],
+"pB": [
+0.12,
+0.62,
+0.0
+],
+"k": 1,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 111,
+"lf": 34,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.361,
+0.783,
+0.0
+],
+"pB": [
+0.12,
+0.62,
+0.0
+],
+"k": 1,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 112,
+"lf": 35,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.361,
+0.783,
+0.0
+],
+"pB": [
+0.12,
+0.62,
+0.0
+],
+"k": 1,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 113,
+"lf": 36,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.361,
+0.783,
+0.0
+],
+"pB": [
+0.12,
+0.62,
+0.0
+],
+"k": 1,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 114,
+"lf": 37,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.361,
+0.783,
+0.0
+],
+"pB": [
+0.12,
+0.62,
+0.0
+],
+"k": 1,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 115,
+"lf": 38,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.361,
+0.783,
+0.0
+],
+"pB": [
+0.12,
+0.62,
+0.0
+],
+"k": 1,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 116,
+"lf": 39,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.361,
+0.783,
+0.0
+],
+"pB": [
+0.12,
+0.62,
+0.0
+],
+"k": 1,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 117,
+"lf": 40,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.361,
+0.783,
+0.0
+],
+"pB": [
+0.12,
+0.62,
+0.0
+],
+"k": 1,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 118,
+"lf": 41,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.361,
+0.783,
+0.0
+],
+"pB": [
+0.12,
+0.62,
+0.0
+],
+"k": 1,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 119,
+"lf": 42,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.361,
+0.783,
+0.0
+],
+"pB": [
+0.12,
+0.62,
+0.0
+],
+"k": 1,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 120,
+"lf": 43,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.361,
+0.783,
+0.0
+],
+"pB": [
+0.12,
+0.62,
+0.0
+],
+"k": 1,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 121,
+"lf": 44,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.361,
+0.783,
+0.0
+],
+"pB": [
+0.12,
+0.62,
+0.0
+],
+"k": 1,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 122,
+"lf": 45,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.361,
+0.783,
+0.0
+],
+"pB": [
+0.12,
+0.62,
+0.0
+],
+"k": 1,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 123,
+"lf": 46,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.361,
+0.783,
+0.0
+],
+"pB": [
+0.12,
+0.62,
+0.0
+],
+"k": 1,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 124,
+"lf": 47,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.361,
+0.783,
+0.0
+],
+"pB": [
+0.12,
+0.62,
+0.0
+],
+"k": 1,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 125,
+"lf": 48,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.361,
+0.783,
+0.0
+],
+"pB": [
+0.12,
+0.62,
+0.0
+],
+"k": 1,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 126,
+"lf": 49,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.361,
+0.783,
+0.0
+],
+"pB": [
+0.12,
+0.62,
+0.0
+],
+"k": 1,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 127,
+"lf": 50,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.361,
+0.783,
+0.0
+],
+"pB": [
+0.12,
+0.62,
+0.0
+],
+"k": 1,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 128,
+"lf": 51,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.361,
+0.783,
+0.0
+],
+"pB": [
+0.12,
+0.62,
+0.0
+],
+"k": 1,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 129,
+"lf": 52,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach2": {
+"pA": [
+-0.361,
+0.783,
+0.0
+],
+"pB": [
+0.12,
+0.62,
+0.0
+],
+"k": 1,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 130,
+"lf": 53,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.0,
 "reach": {
 "p": [
 -0.361,
 0.783,
 0.0
 ],
-"k": 1,
 "hand": "L",
+"k": 1.0,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 131,
+"lf": 54,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.0,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 1.0,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 132,
+"lf": 55,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.0,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 1.0,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 133,
+"lf": 56,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.0,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 1.0,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 134,
+"lf": 57,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.0,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 1.0,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 135,
+"lf": 58,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.0,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 1.0,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 136,
+"lf": 59,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.0,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 1.0,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 137,
+"lf": 60,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.0,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 1.0,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 138,
+"lf": 61,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.0,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 1.0,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 139,
+"lf": 62,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.0,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 1.0,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 140,
+"lf": 63,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.0,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 1.0,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 141,
+"lf": 64,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.0,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 1.0,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 142,
+"lf": 65,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.0,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 1.0,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 143,
+"lf": 66,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.0,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 1.0,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 144,
+"lf": 67,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.0,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 1.0,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 145,
+"lf": 68,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.0,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 1.0,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 146,
+"lf": 69,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.0,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 1.0,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 147,
+"lf": 70,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.0,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 1.0,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 148,
+"lf": 71,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.0,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 1.0,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 149,
+"lf": 72,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.0,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 1.0,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 150,
+"lf": 73,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.0,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 1.0,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 151,
+"lf": 74,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.0,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 1.0,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 152,
+"lf": 75,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.0,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 1.0,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 153,
+"lf": 76,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.0,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 1.0,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 154,
+"lf": 77,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.001,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 0.999,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 155,
+"lf": 78,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.003,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 0.997,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 156,
+"lf": 79,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.006,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 0.994,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 157,
+"lf": 80,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.01,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 0.99,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 158,
+"lf": 81,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.015,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 0.985,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 159,
+"lf": 82,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.021,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 0.979,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 160,
+"lf": 83,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.028,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 0.972,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 161,
+"lf": 84,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.036,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 0.964,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 162,
+"lf": 85,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.044,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 0.956,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 163,
+"lf": 86,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.053,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 0.947,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 164,
+"lf": 87,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.062,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 0.938,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 165,
+"lf": 88,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.072,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 0.928,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 166,
+"lf": 89,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.083,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 0.917,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 167,
+"lf": 90,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.093,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 0.907,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 168,
+"lf": 91,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.104,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 0.896,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 169,
+"lf": 92,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.115,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 0.885,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 170,
+"lf": 93,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.126,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 0.874,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 171,
+"lf": 94,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.137,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 0.863,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 172,
+"lf": 95,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.147,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 0.853,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 173,
+"lf": 96,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.158,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 0.842,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 174,
+"lf": 97,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.169,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 0.831,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 175,
+"lf": 98,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.179,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 0.821,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 176,
+"lf": 99,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.189,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 0.811,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 177,
+"lf": 100,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.198,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 0.802,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 178,
+"lf": 101,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.207,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 0.793,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 179,
+"lf": 102,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.215,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 0.785,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 180,
+"lf": 103,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.222,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 0.778,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 181,
+"lf": 104,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.229,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 0.771,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 182,
+"lf": 105,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.235,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 0.765,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 183,
+"lf": 106,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.24,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 0.76,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 184,
+"lf": 107,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.244,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 0.756,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 185,
+"lf": 108,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.247,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 0.753,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 186,
+"lf": 109,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.249,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 0.751,
+"grip": "point"
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 187,
+"lf": 110,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"from": {
+"act": "idle",
+"expr": "happy"
+},
+"k": 0.25,
+"reach": {
+"p": [
+-0.361,
+0.783,
+0.0
+],
+"hand": "L",
+"k": 0.75,
 "grip": "point"
 }
 },
@@ -116,7 +11006,10 @@
 "expr": "surprised",
 "view": "side",
 "dir": -1,
-"t": 0.6400000000000001,
+"f": 109,
+"lf": 20,
+"pace": 1.45,
+"seed": 3.8,
 "cast": {
 "era": "1920s",
 "outfit": "clerk",
@@ -130,11 +11023,1883 @@
 },
 {
 "who": "man",
-"act": "talk",
-"expr": "neutral",
-"view": "front",
-"dir": 1,
-"t": 0.24,
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 110,
+"lf": 21,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 111,
+"lf": 22,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 112,
+"lf": 23,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 113,
+"lf": 24,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 114,
+"lf": 25,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 115,
+"lf": 26,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 116,
+"lf": 27,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 117,
+"lf": 28,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 118,
+"lf": 29,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 119,
+"lf": 30,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 120,
+"lf": 31,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 121,
+"lf": 32,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 122,
+"lf": 33,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 123,
+"lf": 34,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 124,
+"lf": 35,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 125,
+"lf": 36,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 126,
+"lf": 37,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 127,
+"lf": 38,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 128,
+"lf": 39,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 129,
+"lf": 40,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 130,
+"lf": 41,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 131,
+"lf": 42,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 132,
+"lf": 43,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 133,
+"lf": 44,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 134,
+"lf": 45,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 135,
+"lf": 46,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 136,
+"lf": 47,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 137,
+"lf": 48,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 138,
+"lf": 49,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 139,
+"lf": 50,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 140,
+"lf": 51,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 141,
+"lf": 52,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 142,
+"lf": 53,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 143,
+"lf": 54,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 144,
+"lf": 55,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 145,
+"lf": 56,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 146,
+"lf": 57,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 147,
+"lf": 58,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 148,
+"lf": 59,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 149,
+"lf": 60,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 150,
+"lf": 61,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 151,
+"lf": 62,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 152,
+"lf": 63,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 153,
+"lf": 64,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 154,
+"lf": 65,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 155,
+"lf": 66,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 156,
+"lf": 67,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 157,
+"lf": 68,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 158,
+"lf": 69,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 159,
+"lf": 70,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 160,
+"lf": 71,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 161,
+"lf": 72,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 162,
+"lf": 73,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 163,
+"lf": 74,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 164,
+"lf": 75,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 165,
+"lf": 76,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 166,
+"lf": 77,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 167,
+"lf": 78,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 168,
+"lf": 79,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 169,
+"lf": 80,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 170,
+"lf": 81,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 171,
+"lf": 82,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 172,
+"lf": 83,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 173,
+"lf": 84,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 174,
+"lf": 85,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 175,
+"lf": 86,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 176,
+"lf": 87,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 177,
+"lf": 88,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 178,
+"lf": 89,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 179,
+"lf": 90,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 180,
+"lf": 91,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 181,
+"lf": 92,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 182,
+"lf": 93,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 183,
+"lf": 94,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 184,
+"lf": 95,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 185,
+"lf": 96,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 186,
+"lf": 97,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 187,
+"lf": 98,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 188,
+"lf": 99,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 189,
+"lf": 100,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 190,
+"lf": 101,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 191,
+"lf": 102,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 192,
+"lf": 103,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 193,
+"lf": 104,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 194,
+"lf": 105,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 195,
+"lf": 106,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 196,
+"lf": 107,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 197,
+"lf": 108,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 198,
+"lf": 109,
+"pace": 1.45,
+"seed": 3.8,
+"cast": {
+"era": "1920s",
+"outfit": "clerk",
+"body": {
+"hairCol": "#2a2018",
+"seed": "helper",
+"hair": "curly",
+"skin": 0.78
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "side",
+"dir": -1,
+"f": 199,
+"lf": 110,
+"pace": 1.45,
+"seed": 3.8,
 "cast": {
 "era": "1920s",
 "outfit": "clerk",
@@ -152,7 +12917,10 @@
 "expr": "happy",
 "view": "front",
 "dir": 1,
-"t": 0.0,
+"f": 90,
+"lf": 20,
+"pace": 1.45,
+"seed": 4.06,
 "cast": {
 "era": "1920s",
 "outfit": "scientist",
@@ -165,12 +12933,2678 @@
 },
 "reach": {
 "p": [
-0.26,
+0.221,
+0.752,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 91,
+"lf": 21,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.221,
+0.753,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 92,
+"lf": 22,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.222,
+0.756,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 93,
+"lf": 23,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.224,
+0.76,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 94,
+"lf": 24,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.226,
+0.766,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 95,
+"lf": 25,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.229,
+0.773,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 96,
+"lf": 26,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.233,
+0.782,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 97,
+"lf": 27,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.236,
+0.791,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 98,
+"lf": 28,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.241,
+0.802,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 99,
+"lf": 29,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.245,
+0.813,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 100,
+"lf": 30,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.25,
+0.825,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 101,
+"lf": 31,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.255,
+0.838,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 102,
+"lf": 32,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.261,
+0.851,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 103,
+"lf": 33,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.266,
+0.865,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 104,
+"lf": 34,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.272,
+0.879,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 105,
+"lf": 35,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.277,
+0.894,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 106,
+"lf": 36,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.283,
+0.908,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 107,
+"lf": 37,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.289,
+0.922,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 108,
+"lf": 38,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.295,
+0.936,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 109,
+"lf": 39,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.3,
+0.95,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 110,
+"lf": 40,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.305,
+0.964,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 111,
+"lf": 41,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.311,
+0.977,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 112,
+"lf": 42,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.316,
+0.989,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 113,
+"lf": 43,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.32,
+1.0,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 114,
+"lf": 44,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.324,
+1.011,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 115,
+"lf": 45,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.328,
+1.02,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 116,
+"lf": 46,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.332,
+1.029,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 117,
+"lf": 47,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.334,
+1.036,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 118,
+"lf": 48,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.337,
+1.042,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 119,
+"lf": 49,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.338,
+1.046,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 120,
+"lf": 50,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.34,
+1.049,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 121,
+"lf": 51,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.34,
 1.05,
 0.0
 ],
-"k": 1,
 "hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 122,
+"lf": 52,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.34,
+1.05,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 123,
+"lf": 53,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.34,
+1.05,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 124,
+"lf": 54,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.34,
+1.05,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 125,
+"lf": 55,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.34,
+1.05,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 126,
+"lf": 56,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.34,
+1.05,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 127,
+"lf": 57,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.34,
+1.05,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 128,
+"lf": 58,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.34,
+1.05,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 129,
+"lf": 59,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.34,
+1.05,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 130,
+"lf": 60,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.34,
+1.05,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 131,
+"lf": 61,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.34,
+1.05,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 132,
+"lf": 62,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.34,
+1.05,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 133,
+"lf": 63,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.34,
+1.05,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 134,
+"lf": 64,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.34,
+1.05,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 135,
+"lf": 65,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.34,
+1.05,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 136,
+"lf": 66,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.34,
+1.05,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 137,
+"lf": 67,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.34,
+1.05,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 138,
+"lf": 68,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.34,
+1.05,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 139,
+"lf": 69,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.34,
+1.05,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 140,
+"lf": 70,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.34,
+1.05,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 141,
+"lf": 71,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.34,
+1.05,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 142,
+"lf": 72,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.34,
+1.05,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 143,
+"lf": 73,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.34,
+1.05,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 144,
+"lf": 74,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.34,
+1.05,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 145,
+"lf": 75,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.34,
+1.05,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 146,
+"lf": 76,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.34,
+1.05,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 147,
+"lf": 77,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.34,
+1.051,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 148,
+"lf": 78,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.34,
+1.051,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 149,
+"lf": 79,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.34,
+1.051,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 150,
+"lf": 80,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.34,
+1.052,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 151,
+"lf": 81,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.34,
+1.052,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 152,
+"lf": 82,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.34,
+1.053,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 153,
+"lf": 83,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.339,
+1.054,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 154,
+"lf": 84,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.339,
+1.054,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 155,
+"lf": 85,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.339,
+1.055,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 156,
+"lf": 86,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.339,
+1.056,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 157,
+"lf": 87,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.339,
+1.056,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 158,
+"lf": 88,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.339,
+1.057,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 159,
+"lf": 89,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.339,
+1.058,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 160,
+"lf": 90,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.339,
+1.059,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 161,
+"lf": 91,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.339,
+1.06,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 162,
+"lf": 92,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.339,
+1.06,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 163,
+"lf": 93,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.338,
+1.061,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 164,
+"lf": 94,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.338,
+1.062,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 165,
+"lf": 95,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.338,
+1.063,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 166,
+"lf": 96,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.338,
+1.063,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 167,
+"lf": 97,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.338,
+1.064,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 168,
+"lf": 98,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.338,
+1.065,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 169,
+"lf": 99,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.338,
+1.065,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 170,
+"lf": 100,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.338,
+1.066,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 171,
+"lf": 101,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.338,
+1.066,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 172,
+"lf": 102,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.338,
+1.067,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 173,
+"lf": 103,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.338,
+1.067,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 174,
+"lf": 104,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.338,
+1.067,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 175,
+"lf": 105,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.338,
+1.067,
+0.0
+],
+"hand": "R",
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 176,
+"lf": 106,
+"pace": 1.45,
+"seed": 4.06,
+"cast": {
+"era": "1920s",
+"outfit": "scientist",
+"body": {
+"hairCol": "#8a8580",
+"seed": "fleming",
+"hair": "curly",
+"skin": 0.25
+}
+},
+"reach": {
+"p": [
+0.338,
+1.067,
+0.0
+],
+"hand": "R",
+"k": 1,
 "grip": "fist"
 }
 }
