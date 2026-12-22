@@ -77,15 +77,22 @@ class Shaft(unittest.TestCase):
     """an axe held in both fists points where the action says (0 = the way the person faces, negative = up), for people facing left too: it once swung to the mirror side."""
     def test_axe_direction(self):
         import json, props_held
-        F = os.path.join(HERE, '..', '..', '..', 'film', 'otis_1854'); J = lambda n: json.load(open(os.path.join(F, n))); cast = kc.Cast(J('scene_specs/hall.json')['cast_dir']); n = 0
+        F = os.path.join(HERE, '..', '..', '..', 'film', 'otis_1854'); J = lambda n: json.load(open(os.path.join(F, n))); cast = kc.Cast(J('scene_specs/hall.json')['cast_dir']); seen = set()
         for s in J('shots.json')['shots']:
             c = s['characters'].get('cutter')
             if not c or not (c.get('held') or {}).get('shaft'): continue
             cam = tuple(s['camera']['loc']); pos = tuple(c['pos']); yaw = math.atan2(c['face'][0] - pos[0], -(c['face'][1] - pos[1])); d = dict(act=c['act'], expr=c['expr'], t=c.get('t', 0), seat=None); d.update({k: c[k] for k in ('hands', 'grip', 'view', 'dir') if k in c})
             cast.place('cutter', d, pos, yaw, cam, scale=1.2); props_held.attach(cast, 'cutter', c['held'], cam, 1.2, c['dir']); bpy.context.view_layer.update(); live = cast.live['cutter']; root = [o for o in live if o.get('held_by')][0]
-            v = (live[0].matrix_world.to_3x3().inverted() @ root.matrix_world.to_3x3() @ Vector((1, 0, 0))).normalized(); a = math.radians(c['held']['deg']); n += 1
+            v = (live[0].matrix_world.to_3x3().inverted() @ root.matrix_world.to_3x3() @ Vector((1, 0, 0))).normalized(); a = math.radians(c['held']['deg']); seen.add(c['phase'])
             self.assertGreater(v.x * c['dir'] * math.cos(a) - v.z * math.sin(a), .7, (s['id'], c['phase'], tuple(v)))
-        self.assertGreater(n, 3)
+        self.assertLessEqual({'anticipation', 'contact'}, seen)   # raised and landed
+
+    def test_camera_drift_stops_at_a_fence(self):
+        sys.path.insert(0, os.path.join(HERE, '..', 'scenes')); import export_shots as ex
+        bpy.ops.wm.read_factory_settings(use_empty=True); s = dict(id='shot_001', duration=3); a = dict(eye=[0, 1, 5], aim=[0, 1, 0], lens=35); sc = bpy.context.scene
+        q = ex.drift(sc, s, a, a); self.assertGreater(q[0]['eye'][2], 5.3); self.assertLess(q[1]['eye'][2], 4.7)
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(0, -5.2, 1)); bpy.context.object.scale = (6, .02, 3); bpy.context.view_layer.update()
+        q = ex.drift(sc, s, a, a); self.assertLess(q[0]['eye'][2], 5.2); self.assertLess(q[1]['eye'][2], 4.7)
 
 if __name__ == '__main__':
     unittest.main(argv=[sys.argv[0]], verbosity=1)

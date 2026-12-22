@@ -159,11 +159,25 @@ def states(sc, ctx, sh, s, out, tmp, eyes):
     return dict(states=dict(rows=[[m[0], m[2] if len(m) > 2 else 0, m[3] if len(m) > 3 else 'both'] for m in a['moves']]))
 
 
-def drift(s, a, b):
-    """a camera nobody moves still lives: 6 % closer each second and a slow arc of 2.5 % to one side, half before the still and half after, at most 16 %. Not for a shot that asks to be locked off"""
+def free(sc, a, q):
+    """nothing stands between the still's camera and this one, nor within .25 m in front of its glass"""
+    dg = bpy.context.evaluated_depsgraph_get(); back = lambda p: Vector((p[0], -p[2], p[1])); A, Q = back(a['eye']), back(q['eye']); f = (back(q['aim']) - Q).normalized(); r = f.cross(Vector((0, 0, 1))).normalized(); u = r.cross(f)
+    def hit(o, d, L):
+        while L > 0:
+            ok, h, _, _, ob, _ = sc.ray_cast(dg, o, d, distance=L)
+            if not ok: return False
+            if not ob.hide_render: return True
+            L -= (h - o).length + .002; o = h + d * .002
+        return False
+    v = Q - A; t = 12.45 / q['lens']
+    return not hit(A, v.normalized(), v.length) and not any(hit(Q, (f + r * t * x * .5625 + u * t * y).normalized(), .25) for x in (-1, -.5, 0, .5, 1) for y in (-1, -.5, 0, .5, 1))
+
+
+def drift(sc, s, a, b):
+    """a camera nobody moves still lives: 6 % closer each second and a slow arc of 2.5 % to one side, half before the still and half after, at most 16 %, and less where something is in the way: the director cleared the still's place only. Not for a shot that asks to be locked off"""
     if a != b or 'locked_off' in (s.get('craft') or []): return a, b
     K = min(.16, .06 * s['duration']) / 2; side = 1 if int(s['id'][-3:]) % 2 else -1; f = [t - e for e, t in zip(a['eye'], a['aim'])]
-    go = lambda k: {**a, 'eye': [round(e + v * k + w * k * .42 * side, 4) for e, v, w in zip(a['eye'], f, (-f[2], 0, f[0]))]}; return go(-K), go(K)
+    go = lambda k: {**a, 'eye': [round(e + v * k + w * k * .42 * side, 4) for e, v, w in zip(a['eye'], f, (-f[2], 0, f[0]))]}; ok = lambda K: next((q for q in (go(K), go(K / 2), go(K / 4)) if free(sc, a, q)), a); return ok(-K), ok(K)
 
 
 if __name__ == '__main__':
@@ -184,7 +198,7 @@ if __name__ == '__main__':
             keep = os.environ.get('KEEP_SETS') and os.path.exists(os.path.join(out, f'sky_{loc}.hdr')) and os.path.exists(os.path.join(out, f'set_{loc}.glb'))   # KEEP_SETS=1: only the shots changed, the place and its light stay
             if not keep: k = write_glb(sc, os.path.join(out, f'set_{loc}.glb'), tmp, lambda o: o in fixed, eyes); write_sky(sc, os.path.join(out, f'sky_{loc}.hdr')); print('SET', loc, k, 'objects', flush=True)
             k = (sh.get('light_mod') or {}).get('key_scale', 1); M['places'][loc] = dict(theme=th, tint=R['grade'][1], sat=R['grade'][2], lamps=[{**l, 'intensity': l['intensity'] / k} if l['type'] == 'SUN' else l for l in lamps(sc)], exposure=2 ** sc.view_settings.exposure, interior=R['kind'] == 'int', own_sun=bool(R.get('env_sun')))
-        mv = moving(ctx, sh, s, out); write_glb(sc, os.path.join(out, s['id'] + '.glb'), tmp, lambda o: o not in fixed, eyes); sts = states(sc, ctx, sh, s, out, tmp, eyes); c, e = s['camera'], {**s['camera'], **(s.get('camera_end') or {})}; cam = lambda q: dict(eye=kit(q['loc']), aim=kit(q['tgt']), lens=q['lens'], roll=q.get('roll', 0)); lm = sh.get('light_mod') or {}; ca, cb_ = drift(s, cam(c), cam(e)) if ctx.cast is None or ctx.cast.tracks else (cam(c), cam(e))
+        mv = moving(ctx, sh, s, out); write_glb(sc, os.path.join(out, s['id'] + '.glb'), tmp, lambda o: o not in fixed, eyes); sts = states(sc, ctx, sh, s, out, tmp, eyes); c, e = s['camera'], {**s['camera'], **(s.get('camera_end') or {})}; cam = lambda q: dict(eye=kit(q['loc']), aim=kit(q['tgt']), lens=q['lens'], roll=q.get('roll', 0)); lm = sh.get('light_mod') or {}; ca, cb_ = drift(sc, s, cam(c), cam(e)) if ctx.cast is None or ctx.cast.tracks else (cam(c), cam(e))
         lock = open(mf + '.lock', 'w'); fcntl.flock(lock, fcntl.LOCK_EX); mine = M['places'][loc]; M = read(); M['places'][loc] = mine   # another place may have written meanwhile
         M['shots'] = sorted([x for x in M['shots'] if x['id'] != s['id']] + [dict(id=s['id'], place=loc, start=s['start'], duration=s['duration'], a=ca, b=cb_, still=s.get('still') or .5, move=mv, **sts, fstop=c['fstop'], focus=c['focus'], sat=(lm.get('grade') or {}).get('sat_mul', 1), haze=(lm.get('grade') or {}).get('haze_scale', 1), key=lm.get('key_scale', 1), curve=s.get('time_curve'))], key=lambda x: x['start'])
         json.dump(M, open(mf + '.new', 'w'), indent=1); os.replace(mf + '.new', mf); lock.close(); print('SHOT', s['id'], flush=True)

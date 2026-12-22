@@ -28,7 +28,7 @@
    "environment": "hall",
    "character_action": "lady: idle (worried); gent: idle (worried); rose: idle (worried); dandy: idle (worried); kid: idle (worried); porter: idle (worried); showman: idle (worried); clerk: idle (worried); otis: proud (neutral); cutter: idle (neutral)",
    "object_action": "over the heads of a crowd a man stands on a raised platform while a second man lifts an axe beside his rope",
-   "camera_framing": "LOW 22mm -> TWO 23mm",
+   "camera_framing": "LOW 22mm -> TWO 20mm",
    "camera_movement": "push -> track",
    "duration_s": 3.26,
    "sound_event": "crowd hush; large hall murmur; rope creak",

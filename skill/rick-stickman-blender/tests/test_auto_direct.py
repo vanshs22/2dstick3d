@@ -12,7 +12,7 @@ B = lambda **k: [dict(s=0, place='lab', shots=[dict(dict(size='MS', event='he st
 
 class T(unittest.TestCase):
     def test_story(self):
-        J = run(); S = [s for s in J['shots']]; lab = ad.eb.layout('laboratory'); self.assertEqual(len(S), 9)
+        J = run(); S = [s for s in J['shots']]; lab = ad.eb.layout('laboratory'); self.assertEqual(len(S), 7)   # seven lines: one has two pictures, one runs on under the picture before
         for s in S:
             self.assertGreater(s['score'], .3, s['note']); x, y, z = s['cam']['loc']; b = lab['bounds']; self.assertTrue(b[0] <= x <= b[1] and b[2] <= y <= b[3] and z > lab['z'])
             for p in s['people'].values(): self.assertLess(abs(p['pos'][2] - lab['z']), .15)   # feet on the floor
