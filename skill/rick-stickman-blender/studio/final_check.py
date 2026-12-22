@@ -58,7 +58,7 @@ XF = dict(dissolve='fade', dip_black='fadeblack', dip_white='fadewhite', flash='
 
 def animatic(S, stills, out, total, film=None):
     """film: the drawn video in place of the stills; a shot that dissolves away holds its last picture for that long"""
-    a, f, D = [], [], .2; cur = None; name = 'film' if film else 'animatic'
+    a, f, D = [], [], .28; cur = None; name = 'film' if film else 'animatic'
     for i, s in enumerate(S): d = round((s['start'] + s['duration']) * FPS) / FPS - round(s['start'] * FPS) / FPS + (D if i + 1 < len(S) and S[i + 1]['transition'] in XF else 0); k0 = round(s['start'] * FPS); k1 = round((s['start'] + s['duration']) * FPS); cut = f"setpts=PTS-STARTPTS,trim=end_frame={k1 - k0},tpad=stop_mode=clone:stop_duration={D},trim=duration={d:.4f}," if film else ''; a += ['-ss', f'{max(0, k0 - .5) / FPS:.4f}', '-t', f'{(k1 - k0 + 1) / FPS:.4f}', '-i', film] if film else ['-loop', 1, '-framerate', FPS, '-t', f'{d:.4f}', '-i', f"{stills}/{s['id']}.png"]; f.append(f'[{i}:v]{cut}scale=1080:1920:flags=lanczos,setsar=1,format=yuv420p,settb=1/{FPS}[p{i}]')
     cur = 'p0'
     for i, s in enumerate(S[1:], 1): t = round(s['start'] * FPS) / FPS; f.append(f'[{cur}][p{i}]xfade=transition={XF[s["transition"]]}:duration={D}:offset={t:.4f}[q{i}]' if s['transition'] in XF else f'[{cur}][p{i}]concat=n=2:v=1:a=0,settb=1/{FPS}[q{i}]'); cur = f'q{i}'

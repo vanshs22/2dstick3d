@@ -235,5 +235,9 @@ def run(d, place, M, rays, only):
 
 if __name__ == '__main__':
     import argparse; ap = argparse.ArgumentParser(); ap.add_argument('dir'); ap.add_argument('places', nargs='*'); ap.add_argument('--rays', type=int, default=48); ap.add_argument('--shots', default=''); a = ap.parse_args(); M = json.load(open(f'{a.dir}/manifest.json')); only = [x for x in a.shots.split(',') if x]
+    P = [p for p in a.places or list(M['places']) if not only or any(s['id'] in only and s['place'] == p for s in M['shots'])]
+    if len(P) > 1:   # places know nothing of each other: three at a time
+        import subprocess; from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(min(3, os.cpu_count() or 1)) as X: sys.exit(max(X.map(lambda p: abs(subprocess.call([sys.executable, __file__, a.dir, p, '--rays', str(a.rays), '--shots', a.shots])), P)))
     for p in a.places or list(M['places']):
         if not only or any(s['id'] in only and s['place'] == p for s in M['shots']): run(a.dir, p, M, a.rays, only)
