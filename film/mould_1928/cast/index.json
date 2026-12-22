@@ -3,7 +3,7 @@
 "fleming|lookSide|worried|front|1|0.3": 1,
 "fleming|idle|neutral|front|1|0.0|R-0.44,0.78fist": 2,
 "fleming|lookSide|surprised|front|1|0.3": 3,
-"fleming|point|happy|front|1|0.3": 4,
+"fleming|idle|happy|front|1|0.3|L-0.36,0.78point": 4,
 "helper|idle|surprised|side|-1|0.8": 5,
 "helper|talk|neutral|front|1|0.3": 6,
 "fleming|idle|happy|front|1|0.0|R0.26,1.05fist": 7

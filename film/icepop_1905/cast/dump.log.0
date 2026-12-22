@@ -1,0 +1,61 @@
+Remotion root directory: /home/user/2dstick3d/experimental/mromi_style/kit
+Applied configuration from /home/user/2dstick3d/experimental/mromi_style/kit/remotion.config.ts.
+Checking if src/index.ts is the entry file
+Entry point = /home/user/2dstick3d/experimental/mromi_style/kit/src/index.ts (argument passed - found in cwd)
+Ensuring browser executable
+Ensured browser is available.
+[openBrowser()] Opening browser: gl = null, executable = /home/user/2dstick3d/experimental/mromi_style/kit/node_modules/.remotion/chrome-headless-shell/158.0.8127.2-remotion-v3/linux64/chrome-headless-shell-linux64/chrome-headless-shell, enableMultiProcessOnLinux = true
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093012649.67 MB
+Memory reported by /proc/meminfo MemAvailable: 14558.24 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+Available memory: 14558.24 MiB (/proc/meminfo MemAvailable, bounded by remaining cgroup memory)
+Using setpriv --pdeathsig SIGKILL so the browser is killed if the Node parent process dies (Linux).
+Bundling 6%
+Bundling 16%
+Bundling 43%
+Bundling 54%
+Bundling 65%
+Bundling 71%
+Bundling 76%
+Bundling 81%
+Bundling 87%
+Bundling 92%
+Bundling 98%
+Bundling 100%
+Bundling done in 5402ms
+Copying done in 0ms
+Getting composition
+Bundled under /tmp/remotion-webpack-bundle-1NhtOk
+Created directory for temporary files /tmp/remotion-v4.0.548-assets9pnhatftua
+Detected differing memory amounts:
+Memory reported by CGroup: 8796093011256.52 MB
+Memory reported by /proc/meminfo MemAvailable: 13206.45 MB
+You might have inadvertently set the --memory flag of `docker run` to a value that is higher than the global Docker memory limit.
+Using the lower amount of memory for calculation.
+Available memory: 13206.45 MiB (/proc/meminfo MemAvailable, bounded by remaining cgroup memory)
+[Tab 0, node_modules/three/examples/jsm/loaders/RGBELoader.js:8] RGBELoader has been deprecated. Please use HDRLoader instead.
+[Tab 0, node_modules/three/examples/jsm/loaders/RGBELoader.js:8] RGBELoader has been deprecated. Please use HDRLoader instead.
+[Tab 0, node_modules/three/examples/jsm/loaders/RGBELoader.js:8] RGBELoader has been deprecated. Please use HDRLoader instead.
+[Tab 0, node_modules/three/examples/jsm/loaders/RGBELoader.js:8] RGBELoader has been deprecated. Please use HDRLoader instead.
+[Tab 0, node_modules/three/examples/jsm/loaders/RGBELoader.js:8] RGBELoader has been deprecated. Please use HDRLoader instead.
+[Tab 0, delayRender()] "Loading root component - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 0ms
+[http://localhost:3001/public/models/toaster/toaster.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3001/public/models/crucible_furnace/crucible_furnace.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3001/public/models/dirt_pit/dirt_pit.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3001/public/models/shovel/shovel.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3001/public/models/plastic_pile/plastic_pile.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3001/public/models/potato/potato.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3001/public/models/snail/snail.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3001/public/models/toaster_parts/toaster_parts.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3001/public/models/five_materials/five_materials.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3001/public/models/wall_socket/wall_socket.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3001/public/models/plug/plug.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[http://localhost:3001/public/models/toast/toast.gltf] Failed to load resource: the server responded with a status of 404 (Not Found)
+[Tab 0, delayRender()] "luts" handle was cleared after 470ms
+[Tab 0, delayRender()] "hdri" handle was cleared after 3317ms
+[http://localhost:3001/public/models/wall_clock/textures/wall_clock_arm_1k.jpg] Failed to load resource: the server responded with a status of 404 (Not Found)
+[Tab 0, delayRender()] "Waiting for root component to load - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 7ms
+[Tab 0, node_modules/its-fine/dist/index.js:64] THREE.GLTFLoader: Couldn't load texture textures/wall_clock_arm_1k.jpg
+[Tab 0, delayRender()] "pbr textures" handle was cleared after 6170ms

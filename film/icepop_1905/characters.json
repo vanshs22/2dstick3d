@@ -1,0 +1,86 @@
+{
+ "frank": {
+  "id": "frank",
+  "role": "inventor aged eleven",
+  "costume": "cap and braces",
+  "cast": {
+   "era": "1910s",
+   "outfit": "child",
+   "body": {
+    "hairCol": "#a8442a",
+    "seed": "frank"
+   }
+  },
+  "who": "kid",
+  "age_range": "adult",
+  "height_m": 1.75,
+  "personality": "",
+  "emotional_range": "",
+  "distinctive": "flat cap, red hair",
+  "period_context": "1905, San Francisco Bay, California; wardrobe era 1920s"
+ },
+ "pop": {
+  "id": "pop",
+  "year": 1923,
+  "role": "the inventor grown up",
+  "costume": "suit",
+  "cast": {
+   "era": "1920s",
+   "outfit": "gentleman",
+   "body": {
+    "hairCol": "#8a3a26",
+    "seed": "frankold"
+   }
+  },
+  "who": "man",
+  "age_range": "adult",
+  "height_m": 1.75,
+  "personality": "",
+  "emotional_range": "",
+  "distinctive": "red hair, hat",
+  "period_context": "1905, San Francisco Bay, California; wardrobe era 1920s"
+ },
+ "son": {
+  "id": "son",
+  "year": 1923,
+  "role": "his son",
+  "costume": "shorts",
+  "cast": {
+   "era": "1920s",
+   "outfit": "child",
+   "body": {
+    "hairCol": "#3a2a22",
+    "seed": "son"
+   }
+  },
+  "who": "kid",
+  "age_range": "adult",
+  "height_m": 1.75,
+  "personality": "",
+  "emotional_range": "",
+  "distinctive": "dark hair",
+  "period_context": "1905, San Francisco Bay, California; wardrobe era 1920s"
+ },
+ "girl": {
+  "id": "girl",
+  "year": 1923,
+  "role": "his daughter",
+  "costume": "shirt",
+  "cast": {
+   "era": "1920s",
+   "outfit": "child",
+   "body": {
+    "hairCol": "#e0b050",
+    "hair": "pigtails",
+    "seed": "girl"
+   }
+  },
+  "who": "kid",
+  "age_range": "adult",
+  "height_m": 1.75,
+  "personality": "",
+  "emotional_range": "",
+  "distinctive": "fair hair",
+  "period_context": "1905, San Francisco Bay, California; wardrobe era 1920s"
+ }
+}

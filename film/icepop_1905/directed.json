@@ -116,7 +116,7 @@
    "to": null,
    "move": "none",
    "score": 0.95,
-   "note": "rich 0.97 layers 1.00 biggest 0.32 near 0.00 sky 0.32 az 24",
+   "note": "rich 0.96 layers 1.00 biggest 0.33 near 0.00 sky 0.33 az 24",
    "spec": {
     "size": "WS",
     "who": {
@@ -196,7 +196,7 @@
    "to": null,
    "move": "none",
    "score": 0.87,
-   "note": "rich 1.02 layers 1.00 biggest 0.26 near 0.00 sky 0.26 az 24",
+   "note": "rich 1.01 layers 1.00 biggest 0.27 near 0.00 sky 0.27 az 24",
    "spec": {
     "at": "stirring",
     "size": "MCU",
@@ -268,8 +268,8 @@
    },
    "to": null,
    "move": "none",
-   "score": 1.06,
-   "note": "rich 1.00 layers 1.00 biggest 0.29 near 0.17 sky 0.29 az 24",
+   "score": 1.05,
+   "note": "rich 0.99 layers 1.00 biggest 0.29 near 0.17 sky 0.29 az 24",
    "spec": {
     "size": "MWS",
     "who": {
@@ -327,7 +327,7 @@
    },
    "to": null,
    "move": "none",
-   "score": 1.78,
+   "score": 1.77,
    "note": "rich 0.90 layers 1.00 biggest 0.32 near 0.00 sky 0.32 az 0",
    "spec": {
     "size": "WS",
@@ -343,14 +343,14 @@
    "focus": "frank",
    "box": [
     [
-     1.3,
-     8.79,
-     1.045
+     0.58,
+     8.07,
+     0.265
     ],
     [
-     2.3,
-     9.29,
-     2.051
+     1.58,
+     8.57,
+     1.271
     ]
    ],
    "people": {
@@ -361,9 +361,9 @@
      "action": "look",
      "phase": "main",
      "pos": [
-      1.8,
-      9.04,
-      0.8
+      1.08,
+      8.32,
+      0.02
      ],
      "face": [
       1.384,
@@ -374,27 +374,27 @@
    "assets": [],
    "cam": {
     "loc": [
-     -0.215,
-     7.225,
-     1.283
+     1.08,
+     11.188,
+     0.813
     ],
     "target": [
-     1.8,
-     9.04,
-     1.426
+     1.08,
+     8.582,
+     0.768
     ],
     "lens": 28,
     "fstop": 4,
     "focus_on": [
-     1.8,
-     9.04,
-     1.664
+     1.08,
+     8.32,
+     0.884
     ]
    },
    "to": null,
    "move": "none",
-   "score": 1.01,
-   "note": "rich 1.01 layers 0.75 biggest 0.23 near 0.00 sky 0.23 az 312",
+   "score": 0.83,
+   "note": "rich 0.74 layers 1.00 biggest 0.40 near 0.00 sky 0.40 az 180",
    "spec": {
     "size": "MS",
     "who": {
@@ -429,9 +429,9 @@
    "assets": [],
    "cam": {
     "loc": [
-     1.384,
-     8.105,
-     1.213
+     1.951,
+     8.232,
+     1.054
     ],
     "target": [
      1.384,
@@ -448,8 +448,8 @@
    },
    "to": null,
    "move": "none",
-   "score": 1.23,
-   "note": "rich 0.87 layers 0.50 biggest 0.24 near 0.00 sky 0.00 az 0",
+   "score": 1.31,
+   "note": "rich 1.01 layers 0.50 biggest 0.23 near 0.00 sky 0.00 az 36",
    "spec": {
     "at": "solid",
     "size": "ECU",
@@ -529,7 +529,7 @@
    "to": null,
    "move": "none",
    "score": 0.87,
-   "note": "rich 0.95 layers 1.00 biggest 0.25 near 0.00 sky 0.25 az 348",
+   "note": "rich 0.94 layers 1.00 biggest 0.25 near 0.00 sky 0.25 az 348",
    "spec": {
     "size": "MS",
     "who": {
@@ -616,7 +616,7 @@
    "to": null,
    "move": "none",
    "score": 1.17,
-   "note": "rich 1.03 layers 0.75 biggest 0.20 near 0.00 sky 0.20 az 12",
+   "note": "rich 1.04 layers 0.75 biggest 0.20 near 0.00 sky 0.20 az 12",
    "spec": {
     "size": "CU",
     "who": {
@@ -682,12 +682,12 @@
    "cam": {
     "loc": [
      0.05,
-     -0.35,
-     0.999
+     -0.347,
+     0.82
     ],
     "target": [
      -0.07,
-     2.211,
+     2.207,
      1.007
     ],
     "lens": 24,
@@ -700,8 +700,8 @@
    },
    "to": null,
    "move": "none",
-   "score": 1.08,
-   "note": "rich 0.99 layers 0.50 biggest 0.20 near 0.00 sky 0.00 az 0",
+   "score": 1.07,
+   "note": "rich 0.99 layers 0.50 biggest 0.17 near 0.00 sky 0.00 az 0",
    "spec": {
     "size": "MWS",
     "who": {
@@ -722,12 +722,12 @@
    "focus": "son",
    "box": [
     [
-     -1.53,
+     -1.05,
      1.96,
      0.228
     ],
     [
-     -0.53,
+     -0.05,
      2.46,
      1.275
     ]
@@ -753,12 +753,12 @@
      "action": "hold_up",
      "phase": "main",
      "pos": [
-      -1.03,
+      -0.55,
       2.21,
       0.024
      ],
      "face": [
-      1.01,
+      0.53,
       2.21
      ]
     },
@@ -769,12 +769,12 @@
      "action": "cheer",
      "phase": "main",
      "pos": [
-      1.01,
+      0.53,
       2.21,
       0.024
      ],
      "face": [
-      -1.03,
+      -0.55,
       2.21
      ]
     }
@@ -782,9 +782,9 @@
    "assets": [],
    "cam": {
     "loc": [
-     1.116,
-     -3.089,
-     0.846
+     1.556,
+     -1.307,
+     0.819
     ],
     "target": [
      -0.01,
@@ -794,15 +794,15 @@
     "lens": 20,
     "fstop": 5.6,
     "focus_on": [
-     -1.03,
+     -0.55,
      2.21,
      0.888
     ]
    },
    "to": null,
    "move": "none",
-   "score": -0.04,
-   "note": "rich 0.81 layers 0.75 biggest 0.37 near 0.19 sky 0.00 az 12",
+   "score": 0.42,
+   "note": "rich 0.91 layers 0.75 biggest 0.29 near 0.04 sky 0.00 az 24",
    "spec": {
     "size": "TWO",
     "focus": "son",

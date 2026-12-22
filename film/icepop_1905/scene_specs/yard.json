@@ -1,0 +1,242 @@
+{
+ "id": "yard",
+ "template": "env",
+ "theme": "warm_afternoon",
+ "seed": 7,
+ "res": [
+  360,
+  640
+ ],
+ "samples": 24,
+ "subjects": {
+  "frank": [
+   [
+    0.34,
+    8.79,
+    0.026
+   ],
+   [
+    1.34,
+    9.29,
+    1.291
+   ]
+  ],
+  "frank#2": [
+   [
+    0.34,
+    8.79,
+    0.434
+   ],
+   [
+    1.34,
+    9.29,
+    1.264
+   ]
+  ],
+  "frank#3": [
+   [
+    -0.98,
+    8.79,
+    0.02
+   ],
+   [
+    0.02,
+    9.29,
+    1.285
+   ]
+  ]
+ },
+ "assets": [
+  {
+   "kind": "crate",
+   "at": [
+    1.68,
+    9.04
+   ],
+   "yaw": 0,
+   "z": 0.02,
+   "opts": {},
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  },
+  {
+   "kind": "soda_glass",
+   "at": [
+    1.384,
+    9.01
+   ],
+   "yaw": 0,
+   "z": 0.8,
+   "opts": {},
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  }
+ ],
+ "shots": [
+  {
+   "id": "shot_002",
+   "shot": "WS",
+   "subject": "frank",
+   "purpose": "process: In 1905, the story goes, Frank Epperson was eleven, and stirring himse",
+   "camera": {
+    "loc": [
+     2.173,
+     6.188,
+     0.713
+    ],
+    "target": [
+     0.901,
+     9.044,
+     0.898
+    ],
+    "lens": 26,
+    "fstop": 8,
+    "focus": 3.153
+   },
+   "faces": [],
+   "also": [],
+   "assets": [],
+   "narration": "In 1905, the story goes, Frank Epperson was eleven, and stirring himself a soda.",
+   "chars": [
+    {
+     "id": "frank",
+     "act": "lean",
+     "expr": "happy",
+     "roll": 6,
+     "hands": {
+      "R": [
+       1.303,
+       9.04,
+       0.8
+      ]
+     },
+     "grip": "fist",
+     "action": "operate",
+     "phase": "contact",
+     "pos": [
+      0.84,
+      9.04,
+      0.026
+     ],
+     "face": [
+      1.384,
+      9.01
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_003",
+   "shot": "MCU",
+   "subject": "frank#2",
+   "purpose": "process: In 1905, the story goes, Frank Epperson was eleven, and stirring himse",
+   "camera": {
+    "loc": [
+     2.142,
+     6.116,
+     0.681
+    ],
+    "target": [
+     0.943,
+     9.086,
+     0.849
+    ],
+    "lens": 32,
+    "fstop": 3.2,
+    "focus": 3.208
+   },
+   "faces": [],
+   "also": [
+    "frank"
+   ],
+   "assets": [],
+   "narration": "In 1905, the story goes, Frank Epperson was eleven, and stirring himself a soda.",
+   "chars": [
+    {
+     "id": "frank",
+     "act": "lean",
+     "expr": "neutral",
+     "roll": 6,
+     "hands": {
+      "R": [
+       1.303,
+       9.04,
+       0.8
+      ]
+     },
+     "grip": "fist",
+     "action": "operate",
+     "phase": "contact",
+     "pos": [
+      0.84,
+      9.04,
+      0.026
+     ],
+     "face": [
+      1.384,
+      9.01
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_004",
+   "shot": "MWS",
+   "subject": "frank#3",
+   "purpose": "process: He got bored, and left it outside with the stick still in the glass.",
+   "camera": {
+    "loc": [
+     2.38,
+     4.239,
+     0.744
+    ],
+    "target": [
+     0.242,
+     9.042,
+     0.761
+    ],
+    "lens": 24,
+    "fstop": 5.6,
+    "focus": 5.59
+   },
+   "faces": [],
+   "also": [
+    "frank"
+   ],
+   "assets": [],
+   "narration": "He got bored, and left it outside with the stick still in the glass.",
+   "chars": [
+    {
+     "id": "frank",
+     "act": "walk",
+     "expr": "tired",
+     "t": 0.25,
+     "action": "walk",
+     "phase": "main",
+     "pos": [
+      -0.48,
+      9.04,
+      0.02
+     ],
+     "face": [
+      2.52,
+      7.84
+     ]
+    }
+   ]
+  }
+ ],
+ "cast_dir": "/home/user/2dstick3d/film/icepop_1905/cast",
+ "zfight_fix": false,
+ "zfight": false,
+ "scene_gate": false,
+ "bounds": null,
+ "env": {
+  "kind": "farm",
+  "opts": {},
+  "clear": []
+ },
+ "clear_view": false
+}

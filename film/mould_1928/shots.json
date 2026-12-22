@@ -510,27 +510,35 @@
    "movement": "none",
    "camera": {
     "loc": [
-     -1.343,
-     -3.409,
-     1.178
+     -0.293,
+     -3.643,
+     1.18
     ],
     "tgt": [
-     -0.053,
+     -0.293,
      2.66,
      1.07
     ],
-    "lens": 20,
+    "lens": 26,
     "fstop": 5.6,
-    "focus": 6.44
+    "focus": 6.698
    },
    "camera_notes": [],
    "characters": {
     "fleming": {
-     "act": "point",
+     "act": "idle",
      "expr": "happy",
      "t": 0.3,
      "action": "point",
      "phase": "main",
+     "hands": {
+      "L": [
+       -1.332,
+       2.542,
+       0.957
+      ]
+     },
+     "grip": "point",
      "pos": [
       -0.97,
       3.02,
@@ -546,7 +554,7 @@
      "expr": "surprised",
      "t": 0.8,
      "pos": [
-      1.07,
+      0.59,
       2.3,
       0.0
      ],
@@ -587,7 +595,7 @@
    "role": "process",
    "action": {
     "agent": "fleming",
-    "act": "point",
+    "act": "idle",
     "object": "dish",
     "event": "he points at the dish and his assistant leans in"
    }
@@ -607,18 +615,18 @@
    "movement": "none",
    "camera": {
     "loc": [
-     -1.245,
-     1.548,
-     0.972
+     -1.212,
+     2.489,
+     1.132
     ],
     "tgt": [
-     1.04,
-     2.393,
+     0.601,
+     2.401,
      1.1
     ],
-    "lens": 28,
+    "lens": 20,
     "fstop": 4,
-    "focus": 2.452
+    "focus": 1.817
    },
    "camera_notes": [],
    "characters": {
@@ -629,7 +637,7 @@
      "action": "speak",
      "phase": "main",
      "pos": [
-      1.07,
+      0.59,
       2.3,
       0.0
      ],

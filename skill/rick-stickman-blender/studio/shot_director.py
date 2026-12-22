@@ -66,6 +66,12 @@ def directed(sent, b, t0, t1, loc_default):
     return out
 def critique(shots):
     import craft; return _critique(shots) + craft.lint([dict(s, movement=s['move']) for s in shots])
+NOT_VERB = r'(?:of|the|an?|his|her|its|their|some|many|few|all|two|three|four|five|six|ten|and|or|in|with|under|over|at|on|from|to|by|into|between|behind)'
+def has_action(event):
+    """a known verb, or a word in -s that stands where a verb stands ('a boy stirs', 'his face lights up'), not a plural ('two glasses', 'a row of bottles')"""
+    return bool(re.search(r'\b(mov|turn|reach|notic|enter|work|carr|look|speak|freez|spread|fill|read|react|walk|pull|push|lift|run|roll|open|tighten|show|seen|chang|loom|decid|learn|slid|point|wait|nod|fit|catch|stand|sit|drag|drive|weigh|cut|go|goes|swing|stop|hold|jam|bite|rise|hang|throw|open|wait|snap|spring|drop|lift|parts|climb|smash|lies|sit|widen|watch|star|grow|smil|laugh|cheer|gasp|call|shout|kneel|bend|fly|flies|burn|melt|break|broke)\w*', event) or re.search(r"(?<!\S)(?!" + NOT_VERB + r"\s)[a-z'-]+\s+[a-z]+(?<![sui])s\b", event.lower()))
+
+
 def _critique(shots):
     """director's gates. returns list of problems: size monotony, missing establishing shot, no action, jump cuts, reaction after reveal, sentence with only nouns shown"""
     p = []
@@ -79,7 +85,7 @@ def _critique(shots):
         if len(s['visual_event'].split()) < 3: p.append(f'{s["id"]}: no visual event')
         if s['duration'] < (0.75 if s.get('cam') else 0.9):   # written-out impact inserts may be short
              p.append(f'{s["id"]}: {s["duration"]}s too short to read')
-        if not re.search(r'\b(mov|turn|reach|notic|enter|work|carr|look|speak|freez|spread|fill|read|react|walk|pull|push|lift|run|roll|open|tighten|show|seen|chang|loom|decid|learn|slid|point|wait|nod|fit|catch|stand|sit|drag|drive|weigh|cut|go|goes|swing|stop|hold|jam|bite|rise|hang|throw|open|wait|snap|spring|drop|lift|parts|climb|smash|lies|sit|widen|watch|star|grow|smil|laugh|cheer|gasp|call|shout|kneel|bend|fly|flies|burn|melt|break|broke)\w*', s['visual_event']): p.append(f'{s["id"]}: visual event has no verb of action')
+        if not has_action(s['visual_event']): p.append(f'{s["id"]}: visual event has no verb of action')
     sizes = {s['shot'] for s in shots}
     if len(sizes) < 4: p.append(f'only {len(sizes)} shot sizes used; a film needs variety')
     for i, s in enumerate(shots):

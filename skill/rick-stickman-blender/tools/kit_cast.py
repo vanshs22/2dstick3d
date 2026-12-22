@@ -50,6 +50,7 @@ def hand_points(d, pos, cam, scale=1.0, dr=1):
             x, y, z = q[0] - pos[0], q[1] - pos[1], q[2] - pos[2]; L.append(((x * c + y * s) / scale, (-x * s + y * c) / scale, z / scale))
         (px, py, pz), (cx, cy, cz) = L; u = cy / (cy - py) if abs(cy - py) > 1e-6 else 1.0   # ray camera -> point meets the plane y = 0
         out[h] = [round(cx + (px - cx) * u, 3), round(cz + (pz - cz) * u, 3), 0.0]
+    if len(out) == 1 and not d.get('held') and not isinstance(next(iter(d['hands'].values())), dict): h, p = out.popitem(); out['L' if p[0] < -.04 else 'R'] = p   # the arm on that side of the picture: it never crosses the chest
     return out
 
 def reach_of(d, pos, cam, scale=1.0, dr=1):

@@ -1,0 +1,946 @@
+{
+ "shots": [
+  {
+   "id": "shot_001",
+   "start": 0.0,
+   "duration": 3.343,
+   "scene": "morning",
+   "location": "morning",
+   "purpose": "process: The ice pop was invented by a boy who forgot to clean up.",
+   "visual_objective": "process: The ice pop was invented by a boy who forgot to clean up.",
+   "subject": "drink",
+   "size": "CU",
+   "shot": "CU",
+   "angle": "eye",
+   "movement": "none",
+   "camera": {
+    "loc": [
+     1.384,
+     7.995,
+     1.058
+    ],
+    "tgt": [
+     1.384,
+     9.012,
+     0.987
+    ],
+    "lens": 40,
+    "fstop": 2.8,
+    "focus": 1.019
+   },
+   "camera_notes": [],
+   "characters": {},
+   "state": {},
+   "must_see": [
+    "drink"
+   ],
+   "keys": [],
+   "craft": [],
+   "light_mod": null,
+   "sfx_fx": null,
+   "time_curve": null,
+   "audio_lead": 0.0,
+   "camera_end": null,
+   "assets": [],
+   "spoken": "The ice pop was invented by a boy who forgot to clean up.",
+   "notice": "",
+   "understand": "this is an accident",
+   "change": "",
+   "char_scale": 1.2,
+   "composition": "CU subject at (0.5, 0.5)",
+   "transition": "cut",
+   "lighting": "dawn",
+   "narration": "The ice pop was invented by a boy who forgot to clean up.",
+   "overlay": null,
+   "narration_i": 0,
+   "narration_relation": "illustrates",
+   "visual_event": "a glass of red ice with a stick standing in it",
+   "sfx": [],
+   "emotion": "calm, warm",
+   "role": "process",
+   "action": {
+    "agent": null,
+    "act": "stand",
+    "object": "drink",
+    "event": "a glass of red ice with a stick standing in it"
+   }
+  },
+  {
+   "id": "shot_002",
+   "start": 3.343,
+   "duration": 2.788,
+   "scene": "yard",
+   "location": "yard",
+   "purpose": "process: In 1905, the story goes, Frank Epperson was eleven, and stirring himse",
+   "visual_objective": "process: In 1905, the story goes, Frank Epperson was eleven, and stirring himse",
+   "subject": "frank",
+   "size": "WS",
+   "shot": "WS",
+   "angle": "eye",
+   "movement": "none",
+   "camera": {
+    "loc": [
+     2.173,
+     6.188,
+     0.713
+    ],
+    "tgt": [
+     0.901,
+     9.044,
+     0.898
+    ],
+    "lens": 26,
+    "fstop": 8,
+    "focus": 3.153
+   },
+   "camera_notes": [],
+   "characters": {
+    "frank": {
+     "act": "lean",
+     "expr": "happy",
+     "roll": 6,
+     "hands": {
+      "R": [
+       1.303,
+       9.04,
+       0.8
+      ]
+     },
+     "grip": "fist",
+     "action": "operate",
+     "phase": "contact",
+     "pos": [
+      0.84,
+      9.04,
+      0.026
+     ],
+     "face": [
+      1.384,
+      9.01
+     ]
+    }
+   },
+   "state": {},
+   "must_see": [
+    "frank"
+   ],
+   "keys": [],
+   "craft": [],
+   "light_mod": null,
+   "sfx_fx": null,
+   "time_curve": null,
+   "audio_lead": 0.0,
+   "camera_end": null,
+   "assets": [],
+   "spoken": "In 1905, the story goes, Frank Epperson was eleven, and",
+   "notice": "",
+   "understand": "he is a child at play",
+   "change": "",
+   "char_scale": 1.2,
+   "composition": "WS subject at (0.5, 0.5)",
+   "transition": "cut",
+   "lighting": "warm_afternoon",
+   "narration": "In 1905, the story goes, Frank Epperson was eleven, and stirring himself a soda.",
+   "overlay": null,
+   "narration_i": 1,
+   "narration_relation": "illustrates",
+   "visual_event": "a boy stirs a drink on a crate in a farmyard",
+   "sfx": [],
+   "emotion": "calm, warm",
+   "role": "process",
+   "action": {
+    "agent": "frank",
+    "act": "lean",
+    "object": "drink",
+    "event": "a boy stirs a drink on a crate in a farmyard"
+   }
+  },
+  {
+   "id": "shot_003",
+   "start": 6.131,
+   "duration": 1.417,
+   "scene": "yard",
+   "location": "yard",
+   "purpose": "process: In 1905, the story goes, Frank Epperson was eleven, and stirring himse",
+   "visual_objective": "process: In 1905, the story goes, Frank Epperson was eleven, and stirring himse",
+   "subject": "frank#2",
+   "size": "MCU",
+   "shot": "MCU",
+   "angle": "eye",
+   "movement": "none",
+   "camera": {
+    "loc": [
+     2.142,
+     6.116,
+     0.681
+    ],
+    "tgt": [
+     0.943,
+     9.086,
+     0.849
+    ],
+    "lens": 32,
+    "fstop": 3.2,
+    "focus": 3.208
+   },
+   "camera_notes": [],
+   "characters": {
+    "frank": {
+     "act": "lean",
+     "expr": "neutral",
+     "roll": 6,
+     "hands": {
+      "R": [
+       1.303,
+       9.04,
+       0.8
+      ]
+     },
+     "grip": "fist",
+     "action": "operate",
+     "phase": "contact",
+     "pos": [
+      0.84,
+      9.04,
+      0.026
+     ],
+     "face": [
+      1.384,
+      9.01
+     ]
+    }
+   },
+   "state": {},
+   "must_see": [
+    "frank#2",
+    "frank"
+   ],
+   "keys": [],
+   "craft": [],
+   "light_mod": null,
+   "sfx_fx": null,
+   "time_curve": null,
+   "audio_lead": 0.0,
+   "camera_end": null,
+   "assets": [],
+   "spoken": "stirring himself a soda.",
+   "notice": "",
+   "understand": "it is only soda",
+   "change": "",
+   "char_scale": 1.2,
+   "composition": "MCU subject at (0.5, 0.5)",
+   "transition": "cut",
+   "lighting": "warm_afternoon",
+   "narration": "In 1905, the story goes, Frank Epperson was eleven, and stirring himself a soda.",
+   "overlay": null,
+   "narration_i": 1,
+   "narration_relation": "illustrates",
+   "visual_event": "he watches the drink turn",
+   "sfx": [],
+   "emotion": "calm, warm",
+   "role": "process",
+   "action": {
+    "agent": "frank",
+    "act": "lean",
+    "object": "drink",
+    "event": "he watches the drink turn"
+   }
+  },
+  {
+   "id": "shot_004",
+   "start": 7.548,
+   "duration": 3.725,
+   "scene": "yard",
+   "location": "yard",
+   "purpose": "process: He got bored, and left it outside with the stick still in the glass.",
+   "visual_objective": "process: He got bored, and left it outside with the stick still in the glass.",
+   "subject": "frank#3",
+   "size": "MS",
+   "shot": "MWS",
+   "angle": "eye",
+   "movement": "none",
+   "camera": {
+    "loc": [
+     2.38,
+     4.239,
+     0.744
+    ],
+    "tgt": [
+     0.242,
+     9.042,
+     0.761
+    ],
+    "lens": 24,
+    "fstop": 5.6,
+    "focus": 5.59
+   },
+   "camera_notes": [],
+   "characters": {
+    "frank": {
+     "act": "walk",
+     "expr": "tired",
+     "t": 0.25,
+     "action": "walk",
+     "phase": "main",
+     "pos": [
+      -0.48,
+      9.04,
+      0.02
+     ],
+     "face": [
+      2.52,
+      7.84
+     ]
+    }
+   },
+   "state": {},
+   "must_see": [
+    "frank#3",
+    "frank"
+   ],
+   "keys": [],
+   "craft": [],
+   "light_mod": null,
+   "sfx_fx": null,
+   "time_curve": null,
+   "audio_lead": 0.0,
+   "camera_end": null,
+   "assets": [],
+   "spoken": "He got bored, and left it outside with the stick still in the glass.",
+   "notice": "",
+   "understand": "he has forgotten it already",
+   "change": "",
+   "char_scale": 1.2,
+   "composition": "MWS subject at (0.5, 0.5)",
+   "transition": "cut",
+   "lighting": "warm_afternoon",
+   "narration": "He got bored, and left it outside with the stick still in the glass.",
+   "overlay": null,
+   "narration_i": 2,
+   "narration_relation": "illustrates",
+   "visual_event": "he walks off and leaves the glass behind",
+   "sfx": [
+    "footsteps on boards"
+   ],
+   "emotion": "curious, even",
+   "role": "process",
+   "action": {
+    "agent": "frank",
+    "act": "walk",
+    "object": null,
+    "event": "he walks off and leaves the glass behind"
+   }
+  },
+  {
+   "id": "shot_005",
+   "start": 11.273,
+   "duration": 1.979,
+   "scene": "night",
+   "location": "night",
+   "purpose": "process: That night the cold came down hard.",
+   "visual_objective": "process: That night the cold came down hard.",
+   "subject": "crate",
+   "size": "WS",
+   "shot": "WS",
+   "angle": "eye",
+   "movement": "none",
+   "camera": {
+    "loc": [
+     1.68,
+     6.775,
+     0.578
+    ],
+    "tgt": [
+     1.68,
+     9.056,
+     0.646
+    ],
+    "lens": 20,
+    "fstop": 8,
+    "focus": 2.271
+   },
+   "camera_notes": [],
+   "characters": {},
+   "state": {},
+   "must_see": [
+    "crate"
+   ],
+   "keys": [],
+   "craft": [],
+   "light_mod": null,
+   "sfx_fx": null,
+   "time_curve": null,
+   "audio_lead": 0.0,
+   "camera_end": null,
+   "assets": [],
+   "spoken": "That night the cold came down hard.",
+   "notice": "",
+   "understand": "nobody is coming back for it",
+   "change": "",
+   "char_scale": 1.2,
+   "composition": "WS subject at (0.5, 0.5)",
+   "transition": "cut",
+   "lighting": "night",
+   "narration": "That night the cold came down hard.",
+   "overlay": null,
+   "narration_i": 3,
+   "narration_relation": "illustrates",
+   "visual_event": "the glass stands alone in the dark yard",
+   "sfx": [],
+   "emotion": "driving, faster",
+   "role": "process",
+   "action": {
+    "agent": null,
+    "act": "stand",
+    "object": "crate",
+    "event": "the glass stands alone in the dark yard"
+   }
+  },
+  {
+   "id": "shot_006",
+   "start": 13.252,
+   "duration": 1.482,
+   "scene": "morning",
+   "location": "morning",
+   "purpose": "process: In the morning, the drink was solid ice.",
+   "visual_objective": "process: In the morning, the drink was solid ice.",
+   "subject": "frank",
+   "size": "MS",
+   "shot": "MS",
+   "angle": "eye",
+   "movement": "none",
+   "camera": {
+    "loc": [
+     1.08,
+     11.188,
+     0.813
+    ],
+    "tgt": [
+     1.08,
+     8.582,
+     0.768
+    ],
+    "lens": 28,
+    "fstop": 4,
+    "focus": 2.869
+   },
+   "camera_notes": [],
+   "characters": {
+    "frank": {
+     "act": "lookSide",
+     "expr": "surprised",
+     "t": 0.3,
+     "action": "look",
+     "phase": "main",
+     "pos": [
+      1.08,
+      8.32,
+      0.02
+     ],
+     "face": [
+      1.384,
+      9.012
+     ]
+    }
+   },
+   "state": {},
+   "must_see": [
+    "frank"
+   ],
+   "keys": [],
+   "craft": [],
+   "light_mod": null,
+   "sfx_fx": null,
+   "time_curve": null,
+   "audio_lead": 0.0,
+   "camera_end": null,
+   "assets": [],
+   "spoken": "In the morning, the drink was",
+   "notice": "",
+   "understand": "something has changed",
+   "change": "",
+   "char_scale": 1.2,
+   "composition": "MS subject at (0.5, 0.5)",
+   "transition": "cut",
+   "lighting": "dawn",
+   "narration": "In the morning, the drink was solid ice.",
+   "overlay": null,
+   "narration_i": 4,
+   "narration_relation": "illustrates",
+   "visual_event": "he finds the glass and his eyes widen",
+   "sfx": [],
+   "emotion": "driving, faster",
+   "role": "process",
+   "action": {
+    "agent": "frank",
+    "act": "lookSide",
+    "object": "drink",
+    "event": "he finds the glass and his eyes widen"
+   }
+  },
+  {
+   "id": "shot_007",
+   "start": 14.734,
+   "duration": 0.835,
+   "scene": "morning",
+   "location": "morning",
+   "purpose": "process: In the morning, the drink was solid ice.",
+   "visual_objective": "process: In the morning, the drink was solid ice.",
+   "subject": "drink",
+   "size": "ECU",
+   "shot": "ECU",
+   "angle": "eye",
+   "movement": "none",
+   "camera": {
+    "loc": [
+     1.951,
+     8.232,
+     1.054
+    ],
+    "tgt": [
+     1.384,
+     9.012,
+     0.987
+    ],
+    "lens": 50,
+    "fstop": 4,
+    "focus": 0.967
+   },
+   "camera_notes": [],
+   "characters": {},
+   "state": {},
+   "must_see": [
+    "drink"
+   ],
+   "keys": [],
+   "craft": [],
+   "light_mod": null,
+   "sfx_fx": null,
+   "time_curve": null,
+   "audio_lead": 0.0,
+   "camera_end": null,
+   "assets": [],
+   "spoken": "solid ice.",
+   "notice": "",
+   "understand": "the drink has frozen",
+   "change": "",
+   "char_scale": 1.2,
+   "composition": "ECU subject at (0.5, 0.5)",
+   "transition": "cut",
+   "lighting": "dawn",
+   "narration": "In the morning, the drink was solid ice.",
+   "overlay": null,
+   "narration_i": 4,
+   "narration_relation": "illustrates",
+   "visual_event": "ice stands over the rim round the stick",
+   "sfx": [],
+   "emotion": "driving, faster",
+   "role": "process",
+   "action": {
+    "agent": null,
+    "act": "stand",
+    "object": "drink",
+    "event": "ice stands over the rim round the stick"
+   }
+  },
+  {
+   "id": "shot_008",
+   "start": 15.569,
+   "duration": 3.022,
+   "scene": "morning",
+   "location": "morning",
+   "purpose": "process: He pulled the stick, and the whole thing came with it.",
+   "visual_objective": "process: He pulled the stick, and the whole thing came with it.",
+   "subject": "frank#2",
+   "size": "MS",
+   "shot": "MS",
+   "angle": "eye",
+   "movement": "none",
+   "camera": {
+    "loc": [
+     0.038,
+     6.396,
+     0.632
+    ],
+    "tgt": [
+     0.6,
+     9.04,
+     0.774
+    ],
+    "lens": 28,
+    "fstop": 4,
+    "focus": 2.715
+   },
+   "camera_notes": [],
+   "characters": {
+    "frank": {
+     "act": "idle",
+     "expr": "shock",
+     "hands": {
+      "R": {
+       "local": [
+        0.26,
+        1.05
+       ]
+      }
+     },
+     "grip": "fist",
+     "held": {
+      "kind": "ice_pop",
+      "hand": "R",
+      "deg": 0
+     },
+     "action": "hold_up",
+     "phase": "main",
+     "pos": [
+      0.6,
+      9.04,
+      0.026
+     ],
+     "face": [
+      -0.6,
+      6.44
+     ]
+    }
+   },
+   "state": {},
+   "must_see": [
+    "frank#2",
+    "frank"
+   ],
+   "keys": [],
+   "craft": [],
+   "light_mod": null,
+   "sfx_fx": null,
+   "time_curve": null,
+   "audio_lead": 0.0,
+   "camera_end": null,
+   "assets": [],
+   "spoken": "He pulled the stick, and the whole thing came with it.",
+   "notice": "",
+   "understand": "the stick is a handle",
+   "change": "",
+   "char_scale": 1.2,
+   "composition": "MS subject at (0.5, 0.5)",
+   "transition": "cut",
+   "lighting": "dawn",
+   "narration": "He pulled the stick, and the whole thing came with it.",
+   "overlay": null,
+   "narration_i": 5,
+   "narration_relation": "illustrates",
+   "visual_event": "he holds the ice up by its stick",
+   "sfx": [],
+   "emotion": "hushed, slow",
+   "role": "process",
+   "action": {
+    "agent": "frank",
+    "act": "idle",
+    "object": null,
+    "event": "he holds the ice up by its stick"
+   }
+  },
+  {
+   "id": "shot_009",
+   "start": 18.591,
+   "duration": 1.202,
+   "scene": "morning",
+   "location": "morning",
+   "purpose": "process: Then he licked it.",
+   "visual_objective": "process: Then he licked it.",
+   "subject": "frank#3",
+   "size": "CU",
+   "shot": "CU",
+   "angle": "eye",
+   "movement": "none",
+   "camera": {
+    "loc": [
+     1.386,
+     5.343,
+     0.712
+    ],
+    "tgt": [
+     0.496,
+     9.018,
+     0.91
+    ],
+    "lens": 40,
+    "fstop": 2.8,
+    "focus": 3.784
+   },
+   "camera_notes": [],
+   "characters": {
+    "frank": {
+     "act": "idle",
+     "expr": "happy",
+     "hands": {
+      "R": {
+       "local": [
+        0.26,
+        1.05
+       ]
+      }
+     },
+     "grip": "fist",
+     "held": {
+      "kind": "ice_pop",
+      "hand": "R",
+      "deg": 0
+     },
+     "action": "hold_up",
+     "phase": "main",
+     "pos": [
+      0.6,
+      9.04,
+      0.026
+     ],
+     "face": [
+      -0.6,
+      6.44
+     ]
+    }
+   },
+   "state": {},
+   "must_see": [
+    "frank#3",
+    "frank"
+   ],
+   "keys": [],
+   "craft": [],
+   "light_mod": null,
+   "sfx_fx": null,
+   "time_curve": null,
+   "audio_lead": 0.0,
+   "camera_end": null,
+   "assets": [],
+   "spoken": "Then he licked it.",
+   "notice": "",
+   "understand": "it tastes good",
+   "change": "",
+   "char_scale": 1.2,
+   "composition": "CU subject at (0.5, 0.5)",
+   "transition": "cut",
+   "lighting": "dawn",
+   "narration": "Then he licked it.",
+   "overlay": null,
+   "narration_i": 6,
+   "narration_relation": "illustrates",
+   "visual_event": "his face lights up beside the ice",
+   "sfx": [],
+   "emotion": "hushed, slow",
+   "role": "process",
+   "action": {
+    "agent": "frank",
+    "act": "idle",
+    "object": null,
+    "event": "his face lights up beside the ice"
+   }
+  },
+  {
+   "id": "shot_010",
+   "start": 19.793,
+   "duration": 3.48,
+   "scene": "home",
+   "location": "home",
+   "purpose": "process: Eighteen years later he sought a patent, and named it after himself.",
+   "visual_objective": "process: Eighteen years later he sought a patent, and named it after himself.",
+   "subject": "pop",
+   "size": "MS",
+   "shot": "MWS",
+   "angle": "eye",
+   "movement": "none",
+   "camera": {
+    "loc": [
+     0.05,
+     -0.347,
+     0.82
+    ],
+    "tgt": [
+     -0.07,
+     2.207,
+     1.007
+    ],
+    "lens": 24,
+    "fstop": 5.6,
+    "focus": 2.601
+   },
+   "camera_notes": [],
+   "characters": {
+    "pop": {
+     "act": "idle",
+     "expr": "proud",
+     "hands": {
+      "R": {
+       "local": [
+        0.26,
+        1.05
+       ]
+      }
+     },
+     "grip": "fist",
+     "held": {
+      "kind": "letter",
+      "hand": "R",
+      "deg": 0
+     },
+     "action": "hold_up",
+     "phase": "main",
+     "pos": [
+      0.05,
+      2.21,
+      0.024
+     ],
+     "face": [
+      -1.15,
+      -0.39
+     ]
+    }
+   },
+   "state": {},
+   "must_see": [
+    "pop"
+   ],
+   "keys": [],
+   "craft": [],
+   "light_mod": null,
+   "sfx_fx": null,
+   "time_curve": null,
+   "audio_lead": 0.0,
+   "camera_end": null,
+   "assets": [],
+   "spoken": "Eighteen years later he sought a patent, and named it after himself.",
+   "notice": "",
+   "understand": "he makes it official",
+   "change": "",
+   "char_scale": 1.2,
+   "composition": "MWS subject at (0.5, 0.5)",
+   "transition": "cut",
+   "lighting": "warm_interior",
+   "narration": "Eighteen years later he sought a patent, and named it after himself.",
+   "overlay": null,
+   "narration_i": 7,
+   "narration_relation": "illustrates",
+   "visual_event": "a grown man holds up a sealed paper",
+   "sfx": [],
+   "emotion": "hushed, slow",
+   "role": "process",
+   "action": {
+    "agent": "pop",
+    "act": "idle",
+    "object": null,
+    "event": "a grown man holds up a sealed paper"
+   }
+  },
+  {
+   "id": "shot_011",
+   "start": 23.273,
+   "duration": 2.987,
+   "scene": "home",
+   "location": "home",
+   "purpose": "process: His children called it something better: Pop's sicle.",
+   "visual_objective": "process: His children called it something better: Pop's sicle.",
+   "subject": "son",
+   "size": "MS",
+   "shot": "TWO",
+   "angle": "eye",
+   "movement": "none",
+   "camera": {
+    "loc": [
+     1.556,
+     -1.307,
+     0.819
+    ],
+    "tgt": [
+     -0.01,
+     2.21,
+     0.752
+    ],
+    "lens": 20,
+    "fstop": 5.6,
+    "focus": 4.1
+   },
+   "camera_notes": [],
+   "characters": {
+    "son": {
+     "act": "idle",
+     "expr": "grin",
+     "hands": {
+      "R": {
+       "local": [
+        0.26,
+        1.05
+       ]
+      }
+     },
+     "grip": "fist",
+     "held": {
+      "kind": "ice_pop",
+      "hand": "R",
+      "deg": 0
+     },
+     "action": "hold_up",
+     "phase": "main",
+     "pos": [
+      -0.55,
+      2.21,
+      0.024
+     ],
+     "face": [
+      0.53,
+      2.21
+     ]
+    },
+    "girl": {
+     "act": "cheer",
+     "expr": "happy",
+     "t": 0.3,
+     "action": "cheer",
+     "phase": "main",
+     "pos": [
+      0.53,
+      2.21,
+      0.024
+     ],
+     "face": [
+      -0.55,
+      2.21
+     ]
+    }
+   },
+   "state": {},
+   "must_see": [
+    "son"
+   ],
+   "keys": [],
+   "craft": [],
+   "light_mod": null,
+   "sfx_fx": null,
+   "time_curve": null,
+   "audio_lead": 0.0,
+   "camera_end": null,
+   "assets": [],
+   "spoken": "His children called it something better: Pop's sicle.",
+   "notice": "",
+   "understand": "they gave it the name we use",
+   "change": "",
+   "char_scale": 1.2,
+   "composition": "TWO subject at (0.5, 0.5)",
+   "transition": "cut",
+   "lighting": "warm_interior",
+   "narration": "His children called it something better: Pop's sicle.",
+   "overlay": null,
+   "narration_i": 8,
+   "narration_relation": "illustrates",
+   "visual_event": "two children cheer with an ice pop",
+   "sfx": [],
+   "emotion": "curious, even",
+   "role": "process",
+   "action": {
+    "agent": "son",
+    "act": "idle",
+    "object": null,
+    "event": "two children cheer with an ice pop"
+   }
+  }
+ ],
+ "total_s": 26.26
+}

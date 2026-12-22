@@ -1,0 +1,292 @@
+{
+ "yard": {
+  "id": "yard",
+  "summary": "a farmyard near the bay, afternoon",
+  "template": "env",
+  "template_opts": {
+   "env": {
+    "kind": "farm",
+    "opts": {},
+    "clear": []
+   },
+   "clear_view": false
+  },
+  "light": "warm_afternoon",
+  "sources": [
+   "daylight"
+  ],
+  "ambience": "farm",
+  "seed": 7,
+  "assets": [
+   {
+    "id": "crate",
+    "kind": "crate",
+    "at": [
+     1.68,
+     9.04
+    ],
+    "z": 0.02,
+    "yaw": 0,
+    "opts": {},
+    "location": "yard"
+   },
+   {
+    "id": "drink",
+    "kind": "soda_glass",
+    "at": [
+     1.384,
+     9.01
+    ],
+    "z": 0.8,
+    "yaw": 0,
+    "opts": {},
+    "location": "yard"
+   }
+  ],
+  "states": [],
+  "subjects": {
+   "frank": [
+    [
+     0.34,
+     8.79,
+     0.026
+    ],
+    [
+     1.34,
+     9.29,
+     1.291
+    ]
+   ],
+   "frank#2": [
+    [
+     0.34,
+     8.79,
+     0.434
+    ],
+    [
+     1.34,
+     9.29,
+     1.264
+    ]
+   ],
+   "frank#3": [
+    [
+     -0.98,
+     8.79,
+     0.02
+    ],
+    [
+     0.02,
+     9.29,
+     1.285
+    ]
+   ]
+  }
+ },
+ "night": {
+  "id": "night",
+  "summary": "the same yard at night",
+  "template": "env",
+  "template_opts": {
+   "env": {
+    "kind": "farm",
+    "opts": {},
+    "clear": []
+   },
+   "clear_view": false
+  },
+  "light": "night",
+  "sources": [
+   "daylight"
+  ],
+  "ambience": "farm",
+  "seed": 7,
+  "assets": [
+   {
+    "id": "crate",
+    "kind": "crate",
+    "at": [
+     1.68,
+     9.04
+    ],
+    "z": 0.02,
+    "yaw": 0,
+    "opts": {},
+    "location": "night"
+   },
+   {
+    "id": "drink",
+    "kind": "soda_glass",
+    "at": [
+     1.384,
+     9.01
+    ],
+    "z": 0.8,
+    "yaw": 0,
+    "opts": {},
+    "location": "night"
+   }
+  ],
+  "states": [],
+  "subjects": {
+   "crate": [
+    [
+     1.275,
+     8.635,
+     0.02
+    ],
+    [
+     2.085,
+     9.445,
+     0.82
+    ]
+   ]
+  }
+ },
+ "morning": {
+  "id": "morning",
+  "summary": "the same yard, cold early morning",
+  "template": "env",
+  "template_opts": {
+   "env": {
+    "kind": "farm",
+    "opts": {},
+    "clear": []
+   },
+   "clear_view": false
+  },
+  "light": "dawn",
+  "sources": [
+   "daylight"
+  ],
+  "ambience": "farm",
+  "seed": 7,
+  "assets": [
+   {
+    "id": "crate",
+    "kind": "crate",
+    "at": [
+     1.68,
+     9.04
+    ],
+    "z": 0.02,
+    "yaw": 0,
+    "opts": {},
+    "location": "morning"
+   },
+   {
+    "id": "drink",
+    "kind": "soda_glass",
+    "at": [
+     1.384,
+     9.01
+    ],
+    "z": 0.8,
+    "yaw": 0,
+    "opts": {
+     "frozen": true
+    },
+    "location": "morning"
+   }
+  ],
+  "states": [],
+  "subjects": {
+   "drink": [
+    [
+     1.303,
+     8.929,
+     0.8
+    ],
+    [
+     1.466,
+     9.095,
+     1.173
+    ]
+   ],
+   "frank": [
+    [
+     0.58,
+     8.07,
+     0.265
+    ],
+    [
+     1.58,
+     8.57,
+     1.271
+    ]
+   ],
+   "frank#2": [
+    [
+     0.1,
+     8.79,
+     0.271
+    ],
+    [
+     1.1,
+     9.29,
+     1.277
+    ]
+   ],
+   "frank#3": [
+    [
+     0.1,
+     8.79,
+     0.57
+    ],
+    [
+     1.1,
+     9.29,
+     1.25
+    ]
+   ]
+  }
+ },
+ "home": {
+  "id": "home",
+  "summary": "a parlour in 1923",
+  "template": "env",
+  "template_opts": {
+   "env": {
+    "kind": "parlour",
+    "opts": {},
+    "clear": []
+   },
+   "clear_view": false
+  },
+  "light": "warm_interior",
+  "sources": [
+   "daylight"
+  ],
+  "ambience": "parlour",
+  "seed": 7,
+  "assets": [],
+  "states": [],
+  "year": 1923,
+  "subjects": {
+   "pop": [
+    [
+     -0.45,
+     1.96,
+     0.024
+    ],
+    [
+     0.55,
+     2.46,
+     1.884
+    ]
+   ],
+   "son": [
+    [
+     -1.05,
+     1.96,
+     0.228
+    ],
+    [
+     -0.05,
+     2.46,
+     1.275
+    ]
+   ]
+  }
+ }
+}

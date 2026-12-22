@@ -25,7 +25,8 @@ A film is `film_spec/<id>/story.py`. You write the story, who does what to which
 | `move` | `push pull track crane tilt none` |
 | `at` | the word of the line on which the shot starts (not for the first shot) |
 
-A beat can also carry only `intent`, `agent`, `object`: the director writes its shots.
+`do='sit', at='sofa'` seats a person on any chair, bench or sofa. In a `TWO` shot people stand close together.
+Every shot needs `event`, with a verb: "he lifts the lid".
 
 ## Rules that make it a story
 

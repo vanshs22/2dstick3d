@@ -1,0 +1,797 @@
+{
+ "fps": 30,
+ "deterministic": true,
+ "shots": {
+  "shot_001": {
+   "characters": {},
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     1.384,
+     7.995,
+     1.058
+    ],
+    "end": [
+     1.384,
+     7.995,
+     1.058
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [
+    {
+     "id": "drink",
+     "event": "a glass of red ice with a stick standing in it",
+     "t0": 0.0,
+     "t1": 3.343,
+     "ease": "smooth"
+    }
+   ],
+   "environment": []
+  },
+  "shot_002": {
+   "characters": {
+    "frank": {
+     "act": "lean",
+     "expr": "happy",
+     "t0": 0.0,
+     "t1": 2.788,
+     "anticipation": 0.12,
+     "action": "operate",
+     "storyboard_phase": "contact",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "idle",
+       "hands": {
+        "R": {
+         "local": [
+          0.2,
+          0.6
+         ]
+        }
+       },
+       "grip": "fist",
+       "phase": "anticipation"
+      },
+      {
+       "frame": 21,
+       "act": "lean",
+       "hands": {
+        "R": [
+         1.303,
+         9.04,
+         0.8
+        ]
+       },
+       "grip": "fist",
+       "phase": "main"
+      },
+      {
+       "frame": 50,
+       "act": "lean",
+       "roll": 6,
+       "hands": {
+        "R": [
+         1.303,
+         9.04,
+         0.8
+        ]
+       },
+       "grip": "fist",
+       "phase": "contact"
+      },
+      {
+       "frame": 63,
+       "act": "idle",
+       "hands": {
+        "R": [
+         1.303,
+         9.04,
+         0.8
+        ]
+       },
+       "grip": "fist",
+       "phase": "follow"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     2.173,
+     6.188,
+     0.713
+    ],
+    "end": [
+     2.173,
+     6.188,
+     0.713
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [
+    {
+     "id": "drink",
+     "event": "a boy stirs a drink on a crate in a farmyard",
+     "t0": 0.0,
+     "t1": 2.788,
+     "ease": "smooth"
+    }
+   ],
+   "environment": []
+  },
+  "shot_003": {
+   "characters": {
+    "frank": {
+     "act": "lean",
+     "expr": "neutral",
+     "t0": 0.0,
+     "t1": 1.417,
+     "anticipation": 0.12,
+     "action": "operate",
+     "storyboard_phase": "contact",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "idle",
+       "hands": {
+        "R": {
+         "local": [
+          0.2,
+          0.6
+         ]
+        }
+       },
+       "grip": "fist",
+       "phase": "anticipation"
+      },
+      {
+       "frame": 11,
+       "act": "lean",
+       "hands": {
+        "R": [
+         1.303,
+         9.04,
+         0.8
+        ]
+       },
+       "grip": "fist",
+       "phase": "main"
+      },
+      {
+       "frame": 26,
+       "act": "lean",
+       "roll": 6,
+       "hands": {
+        "R": [
+         1.303,
+         9.04,
+         0.8
+        ]
+       },
+       "grip": "fist",
+       "phase": "contact"
+      },
+      {
+       "frame": 32,
+       "act": "idle",
+       "hands": {
+        "R": [
+         1.303,
+         9.04,
+         0.8
+        ]
+       },
+       "grip": "fist",
+       "phase": "follow"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     2.142,
+     6.116,
+     0.681
+    ],
+    "end": [
+     2.142,
+     6.116,
+     0.681
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [
+    {
+     "id": "drink",
+     "event": "he watches the drink turn",
+     "t0": 0.0,
+     "t1": 1.417,
+     "ease": "smooth"
+    }
+   ],
+   "environment": []
+  },
+  "shot_004": {
+   "characters": {
+    "frank": {
+     "act": "walk",
+     "expr": "tired",
+     "t0": 0.0,
+     "t1": 3.725,
+     "anticipation": 0.12,
+     "action": "walk",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "walk",
+       "t": 0.0,
+       "phase": "anticipation"
+      },
+      {
+       "frame": 28,
+       "act": "walk",
+       "t": 0.25,
+       "phase": "main"
+      },
+      {
+       "frame": 67,
+       "act": "walk",
+       "t": 0.5,
+       "phase": "contact"
+      },
+      {
+       "frame": 84,
+       "act": "walk",
+       "t": 0.75,
+       "phase": "follow"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     2.38,
+     4.239,
+     0.744
+    ],
+    "end": [
+     2.38,
+     4.239,
+     0.744
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [],
+   "environment": []
+  },
+  "shot_005": {
+   "characters": {},
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     1.68,
+     6.775,
+     0.578
+    ],
+    "end": [
+     1.68,
+     6.775,
+     0.578
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [
+    {
+     "id": "crate",
+     "event": "the glass stands alone in the dark yard",
+     "t0": 0.0,
+     "t1": 1.979,
+     "ease": "smooth"
+    }
+   ],
+   "environment": []
+  },
+  "shot_006": {
+   "characters": {
+    "frank": {
+     "act": "lookSide",
+     "expr": "surprised",
+     "t0": 0.0,
+     "t1": 1.482,
+     "anticipation": 0.12,
+     "action": "look",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "idle",
+       "phase": "anticipation"
+      },
+      {
+       "frame": 11,
+       "act": "lookSide",
+       "t": 0.3,
+       "phase": "main"
+      },
+      {
+       "frame": 27,
+       "act": "lookSide",
+       "t": 0.6,
+       "phase": "contact"
+      },
+      {
+       "frame": 33,
+       "act": "think",
+       "phase": "follow"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     1.08,
+     11.188,
+     0.813
+    ],
+    "end": [
+     1.08,
+     11.188,
+     0.813
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [
+    {
+     "id": "drink",
+     "event": "he finds the glass and his eyes widen",
+     "t0": 0.0,
+     "t1": 1.482,
+     "ease": "smooth"
+    }
+   ],
+   "environment": []
+  },
+  "shot_007": {
+   "characters": {},
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     1.951,
+     8.232,
+     1.054
+    ],
+    "end": [
+     1.951,
+     8.232,
+     1.054
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [
+    {
+     "id": "drink",
+     "event": "ice stands over the rim round the stick",
+     "t0": 0.0,
+     "t1": 0.835,
+     "ease": "smooth"
+    }
+   ],
+   "environment": []
+  },
+  "shot_008": {
+   "characters": {
+    "frank": {
+     "act": "idle",
+     "expr": "shock",
+     "t0": 0.0,
+     "t1": 3.022,
+     "anticipation": 0.12,
+     "action": "hold_up",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "idle",
+       "hands": {
+        "R": {
+         "local": [
+          0.15,
+          0.7
+         ]
+        }
+       },
+       "grip": "fist",
+       "phase": "anticipation"
+      },
+      {
+       "frame": 23,
+       "act": "idle",
+       "hands": {
+        "R": {
+         "local": [
+          0.26,
+          1.05
+         ]
+        }
+       },
+       "grip": "fist",
+       "phase": "main"
+      },
+      {
+       "frame": 54,
+       "act": "idle",
+       "hands": {
+        "R": {
+         "local": [
+          0.24,
+          1.12
+         ]
+        }
+       },
+       "grip": "fist",
+       "phase": "contact"
+      },
+      {
+       "frame": 68,
+       "act": "proud",
+       "hands": {
+        "R": {
+         "local": [
+          0.24,
+          1.08
+         ]
+        }
+       },
+       "grip": "fist",
+       "phase": "follow"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     0.038,
+     6.396,
+     0.632
+    ],
+    "end": [
+     0.038,
+     6.396,
+     0.632
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [],
+   "environment": []
+  },
+  "shot_009": {
+   "characters": {
+    "frank": {
+     "act": "idle",
+     "expr": "happy",
+     "t0": 0.0,
+     "t1": 1.202,
+     "anticipation": 0.12,
+     "action": "hold_up",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "idle",
+       "hands": {
+        "R": {
+         "local": [
+          0.15,
+          0.7
+         ]
+        }
+       },
+       "grip": "fist",
+       "phase": "anticipation"
+      },
+      {
+       "frame": 9,
+       "act": "idle",
+       "hands": {
+        "R": {
+         "local": [
+          0.26,
+          1.05
+         ]
+        }
+       },
+       "grip": "fist",
+       "phase": "main"
+      },
+      {
+       "frame": 22,
+       "act": "idle",
+       "hands": {
+        "R": {
+         "local": [
+          0.24,
+          1.12
+         ]
+        }
+       },
+       "grip": "fist",
+       "phase": "contact"
+      },
+      {
+       "frame": 27,
+       "act": "proud",
+       "hands": {
+        "R": {
+         "local": [
+          0.24,
+          1.08
+         ]
+        }
+       },
+       "grip": "fist",
+       "phase": "follow"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     1.386,
+     5.343,
+     0.712
+    ],
+    "end": [
+     1.386,
+     5.343,
+     0.712
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [],
+   "environment": []
+  },
+  "shot_010": {
+   "characters": {
+    "pop": {
+     "act": "idle",
+     "expr": "proud",
+     "t0": 0.0,
+     "t1": 3.48,
+     "anticipation": 0.12,
+     "action": "hold_up",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "idle",
+       "hands": {
+        "R": {
+         "local": [
+          0.15,
+          0.7
+         ]
+        }
+       },
+       "grip": "fist",
+       "phase": "anticipation"
+      },
+      {
+       "frame": 26,
+       "act": "idle",
+       "hands": {
+        "R": {
+         "local": [
+          0.26,
+          1.05
+         ]
+        }
+       },
+       "grip": "fist",
+       "phase": "main"
+      },
+      {
+       "frame": 63,
+       "act": "idle",
+       "hands": {
+        "R": {
+         "local": [
+          0.24,
+          1.12
+         ]
+        }
+       },
+       "grip": "fist",
+       "phase": "contact"
+      },
+      {
+       "frame": 78,
+       "act": "proud",
+       "hands": {
+        "R": {
+         "local": [
+          0.24,
+          1.08
+         ]
+        }
+       },
+       "grip": "fist",
+       "phase": "follow"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     0.05,
+     -0.347,
+     0.82
+    ],
+    "end": [
+     0.05,
+     -0.347,
+     0.82
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [],
+   "environment": []
+  },
+  "shot_011": {
+   "characters": {
+    "son": {
+     "act": "idle",
+     "expr": "grin",
+     "t0": 0.0,
+     "t1": 2.987,
+     "anticipation": 0.12,
+     "action": "hold_up",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "idle",
+       "hands": {
+        "R": {
+         "local": [
+          0.15,
+          0.7
+         ]
+        }
+       },
+       "grip": "fist",
+       "phase": "anticipation"
+      },
+      {
+       "frame": 22,
+       "act": "idle",
+       "hands": {
+        "R": {
+         "local": [
+          0.26,
+          1.05
+         ]
+        }
+       },
+       "grip": "fist",
+       "phase": "main"
+      },
+      {
+       "frame": 54,
+       "act": "idle",
+       "hands": {
+        "R": {
+         "local": [
+          0.24,
+          1.12
+         ]
+        }
+       },
+       "grip": "fist",
+       "phase": "contact"
+      },
+      {
+       "frame": 67,
+       "act": "proud",
+       "hands": {
+        "R": {
+         "local": [
+          0.24,
+          1.08
+         ]
+        }
+       },
+       "grip": "fist",
+       "phase": "follow"
+      }
+     ]
+    },
+    "girl": {
+     "act": "cheer",
+     "expr": "happy",
+     "t0": 0.0,
+     "t1": 2.987,
+     "anticipation": 0.12,
+     "action": "cheer",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "crouch",
+       "expr": "happy",
+       "t": 0.3,
+       "phase": "anticipation"
+      },
+      {
+       "frame": 22,
+       "act": "cheer",
+       "expr": "happy",
+       "t": 0.3,
+       "phase": "main"
+      },
+      {
+       "frame": 54,
+       "act": "cheer",
+       "expr": "happy",
+       "t": 0.5,
+       "phase": "contact"
+      },
+      {
+       "frame": 67,
+       "act": "bounce",
+       "expr": "happy",
+       "phase": "follow"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     1.556,
+     -1.307,
+     0.819
+    ],
+    "end": [
+     1.556,
+     -1.307,
+     0.819
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [],
+   "environment": []
+  }
+ }
+}

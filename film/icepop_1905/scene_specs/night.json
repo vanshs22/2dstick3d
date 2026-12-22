@@ -1,0 +1,92 @@
+{
+ "id": "night",
+ "template": "env",
+ "theme": "night",
+ "seed": 7,
+ "res": [
+  360,
+  640
+ ],
+ "samples": 24,
+ "subjects": {
+  "crate": [
+   [
+    1.275,
+    8.635,
+    0.02
+   ],
+   [
+    2.085,
+    9.445,
+    0.82
+   ]
+  ]
+ },
+ "assets": [
+  {
+   "kind": "crate",
+   "at": [
+    1.68,
+    9.04
+   ],
+   "yaw": 0,
+   "z": 0.02,
+   "opts": {},
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  },
+  {
+   "kind": "soda_glass",
+   "at": [
+    1.384,
+    9.01
+   ],
+   "yaw": 0,
+   "z": 0.8,
+   "opts": {},
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  }
+ ],
+ "shots": [
+  {
+   "id": "shot_005",
+   "shot": "WS",
+   "subject": "crate",
+   "purpose": "process: That night the cold came down hard.",
+   "camera": {
+    "loc": [
+     1.68,
+     6.775,
+     0.578
+    ],
+    "target": [
+     1.68,
+     9.056,
+     0.646
+    ],
+    "lens": 20,
+    "fstop": 8,
+    "focus": 2.271
+   },
+   "faces": [],
+   "also": [],
+   "assets": [],
+   "narration": "That night the cold came down hard.",
+   "chars": []
+  }
+ ],
+ "cast_dir": "/home/user/2dstick3d/film/icepop_1905/cast",
+ "zfight_fix": false,
+ "zfight": false,
+ "scene_gate": false,
+ "bounds": null,
+ "env": {
+  "kind": "farm",
+  "opts": {},
+  "clear": []
+ },
+ "clear_view": false
+}

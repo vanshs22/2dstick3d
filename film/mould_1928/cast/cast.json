@@ -76,7 +76,7 @@
 },
 {
 "who": "man",
-"act": "point",
+"act": "idle",
 "expr": "happy",
 "view": "front",
 "dir": 1,
@@ -88,6 +88,16 @@
 "hairCol": "#8a8580",
 "seed": "fleming"
 }
+},
+"reach": {
+"p": [
+-0.364,
+0.784,
+0.0
+],
+"k": 1,
+"hand": "L",
+"grip": "point"
 }
 },
 {

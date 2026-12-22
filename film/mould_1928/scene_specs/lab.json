@@ -83,12 +83,12 @@
   ],
   "helper": [
    [
-    0.57,
+    0.09,
     2.05,
     0.36
    ],
    [
-    1.57,
+    1.09,
     2.55,
     1.84
    ]
@@ -370,18 +370,18 @@
    "purpose": "process: He called his assistant over to look.",
    "camera": {
     "loc": [
-     -1.343,
-     -3.409,
-     1.178
+     -0.293,
+     -3.643,
+     1.18
     ],
     "target": [
-     -0.053,
+     -0.293,
      2.66,
      1.07
     ],
-    "lens": 20,
+    "lens": 26,
     "fstop": 5.6,
-    "focus": 6.44
+    "focus": 6.698
    },
    "faces": [],
    "also": [
@@ -392,11 +392,19 @@
    "chars": [
     {
      "id": "fleming",
-     "act": "point",
+     "act": "idle",
      "expr": "happy",
      "t": 0.3,
      "action": "point",
      "phase": "main",
+     "hands": {
+      "L": [
+       -1.332,
+       2.542,
+       0.957
+      ]
+     },
+     "grip": "point",
      "pos": [
       -0.97,
       3.02,
@@ -413,7 +421,7 @@
      "expr": "surprised",
      "t": 0.8,
      "pos": [
-      1.07,
+      0.59,
       2.3,
       0.0
      ],
@@ -431,18 +439,18 @@
    "purpose": "human: Neither of them knew what it would become.",
    "camera": {
     "loc": [
-     -1.245,
-     1.548,
-     0.972
+     -1.212,
+     2.489,
+     1.132
     ],
     "target": [
-     1.04,
-     2.393,
+     0.601,
+     2.401,
      1.1
     ],
-    "lens": 28,
+    "lens": 20,
     "fstop": 4,
-    "focus": 2.452
+    "focus": 1.817
    },
    "faces": [],
    "also": [],
@@ -457,7 +465,7 @@
      "action": "speak",
      "phase": "main",
      "pos": [
-      1.07,
+      0.59,
       2.3,
       0.0
      ],

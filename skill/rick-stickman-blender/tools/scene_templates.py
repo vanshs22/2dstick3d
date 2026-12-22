@@ -183,6 +183,8 @@ def build(spec):
         for s in (-1, 1): sbl.box(f'pavement{s}', size=(120, 2.2, 0.14), loc=(0, s * (r.get('W', 6.0) / 2 + 1.3), 0.0), mat=ml.get('paving', '#a49c90', region='pavement'))
     if T == 'industrial': sbl.plane('yard', size=(120, 90), loc=(0, 8, 0.002), mat=ml.get('concrete', '#7e7c76', region='yard'))
     if T == 'env': import env_builders as eb; ctx.env = eb.build(ctx, spec['env']['kind'], **spec['env'].get('opts', {}))
+    for n in (spec.get('env') or {}).get('clear', []):   # loose pieces that crowd a thing of the story (studio/auto_direct.py, Place.clear)
+        o = bpy.data.objects.get(n); print('CLEAR', n, 'not found') if o is None else bpy.data.objects.remove(o)
     if T == 'interior' and spec.get('shell'):
         sh = dict(spec['shell']); typ = sh.pop('type', 'factory_hall'); assert typ == 'factory_hall', typ; ctx.hall = industrial_lib.factory_hall(ctx, **sh)
     elif T == 'interior':

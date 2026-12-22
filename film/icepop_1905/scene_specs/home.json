@@ -1,0 +1,182 @@
+{
+ "id": "home",
+ "template": "env",
+ "theme": "warm_interior",
+ "seed": 7,
+ "res": [
+  360,
+  640
+ ],
+ "samples": 24,
+ "subjects": {
+  "pop": [
+   [
+    -0.45,
+    1.96,
+    0.024
+   ],
+   [
+    0.55,
+    2.46,
+    1.884
+   ]
+  ],
+  "son": [
+   [
+    -1.05,
+    1.96,
+    0.228
+   ],
+   [
+    -0.05,
+    2.46,
+    1.275
+   ]
+  ]
+ },
+ "assets": [],
+ "shots": [
+  {
+   "id": "shot_010",
+   "shot": "MWS",
+   "subject": "pop",
+   "purpose": "process: Eighteen years later he sought a patent, and named it after himself.",
+   "camera": {
+    "loc": [
+     0.05,
+     -0.347,
+     0.82
+    ],
+    "target": [
+     -0.07,
+     2.207,
+     1.007
+    ],
+    "lens": 24,
+    "fstop": 5.6,
+    "focus": 2.601
+   },
+   "faces": [],
+   "also": [],
+   "assets": [],
+   "narration": "Eighteen years later he sought a patent, and named it after himself.",
+   "chars": [
+    {
+     "id": "pop",
+     "act": "idle",
+     "expr": "proud",
+     "hands": {
+      "R": {
+       "local": [
+        0.26,
+        1.05
+       ]
+      }
+     },
+     "grip": "fist",
+     "held": {
+      "kind": "letter",
+      "hand": "R",
+      "deg": 0
+     },
+     "action": "hold_up",
+     "phase": "main",
+     "pos": [
+      0.05,
+      2.21,
+      0.024
+     ],
+     "face": [
+      -1.15,
+      -0.39
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_011",
+   "shot": "TWO",
+   "subject": "son",
+   "purpose": "process: His children called it something better: Pop's sicle.",
+   "camera": {
+    "loc": [
+     1.556,
+     -1.307,
+     0.819
+    ],
+    "target": [
+     -0.01,
+     2.21,
+     0.752
+    ],
+    "lens": 20,
+    "fstop": 5.6,
+    "focus": 4.1
+   },
+   "faces": [],
+   "also": [],
+   "assets": [],
+   "narration": "His children called it something better: Pop's sicle.",
+   "chars": [
+    {
+     "id": "son",
+     "act": "idle",
+     "expr": "grin",
+     "hands": {
+      "R": {
+       "local": [
+        0.26,
+        1.05
+       ]
+      }
+     },
+     "grip": "fist",
+     "held": {
+      "kind": "ice_pop",
+      "hand": "R",
+      "deg": 0
+     },
+     "action": "hold_up",
+     "phase": "main",
+     "pos": [
+      -0.55,
+      2.21,
+      0.024
+     ],
+     "face": [
+      0.53,
+      2.21
+     ]
+    },
+    {
+     "id": "girl",
+     "act": "cheer",
+     "expr": "happy",
+     "t": 0.3,
+     "action": "cheer",
+     "phase": "main",
+     "pos": [
+      0.53,
+      2.21,
+      0.024
+     ],
+     "face": [
+      -0.55,
+      2.21
+     ]
+    }
+   ]
+  }
+ ],
+ "cast_dir": "/home/user/2dstick3d/film/icepop_1905/cast",
+ "zfight_fix": false,
+ "zfight": false,
+ "scene_gate": false,
+ "bounds": null,
+ "env": {
+  "kind": "parlour",
+  "opts": {},
+  "clear": []
+ },
+ "clear_view": false
+}

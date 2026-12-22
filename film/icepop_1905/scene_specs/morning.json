@@ -1,0 +1,318 @@
+{
+ "id": "morning",
+ "template": "env",
+ "theme": "dawn",
+ "seed": 7,
+ "res": [
+  360,
+  640
+ ],
+ "samples": 24,
+ "subjects": {
+  "drink": [
+   [
+    1.303,
+    8.929,
+    0.8
+   ],
+   [
+    1.466,
+    9.095,
+    1.173
+   ]
+  ],
+  "frank": [
+   [
+    0.58,
+    8.07,
+    0.265
+   ],
+   [
+    1.58,
+    8.57,
+    1.271
+   ]
+  ],
+  "frank#2": [
+   [
+    0.1,
+    8.79,
+    0.271
+   ],
+   [
+    1.1,
+    9.29,
+    1.277
+   ]
+  ],
+  "frank#3": [
+   [
+    0.1,
+    8.79,
+    0.57
+   ],
+   [
+    1.1,
+    9.29,
+    1.25
+   ]
+  ]
+ },
+ "assets": [
+  {
+   "kind": "crate",
+   "at": [
+    1.68,
+    9.04
+   ],
+   "yaw": 0,
+   "z": 0.02,
+   "opts": {},
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  },
+  {
+   "kind": "soda_glass",
+   "at": [
+    1.384,
+    9.01
+   ],
+   "yaw": 0,
+   "z": 0.8,
+   "opts": {
+    "frozen": true
+   },
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  }
+ ],
+ "shots": [
+  {
+   "id": "shot_001",
+   "shot": "CU",
+   "subject": "drink",
+   "purpose": "process: The ice pop was invented by a boy who forgot to clean up.",
+   "camera": {
+    "loc": [
+     1.384,
+     7.995,
+     1.058
+    ],
+    "target": [
+     1.384,
+     9.012,
+     0.987
+    ],
+    "lens": 40,
+    "fstop": 2.8,
+    "focus": 1.019
+   },
+   "faces": [],
+   "also": [],
+   "assets": [],
+   "narration": "The ice pop was invented by a boy who forgot to clean up.",
+   "chars": []
+  },
+  {
+   "id": "shot_006",
+   "shot": "MS",
+   "subject": "frank",
+   "purpose": "process: In the morning, the drink was solid ice.",
+   "camera": {
+    "loc": [
+     1.08,
+     11.188,
+     0.813
+    ],
+    "target": [
+     1.08,
+     8.582,
+     0.768
+    ],
+    "lens": 28,
+    "fstop": 4,
+    "focus": 2.869
+   },
+   "faces": [],
+   "also": [],
+   "assets": [],
+   "narration": "In the morning, the drink was solid ice.",
+   "chars": [
+    {
+     "id": "frank",
+     "act": "lookSide",
+     "expr": "surprised",
+     "t": 0.3,
+     "action": "look",
+     "phase": "main",
+     "pos": [
+      1.08,
+      8.32,
+      0.02
+     ],
+     "face": [
+      1.384,
+      9.012
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_007",
+   "shot": "ECU",
+   "subject": "drink",
+   "purpose": "process: In the morning, the drink was solid ice.",
+   "camera": {
+    "loc": [
+     1.951,
+     8.232,
+     1.054
+    ],
+    "target": [
+     1.384,
+     9.012,
+     0.987
+    ],
+    "lens": 50,
+    "fstop": 4,
+    "focus": 0.967
+   },
+   "faces": [],
+   "also": [],
+   "assets": [],
+   "narration": "In the morning, the drink was solid ice.",
+   "chars": []
+  },
+  {
+   "id": "shot_008",
+   "shot": "MS",
+   "subject": "frank#2",
+   "purpose": "process: He pulled the stick, and the whole thing came with it.",
+   "camera": {
+    "loc": [
+     0.038,
+     6.396,
+     0.632
+    ],
+    "target": [
+     0.6,
+     9.04,
+     0.774
+    ],
+    "lens": 28,
+    "fstop": 4,
+    "focus": 2.715
+   },
+   "faces": [],
+   "also": [
+    "frank"
+   ],
+   "assets": [],
+   "narration": "He pulled the stick, and the whole thing came with it.",
+   "chars": [
+    {
+     "id": "frank",
+     "act": "idle",
+     "expr": "shock",
+     "hands": {
+      "R": {
+       "local": [
+        0.26,
+        1.05
+       ]
+      }
+     },
+     "grip": "fist",
+     "held": {
+      "kind": "ice_pop",
+      "hand": "R",
+      "deg": 0
+     },
+     "action": "hold_up",
+     "phase": "main",
+     "pos": [
+      0.6,
+      9.04,
+      0.026
+     ],
+     "face": [
+      -0.6,
+      6.44
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_009",
+   "shot": "CU",
+   "subject": "frank#3",
+   "purpose": "process: Then he licked it.",
+   "camera": {
+    "loc": [
+     1.386,
+     5.343,
+     0.712
+    ],
+    "target": [
+     0.496,
+     9.018,
+     0.91
+    ],
+    "lens": 40,
+    "fstop": 2.8,
+    "focus": 3.784
+   },
+   "faces": [],
+   "also": [
+    "frank"
+   ],
+   "assets": [],
+   "narration": "Then he licked it.",
+   "chars": [
+    {
+     "id": "frank",
+     "act": "idle",
+     "expr": "happy",
+     "hands": {
+      "R": {
+       "local": [
+        0.26,
+        1.05
+       ]
+      }
+     },
+     "grip": "fist",
+     "held": {
+      "kind": "ice_pop",
+      "hand": "R",
+      "deg": 0
+     },
+     "action": "hold_up",
+     "phase": "main",
+     "pos": [
+      0.6,
+      9.04,
+      0.026
+     ],
+     "face": [
+      -0.6,
+      6.44
+     ]
+    }
+   ]
+  }
+ ],
+ "cast_dir": "/home/user/2dstick3d/film/icepop_1905/cast",
+ "zfight_fix": false,
+ "zfight": false,
+ "scene_gate": false,
+ "bounds": null,
+ "env": {
+  "kind": "farm",
+  "opts": {},
+  "clear": []
+ },
+ "clear_view": false
+}

@@ -161,10 +161,18 @@
    "people": {
     "mum": {
      "expr": "neutral",
-     "act": "point",
+     "act": "idle",
      "t": 0.3,
      "action": "point",
      "phase": "main",
+     "hands": {
+      "L": [
+       0.048,
+       7.76,
+       0.99
+      ]
+     },
+     "grip": "point",
      "pos": [
       0.31,
       7.22,
@@ -265,9 +273,9 @@
    "assets": [],
    "cam": {
     "loc": [
-     -2.718,
-     11.868,
-     1.172
+     -3.201,
+     11.0,
+     1.189
     ],
     "target": [
      0.02,
@@ -285,7 +293,7 @@
    "to": null,
    "move": "none",
    "score": 0.9,
-   "note": "rich 0.73 layers 1.00 biggest 0.36 near 0.01 sky 0.25 az 216",
+   "note": "rich 0.73 layers 1.00 biggest 0.34 near 0.00 sky 0.18 az 228",
    "spec": {
     "size": "TWO",
     "who": {
@@ -361,7 +369,7 @@
    "to": null,
    "move": "none",
    "score": 0.99,
-   "note": "rich 0.76 layers 0.75 biggest 0.28 near 0.00 sky 0.28 az 108",
+   "note": "rich 0.75 layers 0.75 biggest 0.28 near 0.00 sky 0.28 az 108",
    "spec": {
     "at": "he",
     "size": "MCU",

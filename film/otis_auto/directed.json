@@ -778,9 +778,9 @@
      "action": "react",
      "phase": "main",
      "pos": [
-      0.0,
-      9.04,
-      0.008
+      3.24,
+      6.52,
+      0.0
      ],
      "face": [
       -0.023,
@@ -810,14 +810,14 @@
    ],
    "cam": {
     "loc": [
-     -0.023,
-     1.779,
-     2.173
+     5.435,
+     1.261,
+     1.314
     ],
     "target": [
-     -0.023,
-     8.715,
-     3.438
+     0.058,
+     8.661,
+     3.652
     ],
     "lens": 16,
     "fstop": 7,
@@ -829,8 +829,8 @@
    },
    "to": null,
    "move": "none",
-   "score": 1.25,
-   "note": "rich 1.08 layers 0.50 biggest 0.22 near 0.00 sky 0.00 az 0",
+   "score": 1.11,
+   "note": "rich 0.98 layers 0.75 biggest 0.30 near 0.15 sky 0.00 az 36",
    "spec": {
     "at": "hoist",
     "place": "warehouse",
@@ -890,9 +890,9 @@
      "action": "gasp",
      "phase": "main",
      "pos": [
-      0.0,
-      9.04,
-      0.008
+      3.24,
+      6.52,
+      0.0
      ],
      "face": [
       0.395,
@@ -922,12 +922,12 @@
    ],
    "cam": {
     "loc": [
-     5.579,
+     -4.789,
      1.304,
      4.956
     ],
     "target": [
-     0.234,
+     0.556,
      8.66,
      3.855
     ],
@@ -939,10 +939,16 @@
      2.757
     ]
    },
-   "to": null,
-   "move": "none",
-   "score": 1.05,
-   "note": "rich 0.92 layers 0.75 biggest 0.35 near 0.20 sky 0.00 az 36",
+   "to": {
+    "loc": [
+     -4.099,
+     2.253,
+     4.814
+    ]
+   },
+   "move": "push",
+   "score": 1.11,
+   "note": "rich 1.00 layers 0.75 biggest 0.32 near 0.24 sky 0.00 az 324",
    "spec": {
     "size": "WS",
     "focus": "bad",
@@ -2667,7 +2673,7 @@
    "to": null,
    "move": "none",
    "score": 1.42,
-   "note": "rich 1.11 layers 1.00 biggest 0.22 near 0.00 sky 0.04 az 336",
+   "note": "rich 1.13 layers 1.00 biggest 0.22 near 0.00 sky 0.01 az 336",
    "spec": {
     "at": "buildings",
     "place": "city",
@@ -2711,7 +2717,7 @@
      "phase": "main",
      "pos": [
       -0.29,
-      4.46,
+      4.7,
       0.0
      ],
      "face": [
@@ -2762,7 +2768,7 @@
     ]
    },
    "move": "push",
-   "score": 0.8,
+   "score": -0.41,
    "note": "rich 0.73 layers 0.50 biggest 0.38 near 0.30 sky 0.00 az 0",
    "spec": {
     "size": "WS",

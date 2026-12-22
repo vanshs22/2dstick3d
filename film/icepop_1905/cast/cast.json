@@ -1,0 +1,210 @@
+{
+"cast": [
+{
+"who": "kid",
+"act": "lean",
+"expr": "happy",
+"view": "side",
+"dir": 1,
+"t": 0.0,
+"cast": {
+"era": "1910s",
+"outfit": "child",
+"body": {
+"hairCol": "#a8442a",
+"seed": "frank"
+}
+},
+"reach": {
+"p": [
+0.373,
+0.65,
+0.0
+],
+"k": 1,
+"hand": "R",
+"grip": "fist"
+}
+},
+{
+"who": "kid",
+"act": "lean",
+"expr": "neutral",
+"view": "side",
+"dir": 1,
+"t": 0.0,
+"cast": {
+"era": "1910s",
+"outfit": "child",
+"body": {
+"hairCol": "#a8442a",
+"seed": "frank"
+}
+},
+"reach": {
+"p": [
+0.375,
+0.651,
+0.0
+],
+"k": 1,
+"hand": "R",
+"grip": "fist"
+}
+},
+{
+"who": "kid",
+"act": "walk",
+"expr": "tired",
+"view": "front",
+"dir": 1,
+"t": 0.2,
+"cast": {
+"era": "1910s",
+"outfit": "child",
+"body": {
+"hairCol": "#a8442a",
+"seed": "frank"
+}
+}
+},
+{
+"who": "kid",
+"act": "lookSide",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"t": 0.24,
+"cast": {
+"era": "1910s",
+"outfit": "child",
+"body": {
+"hairCol": "#a8442a",
+"seed": "frank"
+}
+}
+},
+{
+"who": "kid",
+"act": "idle",
+"expr": "shock",
+"view": "front",
+"dir": 1,
+"t": 0.0,
+"cast": {
+"era": "1910s",
+"outfit": "child",
+"body": {
+"hairCol": "#a8442a",
+"seed": "frank"
+}
+},
+"reach": {
+"p": [
+0.26,
+1.05,
+0.0
+],
+"k": 1,
+"hand": "R",
+"grip": "fist"
+}
+},
+{
+"who": "kid",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"t": 0.0,
+"cast": {
+"era": "1910s",
+"outfit": "child",
+"body": {
+"hairCol": "#a8442a",
+"seed": "frank"
+}
+},
+"reach": {
+"p": [
+0.26,
+1.05,
+0.0
+],
+"k": 1,
+"hand": "R",
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "proud",
+"view": "front",
+"dir": 1,
+"t": 0.0,
+"cast": {
+"era": "1920s",
+"outfit": "gentleman",
+"body": {
+"hairCol": "#8a3a26",
+"seed": "frankold"
+}
+},
+"reach": {
+"p": [
+0.26,
+1.05,
+0.0
+],
+"k": 1,
+"hand": "R",
+"grip": "fist"
+}
+},
+{
+"who": "kid",
+"act": "idle",
+"expr": "grin",
+"view": "side",
+"dir": 1,
+"t": 0.0,
+"cast": {
+"era": "1920s",
+"outfit": "child",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "son"
+}
+},
+"reach": {
+"p": [
+0.26,
+1.05,
+0.0
+],
+"k": 1,
+"hand": "R",
+"grip": "fist"
+}
+},
+{
+"who": "kid",
+"act": "cheer",
+"expr": "happy",
+"view": "side",
+"dir": -1,
+"t": 0.24,
+"cast": {
+"era": "1920s",
+"outfit": "child",
+"body": {
+"hairCol": "#e0b050",
+"hair": "pigtails",
+"seed": "girl"
+}
+}
+}
+],
+"chardump": true
+}

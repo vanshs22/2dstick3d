@@ -24,5 +24,13 @@ class T(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit, "cannot 'fly'"): run(B(who=dict(fleming='fly')))
         with self.assertRaisesRegex(SystemExit, "says 'points'"): run(B(who=dict(fleming='idle'), event='he points at the dish'))
 
+    def test_verbs(self):
+        from shot_director import has_action as h
+        for e in ('a boy stirs a drink', 'his face lights up', 'he lifts the lid'): self.assertTrue(h(e), e)
+        for e in ('two glasses on a table', 'the empty laboratory at night'): self.assertFalse(h(e), e)
+        with self.assertRaisesRegex(SystemExit, 'has no verb'): run(B(who=dict(fleming='idle'), event='the laboratory at night'))
+    def test_sit(self):
+        p = run(B(who=dict(fleming=dict(do='sit', at='WoodenChair', expr='happy')), size='MWS', event='he sits on the chair'))['shots'][0]['people']['fleming']; self.assertEqual(p['act'], 'sit_chair')
+
 
 if __name__ == '__main__': unittest.main()

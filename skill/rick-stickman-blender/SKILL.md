@@ -48,9 +48,9 @@ Assets: `tools/assets_lib.py` (`CATALOGUE`, `build`, `check`, `scatter`). Method
 `tools/spec_to_kit.py film/<id> <kit video>/takes_spec.ts` (explicit camera eye/aim), `scenes/export_catalogue.py --out assets` (GLB + manifest). `docs/PRODUCTION_PIPELINE.md` is the full pipeline.
 
 ## Environment
-`/tmp/bpyenv/bin/python` style venv: `pip install bpy==4.2.0` (python 3.11), or `bpy==5.0.1` (python 3.11; the tools run on both, `tools/bcompat.py` covers the compositor mix). Blender 5.3.1: not installed, untested (see `docs/STATUS.md`). No GPU is needed for validation (EEVEE-Next on CPU, 12-16 samples).
+`skill/rick-stickman-3d/film3d/setup.sh` installs everything on a new machine and `film.sh` calls it when it is missing. The tools run on `bpy` 4.2, 5.0 and 5.3 (`tools/bcompat.py`); 4.2 is the default. No GPU is needed.
 
 ## Files
-`tools/`: sbl, rail_assets, hero_assets, assets_lib, materials_lib, lighting_rigs, grade_diagnosis, camera_grammar, qa_gates, scene_templates, storyboard_schema, animation_lib, spec_to_kit, film_spec_check, kit_cast, bcompat. `scenes/`: validate_scenes, asset_sheet, material_eval, sheet, export_catalogue, export_assets, ref_side, storyboard, plus the film scripts. `film_spec/`: SCHEMA.md, validation/, wrong_way_cast. `references/`: CAMERA, ENVIRONMENTS, LIGHTING, MATERIALS, QA, STORY_ANIM, LAYERS, NEW_REFERENCES.
+`tools/`: sbl, rail_assets, hero_assets, assets_lib, materials_lib, lighting_rigs, grade_diagnosis, camera_grammar, qa_gates, scene_templates, storyboard_schema, animation_lib, spec_to_kit, film_spec_check, kit_cast, bcompat. `scenes/`: validate_scenes, asset_sheet, material_eval, sheet, export_catalogue, export_assets, ref_side, storyboard, plus the film scripts. `film_spec/`: SCHEMA.md, validation/, wrong_way_cast. `references/`: CAMERA, ENVIRONMENTS, LIGHTING, MATERIALS, QA, STORY_ANIM, LAYERS, NEW_REFERENCES, WRITE_A_FILM (start here), LEGACY_TOASTER.
 
 Notes of the first Blender-rendered clip and the GPU rounds: `references/LEGACY_TOASTER.md`.
