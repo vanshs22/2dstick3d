@@ -66,7 +66,7 @@ def main(d, only):
                 if GLASS.search(name) and not m['clear'] and not m['glow'] and not (m['metal'] > .5 and m['rough'] < .35) and share > .004: say('glass', 'FAIL', name, share)
                 if LEAF.search(name) and not m['px'] and share > .01 and np.median(w.a[np.isin(w.M, ids)]) > .06:   # single leaves cut as polygons are real leaves; a green ball is not
                     say('leaves', 'FAIL', name, share)
-                if not m['px'] and not m['clear'] and not m['glow'] and m['metal'] < .5 and share > LIMIT['plain']: say('plain', 'FAIL', name, share)
+                if not m['px'] and not m['clear'] and not m['glow'] and m['metal'] < .5 and share > LIMIT['plain']: say('plain', 'WARN' if 'painted_metal' in name else 'FAIL', name, share)   # paint on steel is plain in life too: film.js gives it wear and patchy shine
                 if m['lum'] < .012 and not m['glow'] and not m['clear'] and share > LIMIT['black']: say('black', 'WARN', name, share)
                 if share > LIMIT['empty']: say('empty', 'WARN', name, share)
                 if m['px'] and share > .03:

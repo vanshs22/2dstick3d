@@ -241,7 +241,9 @@
    "body": {
     "hairCol": "#3a2a22",
     "seed": "otis_rider",
-    "height": 0.97
+    "height": 0.97,
+    "skin": 0.42,
+    "hair": "bob"
    }
   },
   "who": "youngwoman",

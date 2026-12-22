@@ -40,7 +40,7 @@ def _window(R, x, y, z, w, h, mat_frame, mat_glass, face=-1, shutters=None, sill
     f = 0.05; ax = abs(face) == 2; s = 1 if face > 0 else -1
     def b(su, so, sz, u, o, dz, mat):   # su along the wall, so out of the wall
         R.box((so, su, sz) if ax else (su, so, sz), (x + s * o if ax else x + u, y + u if ax else y + s * o, z + dz), mat, bevel=0.006)
-    b(w, depth * 0.4, h, 0, 0, 0, ml.get('ceramic', '#34485a', region='pane', rough=0.12) if (mat_glass and mat_glass.get('ml_region') == 'glass') else mat_glass)   # a dark glossy pane: clear glass over a solid wall showed the wall
+    b(w, depth * 0.4, h, 0, 0, 0, ml.get('metal', '#5f7688', region='pane', rough=0.1) if (mat_glass and mat_glass.get('ml_region') == 'glass') else mat_glass)   # a pane by day is a dim mirror: clear glass over a solid wall showed the wall
     if not ax:
         for du in (-w * 0.38, w * 0.38): b(w * 0.2, 0.01, h * 0.96, du, depth * 0.22, 0, ml.get('fabric', '#e6dcc6', region='net'))   # curtains
     for dz in (-h / 2 - f / 2, h / 2 + f / 2): b(w + 2 * f, depth, f, 0, depth / 2, dz, mat_frame)

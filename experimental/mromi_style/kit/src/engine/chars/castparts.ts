@@ -216,7 +216,7 @@ export function noseBump(L: any, x: number, y: number, c: number, rx: number, ry
 }
 /** front-view nose, painted in the face group (follows the 3/4 turn): a hook line + nostril tick, y 0.04..0.09 below the eye line */
 export function paintNose(g: G, H: Host, L: any) {
-  const n = L.nose ?? 0; if (n < 0.05) return; const w = 0.018 + 0.04 * n, h = 0.036 + 0.05 * n, y0 = 0.022;
+  const n = L.nose ?? 0; if (n < 0.05) return; const w = 0.018 + 0.04 * n, h = 0.03 + 0.032 * n, y0 = 0.02;
   H.brush(g, [0.002, y0], [w * 1.5, y0 + h * 0.55], [w * 0.15, y0 + h], 0.004, 0.011 + 0.005 * n, 0.005);   // tapered hook, heavy in the middle
   if (n > 0.45) { g.beginPath(); g.arc(-w * 0.55, y0 + h * 0.98, 0.0055, 0, 7); g.fillStyle = H.INK; g.fill(); }   // nostril
 }

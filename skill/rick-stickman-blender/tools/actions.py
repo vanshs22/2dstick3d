@@ -4,9 +4,11 @@
     actions.pose('open', 'contact', target=[x, y, z])         -> the hand goes to that world point (a handle, a lever, a rope)
     actions.track('lift', 0.0, 1.2, fps=30, target=...)       -> [(frame, pose)] for the animation track (anticipation 25 %, main 35 %, contact 15 %, follow 25 %)
 Hand positions are [forward, up] in metres of the character's own size (shoulder 0.77, reach 0.43, eyes 1.1); a `target` is a world point and wins. The feet stay on `pos`: only walk / run / fall move the body."""
+import math
 PH = ('anticipation', 'main', 'contact', 'follow'); SPLIT = (.25, .35, .15, .25)
 _h = lambda R=None, L=None: {k: {'local': v} for k, v in (('R', R), ('L', L)) if v}
 A = dict
+HAFTED = {'axe'}   # long tools held with both hands
 # action: phase rows, what the hand must touch ('target' = needs a world point), default held prop
 ACTIONS = {
  'walk': A(ph=(A(act='walk', t=0.0), A(act='walk', t=.25), A(act='walk', t=.5), A(act='walk', t=.75)), moves=True),
@@ -46,6 +48,8 @@ def pose(name, phase='main', target=None, target2=None, prop=None, expr=None, **
     if r.get('hands'): r.setdefault('grip', a.get('grip', 'fist'))
     p = prop if prop is not None else a.get('prop')
     if p and r.get('hands'): r['held'] = dict(kind=p, hand='R', deg=r.get('prop_deg', 0))
+    if p in HAFTED and len(r.get('hands') or {}) == 2 and 'local' in r['hands']['R']:   # both fists on the shaft: the lower one 0.17 m down it, wherever the shaft points
+        a = math.radians(r.get('prop_deg', 0)); x, y = r['hands']['R']['local']; r['hands'] = dict(R=r['hands']['R'], L=dict(local=[round(x - .17 * math.cos(a), 3), round(y + .17 * math.sin(a), 3)])); r['held']['shaft'] = {h: q['local'] for h, q in r['hands'].items()}
     r.pop('prop_deg', None)
     if expr: r['expr'] = expr
     r['action'] = name; r['phase'] = phase; r.update(over); return r

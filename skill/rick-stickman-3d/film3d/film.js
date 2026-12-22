@@ -24,7 +24,7 @@ const WEAR = `float n3(vec3 p) { vec3 i = floor(p), f = fract(p); f *= f * (3. -
   return mix(mix(mix(Z(i), Z((i + a.yxx)), f.x), mix(Z((i + a.xyx)), Z((i + a.yyx)), f.x), f.y), mix(mix(Z((i + a.xxy)), Z((i + a.yxy)), f.x), mix(Z((i + a.xyy)), Z((i + a.yyy)), f.x), f.y), f.z); }`.replace(' #define', '\n#define');
 function surface(m) {
   const leaf = /leaf|leaves|foliage|frond/i.test(m.name), glass = m.transparent && !m.map; if (glass) Object.assign(m, {depthWrite: false, roughness: Math.min(m.roughness, .06), blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor});
-  m.side = THREE.DoubleSide; for (const k of ['map', 'normalMap', 'roughnessMap']) if (m[k]) m[k].anisotropy = 8; if (m.normalMap) m.normalScale.setScalar(1.3);
+  m.side = THREE.DoubleSide; for (const k of ['map', 'normalMap', 'roughnessMap']) if (m[k]) m[k].anisotropy = 8; const cloth = /fabric|carpet|hessian|curtain|velvet/i.test(m.name); if (m.normalMap) m.normalScale.setScalar(cloth ? .7 : 1.3); if (cloth) { m.roughness = 1; m.roughnessMap = null; }   // wool does not glint
   m.onBeforeCompile = (s) => { Object.assign(s.uniforms, air);
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 bake; varying vec3 vBake, vW, vO;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvBake = bake; vO = position; vW = (modelMatrix * vec4(position, 1.)).xyz;');
     s.fragmentShader = s.fragmentShader.replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n' + AIR.pars + 'varying vec3 vBake, vO; uniform float uProbe;\n' + WEAR)
@@ -34,7 +34,7 @@ function surface(m) {
       .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>\n${glass ? '' : `{ float a = n3(vO * 5.3), b = n3(vO * 23.), c = n3(vO * vec3(210., 210., 14.)); roughnessFactor = clamp(roughnessFactor + ${m.metalness > .5 ? '.07' : '.22'} * (a * .6 + b * .4 - .5) + ${(m.metalness > .5 ? .16 : .05).toFixed(2)} * (c - .5), .05, 1.); ${m.map ? '' : 'diffuseColor.rgb *= 1. + .16 * (a - .5) + .09 * (b - .5);'} }`}`)
       .replace('#include <shadowmap_pars_fragment>', '#include <shadowmap_pars_fragment>')
       .replace('#include <lights_fragment_maps>', THREE.ShaderChunk.lights_fragment_maps.replace('iblIrradiance += getIBLIrradiance( geometryNormal );', '') + `
-        irradiance += vBake; radiance *= clamp(dot(vBake, vec3(.333)) / uProbe, .05, 1.4);`)   // a corner no light reaches must not mirror the bright room
+        irradiance += vBake; ${m.metalness > .5 ? 'radiance = mix(vec3(dot(radiance, vec3(.2126, .7152, .0722))), radiance, .45);' : ''} radiance *= clamp(dot(vBake, vec3(.333)) / uProbe, .05, 1.4);`)   // a corner no light reaches must not mirror the bright room
       .replace('#include <opaque_fragment>', (glass ? `vec3 sp = reflectedLight.directSpecular + reflectedLight.indirectSpecular; float body = diffuseColor.a * .28, fr = .04 + .96 * pow(1. - abs(dot(normal, normalize(vViewPosition))), 5.), cover = clamp(body + fr, 0., 1.);
         gl_FragColor = vec4(reflectedLight.indirectDiffuse * body + reflectedLight.directDiffuse * body + sp, cover);` : '#include <opaque_fragment>') + '\n' + (glass ? '' : AIR.main)); };
   return m;

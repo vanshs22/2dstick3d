@@ -43,7 +43,7 @@ SKY = {'day': ('#1f6fd0', '#5aa7ea', '#cfe8f7', '#ffffff', '#b9cde6', 0.50), 'af
 
 
 def painted_sky(w, tod, strength=1.0, seed=0.0):
-    """gradient sky + soft-edged painted cumulus in the world shader (no meshes, no image file). The camera sees it at full strength, surfaces receive it as fill light."""
+    """gradient sky + soft-edged painted cumulus in the world shader (no meshes, no image file). Clouds are wider than high: a tall one reads as smoke. The camera sees it at full strength, surfaces receive it as fill light."""
     zen, mid, hor, lit, shade, amt = SKY[tod]; w.use_nodes = True; nt = w.node_tree; nt.nodes.clear(); N, L = nt.nodes.new, nt.links.new
     tc = N('ShaderNodeTexCoord'); sp = N('ShaderNodeSeparateXYZ'); L(tc.outputs['Generated'], sp.inputs[0])
     gr = N('ShaderNodeValToRGB'); e = gr.color_ramp.elements; e[0].position = 0.0; e[0].color = hexlin(hor); e[1].position = 0.75; e[1].color = hexlin(zen); m = e.new(0.22); m.color = hexlin(mid); L(sp.outputs['Z'], gr.inputs['Fac'])
@@ -51,9 +51,9 @@ def painted_sky(w, tod, strength=1.0, seed=0.0):
     k = N('ShaderNodeMath'); k.operation = 'ADD'; k.inputs[1].default_value = 0.6; L(sp.outputs['Z'], k.inputs[0])
     dv = N('ShaderNodeVectorMath'); dv.operation = 'DIVIDE'; L(tc.outputs['Generated'], dv.inputs[0]); L(k.outputs[0], dv.inputs[1])
     def noise(scale, off, detail):
-        mp = N('ShaderNodeMapping'); mp.inputs['Location'].default_value = (seed + off, seed * 1.7, off * 2); L(dv.outputs[0], mp.inputs['Vector']); n = N('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = scale; n.inputs['Detail'].default_value = detail; n.inputs['Roughness'].default_value = 0.52; L(mp.outputs[0], n.inputs['Vector']); return n.outputs['Fac']
-    body = noise(2.1, 0.0, 5); edge = N('ShaderNodeValToRGB'); q = edge.color_ramp.elements; q[0].position = 1.02 - amt; q[0].color = (0, 0, 0, 1); q[1].position = min(0.99, 1.02 - amt + 0.045); q[1].color = (1, 1, 1, 1); L(body, edge.inputs['Fac'])
-    core = N('ShaderNodeValToRGB'); q = core.color_ramp.elements; q[0].position = 1.03 - amt; q[0].color = hexlin(lit); q[1].position = 1.20 - amt; q[1].color = hexlin(shade); L(noise(2.1, 0.035, 5), core.inputs['Fac'])
+        mp = N('ShaderNodeMapping'); mp.inputs['Location'].default_value = (seed + off, seed * 1.7, off * 2); mp.inputs['Scale'].default_value = (1, 1, 2.8); L(dv.outputs[0], mp.inputs['Vector']); n = N('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = scale; n.inputs['Detail'].default_value = detail; n.inputs['Roughness'].default_value = 0.52; L(mp.outputs[0], n.inputs['Vector']); return n.outputs['Fac']
+    body = noise(2.5, 0.0, 7); edge = N('ShaderNodeValToRGB'); q = edge.color_ramp.elements; q[0].position = 1.02 - amt; q[0].color = (0, 0, 0, 1); q[1].position = min(0.99, 1.02 - amt + 0.045); q[1].color = (1, 1, 1, 1); L(body, edge.inputs['Fac'])
+    core = N('ShaderNodeValToRGB'); q = core.color_ramp.elements; q[0].position = 1.03 - amt; q[0].color = hexlin(lit); q[1].position = 1.20 - amt; q[1].color = hexlin(shade); L(noise(2.5, 0.035, 7), core.inputs['Fac'])
     fade = N('ShaderNodeMapRange'); fade.inputs['From Min'].default_value = 0.0; fade.inputs['From Max'].default_value = 0.10; L(sp.outputs['Z'], fade.inputs['Value']); fm = N('ShaderNodeMath'); fm.operation = 'MULTIPLY'; L(edge.outputs[0], fm.inputs[0]); L(fade.outputs[0], fm.inputs[1])
     mx = N('ShaderNodeMix'); mx.data_type = 'RGBA'; L(fm.outputs[0], mx.inputs['Factor']); L(gr.outputs[0], mx.inputs[6]); L(core.outputs[0], mx.inputs[7])
     bg = N('ShaderNodeBackground'); bg.inputs['Strength'].default_value = strength; L(mx.outputs[2], bg.inputs['Color']); out = N('ShaderNodeOutputWorld'); L(bg.outputs[0], out.inputs[0])

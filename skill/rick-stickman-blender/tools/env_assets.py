@@ -64,7 +64,7 @@ def shop_modern(name='shop_modern', w=7.9, d=8.0, floors=4, wall_col='#c9b79a', 
     R = Rig(name); fh = 3.4; H = fh + 3.0 * (floors - 1); wm = _m('brick' if seed % 3 == 1 or wall_col in ('#8f4a38', '#b06a4a') else 'plaster', wall_col, 'wall'); fr = _m('painted_metal', '#2a2e33', 'frame'); fa = _m('painted_metal', fascia, 'fascia'); yf = -d / 2; st = _m('concrete', '#d2ccc0', 'trim')
     R.box((w, d, H - fh), (0, 0, fh + (H - fh) / 2), wm); R.box((w, d - 1.3, fh), (0, .65, fh / 2), wm); [R.box((.3, 1.4, fh), (s * (w / 2 - .15), yf + .65, fh / 2), wm) for s in (-1, 1)]; _front(R, w, yf, 2.7, fa, seed)
     R.box((w, .22, .62), (0, yf - .05, 3.05), fa, bevel=.02); t = sbl.text(f'{name}_s', sign, (0, yf - .18, 2.94), size=.36, color='#fbf3df', rot=(math.pi / 2, 0, 0)); R._add(t, (0, yf - .18, 2.94), (math.pi / 2, 0, 0)); awning and _awning(R, w * .62, yf - .1, 2.72, awning)
-    g = _m('ceramic', '#31495e', 'pane', rough=.12)
+    g = _m('metal', '#5f7688', 'pane', rough=.1)
     for f in range(1, floors):
         z = fh + 3.0 * (f - 1)
         for k, wx in enumerate((-w * .3, 0, w * .3)):

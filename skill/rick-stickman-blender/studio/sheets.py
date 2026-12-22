@@ -1,5 +1,6 @@
 """sheets: the pages a producer signs besides the storyboard: every person from three sides, every built object from four sides and close, every place without people.
     python3 studio/sheets.py castfilm <film dir> <new dir>                a one-location film with everybody in a row, seen from the front, the side and the back. Then: studio.py cast, export_shots.py, bake.py, render.mjs --w 1920 --h 405 (twelve people fit)
+    python3 studio/sheets.py placefilm <film dir> <new dir> [kinds]       every place the skill can build, gated and lit without a story. Then the same steps
     python3 studio/sheets.py views <film dir> <export dir> <views.json>   cameras for the objects and places of an exported film. Then: render.mjs <export> --views views.json --w 960 --h 540
     python3 studio/sheets.py package <film dir> <stills> <cast stills> <view stills> <check dir> <out dir>   puts everything together with the plans read from the film files"""
 import copy, json, math, os, shutil, sys
@@ -19,6 +20,22 @@ def castfilm(film, out):
     json.dump(sp, open(out + '/scene_specs/studio.json', 'w'), indent=1); print('cast film', out, n, 'people')
 
 
+def placefilm(film, out, kinds=''):
+    """every place the skill can build, one person in it for size, one lens at eye height and one low and wide. Shows a weak builder before any story uses it"""
+    sys.path.insert(0, os.path.join(HERE, '..', 'tools')); import env_builders as eb
+    os.makedirs(out + '/scene_specs', exist_ok=True); base = J(film, 'shots')['shots'][0]; C = J(film, 'cast'); who = list(C)[0]; S = []; cdir = os.path.abspath(out + '/cast')
+    for k in kinds.split(',') if kinds else eb.ENVS:
+        m = eb.layout(k); x, y = m['stage']; z = m['z']; b = m['bounds']; T = []
+        for n, (dx, back, up, aim, lens) in enumerate(((-.8, 5.2, 1.7, 1.5, 18), (1.3, 4.0, .55, 2.0, 15))):
+            loc = [round(max(b[0] + .3, min(b[1] - .3, x + dx)), 2), round(max(b[2] + .2, y - back), 2), z + up]; tgt = [x + (.5 if n == 0 else -.7), y + 5.0 if m['ext'] else y + 1.5, z + aim]
+            cam = dict(loc=loc, tgt=tgt, lens=lens, fstop=11, focus=round(math.dist(loc, (x, y, z + 1)), 2)); ch = {who: dict(act='idle', expr='neutral', t=.3, pos=[x, y, z], face=[loc[0], loc[1]])}
+            q = copy.deepcopy(base); q.update(id=f'{k}_{n}', start=len(S) * 2.0, duration=2.0, scene=k, location=k, subject=who, shot='WS', movement='none', camera=cam, camera_end=None, characters=ch, assets=[], must_see=[], craft=[], light_mod=None); S.append(q); T.append(q)
+        sp = dict(res=[540, 960], samples=8, zfight_fix=False, zfight=False, scene_gate=False, id=k, template=m.get('template', 'env'), forest='summer', theme=m['theme'], seed=3, subjects={who: [[x - .5, y - .3, z], [x + .5, y + .3, z + 1.9]]}, assets=[], cast_dir=cdir, bounds=None, clear_view=False, env=dict(kind=k, opts={}),
+            shots=[dict(id=q['id'], shot='WS', subject=who, purpose='sheet', camera=dict(loc=q['camera']['loc'], target=q['camera']['tgt'], lens=q['camera']['lens'], fstop=11, focus=q['camera']['focus']), faces=[], also=[], assets=[], narration='', chars=[dict(id=who, **q['characters'][who])]) for q in T])
+        json.dump(sp, open(f'{out}/scene_specs/{k}.json', 'w'), indent=1)
+    json.dump(dict(shots=S), open(out + '/shots.json', 'w'), indent=1); json.dump({who: C[who]}, open(out + '/cast.json', 'w'), indent=1); print('place film', out, len(S), 'shots')
+
+
 def views(film, exp, out):
     M = json.load(open(exp + '/manifest.json')); L = J(film, 'locations'); A = {(a['location'], a['id']): a for a in J(film, 'assets')['assets']}; V = []; K = lambda p: [p[0], p[2], -p[1]]
     def cam(vid, base, p, q, lens, fstop=11): e = dict(eye=K(p), aim=K(q), lens=lens, roll=0); V.append(dict(id=vid, glb=base['id'], place=base['place'], start=0, duration=1, a=e, b=e, focus=math.dist(p, q), fstop=fstop, people=False))
@@ -35,4 +52,4 @@ def views(film, exp, out):
 if __name__ == '__main__':
     a = sys.argv
     if a[1] == 'package': import package; package.make(*a[2:])
-    else: dict(castfilm=castfilm, views=views)[a[1]](*a[2:])
+    else: dict(castfilm=castfilm, placefilm=placefilm, views=views)[a[1]](*a[2:])

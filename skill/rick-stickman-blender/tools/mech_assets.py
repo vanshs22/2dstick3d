@@ -13,7 +13,7 @@ HOIST = dict(rail_x=1.18, h=8.4, deck=(1.86, 1.7), head=2.35, pitch=.17, side_x=
 
 def _spring(R, x0, x1, z, bow, y=0.0, leaves=5):
     """laminated leaf spring: each leaf one continuous arched strip, shorter below, centre clamp. bow = rise of the middle over the ends"""
-    st = _m('metal', '#8494a2', 'spring', rough=.32); dk = _m('metal', '#566370', 'spring2', rough=.4); L = (x1 - x0) / 2; cx = (x0 + x1) / 2; n = 40
+    st = _m('metal', '#94979b', 'spring', rough=.32); dk = _m('metal', '#64635f', 'spring2', rough=.4); L = (x1 - x0) / 2; cx = (x0 + x1) / 2; n = 40
     for k in range(leaves):
         l = L * (1 - .15 * k); P = [(-l + 2 * l * i / n) for i in range(n + 1)]; Z = [z + bow * (1 - (p / L) ** 2) - .034 * k for p in P]; V = [(cx + p, y + s * .055, q + t) for p, q in zip(P, Z) for s, t in ((-1, -.013), (1, -.013), (1, .013), (-1, .013))]
         F = [tuple(4 * i + a for a in q[:2]) + tuple(4 * i + 4 + a for a in q[2:]) for i in range(n) for q in ((0, 1, 1, 0), (1, 2, 2, 1), (2, 3, 3, 2), (3, 0, 0, 3))]; mesh(R, V, F + [(3, 2, 1, 0), tuple(4 * n + a for a in (0, 1, 2, 3))], (st, dk)[k % 2])
@@ -21,13 +21,13 @@ def _spring(R, x0, x1, z, bow, y=0.0, leaves=5):
     R.box((.14, .15, .034 * leaves + .07), (cx, y, z + bow - .017 * leaves + .012), _m('metal', '#3a4148', 'clamp'), bevel=.012); R.cyl(.03, .17, (cx, y, z + bow + .0), _m('metal', '#c79a3e', 'brass'), 'y', seg=14); return (cx, y, z + bow + .04)
 
 
-def _rope(R, a, b, r=.026, tip=(0, 0)):
-    """three-strand laid rope as one mesh: three round strands with sharp grooves between, turning along the length. tip: which ends are cut, those grow thin where the lay opens"""
+def _rope(R, a, b, r=.026, tip=(0, 0), slack=0.0):
+    """three-strand laid rope as one mesh: three round strands with sharp grooves between, turning along the length. tip: which ends are cut, those grow thin where the lay opens. slack: metres it hangs out of line when nothing pulls it"""
     from mathutils import Vector
     A, B = Vector(a), Vector(b); d = B - A; L = d.length; u = d.normalized(); s = u.cross(Vector((0, 1, 0)) if abs(u.y) < .9 else Vector((1, 0, 0))).normalized(); t = u.cross(s); n = max(2, int(L / .016)); q = 24; V, F = [], []
     for i in range(n + 1):
         f = i / n; g = min([1.0] + [.42 + .58 * min(1, x * L / .07) for x, on in ((f, tip[0]), (1 - f, tip[1])) if on])
-        for k in range(q): w = math.tau * k / q; e = r * g * (.74 + .42 * abs(math.cos(1.5 * w)) ** .8); h = w + i * .016 * 21; V.append(tuple(A + d * f + s * (e * math.cos(h)) + t * (e * math.sin(h))))
+        for k in range(q): w = math.tau * k / q; e = r * g * (.74 + .42 * abs(math.cos(1.5 * w)) ** .8); h = w + i * .016 * 21; V.append(tuple(A + d * f + Vector((1, .35, 0)) * (slack * (math.sin(math.pi * f) ** 2 + .55 * math.sin(math.tau * f) * math.sin(math.pi * f))) + s * (e * math.cos(h)) + t * (e * math.sin(h))))
     F = [(i * q + k, i * q + (k + 1) % q, (i + 1) * q + (k + 1) % q, (i + 1) * q + k) for i in range(n) for k in range(q)] + [tuple(range(q))[::-1], tuple(n * q + k for k in range(q))]; mesh(R, V, F, _m('rope', '#c9a366', 'rope'), smooth=True)
 
 
@@ -48,7 +48,7 @@ def winch(R, x, y, z=0.0):
 
 def hoist(name='hoist', p=3.2, rope='taut', safety=True, staging=True, load=None, h=None, seed=1, wood='#8f6a45'):
     """see the module text. p is the deck height; a cut rope with safety=False belongs to p near 0 (the load has hit the floor)"""
-    H = h or HOIST['h']; X = HOIST['rail_x']; dw, dd = HOIST['deck']; hd = HOIST['head']; R = Rig(name); tb = _m('wood', wood, 'timber'); dk = _m('wood', '#9a7a58', 'deck'); ir = _m('metal', '#5b646d', 'iron', rough=.38); br = _m('metal', '#c79a3e', 'brass'); sx = HOIST['side_x']; pt = HOIST['pitch']
+    H = h or HOIST['h']; X = HOIST['rail_x']; dw, dd = HOIST['deck']; hd = HOIST['head']; R = Rig(name); tb = _m('wood', wood, 'timber'); dk = _m('wood', '#9a7a58', 'deck'); ir = _m('metal', '#6b6864', 'iron', rough=.38); br = _m('metal', '#c79a3e', 'brass'); sx = HOIST['side_x']; pt = HOIST['pitch']
     for s in (-1, 1):
         R.box((.2, .26, H), (s * (X + .1), 0, H / 2), tb, bevel=.012); R.box((.5, .9, .16), (s * (X + .1), 0, .08), tb, bevel=.015)
         for y in (-1, 1): _bar(R, (s * (X + .1), y * .1, 1.3), (s * (X + .1), y * .75, .1), .05, tb)
@@ -69,7 +69,7 @@ def hoist(name='hoist', p=3.2, rope='taut', safety=True, staging=True, load=None
     else: a = (0, 0, ztop); R.cyl(.07, .03, (0, 0, ztop), ir, 'y', seg=18)
     cut = HOIST['stage_z'] + 1.0
     if rope == 'taut': _rope(R, a, (0, 0, H + .05)); _rope(R, (.2, 0, H + .08), (sx - .2, 0, H + .08)); _rope(R, (sx, 0, H + .05), (sx, 0, .75))
-    elif rope == 'cut' and staging: _rope(R, a, (.05, 0, min(H + .05, a[2] + 1.6))) if a[2] + .4 < H else None; _rope(R, (.2, 0, H + .08), (sx - .2, 0, H + .08)); _rope(R, (sx, 0, H + .05), (sx + .05, 0, cut + .16), tip=(0, 1)); _fray(R, (sx + .05, 0, cut + .16), -1); _rope(R, (sx, 0, cut - .1), (sx, 0, .75), tip=(1, 0)); _fray(R, (sx, 0, cut - .1), 1)
+    elif rope == 'cut' and staging: _rope(R, a, (.05, 0, min(H + .05, a[2] + 1.6)), slack=.13) if a[2] + .4 < H else None; _rope(R, (.2, 0, H + .08), (sx - .2, 0, H + .08)); _rope(R, (sx, 0, H + .05), (sx + .05, 0, cut + .16), tip=(0, 1)); _fray(R, (sx + .05, 0, cut + .16), -1); _rope(R, (sx, 0, cut - .1), (sx, 0, .75), tip=(1, 0)); _fray(R, (sx, 0, cut - .1), 1)
     else: _rope(R, a, (.12, -.05, a[2] + .5), tip=(0, 1)); _fray(R, (.12, -.05, a[2] + .5), 1); _rope(R, (0, 0, H + .05), (.03, 0, H - 1.5), tip=(0, 1)); _fray(R, (.03, 0, H - 1.5), -1); _rope(R, (.2, 0, H + .08), (sx - .2, 0, H + .08)); _rope(R, (sx, 0, H + .05), (sx, 0, .75))
     winch(R, sx - .15, 0)
     if staging:   # the cutter's perch beside the rope

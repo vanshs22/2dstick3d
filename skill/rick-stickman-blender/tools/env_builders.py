@@ -361,5 +361,6 @@ BUILD = dict(street_1900s=street_1900s, street_modern=street_modern, station=sta
 def build(ctx, kind, **o):
     import env_assets, forest_lib; env_assets.register()   # forest_lib registers the organic trees over the old lollipop ones
     if kind in ROOMS: R = dict(ROOMS[kind]); R.update(o); room(ctx, R)
+    elif kind == 'forest': raise KeyError("forest is a template of its own: set template='forest', forest='summer' | 'dense' | 'autumn' | 'misty' on the location")
     else: BUILD[kind](ctx, **o)
     return layout(kind)
