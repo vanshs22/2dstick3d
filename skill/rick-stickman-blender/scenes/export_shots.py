@@ -125,9 +125,11 @@ if __name__ == '__main__':
     film, ids, out = sys.argv[1], sys.argv[2], os.path.abspath(sys.argv[3]); shots = json.load(open(os.path.join(film, 'shots.json')))['shots']; ids = [s['id'] for s in shots] if ids == 'all' else ids.split(',')
     tmp = os.path.join(out, 'tmp'); os.makedirs(tmp, exist_ok=True); mf = os.path.join(out, 'manifest.json'); locs = list(dict.fromkeys(s['location'] for s in shots if s['id'] in ids))
     if len(locs) > 1:   # one process per place: bpy 4.2 crashes when a scene is rebuilt after an export
-        import subprocess; sys.exit(max([abs(subprocess.call([sys.executable, __file__, film, ','.join(s['id'] for s in shots if s['id'] in ids and s['location'] == l), out])) for l in locs]))
+        import subprocess; from concurrent.futures import ThreadPoolExecutor   # two at a time: one place can need 5 GB
+        with ThreadPoolExecutor(int(os.environ.get('PLACES_AT_ONCE', 2))) as X: sys.exit(max(X.map(lambda l: abs(subprocess.call([sys.executable, __file__, film, ','.join(s['id'] for s in shots if s['id'] in ids and s['location'] == l), out])), locs)))
     loc = locs[0]; sp = json.load(open(os.path.join(film, 'scene_specs', loc + '.json'))); sp['web'] = True; sp['shots'] = [s for s in sp['shots'] if s['id'] in ids]; ctx = st.build(sp); sc = ctx.sc; fixed = {o.name for o in bpy.data.objects}; at = {}; eyes = [Vector(q['loc']) for s in shots if s['location'] == loc for q in (s['camera'], s.get('camera_end') or {}) if q.get('loc')]
-    M = json.load(open(mf)) if os.path.exists(mf) else dict(film=os.path.basename(film.rstrip('/')), places={}, shots=[])
+    import fcntl; tmp = os.path.join(tmp, loc); os.makedirs(tmp, exist_ok=True); read = lambda: json.load(open(mf)) if os.path.exists(mf) else dict(film=os.path.basename(film.rstrip('/')), places={}, shots=[])
+    M = read()
     for n, sh in enumerate(sp['shots']):
         s = next(x for x in shots if x['id'] == sh['id']); st.stage_shot(sp, ctx, sh, ctx.cams[sh['id']]); bpy.context.view_layer.update(); th = (sh.get('light_mod') or {}).get('theme') or st._theme(sp); R = lr.RIGS[th]
         for o in bpy.data.objects:   # the set is written once, so nothing in it may move between shots
@@ -137,6 +139,7 @@ if __name__ == '__main__':
             k = write_glb(sc, os.path.join(out, f'set_{loc}.glb'), tmp, lambda o: o in fixed, eyes); write_sky(sc, os.path.join(out, f'sky_{loc}.hdr')); print('SET', loc, k, 'objects', flush=True)
             k = (sh.get('light_mod') or {}).get('key_scale', 1); M['places'][loc] = dict(theme=th, tint=R['grade'][1], sat=R['grade'][2], lamps=[{**l, 'intensity': l['intensity'] / k} if l['type'] == 'SUN' else l for l in lamps(sc)], exposure=2 ** sc.view_settings.exposure, interior=R['kind'] == 'int', own_sun=bool(R.get('env_sun')))
         write_glb(sc, os.path.join(out, s['id'] + '.glb'), tmp, lambda o: o not in fixed, eyes); c, e = s['camera'], {**s['camera'], **(s.get('camera_end') or {})}; cam = lambda q: dict(eye=kit(q['loc']), aim=kit(q['tgt']), lens=q['lens'], roll=q.get('roll', 0)); lm = sh.get('light_mod') or {}
+        lock = open(mf + '.lock', 'w'); fcntl.flock(lock, fcntl.LOCK_EX); mine = M['places'][loc]; M = read(); M['places'][loc] = mine   # another place may have written meanwhile
         M['shots'] = sorted([x for x in M['shots'] if x['id'] != s['id']] + [dict(id=s['id'], place=loc, start=s['start'], duration=s['duration'], a=cam(c), b=cam(e), fstop=c['fstop'], focus=c['focus'], sat=(lm.get('grade') or {}).get('sat_mul', 1), haze=(lm.get('grade') or {}).get('haze_scale', 1), key=lm.get('key_scale', 1), curve=s.get('time_curve'))], key=lambda x: x['start'])
-        json.dump(M, open(mf, 'w'), indent=1); print('SHOT', s['id'], flush=True)
+        json.dump(M, open(mf + '.new', 'w'), indent=1); os.replace(mf + '.new', mf); lock.close(); print('SHOT', s['id'], flush=True)
     sys.stdout.flush(); os._exit(0)
