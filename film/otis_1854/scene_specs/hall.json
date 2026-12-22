@@ -100,7 +100,7 @@
    "id": "shot_001",
    "shot": "EWS",
    "subject": "hoist",
-   "purpose": "hook: This man stood high above a New York crowd, and ordered his own rope c",
+   "purpose": "hook: This man stood above a crowd, and ordered his own rope cut.",
    "camera": {
     "loc": [
      2.6,
@@ -134,7 +134,7 @@
      }
     }
    ],
-   "narration": "This man stood high above a New York crowd, and ordered his own rope cut.",
+   "narration": "This man stood above a crowd, and ordered his own rope cut.",
    "chars": [
     {
      "id": "lady",
@@ -325,7 +325,7 @@
    "id": "shot_002",
    "shot": "TWO",
    "subject": "hoist",
-   "purpose": "order: This man stood high above a New York crowd, and ordered his own rope c",
+   "purpose": "order: This man stood above a crowd, and ordered his own rope cut.",
    "camera": {
     "loc": [
      0.4,
@@ -359,7 +359,7 @@
      }
     }
    ],
-   "narration": "This man stood high above a New York crowd, and ordered his own rope cut.",
+   "narration": "This man stood above a crowd, and ordered his own rope cut.",
    "chars": [
     {
      "id": "otis",
@@ -1069,7 +1069,19 @@
      "opts": {
       "p": 4.9,
       "rope": "cut"
-     }
+     },
+     "moves": [
+      [
+       0,
+       {
+        "rope": "taut"
+       }
+      ],
+      [
+       0.1,
+       {}
+      ]
+     ]
     }
    ],
    "narration": "The rope snapped in two. The platform dropped a few inches, and stopped.",
@@ -1160,7 +1172,23 @@
      "opts": {
       "p": 4.87,
       "rope": "cut"
-     }
+     },
+     "moves": [
+      [
+       0,
+       {
+        "p": 4.9
+       }
+      ],
+      [
+       0.15,
+       {
+        "p": 4.845
+       },
+       0.85,
+       "in"
+      ]
+     ]
     }
    ],
    "narration": "The rope snapped in two. The platform dropped a few inches, and stopped.",
@@ -1305,6 +1333,30 @@
      "t": 0.3,
      "action": "drop",
      "phase": "main",
+     "moves": [
+      [
+       0,
+       {
+        "pos": [
+         -1.12,
+         14.0,
+         4.9
+        ]
+       }
+      ],
+      [
+       0.15,
+       {
+        "pos": [
+         -1.12,
+         14.0,
+         4.845
+        ]
+       },
+       0.85,
+       "in"
+      ]
+     ],
      "pos": [
       -1.12,
       14.0,
@@ -1401,7 +1453,29 @@
      "opts": {
       "p": 4.83,
       "rope": "cut"
-     }
+     },
+     "moves": [
+      [
+       0,
+       {
+        "p": 4.845
+       }
+      ],
+      [
+       0,
+       {
+        "p": 4.8180000000000005
+       },
+       0.07,
+       "in"
+      ],
+      [
+       0.07,
+       {},
+       0.12,
+       "out"
+      ]
+     ]
     }
    ],
    "narration": "The rope snapped in two. The platform dropped a few inches, and stopped.",
@@ -1474,7 +1548,22 @@
      "opts": {
       "p": 4.83,
       "rope": "cut"
-     }
+     },
+     "moves": [
+      [
+       0,
+       {
+        "p": 4.9,
+        "rope": "taut"
+       }
+      ],
+      [
+       0.2,
+       {},
+       0.08,
+       "in"
+      ]
+     ]
     }
    ],
    "narration": "The spring had snapped flat, straight into the teeth.",

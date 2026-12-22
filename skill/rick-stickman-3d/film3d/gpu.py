@@ -41,7 +41,7 @@ def pack(x, shots, out):
     """only what the chosen shots need"""
     M = json.load(open(x + '/manifest.json')); S = [s for s in M['shots'] if not shots or s['id'] in shots]; bad = set(shots or []) - {s['id'] for s in S}
     if bad: sys.exit('no such shots: ' + ', '.join(sorted(bad)))
-    names = ['manifest.json'] + sorted({f"sky_{s['place']}.hdr" for s in S}) + [f'{n}.lit.glb' for n in sorted({'set_' + s['place'] for s in S} | {s['id'] for s in S})]; gone = [n for n in names if not os.path.exists(os.path.join(x, n))]
+    names = ['manifest.json'] + sorted({f"sky_{s['place']}.hdr" for s in S}) + [f'{n}.lit.glb' for n in sorted({'set_' + s['place'] for s in S} | {s['id'] for s in S})] + [s['id'] + '.move.bin' for s in S if s.get('move')]; gone = [n for n in names if not os.path.exists(os.path.join(x, n))]
     if gone: sys.exit('not baked: ' + ', '.join(gone))
     with tarfile.open(out, 'w') as t:
         for n in names: t.add(os.path.join(x, n), 'x/' + n)

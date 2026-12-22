@@ -121,6 +121,50 @@ def lamps(sc):
     return sorted(L, key=lambda l: -l['intensity'])
 
 
+def moving(ctx, sh, s, out):
+    """people and what they hold, frame by frame (studio/motion.py planned it, the kit drew it): every part anybody shows in the shot becomes one object, standing as it does nearest the still, and <shot>.move.bin says where it is on each frame.
+    Rows of 12 floats [part][frame], three.js axes, relative to where the part stands in the file; NaN = not seen. Returns the header"""
+    import kit_cast, props_held, cards_blender as cb
+    from mathutils import Matrix
+    T = (ctx.cast.tracks if ctx.cast else {}).get(s['id'], {}); C = Matrix(((1, 0, 0, 0), (0, 0, 1, 0), (0, -1, 0, 0), (0, 0, 0, 1))); Ci = C.inverted(); names, rows, feet, hidden = [], [], {}, []
+    for cid, t in T.items():
+        if cid not in ctx.cast.live: continue
+        d = next(c for c in sh['chars'] if c['id'] == cid); live = ctx.cast.live[cid]; R0 = live[0].matrix_world.copy(); p0 = R0.translation.copy(); sc = R0.to_scale()[0]; b = kit_cast.bill_of(p0, s['camera']['loc']); held = d.get('held'); mid, n = t['mid'], len(t['e']); q0 = Vector(t['pos'][mid]) + Vector((0, 0, t['dz'][mid]))
+        root = [Matrix.Translation(p0 + Vector(t['pos'][i]) + Vector((0, 0, t['dz'][i])) - q0) @ Matrix.Rotation(b, 4, 'Z') @ Matrix.Scale(sc, 4) @ Matrix.Rotation(math.radians(t['roll'][i]), 4, 'Y') for i in range(n)]
+        F = [{k: root[i] @ cb.P @ m @ cb.PI for k, m in ctx.cast.frame(e).items()} for i, e in enumerate(t['e'])]; empty = [i for i, f in enumerate(F) if not f]; assert not empty, f'{s["id"]} {cid}: frames {empty[:5]} were not drawn: studio.py cast again'
+        prop = next((o for o in live if o.get('held_by') == cid), None); G = []
+        if prop:
+            for i, f in enumerate(F):
+                hk = [k for k in f if k[0].startswith('hand')]; ix, M, front = props_held.grip([f[k].translation for k in hk], root[i].inverted(), b, {**held, 'deg': t['deg'][i]}, sc, t['dr'], t['H'][i] or None); G.append(M); f.update({('=' + hk[j][0], hk[j][1]): front @ f[hk[j]] for j in ix})
+            off = max(abs(x - y) for a, z in zip(G[mid], prop.matrix_world) for x, y in zip(a, z)); off < .02 or print('WARN', s['id'], cid, f'the still holds its {held["kind"]} {off:.2f} away from where the track does')
+        for o in [o for o in live[1:] if o.get('pk')]: live.remove(o); bpy.data.objects.remove(o, do_unlink=True)
+        for j, k in enumerate(dict.fromkeys(k for f in F for k in f)):
+            on = [i for i in range(n) if k in F[i]]; r = min(on, key=lambda i: abs(i - mid)); nm = f'KC_{cid}_s{j:03d}'; pk = k[0].lstrip('='); o = bpy.data.objects.new(nm, ctx.cast.mesh(pk)); bpy.context.scene.collection.objects.link(o); o.matrix_world = F[r][k]; o['pk'] = pk; live.append(o); inv = F[r][k].inverted(); names.append(nm); rows.append([F[i].get(k) and C @ F[i][k] @ inv @ Ci for i in range(n)]); r == mid or hidden.append(nm)
+        if prop: prop.matrix_world = G[mid]; inv = G[mid].inverted(); names.append(prop.name); rows.append([C @ M @ inv @ Ci for M in G])
+        feet[cid] = [[round(x, 4) for x in (*kit(root[i].translation - Vector((0, 0, t['dz'][i]))), t['dz'][i])] for i in range(n)]
+    bpy.context.view_layer.update()
+    if rows: np.array([[[np.nan] * 12 if M is None else [M[a][c] for c in range(4) for a in range(3)] for M in r] for r in rows], 'f4').tofile(os.path.join(out, s['id'] + '.move.bin'))
+    return dict(names=names, frames=len(rows[0]) if rows else 0, feet=feet, hidden=hidden) if rows else None
+
+
+def states(sc, ctx, sh, s, out, tmp, eyes):
+    """machines that change inside the shot: an asset's moves = [[at, opts, lasts, ease]], times as fractions of the shot, opts laid over the staged ones ({} = as staged). <shot>.s1.glb ... hold the asset once per row"""
+    A = [a for a in sh.get('assets', []) if a.get('moves')]
+    if not A: return {}
+    assert len(A) == 1, f'{s["id"]}: one machine moves at a time'; a = A[0]; made = []
+    for k, m in enumerate(a['moves'], 1):
+        old = set(bpy.data.objects); nr = len(ctx.roots); [o.__setattr__('name', 'was_' + o.name) for o in ctx.shot_objs]
+        for q in sh['assets']: st.put_any(ctx, {**q, 'opts': {**q.get('opts', {}), **(m[1] if q is a else {})}})
+        new = [o for o in bpy.data.objects if o not in old]; nm = {o.name for o in new}; del ctx.roots[nr:]; bpy.context.view_layer.update(); write_glb(sc, os.path.join(out, f"{s['id']}.s{k}.glb"), tmp, lambda o: o in nm, eyes); bpy.data.batch_remove(new); [o.__setattr__('name', o.name[4:]) for o in ctx.shot_objs]
+    return dict(states=dict(rows=[[m[0], m[2] if len(m) > 2 else 0, m[3] if len(m) > 3 else 'both'] for m in a['moves']]))
+
+
+def drift(s, a, b):
+    """a camera nobody moves still lives: 5 % closer over the shot, half before the still and half after. Not for a shot that asks to be locked off"""
+    if a != b or 'locked_off' in (s.get('craft') or []): return a, b
+    go = lambda k: {**a, 'eye': [round(e + (t - e) * k, 4) for e, t in zip(a['eye'], a['aim'])]}; return go(-.025), go(.025)
+
+
 if __name__ == '__main__':
     film, ids, out = sys.argv[1], sys.argv[2], os.path.abspath(sys.argv[3]); shots = json.load(open(os.path.join(film, 'shots.json')))['shots']; ids = [s['id'] for s in shots] if ids == 'all' else ids.split(',')
     tmp = os.path.join(out, 'tmp'); os.makedirs(tmp, exist_ok=True); mf = os.path.join(out, 'manifest.json'); locs = list(dict.fromkeys(s['location'] for s in shots if s['id'] in ids))
@@ -136,10 +180,11 @@ if __name__ == '__main__':
             if o.name in fixed and o.type == 'MESH': k = (tuple(round(x, 4) for r in o.matrix_world for x in r), o.hide_render); assert at.setdefault(o.name, k) == k, f'{o.name} belongs to the set but changes in {sh["id"]}: build it in the shot'
         M['places'].get(loc, {}).get('theme', th) == th or print('WARN', sh['id'], 'asks for light', th, 'but its place is lit as', M['places'][loc]['theme'], flush=True)
         if n == 0:   # one light for the whole place: shots of one place must agree
-            k = write_glb(sc, os.path.join(out, f'set_{loc}.glb'), tmp, lambda o: o in fixed, eyes); write_sky(sc, os.path.join(out, f'sky_{loc}.hdr')); print('SET', loc, k, 'objects', flush=True)
+            keep = os.environ.get('KEEP_SETS') and os.path.exists(os.path.join(out, f'sky_{loc}.hdr')) and os.path.exists(os.path.join(out, f'set_{loc}.glb'))   # KEEP_SETS=1: only the shots changed, the place and its light stay
+            if not keep: k = write_glb(sc, os.path.join(out, f'set_{loc}.glb'), tmp, lambda o: o in fixed, eyes); write_sky(sc, os.path.join(out, f'sky_{loc}.hdr')); print('SET', loc, k, 'objects', flush=True)
             k = (sh.get('light_mod') or {}).get('key_scale', 1); M['places'][loc] = dict(theme=th, tint=R['grade'][1], sat=R['grade'][2], lamps=[{**l, 'intensity': l['intensity'] / k} if l['type'] == 'SUN' else l for l in lamps(sc)], exposure=2 ** sc.view_settings.exposure, interior=R['kind'] == 'int', own_sun=bool(R.get('env_sun')))
-        write_glb(sc, os.path.join(out, s['id'] + '.glb'), tmp, lambda o: o not in fixed, eyes); c, e = s['camera'], {**s['camera'], **(s.get('camera_end') or {})}; cam = lambda q: dict(eye=kit(q['loc']), aim=kit(q['tgt']), lens=q['lens'], roll=q.get('roll', 0)); lm = sh.get('light_mod') or {}
+        mv = moving(ctx, sh, s, out); write_glb(sc, os.path.join(out, s['id'] + '.glb'), tmp, lambda o: o not in fixed, eyes); sts = states(sc, ctx, sh, s, out, tmp, eyes); c, e = s['camera'], {**s['camera'], **(s.get('camera_end') or {})}; cam = lambda q: dict(eye=kit(q['loc']), aim=kit(q['tgt']), lens=q['lens'], roll=q.get('roll', 0)); lm = sh.get('light_mod') or {}; ca, cb_ = drift(s, cam(c), cam(e)) if ctx.cast is None or ctx.cast.tracks else (cam(c), cam(e))
         lock = open(mf + '.lock', 'w'); fcntl.flock(lock, fcntl.LOCK_EX); mine = M['places'][loc]; M = read(); M['places'][loc] = mine   # another place may have written meanwhile
-        M['shots'] = sorted([x for x in M['shots'] if x['id'] != s['id']] + [dict(id=s['id'], place=loc, start=s['start'], duration=s['duration'], a=cam(c), b=cam(e), fstop=c['fstop'], focus=c['focus'], sat=(lm.get('grade') or {}).get('sat_mul', 1), haze=(lm.get('grade') or {}).get('haze_scale', 1), key=lm.get('key_scale', 1), curve=s.get('time_curve'))], key=lambda x: x['start'])
+        M['shots'] = sorted([x for x in M['shots'] if x['id'] != s['id']] + [dict(id=s['id'], place=loc, start=s['start'], duration=s['duration'], a=ca, b=cb_, still=s.get('still') or .5, move=mv, **sts, fstop=c['fstop'], focus=c['focus'], sat=(lm.get('grade') or {}).get('sat_mul', 1), haze=(lm.get('grade') or {}).get('haze_scale', 1), key=lm.get('key_scale', 1), curve=s.get('time_curve'))], key=lambda x: x['start'])
         json.dump(M, open(mf + '.new', 'w'), indent=1); os.replace(mf + '.new', mf); lock.close(); print('SHOT', s['id'], flush=True)
     sys.stdout.flush(); os._exit(0)

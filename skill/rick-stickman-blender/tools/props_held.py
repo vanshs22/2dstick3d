@@ -35,19 +35,26 @@ KINDS = {f.__name__: f for f in (axe, lantern, newspaper, top_hat, cane, hammer,
 UPRIGHT = {'lantern', 'cane', 'suitcase', 'bucket', 'flask', 'ice_pop', 'phone', 'top_hat', 'newspaper', 'letter', 'rope_end'}   # hang or stand by gravity: `deg` is measured from vertical
 
 
+def grip(hs, inv, b, held, scale=1.0, dr=1, H=None):
+    """(which hands hold it, where the prop goes). hs: world centres of the drawn hands. H: where each hand was sent, {R: (x, y), L: ...} on the card plane; without it held['shaft'] says so"""
+    fw = Vector((math.sin(b), -math.cos(b), 0)); rt = Vector((math.cos(b), math.sin(b), 0)); a = math.radians(held.get('deg', 0)); near = lambda q: min(range(len(hs)), key=lambda i: ((inv @ hs[i]).x - q[0]) ** 2 + ((inv @ hs[i]).z - q[1]) ** 2); at = H or {h: (q[0] * dr, q[1]) for h, q in (held.get('shaft') or {}).items()}
+    if held.get('shaft'):   # both fists on it: the shaft runs through the two hands as drawn, not through an angle somebody typed
+        G = [near(at[h]) for h in 'RL' if h in at]; v = hs[G[0]] - hs[G[-1]]
+        if G[0] != G[-1] and v.length > .06: a = math.atan2(-v.z, v.dot(rt) * dr)
+        G = list(dict.fromkeys(G))
+    elif held.get('at') and not H: G = [min(range(len(hs)), key=lambda i: (hs[i] - Vector(held['at'])).length)]
+    elif H and len(H) == 1: G = [near(next(iter(H.values())))]
+    else: G = [(max if held.get('hand', 'R') == 'R' else min)(range(len(hs)), key=lambda i: (inv @ hs[i]).x * dr)]   # R = the hand on the side the person faces
+    k = scale * held.get('size', 1.0); return G, Matrix.Translation(hs[G[0]] + fw * .03) @ Matrix.Rotation(b, 4, 'Z') @ Matrix.Rotation(a * dr, 4, 'Y') @ Matrix.Diagonal((k * dr, k, k, 1)), Matrix.Translation(fw * (.03 + .035 * k))
+
+
 def attach(cast, cid, held, cam, scale=1.0, dr=1):
     """put the prop's grip on the hand. deg turns it in the picture plane (0 = along the forward direction, negative = up for a +X facing person)."""
-    root = cast.live[cid][0]; inv = root.matrix_world.inverted(); hs = [o for o in cast.live[cid] if str(o.get('pk', '')).startswith('hand')]; at = lambda o: o.matrix_world.translation.copy()
+    root = cast.live[cid][0]; hs = [o for o in cast.live[cid] if str(o.get('pk', '')).startswith('hand')]
     if not hs: raise ValueError(f'{cid} has no hand card to hold {held["kind"]}')
-    b = math.atan2(cam[0] - root.location.x, -(cam[1] - root.location.y)); fw = Vector((math.sin(b), -math.cos(b), 0)); rt = Vector((math.cos(b), math.sin(b), 0)); a = math.radians(held.get('deg', 0)); near = lambda q: min(hs, key=lambda o: ((inv @ at(o)).x - q[0] * dr) ** 2 + ((inv @ at(o)).z - q[1]) ** 2)
-    if held.get('shaft'):   # both fists on it: the shaft runs through the two hands as drawn, not through an angle somebody typed
-        G = [near(held['shaft'][h]) for h in 'RL']; v = at(G[0]) - at(G[1])
-        if G[0] is not G[1] and v.length > .06: a = math.atan2(-v.z, v.dot(rt) * dr)
-    elif held.get('at'): G = [min(hs, key=lambda o: (at(o) - Vector(held['at'])).length)]
-    else: G = [(max if held.get('hand', 'R') == 'R' else min)(hs, key=lambda o: (inv @ at(o)).x * dr)]   # R = the hand on the side the person faces
-    p = at(G[0]); R = Rig(f'KCP_{cid}_{held["kind"]}'); KINDS[held['kind']](R)
-    k = scale * held.get('size', 1.0); R.root.matrix_world = Matrix.Translation(p + fw * .03) @ Matrix.Rotation(b, 4, 'Z') @ Matrix.Rotation(a * dr, 4, 'Y') @ Matrix.Diagonal((k * dr, k, k, 1)); R.root['grip'] = tuple(p); R.root['held_by'] = cid
+    b = math.atan2(cam[0] - root.location.x, -(cam[1] - root.location.y)); G, M, front = grip([o.matrix_world.translation.copy() for o in hs], root.matrix_world.inverted(), b, held, scale, dr)
+    R = Rig(f'KCP_{cid}_{held["kind"]}'); KINDS[held['kind']](R); R.root.matrix_world = M; R.root['grip'] = tuple(hs[G[0]].matrix_world.translation); R.root['held_by'] = cid
     bpy.context.view_layer.update()
-    for o in G:   # the fist closes round it: the same drawn hand again, in front
-        f = o.copy(); f.parent = None; f.matrix_world = Matrix.Translation(fw * (.03 + .035 * k)) @ o.matrix_world; f['pk'] = 'fist'; bpy.context.scene.collection.objects.link(f); cast.live[cid].append(f)
+    for o in (hs[i] for i in G):   # the fist closes round it: the same drawn hand again, in front
+        f = o.copy(); f.parent = None; f.matrix_world = front @ o.matrix_world; f['pk'] = 'fist'; bpy.context.scene.collection.objects.link(f); cast.live[cid].append(f)
     cast.live[cid] += [R.root] + R.parts; return R.root

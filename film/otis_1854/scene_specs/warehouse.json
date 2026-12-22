@@ -62,7 +62,23 @@
       "safety": false,
       "staging": false,
       "load": 4
-     }
+     },
+     "moves": [
+      [
+       0,
+       {
+        "p": 3.5
+       }
+      ],
+      [
+       0.12,
+       {
+        "p": 0.5
+       },
+       0.88,
+       "in"
+      ]
+     ]
     }
    ],
    "narration": "In 1854, everyone knew what happened when a hoist rope broke.",

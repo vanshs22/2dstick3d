@@ -2,7 +2,7 @@
     python bake.py <export dir> [place ...] [--rays 48] [--shots a,b]
 set_<place>.glb -> set_<place>.lit.glb: meshes merged per material, large faces cut to about MAX_EDGE near the cameras so light can vary across them, attribute _BAKE = irradiance (W/m2, linear RGB) from sky, soft lamps and two bounces of everything,
 the key light itself excluded (sun, or the strongest panel indoors): the renderer draws it with a real shadow map. <shot>.glb gets the same, lit inside its set; drawn people get one light value per person (_BAKE on their cards)."""
-import io, json, math, os, struct, sys, time
+import difflib, io, json, math, os, re, struct, sys, time
 import numpy as np
 from PIL import Image
 import relief
@@ -32,8 +32,9 @@ def save(p, g, B, groups, cache=None):
     def a(x, t, target=34962, mm=False): x = np.ascontiguousarray(x); ac.append(dict(bufferView=put(x.tobytes(), target), componentType={'f': 5126, 'u': 5125}[x.dtype.kind], count=len(x), type=t, **(dict(min=x.min(0).tolist(), max=x.max(0).tolist()) if mm else {}))); return len(ac) - 1
     for q in (c for q in groups for c in chunks(q)):
         at = dict(POSITION=a(q['P'].astype('f4'), 'VEC3', mm=True), NORMAL=a(q['N'].astype('f4'), 'VEC3'), _BAKE=a(q['E'].astype('f4'), 'VEC3'))
-        if q['U'] is not None: at['TEXCOORD_0'] = a(q['U'].astype('f4'), 'VEC2')
-        meshes.append(dict(primitives=[dict(attributes=at, indices=a(q['F'].astype('u4').reshape(-1, 1), 'SCALAR', 34963), **(dict(material=q['m']) if q['m'] is not None else {}))])); nodes.append(dict(mesh=len(meshes) - 1, name=q['name'], extras=q.get('x', {})))
+        if q['U'] is not None: at['TEXCOORD_0'] = a(q['U'][:, :2].astype('f4'), 'VEC2')
+        T = [dict(POSITION=a(q['U'][:, i:i + 3].astype('f4'), 'VEC3', mm=True)) for i in range(2, q['U'].shape[1], 3)] if q['U'] is not None else []   # where a moving part goes in the other states of the shot
+        meshes.append(dict(primitives=[dict(**(dict(targets=T) if T else {}), attributes=at, indices=a(q['F'].astype('u4').reshape(-1, 1), 'SCALAR', 34963), **(dict(material=q['m']) if q['m'] is not None else {}))])); nodes.append(dict(mesh=len(meshes) - 1, name=q['name'], extras=q.get('x', {})))
     h = {k: g[k] for k in ('asset', 'materials', 'textures', 'samplers', 'extensionsUsed') if k in g}; bin_ = out.getvalue(); bin_ += b'\0' * (-len(bin_) % 4)
     h.update(images=ims, bufferViews=views, accessors=ac, meshes=meshes, nodes=nodes, scenes=[dict(nodes=list(range(len(nodes))))], scene=0, buffers=[dict(byteLength=len(bin_))]); j = json.dumps(h).encode(); j += b' ' * (-len(j) % 4)
     open(p, 'wb').write(struct.pack('<III', 0x46546C67, 2, 28 + len(j) + len(bin_)) + struct.pack('<II', len(j), 0x4E4F534A) + j + struct.pack('<II', len(bin_), 0x004E4942) + bin_)
@@ -69,19 +70,43 @@ def materials(g, B):
 CHUNK = 9.0   # metres: the browser skips the parts of a set the lens cannot see
 
 
-def groups(g, B, eyes=()):
-    D = {}
+def parts(g, B):
     for n in g['nodes']:
-        if 'mesh' not in n: continue
-        M = mat4(n); R = np.linalg.inv(M[:3, :3]).T; flip = np.linalg.det(M[:3, :3]) < 0
-        for p in g['meshes'][n['mesh']]['primitives']:
-            # a leaf folded to a line has no normal: it looks up, or its light is not a number
-            m = p.get('material'); at = p['attributes']; P = acc(g, B, at['POSITION']) @ M[:3, :3].T + M[:3, 3]; N = acc(g, B, at['NORMAL']) @ R.T; N = np.nan_to_num(N); l_ = np.linalg.norm(N, axis=1, keepdims=True); N = np.where(l_ > 1e-6, N / np.maximum(l_, 1e-9), (0., 1., 0.)); F = acc(g, B, p['indices']).reshape(-1, 3).astype('i8'); F = F[:, ::-1] if flip else F
-            card = m is not None and g['materials'][m]['name'].startswith('card_'); k = (m, len(D)) if card else (m, 0); D.setdefault(k, []).append((P, N, acc(g, B, at['TEXCOORD_0']) if 'TEXCOORD_0' in at else np.zeros((len(P), 2)), F, acc(g, B, at['_BAKE']).astype(float) if '_BAKE' in at else None))
+        if 'mesh' in n and not n['name'].startswith('x_KC'):
+            for p in g['meshes'][n['mesh']]['primitives']: yield n, p, g['materials'][p['material']]['name'] if 'material' in p else '', g['accessors'][p['attributes']['POSITION']]['count']
+
+
+def others(g, B, alts):
+    """the machines of a shot in their other states: ({id(primitive): (moved by per state, seen in state)}, parts that exist only in another state). Parts are paired in building order by material and size"""
+    A = list(parts(g, B)); D = {id(p): (np.zeros((c, 3 * len(alts))), [True] + [False] * len(alts)) for _, p, _, c in A}; new = []; names = {m['name']: i for i, m in enumerate(g['materials'])}; at = lambda G, b, n, p: (lambda M: acc(G, b, p['attributes']['POSITION']) @ M[:3, :3].T + M[:3, 3])(mat4(n))
+    for k, (G, b) in enumerate(alts):
+        C = list(parts(G, b)); sm = difflib.SequenceMatcher(None, [x[2:] for x in A], [x[2:] for x in C], autojunk=False); used = set()
+        for i, j, n in sm.get_matching_blocks():
+            for t in range(n): (na, pa, *_), (nc, pc, *_) = A[i + t], C[j + t]; d, see = D[id(pa)]; d[:, 3 * k:3 * k + 3] = at(G, b, nc, pc) - at(g, B, na, pa); see[k + 1] = True; used.add(j + t)
+        for j, (n, p, m, c) in enumerate(C):
+            if j in used: continue
+            if m not in names: print('WARN a part of', m, 'exists only in another state and its material is not in this shot: left out'); continue
+            new.append((G, b, n, p, names[m], [q == k + 1 for q in range(len(alts) + 1)]))
+    return D, new
+
+
+def groups(g, B, eyes=(), alts=()):
+    D = {}; X = {}; moved, new = others(g, B, alts) if alts else ({}, [])
+    for g_, B_, n, p, m, see in [(g, B, n, p, p.get('material'), None) for n in g['nodes'] if 'mesh' in n for p in g['meshes'][n['mesh']]['primitives']] + new:
+        M = mat4(n); R = np.linalg.inv(M[:3, :3]).T; flip = np.linalg.det(M[:3, :3]) < 0; name = n.get('name', '')
+        # a leaf folded to a line has no normal: it looks up, or its light is not a number
+        at = p['attributes']; P = acc(g_, B_, at['POSITION']) @ M[:3, :3].T + M[:3, 3]; N = acc(g_, B_, at['NORMAL']) @ R.T; N = np.nan_to_num(N); l_ = np.linalg.norm(N, axis=1, keepdims=True); N = np.where(l_ > 1e-6, N / np.maximum(l_, 1e-9), (0., 1., 0.)); F = acc(g_, B_, p['indices']).reshape(-1, 3).astype('i8'); F = F[:, ::-1] if flip else F; U = acc(g_, B_, at['TEXCOORD_0']) if 'TEXCOORD_0' in at else np.zeros((len(P), 2)); x = {}
+        card = m is not None and g['materials'][m]['name'].startswith('card_'); held = re.match(r'x_(KCP_.+)_\d+$', name)
+        if card: k = (m, len(D)); x = dict(slot=name[2:])
+        elif held: k = (m, held[1]); x = dict(mover=held[1])
+        else:
+            d, see = moved.get(id(p), (None, see)); go = d is not None and np.abs(d).max() > 1e-4; x = dict(see=see) if see and not all(see) else {}; k = (m, str((go, x)))
+            if go: U = np.hstack([U, d])
+        X[k] = x; D.setdefault(k, []).append((P, N, U, F, acc(g_, B_, at['_BAKE']).astype(float) if '_BAKE' in at else None))
     out = []
-    for (m, _), L in D.items():
+    for (m, i_), L in D.items():
         o = np.cumsum([0] + [len(q[0]) for q in L[:-1]]); name = g['materials'][m]['name'] if m is not None else 'none'
-        q = dict(m=m, name=name, P=np.vstack([x[0] for x in L]), N=np.vstack([x[1] for x in L]), U=np.vstack([x[2] for x in L]), F=np.vstack([x[3] + s for x, s in zip(L, o)])); q['card'] = name.startswith('card_')
+        q = dict(m=m, name=name, P=np.vstack([x[0] for x in L]), N=np.vstack([x[1] for x in L]), U=np.vstack([x[2] for x in L]), F=np.vstack([x[3] + s for x, s in zip(L, o)])); q['card'] = name.startswith('card_'); q['x'] = X[m, i_]
         if not q['card'] and '_BAKE' not in g['meshes'][0]['primitives'][0]['attributes']: refine(q, eyes)   # a baked file is already cut
         if '_BAKE' in g['meshes'][0]['primitives'][0]['attributes']: q['E'] = np.vstack([x[4] for x in L])
         out.append(q)
@@ -185,12 +210,12 @@ def people(w, cards, rng):
     """one light per person: mean irradiance around the body, and how much sun reaches it"""
     left = list(cards); who = 0
     while left:
-        who += 1; c0 = left[0]['P'].mean(0); mine = [q for q in left if np.hypot(*(q['P'].mean(0) - c0)[[0, 2]]) < .5]; left = [q for q in left if not any(q is m for m in mine)]; V = np.vstack([q['P'] for q in mine]); lo, hi = V.min(0), V.max(0); mid = (lo + hi) / 2
+        who += 1; c0 = left[0]['P'].mean(0); cid = lambda q: (re.match(r'KC_(.+)_s\d+$', q['x'].get('slot', '')) or [0, 0])[1]; mine = [q for q in left if (cid(q) == cid(left[0]) if cid(left[0]) else np.hypot(*(q['P'].mean(0) - c0)[[0, 2]]) < .5)]; left = [q for q in left if not any(q is m for m in mine)]; V = np.vstack([q['P'] for q in mine]); lo, hi = V.min(0), V.max(0); mid = (lo + hi) / 2
         D = rng.normal(size=(48, 3)); D /= np.linalg.norm(D, axis=1, keepdims=True); P = mid + np.c_[np.zeros(48), np.linspace(-.3, .4, 48) * (hi[1] - lo[1]), np.zeros(48)]; e, _ = w.gather(P, D, 24, rng, False); k = w.key; vis = 0.
         if k: Q = mid + np.c_[np.zeros(9), np.linspace(-.35, .45, 9) * (hi[1] - lo[1]), np.zeros(9)]; d = -np.array(k['dir'])[None] if k['type'] == 'SUN' else np.array(k['pos']) - Q; r = np.linalg.norm(d, axis=1); d = np.broadcast_to(d / r[:, None], (9, 3)); p, *_ = w.hit(Q, d, np.full(9, 1e4) if k['type'] == 'SUN' else r); vis = float((p < 0).mean()) / (1 if k['type'] == 'SUN' else float(r.mean()) ** 2)
         e = e.mean(0) + w.direct(P, D, rng, sun=False).mean(0)
         p, t, *_ = w.hit(mid[None], np.array([[0, -1., 0]])); y = mid[1] - t[0]; on = p[0] >= 0 and abs(y - lo[1]) < .2   # the floor under them, not the edge of the drawing
-        for q in mine: q['E'] = np.repeat(e[None], len(q['P']), 0); q['x'] = dict(who=who, sun=round(vis, 3), **(dict(feet=float(y)) if on else {}))
+        for q in mine: q['E'] = np.repeat(e[None], len(q['P']), 0); q['x'] = dict(q['x'], who=who, sun=round(vis, 3), **(dict(feet=float(y)) if on else {}))
 
 
 def run(d, place, M, rays, only):
@@ -200,7 +225,7 @@ def run(d, place, M, rays, only):
     w.B = np.vstack([q['E'] for q in w.solid])
     for s in M['shots']:
         if s['place'] != place or only and s['id'] not in only: continue
-        t = time.time(); g2, B2 = load(f"{d}/{s['id']}.glb"); X = groups(g2, B2, eyes); sol = [q for q in X if not q['card']]; w2 = World([(S, *ms), (X, *materials(g2, B2))], sky, lamps); k = len(w.V); w2.B[:k], w2.D[:k] = w.B, w.D
+        t = time.time(); g2, B2 = load(f"{d}/{s['id']}.glb"); X = groups(g2, B2, eyes, [load(f"{d}/{s['id']}.s{k}.glb") for k in range(1, 1 + len(s.get('states', {}).get('rows', [])))]); sol = [q for q in X if not q['card']]; w2 = World([(S, *ms), (X, *materials(g2, B2))], sky, lamps); k = len(w.V); w2.B[:k], w2.D[:k] = w.B, w.D
         if sol: N2 = np.vstack([q['N'] for q in w2.solid if 'o' in q and q['o'] >= k]) if len(w2.V) > k else np.zeros((0, 3)); w2.D[k:] = w2.direct(w2.V[k:], N2, rng) if len(N2) else 0; solve(w2, sol, rays // 2, False, rng)
         people(w2, [q for q in X if q['card']], rng); save(f"{d}/{s['id']}.lit.glb", g2, B2, X, f'{d}/relief'); print(f"BAKED {s['id']} {time.time() - t:.0f} s", flush=True)
 

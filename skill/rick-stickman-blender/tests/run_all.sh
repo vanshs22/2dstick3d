@@ -1,6 +1,7 @@
 #!/bin/bash
 # all regression tests: plain-python card tests, then the Blender tests in every installed bpy (4.2 known-good, 5.x candidate)
 cd "$(dirname "$0")/.." || exit 1; rc=0
+python3 studio/motion.py || rc=1
 for T in test_cards test_film3d test_craft_env test_studio; do python3 -W ignore tests/$T.py || rc=1; done
 E=${STUDIO_HOME:-$HOME/.cache/film3d}/env.sh; [ -f "$E" ] && { . "$E"; "$GEO" tests/test_auto_direct.py || rc=1; }
 for PY in /tmp/bpyenv/bin/python /tmp/bpy5env/bin/python; do

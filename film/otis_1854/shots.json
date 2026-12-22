@@ -3,11 +3,11 @@
   {
    "id": "shot_001",
    "start": 0.0,
-   "duration": 2.186,
+   "duration": 1.581,
    "scene": "hall",
    "location": "hall",
-   "purpose": "hook: This man stood high above a New York crowd, and ordered his own rope c",
-   "visual_objective": "hook: This man stood high above a New York crowd, and ordered his own rope c",
+   "purpose": "hook: This man stood above a crowd, and ordered his own rope cut.",
+   "visual_objective": "hook: This man stood above a crowd, and ordered his own rope cut.",
    "subject": "hoist",
    "size": "EWS",
    "shot": "EWS",
@@ -214,6 +214,7 @@
    "light_mod": null,
    "sfx_fx": null,
    "time_curve": null,
+   "still": null,
    "audio_lead": 0.0,
    "camera_end": {
     "loc": [
@@ -242,7 +243,7 @@
      }
     }
    ],
-   "spoken": "This man stood high above a New York crowd, and",
+   "spoken": "This man stood above a crowd, and",
    "notice": "the small figure at the top",
    "understand": "someone is about to do something dangerous, in public, on purpose",
    "change": "the axe is already going up",
@@ -250,7 +251,7 @@
    "composition": "EWS subject at (0.5, 0.5)",
    "transition": "cut",
    "lighting": "hall_daylight",
-   "narration": "This man stood high above a New York crowd, and ordered his own rope cut.",
+   "narration": "This man stood above a crowd, and ordered his own rope cut.",
    "overlay": null,
    "narration_i": 0,
    "narration_relation": "illustrates",
@@ -270,12 +271,12 @@
   },
   {
    "id": "shot_002",
-   "start": 2.186,
+   "start": 1.581,
    "duration": 1.372,
    "scene": "hall",
    "location": "hall",
-   "purpose": "order: This man stood high above a New York crowd, and ordered his own rope c",
-   "visual_objective": "order: This man stood high above a New York crowd, and ordered his own rope c",
+   "purpose": "order: This man stood above a crowd, and ordered his own rope cut.",
+   "visual_objective": "order: This man stood above a crowd, and ordered his own rope cut.",
    "subject": "hoist",
    "size": "MS",
    "shot": "TWO",
@@ -371,6 +372,7 @@
    "light_mod": null,
    "sfx_fx": null,
    "time_curve": null,
+   "still": null,
    "audio_lead": 0.0,
    "camera_end": null,
    "assets": [
@@ -395,7 +397,7 @@
    "composition": "TWO subject at (0.5, 0.5)",
    "transition": "cut",
    "lighting": "hall_daylight",
-   "narration": "This man stood high above a New York crowd, and ordered his own rope cut.",
+   "narration": "This man stood above a crowd, and ordered his own rope cut.",
    "overlay": null,
    "narration_i": 0,
    "narration_relation": "illustrates",
@@ -415,7 +417,7 @@
   },
   {
    "id": "shot_003",
-   "start": 3.558,
+   "start": 2.953,
    "duration": 1.792,
    "scene": "hall",
    "location": "hall",
@@ -586,6 +588,7 @@
    "light_mod": null,
    "sfx_fx": null,
    "time_curve": null,
+   "still": null,
    "audio_lead": 0.0,
    "camera_end": {
     "loc": [
@@ -628,8 +631,8 @@
   },
   {
    "id": "shot_004",
-   "start": 5.35,
-   "duration": 0.996,
+   "start": 4.745,
+   "duration": 0.997,
    "scene": "warehouse",
    "location": "warehouse",
    "purpose": "memory: In 1854, everyone knew what happened when a hoist rope broke.",
@@ -691,6 +694,7 @@
    },
    "sfx_fx": null,
    "time_curve": null,
+   "still": null,
    "audio_lead": 0.0,
    "camera_end": null,
    "assets": [
@@ -708,7 +712,23 @@
       "safety": false,
       "staging": false,
       "load": 4
-     }
+     },
+     "moves": [
+      [
+       0,
+       {
+        "p": 3.5
+       }
+      ],
+      [
+       0.12,
+       {
+        "p": 0.5
+       },
+       0.88,
+       "in"
+      ]
+     ]
     }
    ],
    "spoken": "hoist rope broke.",
@@ -739,8 +759,8 @@
   },
   {
    "id": "shot_005",
-   "start": 6.346,
-   "duration": 1.922,
+   "start": 5.742,
+   "duration": 1.921,
    "scene": "warehouse",
    "location": "warehouse",
    "purpose": "wreck: The platform fell, and everything on it.",
@@ -814,6 +834,7 @@
    },
    "sfx_fx": null,
    "time_curve": null,
+   "still": null,
    "audio_lead": 0.0,
    "camera_end": {
     "loc": [
@@ -875,8 +896,8 @@
   },
   {
    "id": "shot_006",
-   "start": 8.268,
-   "duration": 0.763,
+   "start": 7.663,
+   "duration": 0.764,
    "scene": "hall",
    "location": "hall",
    "purpose": "hero: But Elisha Otis had built something they could not see.",
@@ -926,6 +947,7 @@
    "light_mod": null,
    "sfx_fx": null,
    "time_curve": null,
+   "still": null,
    "audio_lead": 0.0,
    "camera_end": {
     "loc": [
@@ -981,8 +1003,8 @@
   },
   {
    "id": "shot_007",
-   "start": 9.031,
-   "duration": 1.684,
+   "start": 8.427,
+   "duration": 1.683,
    "scene": "hall",
    "location": "hall",
    "purpose": "secret: But Elisha Otis had built something they could not see.",
@@ -1145,6 +1167,7 @@
    "light_mod": null,
    "sfx_fx": null,
    "time_curve": null,
+   "still": null,
    "audio_lead": 0.0,
    "camera_end": null,
    "assets": [
@@ -1188,7 +1211,7 @@
   },
   {
    "id": "shot_008",
-   "start": 10.715,
+   "start": 10.11,
    "duration": 2.282,
    "scene": "hall",
    "location": "hall",
@@ -1225,6 +1248,7 @@
    "light_mod": null,
    "sfx_fx": null,
    "time_curve": null,
+   "still": null,
    "audio_lead": 0.0,
    "camera_end": {
     "loc": [
@@ -1280,7 +1304,7 @@
   },
   {
    "id": "shot_009",
-   "start": 12.997,
+   "start": 12.392,
    "duration": 1.849,
    "scene": "hall",
    "location": "hall",
@@ -1317,6 +1341,7 @@
    "light_mod": null,
    "sfx_fx": null,
    "time_curve": null,
+   "still": null,
    "audio_lead": 0.0,
    "camera_end": {
     "loc": [
@@ -1372,7 +1397,7 @@
   },
   {
    "id": "shot_010",
-   "start": 14.846,
+   "start": 14.241,
    "duration": 0.976,
    "scene": "hall",
    "location": "hall",
@@ -1409,6 +1434,7 @@
    "light_mod": null,
    "sfx_fx": null,
    "time_curve": null,
+   "still": null,
    "audio_lead": 0.0,
    "camera_end": null,
    "assets": [
@@ -1452,7 +1478,7 @@
   },
   {
    "id": "shot_011",
-   "start": 15.822,
+   "start": 15.217,
    "duration": 1.302,
    "scene": "hall",
    "location": "hall",
@@ -1538,7 +1564,8 @@
    "light_mod": null,
    "sfx_fx": null,
    "time_curve": null,
-   "audio_lead": 0.0,
+   "still": 0.85,
+   "audio_lead": -0.55,
    "camera_end": null,
    "assets": [
     {
@@ -1581,7 +1608,7 @@
   },
   {
    "id": "shot_012",
-   "start": 17.124,
+   "start": 16.519,
    "duration": 1.139,
    "scene": "hall",
    "location": "hall",
@@ -1669,6 +1696,7 @@
    "light_mod": null,
    "sfx_fx": null,
    "time_curve": null,
+   "still": 0.35,
    "audio_lead": 0.0,
    "camera_end": null,
    "assets": [
@@ -1682,7 +1710,19 @@
      "opts": {
       "p": 4.9,
       "rope": "cut"
-     }
+     },
+     "moves": [
+      [
+       0,
+       {
+        "rope": "taut"
+       }
+      ],
+      [
+       0.1,
+       {}
+      ]
+     ]
     }
    ],
    "spoken": "The rope snapped in two. The",
@@ -1713,7 +1753,7 @@
   },
   {
    "id": "shot_013",
-   "start": 18.263,
+   "start": 17.658,
    "duration": 0.909,
    "scene": "hall",
    "location": "hall",
@@ -1875,6 +1915,30 @@
      "t": 0.3,
      "action": "drop",
      "phase": "main",
+     "moves": [
+      [
+       0,
+       {
+        "pos": [
+         -1.12,
+         14.0,
+         4.9
+        ]
+       }
+      ],
+      [
+       0.15,
+       {
+        "pos": [
+         -1.12,
+         14.0,
+         4.845
+        ]
+       },
+       0.85,
+       "in"
+      ]
+     ],
      "pos": [
       -1.12,
       14.0,
@@ -1944,6 +2008,7 @@
    "light_mod": null,
    "sfx_fx": null,
    "time_curve": null,
+   "still": null,
    "audio_lead": 0.0,
    "camera_end": null,
    "assets": [
@@ -1957,7 +2022,23 @@
      "opts": {
       "p": 4.87,
       "rope": "cut"
-     }
+     },
+     "moves": [
+      [
+       0,
+       {
+        "p": 4.9
+       }
+      ],
+      [
+       0.15,
+       {
+        "p": 4.845
+       },
+       0.85,
+       "in"
+      ]
+     ]
     }
    ],
    "spoken": "platform dropped a few",
@@ -1988,8 +2069,8 @@
   },
   {
    "id": "shot_014",
-   "start": 19.172,
-   "duration": 1.157,
+   "start": 18.567,
+   "duration": 1.158,
    "scene": "hall",
    "location": "hall",
    "purpose": "stop: The rope snapped in two. The platform dropped a few inches, and stoppe",
@@ -2056,6 +2137,7 @@
    "light_mod": null,
    "sfx_fx": null,
    "time_curve": null,
+   "still": null,
    "audio_lead": 0.0,
    "camera_end": null,
    "assets": [
@@ -2069,7 +2151,29 @@
      "opts": {
       "p": 4.83,
       "rope": "cut"
-     }
+     },
+     "moves": [
+      [
+       0,
+       {
+        "p": 4.845
+       }
+      ],
+      [
+       0,
+       {
+        "p": 4.8180000000000005
+       },
+       0.07,
+       "in"
+      ],
+      [
+       0.07,
+       {},
+       0.12,
+       "out"
+      ]
+     ]
     }
    ],
    "spoken": "inches, and stopped.",
@@ -2100,7 +2204,7 @@
   },
   {
    "id": "shot_015",
-   "start": 20.329,
+   "start": 19.725,
    "duration": 1.154,
    "scene": "hall",
    "location": "hall",
@@ -2137,6 +2241,7 @@
    "light_mod": null,
    "sfx_fx": null,
    "time_curve": null,
+   "still": null,
    "audio_lead": 0.0,
    "camera_end": null,
    "assets": [
@@ -2150,7 +2255,22 @@
      "opts": {
       "p": 4.83,
       "rope": "cut"
-     }
+     },
+     "moves": [
+      [
+       0,
+       {
+        "p": 4.9,
+        "rope": "taut"
+       }
+      ],
+      [
+       0.2,
+       {},
+       0.08,
+       "in"
+      ]
+     ]
     }
    ],
    "spoken": "The spring had snapped flat,",
@@ -2180,7 +2300,7 @@
   },
   {
    "id": "shot_016",
-   "start": 21.483,
+   "start": 20.879,
    "duration": 1.246,
    "scene": "hall",
    "location": "hall",
@@ -2219,6 +2339,7 @@
    "light_mod": null,
    "sfx_fx": null,
    "time_curve": null,
+   "still": null,
    "audio_lead": 0.0,
    "camera_end": null,
    "assets": [
@@ -2262,8 +2383,8 @@
   },
   {
    "id": "shot_017",
-   "start": 22.729,
-   "duration": 1.678,
+   "start": 22.125,
+   "duration": 1.677,
    "scene": "hall",
    "location": "hall",
    "purpose": "safe: He called down that all was safe.",
@@ -2314,6 +2435,7 @@
    "light_mod": null,
    "sfx_fx": null,
    "time_curve": null,
+   "still": null,
    "audio_lead": 0.0,
    "camera_end": {
     "loc": [
@@ -2369,8 +2491,8 @@
   },
   {
    "id": "shot_018",
-   "start": 24.407,
-   "duration": 1.501,
+   "start": 23.802,
+   "duration": 1.502,
    "scene": "hall",
    "location": "hall",
    "purpose": "relief: Now people could trust a lift, and buildings began to climb.",
@@ -2536,6 +2658,7 @@
    "light_mod": null,
    "sfx_fx": null,
    "time_curve": null,
+   "still": null,
    "audio_lead": 0.0,
    "camera_end": null,
    "assets": [],
@@ -2567,8 +2690,8 @@
   },
   {
    "id": "shot_019",
-   "start": 25.908,
-   "duration": 1.267,
+   "start": 25.304,
+   "duration": 1.266,
    "scene": "city",
    "location": "city",
    "purpose": "future: Now people could trust a lift, and buildings began to climb.",
@@ -2622,6 +2745,7 @@
    "light_mod": null,
    "sfx_fx": null,
    "time_curve": null,
+   "still": null,
    "audio_lead": 0.35,
    "camera_end": {
     "loc": [
@@ -2665,7 +2789,7 @@
   },
   {
    "id": "shot_020",
-   "start": 27.175,
+   "start": 26.57,
    "duration": 1.55,
    "scene": "lobby",
    "location": "lobby",
@@ -2718,6 +2842,7 @@
    "light_mod": null,
    "sfx_fx": null,
    "time_curve": null,
+   "still": null,
    "audio_lead": 0.0,
    "camera_end": {
     "loc": [
@@ -2773,8 +2898,8 @@
   },
   {
    "id": "shot_021",
-   "start": 28.725,
-   "duration": 2.145,
+   "start": 28.12,
+   "duration": 2.14,
    "scene": "lobby",
    "location": "lobby",
    "purpose": "close: Every time those doors close, you are trusting what he proved that day",
@@ -2828,6 +2953,7 @@
    "light_mod": null,
    "sfx_fx": null,
    "time_curve": null,
+   "still": null,
    "audio_lead": 0.0,
    "camera_end": null,
    "assets": [
@@ -2840,7 +2966,22 @@
      ],
      "opts": {
       "open": 0.42
-     }
+     },
+     "moves": [
+      [
+       0,
+       {
+        "open": 0.9
+       }
+      ],
+      [
+       0.08,
+       {
+        "open": 0.0
+       },
+       0.84
+      ]
+     ]
     }
    ],
    "spoken": "trusting what he proved that day.",
@@ -2871,5 +3012,5 @@
    }
   }
  ],
- "total_s": 30.87
+ "total_s": 30.26
 }

@@ -1,8 +1,8 @@
 """final_check: watch and hear the story before a single second of film is drawn.
-    python3 studio/final_check.py <film dir> <stills dir> <out dir> --voice-model x.onnx --earshot <python with earshot> [--no-measure]
+    python3 studio/final_check.py <film dir> <stills dir> <out dir> --voice-model x.onnx --earshot <python with earshot> [--film drawn.mp4] [--no-measure]
 1 voice      every line spoken (piper), fitted to its time; a line that must be rushed or stretched too far is a fault of the script
 2 sound      sound_mix.py: every sound event made, placed, mixed
-3 animatic   the approved stills at their real lengths, joined as the shot list says, words on screen, full sound -> animatic.mp4
+3 animatic   the approved stills at their real lengths, joined as the shot list says, words on screen, full sound -> animatic.mp4. With --film the drawn video takes the place of the stills -> film.mp4
 4 panel      PANEL_TIMELINE.md for ten viewers who know nothing (rick-stickman-3d/references/VIEWER_PANEL.md), and the hook checks that need no viewer
 5 measure    ricks-clips-check: light, colour, timing and sound against ten originals. Numbers about MOTION mean nothing on stills and are listed apart
 Writes final_check.json; exit 1 on a fault. It cannot say that the film is good: look at the frames, listen to the sound, read the panel."""
@@ -47,12 +47,13 @@ def words(N, out):
 XF = dict(dissolve='fade', dip_black='fadeblack', dip_white='fadewhite', flash='fadewhite', whip='smoothleft', wipe='wipeleft')   # match, smash, jump and cut are straight cuts: the pictures and the sound carry them
 
 
-def animatic(S, stills, out, total):
-    a, f, D = [], [], .2; cur = None
-    for i, s in enumerate(S): d = round((s['start'] + s['duration']) * FPS) / FPS - round(s['start'] * FPS) / FPS + (D if i + 1 < len(S) and S[i + 1]['transition'] in XF else 0); a += ['-loop', 1, '-framerate', FPS, '-t', f'{d:.4f}', '-i', f"{stills}/{s['id']}.png"]; f.append(f'[{i}:v]scale=1080:1920:flags=lanczos,setsar=1,format=yuv420p,settb=1/{FPS}[p{i}]')
+def animatic(S, stills, out, total, film=None):
+    """film: the drawn video in place of the stills; a shot that dissolves away holds its last picture for that long"""
+    a, f, D = [], [], .2; cur = None; name = 'film' if film else 'animatic'
+    for i, s in enumerate(S): d = round((s['start'] + s['duration']) * FPS) / FPS - round(s['start'] * FPS) / FPS + (D if i + 1 < len(S) and S[i + 1]['transition'] in XF else 0); cut = f"trim=start_frame={round(s['start'] * FPS)}:end_frame={round((s['start'] + s['duration']) * FPS)},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration={D},trim=duration={d:.4f}," if film else ''; a += ['-i', film] if film else ['-loop', 1, '-framerate', FPS, '-t', f'{d:.4f}', '-i', f"{stills}/{s['id']}.png"]; f.append(f'[{i}:v]{cut}scale=1080:1920:flags=lanczos,setsar=1,format=yuv420p,settb=1/{FPS}[p{i}]')
     cur = 'p0'
     for i, s in enumerate(S[1:], 1): t = round(s['start'] * FPS) / FPS; f.append(f'[{cur}][p{i}]xfade=transition={XF[s["transition"]]}:duration={D}:offset={t:.4f}[q{i}]' if s['transition'] in XF else f'[{cur}][p{i}]concat=n=2:v=1:a=0,settb=1/{FPS}[q{i}]'); cur = f'q{i}'
-    f.append(f'[{cur}]ass={out}/words.ass[v]'); ff(*a, '-i', f'{out}/mix.wav', '-filter_complex', ';'.join(f), '-map', '[v]', '-map', f'{len(S)}:a', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', 19, '-c:a', 'aac', '-b:a', '192k', '-t', f'{total:.3f}', f'{out}/animatic.mp4')
+    f.append(f'[{cur}]ass={out}/words.ass[v]'); ff(*a, '-i', f'{out}/mix.wav', '-filter_complex', ';'.join(f), '-map', '[v]', '-map', f'{len(S)}:a', '-c:v', 'libx264', '-preset', 'medium' if film else 'veryfast', '-crf', 18 if film else 19, '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-t', f'{total:.3f}', f'{out}/{name}.mp4'); return f'{out}/{name}.mp4'
 
 
 def panel(N, S, out, total):
@@ -69,13 +70,13 @@ def panel(N, S, out, total):
 
 def main(film, stills, out, o):
     os.makedirs(out, exist_ok=True); out = os.path.abspath(out); J = lambda n: json.load(open(f'{film}/{n}.json')); N, S = J('narration'), J('shots')['shots']; total = S[-1]['start'] + S[-1]['duration']; R = dict(faults=[], warnings=[])
-    miss = [s['id'] for s in S if not os.path.exists(f"{stills}/{s['id']}.png")]
+    film = o('film') if '--film' in sys.argv else None; miss = [s['id'] for s in S if not film and not os.path.exists(f"{stills}/{s['id']}.png")]
     if miss: sys.exit(f'no still for {miss}')
     R['faults'] += voice(N, o('voice-model'), out, total); r = sh(o('earshot'), os.path.join(HERE, 'sound_mix.py'), film, out, '--voice', f'{out}/voice.wav'); print(r.stdout[-600:], r.stderr[-300:] if r.returncode else ''); R['faults'] += [f"{e['shot']} {e['sound']}: {e['fault']}" for e in json.load(open(f'{out}/sound_report.json'))['events'] if 'fault' in e]
-    words(N, out); animatic(S, stills, out, total); R['warnings'] += panel(N, S, out, total)
+    words(N, out); video = animatic(S, stills, out, total, film); R['warnings'] += panel(N, S, out, total)
     if '--no-measure' not in sys.argv:
-        K = f'{ROOT}/.claude/skills/ricks-clips-check/scripts'; open(f'{out}/cuts.txt', 'w').write(','.join(f"{s['start']:.3f}" for s in S)); r = sh('python3', f'{K}/measure.py', f'{out}/animatic.mp4', '--out', f'{out}/gauge', '--shots', f'{out}/cuts.txt'); r2 = sh('python3', f'{K}/compare.py', f'{out}/gauge'); R['measure'] = f'{out}/gauge/report.md' if not r.returncode + r2.returncode else (r.stderr + r2.stderr)[-500:]
-    R['not_checked'] = ['motion (these are stills)', 'whether the film is good: a person looks, listens and reads the panel']; json.dump(R, open(f'{out}/final_check.json', 'w'), indent=1); [print('FAULT', x) for x in R['faults']]; [print('WARN', x) for x in R['warnings']]; print('final check:', len(R['faults']), 'faults,', len(R['warnings']), 'warnings;', R.get('measure', 'not measured')); return len(R['faults'])
+        K = f'{ROOT}/.claude/skills/ricks-clips-check/scripts'; open(f'{out}/cuts.txt', 'w').write(','.join(f"{s['start']:.3f}" for s in S)); r = sh('python3', f'{K}/measure.py', video, '--out', f'{out}/gauge', '--shots', f'{out}/cuts.txt'); r2 = sh('python3', f'{K}/compare.py', f'{out}/gauge'); R['measure'] = f'{out}/gauge/report.md' if not r.returncode + r2.returncode else (r.stderr + r2.stderr)[-500:]
+    R['not_checked'] = ([] if film else ['motion (these are stills)']) + ['whether the film is good: a person looks, listens and reads the panel']; json.dump(R, open(f'{out}/final_check.json', 'w'), indent=1); [print('FAULT', x) for x in R['faults']]; [print('WARN', x) for x in R['warnings']]; print('final check:', len(R['faults']), 'faults,', len(R['warnings']), 'warnings;', R.get('measure', 'not measured')); return len(R['faults'])
 
 
 if __name__ == '__main__': A = sys.argv; sys.exit(1 if main(*A[1:4], lambda k: A[A.index('--' + k) + 1]) else 0)

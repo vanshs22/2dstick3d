@@ -53,7 +53,7 @@ def main(d, only):
     for s in M['shots']:
         if only and s['id'] not in only: continue
         if s['place'] not in keep: g, B = bake.load(f"{d}/set_{s['place']}.glb"); keep = {s['place']: (bake.groups(g, B), surfaces(g, B))}
-        g, B = bake.load(f"{d}/{s['id']}.glb"); w = View([keep[s['place']], (bake.groups(g, B), surfaces(g, B))]); seen = set()
+        g, B = bake.load(f"{d}/{s['id']}.glb"); off = set((s.get('move') or {}).get('hidden', [])); w = View([keep[s['place']], ([q for q in bake.groups(g, B) if q['x'].get('slot') not in off], surfaces(g, B))]); seen = set()   # the still is judged: parts shown only on other frames are left out
         def say(kind, level, what, share):
             if (kind, what) not in seen: seen.add((kind, what)); faults.append(dict(shot=s['id'], kind=kind, level=level, what=what, value=round(float(share), 3)))
         for c in (s['a'], s['b']):

@@ -78,12 +78,34 @@ def cast_list(shots, cab_loc=(-18.6, -0.62, 3.4)):
                 index[key] = len(entries); entries.append(e)
     return entries, index
 
+def motion_list(shots):
+    """every frame of everybody: (entries, index, tracks). The entry of the still stands in index under its usual name, so placing people works as without motion"""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'studio')); import motion
+    E, index, T, last = [], {}, {}, {}
+    for n, s in enumerate(shots):
+        cam = s['camera']['loc']; T[s['id']] = {}
+        for cid, d in s['characters'].items():
+            if d.get('cab') or d.get('seat') in ('driver', 'passenger'): continue
+            sc = d.get('scale', s.get('char_scale', 1.0)); pos, yaw = actor_pose(cid, d); view, dr = view_of(pos, yaw, cam); view, dr = d.get('view', view), d.get('dir', dr); b4 = last.get(cid); b4 = b4[1] if b4 and b4[0] == d.get('action') and n - b4[2] <= 2 else None
+            tr, u = motion.track(s, cid, d, sc, b4); last[cid] = (d.get('action'), u, n); mid = round(motion.still(s) * s['duration'] * motion.FPS); ix, HH = [], []
+            for q in tr:
+                at = (*q['pos'][:2], q['pos'][2] + q['dz']); pts = lambda h: hand_points({**d, 'hands': h}, at, cam, sc, dr) if h else {}; H, w = pts(q['hands']), 1
+                if q.get('mix'):
+                    A, B, k = pts(q['mix'][0]), pts(q['mix'][1]), q['mix'][2]; w = 1 if A and B else k if B else 1 - k; H = {h: [round(a * (1 - k) + b * k, 3) for a, b in zip(A.get(h) or B[h], B.get(h) or A[h])] for h in {**A, **B}}
+                e = dict(who=CAST[cid]['who'], act=act_of(q['act']), expr=expr_of(q['expr']), view=view, dir=dr, f=q['f'], lf=q['lf'], pace=q['pace'], seed=round(1 + sum(map(ord, cid)) * .37 % 9, 2), cast=CAST[cid]['cast'])
+                if e['act'].startswith('sit_'): e['sit'] = SEAT_TOP
+                if q.get('from'): e.update({'from': dict(act=act_of(q['from']['act']), expr=expr_of(q['from']['expr'])), 'k': round(q['k'], 3)})
+                if H and w > .01: r = dict(k=round(w, 3), grip=q['grip']); e.update(dict(reach2=dict(pA=H['L'], pB=H['R'], **r)) if len(H) == 2 else dict(reach=dict(p=next(iter(H.values())), hand=next(iter(H)), **r)))
+                ix.append(len(E)); E.append(e); HH.append(H)
+            T[s['id']][cid] = dict(e=ix, mid=mid, pos=[[round(v, 4) for v in q['pos']] for q in tr], dz=[round(q['dz'], 4) for q in tr], roll=[round(q['roll'] * dr, 3) for q in tr], dr=dr, H=HH, deg=[round(q['deg'], 2) for q in tr]); index[key_of(cid, d, view, dr, hand_points(d, pos, cam, sc, dr))] = ix[mid]
+    return E, index, T
+
 # ---------------------------------------------------------------- Blender side
 class Cast:
     def __init__(self, cdir, heights=None):
         import gzip
         self.cdir = cdir; self.d = json.load(gzip.open(os.path.join(cdir, 'cards.json.gz'), 'rt')); self.index = json.load(open(os.path.join(cdir, 'index.json')))
-        self.mats, self.meshes, self.live = {}, {}, {}
+        self.mats, self.meshes, self.live = {}, {}, {}; t = os.path.join(cdir, 'tracks.json'); self.tracks = json.load(open(t)) if os.path.exists(t) else {}
 
     def clear(self, cid=None):
         import bpy
@@ -116,6 +138,28 @@ class Cast:
         if target is not None: return min(P, key=lambda p: (p - Vector(target)).length)
         inv = root.matrix_world.inverted(); return (max if which == 'R' else min)(P, key=lambda p: (inv @ p).x)
 
+    def mesh(self, base):
+        import cards_blender as cb
+        if base not in self.mats:
+            tx = self.d['tex'][base]; self.mats[base] = cb.card_material('kc_' + tx['file'][:8], os.path.join(self.cdir, tx['file'])); me = cb.plane_mesh('kc_' + tx['file'][:8]); me.materials.append(self.mats[base]); self.mats[base]['part'] = base.split(':')[0].split('_')[0]; self.meshes[base] = me
+        return self.meshes[base]
+
+    @staticmethod
+    def kb(m):
+        from mathutils import Matrix
+        return Matrix(((m[0], m[3], m[6], m[9]), (m[1], m[4], m[7], m[10]), (m[2], m[5], m[8], m[11]), (0, 0, 0, 1)))
+
+    def frame(self, f):
+        """{(part, nth of it): card matrix} of dump frame f"""
+        if not hasattr(self, 'by'):
+            self.by = {}
+            for c in self.d['cards'].values():
+                b = c['pk'].replace('#far', '')
+                if b in self.d['tex']: [self.by.setdefault(k, []).append((b, m)) for k, m in c['m'].items()]
+        n, out = {}, {}
+        for b, m in self.by.get(str(f), []): out[b, n.setdefault(b, 0)] = self.kb(m); n[b] += 1
+        return out
+
     def build(self, cid, f, pos, bill, scale=1.0):
         """the cards of dump frame f under a new root at pos, turned bill about Z"""
         import bpy
@@ -128,19 +172,22 @@ class Cast:
             if not m: continue
             base = c['pk'].replace('#far', ''); tx = self.d['tex'].get(base)
             if not tx: continue
-            if base not in self.mats:
-                self.mats[base] = cb.card_material('kc_' + tx['file'][:8], os.path.join(self.cdir, tx['file'])); me = cb.plane_mesh('kc_' + tx['file'][:8]); me.materials.append(self.mats[base]); self.mats[base]['part'] = base.split(':')[0].split('_')[0]; self.meshes[base] = me
+            self.mesh(base)
             o = bpy.data.objects.new(f'KC_{cid}_{cid_}', self.meshes[base]); bpy.context.scene.collection.objects.link(o); o.parent = root
-            kb = Matrix(((m[0], m[3], m[6], m[9]), (m[1], m[4], m[7], m[10]), (m[2], m[5], m[8], m[11]), (0, 0, 0, 1)))
+            kb = self.kb(m)
             o.matrix_parent_inverse = Matrix.Identity(4); o.matrix_basis = cb.P @ kb @ cb.PI   # same mapping as cards_blender.build_cards
             o['pk'] = base; o.pass_index = 7; o.visible_shadow = True; o.visible_glossy = False; objs.append(o)   # 7 = world_v2.CARD_INDEX: graded separately
         self.live[cid] = objs; return root
 
 if __name__ == '__main__':
+    MOTION = '--motion' in sys.argv; MOTION and sys.argv.remove('--motion')   # every frame of every person, not one pose per shot
     if '--cast' in sys.argv:   # extra cast (studio/costume.cast_for output): json {id: {who, cast}}
         i = sys.argv.index('--cast'); CAST.update(json.load(open(sys.argv[i + 1]))); del sys.argv[i:i + 2]
     if len(sys.argv) == 4 and sys.argv[1] == 'list':
         S = json.load(open(sys.argv[2])); S = S if isinstance(S, list) else S['shots']; os.makedirs(sys.argv[3], exist_ok=True)
-        e, i = cast_list(S); json.dump(dict(cast=e, chardump=True), open(os.path.join(sys.argv[3], 'cast.json'), 'w'), indent=0); json.dump(i, open(os.path.join(sys.argv[3], 'index.json'), 'w'), indent=0)
+        e, i = cast_list(S); tf = os.path.join(sys.argv[3], 'tracks.json')
+        if MOTION: e, i, t = motion_list(S); json.dump(t, open(tf, 'w'))
+        elif os.path.exists(tf): os.remove(tf)
+        json.dump(dict(cast=e, chardump=True), open(os.path.join(sys.argv[3], 'cast.json'), 'w'), indent=0); json.dump(i, open(os.path.join(sys.argv[3], 'index.json'), 'w'), indent=0)
         print(len(e), 'poses')
     else: sys.exit(__doc__)

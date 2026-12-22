@@ -110,7 +110,22 @@
      ],
      "opts": {
       "open": 0.42
-     }
+     },
+     "moves": [
+      [
+       0,
+       {
+        "open": 0.9
+       }
+      ],
+      [
+       0.08,
+       {
+        "open": 0.0
+       },
+       0.84
+      ]
+     ]
     }
    ],
    "narration": "Every time those doors close, you are trusting what he proved that day.",

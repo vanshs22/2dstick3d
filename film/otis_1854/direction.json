@@ -2,7 +2,7 @@
  "sentences": [
   {
    "i": 0,
-   "text": "This man stood high above a New York crowd, and ordered his own rope cut.",
+   "text": "This man stood above a crowd, and ordered his own rope cut.",
    "shots": [
     "shot_001",
     "shot_002"
@@ -30,7 +30,7 @@
    "object_action": "a man stands on a raised platform in a great glass hall while a second man lifts an axe beside his rope",
    "camera_framing": "EWS 20mm -> TWO 22mm",
    "camera_movement": "push -> none",
-   "duration_s": 3.56,
+   "duration_s": 2.95,
    "sound_event": "crowd hush; large hall murmur; rope creak",
    "transition": "cut",
    "comparison": false
@@ -337,7 +337,7 @@
    "object_action": "she walks into a waiting lift without a thought",
    "camera_framing": "WS 27mm -> MS 38mm",
    "camera_movement": "push -> none",
-   "duration_s": 3.7,
+   "duration_s": 3.69,
    "sound_event": "doors slide; footsteps; lift chime; room tone; soft thud",
    "transition": "cut",
    "comparison": true
