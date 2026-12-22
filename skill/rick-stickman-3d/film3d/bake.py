@@ -1,13 +1,14 @@
 """bake: the light that bounces, traced once per set and stored on the geometry, so three.js only has to draw. CPU, Embree (pip install embreex).
     python bake.py <export dir> [place ...] [--rays 48] [--shots a,b]
-set_<place>.glb -> set_<place>.lit.glb: meshes merged per material, large faces cut to MAX_EDGE so light can vary across them, attribute _BAKE = irradiance (W/m2, linear RGB) from sky, soft lamps and two bounces of everything,
-the sun itself excluded: the renderer draws it with a real shadow map. <shot>.glb gets the same, lit inside its set; drawn people get one light value per person (_BAKE on their cards)."""
+set_<place>.glb -> set_<place>.lit.glb: meshes merged per material, large faces cut to about MAX_EDGE near the cameras so light can vary across them, attribute _BAKE = irradiance (W/m2, linear RGB) from sky, soft lamps and two bounces of everything,
+the key light itself excluded (sun, or the strongest panel indoors): the renderer draws it with a real shadow map. <shot>.glb gets the same, lit inside its set; drawn people get one light value per person (_BAKE on their cards)."""
 import io, json, math, os, struct, sys, time
 import numpy as np
 from PIL import Image
+import relief
 from embreex import rtcore_scene as rs
 from embreex.mesh_construction import TriangleMesh
-MAX_EDGE, CELL, EPS = .38, .03, .004
+MAX_EDGE, FAR, CELL, EPS = .38, .055, .03, .004   # an edge may be MAX_EDGE long, or FAR x its distance to the nearest shot camera
 CT = {5121: 'u1', 5123: 'u2', 5125: 'u4', 5126: 'f4', 5120: 'i1', 5122: 'i2'}; NC = dict(SCALAR=1, VEC2=2, VEC3=3, VEC4=4)
 
 
@@ -19,13 +20,15 @@ def acc(g, B, i):
     if st and st != t.itemsize * k: return np.ndarray((a['count'], k), t, B, o, (st, t.itemsize)).copy()
     return np.frombuffer(B, t, a['count'] * k, o).reshape(a['count'], k)
 def image(g, B, i): v = g['bufferViews'][g['images'][i]['bufferView']]; return bytes(B[v.get('byteOffset', 0):v.get('byteOffset', 0) + v['byteLength']])
-def save(p, g, B, groups):
+def save(p, g, B, groups, cache=None):
     """same materials and pictures, geometry replaced by one mesh per group"""
     out = io.BytesIO(); views, ac = [], []
     def put(b, target=None):
         while out.tell() % 4: out.write(b'\0')
         views.append(dict(buffer=0, byteOffset=out.tell(), byteLength=len(b), **(dict(target=target) if target else {}))); out.write(b); return len(views) - 1
-    ims = [dict(im, bufferView=put(image(g, B, i))) for i, im in enumerate(g.get('images', []))]; meshes, nodes = [], []
+    raw = [image(g, B, i) for i in range(len(g.get('images', [])))]
+    if cache: relief.attach(g, raw, cache)
+    ims = [dict(im, bufferView=put(b)) for b, im in zip(raw, g.get('images', []))]; meshes, nodes = [], []
     def a(x, t, target=34962, mm=False): x = np.ascontiguousarray(x); ac.append(dict(bufferView=put(x.tobytes(), target), componentType={'f': 5126, 'u': 5125}[x.dtype.kind], count=len(x), type=t, **(dict(min=x.min(0).tolist(), max=x.max(0).tolist()) if mm else {}))); return len(ac) - 1
     for q in (c for q in groups for c in chunks(q)):
         at = dict(POSITION=a(q['P'].astype('f4'), 'VEC3', mm=True), NORMAL=a(q['N'].astype('f4'), 'VEC3'), _BAKE=a(q['E'].astype('f4'), 'VEC3'))
@@ -66,7 +69,7 @@ def materials(g, B):
 CHUNK = 9.0   # metres: the browser skips the parts of a set the lens cannot see
 
 
-def groups(g, B):
+def groups(g, B, eyes=()):
     D = {}
     for n in g['nodes']:
         if 'mesh' not in n: continue
@@ -78,17 +81,17 @@ def groups(g, B):
     for (m, _), L in D.items():
         o = np.cumsum([0] + [len(q[0]) for q in L[:-1]]); name = g['materials'][m]['name'] if m is not None else 'none'
         q = dict(m=m, name=name, P=np.vstack([x[0] for x in L]), N=np.vstack([x[1] for x in L]), U=np.vstack([x[2] for x in L]), F=np.vstack([x[3] + s for x, s in zip(L, o)])); q['card'] = name.startswith('card_')
-        if not q['card']: refine(q)
+        if not q['card'] and '_BAKE' not in g['meshes'][0]['primitives'][0]['attributes']: refine(q, eyes)   # a baked file is already cut
         if '_BAKE' in g['meshes'][0]['primitives'][0]['attributes']: q['E'] = np.vstack([x[4] for x in L])
         out.append(q)
     return out
 
 
-def refine(q, rounds=9):
+def refine(q, eyes, rounds=9):
     """split every edge longer than MAX_EDGE at its middle. The rule looks at the edge alone, so both triangles beside it agree and no crack opens"""
     P, N, U, F = q['P'], q['N'], q['U'], q['F']
     for _ in range(rounds):
-        E = np.sort(np.vstack([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]), axis=1); long = np.linalg.norm(P[E[:, 0]] - P[E[:, 1]], axis=1) > MAX_EDGE
+        E = np.sort(np.vstack([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]), axis=1); mid = (P[E[:, 0]] + P[E[:, 1]]) / 2; near = np.min([np.linalg.norm(mid - e, axis=1) for e in eyes], axis=0) if len(eyes) else np.zeros(len(mid)); long = np.linalg.norm(P[E[:, 0]] - P[E[:, 1]], axis=1) > np.maximum(MAX_EDGE, FAR * near)
         if not long.any(): break
         ue, inv = np.unique(E[long, 0] * len(P) + E[long, 1], return_inverse=True); a, b = ue // len(P), ue % len(P); mid = np.full(len(E), -1); mid[long] = inv.ravel() + len(P); P, U = np.vstack([P, (P[a] + P[b]) / 2]), np.vstack([U, (U[a] + U[b]) / 2]); n = N[a] + N[b]; N = np.vstack([N, n / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9)])
         m = mid.reshape(3, -1).T; k = (m >= 0).sum(1); new = [F[k == 0]]
@@ -118,10 +121,15 @@ class Sky:
     def __call__(s, d): u = np.arctan2(d[:, 2], d[:, 0]) / math.tau + .5; v = .5 - np.arcsin(np.clip(d[:, 1], -1, 1)) / math.pi; return s.px[np.minimum((v * s.h).astype(int), s.h - 1), (u * s.w).astype(int) % s.w]
 
 
+def key_of(lamps):
+    """the light that draws the shadows: the sun, or indoors the strongest lamp panel. film.js picks the same one"""
+    return max([l for l in lamps if l['type'] == 'SUN'] or [l for l in lamps if l['type'] == 'AREA'] or [None], key=lambda l: l['intensity'] if l else 0)
+
+
 class World:
     def __init__(s, parts, sky, lamps):
         """parts: [(groups, albedo, glow, cut)]. Cards and glass let light through"""
-        s.sky, s.lamps = sky, lamps; T, A, G, own = [], [], [], []; o = 0; s.solid = []
+        s.sky, s.lamps = sky, lamps; s.key = key_of(lamps); T, A, G, own = [], [], [], []; o = 0; s.solid = []
         for gs, al, gl, cut in parts:
             for q in gs:
                 q['al'] = al[q['m'] if q['m'] is not None else -1]
@@ -133,8 +141,8 @@ class World:
         E = np.zeros((len(P), 3)); O = P + N * EPS
         for l in s.lamps:
             c = np.array(l['color']) * l['intensity']
+            if l is s.key and not sun: continue   # the renderer draws this one with a real shadow
             if l['type'] == 'SUN':
-                if not sun: continue
                 d = -np.array(l['dir']); cs = np.clip(N @ d, 0, None); k = np.where(cs > 0)[0]
                 if len(k): p, *_ = s.hit(O[k], np.repeat(d[None], len(k), 0)); E[k] += (cs[k] * (p < 0))[:, None] * c
             elif soft:
@@ -173,25 +181,26 @@ def solve(w, gs, rays, first, rng):
 
 def people(w, cards, rng):
     """one light per person: mean irradiance around the body, and how much sun reaches it"""
-    left = list(cards)
+    left = list(cards); who = 0
     while left:
-        c0 = left[0]['P'].mean(0); mine = [q for q in left if np.hypot(*(q['P'].mean(0) - c0)[[0, 2]]) < .5]; left = [q for q in left if not any(q is m for m in mine)]; V = np.vstack([q['P'] for q in mine]); lo, hi = V.min(0), V.max(0); mid = (lo + hi) / 2
-        D = rng.normal(size=(48, 3)); D /= np.linalg.norm(D, axis=1, keepdims=True); P = mid + np.c_[np.zeros(48), np.linspace(-.3, .4, 48) * (hi[1] - lo[1]), np.zeros(48)]; e, _ = w.gather(P, D, 24, rng, False); s = [l for l in w.lamps if l['type'] == 'SUN']; vis = 0
-        if s: d = -np.array(max(s, key=lambda l: l['intensity'])['dir']); Q = mid + np.c_[np.zeros(9), np.linspace(-.35, .45, 9) * (hi[1] - lo[1]), np.zeros(9)]; p, *_ = w.hit(Q, np.repeat(d[None], 9, 0)); vis = float((p < 0).mean())
+        who += 1; c0 = left[0]['P'].mean(0); mine = [q for q in left if np.hypot(*(q['P'].mean(0) - c0)[[0, 2]]) < .5]; left = [q for q in left if not any(q is m for m in mine)]; V = np.vstack([q['P'] for q in mine]); lo, hi = V.min(0), V.max(0); mid = (lo + hi) / 2
+        D = rng.normal(size=(48, 3)); D /= np.linalg.norm(D, axis=1, keepdims=True); P = mid + np.c_[np.zeros(48), np.linspace(-.3, .4, 48) * (hi[1] - lo[1]), np.zeros(48)]; e, _ = w.gather(P, D, 24, rng, False); k = w.key; vis = 0.
+        if k: Q = mid + np.c_[np.zeros(9), np.linspace(-.35, .45, 9) * (hi[1] - lo[1]), np.zeros(9)]; d = -np.array(k['dir'])[None] if k['type'] == 'SUN' else np.array(k['pos']) - Q; r = np.linalg.norm(d, axis=1); d = np.broadcast_to(d / r[:, None], (9, 3)); p, *_ = w.hit(Q, d, np.full(9, 1e4) if k['type'] == 'SUN' else r); vis = float((p < 0).mean()) / (1 if k['type'] == 'SUN' else float(r.mean()) ** 2)
         e = e.mean(0) + w.direct(P, D, rng, sun=False).mean(0)
-        for q in mine: q['E'] = np.repeat(e[None], len(q['P']), 0); q['x'] = dict(sun=round(vis, 3), feet=float(lo[1]), top=float(hi[1]))
+        p, t, *_ = w.hit(mid[None], np.array([[0, -1., 0]])); y = mid[1] - t[0]; on = p[0] >= 0 and abs(y - lo[1]) < .2   # the floor under them, not the edge of the drawing
+        for q in mine: q['E'] = np.repeat(e[None], len(q['P']), 0); q['x'] = dict(who=who, sun=round(vis, 3), **(dict(feet=float(y)) if on else {}))
 
 
 def run(d, place, M, rays, only):
     rng = np.random.default_rng(1); t = time.time(); pl = M['places'][place]; lamps = [l for l in pl['lamps'] if l['type'] == 'SUN' or pl['interior'] or l['type'] == 'POINT']; sky = Sky(f'{d}/sky_{place}.hdr'); raw, lit = f'{d}/set_{place}.glb', f'{d}/set_{place}.lit.glb'   # outdoors the studio fill lamps go: real bounce replaces them
-    done = os.path.exists(lit) and os.path.getmtime(lit) > os.path.getmtime(raw); g, B = load(lit if done else raw); S = groups(g, B); ms = materials(g, B); w = World([(S, *ms)], sky, lamps); w.D = w.direct(w.V, np.vstack([q['N'] for q in w.solid]), rng)
+    eyes = [np.array(s[k]['eye']) for s in M['shots'] if s['place'] == place for k in 'ab']; done = os.path.exists(lit) and os.path.getmtime(lit) > os.path.getmtime(raw); g, B = load(lit if done else raw); S = groups(g, B, eyes); ms = materials(g, B); w = World([(S, *ms)], sky, lamps); w.D = w.direct(w.V, np.vstack([q['N'] for q in w.solid]), rng)
     if not done: n = solve(w, S, max(16, rays // 3), True, rng); w.B = np.vstack([q['E'] for q in w.solid]); solve(w, S, rays, False, rng); save(lit, g, B, S); print(f'BAKED {place}: {len(w.V)} corners, {len(w.F)} faces, {n} samples, {time.time() - t:.0f} s', flush=True)
     w.B = np.vstack([q['E'] for q in w.solid])
     for s in M['shots']:
         if s['place'] != place or only and s['id'] not in only: continue
-        t = time.time(); g2, B2 = load(f"{d}/{s['id']}.glb"); X = groups(g2, B2); sol = [q for q in X if not q['card']]; w2 = World([(S, *ms), (X, *materials(g2, B2))], sky, lamps); k = len(w.V); w2.B[:k], w2.D[:k] = w.B, w.D
+        t = time.time(); g2, B2 = load(f"{d}/{s['id']}.glb"); X = groups(g2, B2, eyes); sol = [q for q in X if not q['card']]; w2 = World([(S, *ms), (X, *materials(g2, B2))], sky, lamps); k = len(w.V); w2.B[:k], w2.D[:k] = w.B, w.D
         if sol: N2 = np.vstack([q['N'] for q in w2.solid if 'o' in q and q['o'] >= k]) if len(w2.V) > k else np.zeros((0, 3)); w2.D[k:] = w2.direct(w2.V[k:], N2, rng) if len(N2) else 0; solve(w2, sol, rays // 2, False, rng)
-        people(w2, [q for q in X if q['card']], rng); save(f"{d}/{s['id']}.lit.glb", g2, B2, X); print(f"BAKED {s['id']} {time.time() - t:.0f} s", flush=True)
+        people(w2, [q for q in X if q['card']], rng); save(f"{d}/{s['id']}.lit.glb", g2, B2, X, f'{d}/relief'); print(f"BAKED {s['id']} {time.time() - t:.0f} s", flush=True)
 
 
 if __name__ == '__main__':

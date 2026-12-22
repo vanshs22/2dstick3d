@@ -318,12 +318,20 @@ def street_light_led(name='street_light_led', h=8.0):
 
 
 def glass_tower(name='glass_tower', w=18.0, d=14.0, floors=14, seed=1):
-    """curtain-wall block: concrete core + spandrel bands, reflective glazing grid, plant room, entrance canopy"""
-    rnd = random.Random(seed); R = Rig(name); fh = 3.6; H = fh * floors; cc = _m('concrete', '#8e9094', 'frame'); gl = _m('glass', '#5f86a0', 'curtain', rough=0.05, metal=0.2); yf = -d / 2
-    R.box((w, d, H), (0, 0, H / 2), cc); R.box((w - 0.4, 0.06, H - 0.6), (0, yf - 0.02, H / 2), gl)
-    for k in range(floors + 1): R.box((w + 0.1, 0.2, 0.55), (0, yf - 0.06, k * fh + 0.25), cc)
-    for k in range(1, int(w // 1.8)): R.box((0.08, 0.14, H), (-w / 2 + k * w / int(w // 1.8), yf - 0.06, H / 2), _m('metal', '#4a4e54', 'mullion'))
-    R.box((w * 0.55, 3.0, 0.25), (0, yf - 1.5, 3.4), cc); R.box((w * 0.45, 0.08, 3.0), (0, yf - 0.05, 1.6), _m('glass', '#9ab6c8', 'lobby', alpha=0.55)); R.box((w * 0.5, d * 0.5, 2.2), (0, 0, H + 1.1), _m('metal', '#7a7e84', 'plant')); return R.root
+    """curtain-wall block: every pane is its own sheet, a hair out of true and one of four tints (that is what breaks the reflection up on a real tower), slim floor bands, fins, two-floor lobby, plant room, mast"""
+    rnd = random.Random(seed); R = Rig(name); fh = 3.6; H = fh * floors; tone = rnd.choice((('#6f97b4', '#5f88a6', '#83a9c2', '#4c7490'), ('#7ea39f', '#6c938f', '#93b5b0', '#577d7a'), ('#8295ab', '#70849b', '#97a9bd', '#5b6f86')))
+    gl = [_m('metal', c, f'curtain{i}', rough=0.08, metal=0.85) for i, c in enumerate(tone)]; band = _m('metal', '#3b434c', 'band', rough=0.4); fin = _m('metal', '#c3c9ce', 'fin', rough=0.3); core = _m('metal', '#39424b', 'core', rough=0.5)
+    R.box((w - .3, d - .3, H), (0, 0, H / 2), core)
+    for L, turn, off in ((w, 0, d / 2), (d, 1, w / 2)):   # front and back, then the two sides
+        n = max(3, round(L / 1.8)); pw = L / n
+        for s in (-1, 1):
+            for f in range(2 if s < 0 or turn else 0, floors):
+                for i in range(n):
+                    q = R.box((pw - .05, .05, fh - .32) if not turn else (.05, pw - .05, fh - .32), (-L / 2 + (i + .5) * pw, s * off, (f + .5) * fh + .1) if not turn else (s * off, -L / 2 + (i + .5) * pw, (f + .5) * fh + .1), gl[min(3, int(rnd.random() ** 1.6 * 4))]); q.rotation_euler = (rnd.gauss(0, .006), rnd.gauss(0, .006), rnd.gauss(0, .006))
+            for f in range(2, floors + 1): R.box((L + .1, .14, .26) if not turn else (.14, L + .1, .26), (0, s * off, f * fh) if not turn else (s * off, 0, f * fh), band)
+            for i in range(0, n + 1, 2): R.box((.07, .34, H - 2 * fh + .3) if not turn else (.34, .07, H - 2 * fh + .3), (-L / 2 + i * pw, s * (off + .12), H / 2 + fh) if not turn else (s * (off + .12), -L / 2 + i * pw, H / 2 + fh), fin)
+    R.box((w - 1.6, .06, 2 * fh - .5), (0, -d / 2 + .1, fh), _m('glass', '#2c4250', 'lobby', rough=.05)); [R.box((.5, .5, 2 * fh), (x, -d / 2 + .1, fh), fin) for x in (-w / 2 + .4, -w / 6, w / 6, w / 2 - .4)]
+    R.box((w * .5, 3.0, .22), (0, -d / 2 - 1.4, 3.5), band); R.box((w * .6, d * .55, 3.0), (0, 0, H + 1.5), band); R.box((.16, .16, 7.0), (w * .16, 0, H + 6.5), fin); return R.root
 
 
 def bus_stop(name='bus_stop', L=3.2):

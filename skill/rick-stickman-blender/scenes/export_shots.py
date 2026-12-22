@@ -39,7 +39,7 @@ def twin(m, tmp, done={}):
     elif ims:
         im = next((n for n in ims if n.image.colorspace_settings.name == 'sRGB'), ims[0]); n = tex(im.image, b.inputs['Base Color'])
         if any(l.from_node == im and l.from_socket.name == 'Alpha' for l in m.node_tree.links): nt.links.new(n.outputs['Alpha'], b.inputs['Alpha'])
-        if m.name.startswith('kc_'): t.name = 'card_' + m.name[3:]   # the kit draws cards unlit, as Blender does
+        if m.name.startswith('kc_'): t.name = f"card_{m.get('part', 'body')}_{m.name[3:]}"   # film3d lights them by kind: relief.py
     done[m.name] = (t, size); return done[m.name]
 
 
@@ -52,6 +52,13 @@ def box_uv(me, sizes):
     uv = np.where((ax == 0)[:, None], P[:, [1, 2]], np.where((ax == 1)[:, None], P[:, [0, 2]], P[:, [0, 1]])); keep = s == 0; uv = uv / np.where(keep, 1, s)[:, None]; L = me.uv_layers.active or me.uv_layers.new(name='uv'); old = np.empty(len(me.loops) * 2, 'f'); L.data.foreach_get('uv', old); uv[keep] = old.reshape(-1, 2)[keep]; L.data.foreach_set('uv', uv.astype('f').ravel())
 
 
+def thin(me, most=9000):
+    """scanned plants and ropes carry far more triangles than a shot shows, and three.js draws every one of them for every sub-frame"""
+    n = sum(len(p.vertices) - 2 for p in me.polygons)
+    if n <= most or any(m and m.name.startswith('card_') for m in me.materials): return
+    import bmesh; o = bpy.data.objects.new('thin', me); bpy.context.scene.collection.objects.link(o); d = o.modifiers.new('d', 'DECIMATE'); d.ratio = most / n; dg = bpy.context.evaluated_depsgraph_get(); q = bpy.data.meshes.new_from_object(o.evaluated_get(dg)); b = bmesh.new(); b.from_mesh(q); b.to_mesh(me); b.free(); bpy.data.objects.remove(o); bpy.data.meshes.remove(q)
+
+
 def write_glb(sc, path, tmp, keep):
     dg = bpy.context.evaluated_depsgraph_get(); dg.update(); new = []; cache = {}; out = bpy.data.scenes.new('export')
     for i in dg.object_instances:
@@ -62,12 +69,12 @@ def write_glb(sc, path, tmp, keep):
             me = bpy.data.meshes.new_from_object(o, depsgraph=dg); tw = [twin(m, tmp) if m and m.node_tree else (m, None) for m in me.materials]
             if any(z for _, z in tw): box_uv(me, [z for _, z in tw])
             for j, (t, _) in enumerate(tw): me.materials[j] = t
-            cache[k] = me
+            thin(me); cache[k] = me
         new.append((k, cache[k], i.matrix_world.copy()))
     for k, me, mw in new:
         if len(me.polygons): q = bpy.data.objects.new('x_' + k, me); q.matrix_world = mw; out.collection.objects.link(q)
     bpy.context.window.scene = out; bpy.ops.export_scene.gltf(filepath=path, use_active_scene=True, export_yup=True, export_apply=False, export_animations=False, export_image_format='AUTO')
-    bpy.context.window.scene = sc; [bpy.data.objects.remove(o, do_unlink=True) for o in list(out.objects)]; bpy.data.scenes.remove(out); [bpy.data.meshes.remove(m) for m in cache.values()]; return len(new)
+    bpy.context.window.scene = sc; bpy.data.batch_remove(list(out.objects)); bpy.data.scenes.remove(out); bpy.data.batch_remove(list(cache.values())); return len(new)
 
 
 def write_sky(sc, path):
@@ -94,13 +101,16 @@ if __name__ == '__main__':
     tmp = os.path.join(out, 'tmp'); os.makedirs(tmp, exist_ok=True); mf = os.path.join(out, 'manifest.json'); locs = list(dict.fromkeys(s['location'] for s in shots if s['id'] in ids))
     if len(locs) > 1:   # one process per place: bpy 4.2 crashes when a scene is rebuilt after an export
         import subprocess; sys.exit(max([abs(subprocess.call([sys.executable, __file__, film, ','.join(s['id'] for s in shots if s['id'] in ids and s['location'] == l), out])) for l in locs]))
-    loc = locs[0]; sp = json.load(open(os.path.join(film, 'scene_specs', loc + '.json'))); sp['shots'] = [s for s in sp['shots'] if s['id'] in ids]; ctx = st.build(sp); sc = ctx.sc; fixed = {o.name for o in bpy.data.objects}
+    loc = locs[0]; sp = json.load(open(os.path.join(film, 'scene_specs', loc + '.json'))); sp['shots'] = [s for s in sp['shots'] if s['id'] in ids]; ctx = st.build(sp); sc = ctx.sc; fixed = {o.name for o in bpy.data.objects}; at = {}
     M = json.load(open(mf)) if os.path.exists(mf) else dict(film=os.path.basename(film.rstrip('/')), places={}, shots=[])
     for n, sh in enumerate(sp['shots']):
         s = next(x for x in shots if x['id'] == sh['id']); st.stage_shot(sp, ctx, sh, ctx.cams[sh['id']]); bpy.context.view_layer.update(); th = (sh.get('light_mod') or {}).get('theme') or st._theme(sp); R = lr.RIGS[th]
+        for o in bpy.data.objects:   # the set is written once, so nothing in it may move between shots
+            if o.name in fixed and o.type == 'MESH': k = (tuple(round(x, 4) for r in o.matrix_world for x in r), o.hide_render); assert at.setdefault(o.name, k) == k, f'{o.name} belongs to the set but changes in {sh["id"]}: build it in the shot'
+        M['places'].get(loc, {}).get('theme', th) == th or print('WARN', sh['id'], 'asks for light', th, 'but its place is lit as', M['places'][loc]['theme'], flush=True)
         if n == 0:   # one light for the whole place: shots of one place must agree
             k = write_glb(sc, os.path.join(out, f'set_{loc}.glb'), tmp, lambda o: o in fixed); write_sky(sc, os.path.join(out, f'sky_{loc}.hdr')); print('SET', loc, k, 'objects', flush=True)
-            M['places'][loc] = dict(lamps=lamps(sc), exposure=2 ** sc.view_settings.exposure, interior=R['kind'] == 'int', own_sun=bool(R.get('env_sun')))
+            k = (sh.get('light_mod') or {}).get('key_scale', 1); M['places'][loc] = dict(theme=th, tint=R['grade'][1], sat=R['grade'][2], lamps=[{**l, 'intensity': l['intensity'] / k} if l['type'] == 'SUN' else l for l in lamps(sc)], exposure=2 ** sc.view_settings.exposure, interior=R['kind'] == 'int', own_sun=bool(R.get('env_sun')))
         write_glb(sc, os.path.join(out, s['id'] + '.glb'), tmp, lambda o: o not in fixed); c, e = s['camera'], {**s['camera'], **(s.get('camera_end') or {})}; cam = lambda q: dict(eye=kit(q['loc']), aim=kit(q['tgt']), lens=q['lens'], roll=q.get('roll', 0)); lm = sh.get('light_mod') or {}
         M['shots'] = sorted([x for x in M['shots'] if x['id'] != s['id']] + [dict(id=s['id'], place=loc, start=s['start'], duration=s['duration'], a=cam(c), b=cam(e), fstop=c['fstop'], focus=c['focus'], sat=(lm.get('grade') or {}).get('sat_mul', 1), key=lm.get('key_scale', 1))], key=lambda x: x['start'])
         json.dump(M, open(mf, 'w'), indent=1); print('SHOT', s['id'], flush=True)
