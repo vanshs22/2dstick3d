@@ -150,7 +150,7 @@ const FX = {
   snow: ['dot', 130, 1e9, [1.1, 1.12, 1.2], 0, (i, u, t, p, q) => [(q(1) - .5) * 7 + .25 * Math.sin(t * .8 + i), 2.6 - (q(2) * 5.2 + t * (.5 + .4 * q(5))) % 5.2, (q(3) - .5) * 9, .025 + .035 * q(4), 0, .85]]};
 function stageFx(s) {
   fxG.clear(); fxG.list = (s.fx ?? []).filter((f) => FX[f.kind]).map((f, j) => { const [tex, n, , col, glow] = FX[f.kind], A = [];
-    for (let i = 0; i < (f.n ?? n); i++) { const m = new THREE.SpriteMaterial({map: FXT[tex], transparent: true, depthWrite: false, depthTest: f.kind !== 'beam', blending: THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: glow ? THREE.OneFactor : THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor}), o = new THREE.Sprite(m); o.renderOrder = 8; fxG.add(o); A.push(o); }
+    for (let i = 0; i < (f.n ?? n); i++) { const m = new THREE.SpriteMaterial({map: FXT[tex], transparent: true, depthWrite: false, depthTest: f.kind !== 'beam' && f.kind !== 'glint', blending: THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: glow ? THREE.OneFactor : THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor}), o = new THREE.Sprite(m); o.renderOrder = 8; fxG.add(o); A.push(o); }
     return {f, A, col: f.col ?? col, seed: j * 17 + s.start}; });
 }
 function effects(s, t, e) {

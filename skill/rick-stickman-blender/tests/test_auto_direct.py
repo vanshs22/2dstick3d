@@ -50,6 +50,11 @@ class T(unittest.TestCase):
         from embreex import rtcore_scene; rope = np.array([[[-.02, 0, 0], [.02, 0, 0], [0, .02, 9]]], 'f4')
         P = types.SimpleNamespace(np=np); sc = ad.Place.scene(P, rope); P.full = lambda: sc; P.hit = lambda sc, o, d: ad.Place.hit(P, sc, o, d)
         near, far = ad.Place.headroom(P, np.array([[0, -.2], [0, -2.0]]), 0.0); self.assertLess(near, .25); self.assertEqual(far, .5)
+    def test_nobody_walks_through_a_wall(self):
+        import types, numpy as np
+        from embreex import rtcore_scene; wall = lambda x: np.array([[[x, -30, -9], [x, 30, -9], [x, 0, 40]]], 'f4')
+        P = types.SimpleNamespace(np=np, z=0.0); sc = ad.Place.scene(P, np.concatenate([wall(-2.2), wall(6.0)])); P.full = lambda: sc; P.hit = lambda sc, o, d: ad.Place.hit(P, sc, o, d)
+        for side in (-1, 1): q = ad.Place.way(P, [0, 0, 0], side); self.assertGreater(q[0], -2.21); self.assertGreater(np.hypot(*q), 1.9)
     def test_sit(self):
         p = run(B(who=dict(fleming=dict(do='sit', at='WoodenChair', expr='happy')), size='MWS', event='he sits on the chair'))['shots'][0]['people']['fleming']; self.assertEqual(p['act'], 'sit_chair')
 

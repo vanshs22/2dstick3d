@@ -83,6 +83,14 @@ def main(d, only):
                 pp, dd = w.look(c['eye'], v / r[:, None]); cov = (pp >= 0) & (dd < r - .12) & np.array([not w.m[w.M[z]]['card'] and not w.m[w.M[z]]['clear'] if z >= 0 else False for z in pp]); cov.mean() >= .75 and say('hidden', 'FAIL' if len(left) == 1 else 'WARN', f"head at {np.round(q['P'].mean(0), 1).tolist()}", cov.mean())
             for q in [x['q'] for x in w.m if x['card'] and x['name'].split('_')[1] == 'foot2'] if c is s['a'] else []:
                 o = q['P'].mean(0); low = q['P'][:, 1].min(); pp, dd = w.look([o[0], o[1] + .5, o[2]], np.array([[0, -1., 0]])); on = o[1] + .5 - dd[0] if pp[0] >= 0 and not w.m[w.M[pp[0]]]['card'] else None; on is not None and abs(low - on) > .16 and say('floats', 'WARN', f'feet at {np.round(o, 1).tolist()}', low - on)
+        # somebody who walks: a still says nothing about the rest of the way, so his head is looked for every sixth of a second
+        for who, F in ((s.get('move') or {}).get('feet', {}) if s.get('cam') else {}).items():
+            F = np.array(F)[:, :3]; mid = min(len(F) - 1, round(s['still'] * s['duration'] * 30)); H = [x['q']['P'].mean(0) for x in w.m if x['card'] and x['q']['name'].split('_')[1] == 'head' and (x['q']['x'].get('slot') or '').startswith(f'KC_{who}_')]
+            if not H or np.linalg.norm(np.ptp(F, axis=0)) < .5: continue
+            run = most = 0
+            for i in range(0, min(len(F), len(s['cam'])), 5):
+                e = np.array(s['cam'][i][:3]); v = H[0] + F[i] - F[mid] + np.array([[0, 0, 0], [0, .12, 0], [0, -.12, 0]]) - e; r = np.linalg.norm(v, axis=1); pp, dd = w.look(e, v / r[:, None]); run = run + 1 if all(z >= 0 and x < q - .25 and not w.m[w.M[z]]['card'] and not w.m[w.M[z]]['clear'] for z, x, q in zip(pp, dd, r)) else 0; most = max(most, run)
+            most >= 4 and say('hidden', 'FAIL', f'{who} walks behind something', most / 6)
     json.dump(dict(faults=faults, limits=LIMIT), open(f'{d}/realism.json', 'w'), indent=1); bad = sum(x['level'] == 'FAIL' for x in faults); [print(x['level'], x['shot'], x['kind'], x['what'], x['value']) for x in faults]; print(f'realism gate: {bad} fail, {len(faults) - bad} warn'); return bad
 
 
