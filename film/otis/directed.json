@@ -1,6 +1,6 @@
 {
- "key": "ef17d6c12e0e539aa2cc2559594862c6b282d101",
- "source": "05c91ffd6e0cedbe13b14ef848d4aee9c046fc6c",
+ "key": "25d97fe7bf76c0ef34d3764d87e45052a3520e43",
+ "source": "3bfaf545129b6bbc9529dc19fd2c8a8880ba2910",
  "shots": [
   {
    "beat": 0,
@@ -897,8 +897,8 @@
      "id": "near",
      "kind": "cc0:old_military_crate",
      "at": [
-      0.24,
-      13.12
+      3.0,
+      15.28
      ],
      "z": 0.0,
      "yaw": 0,
@@ -907,13 +907,13 @@
    ],
    "cam": {
     "loc": [
-     2.618,
-     18.658,
-     3.505
+     3.065,
+     20.999,
+     3.655
     ],
     "target": [
      0.395,
-     8.2,
+     8.438,
      2.757
     ],
     "lens": 20,
@@ -940,14 +940,14 @@
    ],
    "to": {
     "loc": [
-     2.329,
-     17.298,
-     3.408
+     2.718,
+     19.366,
+     3.539
     ]
    },
    "move": "push",
-   "score": 0.29,
-   "note": "rich 0.99 layers 0.75 biggest 0.26 near 0.00 sky 0.00 az 168",
+   "score": -1.4,
+   "note": "rich 0.91 layers 0.75 biggest 0.28 near 0.12 sky 0.00 az 168",
    "spec": {
     "size": "MS",
     "focus": "bad",
@@ -960,9 +960,6 @@
       "spot": "front_left"
      }
     },
-    "also": [
-     "hand"
-    ],
     "state": {
      "bad": {
       "p": 0.16,

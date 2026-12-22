@@ -43,18 +43,18 @@
    "purpose": "worse: Because back then, when a hoist rope broke, everything on it came down",
    "camera": {
     "loc": [
-     2.618,
-     18.658,
-     3.505
+     3.065,
+     20.999,
+     3.655
     ],
     "target": [
      0.395,
-     8.2,
+     8.438,
      2.757
     ],
     "lens": 20,
     "fstop": 4,
-    "focus": 10.486
+    "focus": 12.873
    },
    "faces": [],
    "also": [
@@ -83,8 +83,8 @@
      "id": "near",
      "kind": "cc0:old_military_crate",
      "at": [
-      0.24,
-      13.12
+      3.0,
+      15.28
      ],
      "z": 0.0,
      "yaw": 0,
