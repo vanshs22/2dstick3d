@@ -70,15 +70,18 @@ def materials(g, B):
 CHUNK = 9.0   # metres: the browser skips the parts of a set the lens cannot see
 
 
+def plain(n): return re.sub(r'\.\d+$', '', n)   # an asset built again gets its materials again, numbered
+
+
 def parts(g, B):
     for n in g['nodes']:
         if 'mesh' in n and not n['name'].startswith('x_KC'):
-            for p in g['meshes'][n['mesh']]['primitives']: yield n, p, g['materials'][p['material']]['name'] if 'material' in p else '', g['accessors'][p['attributes']['POSITION']]['count']
+            for p in g['meshes'][n['mesh']]['primitives']: yield n, p, plain(g['materials'][p['material']]['name']) if 'material' in p else '', g['accessors'][p['attributes']['POSITION']]['count']
 
 
 def others(g, B, alts):
     """the machines of a shot in their other states: ({id(primitive): (moved by per state, seen in state)}, parts that exist only in another state). Parts are paired in building order by material and size"""
-    A = list(parts(g, B)); D = {id(p): (np.zeros((c, 3 * len(alts))), [True] + [False] * len(alts)) for _, p, _, c in A}; new = []; names = {m['name']: i for i, m in enumerate(g['materials'])}; at = lambda G, b, n, p: (lambda M: acc(G, b, p['attributes']['POSITION']) @ M[:3, :3].T + M[:3, 3])(mat4(n))
+    A = list(parts(g, B)); D = {id(p): (np.zeros((c, 3 * len(alts))), [True] + [False] * len(alts)) for _, p, _, c in A}; new = []; names = {plain(m['name']): i for i, m in reversed(list(enumerate(g['materials'])))}; at = lambda G, b, n, p: (lambda M: acc(G, b, p['attributes']['POSITION']) @ M[:3, :3].T + M[:3, 3])(mat4(n))
     for k, (G, b) in enumerate(alts):
         C = list(parts(G, b)); sm = difflib.SequenceMatcher(None, [x[2:] for x in A], [x[2:] for x in C], autojunk=False); used = set()
         for i, j, n in sm.get_matching_blocks():

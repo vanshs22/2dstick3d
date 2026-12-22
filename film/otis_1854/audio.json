@@ -244,14 +244,14 @@
   },
   {
    "shot": "shot_012",
-   "t": 16.67,
+   "t": 16.57,
    "sound": "axe thud",
    "why": "the axe goes through and the two rope ends spring apart in loose strands",
    "level_db": -12
   },
   {
    "shot": "shot_012",
-   "t": 17.02,
+   "t": 16.63,
    "sound": "rope snap",
    "why": "the axe goes through and the two rope ends spring apart in loose strands",
    "level_db": -18
@@ -272,7 +272,7 @@
   },
   {
    "shot": "shot_014",
-   "t": 18.72,
+   "t": 18.63,
    "sound": "metal clang",
    "why": "the platform stops dead and he lands with bent knees",
    "level_db": -12
@@ -286,7 +286,7 @@
   },
   {
    "shot": "shot_015",
-   "t": 19.88,
+   "t": 20.03,
    "sound": "metal ring",
    "why": "the same view as before: the spring lies flat and the red catch is jammed in the",
    "level_db": -12
@@ -356,7 +356,7 @@
   },
   {
    "shot": "shot_021",
-   "t": 28.62,
+   "t": 30.05,
    "sound": "soft thud",
    "why": "the doors slide shut on her easy smile",
    "level_db": -18

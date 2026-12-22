@@ -14,6 +14,8 @@ On a new machine the first run installs what is missing (`film3d/setup.sh`).
 One run: staging and directing (`studio/auto_direct.py`), story check, cast, models, realism gate, baked light, one picture per shot, voice, sound, final checks. It stops at the stage that fails and says why.
 Open every picture. Fix the builder and never the scene, run again. Then `studio/sheets.py` makes the contact sheet and all plans. No video render before the contact sheet is approved. Renderer details: `skill/rick-stickman-blender/skills/remotion-threejs/SKILL.md`.
 
+From checked pictures to the film: `python3 skill/rick-stickman-3d/film3d/gpu.py <work dir>/x drawn.mp4` draws it on a rented card (about 5 minutes and 0.09 USD for 30 s; it costs money, so only with the owner's yes, and it destroys the machine itself). Then `python3 skill/rick-stickman-blender/studio/final_check.py <film dir> x <out dir> --voice-model ... --earshot ... --film drawn.mp4` adds voice, sound and words and gives `film.mp4`. Look at every shot at six pictures a second before showing it.
+
 # KIT-VIDEO QUICKSTART (the only pipeline for kit videos; follow it start to finish)
 Two tool folders exist and the text always names the one it means: `$SK/tools` (plan tools: new_video.sh, catalog_coverage.mjs, place_scaffold.mjs,
 plan_lint.mjs, plan_build.mjs, story_lint.mjs) and `$K/tools` (gate.sh, cams.sh, stills.sh, review.sh, render.sh, ship.sh). Run everything from the repo root.

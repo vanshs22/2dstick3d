@@ -671,13 +671,14 @@ export function eyesTex(k: EyeK, q = 0): PartTex {
 }
 /** SHAPE: brows are wedges - thick blunt inner end (24 mm), tapering to a point outside (was a uniform 15 mm stroke) */
 export function browsTex(k: BrowK): PartTex {
-  return mk(`brows3:${k}`, 0.36, 0.15, 0.18, 0.075, 1300, (g) => {
+  return mk(`brows4:${k}`, 0.36, 0.15, 0.18, 0.075, 1300, (g) => {
     for (const s of [-1, 1]) {
       // FACES: RC brows are blunt dark slabs 4-6 % HW thick, ~23 % HW long, close to the eyes, always tilted
-      const i = s * 0.022, o = s * 0.134, W0 = 0.029, WM = 0.026, W1 = 0.011;
+      const open = k === 'up' || k === 'high' || k === 'worried', i = s * (open ? 0.036 : 0.022), o = s * 0.134, W0 = open ? 0.02 : 0.029,   // friendly and frightened brows stand apart: joined over the nose they read as anger
+        WM = 0.026, W1 = 0.011;
       const b = (y0: number, cy: number, y1: number, w0 = W0) => brush(g, [i, y0], [(i + o) / 2, cy], [o, y1], w0, WM, W1);
       if (k === 'flat') b(0.01, -0.004, -0.004);
-      else if (k === 'up') b(0.002, -0.026, -0.002);
+      else if (k === 'up') b(-0.012, -0.036, 0.004);
       else if (k === 'high') b(-0.016, -0.044, -0.018);
       else if (k === 'worried') b(-0.024, -0.008, 0.012);
       else if (k === 'angry') b(0.022, 0.002, -0.014, 0.028);

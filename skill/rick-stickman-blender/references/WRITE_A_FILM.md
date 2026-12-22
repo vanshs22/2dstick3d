@@ -37,3 +37,14 @@ Every shot needs `event`, with a verb: "he lifts the lid".
 - One place per beat. A flashback gets its own place.
 - `ROLES`: `who` is `man`, `woman`, `boy` or `girl`. Leave `outfit`, hair and skin out and each person still gets clothes of the year and looks of his own; `body` sets them.
 - Modern coda: give the place and the person a `year`.
+
+## What moves
+
+Everything moves by itself; `studio/motion.py` plans it. People breathe, blink and shift weight. A named action (`chop`, `gasp`, `cheer` ...) plays into the staged phase, holds it alive and leaves it, and carries on over a cut instead of starting again. Walkers step along their facing. A camera without a move comes 5 % closer, unless the shot is `locked_off`.
+
+Say more only where the story needs it, in a shot of a `make_story.py` film:
+
+- `still=.85`: the moment of the shot (0 to 1) that the storyboard picture shows. Put it on the hit when a blow lands late.
+- On an asset, `moves=[[0, {'p': 4.9}], [.15, {'p': 4.8}, .85, 'in']]`: the asset's own options at a time, how long it takes, and the ease (`both`, `in` for falling, `out` for settling, `line`). `{}` means as staged. Parts slide between states; parts that exist in one state only switch at that time (a whole rope and a cut one). One machine per shot.
+- On a person, the same rows with `pos`, `dz` or `roll`: a rider who falls with the platform.
+- `sfx=['axe thud@.06', 'rope snap@.11']`: seconds into the shot. Without `@` sounds follow each other every 0.35 s.

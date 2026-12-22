@@ -196,7 +196,7 @@
    "camera_framing": "MS 33mm",
    "camera_movement": "none",
    "duration_s": 1.3,
-   "sound_event": "axe whoosh",
+   "sound_event": "axe whoosh@.7",
    "transition": "cut",
    "comparison": false
   },
@@ -229,7 +229,7 @@
    "camera_framing": "ECU 40mm -> WS 23mm -> MS 35mm",
    "camera_movement": "none -> none -> none",
    "duration_s": 3.21,
-   "sound_event": "axe thud; crowd gasp; metal clang; rope snap; silence; timber rattle",
+   "sound_event": "axe thud@.05; crowd gasp; metal clang@.06; rope snap@.11; silence; timber rattle",
    "transition": "cut",
    "comparison": true
   },
@@ -253,7 +253,7 @@
    "camera_framing": "ECU 52mm -> CU 30mm",
    "camera_movement": "none -> none",
    "duration_s": 2.4,
-   "sound_event": "metal ring; spring hum",
+   "sound_event": "metal ring@.3; spring hum",
    "transition": "match",
    "comparison": false
   },
@@ -338,7 +338,7 @@
    "camera_framing": "WS 27mm -> MS 38mm",
    "camera_movement": "push -> none",
    "duration_s": 3.69,
-   "sound_event": "doors slide; footsteps; lift chime; room tone; soft thud",
+   "sound_event": "doors slide@.15; footsteps; lift chime; room tone; soft thud@1.93",
    "transition": "cut",
    "comparison": true
   }

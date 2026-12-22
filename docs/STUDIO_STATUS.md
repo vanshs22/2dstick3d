@@ -15,11 +15,18 @@ One command turns a story file without coordinates into checked pictures: `skill
 - Camera solver sees thin things in front of a face, posts in front of a group and heads that hide each other.
 - Night has its own light meter.
 
+- Motion (`studio/motion.py`): people, held tools and machines move on every frame with motion blur; one action runs on across a cut; the camera is never quite still.
+- Drawing on a rented card (`film3d/gpu.py`): sends the scenes, draws, brings the video back, destroys the machine.
+- Voice, sound and words on the drawn film (`final_check.py --film`). The voice keeps the best of up to six takes. A sound can be pinned to the moment of a hit.
+
 ## Tested
 
 - `test_auto_direct` 8, `test_cards` 6, `test_craft_env` 5, `test_studio` 6: pass.
 - `test_render_bpy` 6: pass on bpy 4.2, 5.0 and 5.3.
 - Four stories ran through the whole of `film.sh` at preview quality: `icepop_1905`, `otis_auto`, `mould_1928`, `beach_2004`.
+
+- `setup.sh` from nothing, and the skill unpacked from its zip.
+- `otis_1854` (30.3 s, 21 shots) drawn whole on an RTX 3060: 5 minutes, about 0.09 USD.
 
 ## Visually inspected
 
@@ -31,12 +38,14 @@ Faults still seen:
 
 ## Not tested
 
-- `setup.sh` on a machine that has nothing installed.
-- A complete film as moving pictures at full size.
+- Motion in stories other than `otis_1854`.
+- Drawing at 1080 x 1920: the film was drawn at 540 x 960 and enlarged.
+- What real viewers think of a film.
 
 ## Limits
 
 - 15 kinds of place. Another place needs a new builder in `tools/env_builders.py`.
 - People are drawn cards in a 3D world; they are not 3D bodies.
 - The gate finds missing, hidden, floating and flat things. It cannot see ugly: every picture must be opened.
-- `walk` and `run` toward a goal are poses in a shot; a path through a place is not planned automatically.
+- Walkers go straight along their facing; a path round things is not planned.
+- One machine moves per shot.

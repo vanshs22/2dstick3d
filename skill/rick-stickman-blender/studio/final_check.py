@@ -20,14 +20,19 @@ def spoken(t): return re.sub(r'\b(1[1-9])(\d\d)\b', lambda m: two(int(m[1])) + (
 def voice(N, model, out, total):
     bus = np.zeros(int((total + .6) * SR)); faults = []
     for n in N:
-        p = f"{out}/v{n['i']}.wav"; r = sh('piper', '-m', model, '-f', p, '--sentence-silence', '0', input=spoken(n['text'])); assert r.returncode == 0, r.stderr[-400:]
-        cut = f"{out}/c{n['i']}.wav"; ff('-i', p, '-af', 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse', '-ar', SR, '-ac', 1, cut)
-        with wave.open(cut) as w: L = w.getnframes() / SR
+        p = f"{out}/v{n['i']}.wav"; cut = f"{out}/c{n['i']}.wav"; best = None
+        for _ in range(6):   # no two takes are equally long: keep the one that needs least stretching
+            r = sh('piper', '-m', model, '-f', p, '--sentence-silence', '0', input=spoken(n['text'])); assert r.returncode == 0, r.stderr[-400:]
+            ff('-i', p, '-af', 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse', '-ar', SR, '-ac', 1, cut)
+            with wave.open(cut) as w: l = w.getnframes() / SR
+            if best is None or abs(np.log(l / (n['t1'] - n['t0']))) < abs(np.log(best / (n['t1'] - n['t0']))): best = l; os.replace(cut, cut + '.best')
+            if abs(np.log(best / (n['t1'] - n['t0']))) < .08: break
+        os.replace(cut + '.best', cut); L = best
         k = L / (n['t1'] - n['t0'])
         if not .74 < k < 1.28: faults.append(f"line {n['i']}: spoken in {L:.1f} s, has {n['t1'] - n['t0']:.1f} s: {'cut words' if k > 1 else 'let it breathe or add a beat'}")
         ff('-i', cut, '-af', f"atempo={min(2, max(.5, k)):.4f},highpass=f=75,acompressor=threshold=-20dB:ratio=3:attack=8:release=120", p)
         with wave.open(p) as w: a = np.frombuffer(w.readframes(w.getnframes()), '<i2') / 32768
-        i = int(n['t0'] * SR); a = a[:len(bus) - i]; bus[i:i + len(a)] += a; os.remove(cut); os.remove(p)
+        i = int(n['t0'] * SR); a = a[:len(bus) - i]; bus[i:i + len(a)] += a; [os.remove(q) for q in (cut, p) if os.path.exists(q)]
     with wave.open(f'{out}/voice.wav', 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(bus, -1, 1) * 32767).astype('<i2').tobytes())
     return faults
 
@@ -50,7 +55,7 @@ XF = dict(dissolve='fade', dip_black='fadeblack', dip_white='fadewhite', flash='
 def animatic(S, stills, out, total, film=None):
     """film: the drawn video in place of the stills; a shot that dissolves away holds its last picture for that long"""
     a, f, D = [], [], .2; cur = None; name = 'film' if film else 'animatic'
-    for i, s in enumerate(S): d = round((s['start'] + s['duration']) * FPS) / FPS - round(s['start'] * FPS) / FPS + (D if i + 1 < len(S) and S[i + 1]['transition'] in XF else 0); cut = f"trim=start_frame={round(s['start'] * FPS)}:end_frame={round((s['start'] + s['duration']) * FPS)},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration={D},trim=duration={d:.4f}," if film else ''; a += ['-i', film] if film else ['-loop', 1, '-framerate', FPS, '-t', f'{d:.4f}', '-i', f"{stills}/{s['id']}.png"]; f.append(f'[{i}:v]{cut}scale=1080:1920:flags=lanczos,setsar=1,format=yuv420p,settb=1/{FPS}[p{i}]')
+    for i, s in enumerate(S): d = round((s['start'] + s['duration']) * FPS) / FPS - round(s['start'] * FPS) / FPS + (D if i + 1 < len(S) and S[i + 1]['transition'] in XF else 0); k0 = round(s['start'] * FPS); k1 = round((s['start'] + s['duration']) * FPS); cut = f"setpts=PTS-STARTPTS,trim=end_frame={k1 - k0},tpad=stop_mode=clone:stop_duration={D},trim=duration={d:.4f}," if film else ''; a += ['-ss', f'{max(0, k0 - .5) / FPS:.4f}', '-t', f'{(k1 - k0 + 1) / FPS:.4f}', '-i', film] if film else ['-loop', 1, '-framerate', FPS, '-t', f'{d:.4f}', '-i', f"{stills}/{s['id']}.png"]; f.append(f'[{i}:v]{cut}scale=1080:1920:flags=lanczos,setsar=1,format=yuv420p,settb=1/{FPS}[p{i}]')
     cur = 'p0'
     for i, s in enumerate(S[1:], 1): t = round(s['start'] * FPS) / FPS; f.append(f'[{cur}][p{i}]xfade=transition={XF[s["transition"]]}:duration={D}:offset={t:.4f}[q{i}]' if s['transition'] in XF else f'[{cur}][p{i}]concat=n=2:v=1:a=0,settb=1/{FPS}[q{i}]'); cur = f'q{i}'
     f.append(f'[{cur}]ass={out}/words.ass[v]'); ff(*a, '-i', f'{out}/mix.wav', '-filter_complex', ';'.join(f), '-map', '[v]', '-map', f'{len(S)}:a', '-c:v', 'libx264', '-preset', 'medium' if film else 'veryfast', '-crf', 18 if film else 19, '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-t', f'{total:.3f}', f'{out}/{name}.mp4'); return f'{out}/{name}.mp4'
@@ -70,13 +75,13 @@ def panel(N, S, out, total):
 
 def main(film, stills, out, o):
     os.makedirs(out, exist_ok=True); out = os.path.abspath(out); J = lambda n: json.load(open(f'{film}/{n}.json')); N, S = J('narration'), J('shots')['shots']; total = S[-1]['start'] + S[-1]['duration']; R = dict(faults=[], warnings=[])
-    film = o('film') if '--film' in sys.argv else None; miss = [s['id'] for s in S if not film and not os.path.exists(f"{stills}/{s['id']}.png")]
+    drawn = o('film') if '--film' in sys.argv else None; miss = [s['id'] for s in S if not drawn and not os.path.exists(f"{stills}/{s['id']}.png")]
     if miss: sys.exit(f'no still for {miss}')
     R['faults'] += voice(N, o('voice-model'), out, total); r = sh(o('earshot'), os.path.join(HERE, 'sound_mix.py'), film, out, '--voice', f'{out}/voice.wav'); print(r.stdout[-600:], r.stderr[-300:] if r.returncode else ''); R['faults'] += [f"{e['shot']} {e['sound']}: {e['fault']}" for e in json.load(open(f'{out}/sound_report.json'))['events'] if 'fault' in e]
-    words(N, out); video = animatic(S, stills, out, total, film); R['warnings'] += panel(N, S, out, total)
+    words(N, out); video = animatic(S, stills, out, total, drawn); R['warnings'] += panel(N, S, out, total)
     if '--no-measure' not in sys.argv:
         K = f'{ROOT}/.claude/skills/ricks-clips-check/scripts'; open(f'{out}/cuts.txt', 'w').write(','.join(f"{s['start']:.3f}" for s in S)); r = sh('python3', f'{K}/measure.py', video, '--out', f'{out}/gauge', '--shots', f'{out}/cuts.txt'); r2 = sh('python3', f'{K}/compare.py', f'{out}/gauge'); R['measure'] = f'{out}/gauge/report.md' if not r.returncode + r2.returncode else (r.stderr + r2.stderr)[-500:]
-    R['not_checked'] = ([] if film else ['motion (these are stills)']) + ['whether the film is good: a person looks, listens and reads the panel']; json.dump(R, open(f'{out}/final_check.json', 'w'), indent=1); [print('FAULT', x) for x in R['faults']]; [print('WARN', x) for x in R['warnings']]; print('final check:', len(R['faults']), 'faults,', len(R['warnings']), 'warnings;', R.get('measure', 'not measured')); return len(R['faults'])
+    R['not_checked'] = ([] if drawn else ['motion (these are stills)']) + ['whether the film is good: a person looks, listens and reads the panel']; json.dump(R, open(f'{out}/final_check.json', 'w'), indent=1); [print('FAULT', x) for x in R['faults']]; [print('WARN', x) for x in R['warnings']]; print('final check:', len(R['faults']), 'faults,', len(R['warnings']), 'warnings;', R.get('measure', 'not measured')); return len(R['faults'])
 
 
 if __name__ == '__main__': A = sys.argv; sys.exit(1 if main(*A[1:4], lambda k: A[A.index('--' + k) + 1]) else 0)

@@ -1565,7 +1565,7 @@
    "sfx_fx": null,
    "time_curve": null,
    "still": 0.85,
-   "audio_lead": -0.55,
+   "audio_lead": 0.0,
    "camera_end": null,
    "assets": [
     {
@@ -1595,7 +1595,7 @@
    "narration_relation": "illustrates",
    "visual_event": "the cutter swings the axe down toward the rope",
    "sfx": [
-    "axe whoosh"
+    "axe whoosh@.7"
    ],
    "emotion": "hushed, slow",
    "role": "swing",
@@ -1739,8 +1739,8 @@
    "narration_relation": "illustrates",
    "visual_event": "the axe goes through and the two rope ends spring apart in loose strands",
    "sfx": [
-    "axe thud",
-    "rope snap"
+    "axe thud@.05",
+    "rope snap@.11"
    ],
    "emotion": "hushed, slow",
    "role": "cut",
@@ -2190,7 +2190,7 @@
    "narration_relation": "illustrates",
    "visual_event": "the platform stops dead and he lands with bent knees",
    "sfx": [
-    "metal clang",
+    "metal clang@.06",
     "silence"
    ],
    "emotion": "hushed, slow",
@@ -2287,7 +2287,7 @@
    "narration_relation": "illustrates",
    "visual_event": "the same view as before: the spring lies flat and the red catch is jammed in the teeth",
    "sfx": [
-    "metal ring"
+    "metal ring@.3"
    ],
    "emotion": "hushed, slow",
    "role": "bite",
@@ -2704,17 +2704,17 @@
    "camera": {
     "loc": [
      0.2,
-     -4.5,
+     -5.9,
      1.3
     ],
     "tgt": [
      0.1,
      30,
-     10.5
+     9.5
     ],
     "lens": 19,
     "fstop": 11,
-    "focus": 35.706
+    "focus": 36.825
    },
    "camera_notes": [],
    "characters": {
@@ -2723,7 +2723,7 @@
      "expr": "happy",
      "t": 0.3,
      "pos": [
-      -0.9,
+      -0.3,
       0.6,
       0
      ],
@@ -2750,13 +2750,13 @@
    "camera_end": {
     "loc": [
      0.2,
-     -4.5,
+     -5.9,
      1.3
     ],
     "tgt": [
      0.1,
      30,
-     15
+     12
     ],
     "lens": 19
    },
@@ -2998,8 +2998,8 @@
    "narration_relation": "illustrates",
    "visual_event": "the doors slide shut on her easy smile",
    "sfx": [
-    "doors slide",
-    "soft thud",
+    "doors slide@.15",
+    "soft thud@1.93",
     "room tone"
    ],
    "emotion": "curious, even",
