@@ -55,12 +55,24 @@
    ]
   },
   "shot_010": {
-   "rig": "warm_interior",
+   "rig": "cool_interior",
    "sources": [
     "daylight"
    ]
   },
   "shot_011": {
+   "rig": "warm_interior",
+   "sources": [
+    "daylight"
+   ]
+  },
+  "shot_012": {
+   "rig": "warm_interior",
+   "sources": [
+    "daylight"
+   ]
+  },
+  "shot_013": {
    "rig": "cool_interior",
    "sources": [
     "daylight"

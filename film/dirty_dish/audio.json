@@ -121,6 +121,11 @@
    ],
    [
     18.225,
+    19.175,
+    2
+   ],
+   [
+    19.175,
     21.744,
     2
    ],
@@ -136,6 +141,11 @@
    ],
    [
     29.935,
+    31.465,
+    3
+   ],
+   [
+    31.465,
     33.57,
     3
    ],
@@ -217,28 +227,28 @@
    "level_db": -12
   },
   {
-   "shot": "shot_009",
+   "shot": "shot_010",
    "t": 26.4,
    "sound": "big reveal",
    "why": "the doctor holds up a flask of the juice",
    "level_db": -12
   },
   {
-   "shot": "shot_009",
+   "shot": "shot_010",
    "t": 29.04,
    "sound": "bright sting",
    "why": "the doctor holds up a flask of the juice",
    "level_db": -18
   },
   {
-   "shot": "shot_010",
-   "t": 30.23,
+   "shot": "shot_012",
+   "t": 31.77,
    "sound": "crowd cheer",
    "why": "a girl cheers beside her mother",
    "level_db": -12
   },
   {
-   "shot": "shot_011",
+   "shot": "shot_013",
    "t": 33.87,
    "sound": "sleeve whoosh",
    "why": "the doctor holds up his flask in the crowded laboratory",
@@ -280,19 +290,19 @@
    "at": 21.744,
    "kind": "dissolve",
    "sound": "soft low swell",
-   "shot": "shot_008"
+   "shot": "shot_009"
   },
   {
    "at": 29.935,
    "kind": "dissolve",
    "sound": "soft low swell",
-   "shot": "shot_010"
+   "shot": "shot_011"
   },
   {
    "at": 33.57,
    "kind": "dissolve",
    "sound": "soft low swell",
-   "shot": "shot_011"
+   "shot": "shot_013"
   }
  ],
  "ducking": "music and ambience duck 9 dB while narration plays; sfx peaks kept under narration level",

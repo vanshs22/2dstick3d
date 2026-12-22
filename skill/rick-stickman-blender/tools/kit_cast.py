@@ -44,12 +44,12 @@ def hand_points(d, pos, cam, scale=1.0, dr=1):
     meet on screen) or {'R': {'local': [forward, up]}} (metres in the character's own size: a pose without an object). d['grip'] = fist | open | point | thumb."""
     out = {}; b = bill_of(pos, cam); c, s = math.cos(b), math.sin(b)
     for h, p in (d.get('hands') or {}).items():
-        if isinstance(p, dict): out[h] = [round(p['local'][0] * dr, 3), round(p['local'][1], 3), 0.0]; continue
+        if isinstance(p, dict): out[h] = [round(p['local'][0] * dr, 5), round(p['local'][1], 5), 0.0]; continue
         L = []
         for q in (p, cam):
             x, y, z = q[0] - pos[0], q[1] - pos[1], q[2] - pos[2]; L.append(((x * c + y * s) / scale, (-x * s + y * c) / scale, z / scale))
         (px, py, pz), (cx, cy, cz) = L; u = cy / (cy - py) if abs(cy - py) > 1e-6 else 1.0   # ray camera -> point meets the plane y = 0
-        out[h] = [round(cx + (px - cx) * u, 3), round(cz + (pz - cz) * u, 3), 0.0]
+        out[h] = [round(cx + (px - cx) * u, 5), round(cz + (pz - cz) * u, 5), 0.0]
     if len(out) == 1 and not d.get('held') and not isinstance(next(iter(d['hands'].values())), dict): h, p = out.popitem(); out['L' if p[0] < -.04 else 'R'] = p   # the arm on that side of the picture: it never crosses the chest
     return out
 
@@ -91,15 +91,16 @@ def motion_list(shots):
             for q in tr:
                 at = (*q['pos'][:2], q['pos'][2] + q['dz']); pts = lambda h: hand_points({**d, 'hands': h}, at, cam, sc, dr) if h else {}; H, w = pts(q['hands']), 1
                 if q.get('mix'):
-                    A, B, k = pts(q['mix'][0]), pts(q['mix'][1]), q['mix'][2]; w = 1 if A and B else k if B else 1 - k; H = {h: [round(a * (1 - k) + b * k, 3) for a, b in zip(A.get(h) or B[h], B.get(h) or A[h])] for h in {**A, **B}}
+                    A, B, k = pts(q['mix'][0]), pts(q['mix'][1]), q['mix'][2]; w = 1 if A and B else k if B else 1 - k; H = {h: [round(a * (1 - k) + b * k, 5) for a, b in zip(A.get(h) or B[h], B.get(h) or A[h])] for h in {**A, **B}}
                 e = dict(who=CAST[cid]['who'], act=act_of(q['act']), expr=expr_of(q['expr']), view=view, dir=dr, f=q['f'], lf=q['lf'], pace=q['pace'], seed=round(1 + sum(map(ord, cid)) * .37 % 9, 2), cast=CAST[cid]['cast'])
                 if e['act'].startswith('sit_'): e['sit'] = SEAT_TOP
                 if q.get('talk'): e['talk'] = True
+                if q.get('talkW'): e['talkW'] = q['talkW']
                 if q.get('from'): e.update({'from': dict(act=act_of(q['from']['act']), expr=expr_of(q['from']['expr'])), 'k': round(q['k'], 3)})
                 if H and w > .01: r = dict(k=round(w, 3), grip=q['grip']); e.update(dict(reach2=dict(pA=H['L'], pB=H['R'], **r)) if len(H) == 2 else dict(reach=dict(p=next(iter(H.values())), hand=next(iter(H)), **r)))
                 ix.append(len(E)); E.append(e); HH.append(H)
             if len(HH[mid]) == 2: [E[i]['reach2'].update(ref=dict(pA=HH[mid]['L'], pB=HH[mid]['R'])) for i in ix if 'reach2' in E[i]]   # one way to bend per shot
-            T[s['id']][cid] = dict(e=ix, mid=mid, pos=[[round(v, 4) for v in q['pos']] for q in tr], dz=[round(q['dz'], 4) for q in tr], roll=[round(q['roll'] * dr, 3) for q in tr], dr=dr, H=HH, deg=[round(q['deg'], 2) for q in tr]); index[key_of(cid, d, view, dr, hand_points(d, pos, cam, sc, dr))] = ix[mid]
+            T[s['id']][cid] = dict(e=ix, mid=mid, pos=[[round(v, 4) for v in q['pos']] for q in tr], dz=[round(q['dz'], 4) for q in tr], roll=[round(q['roll'] * dr, 4) for q in tr], dr=dr, H=HH, deg=[round(q['deg'], 2) for q in tr]); index[key_of(cid, d, view, dr, hand_points(d, pos, cam, sc, dr))] = ix[mid]
     return E, index, T
 
 # ---------------------------------------------------------------- Blender side

@@ -517,6 +517,15 @@
       1.888,
       1.5
      ]
+    },
+    {
+     "kind": "beam",
+     "t": 0.0,
+     "pos": [
+      -1.38,
+      1.888,
+      1.5
+     ]
     }
    ],
    "talk": [],
@@ -740,17 +749,17 @@
     {
      "t": 0.6,
      "loc": [
-      -1.703,
-      -0.934,
-      1.311
+      -1.993,
+      1.643,
+      1.537
      ],
      "tgt": [
-      -1.071,
-      2.648,
-      1.005
+      -1.545,
+      2.26,
+      0.941
      ],
-     "lens": 24.0,
-     "focus": 3.904,
+     "lens": 20.0,
+     "focus": 0.968,
      "pull": true
     }
    ],
@@ -802,7 +811,7 @@
   {
    "id": "shot_007",
    "start": 18.225,
-   "duration": 3.519,
+   "duration": 0.95,
    "scene": "lab",
    "location": "lab",
    "purpose": "worse: He showed it to everyone. \"How nice,\" they said, and went to lunch.",
@@ -871,54 +880,12 @@
    "sfx_fx": null,
    "time_curve": null,
    "still": null,
-   "camera_path": [
-    {
-     "t": 0.0,
-     "loc": [
-      1.543,
-      2.355,
-      0.947
-     ],
-     "tgt": [
-      -0.79,
-      2.6,
-      1.07
-     ],
-     "lens": 20.0,
-     "focus": 2.592,
-     "pull": false
-    },
-    {
-     "t": 1.07,
-     "loc": [
-      1.31,
-      3.18,
-      1.09
-     ],
-     "tgt": [
-      -0.98,
-      2.98,
-      1.21
-     ],
-     "lens": 32.0,
-     "focus": 2.304,
-     "pull": false
-    }
-   ],
+   "camera_path": null,
    "settle": false,
    "energy": 2,
-   "speaker": "doctor",
+   "speaker": null,
    "fx": [],
-   "talk": [
-    [
-     1.02,
-     1.32
-    ],
-    [
-     1.32,
-     1.56
-    ]
-   ],
+   "talk": [],
    "audio_lead": 0.0,
    "camera_end": null,
    "assets": [
@@ -926,7 +893,7 @@
      "id": "near",
      "kind": "cc0:wooden_crate_01",
      "at": [
-      0.35,
+      0.23,
       2.78
      ],
      "z": 0.0,
@@ -934,7 +901,7 @@
      "opts": {}
     }
    ],
-   "spoken": "He showed it to everyone. \"How nice,\" they said, and went to lunch.",
+   "spoken": "He showed it to everyone.",
    "notice": "",
    "understand": "the doctor points at his find and the helper shrugs",
    "change": "",
@@ -962,6 +929,118 @@
   },
   {
    "id": "shot_008",
+   "start": 19.175,
+   "duration": 2.569,
+   "scene": "lab",
+   "location": "lab",
+   "purpose": "worse: He showed it to everyone. \"How nice,\" they said, and went to lunch.",
+   "visual_objective": "worse: He showed it to everyone. \"How nice,\" they said, and went to lunch.",
+   "subject": "doctor#3",
+   "size": "MCU",
+   "shot": "MCU",
+   "angle": "eye",
+   "movement": "none",
+   "camera": {
+    "loc": [
+     1.442,
+     1.507,
+     1.259
+    ],
+    "tgt": [
+     -1.019,
+     2.816,
+     1.21
+    ],
+    "lens": 32,
+    "fstop": 3.2,
+    "focus": 2.785
+   },
+   "camera_notes": [],
+   "characters": {
+    "doctor": {
+     "act": "point",
+     "expr": "worried",
+     "t": 0.3,
+     "action": "point",
+     "phase": "main",
+     "pos": [
+      -0.97,
+      2.9,
+      0.0
+     ],
+     "face": [
+      -0.61,
+      2.3
+     ]
+    }
+   },
+   "state": {},
+   "must_see": [
+    "doctor#3",
+    "doctor"
+   ],
+   "keys": [],
+   "craft": [],
+   "light_mod": null,
+   "sfx_fx": null,
+   "time_curve": null,
+   "still": null,
+   "camera_path": null,
+   "settle": false,
+   "energy": 2,
+   "speaker": "doctor",
+   "fx": [],
+   "talk": [
+    [
+     0.07,
+     0.37
+    ],
+    [
+     0.37,
+     0.61
+    ]
+   ],
+   "audio_lead": 0.0,
+   "camera_end": null,
+   "assets": [
+    {
+     "id": "near",
+     "kind": "chair",
+     "at": [
+      0.35,
+      1.82
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {}
+    }
+   ],
+   "spoken": "\"How nice,\" they said, and went to lunch.",
+   "notice": "",
+   "understand": "the doctor points at his find and the helper shrugs",
+   "change": "",
+   "char_scale": 1.2,
+   "composition": "MCU subject at (0.5, 0.5)",
+   "transition": "cut",
+   "lighting": "cool_interior",
+   "narration": "He showed it to everyone. \"How nice,\" they said, and went to lunch.",
+   "overlay": null,
+   "narration_i": 5,
+   "holds": [],
+   "narration_relation": "illustrates",
+   "visual_event": "the doctor speaks",
+   "sfx": [],
+   "emotion": "hushed, slow",
+   "role": "worse",
+   "action": {
+    "agent": "doctor",
+    "act": "point",
+    "object": null,
+    "event": "the doctor speaks"
+   }
+  },
+  {
+   "id": "shot_009",
    "start": 21.744,
    "duration": 4.659,
    "scene": "lab",
@@ -1050,19 +1129,19 @@
      "pull": false
     },
     {
-     "t": 3.715,
+     "t": 3.17,
      "loc": [
-      -0.868,
-      1.328,
-      1.503
+      0.251,
+      -0.478,
+      0.752
      ],
      "tgt": [
-      -1.545,
-      2.26,
-      0.941
+      -1.071,
+      2.637,
+      1.0
      ],
-     "lens": 28.0,
-     "focus": 1.282,
+     "lens": 24.0,
+     "focus": 3.629,
      "pull": true
     }
    ],
@@ -1099,7 +1178,7 @@
    }
   },
   {
-   "id": "shot_009",
+   "id": "shot_010",
    "start": 26.403,
    "duration": 3.532,
    "scene": "lab",
@@ -1251,14 +1330,116 @@
    }
   },
   {
-   "id": "shot_010",
+   "id": "shot_011",
    "start": 29.935,
-   "duration": 3.635,
+   "duration": 1.53,
    "scene": "home",
    "location": "home",
    "purpose": "after: Years later it was a medicine, and children who should have died went ",
    "visual_objective": "after: Years later it was a medicine, and children who should have died went ",
    "subject": "child",
+   "size": "MCU",
+   "shot": "MCU",
+   "angle": "eye",
+   "movement": "none",
+   "camera": {
+    "loc": [
+     1.352,
+     -0.714,
+     0.679
+    ],
+    "tgt": [
+     -0.053,
+     2.164,
+     0.847
+    ],
+    "lens": 32,
+    "fstop": 3.2,
+    "focus": 3.208
+   },
+   "camera_notes": [],
+   "characters": {
+    "child": {
+     "act": "cheer",
+     "expr": "happy",
+     "t": 0.3,
+     "action": "cheer",
+     "phase": "main",
+     "pos": [
+      0.05,
+      2.21,
+      0.024
+     ],
+     "face": [
+      -1.15,
+      -0.39
+     ]
+    }
+   },
+   "state": {},
+   "must_see": [
+    "child"
+   ],
+   "keys": [],
+   "craft": [],
+   "light_mod": null,
+   "sfx_fx": null,
+   "time_curve": null,
+   "still": null,
+   "camera_path": null,
+   "settle": false,
+   "energy": 3,
+   "speaker": null,
+   "fx": [],
+   "talk": [],
+   "audio_lead": 0.0,
+   "camera_end": null,
+   "assets": [
+    {
+     "id": "near",
+     "kind": "cc0:potted_plant_01",
+     "at": [
+      -0.07,
+      0.65
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {}
+    }
+   ],
+   "spoken": "Years later it was a medicine, and",
+   "notice": "",
+   "understand": "a girl cheers beside her mother",
+   "change": "",
+   "char_scale": 1.2,
+   "composition": "MCU subject at (0.5, 0.5)",
+   "transition": "dissolve",
+   "lighting": "warm_interior",
+   "narration": "Years later it was a medicine, and children who should have died went home.",
+   "overlay": null,
+   "narration_i": 8,
+   "holds": [],
+   "narration_relation": "illustrates",
+   "visual_event": "the girl speaks",
+   "sfx": [],
+   "emotion": "hushed, slow",
+   "role": "after",
+   "action": {
+    "agent": "child",
+    "act": "cheer",
+    "object": null,
+    "event": "the girl speaks"
+   }
+  },
+  {
+   "id": "shot_012",
+   "start": 31.465,
+   "duration": 2.105,
+   "scene": "home",
+   "location": "home",
+   "purpose": "after: Years later it was a medicine, and children who should have died went ",
+   "visual_objective": "after: Years later it was a medicine, and children who should have died went ",
+   "subject": "child#2",
    "size": "MS",
    "shot": "TWO",
    "angle": "eye",
@@ -1313,6 +1494,7 @@
    },
    "state": {},
    "must_see": [
+    "child#2",
     "child"
    ],
    "keys": [],
@@ -1321,40 +1503,7 @@
    "sfx_fx": null,
    "time_curve": null,
    "still": null,
-   "camera_path": [
-    {
-     "t": 0.0,
-     "loc": [
-      -1.524,
-      -0.456,
-      1.098
-     ],
-     "tgt": [
-      -0.307,
-      2.278,
-      1.529
-     ],
-     "lens": 20.0,
-     "focus": 3.103,
-     "pull": false
-    },
-    {
-     "t": 0.5,
-     "loc": [
-      -1.252,
-      -0.714,
-      0.679
-     ],
-     "tgt": [
-      0.153,
-      2.164,
-      0.847
-     ],
-     "lens": 32.0,
-     "focus": 3.208,
-     "pull": false
-    }
-   ],
+   "camera_path": null,
    "settle": false,
    "energy": 3,
    "speaker": null,
@@ -1363,13 +1512,13 @@
    "audio_lead": 0.0,
    "camera_end": null,
    "assets": [],
-   "spoken": "Years later it was a medicine, and children who should have died went home.",
+   "spoken": "children who should have died went home.",
    "notice": "",
    "understand": "a girl cheers beside her mother",
    "change": "",
    "char_scale": 1.2,
    "composition": "TWO subject at (0.5, 0.5)",
-   "transition": "dissolve",
+   "transition": "cut",
    "lighting": "warm_interior",
    "narration": "Years later it was a medicine, and children who should have died went home.",
    "overlay": null,
@@ -1390,7 +1539,7 @@
    }
   },
   {
-   "id": "shot_011",
+   "id": "shot_013",
    "start": 33.57,
    "duration": 4.84,
    "scene": "lab",

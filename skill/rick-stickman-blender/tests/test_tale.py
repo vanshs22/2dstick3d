@@ -8,7 +8,7 @@ def faults(T): return ' | '.join(map(str, tale.check(T)[0]))
 
 
 def test_the_examples_pass():
-    for n in ('ice_pop', 'otis'): assert not faults(form(n)), faults(form(n))
+    for n in ('ice_pop', 'otis', 'dirty_dish'): assert not faults(form(n)), faults(form(n))
 
 
 def test_a_missing_part_is_named():
@@ -26,6 +26,21 @@ def test_every_scene_makes_pictures():
 
 def test_the_camera_never_jumps():
     K = [dict(t=0, loc=[0, -4, 1.5], tgt=[0, 0, 1.2], lens=28, focus=4), dict(t=2, loc=[.5, -1.5, 1.4], tgt=[.3, 0, 1], lens=40, focus=1.5)]; R = cp.table(K, 4, True, 5); import math; assert max(math.dist(a[:3], b[:3]) for a, b in zip(R, R[1:])) < .16
+
+
+def test_the_camera_never_freezes():
+    import math; K = [dict(t=0, loc=[0, -4, 1.5], tgt=[0, 0, 1.2], lens=28, focus=4), dict(t=2, loc=[.5, -1.5, 1.4], tgt=[.3, 0, 1], lens=40, focus=1.5)]
+    for e in (1, 5): R = cp.table(K, 6, False, e); assert min(math.dist(a[:3], b[:3]) / math.dist(a[:3], a[3:6]) for a, b in zip(R, R[30:])) > .03, e
+
+
+def test_the_head_goes_softly_with_the_words():
+    import motion; s = dict(id='a', start=0, duration=1.5, speaker='x', talk=[[.2, .3], [.5, 1.0]]); W = [q['talkW'] for q in motion.track(s, 'x', dict(act='present', pos=[0, 0, 0], face=[1, 0]), 1.2, None)[0]]
+    assert max(W) > .9 and W[-1] == 0 and max(abs(a - b) for a, b in zip(W, W[1:])) < .15
+
+
+def test_a_reason_ends_on_a_face_and_a_dark_factory_is_dark():
+    S = sq.SEQ['how_it_works'][2](dict(say='a b c d e f g h', who='x', thing='y', parts=['p'], energy=3, shows='s', i=0)); assert S[0]['path'][-1]['focus'] == 'x'
+    P = tale.movie(form('otis'))['PLACES']; assert P['warehouse']['opts']['night'] and 'night' not in P['hall'].get('opts', {})
 
 
 if __name__ == '__main__':

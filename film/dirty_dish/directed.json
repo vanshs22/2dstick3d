@@ -1,6 +1,6 @@
 {
- "key": "4f34f75b783364fa7366e189ad4a22a1defe611b",
- "source": "59b8c5a0ad38822a8fed7a98636c403688b24a82",
+ "key": "0cde18306b6b08167ed87a520d3716e5dc834ee5",
+ "source": "23950d6744797390d898960206ac3b9f00e1df00",
  "shots": [
   {
    "beat": 0,
@@ -570,6 +570,15 @@
       1.888,
       1.5
      ]
+    },
+    {
+     "kind": "beam",
+     "t": 0,
+     "pos": [
+      -1.38,
+      1.888,
+      1.5
+     ]
     }
    ],
    "to": null,
@@ -583,6 +592,10 @@
     "fx": [
      {
       "kind": "motes",
+      "t": 0
+     },
+     {
+      "kind": "beam",
       "t": 0
      }
     ],
@@ -788,26 +801,26 @@
      }
     },
     {
-     "size": "MWS",
-     "focus": "doctor",
+     "size": "MS",
+     "focus": "dish",
      "at": 13,
      "pull": true,
      "cam": {
       "loc": [
-       -1.703,
-       -0.934,
-       1.311
+       -1.993,
+       1.643,
+       1.537
       ],
       "target": [
-       -1.071,
-       2.648,
-       1.005
+       -1.545,
+       2.26,
+       0.941
       ],
-      "lens": 24.0,
+      "lens": 20.0,
       "focus_on": [
-       -0.97,
-       2.9,
-       1.27
+       -1.545,
+       2.26,
+       0.941
       ]
      }
     }
@@ -853,11 +866,8 @@
     "path": [
      {
       "at": 13,
-      "size": "MWS",
-      "focus": "doctor",
-      "also": [
-       "dish"
-      ]
+      "size": "MS",
+      "focus": "dish"
      }
     ],
     "understand": "the doctor leans over the dish and his eyes widen",
@@ -918,7 +928,7 @@
      "id": "near",
      "kind": "cc0:wooden_crate_01",
      "at": [
-      0.35,
+      0.23,
       2.78
      ],
      "z": 0.0,
@@ -945,54 +955,7 @@
      1.27
     ]
    },
-   "path": [
-    {
-     "size": "TWO",
-     "focus": "doctor",
-     "cam": {
-      "loc": [
-       1.543,
-       2.355,
-       0.947
-      ],
-      "target": [
-       -0.79,
-       2.6,
-       1.07
-      ],
-      "lens": 20.0,
-      "focus_on": [
-       -0.97,
-       2.9,
-       1.27
-      ]
-     }
-    },
-    {
-     "size": "MCU",
-     "focus": "doctor",
-     "at": 5,
-     "pull": false,
-     "cam": {
-      "loc": [
-       1.31,
-       3.18,
-       1.09
-      ],
-      "target": [
-       -0.98,
-       2.98,
-       1.21
-      ],
-      "lens": 32.0,
-      "focus_on": [
-       -0.97,
-       2.9,
-       1.27
-      ]
-     }
-    }
-   ],
+   "path": null,
    "fx": [],
    "to": null,
    "move": "none",
@@ -1014,18 +977,102 @@
      }
     },
     "talk": true,
-    "fx": [],
     "sfx": [
      "sleeve whoosh@0.3"
     ],
-    "path": [
-     {
-      "at": 5,
-      "size": "MCU",
-      "focus": "doctor"
-     }
-    ],
     "transition": "dissolve",
+    "understand": "the doctor points at his find and the helper shrugs",
+    "role": "worse"
+   }
+  },
+  {
+   "beat": 5,
+   "shot": 1,
+   "place": "lab",
+   "focus": "doctor",
+   "box": [
+    [
+     -1.47,
+     2.65,
+     0.6
+    ],
+    [
+     -0.47,
+     3.15,
+     1.82
+    ]
+   ],
+   "people": {
+    "doctor": {
+     "expr": "worried",
+     "act": "point",
+     "t": 0.3,
+     "action": "point",
+     "phase": "main",
+     "pos": [
+      -0.97,
+      2.9,
+      0.0
+     ],
+     "face": [
+      -0.61,
+      2.3
+     ]
+    }
+   },
+   "assets": [
+    {
+     "id": "near",
+     "kind": "chair",
+     "at": [
+      0.35,
+      1.82
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {}
+    }
+   ],
+   "cam": {
+    "loc": [
+     1.442,
+     1.507,
+     1.259
+    ],
+    "target": [
+     -1.019,
+     2.816,
+     1.21
+    ],
+    "lens": 32,
+    "fstop": 3.2,
+    "focus_on": [
+     -0.97,
+     2.9,
+     1.27
+    ]
+   },
+   "path": null,
+   "fx": [],
+   "to": null,
+   "move": "none",
+   "score": 0.88,
+   "note": "rich 0.73 layers 0.50 biggest 0.36 near 0.00 sky 0.00 az 60",
+   "spec": {
+    "size": "MCU",
+    "focus": "doctor",
+    "event": "the doctor speaks",
+    "who": {
+     "doctor": {
+      "do": "point",
+      "expr": "worried",
+      "look": "helper"
+     }
+    },
+    "talk": true,
+    "fx": [],
+    "sfx": [],
+    "at": 5,
     "understand": "the doctor points at his find and the helper shrugs",
     "role": "worse"
    }
@@ -1131,26 +1178,26 @@
      }
     },
     {
-     "size": "MS",
-     "focus": "dish",
-     "at": 15,
+     "size": "MWS",
+     "focus": "doctor",
+     "at": 13,
      "pull": true,
      "cam": {
       "loc": [
-       -0.868,
-       1.328,
-       1.503
+       0.251,
+       -0.478,
+       0.752
       ],
       "target": [
-       -1.545,
-       2.26,
-       0.941
+       -1.071,
+       2.637,
+       1.0
       ],
-      "lens": 28.0,
+      "lens": 24.0,
       "focus_on": [
-       -1.545,
-       2.26,
-       0.941
+       -0.97,
+       2.9,
+       1.27
       ]
      }
     }
@@ -1180,9 +1227,12 @@
       "focus": "dish"
      },
      {
-      "at": 15,
-      "size": "MS",
-      "focus": "dish"
+      "at": 13,
+      "size": "MWS",
+      "focus": "doctor",
+      "also": [
+       "dish"
+      ]
      }
     ],
     "transition": "dissolve",
@@ -1368,6 +1418,98 @@
    "focus": "child",
    "box": [
     [
+     -0.45,
+     1.96,
+     0.432
+    ],
+    [
+     0.55,
+     2.46,
+     1.262
+    ]
+   ],
+   "people": {
+    "child": {
+     "expr": "happy",
+     "act": "cheer",
+     "t": 0.3,
+     "action": "cheer",
+     "phase": "main",
+     "pos": [
+      0.05,
+      2.21,
+      0.024
+     ],
+     "face": [
+      -1.15,
+      -0.39
+     ]
+    }
+   },
+   "assets": [
+    {
+     "id": "near",
+     "kind": "cc0:potted_plant_01",
+     "at": [
+      -0.07,
+      0.65
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {}
+    }
+   ],
+   "cam": {
+    "loc": [
+     1.352,
+     -0.714,
+     0.679
+    ],
+    "target": [
+     -0.053,
+     2.164,
+     0.847
+    ],
+    "lens": 32,
+    "fstop": 3.2,
+    "focus_on": [
+     0.05,
+     2.21,
+     0.888
+    ]
+   },
+   "path": null,
+   "fx": [],
+   "to": null,
+   "move": "none",
+   "score": 1.14,
+   "note": "rich 0.98 layers 0.75 biggest 0.21 near 0.00 sky 0.00 az 24",
+   "spec": {
+    "size": "MCU",
+    "focus": "child",
+    "event": "the girl speaks",
+    "who": {
+     "child": {
+      "do": "cheer",
+      "expr": "happy",
+      "look": "nurse"
+     }
+    },
+    "talk": true,
+    "fx": [],
+    "sfx": [],
+    "transition": "dissolve",
+    "understand": "a girl cheers beside her mother",
+    "role": "after"
+   }
+  },
+  {
+   "beat": 8,
+   "shot": 1,
+   "place": "home",
+   "focus": "child",
+   "box": [
+    [
      -0.33,
      1.96,
      0.228
@@ -1430,54 +1572,7 @@
      0.888
     ]
    },
-   "path": [
-    {
-     "size": "TWO",
-     "focus": "child",
-     "cam": {
-      "loc": [
-       -1.524,
-       -0.456,
-       1.098
-      ],
-      "target": [
-       -0.307,
-       2.278,
-       1.529
-      ],
-      "lens": 20.0,
-      "focus_on": [
-       0.05,
-       2.21,
-       0.888
-      ]
-     }
-    },
-    {
-     "size": "MCU",
-     "focus": "child",
-     "at": 1,
-     "pull": false,
-     "cam": {
-      "loc": [
-       -1.252,
-       -0.714,
-       0.679
-      ],
-      "target": [
-       0.153,
-       2.164,
-       0.847
-      ],
-      "lens": 32.0,
-      "focus_on": [
-       0.05,
-       2.21,
-       0.888
-      ]
-     }
-    }
-   ],
+   "path": null,
    "fx": [],
    "to": null,
    "move": "none",
@@ -1499,18 +1594,10 @@
      }
     },
     "talk": true,
-    "fx": [],
     "sfx": [
      "crowd cheer@0.3"
     ],
-    "path": [
-     {
-      "at": 1,
-      "size": "MCU",
-      "focus": "child"
-     }
-    ],
-    "transition": "dissolve",
+    "at": 7,
     "understand": "a girl cheers beside her mother",
     "role": "after"
    }

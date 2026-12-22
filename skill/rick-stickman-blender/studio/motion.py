@@ -59,6 +59,8 @@ def track(s, cid, d, scale=1.0, before=None):
                     for at, to, dur, e in M[1:]: k = ease((x - at) / dur, e) if dur else float(x >= at); val = [a + (b - a) * k for a, b in zip(val, to)] if isinstance(to, (list, tuple)) else val + (to - val) * k
                     q[key] = val
         q['talk'] = cid == s.get('speaker') and any(a <= i / FPS < b for a, b in s.get('talk') or []); q['f'] = round((d.get('t', 0.0) * .8 + 3) * FPS) + i; q['lf'] = 20 + i; out.append(q)
+    T = [float(q['talk']) for q in out]
+    for i, q in enumerate(out): J = range(i - 8, i + 9); w = [1 + math.cos(math.pi * (j - i) / 9) for j in J]; q['talkW'] = round(sum(a * T[max(0, min(n - 1, j))] for a, j in zip(w, J)) / sum(w), 3)   # how much the head goes with the words
     return out, u
 
 

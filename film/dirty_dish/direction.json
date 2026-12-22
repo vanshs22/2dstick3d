@@ -126,11 +126,12 @@
    "i": 5,
    "text": "He showed it to everyone. \"How nice,\" they said, and went to lunch.",
    "shots": [
-    "shot_007"
+    "shot_007",
+    "shot_008"
    ],
    "narrative_purpose": "show the task being done by a person",
    "main_subject": "doctor#4",
-   "visual_event": "the doctor points at his find and the helper shrugs",
+   "visual_event": "the doctor points at his find and the helper shrugs / then the doctor speaks",
    "required_characters": [
     "doctor",
     "helper"
@@ -139,18 +140,18 @@
    "environment": "lab",
    "character_action": "doctor: point (worried); helper: shrug (smirk)",
    "object_action": "the doctor points at his find and the helper shrugs",
-   "camera_framing": "TWO 20mm",
-   "camera_movement": "none",
+   "camera_framing": "TWO 20mm -> MCU 32mm",
+   "camera_movement": "none -> none",
    "duration_s": 3.52,
    "sound_event": "sleeve whoosh@0.3",
-   "transition": "dissolve",
+   "transition": "cut",
    "comparison": false
   },
   {
    "i": 6,
    "text": "You see, a germ lives inside a wall. The mould leaks a juice that stops it building one.",
    "shots": [
-    "shot_008"
+    "shot_009"
    ],
    "narrative_purpose": "show the task being done by a person",
    "main_subject": "dish",
@@ -175,7 +176,7 @@
    "i": 7,
    "text": "So he grew more of it, squeezed out the juice, and named it penicillin.",
    "shots": [
-    "shot_009"
+    "shot_010"
    ],
    "narrative_purpose": "show the task being done by a person",
    "main_subject": "doctor#5",
@@ -198,31 +199,32 @@
    "i": 8,
    "text": "Years later it was a medicine, and children who should have died went home.",
    "shots": [
-    "shot_010"
+    "shot_011",
+    "shot_012"
    ],
    "narrative_purpose": "show the task being done by a person",
    "main_subject": "child",
-   "visual_event": "a girl cheers beside her mother",
+   "visual_event": "the girl speaks / then a girl cheers beside her mother",
    "required_characters": [
     "child",
     "nurse"
    ],
    "required_objects": [],
    "environment": "home",
-   "character_action": "child: cheer (happy); nurse: idle (happy)",
-   "object_action": "a girl cheers beside her mother",
-   "camera_framing": "TWO 20mm",
-   "camera_movement": "none",
+   "character_action": "child: cheer (happy)",
+   "object_action": "the girl speaks",
+   "camera_framing": "MCU 32mm -> TWO 20mm",
+   "camera_movement": "none -> none",
    "duration_s": 3.63,
    "sound_event": "crowd cheer@0.3",
-   "transition": "dissolve",
+   "transition": "cut",
    "comparison": false
   },
   {
    "i": 9,
    "text": "More lives than any doctor: all because one man never washed his dish.",
    "shots": [
-    "shot_011"
+    "shot_013"
    ],
    "narrative_purpose": "show the task being done by a person",
    "main_subject": "doctor#5",

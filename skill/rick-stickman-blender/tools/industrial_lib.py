@@ -129,7 +129,7 @@ def factory_hall(ctx, w=16.0, d=44.0, h=7.5, variant='brick_mill', seed=3, windo
         for s in (-1, 1):
             y = i * bay + bay / 2; x = s * w * 0.25 + 0.0; R.cyl(0.01, 1.1, (x, y, h - 0.75), dark, 'z', seg=6); R.cyl(0.04, 0.2, (x, y, h - 1.4), _m('painted_metal', '#2f4a3a', 'shade'), 'z', r2=0.3, seg=20)
             R._add(_emit('bulb', (0.22, 0.22), (x, y, h - 1.52), (math.pi, 0, 0), '#ffe2b0', 40.0), (x, y, h - 1.52), (math.pi, 0, 0))
-            if night and i % 2 == 0 and y < 20: ld = bpy.data.lights.new('hall_lamp', 'POINT'); ld.energy = 330; ld.color = (1, .72, .42); ld.shadow_soft_size = .14; o = bpy.data.objects.new('hall_lamp', ld); sbl.link(o); o.location = (x, y, h - 1.7)
+            if night and i % 2 == 0 and y < 20: ld = bpy.data.lights.new('hall_lamp', 'POINT'); ld.energy = 120; ld.color = (1, .72, .42); ld.shadow_soft_size = .14; o = bpy.data.objects.new('hall_lamp', ld); sbl.link(o); o.location = (x, y, h - 1.7)
     for o in R.parts:   # see-through parts (glass, emitters) never count as camera occluders
         mt = o.data.materials[0].name if getattr(o.data, 'materials', None) and o.data.materials else ''
         if mt.startswith('ml_glass') or (mt.endswith('_m') and not mt.startswith('ml_')): o['no_occlude'] = True

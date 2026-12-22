@@ -398,7 +398,7 @@
      "id": "near",
      "kind": "cc0:wooden_crate_01",
      "at": [
-      0.35,
+      0.23,
       2.78
      ],
      "z": 0.0,
@@ -444,6 +444,64 @@
   },
   {
    "id": "shot_008",
+   "shot": "MCU",
+   "subject": "doctor#3",
+   "purpose": "worse: He showed it to everyone. \"How nice,\" they said, and went to lunch.",
+   "camera": {
+    "loc": [
+     1.442,
+     1.507,
+     1.259
+    ],
+    "target": [
+     -1.019,
+     2.816,
+     1.21
+    ],
+    "lens": 32,
+    "fstop": 3.2,
+    "focus": 2.785
+   },
+   "faces": [],
+   "also": [
+    "doctor"
+   ],
+   "assets": [
+    {
+     "id": "near",
+     "kind": "chair",
+     "at": [
+      0.35,
+      1.82
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {}
+    }
+   ],
+   "narration": "He showed it to everyone. \"How nice,\" they said, and went to lunch.",
+   "chars": [
+    {
+     "id": "doctor",
+     "act": "point",
+     "expr": "worried",
+     "t": 0.3,
+     "action": "point",
+     "phase": "main",
+     "pos": [
+      -0.97,
+      2.9,
+      0.0
+     ],
+     "face": [
+      -0.61,
+      2.3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_009",
    "shot": "MS",
    "subject": "dish",
    "purpose": "you_see: You see, a germ lives inside a wall. The mould leaks a juice that stop",
@@ -487,7 +545,7 @@
    ]
   },
   {
-   "id": "shot_009",
+   "id": "shot_010",
    "shot": "MCU",
    "subject": "doctor#5",
    "purpose": "answer: So he grew more of it, squeezed out the juice, and named it penicillin",
@@ -546,7 +604,7 @@
    ]
   },
   {
-   "id": "shot_011",
+   "id": "shot_013",
    "shot": "MCU",
    "subject": "doctor#5",
    "purpose": "echo: More lives than any doctor: all because one man never washed his dish.",

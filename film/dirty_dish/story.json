@@ -538,6 +538,15 @@
         1.888,
         1.5
        ]
+      },
+      {
+       "kind": "beam",
+       "t": 0,
+       "pos": [
+        -1.38,
+        1.888,
+        1.5
+       ]
       }
      ],
      "to": null,
@@ -693,26 +702,26 @@
        }
       },
       {
-       "size": "MWS",
-       "focus": "doctor",
+       "size": "MS",
+       "focus": "dish",
        "at": 13,
        "pull": true,
        "cam": {
         "loc": [
-         -1.703,
-         -0.934,
-         1.311
+         -1.993,
+         1.643,
+         1.537
         ],
         "target": [
-         -1.071,
-         2.648,
-         1.005
+         -1.545,
+         2.26,
+         0.941
         ],
-        "lens": 24.0,
+        "lens": 20.0,
         "focus_on": [
-         -0.97,
-         2.9,
-         1.27
+         -1.545,
+         2.26,
+         0.941
         ]
        }
       }
@@ -795,54 +804,7 @@
        1.27
       ]
      },
-     "path": [
-      {
-       "size": "TWO",
-       "focus": "doctor",
-       "cam": {
-        "loc": [
-         1.543,
-         2.355,
-         0.947
-        ],
-        "target": [
-         -0.79,
-         2.6,
-         1.07
-        ],
-        "lens": 20.0,
-        "focus_on": [
-         -0.97,
-         2.9,
-         1.27
-        ]
-       }
-      },
-      {
-       "size": "MCU",
-       "focus": "doctor",
-       "at": 5,
-       "pull": false,
-       "cam": {
-        "loc": [
-         1.31,
-         3.18,
-         1.09
-        ],
-        "target": [
-         -0.98,
-         2.98,
-         1.21
-        ],
-        "lens": 32.0,
-        "focus_on": [
-         -0.97,
-         2.9,
-         1.27
-        ]
-       }
-      }
-     ],
+     "path": null,
      "fx": [],
      "to": null,
      "move": "none",
@@ -883,8 +845,77 @@
        "id": "near",
        "kind": "cc0:wooden_crate_01",
        "at": [
-        0.35,
+        0.23,
         2.78
+       ],
+       "z": 0.0,
+       "yaw": 0,
+       "opts": {}
+      }
+     ],
+     "act": "point",
+     "expr": "worried"
+    },
+    {
+     "event": "the doctor speaks",
+     "talk": true,
+     "sfx": [],
+     "at": 5,
+     "understand": "the doctor points at his find and the helper shrugs",
+     "role": "worse",
+     "shot": "MCU",
+     "loc": "lab",
+     "subject": "doctor#3",
+     "agent": "doctor",
+     "object": null,
+     "cam": {
+      "loc": [
+       1.442,
+       1.507,
+       1.259
+      ],
+      "target": [
+       -1.019,
+       2.816,
+       1.21
+      ],
+      "lens": 32,
+      "fstop": 3.2,
+      "focus_on": [
+       -0.97,
+       2.9,
+       1.27
+      ]
+     },
+     "path": null,
+     "fx": [],
+     "to": null,
+     "move": "none",
+     "people": {
+      "doctor": {
+       "expr": "worried",
+       "act": "point",
+       "t": 0.3,
+       "action": "point",
+       "phase": "main",
+       "pos": [
+        -0.97,
+        2.9,
+        0.0
+       ],
+       "face": [
+        -0.61,
+        2.3
+       ]
+      }
+     },
+     "assets": [
+      {
+       "id": "near",
+       "kind": "chair",
+       "at": [
+        0.35,
+        1.82
        ],
        "z": 0.0,
        "yaw": 0,
@@ -980,26 +1011,26 @@
        }
       },
       {
-       "size": "MS",
-       "focus": "dish",
-       "at": 15,
+       "size": "MWS",
+       "focus": "doctor",
+       "at": 13,
        "pull": true,
        "cam": {
         "loc": [
-         -0.868,
-         1.328,
-         1.503
+         0.251,
+         -0.478,
+         0.752
         ],
         "target": [
-         -1.545,
-         2.26,
-         0.941
+         -1.071,
+         2.637,
+         1.0
         ],
-        "lens": 28.0,
+        "lens": 24.0,
         "focus_on": [
-         -1.545,
-         2.26,
-         0.941
+         -0.97,
+         2.9,
+         1.27
         ]
        }
       }
@@ -1175,17 +1206,86 @@
    "energy": 3,
    "shots": [
     {
+     "event": "the girl speaks",
+     "talk": true,
+     "sfx": [],
+     "transition": "dissolve",
+     "understand": "a girl cheers beside her mother",
+     "role": "after",
+     "shot": "MCU",
+     "loc": "home",
+     "subject": "child",
+     "agent": "child",
+     "object": null,
+     "cam": {
+      "loc": [
+       1.352,
+       -0.714,
+       0.679
+      ],
+      "target": [
+       -0.053,
+       2.164,
+       0.847
+      ],
+      "lens": 32,
+      "fstop": 3.2,
+      "focus_on": [
+       0.05,
+       2.21,
+       0.888
+      ]
+     },
+     "path": null,
+     "fx": [],
+     "to": null,
+     "move": "none",
+     "people": {
+      "child": {
+       "expr": "happy",
+       "act": "cheer",
+       "t": 0.3,
+       "action": "cheer",
+       "phase": "main",
+       "pos": [
+        0.05,
+        2.21,
+        0.024
+       ],
+       "face": [
+        -1.15,
+        -0.39
+       ]
+      }
+     },
+     "assets": [
+      {
+       "id": "near",
+       "kind": "cc0:potted_plant_01",
+       "at": [
+        -0.07,
+        0.65
+       ],
+       "z": 0.0,
+       "yaw": 0,
+       "opts": {}
+      }
+     ],
+     "act": "cheer",
+     "expr": "happy"
+    },
+    {
      "event": "a girl cheers beside her mother",
      "talk": true,
      "sfx": [
       "crowd cheer@0.3"
      ],
-     "transition": "dissolve",
+     "at": 7,
      "understand": "a girl cheers beside her mother",
      "role": "after",
      "shot": "TWO",
      "loc": "home",
-     "subject": "child",
+     "subject": "child#2",
      "agent": "child",
      "object": null,
      "cam": {
@@ -1207,54 +1307,7 @@
        0.888
       ]
      },
-     "path": [
-      {
-       "size": "TWO",
-       "focus": "child",
-       "cam": {
-        "loc": [
-         -1.524,
-         -0.456,
-         1.098
-        ],
-        "target": [
-         -0.307,
-         2.278,
-         1.529
-        ],
-        "lens": 20.0,
-        "focus_on": [
-         0.05,
-         2.21,
-         0.888
-        ]
-       }
-      },
-      {
-       "size": "MCU",
-       "focus": "child",
-       "at": 1,
-       "pull": false,
-       "cam": {
-        "loc": [
-         -1.252,
-         -0.714,
-         0.679
-        ],
-        "target": [
-         0.153,
-         2.164,
-         0.847
-        ],
-        "lens": 32.0,
-        "focus_on": [
-         0.05,
-         2.21,
-         0.888
-        ]
-       }
-      }
-     ],
+     "path": null,
      "fx": [],
      "to": null,
      "move": "none",

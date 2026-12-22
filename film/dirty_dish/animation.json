@@ -394,7 +394,7 @@
      "act": "point",
      "expr": "worried",
      "t0": 0.0,
-     "t1": 3.519,
+     "t1": 0.95,
      "anticipation": 0.12,
      "action": "point",
      "storyboard_phase": "main",
@@ -414,19 +414,19 @@
        "phase": "anticipation"
       },
       {
-       "frame": 26,
+       "frame": 7,
        "act": "point",
        "t": 0.3,
        "phase": "main"
       },
       {
-       "frame": 63,
+       "frame": 17,
        "act": "point",
        "t": 0.6,
        "phase": "contact"
       },
       {
-       "frame": 79,
+       "frame": 21,
        "act": "talk",
        "phase": "follow"
       }
@@ -436,7 +436,7 @@
      "act": "shrug",
      "expr": "smirk",
      "t0": 0.0,
-     "t1": 3.519,
+     "t1": 0.95,
      "anticipation": 0.12
     }
    },
@@ -462,12 +462,84 @@
      "kind": "cc0:wooden_crate_01",
      "state": {},
      "t0": 0.0,
-     "t1": 3.519
+     "t1": 0.95
     }
    ],
    "environment": []
   },
   "shot_008": {
+   "characters": {
+    "doctor": {
+     "act": "point",
+     "expr": "worried",
+     "t0": 0.0,
+     "t1": 2.569,
+     "anticipation": 0.12,
+     "action": "point",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "idle",
+       "hands": {
+        "R": {
+         "local": [
+          0.12,
+          0.62
+         ]
+        }
+       },
+       "grip": "point",
+       "phase": "anticipation"
+      },
+      {
+       "frame": 19,
+       "act": "point",
+       "t": 0.3,
+       "phase": "main"
+      },
+      {
+       "frame": 46,
+       "act": "point",
+       "t": 0.6,
+       "phase": "contact"
+      },
+      {
+       "frame": 58,
+       "act": "talk",
+       "phase": "follow"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     1.442,
+     1.507,
+     1.259
+    ],
+    "end": [
+     1.442,
+     1.507,
+     1.259
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [
+    {
+     "id": "near",
+     "kind": "chair",
+     "state": {},
+     "t0": 0.0,
+     "t1": 2.569
+    }
+   ],
+   "environment": []
+  },
+  "shot_009": {
    "characters": {
     "doctor": {
      "act": "idle",
@@ -504,7 +576,7 @@
    ],
    "environment": []
   },
-  "shot_009": {
+  "shot_010": {
    "characters": {
     "doctor": {
      "act": "idle",
@@ -593,13 +665,13 @@
    "objects": [],
    "environment": []
   },
-  "shot_010": {
+  "shot_011": {
    "characters": {
     "child": {
      "act": "cheer",
      "expr": "happy",
      "t0": 0.0,
-     "t1": 3.635,
+     "t1": 1.53,
      "anticipation": 0.12,
      "action": "cheer",
      "storyboard_phase": "main",
@@ -612,21 +684,89 @@
        "phase": "anticipation"
       },
       {
-       "frame": 27,
+       "frame": 11,
        "act": "cheer",
        "expr": "happy",
        "t": 0.3,
        "phase": "main"
       },
       {
-       "frame": 65,
+       "frame": 28,
        "act": "cheer",
        "expr": "happy",
        "t": 0.5,
        "phase": "contact"
       },
       {
-       "frame": 82,
+       "frame": 34,
+       "act": "bounce",
+       "expr": "happy",
+       "phase": "follow"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     1.352,
+     -0.714,
+     0.679
+    ],
+    "end": [
+     1.352,
+     -0.714,
+     0.679
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [
+    {
+     "id": "near",
+     "kind": "cc0:potted_plant_01",
+     "state": {},
+     "t0": 0.0,
+     "t1": 1.53
+    }
+   ],
+   "environment": []
+  },
+  "shot_012": {
+   "characters": {
+    "child": {
+     "act": "cheer",
+     "expr": "happy",
+     "t0": 0.0,
+     "t1": 2.105,
+     "anticipation": 0.12,
+     "action": "cheer",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "crouch",
+       "expr": "happy",
+       "t": 0.3,
+       "phase": "anticipation"
+      },
+      {
+       "frame": 16,
+       "act": "cheer",
+       "expr": "happy",
+       "t": 0.3,
+       "phase": "main"
+      },
+      {
+       "frame": 38,
+       "act": "cheer",
+       "expr": "happy",
+       "t": 0.5,
+       "phase": "contact"
+      },
+      {
+       "frame": 47,
        "act": "bounce",
        "expr": "happy",
        "phase": "follow"
@@ -637,7 +777,7 @@
      "act": "idle",
      "expr": "happy",
      "t0": 0.0,
-     "t1": 3.635,
+     "t1": 2.105,
      "anticipation": 0.12
     }
    },
@@ -660,7 +800,7 @@
    "objects": [],
    "environment": []
   },
-  "shot_011": {
+  "shot_013": {
    "characters": {
     "doctor": {
      "act": "idle",

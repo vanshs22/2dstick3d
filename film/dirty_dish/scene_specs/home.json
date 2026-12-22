@@ -11,6 +11,18 @@
  "subjects": {
   "child": [
    [
+    -0.45,
+    1.96,
+    0.432
+   ],
+   [
+    0.55,
+    2.46,
+    1.262
+   ]
+  ],
+  "child#2": [
+   [
     -0.33,
     1.96,
     0.228
@@ -25,9 +37,65 @@
  "assets": [],
  "shots": [
   {
-   "id": "shot_010",
-   "shot": "TWO",
+   "id": "shot_011",
+   "shot": "MCU",
    "subject": "child",
+   "purpose": "after: Years later it was a medicine, and children who should have died went ",
+   "camera": {
+    "loc": [
+     1.352,
+     -0.714,
+     0.679
+    ],
+    "target": [
+     -0.053,
+     2.164,
+     0.847
+    ],
+    "lens": 32,
+    "fstop": 3.2,
+    "focus": 3.208
+   },
+   "faces": [],
+   "also": [],
+   "assets": [
+    {
+     "id": "near",
+     "kind": "cc0:potted_plant_01",
+     "at": [
+      -0.07,
+      0.65
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {}
+    }
+   ],
+   "narration": "Years later it was a medicine, and children who should have died went home.",
+   "chars": [
+    {
+     "id": "child",
+     "act": "cheer",
+     "expr": "happy",
+     "t": 0.3,
+     "action": "cheer",
+     "phase": "main",
+     "pos": [
+      0.05,
+      2.21,
+      0.024
+     ],
+     "face": [
+      -1.15,
+      -0.39
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_012",
+   "shot": "TWO",
+   "subject": "child#2",
    "purpose": "after: Years later it was a medicine, and children who should have died went ",
    "camera": {
     "loc": [
@@ -45,7 +113,9 @@
     "focus": 3.103
    },
    "faces": [],
-   "also": [],
+   "also": [
+    "child"
+   ],
    "assets": [],
    "narration": "Years later it was a medicine, and children who should have died went home.",
    "chars": [
