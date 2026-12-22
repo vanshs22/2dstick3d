@@ -64,7 +64,7 @@
    "object_action": "faces in the crowd look up and nobody moves",
    "camera_framing": "MS 24mm -> LOW 20mm",
    "camera_movement": "push -> none",
-   "duration_s": 2.79,
+   "duration_s": 3.31,
    "sound_event": "crowd hush; rope snap; wood creak",
    "transition": "cut",
    "comparison": true

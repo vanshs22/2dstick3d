@@ -11,7 +11,7 @@
   {
    "i": 1,
    "t0": 2.953,
-   "t1": 5.692,
+   "t1": 6.212,
    "delivery": "calm, warm",
    "emphasis": [
     "1854,"
@@ -20,16 +20,16 @@
   },
   {
    "i": 2,
-   "t0": 5.742,
-   "t1": 7.613,
+   "t0": 6.262,
+   "t1": 8.133,
    "delivery": "curious, even",
    "emphasis": [],
    "pause_after": 0.26
   },
   {
    "i": 3,
-   "t0": 7.663,
-   "t1": 10.06,
+   "t0": 8.183,
+   "t1": 10.58,
    "delivery": "curious, even",
    "emphasis": [
     "Elisha",
@@ -39,16 +39,16 @@
   },
   {
    "i": 4,
-   "t0": 10.11,
-   "t1": 12.342,
+   "t0": 10.63,
+   "t1": 12.862,
    "delivery": "driving, faster",
    "emphasis": [],
    "pause_after": 0.26
   },
   {
    "i": 5,
-   "t0": 12.392,
-   "t1": 15.167,
+   "t0": 12.912,
+   "t1": 15.687,
    "delivery": "driving, faster",
    "emphasis": [
     "And"
@@ -57,16 +57,16 @@
   },
   {
    "i": 6,
-   "t0": 15.217,
-   "t1": 16.469,
+   "t0": 15.737,
+   "t1": 16.989,
    "delivery": "hushed, slow",
    "emphasis": [],
    "pause_after": 0.26
   },
   {
    "i": 7,
-   "t0": 16.519,
-   "t1": 19.675,
+   "t0": 17.039,
+   "t1": 20.195,
    "delivery": "hushed, slow",
    "emphasis": [
     "The"
@@ -75,32 +75,32 @@
   },
   {
    "i": 8,
-   "t0": 19.725,
-   "t1": 22.075,
+   "t0": 20.245,
+   "t1": 22.594,
    "delivery": "hushed, slow",
    "emphasis": [],
    "pause_after": 0.26
   },
   {
    "i": 9,
-   "t0": 22.125,
-   "t1": 23.752,
+   "t0": 22.644,
+   "t1": 24.272,
    "delivery": "hushed, slow",
    "emphasis": [],
    "pause_after": 0.26
   },
   {
    "i": 10,
-   "t0": 23.802,
-   "t1": 26.52,
+   "t0": 24.322,
+   "t1": 27.04,
    "delivery": "curious, even",
    "emphasis": [],
    "pause_after": 0.26
   },
   {
    "i": 11,
-   "t0": 26.57,
-   "t1": 29.713,
+   "t0": 27.09,
+   "t1": 30.232,
    "delivery": "curious, even",
    "emphasis": [],
    "pause_after": 0.26
@@ -167,203 +167,203 @@
   },
   {
    "shot": "shot_004",
-   "t": 4.9,
+   "t": 5.42,
    "sound": "rope snap",
    "why": "in a warehouse the rope parts and the loaded platform falls past a worker who th",
    "level_db": -12
   },
   {
    "shot": "shot_004",
-   "t": 5.25,
+   "t": 5.76,
    "sound": "wood creak",
    "why": "in a warehouse the rope parts and the loaded platform falls past a worker who th",
    "level_db": -18
   },
   {
    "shot": "shot_005",
-   "t": 5.89,
+   "t": 6.41,
    "sound": "heavy crash",
    "why": "the platform lies smashed on the floor under burst crates and the worker stares ",
    "level_db": -12
   },
   {
    "shot": "shot_005",
-   "t": 6.24,
+   "t": 6.76,
    "sound": "wood splinters",
    "why": "the platform lies smashed on the floor under burst crates and the worker stares ",
    "level_db": -18
   },
   {
    "shot": "shot_005",
-   "t": 6.59,
+   "t": 7.11,
    "sound": "dust settling",
    "why": "the platform lies smashed on the floor under burst crates and the worker stares ",
    "level_db": -18
   },
   {
    "shot": "shot_006",
-   "t": 7.81,
+   "t": 8.33,
    "sound": "hall murmur, distant",
    "why": "Otis looks out over the hall, calm, with a small smile",
    "level_db": -12
   },
   {
    "shot": "shot_007",
-   "t": 8.58,
+   "t": 9.1,
    "sound": "crowd hush",
    "why": "from behind his shoulder the whole crowd looks up at him and at nothing above hi",
    "level_db": -12
   },
   {
    "shot": "shot_008",
-   "t": 10.26,
+   "t": 10.78,
    "sound": "spring creak",
    "why": "the bowed spring sits on the crossbeam over the platform with the rope pulling a",
    "level_db": -12
   },
   {
    "shot": "shot_009",
-   "t": 12.54,
+   "t": 13.06,
    "sound": "rope strain",
    "why": "the tight rope pulls the middle of the spring up and holds it bent",
    "level_db": -12
   },
   {
    "shot": "shot_010",
-   "t": 14.39,
+   "t": 14.91,
    "sound": "metal tick",
    "why": "iron teeth run up the rail and the red catch waits a finger from them",
    "level_db": -12
   },
   {
    "shot": "shot_011",
-   "t": 15.92,
+   "t": 16.44,
    "sound": "axe whoosh",
    "why": "the cutter swings the axe down toward the rope",
    "level_db": -12
   },
   {
    "shot": "shot_012",
-   "t": 16.57,
+   "t": 17.09,
    "sound": "axe thud",
    "why": "the axe goes through and the two rope ends spring apart in loose strands",
    "level_db": -12
   },
   {
    "shot": "shot_012",
-   "t": 16.63,
+   "t": 17.15,
    "sound": "rope snap",
    "why": "the axe goes through and the two rope ends spring apart in loose strands",
    "level_db": -18
   },
   {
    "shot": "shot_013",
-   "t": 17.81,
+   "t": 18.33,
    "sound": "crowd gasp",
    "why": "the platform drops and Otis lifts off the boards while the crowd throws up its h",
    "level_db": -12
   },
   {
    "shot": "shot_013",
-   "t": 18.16,
+   "t": 18.68,
    "sound": "timber rattle",
    "why": "the platform drops and Otis lifts off the boards while the crowd throws up its h",
    "level_db": -18
   },
   {
    "shot": "shot_014",
-   "t": 18.63,
+   "t": 19.15,
    "sound": "metal clang",
    "why": "the platform stops dead and he lands with bent knees",
    "level_db": -12
   },
   {
    "shot": "shot_014",
-   "t": 19.07,
+   "t": 19.59,
    "sound": "silence",
    "why": "the platform stops dead and he lands with bent knees",
    "level_db": -18
   },
   {
    "shot": "shot_015",
-   "t": 20.03,
+   "t": 20.55,
    "sound": "metal ring",
    "why": "the same view as before: the spring lies flat and the red catch is jammed in the",
    "level_db": -12
   },
   {
    "shot": "shot_016",
-   "t": 21.03,
+   "t": 21.55,
    "sound": "spring hum",
    "why": "the whole spring lies straight from rail to rail with the dead rope hanging loos",
    "level_db": -12
   },
   {
    "shot": "shot_017",
-   "t": 22.27,
+   "t": 22.79,
    "sound": "one voice in a big hall",
    "why": "Otis stands up and opens his arms to the people below",
    "level_db": -12
   },
   {
    "shot": "shot_018",
-   "t": 23.95,
+   "t": 24.47,
    "sound": "crowd cheer",
    "why": "the same row of people now throws up its arms and cheers",
    "level_db": -12
   },
   {
    "shot": "shot_018",
-   "t": 24.3,
+   "t": 24.82,
    "sound": "applause",
    "why": "the same row of people now throws up its arms and cheers",
    "level_db": -18
   },
   {
    "shot": "shot_019",
-   "t": 25.1,
+   "t": 25.62,
    "sound": "city hum",
    "why": "glass towers rise over a street as a woman crosses in front of them",
    "level_db": -12
   },
   {
    "shot": "shot_019",
-   "t": 25.45,
+   "t": 25.97,
    "sound": "low swell",
    "why": "glass towers rise over a street as a woman crosses in front of them",
    "level_db": -18
   },
   {
    "shot": "shot_020",
-   "t": 26.72,
+   "t": 27.24,
    "sound": "lift chime",
    "why": "she walks into a waiting lift without a thought",
    "level_db": -12
   },
   {
    "shot": "shot_020",
-   "t": 27.07,
+   "t": 27.59,
    "sound": "footsteps",
    "why": "she walks into a waiting lift without a thought",
    "level_db": -18
   },
   {
    "shot": "shot_021",
-   "t": 28.27,
+   "t": 28.79,
    "sound": "doors slide",
    "why": "the doors slide shut on her easy smile",
    "level_db": -12
   },
   {
    "shot": "shot_021",
-   "t": 30.05,
+   "t": 30.57,
    "sound": "soft thud",
    "why": "the doors slide shut on her easy smile",
    "level_db": -18
   },
   {
    "shot": "shot_021",
-   "t": 28.97,
+   "t": 29.49,
    "sound": "room tone",
    "why": "the doors slide shut on her easy smile",
    "level_db": -18
@@ -372,5 +372,5 @@
  "transitions": [],
  "ducking": "music and ambience duck 9 dB while narration plays; sfx peaks kept under narration level",
  "subtitle_sync": "subtitles.json words are narration word timestamps",
- "total_s": 30.26
+ "total_s": 30.78
 }

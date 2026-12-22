@@ -1,11 +1,10 @@
 {
  "faults": [
-  "line 1: spoken in 3.8 s, has 2.7 s: cut words"
+  "line 1: spoken in 3.6 s, has 2.7 s: cut words"
  ],
  "warnings": [],
- "measure": "/tmp/claude-0/-home-user-2dstick3d/4f2944a9-8bee-5385-b398-b06691e05ff6/scratchpad/w7/check/gauge/report.md",
+ "measure": "/tmp/claude-0/-home-user-2dstick3d/4f2944a9-8bee-5385-b398-b06691e05ff6/scratchpad/w8/check/gauge/report.md",
  "not_checked": [
-  "motion (these are stills)",
   "whether the film is good: a person looks, listens and reads the panel"
  ]
 }

@@ -418,7 +418,7 @@
   {
    "id": "shot_003",
    "start": 2.953,
-   "duration": 1.792,
+   "duration": 2.312,
    "scene": "hall",
    "location": "hall",
    "purpose": "fear: In 1854, everyone knew what happened when a hoist rope broke.",
@@ -631,7 +631,7 @@
   },
   {
    "id": "shot_004",
-   "start": 4.745,
+   "start": 5.265,
    "duration": 0.997,
    "scene": "warehouse",
    "location": "warehouse",
@@ -759,7 +759,7 @@
   },
   {
    "id": "shot_005",
-   "start": 5.742,
+   "start": 6.262,
    "duration": 1.921,
    "scene": "warehouse",
    "location": "warehouse",
@@ -896,8 +896,8 @@
   },
   {
    "id": "shot_006",
-   "start": 7.663,
-   "duration": 0.764,
+   "start": 8.183,
+   "duration": 0.763,
    "scene": "hall",
    "location": "hall",
    "purpose": "hero: But Elisha Otis had built something they could not see.",
@@ -1003,8 +1003,8 @@
   },
   {
    "id": "shot_007",
-   "start": 8.427,
-   "duration": 1.683,
+   "start": 8.946,
+   "duration": 1.684,
    "scene": "hall",
    "location": "hall",
    "purpose": "secret: But Elisha Otis had built something they could not see.",
@@ -1211,7 +1211,7 @@
   },
   {
    "id": "shot_008",
-   "start": 10.11,
+   "start": 10.63,
    "duration": 2.282,
    "scene": "hall",
    "location": "hall",
@@ -1304,7 +1304,7 @@
   },
   {
    "id": "shot_009",
-   "start": 12.392,
+   "start": 12.912,
    "duration": 1.849,
    "scene": "hall",
    "location": "hall",
@@ -1397,7 +1397,7 @@
   },
   {
    "id": "shot_010",
-   "start": 14.241,
+   "start": 14.761,
    "duration": 0.976,
    "scene": "hall",
    "location": "hall",
@@ -1478,7 +1478,7 @@
   },
   {
    "id": "shot_011",
-   "start": 15.217,
+   "start": 15.737,
    "duration": 1.302,
    "scene": "hall",
    "location": "hall",
@@ -1608,7 +1608,7 @@
   },
   {
    "id": "shot_012",
-   "start": 16.519,
+   "start": 17.039,
    "duration": 1.139,
    "scene": "hall",
    "location": "hall",
@@ -1753,7 +1753,7 @@
   },
   {
    "id": "shot_013",
-   "start": 17.658,
+   "start": 18.178,
    "duration": 0.909,
    "scene": "hall",
    "location": "hall",
@@ -2069,7 +2069,7 @@
   },
   {
    "id": "shot_014",
-   "start": 18.567,
+   "start": 19.087,
    "duration": 1.158,
    "scene": "hall",
    "location": "hall",
@@ -2204,8 +2204,8 @@
   },
   {
    "id": "shot_015",
-   "start": 19.725,
-   "duration": 1.154,
+   "start": 20.245,
+   "duration": 1.153,
    "scene": "hall",
    "location": "hall",
    "purpose": "bite: The spring had snapped flat, straight into the teeth.",
@@ -2300,7 +2300,7 @@
   },
   {
    "id": "shot_016",
-   "start": 20.879,
+   "start": 21.398,
    "duration": 1.246,
    "scene": "hall",
    "location": "hall",
@@ -2383,8 +2383,8 @@
   },
   {
    "id": "shot_017",
-   "start": 22.125,
-   "duration": 1.677,
+   "start": 22.644,
+   "duration": 1.678,
    "scene": "hall",
    "location": "hall",
    "purpose": "safe: He called down that all was safe.",
@@ -2491,7 +2491,7 @@
   },
   {
    "id": "shot_018",
-   "start": 23.802,
+   "start": 24.322,
    "duration": 1.502,
    "scene": "hall",
    "location": "hall",
@@ -2690,7 +2690,7 @@
   },
   {
    "id": "shot_019",
-   "start": 25.304,
+   "start": 25.824,
    "duration": 1.266,
    "scene": "city",
    "location": "city",
@@ -2789,7 +2789,7 @@
   },
   {
    "id": "shot_020",
-   "start": 26.57,
+   "start": 27.09,
    "duration": 1.55,
    "scene": "lobby",
    "location": "lobby",
@@ -2898,7 +2898,7 @@
   },
   {
    "id": "shot_021",
-   "start": 28.12,
+   "start": 28.64,
    "duration": 2.14,
    "scene": "lobby",
    "location": "lobby",
@@ -3012,5 +3012,5 @@
    }
   }
  ],
- "total_s": 30.26
+ "total_s": 30.78
 }

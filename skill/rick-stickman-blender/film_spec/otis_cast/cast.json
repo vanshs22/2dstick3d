@@ -13794,7 +13794,7 @@
 0.92,
 0.0
 ],
-"k": 0.157,
+"k": 0.154,
 "grip": "fist"
 }
 },
@@ -13830,7 +13830,7 @@
 0.92,
 0.0
 ],
-"k": 0.175,
+"k": 0.165,
 "grip": "fist"
 }
 },
@@ -13866,7 +13866,7 @@
 0.92,
 0.0
 ],
-"k": 0.205,
+"k": 0.184,
 "grip": "fist"
 }
 },
@@ -13902,7 +13902,7 @@
 0.92,
 0.0
 ],
-"k": 0.244,
+"k": 0.208,
 "grip": "fist"
 }
 },
@@ -13938,7 +13938,7 @@
 0.92,
 0.0
 ],
-"k": 0.291,
+"k": 0.239,
 "grip": "fist"
 }
 },
@@ -13974,7 +13974,7 @@
 0.92,
 0.0
 ],
-"k": 0.344,
+"k": 0.274,
 "grip": "fist"
 }
 },
@@ -14010,7 +14010,7 @@
 0.92,
 0.0
 ],
-"k": 0.403,
+"k": 0.313,
 "grip": "fist"
 }
 },
@@ -14046,7 +14046,7 @@
 0.92,
 0.0
 ],
-"k": 0.466,
+"k": 0.356,
 "grip": "fist"
 }
 },
@@ -14082,8 +14082,8 @@
 0.92,
 0.0
 ],
-"k": 0.53,
-"grip": "open"
+"k": 0.402,
+"grip": "fist"
 }
 },
 {
@@ -14118,8 +14118,8 @@
 0.92,
 0.0
 ],
-"k": 0.596,
-"grip": "open"
+"k": 0.45,
+"grip": "fist"
 }
 },
 {
@@ -14154,8 +14154,8 @@
 0.92,
 0.0
 ],
-"k": 0.662,
-"grip": "open"
+"k": 0.5,
+"grip": "fist"
 }
 },
 {
@@ -14190,7 +14190,7 @@
 0.92,
 0.0
 ],
-"k": 0.725,
+"k": 0.55,
 "grip": "open"
 }
 },
@@ -14226,7 +14226,7 @@
 0.92,
 0.0
 ],
-"k": 0.785,
+"k": 0.601,
 "grip": "open"
 }
 },
@@ -14262,7 +14262,7 @@
 0.92,
 0.0
 ],
-"k": 0.841,
+"k": 0.652,
 "grip": "open"
 }
 },
@@ -14298,7 +14298,7 @@
 0.92,
 0.0
 ],
-"k": 0.89,
+"k": 0.702,
 "grip": "open"
 }
 },
@@ -14334,7 +14334,7 @@
 0.92,
 0.0
 ],
-"k": 0.932,
+"k": 0.75,
 "grip": "open"
 }
 },
@@ -14370,7 +14370,7 @@
 0.92,
 0.0
 ],
-"k": 0.965,
+"k": 0.796,
 "grip": "open"
 }
 },
@@ -14406,7 +14406,7 @@
 0.92,
 0.0
 ],
-"k": 0.988,
+"k": 0.838,
 "grip": "open"
 }
 },
@@ -14442,7 +14442,7 @@
 0.92,
 0.0
 ],
-"k": 0.999,
+"k": 0.877,
 "grip": "open"
 }
 },
@@ -14478,7 +14478,7 @@
 0.92,
 0.0
 ],
-"k": 1,
+"k": 0.912,
 "grip": "open"
 }
 },
@@ -14514,7 +14514,7 @@
 0.92,
 0.0
 ],
-"k": 1,
+"k": 0.942,
 "grip": "open"
 }
 },
@@ -14550,7 +14550,7 @@
 0.92,
 0.0
 ],
-"k": 1,
+"k": 0.967,
 "grip": "open"
 }
 },
@@ -14586,7 +14586,7 @@
 0.92,
 0.0
 ],
-"k": 1,
+"k": 0.985,
 "grip": "open"
 }
 },
@@ -14622,7 +14622,7 @@
 0.92,
 0.0
 ],
-"k": 1,
+"k": 0.996,
 "grip": "open"
 }
 },
@@ -15082,12 +15082,12 @@
 "reach2": {
 "pA": [
 -0.1,
-0.921,
+0.92,
 0.0
 ],
 "pB": [
 0.1,
-0.921,
+0.92,
 0.0
 ],
 "k": 1,
@@ -15117,13 +15117,13 @@
 },
 "reach2": {
 "pA": [
--0.101,
-0.921,
+-0.1,
+0.92,
 0.0
 ],
 "pB": [
-0.101,
-0.921,
+0.1,
+0.92,
 0.0
 ],
 "k": 1,
@@ -15153,13 +15153,13 @@
 },
 "reach2": {
 "pA": [
--0.101,
-0.921,
+-0.1,
+0.92,
 0.0
 ],
 "pB": [
-0.101,
-0.921,
+0.1,
+0.92,
 0.0
 ],
 "k": 1,
@@ -15189,13 +15189,13 @@
 },
 "reach2": {
 "pA": [
--0.101,
-0.922,
+-0.1,
+0.92,
 0.0
 ],
 "pB": [
-0.101,
-0.922,
+0.1,
+0.92,
 0.0
 ],
 "k": 1,
@@ -15225,13 +15225,13 @@
 },
 "reach2": {
 "pA": [
--0.102,
-0.922,
+-0.1,
+0.92,
 0.0
 ],
 "pB": [
-0.102,
-0.922,
+0.1,
+0.92,
 0.0
 ],
 "k": 1,
@@ -15261,13 +15261,13 @@
 },
 "reach2": {
 "pA": [
--0.102,
-0.923,
+-0.1,
+0.92,
 0.0
 ],
 "pB": [
-0.102,
-0.923,
+0.1,
+0.92,
 0.0
 ],
 "k": 1,
@@ -15297,13 +15297,13 @@
 },
 "reach2": {
 "pA": [
--0.102,
-0.923,
+-0.1,
+0.92,
 0.0
 ],
 "pB": [
-0.102,
-0.923,
+0.1,
+0.92,
 0.0
 ],
 "k": 1,
@@ -15333,13 +15333,13 @@
 },
 "reach2": {
 "pA": [
--0.103,
-0.924,
+-0.1,
+0.92,
 0.0
 ],
 "pB": [
-0.103,
-0.924,
+0.1,
+0.92,
 0.0
 ],
 "k": 1,
@@ -15369,13 +15369,13 @@
 },
 "reach2": {
 "pA": [
--0.103,
-0.925,
+-0.1,
+0.92,
 0.0
 ],
 "pB": [
-0.103,
-0.925,
+0.1,
+0.92,
 0.0
 ],
 "k": 1,
@@ -15405,13 +15405,13 @@
 },
 "reach2": {
 "pA": [
--0.103,
-0.925,
+-0.1,
+0.92,
 0.0
 ],
 "pB": [
-0.103,
-0.925,
+0.1,
+0.92,
 0.0
 ],
 "k": 1,
@@ -15441,13 +15441,13 @@
 },
 "reach2": {
 "pA": [
--0.104,
-0.926,
+-0.1,
+0.92,
 0.0
 ],
 "pB": [
-0.104,
-0.926,
+0.1,
+0.92,
 0.0
 ],
 "k": 1,
@@ -15477,13 +15477,13 @@
 },
 "reach2": {
 "pA": [
--0.104,
-0.926,
+-0.1,
+0.921,
 0.0
 ],
 "pB": [
-0.104,
-0.926,
+0.1,
+0.921,
 0.0
 ],
 "k": 1,
@@ -15513,13 +15513,13 @@
 },
 "reach2": {
 "pA": [
--0.104,
-0.926,
+-0.101,
+0.921,
 0.0
 ],
 "pB": [
-0.104,
-0.926,
+0.101,
+0.921,
 0.0
 ],
 "k": 1,
@@ -15549,13 +15549,13 @@
 },
 "reach2": {
 "pA": [
--0.105,
-0.927,
+-0.101,
+0.921,
 0.0
 ],
 "pB": [
-0.105,
-0.927,
+0.101,
+0.921,
 0.0
 ],
 "k": 1,
@@ -15585,13 +15585,13 @@
 },
 "reach2": {
 "pA": [
--0.105,
-0.927,
+-0.101,
+0.922,
 0.0
 ],
 "pB": [
-0.105,
-0.927,
+0.101,
+0.922,
 0.0
 ],
 "k": 1,
@@ -15606,6 +15606,474 @@
 "dir": 1,
 "f": 142,
 "lf": 72,
+"pace": 1.45,
+"seed": 5.62,
+"cast": {
+"era": "1850s",
+"outfit": "lady",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_lady",
+"height": 0.96,
+"hair": "wave",
+"skin": 0.46
+}
+},
+"reach2": {
+"pA": [
+-0.101,
+0.922,
+0.0
+],
+"pB": [
+0.101,
+0.922,
+0.0
+],
+"k": 1,
+"grip": "open"
+}
+},
+{
+"who": "youngwoman",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 143,
+"lf": 73,
+"pace": 1.45,
+"seed": 5.62,
+"cast": {
+"era": "1850s",
+"outfit": "lady",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_lady",
+"height": 0.96,
+"hair": "wave",
+"skin": 0.46
+}
+},
+"reach2": {
+"pA": [
+-0.102,
+0.922,
+0.0
+],
+"pB": [
+0.102,
+0.922,
+0.0
+],
+"k": 1,
+"grip": "open"
+}
+},
+{
+"who": "youngwoman",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 144,
+"lf": 74,
+"pace": 1.45,
+"seed": 5.62,
+"cast": {
+"era": "1850s",
+"outfit": "lady",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_lady",
+"height": 0.96,
+"hair": "wave",
+"skin": 0.46
+}
+},
+"reach2": {
+"pA": [
+-0.102,
+0.923,
+0.0
+],
+"pB": [
+0.102,
+0.923,
+0.0
+],
+"k": 1,
+"grip": "open"
+}
+},
+{
+"who": "youngwoman",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 145,
+"lf": 75,
+"pace": 1.45,
+"seed": 5.62,
+"cast": {
+"era": "1850s",
+"outfit": "lady",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_lady",
+"height": 0.96,
+"hair": "wave",
+"skin": 0.46
+}
+},
+"reach2": {
+"pA": [
+-0.102,
+0.923,
+0.0
+],
+"pB": [
+0.102,
+0.923,
+0.0
+],
+"k": 1,
+"grip": "open"
+}
+},
+{
+"who": "youngwoman",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 146,
+"lf": 76,
+"pace": 1.45,
+"seed": 5.62,
+"cast": {
+"era": "1850s",
+"outfit": "lady",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_lady",
+"height": 0.96,
+"hair": "wave",
+"skin": 0.46
+}
+},
+"reach2": {
+"pA": [
+-0.102,
+0.924,
+0.0
+],
+"pB": [
+0.102,
+0.924,
+0.0
+],
+"k": 1,
+"grip": "open"
+}
+},
+{
+"who": "youngwoman",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 147,
+"lf": 77,
+"pace": 1.45,
+"seed": 5.62,
+"cast": {
+"era": "1850s",
+"outfit": "lady",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_lady",
+"height": 0.96,
+"hair": "wave",
+"skin": 0.46
+}
+},
+"reach2": {
+"pA": [
+-0.103,
+0.924,
+0.0
+],
+"pB": [
+0.103,
+0.924,
+0.0
+],
+"k": 1,
+"grip": "open"
+}
+},
+{
+"who": "youngwoman",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 148,
+"lf": 78,
+"pace": 1.45,
+"seed": 5.62,
+"cast": {
+"era": "1850s",
+"outfit": "lady",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_lady",
+"height": 0.96,
+"hair": "wave",
+"skin": 0.46
+}
+},
+"reach2": {
+"pA": [
+-0.103,
+0.925,
+0.0
+],
+"pB": [
+0.103,
+0.925,
+0.0
+],
+"k": 1,
+"grip": "open"
+}
+},
+{
+"who": "youngwoman",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 149,
+"lf": 79,
+"pace": 1.45,
+"seed": 5.62,
+"cast": {
+"era": "1850s",
+"outfit": "lady",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_lady",
+"height": 0.96,
+"hair": "wave",
+"skin": 0.46
+}
+},
+"reach2": {
+"pA": [
+-0.103,
+0.925,
+0.0
+],
+"pB": [
+0.103,
+0.925,
+0.0
+],
+"k": 1,
+"grip": "open"
+}
+},
+{
+"who": "youngwoman",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 150,
+"lf": 80,
+"pace": 1.45,
+"seed": 5.62,
+"cast": {
+"era": "1850s",
+"outfit": "lady",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_lady",
+"height": 0.96,
+"hair": "wave",
+"skin": 0.46
+}
+},
+"reach2": {
+"pA": [
+-0.104,
+0.925,
+0.0
+],
+"pB": [
+0.104,
+0.925,
+0.0
+],
+"k": 1,
+"grip": "open"
+}
+},
+{
+"who": "youngwoman",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 151,
+"lf": 81,
+"pace": 1.45,
+"seed": 5.62,
+"cast": {
+"era": "1850s",
+"outfit": "lady",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_lady",
+"height": 0.96,
+"hair": "wave",
+"skin": 0.46
+}
+},
+"reach2": {
+"pA": [
+-0.104,
+0.926,
+0.0
+],
+"pB": [
+0.104,
+0.926,
+0.0
+],
+"k": 1,
+"grip": "open"
+}
+},
+{
+"who": "youngwoman",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 152,
+"lf": 82,
+"pace": 1.45,
+"seed": 5.62,
+"cast": {
+"era": "1850s",
+"outfit": "lady",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_lady",
+"height": 0.96,
+"hair": "wave",
+"skin": 0.46
+}
+},
+"reach2": {
+"pA": [
+-0.104,
+0.926,
+0.0
+],
+"pB": [
+0.104,
+0.926,
+0.0
+],
+"k": 1,
+"grip": "open"
+}
+},
+{
+"who": "youngwoman",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 153,
+"lf": 83,
+"pace": 1.45,
+"seed": 5.62,
+"cast": {
+"era": "1850s",
+"outfit": "lady",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_lady",
+"height": 0.96,
+"hair": "wave",
+"skin": 0.46
+}
+},
+"reach2": {
+"pA": [
+-0.104,
+0.926,
+0.0
+],
+"pB": [
+0.104,
+0.926,
+0.0
+],
+"k": 1,
+"grip": "open"
+}
+},
+{
+"who": "youngwoman",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 154,
+"lf": 84,
+"pace": 1.45,
+"seed": 5.62,
+"cast": {
+"era": "1850s",
+"outfit": "lady",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_lady",
+"height": 0.96,
+"hair": "wave",
+"skin": 0.46
+}
+},
+"reach2": {
+"pA": [
+-0.104,
+0.927,
+0.0
+],
+"pB": [
+0.104,
+0.927,
+0.0
+],
+"k": 1,
+"grip": "open"
+}
+},
+{
+"who": "youngwoman",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 155,
+"lf": 85,
 "pace": 1.45,
 "seed": 5.62,
 "cast": {
@@ -15640,8 +16108,116 @@
 "expr": "worried",
 "view": "front",
 "dir": 1,
-"f": 143,
-"lf": 73,
+"f": 156,
+"lf": 86,
+"pace": 1.45,
+"seed": 5.62,
+"cast": {
+"era": "1850s",
+"outfit": "lady",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_lady",
+"height": 0.96,
+"hair": "wave",
+"skin": 0.46
+}
+},
+"reach2": {
+"pA": [
+-0.105,
+0.927,
+0.0
+],
+"pB": [
+0.105,
+0.927,
+0.0
+],
+"k": 1,
+"grip": "open"
+}
+},
+{
+"who": "youngwoman",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 157,
+"lf": 87,
+"pace": 1.45,
+"seed": 5.62,
+"cast": {
+"era": "1850s",
+"outfit": "lady",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_lady",
+"height": 0.96,
+"hair": "wave",
+"skin": 0.46
+}
+},
+"reach2": {
+"pA": [
+-0.105,
+0.927,
+0.0
+],
+"pB": [
+0.105,
+0.927,
+0.0
+],
+"k": 1,
+"grip": "open"
+}
+},
+{
+"who": "youngwoman",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 158,
+"lf": 88,
+"pace": 1.45,
+"seed": 5.62,
+"cast": {
+"era": "1850s",
+"outfit": "lady",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_lady",
+"height": 0.96,
+"hair": "wave",
+"skin": 0.46
+}
+},
+"reach2": {
+"pA": [
+-0.105,
+0.927,
+0.0
+],
+"pB": [
+0.105,
+0.927,
+0.0
+],
+"k": 1,
+"grip": "open"
+}
+},
+{
+"who": "youngwoman",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 159,
+"lf": 89,
 "pace": 1.45,
 "seed": 5.62,
 "cast": {
@@ -16844,6 +17420,358 @@
 "dir": 1,
 "f": 152,
 "lf": 73,
+"pace": 1.45,
+"seed": 7.1,
+"cast": {
+"era": "1850s",
+"outfit": "gentleman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_gent",
+"height": 1.05,
+"hair": "curly",
+"skin": 0.66
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "shock",
+"view": "front",
+"dir": 1,
+"f": 153,
+"lf": 74,
+"pace": 1.45,
+"seed": 7.1,
+"cast": {
+"era": "1850s",
+"outfit": "gentleman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_gent",
+"height": 1.05,
+"hair": "curly",
+"skin": 0.66
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "shock",
+"view": "front",
+"dir": 1,
+"f": 154,
+"lf": 75,
+"pace": 1.45,
+"seed": 7.1,
+"cast": {
+"era": "1850s",
+"outfit": "gentleman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_gent",
+"height": 1.05,
+"hair": "curly",
+"skin": 0.66
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "shock",
+"view": "front",
+"dir": 1,
+"f": 155,
+"lf": 76,
+"pace": 1.45,
+"seed": 7.1,
+"cast": {
+"era": "1850s",
+"outfit": "gentleman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_gent",
+"height": 1.05,
+"hair": "curly",
+"skin": 0.66
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "shock",
+"view": "front",
+"dir": 1,
+"f": 156,
+"lf": 77,
+"pace": 1.45,
+"seed": 7.1,
+"cast": {
+"era": "1850s",
+"outfit": "gentleman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_gent",
+"height": 1.05,
+"hair": "curly",
+"skin": 0.66
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "shock",
+"view": "front",
+"dir": 1,
+"f": 157,
+"lf": 78,
+"pace": 1.45,
+"seed": 7.1,
+"cast": {
+"era": "1850s",
+"outfit": "gentleman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_gent",
+"height": 1.05,
+"hair": "curly",
+"skin": 0.66
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "shock",
+"view": "front",
+"dir": 1,
+"f": 158,
+"lf": 79,
+"pace": 1.45,
+"seed": 7.1,
+"cast": {
+"era": "1850s",
+"outfit": "gentleman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_gent",
+"height": 1.05,
+"hair": "curly",
+"skin": 0.66
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "shock",
+"view": "front",
+"dir": 1,
+"f": 159,
+"lf": 80,
+"pace": 1.45,
+"seed": 7.1,
+"cast": {
+"era": "1850s",
+"outfit": "gentleman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_gent",
+"height": 1.05,
+"hair": "curly",
+"skin": 0.66
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "shock",
+"view": "front",
+"dir": 1,
+"f": 160,
+"lf": 81,
+"pace": 1.45,
+"seed": 7.1,
+"cast": {
+"era": "1850s",
+"outfit": "gentleman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_gent",
+"height": 1.05,
+"hair": "curly",
+"skin": 0.66
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "shock",
+"view": "front",
+"dir": 1,
+"f": 161,
+"lf": 82,
+"pace": 1.45,
+"seed": 7.1,
+"cast": {
+"era": "1850s",
+"outfit": "gentleman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_gent",
+"height": 1.05,
+"hair": "curly",
+"skin": 0.66
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "shock",
+"view": "front",
+"dir": 1,
+"f": 162,
+"lf": 83,
+"pace": 1.45,
+"seed": 7.1,
+"cast": {
+"era": "1850s",
+"outfit": "gentleman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_gent",
+"height": 1.05,
+"hair": "curly",
+"skin": 0.66
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "shock",
+"view": "front",
+"dir": 1,
+"f": 163,
+"lf": 84,
+"pace": 1.45,
+"seed": 7.1,
+"cast": {
+"era": "1850s",
+"outfit": "gentleman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_gent",
+"height": 1.05,
+"hair": "curly",
+"skin": 0.66
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "shock",
+"view": "front",
+"dir": 1,
+"f": 164,
+"lf": 85,
+"pace": 1.45,
+"seed": 7.1,
+"cast": {
+"era": "1850s",
+"outfit": "gentleman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_gent",
+"height": 1.05,
+"hair": "curly",
+"skin": 0.66
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "shock",
+"view": "front",
+"dir": 1,
+"f": 165,
+"lf": 86,
+"pace": 1.45,
+"seed": 7.1,
+"cast": {
+"era": "1850s",
+"outfit": "gentleman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_gent",
+"height": 1.05,
+"hair": "curly",
+"skin": 0.66
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "shock",
+"view": "front",
+"dir": 1,
+"f": 166,
+"lf": 87,
+"pace": 1.45,
+"seed": 7.1,
+"cast": {
+"era": "1850s",
+"outfit": "gentleman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_gent",
+"height": 1.05,
+"hair": "curly",
+"skin": 0.66
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "shock",
+"view": "front",
+"dir": 1,
+"f": 167,
+"lf": 88,
+"pace": 1.45,
+"seed": 7.1,
+"cast": {
+"era": "1850s",
+"outfit": "gentleman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_gent",
+"height": 1.05,
+"hair": "curly",
+"skin": 0.66
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "shock",
+"view": "front",
+"dir": 1,
+"f": 168,
+"lf": 89,
 "pace": 1.45,
 "seed": 7.1,
 "cast": {
@@ -18047,6 +18975,358 @@
 }
 },
 {
+"who": "youngwoman",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 162,
+"lf": 74,
+"pace": 1.45,
+"seed": 2.17,
+"cast": {
+"era": "1850s",
+"outfit": "lady_rose",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_rose",
+"height": 0.94,
+"hair": "bun",
+"skin": 0.49
+}
+}
+},
+{
+"who": "youngwoman",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 163,
+"lf": 75,
+"pace": 1.45,
+"seed": 2.17,
+"cast": {
+"era": "1850s",
+"outfit": "lady_rose",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_rose",
+"height": 0.94,
+"hair": "bun",
+"skin": 0.49
+}
+}
+},
+{
+"who": "youngwoman",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 164,
+"lf": 76,
+"pace": 1.45,
+"seed": 2.17,
+"cast": {
+"era": "1850s",
+"outfit": "lady_rose",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_rose",
+"height": 0.94,
+"hair": "bun",
+"skin": 0.49
+}
+}
+},
+{
+"who": "youngwoman",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 165,
+"lf": 77,
+"pace": 1.45,
+"seed": 2.17,
+"cast": {
+"era": "1850s",
+"outfit": "lady_rose",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_rose",
+"height": 0.94,
+"hair": "bun",
+"skin": 0.49
+}
+}
+},
+{
+"who": "youngwoman",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 166,
+"lf": 78,
+"pace": 1.45,
+"seed": 2.17,
+"cast": {
+"era": "1850s",
+"outfit": "lady_rose",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_rose",
+"height": 0.94,
+"hair": "bun",
+"skin": 0.49
+}
+}
+},
+{
+"who": "youngwoman",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 167,
+"lf": 79,
+"pace": 1.45,
+"seed": 2.17,
+"cast": {
+"era": "1850s",
+"outfit": "lady_rose",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_rose",
+"height": 0.94,
+"hair": "bun",
+"skin": 0.49
+}
+}
+},
+{
+"who": "youngwoman",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 168,
+"lf": 80,
+"pace": 1.45,
+"seed": 2.17,
+"cast": {
+"era": "1850s",
+"outfit": "lady_rose",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_rose",
+"height": 0.94,
+"hair": "bun",
+"skin": 0.49
+}
+}
+},
+{
+"who": "youngwoman",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 169,
+"lf": 81,
+"pace": 1.45,
+"seed": 2.17,
+"cast": {
+"era": "1850s",
+"outfit": "lady_rose",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_rose",
+"height": 0.94,
+"hair": "bun",
+"skin": 0.49
+}
+}
+},
+{
+"who": "youngwoman",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 170,
+"lf": 82,
+"pace": 1.45,
+"seed": 2.17,
+"cast": {
+"era": "1850s",
+"outfit": "lady_rose",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_rose",
+"height": 0.94,
+"hair": "bun",
+"skin": 0.49
+}
+}
+},
+{
+"who": "youngwoman",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 171,
+"lf": 83,
+"pace": 1.45,
+"seed": 2.17,
+"cast": {
+"era": "1850s",
+"outfit": "lady_rose",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_rose",
+"height": 0.94,
+"hair": "bun",
+"skin": 0.49
+}
+}
+},
+{
+"who": "youngwoman",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 172,
+"lf": 84,
+"pace": 1.45,
+"seed": 2.17,
+"cast": {
+"era": "1850s",
+"outfit": "lady_rose",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_rose",
+"height": 0.94,
+"hair": "bun",
+"skin": 0.49
+}
+}
+},
+{
+"who": "youngwoman",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 173,
+"lf": 85,
+"pace": 1.45,
+"seed": 2.17,
+"cast": {
+"era": "1850s",
+"outfit": "lady_rose",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_rose",
+"height": 0.94,
+"hair": "bun",
+"skin": 0.49
+}
+}
+},
+{
+"who": "youngwoman",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 174,
+"lf": 86,
+"pace": 1.45,
+"seed": 2.17,
+"cast": {
+"era": "1850s",
+"outfit": "lady_rose",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_rose",
+"height": 0.94,
+"hair": "bun",
+"skin": 0.49
+}
+}
+},
+{
+"who": "youngwoman",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 175,
+"lf": 87,
+"pace": 1.45,
+"seed": 2.17,
+"cast": {
+"era": "1850s",
+"outfit": "lady_rose",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_rose",
+"height": 0.94,
+"hair": "bun",
+"skin": 0.49
+}
+}
+},
+{
+"who": "youngwoman",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 176,
+"lf": 88,
+"pace": 1.45,
+"seed": 2.17,
+"cast": {
+"era": "1850s",
+"outfit": "lady_rose",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_rose",
+"height": 0.94,
+"hair": "bun",
+"skin": 0.49
+}
+}
+},
+{
+"who": "youngwoman",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 177,
+"lf": 89,
+"pace": 1.45,
+"seed": 2.17,
+"cast": {
+"era": "1850s",
+"outfit": "lady_rose",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_rose",
+"height": 0.94,
+"hair": "bun",
+"skin": 0.49
+}
+}
+},
+{
 "who": "man",
 "act": "idle",
 "expr": "worried",
@@ -19235,6 +20515,358 @@
 }
 },
 {
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 147,
+"lf": 74,
+"pace": 1.45,
+"seed": 7.36,
+"cast": {
+"era": "1850s",
+"outfit": "dandy",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_dandy",
+"height": 1.02,
+"hair": "part",
+"skin": 0.38
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 148,
+"lf": 75,
+"pace": 1.45,
+"seed": 7.36,
+"cast": {
+"era": "1850s",
+"outfit": "dandy",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_dandy",
+"height": 1.02,
+"hair": "part",
+"skin": 0.38
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 149,
+"lf": 76,
+"pace": 1.45,
+"seed": 7.36,
+"cast": {
+"era": "1850s",
+"outfit": "dandy",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_dandy",
+"height": 1.02,
+"hair": "part",
+"skin": 0.38
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 150,
+"lf": 77,
+"pace": 1.45,
+"seed": 7.36,
+"cast": {
+"era": "1850s",
+"outfit": "dandy",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_dandy",
+"height": 1.02,
+"hair": "part",
+"skin": 0.38
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 151,
+"lf": 78,
+"pace": 1.45,
+"seed": 7.36,
+"cast": {
+"era": "1850s",
+"outfit": "dandy",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_dandy",
+"height": 1.02,
+"hair": "part",
+"skin": 0.38
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 152,
+"lf": 79,
+"pace": 1.45,
+"seed": 7.36,
+"cast": {
+"era": "1850s",
+"outfit": "dandy",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_dandy",
+"height": 1.02,
+"hair": "part",
+"skin": 0.38
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 153,
+"lf": 80,
+"pace": 1.45,
+"seed": 7.36,
+"cast": {
+"era": "1850s",
+"outfit": "dandy",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_dandy",
+"height": 1.02,
+"hair": "part",
+"skin": 0.38
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 154,
+"lf": 81,
+"pace": 1.45,
+"seed": 7.36,
+"cast": {
+"era": "1850s",
+"outfit": "dandy",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_dandy",
+"height": 1.02,
+"hair": "part",
+"skin": 0.38
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 155,
+"lf": 82,
+"pace": 1.45,
+"seed": 7.36,
+"cast": {
+"era": "1850s",
+"outfit": "dandy",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_dandy",
+"height": 1.02,
+"hair": "part",
+"skin": 0.38
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 156,
+"lf": 83,
+"pace": 1.45,
+"seed": 7.36,
+"cast": {
+"era": "1850s",
+"outfit": "dandy",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_dandy",
+"height": 1.02,
+"hair": "part",
+"skin": 0.38
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 157,
+"lf": 84,
+"pace": 1.45,
+"seed": 7.36,
+"cast": {
+"era": "1850s",
+"outfit": "dandy",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_dandy",
+"height": 1.02,
+"hair": "part",
+"skin": 0.38
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 158,
+"lf": 85,
+"pace": 1.45,
+"seed": 7.36,
+"cast": {
+"era": "1850s",
+"outfit": "dandy",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_dandy",
+"height": 1.02,
+"hair": "part",
+"skin": 0.38
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 159,
+"lf": 86,
+"pace": 1.45,
+"seed": 7.36,
+"cast": {
+"era": "1850s",
+"outfit": "dandy",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_dandy",
+"height": 1.02,
+"hair": "part",
+"skin": 0.38
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 160,
+"lf": 87,
+"pace": 1.45,
+"seed": 7.36,
+"cast": {
+"era": "1850s",
+"outfit": "dandy",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_dandy",
+"height": 1.02,
+"hair": "part",
+"skin": 0.38
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 161,
+"lf": 88,
+"pace": 1.45,
+"seed": 7.36,
+"cast": {
+"era": "1850s",
+"outfit": "dandy",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_dandy",
+"height": 1.02,
+"hair": "part",
+"skin": 0.38
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 162,
+"lf": 89,
+"pace": 1.45,
+"seed": 7.36,
+"cast": {
+"era": "1850s",
+"outfit": "dandy",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_dandy",
+"height": 1.02,
+"hair": "part",
+"skin": 0.38
+}
+}
+},
+{
 "who": "kid",
 "act": "idle",
 "expr": "shock",
@@ -20408,6 +22040,358 @@
 "dir": 1,
 "f": 155,
 "lf": 73,
+"pace": 1.45,
+"seed": 8.44,
+"cast": {
+"era": "1850s",
+"outfit": "child",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_kid",
+"height": 1.0,
+"hair": "kid",
+"skin": 0.33
+}
+}
+},
+{
+"who": "kid",
+"act": "idle",
+"expr": "shock",
+"view": "front",
+"dir": 1,
+"f": 156,
+"lf": 74,
+"pace": 1.45,
+"seed": 8.44,
+"cast": {
+"era": "1850s",
+"outfit": "child",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_kid",
+"height": 1.0,
+"hair": "kid",
+"skin": 0.33
+}
+}
+},
+{
+"who": "kid",
+"act": "idle",
+"expr": "shock",
+"view": "front",
+"dir": 1,
+"f": 157,
+"lf": 75,
+"pace": 1.45,
+"seed": 8.44,
+"cast": {
+"era": "1850s",
+"outfit": "child",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_kid",
+"height": 1.0,
+"hair": "kid",
+"skin": 0.33
+}
+}
+},
+{
+"who": "kid",
+"act": "idle",
+"expr": "shock",
+"view": "front",
+"dir": 1,
+"f": 158,
+"lf": 76,
+"pace": 1.45,
+"seed": 8.44,
+"cast": {
+"era": "1850s",
+"outfit": "child",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_kid",
+"height": 1.0,
+"hair": "kid",
+"skin": 0.33
+}
+}
+},
+{
+"who": "kid",
+"act": "idle",
+"expr": "shock",
+"view": "front",
+"dir": 1,
+"f": 159,
+"lf": 77,
+"pace": 1.45,
+"seed": 8.44,
+"cast": {
+"era": "1850s",
+"outfit": "child",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_kid",
+"height": 1.0,
+"hair": "kid",
+"skin": 0.33
+}
+}
+},
+{
+"who": "kid",
+"act": "idle",
+"expr": "shock",
+"view": "front",
+"dir": 1,
+"f": 160,
+"lf": 78,
+"pace": 1.45,
+"seed": 8.44,
+"cast": {
+"era": "1850s",
+"outfit": "child",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_kid",
+"height": 1.0,
+"hair": "kid",
+"skin": 0.33
+}
+}
+},
+{
+"who": "kid",
+"act": "idle",
+"expr": "shock",
+"view": "front",
+"dir": 1,
+"f": 161,
+"lf": 79,
+"pace": 1.45,
+"seed": 8.44,
+"cast": {
+"era": "1850s",
+"outfit": "child",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_kid",
+"height": 1.0,
+"hair": "kid",
+"skin": 0.33
+}
+}
+},
+{
+"who": "kid",
+"act": "idle",
+"expr": "shock",
+"view": "front",
+"dir": 1,
+"f": 162,
+"lf": 80,
+"pace": 1.45,
+"seed": 8.44,
+"cast": {
+"era": "1850s",
+"outfit": "child",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_kid",
+"height": 1.0,
+"hair": "kid",
+"skin": 0.33
+}
+}
+},
+{
+"who": "kid",
+"act": "idle",
+"expr": "shock",
+"view": "front",
+"dir": 1,
+"f": 163,
+"lf": 81,
+"pace": 1.45,
+"seed": 8.44,
+"cast": {
+"era": "1850s",
+"outfit": "child",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_kid",
+"height": 1.0,
+"hair": "kid",
+"skin": 0.33
+}
+}
+},
+{
+"who": "kid",
+"act": "idle",
+"expr": "shock",
+"view": "front",
+"dir": 1,
+"f": 164,
+"lf": 82,
+"pace": 1.45,
+"seed": 8.44,
+"cast": {
+"era": "1850s",
+"outfit": "child",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_kid",
+"height": 1.0,
+"hair": "kid",
+"skin": 0.33
+}
+}
+},
+{
+"who": "kid",
+"act": "idle",
+"expr": "shock",
+"view": "front",
+"dir": 1,
+"f": 165,
+"lf": 83,
+"pace": 1.45,
+"seed": 8.44,
+"cast": {
+"era": "1850s",
+"outfit": "child",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_kid",
+"height": 1.0,
+"hair": "kid",
+"skin": 0.33
+}
+}
+},
+{
+"who": "kid",
+"act": "idle",
+"expr": "shock",
+"view": "front",
+"dir": 1,
+"f": 166,
+"lf": 84,
+"pace": 1.45,
+"seed": 8.44,
+"cast": {
+"era": "1850s",
+"outfit": "child",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_kid",
+"height": 1.0,
+"hair": "kid",
+"skin": 0.33
+}
+}
+},
+{
+"who": "kid",
+"act": "idle",
+"expr": "shock",
+"view": "front",
+"dir": 1,
+"f": 167,
+"lf": 85,
+"pace": 1.45,
+"seed": 8.44,
+"cast": {
+"era": "1850s",
+"outfit": "child",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_kid",
+"height": 1.0,
+"hair": "kid",
+"skin": 0.33
+}
+}
+},
+{
+"who": "kid",
+"act": "idle",
+"expr": "shock",
+"view": "front",
+"dir": 1,
+"f": 168,
+"lf": 86,
+"pace": 1.45,
+"seed": 8.44,
+"cast": {
+"era": "1850s",
+"outfit": "child",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_kid",
+"height": 1.0,
+"hair": "kid",
+"skin": 0.33
+}
+}
+},
+{
+"who": "kid",
+"act": "idle",
+"expr": "shock",
+"view": "front",
+"dir": 1,
+"f": 169,
+"lf": 87,
+"pace": 1.45,
+"seed": 8.44,
+"cast": {
+"era": "1850s",
+"outfit": "child",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_kid",
+"height": 1.0,
+"hair": "kid",
+"skin": 0.33
+}
+}
+},
+{
+"who": "kid",
+"act": "idle",
+"expr": "shock",
+"view": "front",
+"dir": 1,
+"f": 170,
+"lf": 88,
+"pace": 1.45,
+"seed": 8.44,
+"cast": {
+"era": "1850s",
+"outfit": "child",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_kid",
+"height": 1.0,
+"hair": "kid",
+"skin": 0.33
+}
+}
+},
+{
+"who": "kid",
+"act": "idle",
+"expr": "shock",
+"view": "front",
+"dir": 1,
+"f": 171,
+"lf": 89,
 "pace": 1.45,
 "seed": 8.44,
 "cast": {
@@ -21613,6 +23597,358 @@
 {
 "who": "man",
 "act": "idle",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 164,
+"lf": 74,
+"pace": 1.45,
+"seed": 5.16,
+"cast": {
+"era": "1850s",
+"outfit": "worker",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_porter",
+"height": 1.03,
+"hair": "part",
+"skin": 0.8
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 165,
+"lf": 75,
+"pace": 1.45,
+"seed": 5.16,
+"cast": {
+"era": "1850s",
+"outfit": "worker",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_porter",
+"height": 1.03,
+"hair": "part",
+"skin": 0.8
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 166,
+"lf": 76,
+"pace": 1.45,
+"seed": 5.16,
+"cast": {
+"era": "1850s",
+"outfit": "worker",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_porter",
+"height": 1.03,
+"hair": "part",
+"skin": 0.8
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 167,
+"lf": 77,
+"pace": 1.45,
+"seed": 5.16,
+"cast": {
+"era": "1850s",
+"outfit": "worker",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_porter",
+"height": 1.03,
+"hair": "part",
+"skin": 0.8
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 168,
+"lf": 78,
+"pace": 1.45,
+"seed": 5.16,
+"cast": {
+"era": "1850s",
+"outfit": "worker",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_porter",
+"height": 1.03,
+"hair": "part",
+"skin": 0.8
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 169,
+"lf": 79,
+"pace": 1.45,
+"seed": 5.16,
+"cast": {
+"era": "1850s",
+"outfit": "worker",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_porter",
+"height": 1.03,
+"hair": "part",
+"skin": 0.8
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 170,
+"lf": 80,
+"pace": 1.45,
+"seed": 5.16,
+"cast": {
+"era": "1850s",
+"outfit": "worker",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_porter",
+"height": 1.03,
+"hair": "part",
+"skin": 0.8
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 171,
+"lf": 81,
+"pace": 1.45,
+"seed": 5.16,
+"cast": {
+"era": "1850s",
+"outfit": "worker",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_porter",
+"height": 1.03,
+"hair": "part",
+"skin": 0.8
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 172,
+"lf": 82,
+"pace": 1.45,
+"seed": 5.16,
+"cast": {
+"era": "1850s",
+"outfit": "worker",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_porter",
+"height": 1.03,
+"hair": "part",
+"skin": 0.8
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 173,
+"lf": 83,
+"pace": 1.45,
+"seed": 5.16,
+"cast": {
+"era": "1850s",
+"outfit": "worker",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_porter",
+"height": 1.03,
+"hair": "part",
+"skin": 0.8
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 174,
+"lf": 84,
+"pace": 1.45,
+"seed": 5.16,
+"cast": {
+"era": "1850s",
+"outfit": "worker",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_porter",
+"height": 1.03,
+"hair": "part",
+"skin": 0.8
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 175,
+"lf": 85,
+"pace": 1.45,
+"seed": 5.16,
+"cast": {
+"era": "1850s",
+"outfit": "worker",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_porter",
+"height": 1.03,
+"hair": "part",
+"skin": 0.8
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 176,
+"lf": 86,
+"pace": 1.45,
+"seed": 5.16,
+"cast": {
+"era": "1850s",
+"outfit": "worker",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_porter",
+"height": 1.03,
+"hair": "part",
+"skin": 0.8
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 177,
+"lf": 87,
+"pace": 1.45,
+"seed": 5.16,
+"cast": {
+"era": "1850s",
+"outfit": "worker",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_porter",
+"height": 1.03,
+"hair": "part",
+"skin": 0.8
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 178,
+"lf": 88,
+"pace": 1.45,
+"seed": 5.16,
+"cast": {
+"era": "1850s",
+"outfit": "worker",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_porter",
+"height": 1.03,
+"hair": "part",
+"skin": 0.8
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "surprised",
+"view": "front",
+"dir": 1,
+"f": 179,
+"lf": 89,
+"pace": 1.45,
+"seed": 5.16,
+"cast": {
+"era": "1850s",
+"outfit": "worker",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_porter",
+"height": 1.03,
+"hair": "part",
+"skin": 0.8
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
 "expr": "worried",
 "view": "front",
 "dir": 1,
@@ -22804,6 +25140,358 @@
 "expr": "worried",
 "view": "front",
 "dir": 1,
+"f": 149,
+"lf": 74,
+"pace": 1.45,
+"seed": 5.05,
+"cast": {
+"era": "1850s",
+"outfit": "showman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_showman",
+"height": 1.06,
+"hair": "slick",
+"skin": 0.71
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 150,
+"lf": 75,
+"pace": 1.45,
+"seed": 5.05,
+"cast": {
+"era": "1850s",
+"outfit": "showman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_showman",
+"height": 1.06,
+"hair": "slick",
+"skin": 0.71
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 151,
+"lf": 76,
+"pace": 1.45,
+"seed": 5.05,
+"cast": {
+"era": "1850s",
+"outfit": "showman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_showman",
+"height": 1.06,
+"hair": "slick",
+"skin": 0.71
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 152,
+"lf": 77,
+"pace": 1.45,
+"seed": 5.05,
+"cast": {
+"era": "1850s",
+"outfit": "showman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_showman",
+"height": 1.06,
+"hair": "slick",
+"skin": 0.71
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 153,
+"lf": 78,
+"pace": 1.45,
+"seed": 5.05,
+"cast": {
+"era": "1850s",
+"outfit": "showman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_showman",
+"height": 1.06,
+"hair": "slick",
+"skin": 0.71
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 154,
+"lf": 79,
+"pace": 1.45,
+"seed": 5.05,
+"cast": {
+"era": "1850s",
+"outfit": "showman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_showman",
+"height": 1.06,
+"hair": "slick",
+"skin": 0.71
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 155,
+"lf": 80,
+"pace": 1.45,
+"seed": 5.05,
+"cast": {
+"era": "1850s",
+"outfit": "showman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_showman",
+"height": 1.06,
+"hair": "slick",
+"skin": 0.71
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 156,
+"lf": 81,
+"pace": 1.45,
+"seed": 5.05,
+"cast": {
+"era": "1850s",
+"outfit": "showman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_showman",
+"height": 1.06,
+"hair": "slick",
+"skin": 0.71
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 157,
+"lf": 82,
+"pace": 1.45,
+"seed": 5.05,
+"cast": {
+"era": "1850s",
+"outfit": "showman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_showman",
+"height": 1.06,
+"hair": "slick",
+"skin": 0.71
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 158,
+"lf": 83,
+"pace": 1.45,
+"seed": 5.05,
+"cast": {
+"era": "1850s",
+"outfit": "showman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_showman",
+"height": 1.06,
+"hair": "slick",
+"skin": 0.71
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 159,
+"lf": 84,
+"pace": 1.45,
+"seed": 5.05,
+"cast": {
+"era": "1850s",
+"outfit": "showman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_showman",
+"height": 1.06,
+"hair": "slick",
+"skin": 0.71
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 160,
+"lf": 85,
+"pace": 1.45,
+"seed": 5.05,
+"cast": {
+"era": "1850s",
+"outfit": "showman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_showman",
+"height": 1.06,
+"hair": "slick",
+"skin": 0.71
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 161,
+"lf": 86,
+"pace": 1.45,
+"seed": 5.05,
+"cast": {
+"era": "1850s",
+"outfit": "showman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_showman",
+"height": 1.06,
+"hair": "slick",
+"skin": 0.71
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 162,
+"lf": 87,
+"pace": 1.45,
+"seed": 5.05,
+"cast": {
+"era": "1850s",
+"outfit": "showman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_showman",
+"height": 1.06,
+"hair": "slick",
+"skin": 0.71
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 163,
+"lf": 88,
+"pace": 1.45,
+"seed": 5.05,
+"cast": {
+"era": "1850s",
+"outfit": "showman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_showman",
+"height": 1.06,
+"hair": "slick",
+"skin": 0.71
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 164,
+"lf": 89,
+"pace": 1.45,
+"seed": 5.05,
+"cast": {
+"era": "1850s",
+"outfit": "showman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_showman",
+"height": 1.06,
+"hair": "slick",
+"skin": 0.71
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
 "f": 104,
 "lf": 20,
 "pace": 1.45,
@@ -23972,6 +26660,358 @@
 "dir": 1,
 "f": 157,
 "lf": 73,
+"pace": 1.45,
+"seed": 7.73,
+"cast": {
+"era": "1850s",
+"outfit": "gentleman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_clerk",
+"height": 0.99,
+"hair": "part",
+"skin": 0.62
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 158,
+"lf": 74,
+"pace": 1.45,
+"seed": 7.73,
+"cast": {
+"era": "1850s",
+"outfit": "gentleman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_clerk",
+"height": 0.99,
+"hair": "part",
+"skin": 0.62
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 159,
+"lf": 75,
+"pace": 1.45,
+"seed": 7.73,
+"cast": {
+"era": "1850s",
+"outfit": "gentleman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_clerk",
+"height": 0.99,
+"hair": "part",
+"skin": 0.62
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 160,
+"lf": 76,
+"pace": 1.45,
+"seed": 7.73,
+"cast": {
+"era": "1850s",
+"outfit": "gentleman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_clerk",
+"height": 0.99,
+"hair": "part",
+"skin": 0.62
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 161,
+"lf": 77,
+"pace": 1.45,
+"seed": 7.73,
+"cast": {
+"era": "1850s",
+"outfit": "gentleman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_clerk",
+"height": 0.99,
+"hair": "part",
+"skin": 0.62
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 162,
+"lf": 78,
+"pace": 1.45,
+"seed": 7.73,
+"cast": {
+"era": "1850s",
+"outfit": "gentleman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_clerk",
+"height": 0.99,
+"hair": "part",
+"skin": 0.62
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 163,
+"lf": 79,
+"pace": 1.45,
+"seed": 7.73,
+"cast": {
+"era": "1850s",
+"outfit": "gentleman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_clerk",
+"height": 0.99,
+"hair": "part",
+"skin": 0.62
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 164,
+"lf": 80,
+"pace": 1.45,
+"seed": 7.73,
+"cast": {
+"era": "1850s",
+"outfit": "gentleman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_clerk",
+"height": 0.99,
+"hair": "part",
+"skin": 0.62
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 165,
+"lf": 81,
+"pace": 1.45,
+"seed": 7.73,
+"cast": {
+"era": "1850s",
+"outfit": "gentleman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_clerk",
+"height": 0.99,
+"hair": "part",
+"skin": 0.62
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 166,
+"lf": 82,
+"pace": 1.45,
+"seed": 7.73,
+"cast": {
+"era": "1850s",
+"outfit": "gentleman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_clerk",
+"height": 0.99,
+"hair": "part",
+"skin": 0.62
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 167,
+"lf": 83,
+"pace": 1.45,
+"seed": 7.73,
+"cast": {
+"era": "1850s",
+"outfit": "gentleman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_clerk",
+"height": 0.99,
+"hair": "part",
+"skin": 0.62
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 168,
+"lf": 84,
+"pace": 1.45,
+"seed": 7.73,
+"cast": {
+"era": "1850s",
+"outfit": "gentleman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_clerk",
+"height": 0.99,
+"hair": "part",
+"skin": 0.62
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 169,
+"lf": 85,
+"pace": 1.45,
+"seed": 7.73,
+"cast": {
+"era": "1850s",
+"outfit": "gentleman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_clerk",
+"height": 0.99,
+"hair": "part",
+"skin": 0.62
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 170,
+"lf": 86,
+"pace": 1.45,
+"seed": 7.73,
+"cast": {
+"era": "1850s",
+"outfit": "gentleman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_clerk",
+"height": 0.99,
+"hair": "part",
+"skin": 0.62
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 171,
+"lf": 87,
+"pace": 1.45,
+"seed": 7.73,
+"cast": {
+"era": "1850s",
+"outfit": "gentleman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_clerk",
+"height": 0.99,
+"hair": "part",
+"skin": 0.62
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 172,
+"lf": 88,
+"pace": 1.45,
+"seed": 7.73,
+"cast": {
+"era": "1850s",
+"outfit": "gentleman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_clerk",
+"height": 0.99,
+"hair": "part",
+"skin": 0.62
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 173,
+"lf": 89,
 "pace": 1.45,
 "seed": 7.73,
 "cast": {
@@ -26914,42 +29954,6 @@
 {
 "who": "man",
 "act": "idle",
-"expr": "shock",
-"view": "front",
-"dir": 1,
-"f": 148,
-"lf": 78,
-"pace": 1.45,
-"seed": 9.07,
-"cast": {
-"era": "1850s",
-"outfit": "worker",
-"body": {
-"hairCol": "#3a2a22",
-"seed": "otis_hand",
-"height": 1.0,
-"hair": "part",
-"skin": 0.43
-}
-},
-"reach2": {
-"pA": [
--0.12,
-0.95,
-0.0
-],
-"pB": [
-0.12,
-0.95,
-0.0
-],
-"k": 0.75,
-"grip": "open"
-}
-},
-{
-"who": "man",
-"act": "idle",
 "expr": "smirk",
 "view": "front",
 "dir": 1,
@@ -28583,6 +31587,28 @@
 "dir": 1,
 "f": 140,
 "lf": 70,
+"pace": 1.45,
+"seed": 5.62,
+"cast": {
+"era": "1850s",
+"outfit": "lady",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_lady",
+"height": 0.96,
+"hair": "wave",
+"skin": 0.46
+}
+}
+},
+{
+"who": "youngwoman",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 141,
+"lf": 71,
 "pace": 1.45,
 "seed": 5.62,
 "cast": {
@@ -29705,6 +32731,28 @@
 "dir": 1,
 "f": 149,
 "lf": 70,
+"pace": 1.45,
+"seed": 7.1,
+"cast": {
+"era": "1850s",
+"outfit": "gentleman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_gent",
+"height": 1.05,
+"hair": "curly",
+"skin": 0.66
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 150,
+"lf": 71,
 "pace": 1.45,
 "seed": 7.1,
 "cast": {
@@ -30842,6 +33890,28 @@
 }
 },
 {
+"who": "youngwoman",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 159,
+"lf": 71,
+"pace": 1.45,
+"seed": 2.17,
+"cast": {
+"era": "1850s",
+"outfit": "lady_rose",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_rose",
+"height": 0.94,
+"hair": "bun",
+"skin": 0.49
+}
+}
+},
+{
 "who": "man",
 "act": "idle",
 "expr": "worried",
@@ -31964,6 +35034,28 @@
 }
 },
 {
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 144,
+"lf": 71,
+"pace": 1.45,
+"seed": 7.36,
+"cast": {
+"era": "1850s",
+"outfit": "dandy",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_dandy",
+"height": 1.02,
+"hair": "part",
+"skin": 0.38
+}
+}
+},
+{
 "who": "kid",
 "act": "idle",
 "expr": "worried",
@@ -33071,6 +36163,28 @@
 "dir": 1,
 "f": 152,
 "lf": 70,
+"pace": 1.45,
+"seed": 8.44,
+"cast": {
+"era": "1850s",
+"outfit": "child",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_kid",
+"height": 1.0,
+"hair": "kid",
+"skin": 0.33
+}
+}
+},
+{
+"who": "kid",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 153,
+"lf": 71,
 "pace": 1.45,
 "seed": 8.44,
 "cast": {
@@ -34213,6 +37327,28 @@
 "expr": "worried",
 "view": "front",
 "dir": 1,
+"f": 161,
+"lf": 71,
+"pace": 1.45,
+"seed": 5.16,
+"cast": {
+"era": "1850s",
+"outfit": "worker",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_porter",
+"height": 1.03,
+"hair": "part",
+"skin": 0.8
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
 "f": 95,
 "lf": 20,
 "pace": 1.45,
@@ -35315,6 +38451,28 @@
 "dir": 1,
 "f": 145,
 "lf": 70,
+"pace": 1.45,
+"seed": 5.05,
+"cast": {
+"era": "1850s",
+"outfit": "showman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_showman",
+"height": 1.06,
+"hair": "slick",
+"skin": 0.71
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 146,
+"lf": 71,
 "pace": 1.45,
 "seed": 5.05,
 "cast": {
@@ -36454,6 +39612,28 @@
 {
 "who": "man",
 "act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"f": 155,
+"lf": 71,
+"pace": 1.45,
+"seed": 7.73,
+"cast": {
+"era": "1850s",
+"outfit": "gentleman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_clerk",
+"height": 0.99,
+"hair": "part",
+"skin": 0.62
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
 "expr": "neutral",
 "view": "back",
 "dir": 1,
@@ -37559,6 +40739,28 @@
 "dir": 1,
 "f": 140,
 "lf": 70,
+"pace": 1.45,
+"seed": 4.39,
+"cast": {
+"era": "1850s",
+"outfit": "inventor",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis",
+"height": 1.04,
+"hair": "part",
+"skin": 0.64
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "back",
+"dir": 1,
+"f": 141,
+"lf": 71,
 "pace": 1.45,
 "seed": 4.39,
 "cast": {
@@ -41489,6 +44691,42 @@
 {
 "who": "youngwoman",
 "act": "idle",
+"expr": "shock",
+"view": "back",
+"dir": 1,
+"f": 118,
+"lf": 48,
+"pace": 1.45,
+"seed": 5.62,
+"cast": {
+"era": "1850s",
+"outfit": "lady",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_lady",
+"height": 0.96,
+"hair": "wave",
+"skin": 0.46
+}
+},
+"reach2": {
+"pA": [
+-0.105,
+0.927,
+0.0
+],
+"pB": [
+0.105,
+0.927,
+0.0
+],
+"k": 1,
+"grip": "open"
+}
+},
+{
+"who": "youngwoman",
+"act": "idle",
 "expr": "worried",
 "view": "back",
 "dir": 1,
@@ -42495,6 +45733,42 @@
 }
 },
 {
+"who": "youngwoman",
+"act": "idle",
+"expr": "shock",
+"view": "back",
+"dir": 1,
+"f": 127,
+"lf": 48,
+"pace": 1.45,
+"seed": 2.17,
+"cast": {
+"era": "1850s",
+"outfit": "lady_rose",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_rose",
+"height": 0.94,
+"hair": "bun",
+"skin": 0.49
+}
+},
+"reach2": {
+"pA": [
+-0.105,
+0.927,
+0.0
+],
+"pB": [
+0.105,
+0.927,
+0.0
+],
+"k": 1,
+"grip": "open"
+}
+},
+{
 "who": "man",
 "act": "idle",
 "expr": "shock",
@@ -43096,6 +46370,28 @@
 "dir": 1,
 "f": 135,
 "lf": 47,
+"pace": 1.45,
+"seed": 7.36,
+"cast": {
+"era": "1850s",
+"outfit": "dandy",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_dandy",
+"height": 1.02,
+"hair": "part",
+"skin": 0.38
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "shock",
+"view": "back",
+"dir": 1,
+"f": 136,
+"lf": 48,
 "pace": 1.45,
 "seed": 7.36,
 "cast": {
@@ -43867,6 +47163,33 @@
 "k": 0.249
 },
 {
+"who": "man",
+"act": "bounce",
+"expr": "shock",
+"view": "back",
+"dir": 1,
+"f": 121,
+"lf": 48,
+"pace": 1.45,
+"seed": 7.1,
+"cast": {
+"era": "1850s",
+"outfit": "gentleman",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_gent",
+"height": 1.05,
+"hair": "curly",
+"skin": 0.66
+}
+},
+"from": {
+"act": "shrug",
+"expr": "shock"
+},
+"k": 0.25
+},
+{
 "who": "kid",
 "act": "idle",
 "expr": "worried",
@@ -44875,6 +48198,42 @@
 }
 },
 {
+"who": "kid",
+"act": "idle",
+"expr": "shock",
+"view": "back",
+"dir": 1,
+"f": 130,
+"lf": 48,
+"pace": 1.45,
+"seed": 8.44,
+"cast": {
+"era": "1850s",
+"outfit": "child",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_kid",
+"height": 1.0,
+"hair": "kid",
+"skin": 0.33
+}
+},
+"reach2": {
+"pA": [
+-0.105,
+0.927,
+0.0
+],
+"pB": [
+0.105,
+0.927,
+0.0
+],
+"k": 1,
+"grip": "open"
+}
+},
+{
 "who": "man",
 "act": "cheer",
 "expr": "worried",
@@ -45753,6 +49112,47 @@
 0.0
 ],
 "k": 0.249,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "shock",
+"view": "front",
+"dir": 1,
+"f": 125,
+"lf": 48,
+"pace": 1.45,
+"seed": 4.39,
+"cast": {
+"era": "1850s",
+"outfit": "inventor",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis",
+"height": 1.04,
+"hair": "part",
+"skin": 0.64
+}
+},
+"from": {
+"act": "cheer",
+"expr": "shock"
+},
+"k": 0.25,
+"reach2": {
+"pA": [
+-0.36,
+0.58,
+0.0
+],
+"pB": [
+0.36,
+0.58,
+0.0
+],
+"k": 0.25,
 "grip": "fist"
 }
 },
@@ -46908,6 +50308,47 @@
 "who": "man",
 "act": "idle",
 "expr": "shock",
+"view": "side",
+"dir": -1,
+"f": 118,
+"lf": 48,
+"pace": 1.45,
+"seed": 3.31,
+"cast": {
+"era": "1850s",
+"outfit": "worker",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis_cutter",
+"height": 1.0,
+"hair": "curly",
+"skin": 0.56
+}
+},
+"from": {
+"act": "lean",
+"expr": "shock"
+},
+"k": 1,
+"reach2": {
+"pA": [
+-0.161,
+0.598,
+0.0
+],
+"pB": [
+-0.3,
+0.5,
+0.0
+],
+"k": 1,
+"grip": "fist"
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "shock",
 "view": "front",
 "dir": 1,
 "f": 90,
@@ -46929,7 +50370,7 @@
 "act": "cheer",
 "expr": "shock"
 },
-"k": 0.249,
+"k": 0.25,
 "reach2": {
 "pA": [
 -0.36,
@@ -46941,7 +50382,7 @@
 0.58,
 0.0
 ],
-"k": 0.249,
+"k": 0.25,
 "grip": "fist"
 }
 },
@@ -46970,7 +50411,7 @@
 "act": "cheer",
 "expr": "shock"
 },
-"k": 0.263,
+"k": 0.264,
 "reach2": {
 "pA": [
 -0.36,
@@ -46982,7 +50423,7 @@
 0.58,
 0.0
 ],
-"k": 0.263,
+"k": 0.264,
 "grip": "fist"
 }
 },
@@ -47052,7 +50493,7 @@
 "act": "cheer",
 "expr": "shock"
 },
-"k": 0.358,
+"k": 0.359,
 "reach2": {
 "pA": [
 -0.36,
@@ -47064,7 +50505,7 @@
 0.58,
 0.0
 ],
-"k": 0.358,
+"k": 0.359,
 "grip": "fist"
 }
 },
@@ -47134,7 +50575,7 @@
 "act": "cheer",
 "expr": "shock"
 },
-"k": 0.513,
+"k": 0.514,
 "reach2": {
 "pA": [
 -0.36,
@@ -47146,7 +50587,7 @@
 0.58,
 0.0
 ],
-"k": 0.513,
+"k": 0.514,
 "grip": "open"
 }
 },
@@ -48341,47 +51782,6 @@
 },
 {
 "who": "man",
-"act": "proud",
-"expr": "shock",
-"view": "front",
-"dir": 1,
-"f": 125,
-"lf": 55,
-"pace": 1.45,
-"seed": 4.39,
-"cast": {
-"era": "1850s",
-"outfit": "inventor",
-"body": {
-"hairCol": "#3a2a22",
-"seed": "otis",
-"height": 1.04,
-"hair": "part",
-"skin": 0.64
-}
-},
-"from": {
-"act": "idle",
-"expr": "shock"
-},
-"k": 0.25,
-"reach2": {
-"pA": [
--0.36,
-0.58,
-0.0
-],
-"pB": [
-0.36,
-0.58,
-0.0
-],
-"k": 0.75,
-"grip": "open"
-}
-},
-{
-"who": "man",
 "act": "present",
 "expr": "happy",
 "view": "front",
@@ -49488,6 +52888,28 @@
 "dir": 1,
 "f": 152,
 "lf": 70,
+"pace": 1.45,
+"seed": 4.39,
+"cast": {
+"era": "1850s",
+"outfit": "inventor",
+"body": {
+"hairCol": "#3a2a22",
+"seed": "otis",
+"height": 1.04,
+"hair": "part",
+"skin": 0.64
+}
+}
+},
+{
+"who": "man",
+"act": "present",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"f": 153,
+"lf": 71,
 "pace": 1.45,
 "seed": 4.39,
 "cast": {
@@ -60191,28 +63613,6 @@
 "dir": 1,
 "f": 142,
 "lf": 66,
-"pace": 1.45,
-"seed": 9.58,
-"cast": {
-"era": "today",
-"outfit": "blazer",
-"body": {
-"hairCol": "#3a2a22",
-"seed": "otis_rider",
-"height": 0.97,
-"skin": 0.42,
-"hair": "bob"
-}
-}
-},
-{
-"who": "youngwoman",
-"act": "walk",
-"expr": "neutral",
-"view": "back",
-"dir": 1,
-"f": 143,
-"lf": 67,
 "pace": 1.45,
 "seed": 9.58,
 "cast": {

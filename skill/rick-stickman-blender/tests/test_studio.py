@@ -28,6 +28,11 @@ def test_direction_lint_time_claim():
     row['comparison'] = True; assert not any('time claim' in q for q in direction.lint(dict(sentences=[row])))
 
 
+def test_a_year_gets_the_time_it_takes_to_say():
+    import story_intel as si
+    w = lambda t: (lambda q: q['t1'] - q['t0'])(si.timing([t])[0][0]['words'][1])
+    assert si.spoken('In 1854, 1900 and 1905') == 'In eighteen fifty four, nineteen hundred and nineteen oh five'; assert w('In 1854') > 2 * w('In rope')
+
 if __name__ == '__main__':
     n = 0
     for k, f in list(globals().items()):

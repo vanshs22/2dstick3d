@@ -66,13 +66,18 @@ def check_claims(sents, facts):
         if re.search(r'\d', re.sub(r'\{[^}]*\}', '', s)) and not ids and '{r}' not in s: out.append(f'line {i}: number without a cited fact')
     return out
 def clean(s): return re.sub(r'\s*\{[^}]*\}', '', s).strip()
+ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(); TENS = '_ _ twenty thirty forty fifty sixty seventy eighty ninety'.split()
+def two(n): return ONES[n] if n < 20 else TENS[n // 10] + (' ' + ONES[n % 10] if n % 10 else '')
+def spoken(t): return re.sub(r'\b(1[1-9])(\d\d)\b', lambda m: two(int(m[1])) + (' hundred' if m[2] == '00' else ' oh ' + ONES[int(m[2])] if m[2][0] == '0' else ' ' + two(int(m[2]))), t)   # 1854 is said eighteen fifty four
+
+
 def timing(sents, wpm=150, pause_comma=0.18, pause_stop=0.45, lead=0.4, tail=0.6):
     """sentence + word timestamps from a speaking rate. Real TTS/forced alignment replaces these numbers via set_words(); the structure is identical."""
     t = lead; out = []
     for i, raw in enumerate(sents):
         s = clean(raw); ws = s.split(); a = t; words = []
         for w in ws:
-            d = max(0.16, 60.0 / wpm * (0.55 + 0.09 * len(re.sub(r'\W', '', w)))); words.append(dict(w=w, t0=round(t, 3), t1=round(t + d, 3))); t += d
+            d = sum(max(0.16, 60.0 / wpm * (0.55 + 0.09 * len(re.sub(r'\W', '', x)))) for x in spoken(w).split()); words.append(dict(w=w, t0=round(t, 3), t1=round(t + d, 3))); t += d
             if w.endswith(','): t += pause_comma
         t += pause_stop if s[-1:] in '.!?' else 0.1
         out.append(dict(i=i, text=s, t0=round(a, 3), t1=round(t - 0.05, 3), words=words, pause_after=round(pause_stop, 2), emphasis=[w['w'] for w in words if re.search(r'\d', w['w']) or w['w'][:1].isupper() and w is not words[0]][:3]))

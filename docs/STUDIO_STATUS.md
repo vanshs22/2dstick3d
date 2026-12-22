@@ -42,6 +42,11 @@ Faults still seen:
 - Drawing at 1080 x 1920: the film was drawn at 540 x 960 and enlarged.
 - What real viewers think of a film.
 
+## Open on `otis_1854`
+
+- `output/final_30_second_test/film.mp4` was drawn before years were timed as spoken. Its second line is spoken about 1.3 times too fast. The story files are already retimed (30.8 s); the film needs one more drawing to match.
+- Rick's Clips check: 14 of 23. Cuts are twice as frequent as theirs, no dissolves, slower camera, softer picture.
+
 ## Limits
 
 - 15 kinds of place. Another place needs a new builder in `tools/env_builders.py`.

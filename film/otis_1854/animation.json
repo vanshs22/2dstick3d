@@ -472,7 +472,7 @@
      "act": "idle",
      "expr": "worried",
      "t0": 0.0,
-     "t1": 1.792,
+     "t1": 2.312,
      "anticipation": 0.12,
      "action": "gasp",
      "storyboard_phase": "main",
@@ -484,7 +484,7 @@
        "phase": "anticipation"
       },
       {
-       "frame": 13,
+       "frame": 17,
        "act": "idle",
        "expr": "shock",
        "hands": {
@@ -506,7 +506,7 @@
        "phase": "main"
       },
       {
-       "frame": 32,
+       "frame": 42,
        "act": "idle",
        "expr": "shock",
        "hands": {
@@ -527,7 +527,7 @@
        "phase": "contact"
       },
       {
-       "frame": 40,
+       "frame": 52,
        "act": "idle",
        "expr": "surprised",
        "phase": "follow"
@@ -538,49 +538,49 @@
      "act": "idle",
      "expr": "shock",
      "t0": 0.0,
-     "t1": 1.792,
+     "t1": 2.312,
      "anticipation": 0.12
     },
     "rose": {
      "act": "idle",
      "expr": "worried",
      "t0": 0.0,
-     "t1": 1.792,
+     "t1": 2.312,
      "anticipation": 0.12
     },
     "dandy": {
      "act": "idle",
      "expr": "worried",
      "t0": 0.0,
-     "t1": 1.792,
+     "t1": 2.312,
      "anticipation": 0.12
     },
     "kid": {
      "act": "idle",
      "expr": "shock",
      "t0": 0.0,
-     "t1": 1.792,
+     "t1": 2.312,
      "anticipation": 0.12
     },
     "porter": {
      "act": "idle",
      "expr": "surprised",
      "t0": 0.0,
-     "t1": 1.792,
+     "t1": 2.312,
      "anticipation": 0.12
     },
     "showman": {
      "act": "idle",
      "expr": "worried",
      "t0": 0.0,
-     "t1": 1.792,
+     "t1": 2.312,
      "anticipation": 0.12
     },
     "clerk": {
      "act": "idle",
      "expr": "worried",
      "t0": 0.0,
-     "t1": 1.792,
+     "t1": 2.312,
      "anticipation": 0.12
     }
    },
@@ -609,7 +609,7 @@
      "id": "hoist",
      "event": "faces in the crowd look up and nobody moves",
      "t0": 0.0,
-     "t1": 1.792,
+     "t1": 2.312,
      "ease": "smooth"
     }
    ],
@@ -816,7 +816,7 @@
      "act": "idle",
      "expr": "smirk",
      "t0": 0.0,
-     "t1": 0.764,
+     "t1": 0.763,
      "anticipation": 0.12
     }
    },
@@ -849,13 +849,13 @@
       "rope": "taut"
      },
      "t0": 0.0,
-     "t1": 0.764
+     "t1": 0.763
     },
     {
      "id": "hoist",
      "event": "Otis looks out over the hall, calm, with a small smile",
      "t0": 0.0,
-     "t1": 0.764,
+     "t1": 0.763,
      "ease": "smooth"
     }
    ],
@@ -867,63 +867,63 @@
      "act": "idle",
      "expr": "worried",
      "t0": 0.0,
-     "t1": 1.683,
+     "t1": 1.684,
      "anticipation": 0.12
     },
     "gent": {
      "act": "idle",
      "expr": "worried",
      "t0": 0.0,
-     "t1": 1.683,
+     "t1": 1.684,
      "anticipation": 0.12
     },
     "rose": {
      "act": "idle",
      "expr": "worried",
      "t0": 0.0,
-     "t1": 1.683,
+     "t1": 1.684,
      "anticipation": 0.12
     },
     "dandy": {
      "act": "idle",
      "expr": "worried",
      "t0": 0.0,
-     "t1": 1.683,
+     "t1": 1.684,
      "anticipation": 0.12
     },
     "kid": {
      "act": "idle",
      "expr": "worried",
      "t0": 0.0,
-     "t1": 1.683,
+     "t1": 1.684,
      "anticipation": 0.12
     },
     "porter": {
      "act": "idle",
      "expr": "worried",
      "t0": 0.0,
-     "t1": 1.683,
+     "t1": 1.684,
      "anticipation": 0.12
     },
     "showman": {
      "act": "idle",
      "expr": "worried",
      "t0": 0.0,
-     "t1": 1.683,
+     "t1": 1.684,
      "anticipation": 0.12
     },
     "clerk": {
      "act": "idle",
      "expr": "worried",
      "t0": 0.0,
-     "t1": 1.683,
+     "t1": 1.684,
      "anticipation": 0.12
     },
     "otis": {
      "act": "idle",
      "expr": "neutral",
      "t0": 0.0,
-     "t1": 1.683,
+     "t1": 1.684,
      "anticipation": 0.12
     }
    },
@@ -952,13 +952,13 @@
       "rope": "taut"
      },
      "t0": 0.0,
-     "t1": 1.683
+     "t1": 1.684
     },
     {
      "id": "hoist",
      "event": "from behind his shoulder the whole crowd looks up at him and at nothing above him",
      "t0": 0.0,
-     "t1": 1.683,
+     "t1": 1.684,
      "ease": "smooth"
     }
    ],
@@ -2087,13 +2087,13 @@
       "rope": "cut"
      },
      "t0": 0.0,
-     "t1": 1.154
+     "t1": 1.153
     },
     {
      "id": "hoist",
      "event": "the same view as before: the spring lies flat and the red catch is jammed in the teeth",
      "t0": 0.0,
-     "t1": 1.154,
+     "t1": 1.153,
      "ease": "smooth"
     }
    ],
@@ -2144,7 +2144,7 @@
      "act": "present",
      "expr": "happy",
      "t0": 0.0,
-     "t1": 1.677,
+     "t1": 1.678,
      "anticipation": 0.12
     }
    },
@@ -2177,13 +2177,13 @@
       "rope": "cut"
      },
      "t0": 0.0,
-     "t1": 1.677
+     "t1": 1.678
     },
     {
      "id": "hoist",
      "event": "Otis stands up and opens his arms to the people below",
      "t0": 0.0,
-     "t1": 1.677,
+     "t1": 1.678,
      "ease": "smooth"
     }
    ],

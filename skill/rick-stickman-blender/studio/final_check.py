@@ -14,9 +14,7 @@ def sh(*a, **k): r = subprocess.run(list(map(str, a)), capture_output=True, text
 def ff(*a): r = sh('ffmpeg', '-y', '-loglevel', 'error', *a); assert r.returncode == 0, r.stderr[-900:]
 
 
-ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(); TENS = '_ _ twenty thirty forty fifty sixty seventy eighty ninety'.split()
-def two(n): return ONES[n] if n < 20 else TENS[n // 10] + (' ' + ONES[n % 10] if n % 10 else '')
-def spoken(t): return re.sub(r'\b(1[1-9])(\d\d)\b', lambda m: two(int(m[1])) + (' hundred' if m[2] == '00' else ' oh ' + ONES[int(m[2])] if m[2][0] == '0' else ' ' + two(int(m[2]))), t)   # 1854 is said eighteen fifty four
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from story_intel import spoken
 def voice(N, model, out, total):
     bus = np.zeros(int((total + .6) * SR)); faults = []
     for n in N:
@@ -29,7 +27,7 @@ def voice(N, model, out, total):
             if abs(np.log(best / (n['t1'] - n['t0']))) < .08: break
         os.replace(cut + '.best', cut); L = best
         k = L / (n['t1'] - n['t0'])
-        if not .74 < k < 1.28: faults.append(f"line {n['i']}: spoken in {L:.1f} s, has {n['t1'] - n['t0']:.1f} s: {'cut words' if k > 1 else 'let it breathe or add a beat'}")
+        if not .74 < k < 1.28: faults.append(f"line {n['i'] + 1} ({' '.join(n['text'].split()[:4])} ...): spoken in {L:.1f} s, has {n['t1'] - n['t0']:.1f} s: {'cut words' if k > 1 else 'let it breathe or add a beat'}")
         ff('-i', cut, '-af', f"atempo={min(2, max(.5, k)):.4f},highpass=f=75,acompressor=threshold=-20dB:ratio=3:attack=8:release=120", p)
         with wave.open(p) as w: a = np.frombuffer(w.readframes(w.getnframes()), '<i2') / 32768
         i = int(n['t0'] * SR); a = a[:len(bus) - i]; bus[i:i + len(a)] += a; [os.remove(q) for q in (cut, p) if os.path.exists(q)]
