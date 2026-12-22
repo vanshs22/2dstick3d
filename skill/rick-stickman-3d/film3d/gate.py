@@ -56,7 +56,7 @@ def main(d, only):
         g, B = bake.load(f"{d}/{s['id']}.glb"); off = set((s.get('move') or {}).get('hidden', [])); w = View([keep[s['place']], ([q for q in bake.groups(g, B) if q['x'].get('slot') not in off], surfaces(g, B))]); seen = set()   # the still is judged: parts shown only on other frames are left out
         def say(kind, level, what, share):
             if (kind, what) not in seen: seen.add((kind, what)); faults.append(dict(shot=s['id'], kind=kind, level=level, what=what, value=round(float(share), 3)))
-        for c in (s['a'], s['b']):
+        for c in (s['a'], *s.get('keys', [])[1:], s['b']):
             D, ppm = rays(c, c['lens']); p, t = w.look(c['eye'], D); h = p >= 0; n = len(D); f = p[h]; mi = w.M[f]; tt = t[h]; back = (w.n[f] * D[h]).sum(1) > 0
             by = {}
             for i in np.unique(mi): by.setdefault(w.m[i]['name'], []).append(i)

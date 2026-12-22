@@ -1,0 +1,115 @@
+"""tale: the story form. A writer fills one short form; this file checks the script like an editor, plans the energy, turns every row into directed shots and writes an ordinary film module.
+    python3 studio/tale.py <form.py>            -> story.py beside it (or every fault, each with what to write instead)
+    python3 studio/tale.py --rows               the parts of a story and the sequences, printed from the code
+The form is references/START_HERE.md. Rules come from ten Rick's Clips Shorts: a strange fact, a question by a third, it gets worse, "You see," the reason, the answer at two thirds, an end that says the beginning again."""
+import json, os, pprint, re, sys
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(HERE, '..', 'tools')]
+import sequences as sq
+from story_intel import GENERIC, spoken
+# part: (what it does, energies that suit it, example line)
+PARTS = dict(oddity=('the strangest true thing, first, no year, no greeting', (3, 5), 'The ice pop was invented by a boy who forgot to clean up.'), setup=('who and what, one short line', (1, 4), 'He was eleven, and stirring himself a soda.'),
+ question=('the puzzle the film answers; ends with ?', (2, 4), 'So how does a forgotten drink become the most famous sweet in the world?'), worse=('it gets worse or stranger; one or more rows', (1, 5), 'But that night the cold came down like a hammer.'),
+ you_see=('the reason, begins with "You see,"', (2, 4), 'You see, ice grips wood like glue.'), answer=('what happened in the end, the strongest picture', (4, 5), 'He pulled the stick, and the whole drink came with it.'), after=('what came of it; optional', (1, 4), 'So eighteen years later he sold it.'), echo=('says the beginning again with what we know now', (2, 4), 'All because one boy never cleaned up.'))
+ORDER = ['oddity', 'setup', 'question', 'worse', 'you_see', 'answer', 'after', 'echo']
+JOIN = re.compile(r"^(but|so|and|then|because|until|now|yet|instead|except|which|that|this|meanwhile|even|still|if|when|by|in the|you see|all because|only|suddenly|unfortunately|naturally|of course)\b", re.I); WEAK = ['very', 'really', 'basically', 'in order to', 'needless to say', 'as you can see', 'it is important']
+STOP = set('the a an and of to in on at it he she his her they was were is are had has have with for that this who by from as not so but all him them its one be been did do when then what how into up out over no'.split()); stem = lambda w: re.sub(r"(ing|ed|es|s|e)$", '', re.sub(r"\W", '', w.lower()))
+DARK = {'night', 'dramatic_interior', 'candle', 'sunset'}
+wc = lambda t: len(spoken(t).split())
+sents = lambda t: [x for x in re.split(r'(?<=[.!?])["\u201d]?\s+', t.strip()) if x]
+
+
+def check(T, places=None):
+    """every fault of the form with what to write instead. (faults, notes)"""
+    E, W = [], []; R = T.get('rows') or []; parts = [r.get('part') for r in R]
+    for k in ('title', 'year', 'region', 'facts', 'roles', 'places', 'rows'):
+        if not T.get(k): E.append(f"'{k}' is missing at the top of the form")
+    if E: return E, W
+    row = lambda i: f"row {i + 1} ({parts[i]})"
+    for i, r in enumerate(R):
+        if parts[i] not in PARTS: E.append(f"row {i + 1}: part '{parts[i]}' is not one of {', '.join(PARTS)}"); continue
+        s = r.get('scene'); miss = [k for k in ('say', 'shows', 'energy', 'scene') if not r.get(k)]
+        if miss: E.append(f"{row(i)}: give {', '.join(miss)}"); continue
+        if s not in sq.SEQ: E.append(f"{row(i)}: scene '{s}' does not exist. There are: {', '.join(sq.SEQ)}"); continue
+        for need in sq.SEQ[s][1].split():
+            if not any(r.get(k) for k in need.split('|')): E.append(f"{row(i)}: scene '{s}' needs {need.replace('|', ' or ')}=...")
+        for k in ('who', 'other'):
+            if r.get(k) and r[k] not in T['roles']: E.append(f"{row(i)}: {k}='{r[k]}' is not in roles ({', '.join(T['roles'])})")
+        if r.get('place') and r['place'] not in T['places']: E.append(f"{row(i)}: place '{r['place']}' is not in places ({', '.join(T['places'])})")
+        if r.get('hit') and r['hit'].replace('break', 'break_') not in sq.HIT: E.append(f"{row(i)}: hit '{r['hit']}' is not one of {', '.join(h.rstrip('_') for h in sq.HIT)}")
+        lo, hi = PARTS[parts[i]][1]
+        if not isinstance(r['energy'], int) or not lo <= r['energy'] <= hi: E.append(f"{row(i)}: energy {r['energy']} does not suit this part: {lo} to {hi}")
+        if r.get('fact') is None and not r.get('invented'): E.append(f"{row(i)}: say where the line comes from: fact='<id>' or invented=True for things nobody recorded")
+        if r.get('fact') and r['fact'] not in T['facts']: E.append(f"{row(i)}: fact '{r['fact']}' is not in facts ({', '.join(T['facts'])})")
+        if r.get('on') and re.sub(r'\W', '', r['on'].split()[0]).lower() not in [re.sub(r'\W', '', w).lower() for w in r['say'].split()]: E.append(f"{row(i)}: on='{r['on']}' is not a word of its line")
+        n = wc(r['say']); n > 34 and E.append(f"{row(i)}: {n} words in one row: split it into two rows"); [E.append(f"{row(i)}: a sentence of {wc(x)} words cannot be said in one breath: cut it to 24 or fewer: '{x[:60]}...'") for x in sents(r['say']) if wc(x) > 24]
+        l = r['say'].lower(); [E.append(f"{row(i)}: take out '{w}'") for w in WEAK if re.search(r'\b' + w + r'\b', l)]; [E.append(f"{row(i)}: '{g}' is how everybody starts: say the thing itself") for g in GENERIC if g in l]
+        if re.search(r"\b(subscribe|follow me|like this video|welcome)\b", l): E.append(f"{row(i)}: no greeting and no asking for clicks")
+        if re.search(r"\bI\b", re.sub(r'["\u201c][^"\u201d]*["\u201d]', '', r['say'])): E.append(f"{row(i)}: the teller never says I")
+        if re.search(r'["\u201c]', r['say']) and s != 'says': E.append(f"{row(i)}: words in quotation marks are spoken by a person: use scene='says' with who=<speaker>")
+    if E: return E, W
+    for p in ('oddity', 'question', 'worse', 'you_see', 'answer', 'echo'):
+        if p not in parts: E.append(f"no '{p}' row: {PARTS[p][0]}. Like: {PARTS[p][2]}")
+        elif p != 'worse' and parts.count(p) > 1: E.append(f"{parts.count(p)} '{p}' rows: keep the best one")
+    if [ORDER.index(p) for p in parts] != sorted(ORDER.index(p) for p in parts): E.append(f"the rows are out of order: {' > '.join(ORDER)}. A setup line that comes later is a 'worse' or 'after' row")
+    if E: return E, W
+    n = [wc(r['say']) for r in R]; tot = sum(n); at = lambda p: sum(n[:parts.index(p)]) / tot; first, last = R[0]['say'], R[-1]['say']
+    q = R[parts.index('question')]['say']; y = R[parts.index('you_see')]['say']
+    if tot < 85: E.append(f'{tot} words: a film needs 95 to 150 (30 to 45 s). Add a worse row')
+    if tot > 230: E.append(f'{tot} words: over a minute. Cut the row that would be missed least')
+    if wc(first) > 16: E.append(f'the first line has {wc(first)} words: at most 16, one clause')
+    if re.search(r'\b1[0-9]{3}\b|\b20\d\d\b', first): E.append('the first line has a year: move it to a later row, open on the strange thing')
+    if '?' not in q: E.append(f"the question row has no question mark. Like: {PARTS['question'][2]}")
+    if '?' in first: E.append('the first line is a question: state the strange fact, ask in the question row')
+    if not .10 <= at('question') <= .36: E.append(f"the question comes at {at('question'):.0%} of the words: between 11 and 35 %. {'Cut the rows before it' if at('question') > .3 else 'Put a setup row before it'}")
+    if not y.lower().startswith('you see,'): E.append('the you_see row begins with "You see,"')
+    if sum(r['say'].lower().count('you see,') for r in R) > 1: E.append('"You see," is said once')
+    if not .52 <= at('answer') <= .80: E.append(f"the answer comes at {at('answer'):.0%} of the words: between 55 and 78 %. {'Cut after rows' if at('answer') < .5 else ''}{'Cut a worse row or add an after row' if at('answer') > .8 else 'Add a worse row before it' if at('answer') < .55 else ''}")
+    if '?' in last: E.append('the last line is a statement, not a question')
+    if wc(last) > 20: E.append(f'the last line has {wc(last)} words: at most 20')
+    A, B = ({stem(w) for w in t.split() if w.lower().strip('.,!?') not in STOP and len(stem(w)) > 2} for t in (first, last))
+    if not A & B: E.append(f"the last line does not say the beginning again: use one of its words ({', '.join(sorted(A))}). Like: {PARTS['echo'][2]}")
+    J = T.get('joke'); alltext = ' '.join(r['say'] for r in R)
+    if not J or J.lower() not in alltext.lower(): E.append("joke='...' : copy here the words of the script that make people smile, word for word. A plain comparison is enough: 'the cold came down like a hammer'")
+    if not re.search(r'["\u201c]', alltext): E.append("nobody speaks: let one person say a short line in quotation marks, scene='says'. Like: He told his mother, \"It's a drink on a stick.\"")
+    S = [x for r in R for x in sents(r['say'])]; join = sum(bool(JOIN.match(x)) for x in S[1:]) / max(1, len(S) - 1); short = sum(wc(x) <= 6 for x in S)
+    if join < .25: E.append(f"only {join:.0%} of the sentences lean on the one before: begin three or more with But, So, Then, And, Until, Because")
+    if short == 0: E.append('every sentence is long: one of two to six words makes the rest move. Like: It was solid ice.')
+    if (y_ := len(re.findall(r'\b(1[0-9]{3}|20\d\d)\b', alltext))) > 1: E.append(f'{y_} years are said: one is enough')
+    if len(re.findall(r'\d[\d,.]*', alltext)) > 3: E.append('more than three figures: keep the one that surprises')
+    e = [r['energy'] for r in R]
+    for i, (a, b) in enumerate(zip(e, e[1:])):
+        if a == b and R[i]['scene'] == R[i + 1]['scene']: E.append(f"rows {i + 1} and {i + 2} feel the same ({R[i]['scene']}, energy {a}): change the scene or the energy of one")
+        if b == 5 and a > 3: E.append(f"row {i + 2} is the loudest (5) and the row before it is {a}: put a quiet row (1 to 3) before it")
+        if i + 2 < len(e) and a == b == e[i + 2]: E.append(f"rows {i + 1} to {i + 3} all have energy {a}: go up or down")
+    if max(e) < 5: E.append('no row has energy 5: the answer or the worst moment should')
+    if min(e) > 2: E.append('no row is quiet: give one energy 1 or 2')
+    if len({r['scene'] for r in R}) < min(5, len(R) - 2): E.append('too few kinds of scenes: use at least five different ones')
+    if not any(p.get('light') in DARK for p in T['places'].values()): E.append(f"no dark place: give one place light='night' or 'dramatic_interior' and play a quiet row there")
+    if not any(r.get('hit') for r in R): E.append(f"nothing hits: give one row hit=... ({', '.join(h.rstrip('_') for h in sq.HIT)}) with on='<the word it happens on>'")
+    k = sum(sq.CUTS[r['scene']] for r in R); sec = tot / 215 * 60 + .25 * len(R)
+    if k * 60 / sec > 22: E.append(f"{k} pictures in about {sec:.0f} s: at most {int(sec * 22 / 60)}. danger, before_after, discover and hurry have two each: swap one for at_work or one_take")
+    if k * 60 / sec < 10: E.append(f'{k} pictures in about {sec:.0f} s: too few')
+    W.append(f'{tot} words, about {sec:.0f} s, {k} pictures, question at {at("question"):.0%}, answer at {at("answer"):.0%}, {join:.0%} joined sentences'); return E, W
+
+
+def movie(T):
+    """form -> the pieces of a film module"""
+    names = {k: v.get('name', k) for k, v in T['roles'].items()}; first = T['rows'][0]['say']; F = [dict(id=k, **(v if isinstance(v, dict) else dict(text=v[0], source=v[1], status='verified', confidence=(v[2] if len(v) > 2 else 'medium')))) for k, v in T['facts'].items()]
+    [f.setdefault('status', 'verified') for f in F]; brief = dict(title=T['title'], topic=T.get('topic', T['title']), kind=T.get('kind', 'invention'), year=T['year'], region=T['region'], rules=3, duration_s=0, voice=dict(dict(speed=1.12, pause_stop=.2, lead=.08, tail=.45), **T.get('voice', {})), logline=T.get('logline', first), hook_material=dict(contradiction=first), visual_hooks=dict(contradiction=True), facts=F, reconstructions=T.get('invented', ['Places, clothes and small gestures are invented.']), joke=T['joke'], mood=T.get('mood', 'playful'), parts=[r['part'] for r in T['rows']])
+    B, S = [], []
+    for i, r in enumerate(T['rows']):
+        b = dict(r, i=i, names={**names, **{k: k for p in T['places'].values() for k in p.get('things', {})}}); b['hit'] = 'break_' if b.get('hit') == 'break' else b.get('hit'); shots = sq.SEQ[r['scene']][2](b); shots[0].setdefault('transition', r.get('join') or ('dissolve' if i and r['energy'] < 5 else 'cut' if i else None)); shots = [{k: v for k, v in s.items() if v is not None} for s in shots]
+        for s in shots: s['understand'] = r.get('understand') or r['shows']; s['role'] = r['part']
+        B.append(dict(s=i, intent='process', energy=r['energy'], shots=shots, **({'place': r['place']} if r.get('place') else {}))); S.append(r['say'] + (f"{{f:{r['fact']}}}" if r.get('fact') else '{r}'))
+    return dict(BRIEF=brief, SCRIPT=S, ROLES={k: {q: w for q, w in v.items() if q != 'name'} for k, v in T['roles'].items()}, PLACES=T['places'], BEATS=B)
+
+
+def write(form):
+    import auto_direct; T = auto_direct.load(os.path.abspath(form)).TALE; E, W = check(T)
+    if E: print(f'THE FORM IS NOT READY: {len(E)} thing{"s" * (len(E) > 1)} to change'); [print(f'  {i + 1}. {e}') for i, e in enumerate(E)]; return None
+    out = os.path.join(os.path.dirname(os.path.abspath(form)), 'story.py'); M = movie(T); open(out, 'w').write(f'"""Written by studio/tale.py from {os.path.basename(form)}: change the form, not this file."""\n' + '\n'.join(f'{k} = ' + pprint.pformat(v, width=220, sort_dicts=False) for k, v in M.items()) + '\n'); print(*W); print('energy  ' + ' '.join('▁▂▄▆█'[r['energy'] - 1] for r in T['rows'])); print('wrote', out); return out
+
+
+if __name__ == '__main__':
+    if '--rows' in sys.argv: print('PARTS, in this order'); [print(f'  {k:9} energy {a}-{b}  {t}. "{x}"') for k, (t, (a, b), x) in PARTS.items()]; print('SCENES'); [print(f'  {k:13} {t} (needs {n}; {sq.CUTS[k]} picture{"s" * (sq.CUTS[k] > 1)})') for k, (t, n, _) in sq.SEQ.items()]; print('HIT     ', ', '.join(h.rstrip('_') for h in sq.HIT)); sys.exit()
+    sys.exit(0 if write(sys.argv[1]) else 1)

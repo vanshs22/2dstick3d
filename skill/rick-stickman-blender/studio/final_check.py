@@ -68,11 +68,11 @@ def animatic(S, stills, out, total, film=None):
 def panel(N, S, out, total):
     W = [w for n in N for w in n['words']]; at = lambda t: [s for s in S if s['start'] <= t][-1]; say = lambda a, b: ' '.join(w['w'] for w in W if a <= w['t0'] < b); L = ['# Panel timeline', '', f'Length {total:.1f} s. Read this and look at the stills only, never the plan. Seconds 0 to 3 are the hook.', '', '| s | said | shot | on the picture |', '|---|---|---|---|']
     for k in range(int(total) + 1): s = at(k + .5); L.append(f"| {k}{' HOOK' if k < 3 else ''} | {say(k, k + 1)} | {s['id']} | {s['shot']}, {s['movement']}: {s['visual_event']} |")
-    open(f'{out}/PANEL_TIMELINE.md', 'w').write('\n'.join(L) + '\n'); w = []; first = W[0]['t0']; n3 = sum(s['start'] < 3 for s in S)
+    open(f'{out}/PANEL_TIMELINE.md', 'w').write('\n'.join(L) + '\n'); w = []; first = W[0]['t0']; n3 = sum(s['start'] + k['t'] < 3.4 for s in S for k in s.get('camera_path') or [dict(t=0)])
     if first > .6: w.append(f'the voice starts at {first:.2f} s: start by 0.6 s')
     if not TENSE.search(say(0, 4)): w.append('the first line holds no question, turn or stake')
     if n3 < 2: w.append('one picture for the first 3 s: change it')
-    [w.append(f"{s['id']} stands {s['duration']:.1f} s: over 5 s a short loses viewers") for s in S if s['duration'] > 5]
+    [w.append(f"{s['id']} stands {s['duration']:.1f} s: over 5 s a short loses viewers") for s in S if s['duration'] / max(1, len(s.get('camera_path') or [])) > 5]
     if total - W[-1]['t1'] > 1.6: w.append(f"{total - W[-1]['t1']:.1f} s after the last word: end on the payoff")
     return w
 

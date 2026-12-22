@@ -58,7 +58,7 @@ def track(s, cid, d, scale=1.0, before=None):
                     val = M[0][1]
                     for at, to, dur, e in M[1:]: k = ease((x - at) / dur, e) if dur else float(x >= at); val = [a + (b - a) * k for a, b in zip(val, to)] if isinstance(to, (list, tuple)) else val + (to - val) * k
                     q[key] = val
-        q['f'] = round((d.get('t', 0.0) * .8 + 3) * FPS) + i; q['lf'] = 20 + i; out.append(q)
+        q['talk'] = cid == s.get('speaker') and any(a <= i / FPS < b for a, b in s.get('talk') or []); q['f'] = round((d.get('t', 0.0) * .8 + 3) * FPS) + i; q['lf'] = 20 + i; out.append(q)
     return out, u
 
 

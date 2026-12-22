@@ -102,6 +102,8 @@ def move(a, b, kind='push', ease_kind='smooth'):
     return at
 
 
+def in_frame(cam, p, edge=.06):
+    q, z = project(cam, p); return q is not None and z > .1 and -edge < q[0] < 1 + edge and -edge < q[1] < 1 + edge
 def project(cam, p):
     """normalised screen position (0..1, y up) of world point p for camera dict `cam`; also returns depth. No bpy needed."""
     fwd = _norm(tuple(cam['target'][i] - cam['loc'][i] for i in range(3))); right = _norm(_cross(fwd, (0, 0, 1))); up = _cross(right, fwd)

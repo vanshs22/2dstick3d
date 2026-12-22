@@ -38,14 +38,14 @@ def pick_hook(brief):
     if h[1] <= 0: raise ValueError('no usable hook material')
     return dict(type=h[0], line=h[2], score=h[1], alternatives=[x for x in hook_candidates(brief)[1:4] if x[1] > 0])
 def sentences(text): return [s.strip() for s in re.split(r'(?<=[.!?])\s+', text.strip()) if s.strip()]
-def lint_script(sents, facts=None):
+def lint_script(sents, facts=None, filler=FILLER):
     """returns (errors, warnings). Errors: generic opener, filler, repeated sentence, empty. Warnings: long sentence, no specific detail (number/name)."""
     err, warn = [], []
     if sents and any(g in sents[0].lower() for g in GENERIC): err.append('generic opener: ' + sents[0])
     seen = set()
     for i, s in enumerate(sents):
         l = s.lower(); n = len(s.split())
-        for f in FILLER:
+        for f in filler:
             if re.search(r'\b' + re.escape(f) + r'\b', l): err.append(f'line {i}: filler "{f}"')
         key = re.sub(r'\W+', ' ', l).strip()
         if key in seen: err.append(f'line {i}: repeated sentence')
@@ -92,9 +92,9 @@ def arc(n):
 def develop(brief, script_lines, beats, takes=None):
     """-> story.json: facts, hook, structure, beats->sentences, tension, narration timing. Raises on lint/claims errors."""
     hook = pick_hook(brief); struct = choose_structure(brief); sents = script_lines
-    e, w = lint_script([clean(s) for s in sents]); c = check_claims(sents, brief.get('facts', []))
+    e, w = lint_script([clean(s) for s in sents], filler=[f for f in FILLER if brief.get('rules', 2) < 3 or f not in ('just', 'actually')]); c = check_claims(sents, brief.get('facts', []))
     if e or c: raise ValueError('script rejected: ' + '; '.join(e + c))
     tm, dur = timing(sents, **brief.get('voice', {}), takes=takes); tens = arc(len(sents))
     for t, k in zip(tm, tens): t['tension'] = k; t['delivery'] = delivery(t['text'], k)
-    return dict(title=brief['title'], topic=brief['topic'], year=brief['year'], region=brief['region'], kind=classify(brief), structure=dict(name=struct, stages=STRUCTURES[struct]), hook=hook,
+    return dict(title=brief['title'], mood=brief.get('mood'), topic=brief['topic'], year=brief['year'], region=brief['region'], kind=classify(brief), structure=dict(name=struct, stages=STRUCTURES[struct]), hook=hook,
         facts=brief.get('facts', []), beats=beats, narration=tm, duration_s=dur, warnings=w, audience=brief.get('audience', 'general'), creative_reconstructions=brief.get('reconstructions', []))

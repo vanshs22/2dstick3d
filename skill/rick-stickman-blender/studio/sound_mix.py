@@ -19,8 +19,12 @@ WANT = [
  (r'crowd gasp', [P('gasp/breath', pitch=d, at=t, gain=g) for d, t, g in ((0, 0, -4), (-4, .05, -6), (3, .08, -7), (-7, .11, -7), (5, .15, -10), (-2, .2, -9))]),
  (r'cheer', [P('crowd/cheer')]), (r'applause', [P('applause/audience', gain=-3)]), (r'(hall|crowd).*murmur|murmur', [P('cafe/busy', gain=-14, lowpass=2600, dur=2.6)]), (r'one voice', [P('gasp/breath', pitch=-5, gain=-14, lowpass=1800)]),
  (r'low swell|swell', [P('sub/swell', gain=-6)]), (r'(lift|elevator) chime', [P('elevator/ding', gain=-6)]), (r'footsteps', [P('step/stone', at=.48 * i, pitch=(0, 1, -1)[i % 3], gain=-8) for i in range(3)]), (r'doors? slide', [P('door/slide', pitch=-5, gain=-4), P('rumble/quake', gain=-24, dur=1.2)]), (r'soft thud', [P('impact/deep', gain=-10, lowpass=500), P('door/close', pitch=-4, gain=-14)]),
+ (r'bright sting', [P('sting/soft', gain=-7), P('sparkle/burst', gain=-15)]), (r'big reveal', [P('sting/reveal', gain=-4), P('boom/deep', gain=-6)]), (r'rise', [P('rise/tension', gain=-6)]), (r'cymbal swell', [P('swell/cymbal', gain=-8)]), (r'drum ?roll', [P('roll/drum', gain=-7)]), (r'pop', [P('pop/bubble', gain=-4)]), (r'steam hiss', [P('steam_engine/chuff', gain=-6), P('kettle/boil', gain=-12, dur=1.5)]), (r'glass clink', [P('glass/clink', gain=-4)]), (r'laugh', [P('laugh/crowd', gain=-8)]), (r'jump back', [P('jump/spring', gain=-8)]), (r'ice crack', [P('ice/crack', gain=-3)]),
  (r'low rumble', [P('rumble/quake', gain=-4)]), (r'heartbeat', [P('heart/beat')]), (r'riser', [P('riser/tension', gain=-5)]), (r'reversed swell', [P('rise/reverse', gain=-4)]), (r'room tone', []), (r'city hum', [])]
 AMB = [(r'hall|murmur|street|station|crowd', [('cafe/busy', -13, 1800), ('room_tone/quiet', -4, None)]), (r'machine|factory|workshop', [('room_tone/quiet', 0, None), ('rumble/quake', -14, 220)]), (r'traffic|modern|city', [('city/distant', 0, None)]), (r'wood|forest|bird', [('wind/window', -12, 900)]), (r'', [('room_tone/quiet', 0, None)])]
+SIDE = .35   # how wide everything but the voice may be: the ten originals are nearly mono (correlation over .98), so a phone speaker loses nothing
+def narrow(x, k=SIDE): m = x.mean(1, keepdims=True); return m + (x - m) * k
+def peak(x): return max(float(np.abs(np.fft.irfft(np.pad(np.fft.rfft(x[i:i + SR, c]), (0, 3 * SR // 2 + 1 if len(x[i:i + SR]) == SR else 0)), 4 * SR if len(x[i:i + SR]) == SR else None) * (4 if len(x[i:i + SR]) == SR else 1)).max()) for i in range(0, len(x), SR) for c in (0, 1) if len(x[i:i + SR]) > 1)   # between the samples too
 ROOM = [(r'hall|station|church|exhibition', .55, 2.4), (r'warehouse|factory|machine', .4, 1.7), (r'lobby|office|modern', .18, .6), (r'street|city|forest|traffic', .06, .5), (r'', .15, .5)]   # wet share, seconds of tail
 
 
@@ -64,12 +68,16 @@ def main(film, out, voice=None):
         for sid, g, lp in pick(AMB, text)[1]: y, _ = C.render(sid, seed=2); y = low(np.asarray(y, float), lp); y = y / max(1e-6, np.sqrt((y ** 2).mean())) * DB(-31 + g); bed += np.tile(y, (n // len(y) + 1, 1))[:n]
         env = np.zeros(n); [env.__setitem__(slice(int(s['start'] * SR), int((s['start'] + s['duration']) * SR)), 1) for s in shots.values() if s['location'] == lid]; k = int(.18 * SR); env = np.convolve(env, np.ones(k) / k, 'same') if n < 4e5 else np.interp(np.arange(n), np.arange(0, n, 480), np.convolve(env[::480], np.ones(18) / 18, 'same')); am += bed * env[:, None]
     for e in A['events']:   # silence is an event: the bed drops away
-        if re.search('silence', e['sound']): i = int(e['t'] * SR); j = min(n, i + int(.8 * SR)); d = np.interp(np.arange(n), [i - 2000, i, j, j + 12000], [1, .08, .08, 1]); am *= d[:, None]
+        if re.search('silence', e['sound']): i = int(e['t'] * SR); j = min(n, i + int(.8 * SR)); lo = .5 if (A.get('music') or {}).get('rows') else .08; d = np.interp(np.arange(n), [i - 2000, i, j, j + 12000], [1, lo, lo, 1]); am *= d[:, None]
     v = load(voice)[:n] if voice else np.zeros((1, 2)); vo = np.zeros((n, 2)); put(vo, v, 0)
     if voice: vo *= DB(-17 - lufs_ish(vo)); q = np.interp(np.arange(n), np.arange(0, n, 480), np.convolve([np.abs(vo[i:i + 480]).max() for i in range(0, n, 480)], np.ones(14) / 14, 'same')); duck = 1 - .6 * np.clip(q / .08, 0, 1); am *= duck[:, None]; fx *= (1 - .42 * np.clip(q / .08, 0, 1))[:, None]
-    m = vo + fx + am; m *= DB(-15.6 - lufs_ish(m)); pk = np.abs(m).max(1); lim = np.minimum(1, .84 / np.maximum(pk, 1e-6)); w = 480; g = np.array([lim[max(0, i - w):i + 2 * w].min() for i in range(0, n, w)]); m *= np.interp(np.arange(n), np.arange(0, n, w), np.convolve(np.pad(g, 2, 'edge'), np.ones(5) / 5, 'valid'))[:, None]   # look-ahead limiter
-    for k, x in dict(mix=m, voice=vo, fx=fx, ambience=am).items(): save(f'{out}/{k}.wav', x)
-    os.path.exists(f'{out}/tmp.wav') and os.remove(f'{out}/tmp.wav'); bad = [r for r in rep if 'fault' in r]; json.dump(dict(events=rep, faults=len(bad), loudness_estimate=round(float(lufs_ish(m)), 1)), open(f'{out}/sound_report.json', 'w'), indent=1); [print('FAULT', r['shot'], r['sound'], r['fault']) for r in bad]; print(f'{len(rep)} events, {len(bad)} faults, about {lufs_ish(m):.1f} LUFS'); return len(bad)
+    mu = np.zeros((n, 2)); tune = None; Q = A.get('music') or {}
+    if Q.get('rows'):   # the bed lies 15 dB under the voice in the pauses, 18 under the words, and never stops
+        import score; mu, tune = score.bed(T, Q['rows'], Q.get('answer'), Q.get('mood') or 'playful'); mu = high(mu, 45) * DB(-17 - 13.5 - lufs_ish(mu)); mu *= (1 - .3 * np.clip(q / .08, 0, 1))[:, None] if voice else 1
+    fx, am, mu = narrow(fx), narrow(am), narrow(mu); m = vo + fx + am + mu; m *= DB(-15.6 - lufs_ish(m)); pk = np.abs(m).max(1); lim = np.minimum(1, .8 / np.maximum(pk, 1e-6)); w = 480; g = np.array([lim[max(0, i - w):i + 2 * w].min() for i in range(0, n, w)]); m *= np.interp(np.arange(n), np.arange(0, n, w), np.convolve(np.pad(g, 2, 'edge'), np.ones(5) / 5, 'valid'))[:, None]   # look-ahead limiter
+    m *= min(1, .83 / max(1e-6, peak(m)))   # -1.6 dB true peak: coding to AAC adds some
+    for k, x in dict(mix=m, voice=vo, fx=fx, ambience=am, music=mu).items(): save(f'{out}/{k}.wav', x)
+    os.path.exists(f'{out}/tmp.wav') and os.remove(f'{out}/tmp.wav'); bad = [r for r in rep if 'fault' in r]; json.dump(dict(music=tune, true_peak_db=round(20 * np.log10(max(1e-6, peak(m))), 2), events=rep, faults=len(bad), loudness_estimate=round(float(lufs_ish(m)), 1)), open(f'{out}/sound_report.json', 'w'), indent=1); [print('FAULT', r['shot'], r['sound'], r['fault']) for r in bad]; print(f'{len(rep)} events, {len(bad)} faults, about {lufs_ish(m):.1f} LUFS'); return len(bad)
 
 
 if __name__ == '__main__': a = sys.argv; sys.exit(1 if main(a[1], a[2], a[a.index('--voice') + 1] if '--voice' in a else None) else 0)

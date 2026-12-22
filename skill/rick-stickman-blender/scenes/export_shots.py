@@ -126,7 +126,7 @@ def moving(ctx, sh, s, out):
     Rows of 12 floats [part][frame], three.js axes, relative to where the part stands in the file; NaN = not seen. Returns the header"""
     import kit_cast, props_held, cards_blender as cb
     from mathutils import Matrix
-    T = (ctx.cast.tracks if ctx.cast else {}).get(s['id'], {}); C = Matrix(((1, 0, 0, 0), (0, 0, 1, 0), (0, -1, 0, 0), (0, 0, 0, 1))); Ci = C.inverted(); names, rows, feet, hidden = [], [], {}, []
+    T = (ctx.cast.tracks if ctx.cast else {}).get(s['id'], {}); C = Matrix(((1, 0, 0, 0), (0, 0, 1, 0), (0, -1, 0, 0), (0, 0, 0, 1))); Ci = C.inverted(); names, rows, feet, hidden, HELD = [], [], {}, [], {}
     for cid, t in T.items():
         if cid not in ctx.cast.live: continue
         d = next(c for c in sh['chars'] if c['id'] == cid); live = ctx.cast.live[cid]; R0 = live[0].matrix_world.copy(); p0 = R0.translation.copy(); sc = R0.to_scale()[0]; b = kit_cast.bill_of(p0, s['camera']['loc']); held = d.get('held'); mid, n = t['mid'], len(t['e']); q0 = Vector(t['pos'][mid]) + Vector((0, 0, t['dz'][mid]))
@@ -140,11 +140,11 @@ def moving(ctx, sh, s, out):
         for o in [o for o in live[1:] if o.get('pk')]: live.remove(o); bpy.data.objects.remove(o, do_unlink=True)
         for j, k in enumerate(dict.fromkeys(k for f in F for k in f)):
             on = [i for i in range(n) if k in F[i]]; r = min(on, key=lambda i: abs(i - mid)); nm = f'KC_{cid}_s{j:03d}'; pk = k[0].lstrip('='); o = bpy.data.objects.new(nm, ctx.cast.mesh(pk)); bpy.context.scene.collection.objects.link(o); o.matrix_world = F[r][k]; o['pk'] = pk; live.append(o); inv = F[r][k].inverted(); names.append(nm); rows.append([F[i].get(k) and C @ F[i][k] @ inv @ Ci for i in range(n)]); r == mid or hidden.append(nm)
-        if prop: prop.matrix_world = G[mid]; inv = G[mid].inverted(); names.append(prop.name); rows.append([C @ M @ inv @ Ci for M in G])
+        if prop: prop.matrix_world = G[mid]; inv = G[mid].inverted(); names.append(prop.name); HELD[prop.name] = cid; rows.append([C @ M @ inv @ Ci for M in G])
         feet[cid] = [[round(x, 4) for x in (*kit(root[i].translation - Vector((0, 0, t['dz'][i]))), t['dz'][i])] for i in range(n)]
     bpy.context.view_layer.update()
     if rows: np.array([[[np.nan] * 12 if M is None else [M[a][c] for c in range(4) for a in range(3)] for M in r] for r in rows], 'f4').tofile(os.path.join(out, s['id'] + '.move.bin'))
-    return dict(names=names, frames=len(rows[0]) if rows else 0, feet=feet, hidden=hidden) if rows else None
+    return dict(names=names, who=[n[3:].rsplit('_s', 1)[0] if n.startswith('KC_') else HELD.get(n) for n in names], touch=[c['id'] for c in sh['chars'] if any(not isinstance(v, dict) for v in (c.get('hands') or {}).values())], frames=len(rows[0]) if rows else 0, feet=feet, hidden=hidden) if rows else None
 
 
 def states(sc, ctx, sh, s, out, tmp, eyes):
@@ -173,6 +173,18 @@ def free(sc, a, q):
     return not hit(A, v.normalized(), v.length) and not any(hit(Q, (f + r * t * x * .5625 + u * t * y).normalized(), .25) for x in (-1, -.5, 0, .5, 1) for y in (-1, -.5, 0, .5, 1))
 
 
+def travel(sc, s, a):
+    """a camera with several framings (studio/camera_path.py), creeping less where something is in the way. Returns the manifest fields"""
+    sys.path.insert(0, os.path.join(H, '..', 'studio')); import camera_path as cp; K = s.get('camera_path')
+    if not K: return {}
+    for c in (None, .015, .006, 0):
+        R = cp.table(K, s['duration'], s.get('settle'), s.get('energy', 3), 1 if int(s['id'][-3:]) % 2 else -1, c); rows = [[*kit(r[:3]), *kit(r[3:6]), r[6], r[7]] for r in R]; cam = lambda r: dict(eye=r[:3], aim=r[3:6], lens=r[6], roll=0)
+        bad = [i for i in range(0, len(rows), 6) if not free(sc, cam(rows[max(0, i - 6)]), cam(rows[i]))]
+        if not bad: break
+    else: print('WARN', s['id'], f'the camera path runs into something at {bad[0] / 30:.1f} s', flush=True)
+    return dict(a=cam(rows[0]), b=cam(rows[-1]), cam=rows, keys=[cam(rows[min(len(rows) - 1, round(k['t'] * 30))]) for k in K], ref=a['eye'])
+
+
 def drift(sc, s, a, b):
     """a camera nobody moves still lives: 6 % closer each second and a slow arc of 2.5 % to one side, half before the still and half after, at most 16 %, and less where something is in the way: the director cleared the still's place only. Not for a shot that asks to be locked off"""
     if a != b or 'locked_off' in (s.get('craft') or []): return a, b
@@ -186,7 +198,7 @@ if __name__ == '__main__':
     if len(locs) > 1:   # one process per place: bpy 4.2 crashes when a scene is rebuilt after an export
         import subprocess; from concurrent.futures import ThreadPoolExecutor   # two at a time: one place can need 5 GB
         with ThreadPoolExecutor(int(os.environ.get('PLACES_AT_ONCE', 2))) as X: sys.exit(max(X.map(lambda l: abs(subprocess.call([sys.executable, __file__, film, ','.join(s['id'] for s in shots if s['id'] in ids and s['location'] == l), out])), locs)))
-    loc = locs[0]; sp = json.load(open(os.path.join(film, 'scene_specs', loc + '.json'))); sp['web'] = True; sp['shots'] = [s for s in sp['shots'] if s['id'] in ids]; ctx = st.build(sp); sc = ctx.sc; fixed = {o.name for o in bpy.data.objects}; at = {}; eyes = [Vector(q['loc']) for s in shots if s['location'] == loc for q in (s['camera'], s.get('camera_end') or {}) if q.get('loc')]
+    loc = locs[0]; sp = json.load(open(os.path.join(film, 'scene_specs', loc + '.json'))); sp['web'] = True; sp['shots'] = [s for s in sp['shots'] if s['id'] in ids]; ctx = st.build(sp); sc = ctx.sc; fixed = {o.name for o in bpy.data.objects}; at = {}; eyes = [Vector(q['loc']) for s in shots if s['location'] == loc for q in (s['camera'], s.get('camera_end') or {}, *(s.get('camera_path') or [])) if q.get('loc')]
     import fcntl; tmp = os.path.join(tmp, loc); os.makedirs(tmp, exist_ok=True); read = lambda: json.load(open(mf)) if os.path.exists(mf) else dict(film=os.path.basename(film.rstrip('/')), places={}, shots=[])
     M = read()
     for n, sh in enumerate(sp['shots']):
@@ -200,6 +212,6 @@ if __name__ == '__main__':
             k = (sh.get('light_mod') or {}).get('key_scale', 1); M['places'][loc] = dict(theme=th, tint=R['grade'][1], sat=R['grade'][2], lamps=[{**l, 'intensity': l['intensity'] / k} if l['type'] == 'SUN' else l for l in lamps(sc)], exposure=2 ** sc.view_settings.exposure, interior=R['kind'] == 'int', own_sun=bool(R.get('env_sun')))
         mv = moving(ctx, sh, s, out); write_glb(sc, os.path.join(out, s['id'] + '.glb'), tmp, lambda o: o not in fixed, eyes); sts = states(sc, ctx, sh, s, out, tmp, eyes); c, e = s['camera'], {**s['camera'], **(s.get('camera_end') or {})}; cam = lambda q: dict(eye=kit(q['loc']), aim=kit(q['tgt']), lens=q['lens'], roll=q.get('roll', 0)); lm = sh.get('light_mod') or {}; ca, cb_ = drift(sc, s, cam(c), cam(e)) if ctx.cast is None or ctx.cast.tracks else (cam(c), cam(e))
         lock = open(mf + '.lock', 'w'); fcntl.flock(lock, fcntl.LOCK_EX); mine = M['places'][loc]; M = read(); M['places'][loc] = mine   # another place may have written meanwhile
-        M['shots'] = sorted([x for x in M['shots'] if x['id'] != s['id']] + [dict(id=s['id'], place=loc, start=s['start'], duration=s['duration'], a=ca, b=cb_, still=s.get('still') or .5, move=mv, **sts, fstop=c['fstop'], focus=c['focus'], sat=(lm.get('grade') or {}).get('sat_mul', 1), haze=(lm.get('grade') or {}).get('haze_scale', 1), key=lm.get('key_scale', 1), curve=s.get('time_curve'))], key=lambda x: x['start'])
+        M['shots'] = sorted([x for x in M['shots'] if x['id'] != s['id']] + [dict(id=s['id'], place=loc, start=s['start'], duration=s['duration'], **{**dict(a=ca, b=cb_), **travel(sc, s, cam(c))}, fx=[{**f, 'pos': kit(f['pos'])} for f in s.get('fx', [])], still=s.get('still') or .5, move=mv, **sts, fstop=c['fstop'], focus=c['focus'], sat=(lm.get('grade') or {}).get('sat_mul', 1), haze=(lm.get('grade') or {}).get('haze_scale', 1), key=lm.get('key_scale', 1), curve=s.get('time_curve'))], key=lambda x: x['start'])
         json.dump(M, open(mf + '.new', 'w'), indent=1); os.replace(mf + '.new', mf); lock.close(); print('SHOT', s['id'], flush=True)
     sys.stdout.flush(); os._exit(0)

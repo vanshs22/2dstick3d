@@ -1,0 +1,85 @@
+"""sequences: named ways to show one line of a story. The writer names one and says who and what; this file knows the sizes, the camera's way, the moment of the hit, the effect and the sound on it.
+    SEQ[name] = (what it is for, slots it needs, function(b) -> shots for auto_direct)
+b = one row of the form (studio/tale.py). A moment is a share of the line (0..1); b['on'] = the word on which the main thing happens. No coordinates here either."""
+import os, re, sys
+sys.path[:0] = [os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools')]
+import actions
+FEEL = dict(shock='shock', surprised='shock', worried='sweat', scared='sweat')   # a strong face gets the drawn sign for it
+HIT = dict(break_=('debris', 'wood splinter'), smash=('debris', 'heavy crash'), fall=('dust', 'soft thud'), spark=('sparks', 'metal clang'), steam=('steam', 'steam hiss'), shine=('glint', 'bright sting'), dust=('dust', 'soft thud'), snap=('debris', 'rope snap'))
+
+
+def at_of(b, share):
+    """share of the line -> number of the word; b['on'] wins"""
+    W = b['say'].split()
+    if b.get('on'):
+        k = re.sub(r'\W', '', b['on'].split()[0]).lower(); i = [n for n, w in enumerate(W) if re.sub(r'\W', '', w).lower() == k]
+        if i: return max(0, i[0])
+    return max(1, min(len(W) - 1, round(len(W) * share)))
+def share(b, x): W = b['say'].split(); return max(1, min(len(W) - 1, round(len(W) * x)))
+def man(b, who=None, **k):
+    """one person as the form says it; k wins"""
+    do = k.pop('do', b.get('do', 'idle')); act = do.partition(':')[0]; t = b.get('thing'); d = dict(do=do, expr=b.get('face', 'neutral'))
+    if act in actions.ACTIONS and actions.ACTIONS[act].get('target') and t: d['at'] = t
+    elif t and not b.get('hold') and b.get('look', True) is True: d['look'] = t
+    for a in ('hold', 'spot', 'on_thing'):
+        if b.get(a): d['on' if a == 'on_thing' else a] = b[a]
+    if isinstance(b.get('look'), str): d['look'] = b['look']
+    d.update(k); return {q: v for q, v in d.items() if v is not None}
+def cast(b, **k):
+    W = {b['who']: man(b, **k)}
+    if b.get('other'): W[b['other']] = {q: v for q, v in dict(do=b.get('other_do', 'idle'), expr=b.get('other_face', 'neutral'), look=b['who'], spot=b.get('other_spot'), on=b.get('other_on')).items() if v}
+    return {**W, **life(b)}
+def life(b): return {c: dict(do=('talk', 'walk', 'idle')[i % 3], look='away' if i % 3 == 1 else None, spot=('far_left', 'far_right', 'back_left')[i % 3], expr='neutral', extra=True) for i, c in enumerate(b.get('behind', []))}
+def fx(b, t='hit', on=None):
+    h = b.get('hit'); return [dict(kind=HIT[h][0], t=t, on=on or b.get('thing') or 'hit', power=.7 + .12 * b['energy'])] if h else []
+def feel(b, who, face, t=.15): return [dict(kind=FEEL[face], t=t, on=who)] if face in FEEL and b['energy'] > 2 else []
+def noise(b, t='hit'): return ([f'{HIT[b["hit"]][1]}@{t}'] if b.get('hit') else []) + [s if '@' in s or not s else f'{s}@{t}' for s in ([b['sound']] if isinstance(b.get('sound'), str) else b.get('sound', []))]
+def sh(size, focus, event, **k): return {q: v for q, v in dict(size=size, focus=focus, event=event, **k).items() if v is not None}
+def then(b, d): return b.get('then') or d
+N = lambda b, k: b.get('names', {}).get(b.get(k), (b.get(k) or '').replace('_', ' '))
+
+
+def odd_object(b):   # the strange thing first, then who it belongs to
+    t = f"#{at_of(b, .5)}"; return [sh('CU', b['thing'], b['shows'], who=cast(b) if b.get('who') else None, crowd=b.get('crowd'), fx=[dict(kind='glint', t=.25, on=b['thing'])] + fx(b, t), sfx=['bright sting@0.2'] + noise(b, t), path=[dict(at=at_of(b, .5), size='MWS' if b.get('who') else 'WS', focus=b.get('who') or b['thing'], also=[b['thing']] if b.get('who') else [])])]
+def walk_in(b):   # someone comes into a place, the camera meets him
+    return [sh('WS', b['who'], b['shows'], who=cast(b, do=b.get('do', 'walk')), sfx=['footsteps@0.1'] + noise(b, '0.6'), fx=fx(b), path=[dict(at=share(b, .55), size='MS', focus=b['who'])])]
+def at_work(b):   # hands on the thing, then the thing itself
+    k = at_of(b, .5); return [sh('MWS', b['who'], b['shows'], who=cast(b), state=b.get('state'), fx=fx(b), sfx=noise(b), path=[dict(at=k, size='CU', focus=b['thing'])])]
+def how_it_works(b):   # one take over the parts of a machine, one part per phrase, and back out
+    p = b.get('parts') or [b['thing']]; n = len(p); return [sh('MS', b['thing'], b['shows'], who=cast(b) if b.get('who') else None, state=b.get('state'), fx=fx(b, f'#{share(b, .75)}'), sfx=noise(b, f'#{share(b, .75)}'), path=[dict(at=share(b, .22 + .5 * i / n), size='CU', focus=q) for i, q in enumerate(p)] + [dict(at=share(b, .84), size='MS', focus=b['thing'])])]
+def danger(b):   # it goes wrong, and we see it on a face
+    k = at_of(b, .5); f = b.get('then_face', 'shock'); W = cast(b); back = {**cast(b, do='react' if b['energy'] > 3 else 'gasp', expr=f, at=None, look=b.get('thing'))}
+    return [sh('MS' if b['energy'] < 5 else 'MWS', b.get('thing') or b['who'], b['shows'], who=W, also=[b['who']] if b.get('thing') else None, crowd=b.get('crowd'), state=b.get('state'), fx=fx(b), sfx=noise(b)), sh('MCU', b['who'], then(b, f"{N(b, 'who')} jumps back and stares"), at=k, who=back, fx=feel(b, b['who'], f), sfx=['crowd gasp@0.1'] if b.get('crowd') else ['one voice@0.1'], path=[dict(at=min(len(b['say'].split()) - 1, k + max(3, share(b, .3))), size='CU', focus=b['who'])])]
+def before_after(b):   # one camera, two states of the same thing
+    k = at_of(b, .5); return [sh('MS', b['thing'], b['shows'], who=cast(b) if b.get('who') else None, name='ba' + str(b['i']), move='none'), sh('MS', b['thing'], then(b, f"now the {N(b, 'thing')} stands changed"), at=k, same='ba' + str(b['i']), who=cast(b, expr=b.get('then_face')) if b.get('who') else None, state=b.get('state'), transition='dissolve', fx=fx(b, .3), sfx=noise(b, '0.25'))]
+def pull_reveal(b):   # close on one thing, then the camera backs off and we see what it is part of
+    return [sh('CU' if not b.get('who') or b.get('thing') else 'MCU', b.get('thing') or b['who'], b['shows'], who=cast(b) if b.get('who') else None, crowd=b.get('crowd'), state=b.get('state'), fx=fx(b, f'#{at_of(b, .45)}'), sfx=noise(b, f'#{at_of(b, .45)}'), path=[dict(at=at_of(b, .45), size='WS', focus=b.get('who') or b['thing'])])]
+def one_take(b):   # a long travelling shot: the place, the person, the thing
+    return [sh('EWS' if b['energy'] < 3 else 'WS', b['who'], b['shows'], who=cast(b), crowd=b.get('crowd'), state=b.get('state'), fx=fx(b), sfx=noise(b), path=[dict(at=share(b, .36), size='MS', focus=b['who'])] + ([dict(at=share(b, .7), size='CU', focus=b['thing'])] if b.get('thing') else [dict(at=share(b, .72), size='CU', focus=b['who'])]))]
+def says(b):   # someone speaks: we watch the mouth
+    q = next((i for i, w in enumerate(b['say'].split()) if re.match(r'["\u201c]', w)), 1); W = cast(b, do=b.get('do', 'speak:contact')); o = b.get('other'); f = feel(b, b['who'], b.get('face'), .2)
+    return [sh('TWO' if o else 'MS', b['who'], b['shows'], who=W, talk=True, fx=f, sfx=noise(b), path=[dict(at=max(1, q), size='MCU', focus=b['who'])])]
+def crowd(b):   # many people, then one face among them
+    c = b['crowd']; return [sh('WS', 'crowd' if not b.get('who') else b['who'], b['shows'], crowd=c, who=cast(b) if b.get('who') else None, fx=fx(b), sfx=noise(b) or ['crowd gasp@0.2'], path=[dict(at=at_of(b, .5), size='MS', focus='crowd')])]
+def strike(b):   # one hits, and it happens to the other: the blow, then what it does
+    k = at_of(b, .4); o = b['other']; W = lambda do: {o: {q: v for q, v in dict(do=do, on=b.get('other_on'), expr=b.get('then_face', 'shock'), look=b.get('other_look', 'away')).items() if v}}
+    return [sh('MS', b['who'], b['shows'], who={b['who']: man(b)}, fx=fx(b), sfx=['axe whoosh@0.1'] * (b.get('do', '').startswith('chop')) + noise(b)), sh('MWS', o, then(b, f"{N(b, 'other')} drops and lands on bent knees"), at=k, who=W(b.get('other_do', 'drop:main')), crowd=b.get('crowd'), state=b.get('state'), fx=[dict(kind='shock', t=.2, on=o), dict(kind='dust', t=.3, on=b['thing'] if b.get('thing') else o)], sfx=['heavy crash@0.25', 'crowd gasp@0.35'], path=[dict(at=min(len(b['say'].split()) - 1, k + max(4, share(b, .35))), size='MCU', focus=o)])]
+def alone(b):   # the quiet before: one thing in an empty dark place
+    return [sh('WS', b.get('thing') or b['who'], b['shows'], who=cast(b) if b.get('who') else None, state=b.get('state'), fx=[dict(kind=b.get('air', 'motes'), t=0)] + fx(b), sfx=noise(b, '0.4'), path=[dict(at=share(b, .5), size='MS', focus=b.get('thing') or b['who'])])]
+def discover(b):   # a face that sees something, then what it sees
+    k = at_of(b, .5); f = b.get('face', 'surprised'); return [sh('MCU', b['who'], b['shows'], who=cast(b, do=b.get('do', 'look'), look=b['thing'], expr=f), state=b.get('state'), fx=feel(b, b['who'], f), sfx=['one voice@0.15']), sh('ECU' if b['energy'] > 3 else 'CU', b['thing'], then(b, f"the {N(b, 'thing')} stands there, changed"), at=k, who=cast(b, do=b.get('do', 'look'), look=b['thing'], expr=f), fx=fx(b, .2) or [dict(kind='glint', t=.25, on=b['thing'])], sfx=noise(b, '0.15') or ['bright sting@0.2'], path=[dict(at=min(len(b['say'].split()) - 1, k + max(3, share(b, .3))), size='MWS', focus=b['who'], also=[b['thing']])])]
+def show_off(b):   # someone holds it up: this is the answer
+    return [sh('MCU', b['who'], b['shows'], angle='front', who=cast(b), crowd=b.get('crowd'), state=b.get('state'), fx=fx(b, f'#{at_of(b, .4)}') or [dict(kind='glint', t=.4, on='hit')], sfx=['big reveal@0'] + noise(b, f'#{at_of(b, .4)}'), path=[dict(at=share(b, .5), size='MWS', focus=b['who'], also=[b['other']] if b.get('other') else [])])]
+def hurry(b):   # someone runs or works against time: short, near, moving with him
+    k = at_of(b, .5); return [sh('MWS', b['who'], b['shows'], who=cast(b, do=b.get('do', 'run')), move='track', fx=[dict(kind='dust', t=.15, on=b['who'], power=.6)] + fx(b), sfx=['footsteps@0.05'] + noise(b)), sh('MCU', b['who'], then(b, f"{N(b, 'who')} pants and worries"), at=k, who=cast(b, do='idle', at=None, expr=b.get('then_face', 'worried')), fx=[dict(kind='sweat', t=.1, on=b['who'])], sfx=[], move='push')]
+def last_look(b):   # the end: back to what we began with, the camera comes to rest
+    f = b.get('thing') or b['who']; return [sh('MCU' if b.get('who') else 'CU', b.get('who') or f, b['shows'], who=cast(b) if b.get('who') else None, state=b.get('state'), settle=True, fx=[dict(kind='glint', t='#' + str(len(b['say'].split()) - 1), on=f if not b.get('hold') else 'hit')] + fx(b), sfx=noise(b, '#' + str(len(b['say'].split()) - 1)) or ['bright sting#'.replace('#', '@#' + str(len(b['say'].split()) - 1))], path=[dict(at=share(b, .5), size='WS' if b['energy'] > 3 else 'MWS', focus=b.get('who') or f, also=[b['other']] if b.get('other') else [])])]
+
+
+SEQ = dict(
+ odd_object=('open on the strange thing, then show whose it is', 'thing', odd_object), walk_in=('someone arrives in a place', 'who', walk_in), at_work=('hands do something to a thing', 'who thing', at_work),
+ how_it_works=('one take over the parts of a thing', 'thing', how_it_works), danger=('it goes wrong, then the face', 'who', danger), before_after=('the same view, before and after', 'thing state', before_after),
+ pull_reveal=('close, then back off and show what it is part of', 'who|thing', pull_reveal), one_take=('a long travelling shot: place, person, thing', 'who', one_take), says=('somebody speaks, the mouth moves', 'who', says),
+ strike=('one hits, and it happens to the other', 'who other', strike), crowd=('many people, then nearer', 'crowd', crowd), alone=('quiet: one thing in an empty dark place', 'who|thing', alone), discover=('a face sees something, then what it sees', 'who thing', discover),
+ show_off=('somebody holds the answer up', 'who', show_off), hurry=('against time, near and moving', 'who', hurry), last_look=('the end: rest on what we began with', 'who|thing', last_look))
+CUTS = {n: len(f(dict(say='a b c d e f g h', who='x', thing='y', crowd=dict(ids=['x']), energy=4, shows='x turns', other='z', i=0))) for n, (_, _, f) in SEQ.items()}

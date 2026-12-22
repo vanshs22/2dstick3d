@@ -56,20 +56,22 @@ def plan(story, beats, min_dur=1.2, loc_default='main'):
     return shots
 def anchor(sent, word, j):
     """(index, time) of the first such word from j on; two frames early: a cut on the word reads as late"""
+    if isinstance(word, int): return word, round(sent['words'][min(word, len(sent['words']) - 1)]['t0'] - 0.07, 3)   # the n-th word of the line
     c = lambda w: re.sub(r'\W', '', w).lower(); hit = [q for q in range(j, len(sent['words'])) if c(sent['words'][q]['w']) == c(word)]
     if not hit: raise ValueError(f"line {sent['i']}: anchor word '{word}' not found after the previous one")
     return hit[0], round(sent['words'][hit[0]]['t0'] - 0.07, 3)
-def rhythm(shots, story):
+def rhythm(shots, story, rules=2):
     """what makes a short feel nervous or slow. Limits from ten Rick's Clips Shorts and from our own first film, which cut twice as often as they do"""
     p = []; T = shots[-1]['start'] + shots[-1]['duration']; bare = lambda s: s.get('people') is not None and not s['people']; run = 0
-    if len(shots) * 60 / T > 26: p.append(f'{len(shots)} shots in {T:.0f} s: at most {int(T * 26 / 60)}. Let one picture run on: hold=True on a beat, or at=<word> on its first shot')
+    top = 26 if rules < 3 else 23; long = lambda s: max(b - a for a, b in zip([0] + [k['t'] for k in (s.get('path') or [])[1:]], [k['t'] for k in (s.get('path') or [])[1:]] + [s['duration']]))   # a take with several framings counts by its longest one
+    if len(shots) * 60 / T > top: p.append(f'{len(shots)} shots in {T:.0f} s: at most {int(T * top / 60)}. Let one picture run on: hold=True on a beat, or at=<word> on its first shot')
     for s in shots:
         run = run + 1 if bare(s) else 0
         if run == 3: p.append(f'{s["id"]}: three pictures in a row without a person')
-        if s['duration'] > 5.6: p.append(f'{s["id"]} stands {s["duration"]:.1f} s: cut to something new inside it')
-    if shots[0]['duration'] > 3.6: p.append(f'the first picture stands {shots[0]["duration"]:.1f} s: change it by 3.6 s')
+        if s['duration'] > 5.6 and (rules < 3 or long(s) > 5.6): p.append(f'{s["id"]} stands {s["duration"]:.1f} s: cut to something new inside it')
+    if shots[0]['duration'] > 3.6 and (rules < 3 or long(shots[0]) > 3.6): p.append(f'the first picture stands {shots[0]["duration"]:.1f} s: change it by 3.6 s')
     turn = [n['t0'] for n in story['narration'] if TURN.search(n['text'])] + [T]; a = 0
-    for t in turn:
+    for t in turn if rules < 3 else []:   # the form (studio/tale.py) already holds question, worse, reason, answer in place
         if t - a > 9: p.append(f'nothing turns between {a:.0f} s and {t:.0f} s: put a but, then, until, a question or a stake there')
         a = t
     return p
@@ -86,7 +88,25 @@ def directed(sent, b, t0, t1, loc_default):
         x = craft.apply(x); a, e = ts[i], (ts[i + 1] if i + 1 < len(ts) else t1); g = lambda k, d=None: x.get(k, b.get(k, d)); lo = g('loc', loc_default)
         out.append(dict(start=round(a, 3), duration=round(e - a, 3), scene=lo, location=lo, purpose=g('purpose') or f"{g('role', b['intent'])}: {sent['text'][:70]}", subject=g('subject'), agent=g('agent'), object=g('object'), shot=x['shot'], el=x.get('el', 2), lens=x.get('lens'), az=x.get('az', 0), az_abs=True, screen=x.get('screen', (.5, .5)),
             move=x.get('move', 'none'), role=x.get('role', b['intent']), act=g('act', 'stand'), expr=g('expr', 'neutral'), visual_event=x['event'], narration=sent['text'], spoken=' '.join(w['w'] for w in sent['words'] if a - .001 <= w['t0'] + .07 < e), overlay=x.get('overlay'), narration_relation=x.get('relation', 'illustrates'), narration_i=sent['i'],
-            sfx=x.get('sfx') or sfx_for(x['event']), light=g('light'), emotion=sent.get('delivery', ''), transition=x.get('transition'), craft=x.get('craft', []), light_mod=x.get('light_mod'), audio_lead=x.get('audio_lead', 0.0), still=x.get('still'), cam=x.get('cam'), to=x.get('to'), people=x.get('people'), state_assets=x.get('assets', []), notice=x.get('notice', ''), understand=x.get('understand', ''), change=x.get('change', '')))
+            sfx=[n + (f'@{when(sent, t, x, a, e)}' if t else '') for q in x['sfx'] for n, _, t in [q.partition('@')]] if x.get('sfx') is not None else sfx_for(x['event']), light=g('light'), emotion=sent.get('delivery', ''), transition=x.get('transition'), craft=x.get('craft', []), light_mod=x.get('light_mod'), audio_lead=x.get('audio_lead', 0.0), still=x.get('still'), path=route(sent, x, a, e, 0), fx=[dict(f, t=when(sent, f.get('t', 'hit'), x, a, e)) for f in x.get('fx') or []], talk=x.get('talk') and said(sent, a, e), settle=x.get('settle', False), energy=b.get('energy', 3), cam=x.get('cam'), to=x.get('to'), people=x.get('people'), state_assets=x.get('assets', []), notice=x.get('notice', ''), understand=x.get('understand', ''), change=x.get('change', '')))
+    return out
+def route(sent, x, a, e, j):
+    """the framings a camera passes through, in seconds of the shot. at = word (or its number in the line) on which that framing has arrived; without a word they are spread evenly"""
+    P = x.get('path')
+    if not P: return None
+    out = []; n = len(P)
+    for i, k in enumerate(P): t = 0.0 if i == 0 else (anchor(sent, k['at'], j)[1] + .12 - a if k.get('at') is not None else (e - a) * i / n); out.append(dict(k, t=round(min(max(t, out[-1]['t'] + .5 if out else 0), max(.1, e - a - .3)), 3)))
+    return [k for i, k in enumerate(out) if i == 0 or k['t'] - out[i - 1]['t'] > .45]   # no room for the move: that framing is left out
+def when(sent, t, x, a, e):
+    """second of the shot: a number, 'hit' (the moment the staged action lands, as studio/motion.py plays it) or a word of the line"""
+    if t == 'hit': import motion; st = x.get('still') or .5; return round((e - a) * st * (1 if any(p.get('action') in motion.STRIKE for p in (x.get('people') or {}).values()) else .72), 3)
+    try: return round(float(t), 3)
+    except ValueError: return round(max(0, anchor(sent, int(t[1:]) if re.match(r'#\d+$', t) else t, 0)[1] + .07 - a), 3)
+def said(sent, a, e):
+    """the words a person in the picture speaks: those between quotation marks. Seconds of the shot"""
+    on = False; out = []
+    for w in sent['words']:
+        on = on or bool(re.match(r'["\u201c]', w['w'])); on and a <= w['t0'] < e and out.append([round(w['t0'] - a, 3), round(w['t1'] - a, 3)]); on = on and not re.search(r'["\u201d][.,!?]*$', w['w'])
     return out
 def critique(shots):
     import craft; return _critique(shots) + craft.lint([dict(s, movement=s['move']) for s in shots])

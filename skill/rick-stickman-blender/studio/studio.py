@@ -14,7 +14,7 @@ def produce(M, out):
     takes = {t['text']: t for t in voice.load(out).values()}; story = si.develop(B, M.SCRIPT, M.BEATS, takes)
     period = pdb.spec(year, B['region'], B.get('period_notes', '')); period['verification'] = 'studio/period_db.py tables + film research/period_reference.json'
     cast, cinfo = costume.cast_for(year, M.ROLES)
-    shots = sd.plan(story, M.BEATS); issues = sd.critique(shots) + (sd.rhythm(shots, story) if B.get('rules', 2) > 1 else [])
+    shots = sd.plan(story, M.BEATS); issues = sd.critique(shots) + (sd.rhythm(shots, story, B.get('rules', 2)) if B.get('rules', 2) > 1 else [])
     if issues: raise ValueError('shot director critique: ' + '; '.join(issues))
     world = dict(locations=M.WORLD['locations'], characters={c: dict(at=M.WORLD.get('stage', {}).get(c, {})) for c in M.ROLES})
     comp = fs.compile_shots(world, shots); high = fs.from_above(comp)

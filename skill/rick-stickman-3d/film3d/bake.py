@@ -223,7 +223,7 @@ def people(w, cards, rng):
 
 def run(d, place, M, rays, only):
     rng = np.random.default_rng(1); t = time.time(); pl = M['places'][place]; lamps = [l for l in pl['lamps'] if l['type'] == 'SUN' or pl['interior'] or l['type'] == 'POINT']; sky = Sky(f'{d}/sky_{place}.hdr'); raw, lit = f'{d}/set_{place}.glb', f'{d}/set_{place}.lit.glb'   # outdoors the studio fill lamps go: real bounce replaces them
-    eyes = [np.array(s[k]['eye']) for s in M['shots'] if s['place'] == place for k in 'ab']; done = os.path.exists(lit) and os.path.getmtime(lit) > os.path.getmtime(raw); g, B = load(lit if done else raw); S = groups(g, B, eyes); ms = materials(g, B); w = World([(S, *ms)], sky, lamps); w.D = w.direct(w.V, np.vstack([q['N'] for q in w.solid]), rng)
+    eyes = [np.array(c['eye']) for s in M['shots'] if s['place'] == place for c in (s['a'], *s.get('keys', []), s['b'])]; done = os.path.exists(lit) and os.path.getmtime(lit) > os.path.getmtime(raw); g, B = load(lit if done else raw); S = groups(g, B, eyes); ms = materials(g, B); w = World([(S, *ms)], sky, lamps); w.D = w.direct(w.V, np.vstack([q['N'] for q in w.solid]), rng)
     if not done: n = solve(w, S, max(16, rays // 3), True, rng, eyes); w.B = np.vstack([q['E'] for q in w.solid]); solve(w, S, rays, False, rng, eyes); save(lit, g, B, S); print(f'BAKED {place}: {len(w.V)} corners, {len(w.F)} faces, {n} samples, {time.time() - t:.0f} s', flush=True)
     w.B = np.vstack([q['E'] for q in w.solid])
     for s in M['shots']:
