@@ -100,7 +100,7 @@
    "id": "shot_001",
    "shot": "EWS",
    "subject": "hoist",
-   "purpose": "hook: In 1854, a man stood high above a New York crowd and ordered his own r",
+   "purpose": "hook: This man stood high above a New York crowd, and ordered his own rope c",
    "camera": {
     "loc": [
      2.6,
@@ -134,7 +134,7 @@
      }
     }
    ],
-   "narration": "In 1854, a man stood high above a New York crowd and ordered his own rope cut.",
+   "narration": "This man stood high above a New York crowd, and ordered his own rope cut.",
    "chars": [
     {
      "id": "lady",
@@ -315,7 +315,7 @@
    "id": "shot_002",
    "shot": "TWO",
    "subject": "hoist",
-   "purpose": "order: In 1854, a man stood high above a New York crowd and ordered his own r",
+   "purpose": "order: This man stood high above a New York crowd, and ordered his own rope c",
    "camera": {
     "loc": [
      0.55,
@@ -349,7 +349,7 @@
      }
     }
    ],
-   "narration": "In 1854, a man stood high above a New York crowd and ordered his own rope cut.",
+   "narration": "This man stood high above a New York crowd, and ordered his own rope cut.",
    "chars": [
     {
      "id": "otis",
@@ -411,7 +411,7 @@
    "id": "shot_003",
    "shot": "MS",
    "subject": "crowd",
-   "purpose": "fear: Everyone below knew what happened when a hoist rope broke.",
+   "purpose": "fear: In 1854, everyone knew what happened when a hoist rope broke.",
    "camera": {
     "loc": [
      -0.75,
@@ -430,7 +430,7 @@
    "faces": [],
    "also": [],
    "assets": [],
-   "narration": "Everyone below knew what happened when a hoist rope broke.",
+   "narration": "In 1854, everyone knew what happened when a hoist rope broke.",
    "chars": [
     {
      "id": "lady",
@@ -633,18 +633,18 @@
    "purpose": "secret: But Elisha Otis had built something they could not see.",
    "camera": {
     "loc": [
-     -2.0,
-     16.4,
-     7.1
+     -1.7,
+     15.35,
+     7.35
     ],
     "target": [
-     0,
-     8.5,
-     1.6
+     -0.45,
+     9.2,
+     1.5
     ],
     "lens": 20,
     "fstop": 9,
-    "focus": 9.832
+    "focus": 8.579
    },
    "faces": [],
    "also": [
@@ -791,7 +791,7 @@
      "act": "idle",
      "expr": "neutral",
      "pos": [
-      -0.7,
+      -0.5800000000000001,
       14.0,
       4.9
      ],
@@ -1118,7 +1118,7 @@
       14.0
      ],
      "opts": {
-      "p": 4.84,
+      "p": 4.87,
       "rope": "cut"
      }
     }
@@ -1268,7 +1268,7 @@
      "pos": [
       -1.12,
       14.0,
-      4.84
+      4.87
      ],
      "face": [
       -1.0,
@@ -1349,7 +1349,7 @@
       14.0
      ],
      "opts": {
-      "p": 4.78,
+      "p": 4.83,
       "rope": "cut"
      }
     }
@@ -1380,7 +1380,7 @@
      "pos": [
       -1.12,
       14.0,
-      4.78
+      4.83
      ],
      "face": [
       -0.4,
@@ -1422,7 +1422,7 @@
       14.0
      ],
      "opts": {
-      "p": 4.78,
+      "p": 4.83,
       "rope": "cut"
      }
     }
@@ -1463,7 +1463,7 @@
       14.0
      ],
      "opts": {
-      "p": 4.78,
+      "p": 4.83,
       "rope": "cut"
      }
     }
@@ -1502,7 +1502,7 @@
       14.0
      ],
      "opts": {
-      "p": 4.78,
+      "p": 4.83,
       "rope": "cut"
      }
     }
@@ -1517,7 +1517,7 @@
      "pos": [
       -1.12,
       14.0,
-      4.78
+      4.83
      ],
      "face": [
       -1.4,

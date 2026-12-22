@@ -110,6 +110,19 @@ def windpump(name='windpump', h=9.0):
     R.cyl(.14, .7, (0, -.2, h + .3), st, 'y'); R.box((.03, 1.6, .06), (0, 1.0, h + .3), st); R.box((.03, 1.1, .8), (0, 2.1, h + .4), _m('painted_metal', '#a63a30', 'tail')); return R.root
 
 
+def tube(R, P, r, mat, seg=12, steps=6):
+    """one smooth round stick through the points P (Catmull-Rom), radius r (number or one per point): hafts, strands, handles, stems"""
+    from mathutils import Vector
+    P = [Vector(p) for p in P]; rr = [r] * len(P) if isinstance(r, (int, float)) else list(r); Q = [P[0] * 2 - P[1]] + P + [P[-1] * 2 - P[-2]]; C, W = [], []
+    for i in range(len(P) - 1):
+        a, b, c, d = Q[i:i + 4]
+        for k in range(steps + (i == len(P) - 2)): t = k / steps; C.append(.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3)); W.append(rr[i] + (rr[i + 1] - rr[i]) * t)
+    u = (C[1] - C[0]).normalized(); s = u.cross(Vector((0, 1, 0)) if abs(u.y) < .9 else Vector((1, 0, 0))).normalized(); V = []; n = len(C)
+    for i, c in enumerate(C):
+        u = (C[min(i + 1, n - 1)] - C[max(i - 1, 0)]).normalized(); s = (s - u * s.dot(u)).normalized(); t = u.cross(s); V += [tuple(c + (s * math.cos(math.tau * k / seg) + t * math.sin(math.tau * k / seg)) * W[i]) for k in range(seg)]
+    return mesh(R, V, [(i * seg + k, i * seg + (k + 1) % seg, (i + 1) * seg + (k + 1) % seg, (i + 1) * seg + k) for i in range(n - 1) for k in range(seg)] + [tuple(range(seg))[::-1], tuple((n - 1) * seg + k for k in range(seg))], mat, smooth=True)
+
+
 def _bar(R, a, b, r, mat, seg=8):
     a, b = Vector(a), Vector(b); d = b - a; o = sbl.cylinder('bar', r=r, h=d.length, mat=mat, seg=seg); R._add(o, (0, 0, 0), (0, 0, 0)); o.rotation_euler = d.to_track_quat('Z', 'Y').to_euler(); o.location = (a + b) / 2; return o
 

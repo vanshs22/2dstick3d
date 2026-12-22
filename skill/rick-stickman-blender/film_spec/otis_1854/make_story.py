@@ -17,8 +17,8 @@ BRIEF = dict(title='The Man Who Cut the Rope', topic='Elisha Otis demonstrates t
            dict(id='inches', text='The platform dropped only a few inches.', status='verified', source=SRC['asme'], confidence='medium', uncertainty='the exact distance is not recorded'),
            dict(id='safe', text='He called out that all was safe; the exact words differ between accounts.', status='disputed', source=SRC['ew'], confidence='low', uncertainty='wording varies, so the line paraphrases')],
     reconstructions=['The hall is a stylised iron-and-glass exhibition hall, not a survey of the New York Crystal Palace.', 'The man with the axe, the faces in the crowd and the warehouse accident are invented.', 'The hoist follows the described mechanism; proportions are approximate.', 'The present-day lift is generic.'])
-SCRIPT = ['In 1854, a man stood high above a New York crowd and ordered his own rope cut.{f:demo}{f:cut}',
-          'Everyone below knew what happened when a hoist rope broke.{r}',
+SCRIPT = ['This man stood high above a New York crowd, and ordered his own rope cut.{f:demo}{f:cut}',
+          'In 1854, everyone knew what happened when a hoist rope broke.{r}',
           'The platform fell, and everything on it.{r}',
           'But Elisha Otis had built something they could not see.{r}',
           'On top of the platform sat an old wagon spring.{f:spring}',
@@ -30,7 +30,7 @@ SCRIPT = ['In 1854, a man stood high above a New York crowd and ordered his own 
           'Now people could trust a lift, and buildings began to climb.{r}',
           'Every time those doors close, you are trusting what he proved that day.{r}']
 # ---- staging: hoist at (HX, HY); Otis on the deck; the cutter on his perch
-HX, HY, P0, P1 = -1.0, 14.0, 4.9, 4.78; RX = HX + 2.0; AX = HX + 3.12; SZ = 5.3
+HX, HY, P0, P1 = -1.0, 14.0, 4.9, 4.83; RX = HX + 2.0; AX = HX + 3.12; SZ = 5.3
 def hoist(p=P0, rope='taut', **o): return [dict(id='hoist', kind='hoist', at=[HX, HY], opts=dict(p=p, rope=rope, **o))]
 def otis(p=P0, x=-.12, **k): return dict(k, pos=[HX + x, HY, p], face=k.pop('face', [HX + 4, HY - 3]))
 def cutter(**k): return dict(k, pos=[AX, HY, SZ], face=[AX - 4, HY], view='side', dir=-1)
@@ -54,12 +54,12 @@ BEATS = [
    dict(at='hoist', loc='warehouse', shot='LOW', role='memory', subject='bad_hoist', agent='hand', craft=['dutch_angle', 'muted_memory'], cam=dict(loc=(1.3, 3.6, 1.0), target=(.35, 9.2, 2.2), lens=20, fstop=8), move='none', assets=[dict(id='bad', kind='hoist', at=[-.5, 9.4], opts=dict(p=2.3, h=5.3, rope='broken', safety=False, staging=False, load=4))],
         people=dict(hand=dict(P('react', 'main'), pos=[1.35, 7.9, 0], face=[-.5, 7.2])), event='in a warehouse the rope parts and the loaded platform falls past a worker who throws himself back', understand='what a broken rope means', notice='the loose rope end', change='rope whole to rope gone', sfx=['rope snap', 'wood creak'])]),
  dict(s=2, intent='consequence', loc='warehouse', subject='bad_hoist', agent='hand', object='hoist', shots=[
-   dict(shot='WS', role='wreck', craft=['muted_memory'], cam=dict(loc=(-.9, 3.5, 2.3), target=(.1, 9.0, .95), lens=22, fstop=8), to=dict(loc=(-.7, 4.0, 2.15)), move='push', assets=[dict(id='bad', kind='hoist', at=[-.5, 9.4], opts=dict(p=.16, h=5.3, rope='broken', safety=False, staging=False, load=5))],
+   dict(shot='WS', role='wreck', craft=['muted_memory'], cam=dict(loc=(-.6, 3.1, 1.75), target=(.3, 9.0, 1.45), lens=21, fstop=8), to=dict(loc=(-.4, 3.6, 1.7)), move='push', assets=[dict(id='bad', kind='hoist', at=[-.5, 9.4], opts=dict(p=.16, h=5.3, rope='broken', safety=False, staging=False, load=5))],
         people=dict(hand=dict(P('gasp', 'contact'), pos=[1.25, 8.1, 0], face=[-.6, 7.0])), event='the platform lies smashed on the floor under burst crates and the worker stares at it', understand='nobody would survive this', notice='broken boards', change='cargo to wreckage', sfx=['heavy crash', 'wood splinters', 'dust settling'])]),
  dict(s=3, intent='human', loc='hall', subject='otis', agent='otis', object='hoist', shots=[
    dict(shot='MCU', role='hero', cam=dict(loc=(-.15, 10.7, 6.45), target=(-1.08, 14, 6.12), lens=50, fstop=2.8), to=dict(loc=(-.25, 11.05, 6.4)), move='push', assets=hoist(), people=dict(otis=otis(act='idle', expr='smirk', face=[HX + .6, HY - 5])),
         event='Otis looks out over the hall, calm, with a small smile', understand='he knows something they do not', notice='his calm face', change='fear gives way to curiosity', sfx=['hall murmur, distant']),
-   dict(at='built', shot='OTS', role='secret', subject='crowd', cam=dict(loc=(-2.0, 16.4, 7.1), target=(0, 8.5, 1.6), lens=20, fstop=9), move='none', assets=hoist(), people=dict(crowd(), otis=otis(x=.3, act='idle', expr='neutral', face=FACE)),
+   dict(at='built', shot='OTS', role='secret', subject='crowd', cam=dict(loc=(-1.7, 15.35, 7.35), target=(-.45, 9.2, 1.5), lens=20, fstop=9), move='none', assets=hoist(), people=dict(crowd(), otis=otis(x=.42, act='idle', expr='neutral', face=FACE)),
         event='from behind his shoulder the whole crowd looks up at him and at nothing above him', understand='they see a man and a rope, not the device', notice='rows of upturned faces', change='we now stand on his side', sfx=['crowd hush'])]),
  dict(s=4, intent='mechanism', loc='hall', subject='spring', agent='otis', object='hoist', shots=[
    dict(shot='CU', role='device', cam=dict(loc=(.55, 11.9, 7.75), target=(-1.0, 14, 7.5), lens=30, fstop=5.6), to=dict(loc=(.35, 12.2, 7.75)), move='push', assets=hoist(), people={}, event='the bowed spring sits on the crossbeam over the platform with the rope pulling at its middle', understand='this is the hidden device', notice='the curve of the spring', change='object revealed', sfx=['spring creak'])]),
@@ -70,7 +70,7 @@ BEATS = [
    dict(shot='MS', role='swing', cam=dict(loc=(1.1, 10.2, 6.4), target=(1.6, 14, 6.6), lens=33, fstop=4), move='none', assets=hoist(), people=dict(cutter=cutter(**P('chop', 'main', expr='angry'))), event='the cutter swings the axe down toward the rope', understand='no way back', notice='the blade', change='raised to falling', sfx=['axe whoosh'])]),
  dict(s=7, intent='danger', loc='hall', subject='rope', agent='cutter', object='rope', shots=[
    dict(shot='ECU', role='cut', craft=['smash_cut'], cam=dict(loc=(1.05, 11.9, 6.5), target=(1.25, 14, 6.42), lens=40, fstop=5.6), move='none', assets=hoist(rope='cut'), people=dict(cutter=cutter(**P('chop', 'contact', expr='angry'))), event='the axe goes through and the two rope ends spring apart in loose strands', understand='the rope is really gone', notice='frayed ends', change='one rope to two ends', sfx=['axe thud', 'rope snap']),
-   dict(at='platform', shot='WS', role='drop', subject='hoist', cam=dict(loc=(.2, 3.4, 2.5), target=(.1, 14, 4.0), lens=23, fstop=8), move='none', assets=hoist(p=4.84, rope='cut'), people=dict(crowd('lady rose dandy gent kid', dx=.5, dy=.4, acts=gasp, expr='shock'), otis=otis(p=4.84, **P('drop', 'main'), face=FACE), cutter=cutter(**P('chop', 'follow', expr='shock'))),
+   dict(at='platform', shot='WS', role='drop', subject='hoist', cam=dict(loc=(.2, 3.4, 2.5), target=(.1, 14, 4.0), lens=23, fstop=8), move='none', assets=hoist(p=4.87, rope='cut'), people=dict(crowd('lady rose dandy gent kid', dx=.5, dy=.4, acts=gasp, expr='shock'), otis=otis(p=4.87, **P('drop', 'main'), face=FACE), cutter=cutter(**P('chop', 'follow', expr='shock'))),
         event='the platform drops and Otis lifts off the boards while the crowd throws up its hands', understand='he is falling', notice='his feet off the deck', change='standing to falling', sfx=['crowd gasp', 'timber rattle']),
    dict(at='inches', shot='MS', role='stop', subject='otis', cam=dict(loc=(-.1, 10.5, 5.75), target=(-1.0, 14, 5.75), lens=35, fstop=4), move='none', assets=hoist(p=P1, rope='cut'), people=dict(otis=otis(p=P1, **P('drop', 'contact'), face=[HX + .6, HY - 5])), event='the platform stops dead and he lands with bent knees', understand='it held', notice='he is still up there', change='falling to still', sfx=['metal clang', 'silence'])]),
  dict(s=8, intent='mechanism', loc='hall', subject='teeth', agent='otis', object='hoist', shots=[

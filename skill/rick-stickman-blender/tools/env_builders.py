@@ -93,6 +93,9 @@ def room(ctx, R):
     import sbl, materials_lib as ml
     m = lambda k, c, r, **o: ml.get(k, c, region=r, **o); w, d, h = R['size']; t = .16; wm = m(R['wall'][0], R['wall'][1], 'wall'); wood = m('wood', '#efe4cc', 'trim'); B = lambda n, s, l, mt, bv=0.0: sbl.box(n, size=s, loc=l, mat=mt, bevel=bv)
     B('floor', (w + 2 * t, d + 6, .1), (0, d / 2 - 3, -.05), m(R['floor'][0], R['floor'][1], 'floor')); B('ceiling', (w + 2 * t, d + 5, .1), (0, d / 2 - 2.5, h + .05), m('plaster', '#efe9dc', 'ceiling'))
+    if R.get('era') == 'today':   # a suspended ceiling: tiles between thin rails, flat light panels let into it
+        tr, gl = m('metal', '#d7dade', 'ceil_rail'), sbl.principled('ceil_light', '#fffaf0', emit='#fff4e2', emit_strength=2.6); [B('crail', (.024, d + 1, .012), (-w / 2 + (k + .5) * .6, d / 2 - .5, h - .006), tr) for k in range(int(w / .6) + 1)]; [B('crail', (w, .024, .012), (0, .6 * k - .6, h - .006), tr) for k in range(int(d / .6) + 2)]
+        nx = max(1, round(w / 2.4)); [B('cpanel', (.56, 1.16, .014), (-w / 2 + (int((i + .5) * w / nx / .6) + 1) * .6, 1.2 + 2.4 * j, h - .008), gl) for i in range(nx) for j in range(int(d / 2.4))]
     B('wall_back', (w + 2 * t, t, h), (0, d + t / 2, h / 2), wm); B('wall_left', (t, d + 5, h), (-w / 2 - t / 2, d / 2 - 2.5, h / 2), wm)
     y0 = -5.0; cuts = sorted((c - ww / 2, c + ww / 2, sill, sill + hh) for side, c, sill, ww, hh in R['win'])   # right wall with openings
     X = w / 2 + t / 2; at = y0
@@ -188,6 +191,7 @@ def street_modern(ctx):
     """a city street running away: asphalt with lane marks, wide paving, shop units under flats, trees in pits, parked and moving cars, signals, towers behind"""
     import materials_lib as ml, sbl
     ctx.put('road', (0, 30), 90, L=100, W=8.0, kerb=True, lines=True, layer='terrain')
+    for i in range(8): sbl.box('crossing', size=(.5, 2.6, .008), loc=(-3.5 + i, .6, .022), mat=ml.get('painted_metal', '#e9e6dc', region='roadpaint', rough=.7))   # a zebra crossing: people cross where people may
     for s in (-1, 1): sbl.box('pavement', size=(6.0, 100, .16), loc=(s * 7.2, 30, 0), mat=ml.get('paving', '#b9b3a8', region='pavement'))
     P = [('#c9b79a', '#2f6f73', 'CAFE LUNA', '#c0563c'), ('#8f4a38', '#26282c', 'BOOKS', '#2f5a8a'), ('#dcd6c8', '#a63a30', 'PIZZA', '#a63a30'), ('#6f7f86', '#2a3a5a', 'CYCLES', '#d0a030'), ('#b06a4a', '#1f3a2c', 'FLOWERS', '#3f7a4a')]
     for s in (-1, 1):

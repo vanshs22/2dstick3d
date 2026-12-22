@@ -50,9 +50,16 @@
  "scene-assembly": [
   "studio/studio.py",
   "studio/film_spec.py",
-  "tools/scene_templates.py"
+  "tools/scene_templates.py",
+  "studio/sheets.py",
+  "studio/package.py"
  ],
  "remotion-threejs": [
+  "../rick-stickman-3d/film3d/film.sh",
+  "../rick-stickman-3d/film3d/gate.py",
+  "../rick-stickman-3d/film3d/bake.py",
+  "../rick-stickman-3d/film3d/render.mjs",
+  "scenes/export_shots.py",
   "tools/spec_to_kit.py",
   "scenes/export_assets.py"
  ],
@@ -63,9 +70,14 @@
  ],
  "audio-editing": [
   "studio/audio_plan.py",
+  "studio/sound_mix.py",
+  "studio/final_check.py",
   "studio/film_audio.py"
  ],
  "visual-qa": [
+  "../rick-stickman-3d/film3d/gate.py",
+  "studio/final_check.py",
+  "studio/sheets.py",
   "studio/style_rules.py",
   "tools/contacts.py",
   "tools/qa_gates.py",

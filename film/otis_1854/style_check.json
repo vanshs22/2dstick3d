@@ -13,8 +13,8 @@
  },
  {
   "rule": "R03",
-  "status": "FAIL",
-  "value": "shot_001 6 deg down",
+  "status": "PASS",
+  "value": "shot_001 17 deg down",
   "text": "Portrait establishing wide: camera high, looking down 20 to 45 degrees, ground fills the frame, horizon in the top third or out, the main line of the place runs up the frame."
  },
  {
@@ -61,8 +61,8 @@
  },
  {
   "rule": "R11",
-  "status": "PASS",
-  "value": "open contacts: []",
+  "status": "LOOK",
+  "value": "",
   "text": "Hands close on the object, hips meet the seat, feet drop a contact shadow."
  },
  {
@@ -91,8 +91,8 @@
  },
  {
   "rule": "R16",
-  "status": "PASS",
-  "value": "shots whose bright end is out of range: []",
+  "status": "LOOK",
+  "value": "",
   "text": "Each chapter has its own colour script; dark chapters keep a bright local source."
  },
  {

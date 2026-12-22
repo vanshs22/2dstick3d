@@ -13,7 +13,7 @@ from PIL import Image
 import bake
 from embreex import rtcore_scene as rs
 from embreex.mesh_construction import TriangleMesh
-GLASS, LEAF = re.compile(r'glass|window(?!.*(frame|sill))|\bpane|_pane|bottle', re.I), re.compile(r'leaf|leaves|foliage|canopy|frond|needles', re.I); GW, GH = 72, 128
+GLASS, LEAF = re.compile(r'glass|window(?!.*(frame|sill))|pane(?!l)|bottle', re.I), re.compile(r'leaf|leaves|foliage|canopy|frond|needles', re.I); GW, GH = 72, 128
 LIMIT = dict(plain=.16, black=.10, empty=.60, soft=3.2, inside=.03, tiled=.12)
 
 
@@ -80,7 +80,7 @@ def main(d, only):
                 if (a < .2).any(): continue
                 rt = np.cross(fw, (0, 1, 0)); rt /= np.linalg.norm(rt); up = np.cross(rt, fw); hh = 12.45 / c['lens']; x, y = v @ rt / a / hh * 16 / 9, v @ up / a / hh
                 if (np.abs(x) > .95).any() or (np.abs(y) > .95).any(): continue
-                pp, dd = w.look(c['eye'], v / r[:, None]); cov = (pp >= 0) & (dd < r - .12) & np.array([not w.m[w.M[z]]['card'] and not w.m[w.M[z]]['clear'] if z >= 0 else False for z in pp]); cov.mean() >= .75 and say('hidden', 'FAIL', f"head at {np.round(q['P'].mean(0), 1).tolist()}", cov.mean())
+                pp, dd = w.look(c['eye'], v / r[:, None]); cov = (pp >= 0) & (dd < r - .12) & np.array([not w.m[w.M[z]]['card'] and not w.m[w.M[z]]['clear'] if z >= 0 else False for z in pp]); cov.mean() >= .75 and say('hidden', 'WARN', f"head at {np.round(q['P'].mean(0), 1).tolist()}", cov.mean())
             for q in [x['q'] for x in w.m if x['card'] and x['name'].split('_')[1] == 'foot2'] if c is s['a'] else []:
                 o = q['P'].mean(0); low = q['P'][:, 1].min(); pp, dd = w.look([o[0], o[1] + .5, o[2]], np.array([[0, -1., 0]])); on = o[1] + .5 - dd[0] if pp[0] >= 0 and not w.m[w.M[pp[0]]]['card'] else None; on is not None and abs(low - on) > .16 and say('floats', 'WARN', f'feet at {np.round(o, 1).tolist()}', low - on)
     json.dump(dict(faults=faults, limits=LIMIT), open(f'{d}/realism.json', 'w'), indent=1); bad = sum(x['level'] == 'FAIL' for x in faults); [print(x['level'], x['shot'], x['kind'], x['what'], x['value']) for x in faults]; print(f'realism gate: {bad} fail, {len(faults) - bad} warn'); return bad

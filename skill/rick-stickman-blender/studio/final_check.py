@@ -1,0 +1,78 @@
+"""final_check: watch and hear the story before a single second of film is drawn.
+    python3 studio/final_check.py <film dir> <stills dir> <out dir> --voice-model x.onnx --earshot <python with earshot> [--no-measure]
+1 voice      every line spoken (piper), fitted to its time; a line that must be rushed or stretched too far is a fault of the script
+2 sound      sound_mix.py: every sound event made, placed, mixed
+3 animatic   the approved stills at their real lengths, joined as the shot list says, words on screen, full sound -> animatic.mp4
+4 panel      PANEL_TIMELINE.md for ten viewers who know nothing (rick-stickman-3d/references/VIEWER_PANEL.md), and the hook checks that need no viewer
+5 measure    ricks-clips-check: light, colour, timing and sound against ten originals. Numbers about MOTION mean nothing on stills and are listed apart
+Writes final_check.json; exit 1 on a fault. It cannot say that the film is good: look at the frames, listen to the sound, read the panel."""
+import json, os, re, subprocess, sys, wave
+import numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '../../..')); FPS = 30; SR = 48000
+TENSE = re.compile(r"[?!]|\b(never|only|why|how|first|last|secret|truth|nobody|every|accident|mistake|insult|lie|cut|killed|died|ordered|own|against)\b", re.I)
+def sh(*a, **k): r = subprocess.run(list(map(str, a)), capture_output=True, text=True, **k); return r
+def ff(*a): r = sh('ffmpeg', '-y', '-loglevel', 'error', *a); assert r.returncode == 0, r.stderr[-900:]
+
+
+ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(); TENS = '_ _ twenty thirty forty fifty sixty seventy eighty ninety'.split()
+def two(n): return ONES[n] if n < 20 else TENS[n // 10] + (' ' + ONES[n % 10] if n % 10 else '')
+def spoken(t): return re.sub(r'\b(1[1-9])(\d\d)\b', lambda m: two(int(m[1])) + (' hundred' if m[2] == '00' else ' oh ' + ONES[int(m[2])] if m[2][0] == '0' else ' ' + two(int(m[2]))), t)   # 1854 is said eighteen fifty four
+def voice(N, model, out, total):
+    bus = np.zeros(int((total + .6) * SR)); faults = []
+    for n in N:
+        p = f"{out}/v{n['i']}.wav"; r = sh('piper', '-m', model, '-f', p, '--sentence-silence', '0', input=spoken(n['text'])); assert r.returncode == 0, r.stderr[-400:]
+        cut = f"{out}/c{n['i']}.wav"; ff('-i', p, '-af', 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse', '-ar', SR, '-ac', 1, cut)
+        with wave.open(cut) as w: L = w.getnframes() / SR
+        k = L / (n['t1'] - n['t0'])
+        if not .74 < k < 1.28: faults.append(f"line {n['i']}: spoken in {L:.1f} s, has {n['t1'] - n['t0']:.1f} s: {'cut words' if k > 1 else 'let it breathe or add a beat'}")
+        ff('-i', cut, '-af', f"atempo={min(2, max(.5, k)):.4f},highpass=f=75,acompressor=threshold=-20dB:ratio=3:attack=8:release=120", p)
+        with wave.open(p) as w: a = np.frombuffer(w.readframes(w.getnframes()), '<i2') / 32768
+        i = int(n['t0'] * SR); a = a[:len(bus) - i]; bus[i:i + len(a)] += a; os.remove(cut); os.remove(p)
+    with wave.open(f'{out}/voice.wav', 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(bus, -1, 1) * 32767).astype('<i2').tobytes())
+    return faults
+
+
+def words(N, out):
+    """two or three words at a time, on the word, low third"""
+    t = lambda s: f'{int(s // 3600)}:{int(s // 60) % 60:02d}:{s % 60:05.2f}'; L = []
+    for n in N:
+        g = []
+        for w in n['words'] + [None]:
+            if g and (w is None or len(g) == 3 or sum(len(x['w']) for x in g) + len(w['w']) > 15 or re.search(r'[,.;:!?]$', g[-1]['w'])): L.append([g[0]['t0'], g[-1]['t1'], ' '.join(x['w'] for x in g).strip(',.;:')]); g = []
+            w and g.append(w)
+    for a, b in zip(L, L[1:]): a[1] = b[0] if b[0] - a[1] < .35 else a[1]
+    open(f'{out}/words.ass', 'w').write('[Script Info]\nPlayResX: 1080\nPlayResY: 1920\n[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,OutlineColour,BackColour,Bold,Outline,Shadow,Alignment,MarginL,MarginR,MarginV\nStyle: W,DejaVu Sans,64,&H00FFFFFF,&H00101010,&H80000000,1,5,2,2,60,60,430\n[Events]\nFormat: Layer,Start,End,Style,Text\n' + ''.join(f'Dialogue: 0,{t(a)},{t(b)},W,{x}\n' for a, b, x in L))
+
+
+def animatic(S, stills, out, total):
+    a, f, D = [], [], .2; cur = None
+    for i, s in enumerate(S): d = round((s['start'] + s['duration']) * FPS) / FPS - round(s['start'] * FPS) / FPS + (D if i + 1 < len(S) and S[i + 1]['transition'] == 'dissolve' else 0); a += ['-loop', 1, '-framerate', FPS, '-t', f'{d:.4f}', '-i', f"{stills}/{s['id']}.png"]; f.append(f'[{i}:v]scale=1080:1920:flags=lanczos,setsar=1,format=yuv420p,settb=1/{FPS}[p{i}]')
+    cur = 'p0'
+    for i, s in enumerate(S[1:], 1): t = round(s['start'] * FPS) / FPS; f.append(f'[{cur}][p{i}]xfade=transition=fade:duration={D}:offset={t:.4f}[q{i}]' if s['transition'] == 'dissolve' else f'[{cur}][p{i}]concat=n=2:v=1:a=0,settb=1/{FPS}[q{i}]'); cur = f'q{i}'
+    f.append(f'[{cur}]ass={out}/words.ass[v]'); ff(*a, '-i', f'{out}/mix.wav', '-filter_complex', ';'.join(f), '-map', '[v]', '-map', f'{len(S)}:a', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', 19, '-c:a', 'aac', '-b:a', '192k', '-t', f'{total:.3f}', f'{out}/animatic.mp4')
+
+
+def panel(N, S, out, total):
+    W = [w for n in N for w in n['words']]; at = lambda t: [s for s in S if s['start'] <= t][-1]; say = lambda a, b: ' '.join(w['w'] for w in W if a <= w['t0'] < b); L = ['# Panel timeline', '', f'Length {total:.1f} s. Read this and look at the stills only, never the plan. Seconds 0 to 3 are the hook.', '', '| s | said | shot | on the picture |', '|---|---|---|---|']
+    for k in range(int(total) + 1): s = at(k + .5); L.append(f"| {k}{' HOOK' if k < 3 else ''} | {say(k, k + 1)} | {s['id']} | {s['shot']}, {s['movement']}: {s['visual_event']} |")
+    open(f'{out}/PANEL_TIMELINE.md', 'w').write('\n'.join(L) + '\n'); w = []; first = W[0]['t0']; n3 = sum(s['start'] < 3 for s in S)
+    if first > .6: w.append(f'the voice starts at {first:.2f} s: start by 0.6 s')
+    if not TENSE.search(say(0, 4)): w.append('the first line holds no question, turn or stake')
+    if n3 < 2: w.append('one picture for the first 3 s: change it')
+    [w.append(f"{s['id']} stands {s['duration']:.1f} s: over 3.2 s a short loses viewers") for s in S if s['duration'] > 3.2]
+    if total - W[-1]['t1'] > 1.6: w.append(f"{total - W[-1]['t1']:.1f} s after the last word: end on the payoff")
+    return w
+
+
+def main(film, stills, out, o):
+    os.makedirs(out, exist_ok=True); out = os.path.abspath(out); J = lambda n: json.load(open(f'{film}/{n}.json')); N, S = J('narration'), J('shots')['shots']; total = S[-1]['start'] + S[-1]['duration']; R = dict(faults=[], warnings=[])
+    miss = [s['id'] for s in S if not os.path.exists(f"{stills}/{s['id']}.png")]
+    if miss: sys.exit(f'no still for {miss}')
+    R['faults'] += voice(N, o('voice-model'), out, total); r = sh(o('earshot'), os.path.join(HERE, 'sound_mix.py'), film, out, '--voice', f'{out}/voice.wav'); print(r.stdout[-600:], r.stderr[-300:] if r.returncode else ''); R['faults'] += [f"{e['shot']} {e['sound']}: {e['fault']}" for e in json.load(open(f'{out}/sound_report.json'))['events'] if 'fault' in e]
+    words(N, out); animatic(S, stills, out, total); R['warnings'] += panel(N, S, out, total)
+    if '--no-measure' not in sys.argv:
+        K = f'{ROOT}/.claude/skills/ricks-clips-check/scripts'; open(f'{out}/cuts.txt', 'w').write(','.join(f"{s['start']:.3f}" for s in S)); r = sh('python3', f'{K}/measure.py', f'{out}/animatic.mp4', '--out', f'{out}/gauge', '--shots', f'{out}/cuts.txt'); r2 = sh('python3', f'{K}/compare.py', f'{out}/gauge'); R['measure'] = f'{out}/gauge/report.md' if not r.returncode + r2.returncode else (r.stderr + r2.stderr)[-500:]
+    R['not_checked'] = ['motion (these are stills)', 'whether the film is good: a person looks, listens and reads the panel']; json.dump(R, open(f'{out}/final_check.json', 'w'), indent=1); [print('FAULT', x) for x in R['faults']]; [print('WARN', x) for x in R['warnings']]; print('final check:', len(R['faults']), 'faults,', len(R['warnings']), 'warnings;', R.get('measure', 'not measured')); return len(R['faults'])
+
+
+if __name__ == '__main__': A = sys.argv; sys.exit(1 if main(*A[1:4], lambda k: A[A.index('--' + k) + 1]) else 0)

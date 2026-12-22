@@ -43,13 +43,16 @@ def twin(m, tmp, done={}):
     done[m.name] = (t, size); return done[m.name]
 
 
-def box_uv(me, sizes):
-    """UVs in tiles from object-space position, projected along each face's main axis (the same rule as Blender's BOX projection, without its blend)"""
+def box_uv(me, sizes, grain=(), seed=0):
+    """UVs in tiles from object-space position, projected along each face's main axis. grain: per material, True for wood: the grain follows the length of the piece. seed: every piece is cut from another place of the board"""
     n = len(me.polygons)
     if not n: return
     co = np.empty(len(me.vertices) * 3, 'f'); me.vertices.foreach_get('co', co); co = co.reshape(-1, 3); vi = np.empty(len(me.loops), 'i'); me.loops.foreach_get('vertex_index', vi); no = np.empty(n * 3, 'f'); me.polygons.foreach_get('normal', no); ax = np.abs(no.reshape(-1, 3)).argmax(1)
     tot = np.empty(n, 'i'); me.polygons.foreach_get('loop_total', tot); mi = np.empty(n, 'i'); me.polygons.foreach_get('material_index', mi); ax = np.repeat(ax, tot); s = np.repeat(np.array([z or 0 for z in sizes] + [0])[np.minimum(mi, len(sizes))], tot); P = co[vi]
-    uv = np.where((ax == 0)[:, None], P[:, [1, 2]], np.where((ax == 1)[:, None], P[:, [0, 2]], P[:, [0, 1]])); keep = s == 0; uv = uv / np.where(keep, 1, s)[:, None]; L = me.uv_layers.active or me.uv_layers.new(name='uv'); old = np.empty(len(me.loops) * 2, 'f'); L.data.foreach_get('uv', old); uv[keep] = old.reshape(-1, 2)[keep]; L.data.foreach_set('uv', uv.astype('f').ravel())
+    uv = np.where((ax == 0)[:, None], P[:, [1, 2]], np.where((ax == 1)[:, None], P[:, [0, 2]], P[:, [0, 1]])); keep = s == 0; ext = np.ptp(co, axis=0); lg = int(ext.argmax())
+    if any(grain) and ext[lg] > 1.6 * np.sort(ext)[1]: turn = np.repeat(np.array(list(grain) + [False])[np.minimum(mi, len(grain))], tot) & (ax != lg) & np.where(ax == 0, lg == 1, np.where(ax == 1, lg == 0, lg == 0)); uv = np.where(turn[:, None], uv[:, ::-1], uv)   # in the picture the grain runs along v
+    if any(grain): uv = uv + np.repeat(np.array(list(grain) + [False])[np.minimum(mi, len(grain))], tot)[:, None] * np.array([seed * .377 % 1, seed * .619 % 1]) * 3
+    uv = uv / np.where(keep, 1, s)[:, None]; L = me.uv_layers.active or me.uv_layers.new(name='uv'); old = np.empty(len(me.loops) * 2, 'f'); L.data.foreach_get('uv', old); uv[keep] = old.reshape(-1, 2)[keep]; L.data.foreach_set('uv', uv.astype('f').ravel())
 
 
 def thin(me, most=9000):
@@ -86,10 +89,10 @@ def write_glb(sc, path, tmp, keep, eyes=()):
             cache[k] = me; sizes[k] = [z for _, z in tw]; at[k] = i.matrix_world.copy()
         new.append((k, cache[k], i.matrix_world.copy()))
     soft = tidy([(me, at[k]) for k, me in cache.items()], eyes)
-    for k, me in list(cache.items()):
+    for n, (k, me) in enumerate(list(cache.items())):
         cache[k] = q = soft.get(me, me)
         if q is not me: bpy.data.meshes.remove(me)
-        if any(sizes[k]): box_uv(q, sizes[k])
+        if any(sizes[k]): box_uv(q, sizes[k], [bool(m and '_wood_' in m.name) for m in q.materials], n)
         thin(q)
     new = [(k, cache[k], mw) for k, _, mw in new]
     for k, me, mw in new:

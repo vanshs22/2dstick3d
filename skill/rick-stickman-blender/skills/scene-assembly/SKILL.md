@@ -7,15 +7,15 @@ description: Compile story, cast, places, machines and cameras into one checked 
 
 One specification in `film/<id>` feeds both engines.
 
-Code: `studio/studio.py`, `studio/film_spec.py`, `tools/scene_templates.py`. Run commands from `skill/rick-stickman-blender`. `BPY` is a Python with Blender's `bpy` 4.2.
+Code: `studio/studio.py`, `studio/film_spec.py`, `tools/scene_templates.py`, `studio/sheets.py`, `studio/package.py`. Run commands from `skill/rick-stickman-blender`. `BPY` is a Python with Blender's `bpy` 4.2.
 
 ## Procedure
 
 1. Write the film module: story, staging, cameras. No geometry in it.
 2. `studio.py build`, then `check`. Fix errors before rendering.
 3. `studio.py cast` to draw the poses.
-4. Render the stills per location.
-5. `studio.py approval` for the contact sheet. Stop there until it is approved.
+4. Draw the stills with `../rick-stickman-3d/film3d/film.sh`.
+5. `studio/sheets.py package` for the contact sheet and every plan. Stop there until it is approved.
 
 ## Example
 

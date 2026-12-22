@@ -8,70 +8,70 @@
      "act": "idle",
      "expr": "worried",
      "t0": 0.0,
-     "t1": 2.513,
+     "t1": 2.186,
      "anticipation": 0.12
     },
     "gent": {
      "act": "idle",
      "expr": "worried",
      "t0": 0.0,
-     "t1": 2.513,
+     "t1": 2.186,
      "anticipation": 0.12
     },
     "rose": {
      "act": "idle",
      "expr": "worried",
      "t0": 0.0,
-     "t1": 2.513,
+     "t1": 2.186,
      "anticipation": 0.12
     },
     "dandy": {
      "act": "idle",
      "expr": "worried",
      "t0": 0.0,
-     "t1": 2.513,
+     "t1": 2.186,
      "anticipation": 0.12
     },
     "kid": {
      "act": "idle",
      "expr": "worried",
      "t0": 0.0,
-     "t1": 2.513,
+     "t1": 2.186,
      "anticipation": 0.12
     },
     "porter": {
      "act": "idle",
      "expr": "worried",
      "t0": 0.0,
-     "t1": 2.513,
+     "t1": 2.186,
      "anticipation": 0.12
     },
     "showman": {
      "act": "idle",
      "expr": "worried",
      "t0": 0.0,
-     "t1": 2.513,
+     "t1": 2.186,
      "anticipation": 0.12
     },
     "clerk": {
      "act": "idle",
      "expr": "worried",
      "t0": 0.0,
-     "t1": 2.513,
+     "t1": 2.186,
      "anticipation": 0.12
     },
     "otis": {
      "act": "proud",
      "expr": "neutral",
      "t0": 0.0,
-     "t1": 2.513,
+     "t1": 2.186,
      "anticipation": 0.12
     },
     "cutter": {
      "act": "idle",
      "expr": "neutral",
      "t0": 0.0,
-     "t1": 2.513,
+     "t1": 2.186,
      "anticipation": 0.12,
      "action": "chop",
      "storyboard_phase": "anticipation",
@@ -103,7 +103,7 @@
        "phase": "anticipation"
       },
       {
-       "frame": 19,
+       "frame": 16,
        "act": "idle",
        "roll": 6,
        "hands": {
@@ -129,7 +129,7 @@
        "phase": "main"
       },
       {
-       "frame": 45,
+       "frame": 39,
        "act": "lean",
        "roll": 12,
        "hands": {
@@ -155,7 +155,7 @@
        "phase": "contact"
       },
       {
-       "frame": 57,
+       "frame": 49,
        "act": "idle",
        "roll": 2,
        "hands": {
@@ -212,13 +212,13 @@
       "rope": "taut"
      },
      "t0": 0.0,
-     "t1": 2.513
+     "t1": 2.186
     },
     {
      "id": "hoist",
      "event": "a man stands on a raised platform in a great glass hall while a second man lifts an axe beside his rope",
      "t0": 0.0,
-     "t1": 2.513,
+     "t1": 2.186,
      "ease": "smooth"
     }
    ],
@@ -392,7 +392,7 @@
      "act": "idle",
      "expr": "worried",
      "t0": 0.0,
-     "t1": 1.526,
+     "t1": 1.792,
      "anticipation": 0.12,
      "action": "gasp",
      "storyboard_phase": "main",
@@ -404,7 +404,7 @@
        "phase": "anticipation"
       },
       {
-       "frame": 11,
+       "frame": 13,
        "act": "idle",
        "expr": "shock",
        "hands": {
@@ -426,7 +426,7 @@
        "phase": "main"
       },
       {
-       "frame": 27,
+       "frame": 32,
        "act": "idle",
        "expr": "shock",
        "hands": {
@@ -447,7 +447,7 @@
        "phase": "contact"
       },
       {
-       "frame": 34,
+       "frame": 40,
        "act": "idle",
        "expr": "surprised",
        "phase": "follow"
@@ -458,49 +458,49 @@
      "act": "idle",
      "expr": "shock",
      "t0": 0.0,
-     "t1": 1.526,
+     "t1": 1.792,
      "anticipation": 0.12
     },
     "rose": {
      "act": "idle",
      "expr": "worried",
      "t0": 0.0,
-     "t1": 1.526,
+     "t1": 1.792,
      "anticipation": 0.12
     },
     "dandy": {
      "act": "idle",
      "expr": "worried",
      "t0": 0.0,
-     "t1": 1.526,
+     "t1": 1.792,
      "anticipation": 0.12
     },
     "kid": {
      "act": "idle",
      "expr": "shock",
      "t0": 0.0,
-     "t1": 1.526,
+     "t1": 1.792,
      "anticipation": 0.12
     },
     "porter": {
      "act": "idle",
      "expr": "surprised",
      "t0": 0.0,
-     "t1": 1.526,
+     "t1": 1.792,
      "anticipation": 0.12
     },
     "showman": {
      "act": "idle",
      "expr": "worried",
      "t0": 0.0,
-     "t1": 1.526,
+     "t1": 1.792,
      "anticipation": 0.12
     },
     "clerk": {
      "act": "idle",
      "expr": "worried",
      "t0": 0.0,
-     "t1": 1.526,
+     "t1": 1.792,
      "anticipation": 0.12
     }
    },
@@ -529,7 +529,7 @@
      "id": "hoist",
      "event": "faces in the crowd look up and nobody moves",
      "t0": 0.0,
-     "t1": 1.526,
+     "t1": 1.792,
      "ease": "smooth"
     }
    ],
@@ -622,7 +622,7 @@
      "act": "idle",
      "expr": "shock",
      "t0": 0.0,
-     "t1": 1.921,
+     "t1": 1.922,
      "anticipation": 0.12,
      "action": "gasp",
      "storyboard_phase": "contact",
@@ -689,21 +689,21 @@
     "move": "push",
     "ease": "smooth",
     "start": [
-     -0.9,
-     3.5,
-     2.3
+     -0.6,
+     3.1,
+     1.75
     ],
     "end": [
-     -0.7,
-     4.0,
-     2.15
+     -0.4,
+     3.6,
+     1.7
     ],
     "end_target": [
-     0.1,
+     0.3,
      9.0,
-     0.95
+     1.45
     ],
-    "end_lens": 22
+    "end_lens": 21
    },
    "objects": [
     {
@@ -718,13 +718,13 @@
       "load": 5
      },
      "t0": 0.0,
-     "t1": 1.921
+     "t1": 1.922
     },
     {
      "id": "hoist",
      "event": "the platform lies smashed on the floor under burst crates and the worker stares at it",
      "t0": 0.0,
-     "t1": 1.921,
+     "t1": 1.922,
      "ease": "smooth"
     }
    ],
@@ -736,7 +736,7 @@
      "act": "idle",
      "expr": "smirk",
      "t0": 0.0,
-     "t1": 0.764,
+     "t1": 0.763,
      "anticipation": 0.12
     }
    },
@@ -769,13 +769,13 @@
       "rope": "taut"
      },
      "t0": 0.0,
-     "t1": 0.764
+     "t1": 0.763
     },
     {
      "id": "hoist",
      "event": "Otis looks out over the hall, calm, with a small smile",
      "t0": 0.0,
-     "t1": 0.764,
+     "t1": 0.763,
      "ease": "smooth"
     }
    ],
@@ -787,63 +787,63 @@
      "act": "idle",
      "expr": "worried",
      "t0": 0.0,
-     "t1": 1.683,
+     "t1": 1.684,
      "anticipation": 0.12
     },
     "gent": {
      "act": "idle",
      "expr": "worried",
      "t0": 0.0,
-     "t1": 1.683,
+     "t1": 1.684,
      "anticipation": 0.12
     },
     "rose": {
      "act": "idle",
      "expr": "worried",
      "t0": 0.0,
-     "t1": 1.683,
+     "t1": 1.684,
      "anticipation": 0.12
     },
     "dandy": {
      "act": "idle",
      "expr": "worried",
      "t0": 0.0,
-     "t1": 1.683,
+     "t1": 1.684,
      "anticipation": 0.12
     },
     "kid": {
      "act": "idle",
      "expr": "worried",
      "t0": 0.0,
-     "t1": 1.683,
+     "t1": 1.684,
      "anticipation": 0.12
     },
     "porter": {
      "act": "idle",
      "expr": "worried",
      "t0": 0.0,
-     "t1": 1.683,
+     "t1": 1.684,
      "anticipation": 0.12
     },
     "showman": {
      "act": "idle",
      "expr": "worried",
      "t0": 0.0,
-     "t1": 1.683,
+     "t1": 1.684,
      "anticipation": 0.12
     },
     "clerk": {
      "act": "idle",
      "expr": "worried",
      "t0": 0.0,
-     "t1": 1.683,
+     "t1": 1.684,
      "anticipation": 0.12
     },
     "otis": {
      "act": "idle",
      "expr": "neutral",
      "t0": 0.0,
-     "t1": 1.683,
+     "t1": 1.684,
      "anticipation": 0.12
     }
    },
@@ -851,14 +851,14 @@
     "move": "none",
     "ease": "smooth",
     "start": [
-     -2.0,
-     16.4,
-     7.1
+     -1.7,
+     15.35,
+     7.35
     ],
     "end": [
-     -2.0,
-     16.4,
-     7.1
+     -1.7,
+     15.35,
+     7.35
     ],
     "end_target": null,
     "end_lens": null
@@ -872,13 +872,13 @@
       "rope": "taut"
      },
      "t0": 0.0,
-     "t1": 1.683
+     "t1": 1.684
     },
     {
      "id": "hoist",
      "event": "from behind his shoulder the whole crowd looks up at him and at nothing above him",
      "t0": 0.0,
-     "t1": 1.683,
+     "t1": 1.684,
      "ease": "smooth"
     }
    ],
@@ -1752,7 +1752,7 @@
      "id": "hoist",
      "kind": "hoist",
      "state": {
-      "p": 4.84,
+      "p": 4.87,
       "rope": "cut"
      },
      "t0": 0.0,
@@ -1774,7 +1774,7 @@
      "act": "idle",
      "expr": "shock",
      "t0": 0.0,
-     "t1": 1.158,
+     "t1": 1.157,
      "anticipation": 0.12,
      "action": "drop",
      "storyboard_phase": "contact",
@@ -1844,17 +1844,17 @@
      "id": "hoist",
      "kind": "hoist",
      "state": {
-      "p": 4.78,
+      "p": 4.83,
       "rope": "cut"
      },
      "t0": 0.0,
-     "t1": 1.158
+     "t1": 1.157
     },
     {
      "id": "rope",
      "event": "the platform stops dead and he lands with bent knees",
      "t0": 0.0,
-     "t1": 1.158,
+     "t1": 1.157,
      "ease": "smooth"
     }
    ],
@@ -1883,7 +1883,7 @@
      "id": "hoist",
      "kind": "hoist",
      "state": {
-      "p": 4.78,
+      "p": 4.83,
       "rope": "cut"
      },
      "t0": 0.0,
@@ -1922,7 +1922,7 @@
      "id": "hoist",
      "kind": "hoist",
      "state": {
-      "p": 4.78,
+      "p": 4.83,
       "rope": "cut"
      },
      "t0": 0.0,
@@ -1944,7 +1944,7 @@
      "act": "present",
      "expr": "happy",
      "t0": 0.0,
-     "t1": 1.677,
+     "t1": 1.678,
      "anticipation": 0.12
     }
    },
@@ -1973,17 +1973,17 @@
      "id": "hoist",
      "kind": "hoist",
      "state": {
-      "p": 4.78,
+      "p": 4.83,
       "rope": "cut"
      },
      "t0": 0.0,
-     "t1": 1.677
+     "t1": 1.678
     },
     {
      "id": "hoist",
      "event": "Otis stands up and opens his arms to the people below",
      "t0": 0.0,
-     "t1": 1.677,
+     "t1": 1.678,
      "ease": "smooth"
     }
    ],
@@ -1995,7 +1995,7 @@
      "act": "cheer",
      "expr": "happy",
      "t0": 0.0,
-     "t1": 1.502,
+     "t1": 1.501,
      "anticipation": 0.12,
      "action": "cheer",
      "storyboard_phase": "main",
@@ -2033,14 +2033,14 @@
      "act": "proud",
      "expr": "grin",
      "t0": 0.0,
-     "t1": 1.502,
+     "t1": 1.501,
      "anticipation": 0.12
     },
     "rose": {
      "act": "cheer",
      "expr": "happy",
      "t0": 0.0,
-     "t1": 1.502,
+     "t1": 1.501,
      "anticipation": 0.12,
      "action": "cheer",
      "storyboard_phase": "contact",
@@ -2078,7 +2078,7 @@
      "act": "cheer",
      "expr": "happy",
      "t0": 0.0,
-     "t1": 1.502,
+     "t1": 1.501,
      "anticipation": 0.12,
      "action": "cheer",
      "storyboard_phase": "main",
@@ -2116,7 +2116,7 @@
      "act": "cheer",
      "expr": "happy",
      "t0": 0.0,
-     "t1": 1.502,
+     "t1": 1.501,
      "anticipation": 0.12,
      "action": "cheer",
      "storyboard_phase": "contact",
@@ -2154,7 +2154,7 @@
      "act": "cheer",
      "expr": "happy",
      "t0": 0.0,
-     "t1": 1.502,
+     "t1": 1.501,
      "anticipation": 0.12,
      "action": "cheer",
      "storyboard_phase": "main",
@@ -2192,7 +2192,7 @@
      "act": "cheer",
      "expr": "happy",
      "t0": 0.0,
-     "t1": 1.502,
+     "t1": 1.501,
      "anticipation": 0.12,
      "action": "cheer",
      "storyboard_phase": "main",
@@ -2230,7 +2230,7 @@
      "act": "cheer",
      "expr": "happy",
      "t0": 0.0,
-     "t1": 1.502,
+     "t1": 1.501,
      "anticipation": 0.12,
      "action": "cheer",
      "storyboard_phase": "main",
@@ -2286,7 +2286,7 @@
      "id": "lift",
      "event": "the same row of people now throws up its arms and cheers",
      "t0": 0.0,
-     "t1": 1.502,
+     "t1": 1.501,
      "ease": "smooth"
     }
    ],
@@ -2389,7 +2389,7 @@
      "act": "idle",
      "expr": "happy",
      "t0": 0.0,
-     "t1": 2.144,
+     "t1": 2.145,
      "anticipation": 0.12
     }
    },
@@ -2417,13 +2417,13 @@
       "open": 0.42
      },
      "t0": 0.0,
-     "t1": 2.144
+     "t1": 2.145
     },
     {
      "id": "lift",
      "event": "the doors slide shut on her easy smile",
      "t0": 0.0,
-     "t1": 2.144,
+     "t1": 2.145,
      "ease": "smooth"
     }
    ],

@@ -5,14 +5,14 @@ import math, bpy
 from mathutils import Matrix, Vector
 import materials_lib as ml, sbl
 from rail_assets import Rig
-from env_assets import _bar, mesh
+from env_assets import _bar, mesh, tube
 m = lambda k, c, r='', **o: ml.get(k, c, region=r, **o)
 
 
 def axe(R):
     w = m('wood', '#c08a4e', 'haft'); P = [(-.30, 0, .02), (-.12, 0, 0), (.12, 0, .012), (.42, 0, .0), (.66, 0, -.01)]
-    for a, b in zip(P, P[1:]): _bar(R, a, b, .021, w)
-    R.sph((.035, .026, .034), (-.31, 0, .015), w); st = m('metal', '#8d969e', 'steel', rough=.42); ed = m('metal', '#e4eaee', 'edge', rough=.14); nx, S = 10, [(.062, .058, .024, 0), (.05, .06, .027, 0), (-.03, .06, .027, 0), (-.06, .058, .021, 0), (-.10, .066, .014, .004), (-.14, .084, .009, .012), (-.18, .108, .0055, .024), (-.196, .117, .004, .029), (-.215, .126, .0004, .034)]
+    tube(R, P, [.024, .02, .019, .021, .022], w, 16)
+    R.sph((.035, .026, .034), (-.31, 0, .015), w); st = m('metal', '#8d969e', 'steel', rough=.42); ed = m('metal', '#e4eaee', 'edge', rough=.34); nx, S = 10, [(.062, .058, .024, 0), (.05, .06, .027, 0), (-.03, .06, .027, 0), (-.06, .058, .021, 0), (-.10, .066, .014, .004), (-.14, .084, .009, .012), (-.18, .108, .0055, .024), (-.196, .117, .004, .029), (-.215, .126, .0004, .034)]
     row = lambda z, hw, th, c, s: [(.61 + hw * u, s * th * (1 - .25 * abs(u) ** 3), z - c * (1 - u * u)) for u in [2 * i / nx - 1 for i in range(nx + 1)]]; k = nx + 1
     def shell(rows, mt, caps): V = [v for r in rows for s in (-1, 1) for v in row(*r, s)]; n = len(rows); F = [(2 * k * i + i0, 2 * k * i + i0 + 1, 2 * k * (i + 1) + i0 + 1, 2 * k * (i + 1) + i0) for i in range(n - 1) for i0 in list(range(nx)) + list(range(k, k + nx))] + [q for i in range(n - 1) for q in ((2 * k * i, 2 * k * i + k, 2 * k * (i + 1) + k, 2 * k * (i + 1)), (2 * k * i + nx, 2 * k * i + k + nx, 2 * k * (i + 1) + k + nx, 2 * k * (i + 1) + nx))] + [(2 * k * i + j, 2 * k * i + j + 1, 2 * k * i + k + j + 1, 2 * k * i + k + j) for i in caps for j in range(nx)]; mesh(R, V, F, mt, smooth=True)
     shell(S[:7], st, (0, 6)); shell(S[6:], ed, (0, 2)); _bar(R, (.6, 0, .0), (.66, 0, .0), .03, st)

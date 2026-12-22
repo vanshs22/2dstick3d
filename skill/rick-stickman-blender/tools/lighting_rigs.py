@@ -48,7 +48,7 @@ def painted_sky(w, tod, strength=1.0, seed=0.0):
     tc = N('ShaderNodeTexCoord'); sp = N('ShaderNodeSeparateXYZ'); L(tc.outputs['Generated'], sp.inputs[0])
     gr = N('ShaderNodeValToRGB'); e = gr.color_ramp.elements; e[0].position = 0.0; e[0].color = hexlin(hor); e[1].position = 0.75; e[1].color = hexlin(zen); m = e.new(0.22); m.color = hexlin(mid); L(sp.outputs['Z'], gr.inputs['Fac'])
     # clouds: direction / (z + k) flattens them toward the horizon like a real cloud deck
-    k = N('ShaderNodeMath'); k.operation = 'ADD'; k.inputs[1].default_value = 0.28; L(sp.outputs['Z'], k.inputs[0])
+    k = N('ShaderNodeMath'); k.operation = 'ADD'; k.inputs[1].default_value = 0.6; L(sp.outputs['Z'], k.inputs[0])
     dv = N('ShaderNodeVectorMath'); dv.operation = 'DIVIDE'; L(tc.outputs['Generated'], dv.inputs[0]); L(k.outputs[0], dv.inputs[1])
     def noise(scale, off, detail):
         mp = N('ShaderNodeMapping'); mp.inputs['Location'].default_value = (seed + off, seed * 1.7, off * 2); L(dv.outputs[0], mp.inputs['Vector']); n = N('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = scale; n.inputs['Detail'].default_value = detail; n.inputs['Roughness'].default_value = 0.52; L(mp.outputs[0], n.inputs['Vector']); return n.outputs['Fac']

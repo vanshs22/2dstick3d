@@ -7,7 +7,7 @@ description: Plan voice, effects, room sound and transitions tied to what is see
 
 Every effect names the shot and the visible event that causes it.
 
-Code: `studio/audio_plan.py`, `studio/film_audio.py`. Run commands from `skill/rick-stickman-blender`. `BPY` is a Python with Blender's `bpy` 4.2.
+Code: `studio/audio_plan.py`, `studio/sound_mix.py`, `studio/final_check.py`, `studio/film_audio.py`. Run commands from `skill/rick-stickman-blender`. `BPY` is a Python with Blender's `bpy` 4.2.
 
 ## Procedure
 
@@ -24,10 +24,11 @@ Input:
 dict(at='platform', sfx=['crowd gasp', 'timber rattle'])
 ```
 
-Output: `audio.json` with timed events. No sound files are made by this step.
+Output: `audio.json` with timed events. `sound_mix.py` then makes every effect with Earshot (MIT), adds room sound, ducks under the voice and writes `mix.wav`.
 
 ## Known failures and the fix
 
+- A sound name with no recipe is a FAULT in `sound_report.json`: add it to `WANT` in `sound_mix.py`.
 - Effects on every shot tire the ear: keep the loud ones for the turning points.
 
 ## Quality standard

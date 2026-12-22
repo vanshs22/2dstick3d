@@ -193,9 +193,13 @@ export function castHairSideBack(g: G, H: Host, L: any, rx: number, ry: number, 
     if (st === 'ponytail' && view === 'back') { const P = () => { g.moveTo(-rx * 0.12, -ry * 0.62); g.bezierCurveTo(-rx * 0.3, -ry * 0.1, -rx * 0.34, ry * 0.8, 0, ry * 1.18); g.bezierCurveTo(rx * 0.34, ry * 0.8, rx * 0.3, -ry * 0.1, rx * 0.12, -ry * 0.62); g.closePath(); }; hairDone(g, H, col, P); g.beginPath(); g.arc(0, -ry * 0.58, 0.024, 0, 7); H.fillInk(g, L.accent ?? '#d0532f', 0.006); }
     return true; }
   if (!isNewHair(st)) return false;
+  if (st === 'long' && view === 'back') {   // one fall of hair from crown to shoulder: a line across it reads as a chin
+    hairDone(g, H, col, () => { g.moveTo(-rx * 1.12, -ry * 0.1); g.ellipse(0, -ry * 0.06, rx * 1.12, ry * 1.04, 0, Math.PI, Math.PI * 2); g.lineTo(rx * 1.15, ry * 1.25); g.quadraticCurveTo(0, ry * 1.4, -rx * 1.15, ry * 1.25); g.closePath(); });
+    g.lineWidth = 0.006; g.strokeStyle = 'rgba(255,255,255,.13)'; for (const x of [-0.7, -0.38, -0.08, 0.3, 0.66]) { g.beginPath(); g.moveTo(rx * x * 0.5, -ry * 0.85); g.quadraticCurveTo(rx * x * 1.15, 0, rx * x, ry * 1.12); g.stroke(); }
+    return true; }
   if (st === 'long') { H.hairSideBack(g, {...L, hairStyle: 'bob'}, rx, ry, view); return true; }
   let P: () => void;
-  if (st === 'bald') P = view === 'back' ? () => { g.moveTo(-rx * 1.0, ry * 0.05); g.quadraticCurveTo(-rx * 0.8, ry * 0.5, 0, ry * 0.58); g.quadraticCurveTo(rx * 0.8, ry * 0.5, rx * 1.0, ry * 0.05); g.quadraticCurveTo(rx * 0.7, ry * 0.2, 0, ry * 0.22); g.quadraticCurveTo(-rx * 0.7, ry * 0.2, -rx * 1.0, ry * 0.05); g.closePath(); }
+  if (st === 'bald') P = view === 'back' ? () => { g.moveTo(-rx * 1.0, ry * 0.0); g.quadraticCurveTo(-rx * 0.6, ry * 0.12, 0, ry * 0.12); g.quadraticCurveTo(rx * 0.6, ry * 0.12, rx * 1.0, ry * 0.0); g.lineTo(rx * 0.97, ry * 0.5); g.quadraticCurveTo(rx * 0.68, ry * 0.97, 0, ry * 1.0); g.quadraticCurveTo(-rx * 0.68, ry * 0.97, -rx * 0.97, ry * 0.5); g.closePath(); }
     : () => { g.moveTo(-rx * 0.5, ry * 0.0); g.quadraticCurveTo(-rx * 1.0, ry * 0.05, -rx * 1.02, -ry * 0.1); g.quadraticCurveTo(-rx * 1.0, ry * 0.5, -rx * 0.55, ry * 0.58); g.quadraticCurveTo(-rx * 0.45, ry * 0.3, -rx * 0.5, ry * 0.0); g.closePath(); };
   else if (view === 'back') P = () => { scallop(g, 0, -ry * 0.04, rx * 1.1, ry * 1.08, Math.PI * 0.97, Math.PI * 2.03, 10, 1.12, true); g.lineTo(rx * 0.98, ry * 0.5); g.quadraticCurveTo(rx * 0.72, ry * 0.98, 0, ry * 1.02); g.quadraticCurveTo(-rx * 0.72, ry * 0.98, -rx * 0.98, ry * 0.5); g.closePath(); };
   else P = () => { scallop(g, 0, -ry * 0.04, rx * 1.1, ry * 1.08, Math.PI * 0.6, Math.PI * 1.85, 8, 1.13, true); g.quadraticCurveTo(rx * 0.3, -ry * 0.5, -rx * 0.1, -ry * 0.1); g.quadraticCurveTo(-rx * 0.3, ry * 0.2, -rx * 0.45, ry * 0.55); g.closePath(); };

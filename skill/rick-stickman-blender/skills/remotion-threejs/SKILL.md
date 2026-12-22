@@ -1,42 +1,55 @@
 ---
 name: remotion-threejs
-description: Run the same specification in the Remotion and three.js kit with exported GLB assets. Use for the browser engine.
+description: Render a film specification with the three.js renderer film3d (stills or video) from models exported by bpy. This is the default picture engine; no Blender render is needed.
 ---
 
 # Remotion threejs
 
-Camera numbers are converted, not re-invented: x, z, minus y, and lens to vertical field of view.
+bpy builds the models and writes GLB files. `film3d` lights and draws them. Remotion only draws the people.
 
-Code: `tools/spec_to_kit.py`, `scenes/export_assets.py`. Run commands from `skill/rick-stickman-blender`. `BPY` is a Python with Blender's `bpy` 4.2.
+Code: `../rick-stickman-3d/film3d/` (`film.sh`, `gate.py`, `bake.py`, `relief.py`, `film.js`, `render.mjs`), `scenes/export_shots.py`, `studio/sheets.py`, `tools/spec_to_kit.py` (older kit route), `scenes/export_assets.py`. Run commands from `skill/rick-stickman-blender`. `BPY` is a Python with `bpy` 4.2, `GEO` a Python with `embreex` and `scipy`.
 
 ## Procedure
 
-1. Export assets with `scenes/export_assets.py`.
-2. Convert the cameras with `spec_to_kit.py`.
-3. Render one still per shot and compare it with the Blender still.
-4. Keep characters as kit cards in both engines.
+1. Run `film.sh`. It builds the story, draws the cast, exports the models, runs the realism gate, bakes the light and draws one still per shot.
+2. The stage that fails stops the run and is named. Fix the builder it points to, then run again.
+3. Open every still at full size. Write each fault with the builder that made it.
+4. Fix builders, exporter or renderer. A film module holds only story, places and cameras.
+5. After approval: `node render.mjs <export> --video`.
+
+What makes the picture look real, and where it lives:
+
+- Bounced light and soft contact shadow: `bake.py` traces rays per vertex and splits large faces first.
+- Sun with a soft edge, lens blur and edge smoothing: `film.js` draws N samples per still and averages them.
+- Glass that mirrors the room: `film.js` photographs the set from between the eye and the subject.
+- Clothes with folds, thickness and rim light: `relief.py` makes a height field from each drawn figure.
+- Air between near and far, wear on metal, leaves that let light through: `film.js`.
+- Wood grain along each board, and no two boards the same: `export_shots.py`, `box_uv`.
 
 ## Example
 
 Input:
 
 ```
-python3 tools/spec_to_kit.py ../../film/otis_1854 out/takes_spec.ts --shots shot_001
+BPY=... GEO=... bash ../rick-stickman-3d/film3d/film.sh film_spec/otis_1854/make_story.py /tmp/otis
 ```
 
-Output: a `takes_spec.ts` the kit imports.
+Output: `/tmp/otis/x/st/shot_001.png` and so on, `/tmp/otis/x/realism.json`.
 
 ## Known failures and the fix
 
-- A camera end is lost: the converter reads `camera_end`.
-- Materials look flat: image textures must be baked into the GLB.
+- Glass looks like grey card: give the material the glass kind, not a see-through colour. The gate reports it.
+- Changed lamps or rays have no effect: `bake.py` reuses newer `.lit.glb` files. Delete them in the export folder.
+- Ghost edges in blurred parts: raise `--n`. 24 is enough for a still.
+- The cast dump hangs: `studio.py cast` starts a silent part again after 75 seconds.
 
 ## Quality standard
 
-- Subject position differs by less than 3 % of the frame.
+- The gate reports no FAIL.
+- Every still was opened, and no fault that a viewer would name is left.
 
 ## Test
 
 ```
-python3 tests/test_engines.py
+python3 tests/test_film3d.py
 ```

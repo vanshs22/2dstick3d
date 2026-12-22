@@ -64,11 +64,18 @@ def main(a):
         import subprocess; film, cd = a[1], a[2]; T = os.path.join(HERE_T, 'kit_cast.py'); sh = os.path.join(film, 'shots.json'); kit = os.path.abspath(os.path.join(HERE_T, '..', '..', '..', 'experimental', 'mromi_style', 'kit'))
         subprocess.check_call([sys.executable, T, 'list', sh, cd, '--cast', os.path.join(film, 'cast.json')]); n = len(json.load(open(os.path.join(cd, 'index.json')))); log = os.path.join(cd, 'dump.log')
         # three renders side by side over separate frame ranges, logs joined in order for the packer
-        k = max(1, min(3, n // 4)); R = [(n * i // k, n * (i + 1) // k - 1) for i in range(k)]; jobs = []
-        for i, (f0, f1) in enumerate(R):
-            f = open(f'{log}.{i}', 'w'); jobs.append((f, subprocess.Popen(['npx', 'remotion', 'render', 'src/index.ts', 'CastDump', os.path.abspath(os.path.join(cd, f'dump{i}.mp4')), f'--frames={f0}-{f1}', f'--props={os.path.abspath(os.path.join(cd, "cast.json"))}', '--log=verbose', '--concurrency=1'], cwd=kit, env=dict(os.environ, VIDEO='25_toaster'), stdout=f, stderr=subprocess.STDOUT)))
-        bad = [i for i, (f, j) in enumerate(jobs) if j.wait() != 0]
-        if bad: raise RuntimeError(f'cast dump part(s) {bad} failed: see {log}.N')
+        k = max(1, min(3, n // 4)); R = [(n * i // k, n * (i + 1) // k - 1) for i in range(k)]; import signal, time
+        def start(i): f = open(f'{log}.{i}', 'w'); return subprocess.Popen(['npx', 'remotion', 'render', 'src/index.ts', 'CastDump', os.path.abspath(os.path.join(cd, f'dump{i}.mp4')), f'--frames={R[i][0]}-{R[i][1]}', f'--props={os.path.abspath(os.path.join(cd, "cast.json"))}', '--log=verbose', '--concurrency=1'], cwd=kit, env=dict(os.environ, VIDEO='25_toaster'), stdout=f, stderr=subprocess.STDOUT, start_new_session=True)
+        jobs = {i: start(i) for i in range(k)}; tries = dict.fromkeys(jobs, 1)   # a browser that never comes up writes nothing for ever: stop that part after 75 silent seconds and start it again
+        while jobs:
+            time.sleep(1)
+            for i, p in list(jobs.items()):
+                rc = p.poll(); silent = time.time() - os.path.getmtime(f'{log}.{i}') > 75
+                if rc == 0: del jobs[i]; continue
+                if rc is None and not silent: continue
+                if rc is None: os.killpg(p.pid, signal.SIGKILL); p.wait()
+                if tries[i] == 3: [os.killpg(q.pid, signal.SIGKILL) for q in jobs.values() if q.poll() is None]; raise RuntimeError(f'cast dump part {i} failed three times: see {log}.{i}')
+                tries[i] += 1; print('cast dump part', i, 'started again'); jobs[i] = start(i)
         with open(log, 'w') as f: [f.write(open(f'{log}.{i}').read()) for i in range(k)]
         subprocess.check_call([sys.executable, os.path.join(HERE_T, 'chardump_pack.py'), cd, log]); print('cast packed', n, 'poses')
     elif a[0] == 'approval':   # approval <film_dir> <images_dir> out.jpg : the storyboard contact sheet that is signed before a video render

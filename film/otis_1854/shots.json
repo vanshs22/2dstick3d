@@ -3,11 +3,11 @@
   {
    "id": "shot_001",
    "start": 0.0,
-   "duration": 2.513,
+   "duration": 2.186,
    "scene": "hall",
    "location": "hall",
-   "purpose": "hook: In 1854, a man stood high above a New York crowd and ordered his own r",
-   "visual_objective": "hook: In 1854, a man stood high above a New York crowd and ordered his own r",
+   "purpose": "hook: This man stood high above a New York crowd, and ordered his own rope c",
+   "visual_objective": "hook: This man stood high above a New York crowd, and ordered his own rope c",
    "subject": "hoist",
    "size": "EWS",
    "shot": "EWS",
@@ -230,7 +230,7 @@
      }
     }
    ],
-   "spoken": "In 1854, a man stood high above a New York crowd and",
+   "spoken": "This man stood high above a New York crowd, and",
    "notice": "the small figure at the top",
    "understand": "someone is about to do something dangerous, in public, on purpose",
    "change": "the axe is already going up",
@@ -238,7 +238,7 @@
    "composition": "EWS subject at (0.5, 0.5)",
    "transition": "cut",
    "lighting": "hall_daylight",
-   "narration": "In 1854, a man stood high above a New York crowd and ordered his own rope cut.",
+   "narration": "This man stood high above a New York crowd, and ordered his own rope cut.",
    "overlay": null,
    "narration_i": 0,
    "narration_relation": "illustrates",
@@ -258,12 +258,12 @@
   },
   {
    "id": "shot_002",
-   "start": 2.513,
+   "start": 2.186,
    "duration": 1.372,
    "scene": "hall",
    "location": "hall",
-   "purpose": "order: In 1854, a man stood high above a New York crowd and ordered his own r",
-   "visual_objective": "order: In 1854, a man stood high above a New York crowd and ordered his own r",
+   "purpose": "order: This man stood high above a New York crowd, and ordered his own rope c",
+   "visual_objective": "order: This man stood high above a New York crowd, and ordered his own rope c",
    "subject": "hoist",
    "size": "MS",
    "shot": "TWO",
@@ -371,7 +371,7 @@
    "composition": "TWO subject at (0.5, 0.5)",
    "transition": "cut",
    "lighting": "hall_daylight",
-   "narration": "In 1854, a man stood high above a New York crowd and ordered his own rope cut.",
+   "narration": "This man stood high above a New York crowd, and ordered his own rope cut.",
    "overlay": null,
    "narration_i": 0,
    "narration_relation": "illustrates",
@@ -391,12 +391,12 @@
   },
   {
    "id": "shot_003",
-   "start": 3.885,
-   "duration": 1.526,
+   "start": 3.558,
+   "duration": 1.792,
    "scene": "hall",
    "location": "hall",
-   "purpose": "fear: Everyone below knew what happened when a hoist rope broke.",
-   "visual_objective": "fear: Everyone below knew what happened when a hoist rope broke.",
+   "purpose": "fear: In 1854, everyone knew what happened when a hoist rope broke.",
+   "visual_objective": "fear: In 1854, everyone knew what happened when a hoist rope broke.",
    "subject": "crowd",
    "size": "MS",
    "shot": "MS",
@@ -575,7 +575,7 @@
     "lens": 24
    },
    "assets": [],
-   "spoken": "Everyone below knew what happened when a",
+   "spoken": "In 1854, everyone knew what happened when a",
    "notice": "the woman in the middle of the row",
    "understand": "the danger is real to them",
    "change": "murmur stops",
@@ -583,7 +583,7 @@
    "composition": "MS subject at (0.5, 0.5)",
    "transition": "cut",
    "lighting": "hall_daylight",
-   "narration": "Everyone below knew what happened when a hoist rope broke.",
+   "narration": "In 1854, everyone knew what happened when a hoist rope broke.",
    "overlay": null,
    "narration_i": 1,
    "narration_relation": "illustrates",
@@ -602,12 +602,12 @@
   },
   {
    "id": "shot_004",
-   "start": 5.411,
+   "start": 5.35,
    "duration": 0.996,
    "scene": "warehouse",
    "location": "warehouse",
-   "purpose": "memory: Everyone below knew what happened when a hoist rope broke.",
-   "visual_objective": "memory: Everyone below knew what happened when a hoist rope broke.",
+   "purpose": "memory: In 1854, everyone knew what happened when a hoist rope broke.",
+   "visual_objective": "memory: In 1854, everyone knew what happened when a hoist rope broke.",
    "subject": "bad_hoist",
    "size": "WS",
    "shot": "LOW",
@@ -691,7 +691,7 @@
    "composition": "LOW subject at (0.5, 0.5)",
    "transition": "cut",
    "lighting": "factory_daylight",
-   "narration": "Everyone below knew what happened when a hoist rope broke.",
+   "narration": "In 1854, everyone knew what happened when a hoist rope broke.",
    "overlay": null,
    "narration_i": 1,
    "narration_relation": "illustrates",
@@ -711,8 +711,8 @@
   },
   {
    "id": "shot_005",
-   "start": 6.407,
-   "duration": 1.921,
+   "start": 6.346,
+   "duration": 1.922,
    "scene": "warehouse",
    "location": "warehouse",
    "purpose": "wreck: The platform fell, and everything on it.",
@@ -724,18 +724,18 @@
    "movement": "push",
    "camera": {
     "loc": [
-     -0.9,
-     3.5,
-     2.3
+     -0.6,
+     3.1,
+     1.75
     ],
     "tgt": [
-     0.1,
+     0.3,
      9.0,
-     0.95
+     1.45
     ],
-    "lens": 22,
+    "lens": 21,
     "fstop": 8,
-    "focus": 5.751
+    "focus": 5.976
    },
    "camera_notes": [],
    "characters": {
@@ -787,16 +787,16 @@
    "audio_lead": 0.0,
    "camera_end": {
     "loc": [
-     -0.7,
-     4.0,
-     2.15
+     -0.4,
+     3.6,
+     1.7
     ],
     "tgt": [
-     0.1,
+     0.3,
      9.0,
-     0.95
+     1.45
     ],
-    "lens": 22
+    "lens": 21
    },
    "assets": [
     {
@@ -845,8 +845,8 @@
   },
   {
    "id": "shot_006",
-   "start": 8.328,
-   "duration": 0.764,
+   "start": 8.268,
+   "duration": 0.763,
    "scene": "hall",
    "location": "hall",
    "purpose": "hero: But Elisha Otis had built something they could not see.",
@@ -949,8 +949,8 @@
   },
   {
    "id": "shot_007",
-   "start": 9.092,
-   "duration": 1.683,
+   "start": 9.031,
+   "duration": 1.684,
    "scene": "hall",
    "location": "hall",
    "purpose": "secret: But Elisha Otis had built something they could not see.",
@@ -962,18 +962,18 @@
    "movement": "none",
    "camera": {
     "loc": [
-     -2.0,
-     16.4,
-     7.1
+     -1.7,
+     15.35,
+     7.35
     ],
     "tgt": [
-     0,
-     8.5,
-     1.6
+     -0.45,
+     9.2,
+     1.5
     ],
     "lens": 20,
     "fstop": 9,
-    "focus": 9.832
+    "focus": 8.579
    },
    "camera_notes": [],
    "characters": {
@@ -1093,7 +1093,7 @@
      "act": "idle",
      "expr": "neutral",
      "pos": [
-      -0.7,
+      -0.5800000000000001,
       14.0,
       4.9
      ],
@@ -1154,7 +1154,7 @@
   },
   {
    "id": "shot_008",
-   "start": 10.775,
+   "start": 10.715,
    "duration": 2.282,
    "scene": "hall",
    "location": "hall",
@@ -1244,7 +1244,7 @@
   },
   {
    "id": "shot_009",
-   "start": 13.057,
+   "start": 12.997,
    "duration": 1.849,
    "scene": "hall",
    "location": "hall",
@@ -1334,7 +1334,7 @@
   },
   {
    "id": "shot_010",
-   "start": 14.906,
+   "start": 14.846,
    "duration": 0.976,
    "scene": "hall",
    "location": "hall",
@@ -1412,7 +1412,7 @@
   },
   {
    "id": "shot_011",
-   "start": 15.882,
+   "start": 15.822,
    "duration": 1.302,
    "scene": "hall",
    "location": "hall",
@@ -1529,7 +1529,7 @@
   },
   {
    "id": "shot_012",
-   "start": 17.184,
+   "start": 17.124,
    "duration": 1.139,
    "scene": "hall",
    "location": "hall",
@@ -1649,7 +1649,7 @@
   },
   {
    "id": "shot_013",
-   "start": 18.323,
+   "start": 18.263,
    "duration": 0.909,
    "scene": "hall",
    "location": "hall",
@@ -1814,7 +1814,7 @@
      "pos": [
       -1.12,
       14.0,
-      4.84
+      4.87
      ],
      "face": [
       -1.0,
@@ -1879,7 +1879,7 @@
       14.0
      ],
      "opts": {
-      "p": 4.84,
+      "p": 4.87,
       "rope": "cut"
      }
     }
@@ -1912,8 +1912,8 @@
   },
   {
    "id": "shot_014",
-   "start": 19.232,
-   "duration": 1.158,
+   "start": 19.172,
+   "duration": 1.157,
    "scene": "hall",
    "location": "hall",
    "purpose": "stop: The rope snapped in two. The platform dropped a few inches, and stoppe",
@@ -1963,7 +1963,7 @@
      "pos": [
       -1.12,
       14.0,
-      4.78
+      4.83
      ],
      "face": [
       -0.4,
@@ -1989,7 +1989,7 @@
       14.0
      ],
      "opts": {
-      "p": 4.78,
+      "p": 4.83,
       "rope": "cut"
      }
     }
@@ -2022,7 +2022,7 @@
   },
   {
    "id": "shot_015",
-   "start": 20.39,
+   "start": 20.329,
    "duration": 1.154,
    "scene": "hall",
    "location": "hall",
@@ -2068,7 +2068,7 @@
       14.0
      ],
      "opts": {
-      "p": 4.78,
+      "p": 4.83,
       "rope": "cut"
      }
     }
@@ -2100,7 +2100,7 @@
   },
   {
    "id": "shot_016",
-   "start": 21.544,
+   "start": 21.483,
    "duration": 1.246,
    "scene": "hall",
    "location": "hall",
@@ -2148,7 +2148,7 @@
       14.0
      ],
      "opts": {
-      "p": 4.78,
+      "p": 4.83,
       "rope": "cut"
      }
     }
@@ -2180,8 +2180,8 @@
   },
   {
    "id": "shot_017",
-   "start": 22.79,
-   "duration": 1.677,
+   "start": 22.729,
+   "duration": 1.678,
    "scene": "hall",
    "location": "hall",
    "purpose": "safe: He called down that all was safe.",
@@ -2215,7 +2215,7 @@
      "pos": [
       -1.12,
       14.0,
-      4.78
+      4.83
      ],
      "face": [
       -1.4,
@@ -2253,7 +2253,7 @@
       14.0
      ],
      "opts": {
-      "p": 4.78,
+      "p": 4.83,
       "rope": "cut"
      }
     }
@@ -2285,8 +2285,8 @@
   },
   {
    "id": "shot_018",
-   "start": 24.467,
-   "duration": 1.502,
+   "start": 24.407,
+   "duration": 1.501,
    "scene": "hall",
    "location": "hall",
    "purpose": "relief: Now people could trust a lift, and buildings began to climb.",
@@ -2481,7 +2481,7 @@
   },
   {
    "id": "shot_019",
-   "start": 25.969,
+   "start": 25.908,
    "duration": 1.267,
    "scene": "city",
    "location": "city",
@@ -2577,7 +2577,7 @@
   },
   {
    "id": "shot_020",
-   "start": 27.236,
+   "start": 27.175,
    "duration": 1.55,
    "scene": "lobby",
    "location": "lobby",
@@ -2683,8 +2683,8 @@
   },
   {
    "id": "shot_021",
-   "start": 28.786,
-   "duration": 2.144,
+   "start": 28.725,
+   "duration": 2.145,
    "scene": "lobby",
    "location": "lobby",
    "purpose": "close: Every time those doors close, you are trusting what he proved that day",
@@ -2779,5 +2779,5 @@
    }
   }
  ],
- "total_s": 30.93
+ "total_s": 30.87
 }

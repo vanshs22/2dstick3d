@@ -2,7 +2,7 @@
  "sentences": [
   {
    "i": 0,
-   "text": "In 1854, a man stood high above a New York crowd and ordered his own rope cut.",
+   "text": "This man stood high above a New York crowd, and ordered his own rope cut.",
    "shots": [
     "shot_001",
     "shot_002"
@@ -30,14 +30,14 @@
    "object_action": "a man stands on a raised platform in a great glass hall while a second man lifts an axe beside his rope",
    "camera_framing": "EWS 20mm -> TWO 22mm",
    "camera_movement": "push -> none",
-   "duration_s": 3.88,
+   "duration_s": 3.56,
    "sound_event": "crowd hush; large hall murmur; rope creak",
    "transition": "cut",
-   "comparison": true
+   "comparison": false
   },
   {
    "i": 1,
-   "text": "Everyone below knew what happened when a hoist rope broke.",
+   "text": "In 1854, everyone knew what happened when a hoist rope broke.",
    "shots": [
     "shot_003",
     "shot_004"
@@ -64,10 +64,10 @@
    "object_action": "faces in the crowd look up and nobody moves",
    "camera_framing": "MS 24mm -> LOW 20mm",
    "camera_movement": "push -> none",
-   "duration_s": 2.52,
+   "duration_s": 2.79,
    "sound_event": "crowd hush; rope snap; wood creak",
    "transition": "cut",
-   "comparison": false
+   "comparison": true
   },
   {
    "i": 2,
@@ -87,7 +87,7 @@
    "environment": "warehouse",
    "character_action": "hand: idle (shock)",
    "object_action": "the platform lies smashed on the floor under burst crates and the worker stares at it",
-   "camera_framing": "WS 22mm",
+   "camera_framing": "WS 21mm",
    "camera_movement": "push",
    "duration_s": 1.92,
    "sound_event": "dust settling; heavy crash; wood splinters",
@@ -337,7 +337,7 @@
    "object_action": "she walks into a waiting lift without a thought",
    "camera_framing": "WS 27mm -> MS 38mm",
    "camera_movement": "push -> none",
-   "duration_s": 3.69,
+   "duration_s": 3.7,
    "sound_event": "doors slide; footsteps; lift chime; room tone; soft thud",
    "transition": "cut",
    "comparison": true
