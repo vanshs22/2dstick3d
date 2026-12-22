@@ -3,16 +3,14 @@
   {
    "year": 1928,
    "id": "dish",
-   "kind": "flasks",
+   "kind": "petri_dish",
    "location": "lab",
    "at": [
-    -1.518,
-    2.114
+    -1.545,
+    2.26
    ],
-   "yaw": 90,
-   "opts": {
-    "seed": 4
-   },
+   "yaw": 0,
+   "opts": {},
    "decision": "REUSE",
    "source": "tools/period_assets.py / assets_lib.py"
   }
@@ -20,7 +18,7 @@
  "decisions": [
   {
    "decision": "MODEL",
-   "kind": "flasks",
+   "kind": "petri_dish",
    "why": "no catalogue asset for a hero object: model it",
    "steps": [
     "reference collection (period_reference.json)",

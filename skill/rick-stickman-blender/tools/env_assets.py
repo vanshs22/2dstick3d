@@ -1,5 +1,5 @@
 """env_assets: structures and props the environment builders need, each built from its real parts (frame, cover, fixings), registered in assets_lib.CATALOGUE.
-   church shop_modern cabin barn windpump lighthouse palm parasol towel rowboat hay_bale luggage bench_lab flasks blackboard shavings
+   church shop_modern cabin barn windpump lighthouse palm parasol towel rowboat hay_bale luggage bench_lab flasks petri_dish blackboard shavings
    Fronts face -Y, origin on the ground at the centre."""
 import bpy, bmesh, math, random
 from mathutils import Vector
@@ -209,11 +209,29 @@ def flasks(name='flasks', seed=1):
     return R.root
 
 
-def blackboard(name='blackboard', w=2.0, h=1.1):
+def petri_dish(name='petri_dish', r=.13, seed=1, mould=True):
+    """a glass culture dish, larger than life so that it reads: jelly, rows of pale colonies, a furry green mould and the clear ring round it; the lid leans on the rim"""
+    rnd = random.Random(seed); R = Rig(name); g = _m('glass', '#dff0f2', 'glassware'); jelly = _m('plaster', '#d9a24e', 'agar', tsize=.35); col = _m('plaster', '#f3e6c0', 'colony', tsize=.2); fur = _m('grass', '#6f9a7c', 'mould', tsize=.12); m = Vector((r * .38, -r * .3))
+    R.cyl(r * .95, .016, (0, 0, .014), jelly, 'z', seg=48); R.cyl(r, .008, (0, 0, .004), g, 'z', seg=48); n = 48
+    V = [(q * math.cos(i * math.tau / n), q * math.sin(i * math.tau / n), z) for q, z in ((r, 0), (r, .042), (r * .965, .042), (r * .965, .008)) for i in range(n)]; mesh(R, V, [(k * n + i, k * n + (i + 1) % n, (k + 1) * n + (i + 1) % n, (k + 1) * n + i) for k in range(3) for i in range(n)], g, True)
+    if mould:
+        R.cyl(r * .36, .002, (m.x, m.y, .0225), _m('plaster', '#e9c27c', 'clear', tsize=.35), 'z', seg=40)
+        for k in range(26): a, d = rnd.uniform(0, 6.28), r * .2 * math.sqrt(rnd.random()); R.sph(r * rnd.uniform(.045, .085), (m.x + d * math.cos(a), m.y + d * math.sin(a), .023), fur if k % 5 else col)
+    for k in range(70):
+        a, d = rnd.uniform(0, 6.28), r * .88 * math.sqrt(rnd.random()); x, y = d * math.cos(a), d * math.sin(a)
+        if not mould or math.hypot(x - m.x, y - m.y) > r * .42: R.sph(r * rnd.uniform(.018, .04), (x, y, .021), col)
+    return R.root
+
+
+def blackboard(name='blackboard', w=2.0, h=1.1, legs=.85):
+    """on its own stand; legs=0 hangs on a wall"""
     R = Rig(name); R.box((w, .04, h), (0, 0, h / 2), _m('concrete', '#24453a', 'slate', tsize=1.4)); f = _m('wood', '#8a5c36', 'frame'); [R.box((w + .12, .07, .07), (0, -.01, z), f, bevel=.01) for z in (0, h)]; [R.box((.07, .07, h), (s * (w / 2 + .03), -.01, h / 2), f, bevel=.01) for s in (-1, 1)]; R.box((w * .8, .1, .03), (0, -.07, -.03), f); ch = sbl.principled('chalk', '#eef2ea', rough=1.0)
     for i, (x0, x1, z) in enumerate(((-.8, .1, .9), (-.8, -.2, .75), (-.7, .2, .6), (-.8, -.1, .45))): R.box((x1 - x0, .008, .014), ((x0 + x1) / 2, -.025, z), ch)
     for k in range(20): a = k * math.tau / 20; R.box((.075, .008, .014), (.55 + .23 * math.cos(a), -.025, .62 + .23 * math.sin(a)), ch, rot=(0, -a + math.pi / 2, 0))
-    _bar(R, (.55, -.025, .62), (.72, -.025, .78), .007, ch); _bar(R, (.3, -.025, .28), (.85, -.025, .28), .007, ch); return R.root
+    _bar(R, (.55, -.025, .62), (.72, -.025, .78), .007, ch); _bar(R, (.3, -.025, .28), (.85, -.025, .28), .007, ch)
+    for o in R.root.children if legs else (): o.location.z += legs
+    if legs: [(R.box((.06, .06, legs + .1), (q * (w / 2 + .03), .02, (legs + .1) / 2), f), R.box((.06, .6, .05), (q * (w / 2 + .03), .02, .025), f)) for q in (-1, 1)]
+    return R.root
 
 
 def bookcase(name='bookcase', w=1.0, h=2.1, d=.32, seed=1, jars=False):
@@ -252,7 +270,7 @@ def organic(name, blobs, mat, res=.045):
 
 
 FAMILIES = {k: (globals()[k], dim, tags) for k, dim, tags in (('church', (10, 22, 26), 'building background era:any'), ('shop_modern', (7.9, 8, 13), 'building street era:modern'), ('cabin', (6.6, 7, 5), 'building mountain'), ('barn', (10, 13, 9.5), 'building farm'), ('windpump', (2.6, 4, 10.6), 'farm'), ('lighthouse', (10, 5, 19), 'building coast'), ('palm', (6, 6, 7), 'vegetation beach'), ('parasol', (2.9, 2.9, 2.3), 'prop beach'), ('towel', (.9, 1.8, .04), 'prop beach'),
-    ('rowboat', (3.6, 1.4, .8), 'vehicle coast'), ('hay_bale', (1.25, 1.25, 1.25), 'prop farm'), ('luggage', (1, .6, 1), 'prop railway'), ('bench_lab', (3, .75, .92), 'interior laboratory'), ('flasks', (1.3, .3, .3), 'prop laboratory'), ('blackboard', (2.1, .1, 1.1), 'interior laboratory'), ('shavings', (2, 2, .06), 'prop workshop'), ('bookcase', (1, .32, 2.1), 'interior'), ('letters', (.4, .4, .2), 'prop office'))}
+    ('rowboat', (3.6, 1.4, .8), 'vehicle coast'), ('hay_bale', (1.25, 1.25, 1.25), 'prop farm'), ('luggage', (1, .6, 1), 'prop railway'), ('bench_lab', (3, .75, .92), 'interior laboratory'), ('flasks', (1.3, .3, .3), 'prop laboratory'), ('petri_dish', (.26, .26, .05), 'prop laboratory'), ('blackboard', (2.1, .1, 1.1), 'interior laboratory'), ('shavings', (2, 2, .06), 'prop workshop'), ('bookcase', (1, .32, 2.1), 'interior'), ('letters', (.4, .4, .2), 'prop office'))}
 def register():
     for k, v in FAMILIES.items(): al.CATALOGUE[k] = v
     return list(FAMILIES)

@@ -5,11 +5,14 @@ description: Make a 30 s vertical story short in the Rick's Clips style with the
 
 ## Default route for a new film (three.js pictures, no Blender render)
 
-`BPY=<python with bpy 4.2> GEO=<python with embreex, scipy> bash skill/rick-stickman-3d/film3d/film.sh <make_story.py> <work dir>`
+Write one file without coordinates, `skill/rick-stickman-blender/film_spec/<id>/story.py`, then:
 
-One run: story and cameras, cast, models, realism gate, baked light, one picture per shot, then voice, sound and final checks. It stops at the stage that fails.
-Write only the film module (`skill/rick-stickman-blender/film_spec/otis_1854/make_story.py` is the example). Look at every picture, fix the builder and never the scene, run again.
-Then `studio/sheets.py` makes the contact sheet, cast, object and place sheets and all plans. Details: `skill/rick-stickman-blender/skills/remotion-threejs/SKILL.md`. No video render before the contact sheet is approved.
+`bash skill/rick-stickman-3d/film3d/film.sh skill/rick-stickman-blender/film_spec/<id>/story.py <work dir>`
+
+How to write it: `skill/rick-stickman-blender/references/WRITE_A_FILM.md` (read it first, it is one page). What it may name: `bash skill/rick-stickman-3d/film3d/film.sh --list`.
+On a new machine the first run installs what is missing (`film3d/setup.sh`).
+One run: staging and directing (`studio/auto_direct.py`), story check, cast, models, realism gate, baked light, one picture per shot, voice, sound, final checks. It stops at the stage that fails and says why.
+Open every picture. Fix the builder and never the scene, run again. Then `studio/sheets.py` makes the contact sheet and all plans. No video render before the contact sheet is approved. Renderer details: `skill/rick-stickman-blender/skills/remotion-threejs/SKILL.md`.
 
 # KIT-VIDEO QUICKSTART (the only pipeline for kit videos; follow it start to finish)
 Two tool folders exist and the text always names the one it means: `$SK/tools` (plan tools: new_video.sh, catalog_coverage.mjs, place_scaffold.mjs,

@@ -1,9 +1,13 @@
 #!/bin/bash
 # One run from a film module to stills that passed the checks. No Blender picture is rendered: bpy models and exports, three.js draws.
 #   bash film.sh <make_story.py> <work dir>        stops at the first stage that fails, says which, and can be run again
+#   bash film.sh --list        what a film may name
+#   setup.sh is run first on a new machine and sets these; set them only to use others:
 #   BPY = python with bpy 4.2, GEO = python with embreex + scipy, SFX = python with earshot, VOICE = piper .onnx, N = samples per still (24)
 set -e -o pipefail
-SRC=$(realpath "$1"); W=$(realpath -m "$2"); F3D=$(cd "$(dirname "$0")" && pwd); SB=$F3D/../../rick-stickman-blender; mkdir -p "$W"; : "${BPY:?}" "${GEO:?}"; export NODE_PATH=${NODE_PATH:-$(npm root -g)}
+F3D=$(cd "$(dirname "$0")" && pwd); SB=$F3D/../../rick-stickman-blender; E=${STUDIO_HOME:-$HOME/.cache/film3d}/env.sh; [ -n "$BPY" ] && [ -n "$GEO" ] || { [ -f "$E" ] || bash "$F3D/setup.sh"; . "$E"; };
+if [ "$1" = --list ]; then exec python3 "$SB/studio/auto_direct.py" --list; fi
+SRC=$(realpath "$1"); W=$(realpath -m "$2"); mkdir -p "$W"; export NODE_PATH=${NODE_PATH:-$(npm root -g)}
 say() { echo "== $*"; }; trap 'echo "STOPPED at: $STAGE"' ERR
 cd "$SB"
 if grep -q "^PLACES" "$SRC"; then STAGE="staging and directing"; say $STAGE; BPY="$BPY" "$GEO" studio/auto_direct.py "$SRC"; fi

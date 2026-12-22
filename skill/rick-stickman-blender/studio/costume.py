@@ -13,7 +13,7 @@ def era_for_year(year):
         if d['from'] <= year <= d['to']: return k, 0
     k = min(E, key=lambda k: min(abs(year - E[k]['from']), abs(year - E[k]['to']))); return k, min(abs(year - E[k]['from']), abs(year - E[k]['to']))
 KIT_WHO = {'man': 'man', 'woman': 'youngwoman', 'kid': 'kid', 'cop': 'cop'}
-WOMEN = ('lady', 'housewife', 'poodle', 'sundress', 'power_suit', 'hippie', 'preppy')
+WOMEN = ('lady', 'housewife', 'poodle', 'sundress', 'power_suit', 'hippie', 'preppy', 'maid')
 def default_outfit(who, outfits):
     """a role that names no outfit still gets clothes of its own kind and time"""
     f = lambda o: any(w in o for w in WOMEN); c = [o for o in outfits if 'child' in o] if who == 'kid' else [o for o in outfits if f(o)] if who == 'woman' else [o for o in outfits if not f(o) and 'child' not in o]

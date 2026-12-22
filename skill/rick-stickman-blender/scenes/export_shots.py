@@ -12,7 +12,7 @@ PX = 512
 
 def _lin(a): return np.where(a <= .04045, a / 12.92, ((a + .055) / 1.055) ** 2.4)
 def _srgb(a): a = np.clip(a, 0, 1); return np.where(a <= .0031308, a * 12.92, 1.055 * a ** (1 / 2.4) - .055)
-GROUND = re.compile(r'sand|soil|grass|snow|gravel|cobble|rock|platform|paving|asphalt|field|alp', re.I)   # seen from a low camera right in front of the lens: twice the pixels
+GROUND = re.compile(r'sand|soil|grass|snow|gravel|cobble|rock|platform|paving|asphalt|field|alp|stone_top|counter|agar|table', re.I)   # seen from a low camera right in front of the lens: twice the pixels
 def _open(im, px=PX): return Image.open(bpy.path.abspath(im.filepath)).convert('RGB').resize((px, px), Image.LANCZOS)
 
 

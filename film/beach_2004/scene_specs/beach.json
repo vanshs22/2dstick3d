@@ -11,60 +11,60 @@
  "subjects": {
   "girl": [
    [
-    0.1,
+    0.0,
     7.79,
     0.396
    ],
    [
-    0.9,
+    1.0,
     8.29,
     1.661
    ]
   ],
   "girl#2": [
    [
-    0.1,
+    0.0,
     7.79,
     0.94
    ],
    [
-    0.9,
+    1.0,
     8.29,
     1.62
    ]
   ],
   "girl#3": [
    [
-    0.1,
+    0.0,
     7.79,
     0.6
    ],
    [
-    0.9,
+    1.0,
     8.29,
     1.647
    ]
   ],
   "dad": [
    [
-    -0.86,
+    -0.96,
     7.91,
     0.993
    ],
    [
-    -0.06,
+    0.04,
     8.41,
     2.213
    ]
   ],
   "guard": [
    [
-    -0.98,
+    -1.08,
     7.79,
     0.401
    ],
    [
-    -0.18,
+    -0.08,
     8.29,
     2.261
    ]
@@ -79,18 +79,18 @@
    "purpose": "process: A ten-year-old saw the sea do something wrong.",
    "camera": {
     "loc": [
-     -1.718,
-     4.987,
-     1.094
+     -1.737,
+     4.961,
+     1.095
     ],
     "target": [
      0.502,
      8.043,
-     1.263
+     1.265
     ],
     "lens": 32,
     "fstop": 8,
-    "focus": 3.777
+    "focus": 3.809
    },
    "faces": [],
    "also": [],
@@ -121,18 +121,18 @@
    "purpose": "process: The water was pulling away from the beach.",
    "camera": {
     "loc": [
-     -1.928,
-     5.854,
-     1.337
+     -3.246,
+     4.667,
+     1.016
     ],
     "target": [
-     0.439,
-     8.108,
+     0.431,
+     8.116,
      1.28
     ],
-    "lens": 40,
+    "lens": 55,
     "fstop": 2.8,
-    "focus": 3.268
+    "focus": 5.047
    },
    "faces": [],
    "also": [
@@ -165,18 +165,18 @@
    "purpose": "process: She told her father, and he believed her.",
    "camera": {
     "loc": [
-     -2.956,
-     10.78,
-     1.207
+     -2.718,
+     11.868,
+     1.172
     ],
     "target": [
-     -0.096,
-     7.972,
+     0.02,
+     8.1,
      1.417
     ],
     "lens": 26,
     "fstop": 5.6,
-    "focus": 4.411
+    "focus": 5.002
    },
    "faces": [],
    "also": [
@@ -226,18 +226,18 @@
    "purpose": "process: She told her father, and he believed her.",
    "camera": {
     "loc": [
-     1.688,
-     8.858,
-     1.485
+     1.808,
+     8.897,
+     1.478
     ],
     "target": [
-     -0.436,
-     8.085,
+     -0.434,
+     8.08,
      1.603
     ],
     "lens": 32,
     "fstop": 3.2,
-    "focus": 2.266
+    "focus": 2.392
    },
    "faces": [],
    "also": [],
@@ -270,18 +270,18 @@
    "purpose": "process: The guards called everyone off the sand.",
    "camera": {
     "loc": [
-     -0.58,
-     3.289,
-     3.446
+     -0.549,
+     1.17,
+     4.368
     ],
     "target": [
-     -0.58,
-     8.172,
-     1.627
+     0.899,
+     7.984,
+     1.772
     ],
     "lens": 20,
     "fstop": 8,
-    "focus": 5.072
+    "focus": 7.38
    },
    "faces": [],
    "also": [],
@@ -382,18 +382,18 @@
    "purpose": "overview: Minutes later the wave came, and nobody on that beach was lost.",
    "camera": {
     "loc": [
-     1.48,
-     5.838,
-     1.282
+     1.489,
+     5.818,
+     1.284
     ],
     "target": [
      0.49,
      8.063,
-     1.268
+     1.271
     ],
     "lens": 20,
     "fstop": 8,
-    "focus": 2.41
+    "focus": 2.432
    },
    "faces": [],
    "also": [],

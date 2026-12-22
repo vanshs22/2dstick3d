@@ -106,7 +106,7 @@ class Place:
                     for v in np.linspace(0, 1, max(3, int(w[1] / .06))): ok &= np.abs(s.ground(P + (lo[:2] + (hi - lo)[:2] * [u, v]) @ M2, top=top) - h) < .02
                 if ok.any(): t['yaw'] = yaw; break
             else: raise SystemExit(f"place '{s.id}': '{n}' ({2 * w[0]:.2f} x {2 * w[1]:.2f} m) does not fit on the free top of '{t['on']}'")
-            q = P[ok]; k = np.argmin(np.hypot(*(q - stage).T) - .5 * h[ok]); t['pos'] = [float(q[k][0]), float(q[k][1]), float(h[ok][k])]
+            q = P[ok]; tall = np.max([np.maximum(0, s.ground(q + 1.0 * d * np.array([math.cos(a), math.sin(a)]), top=top) - h[ok]) for d in (max(w) + .08, max(w) + .2) for a in np.linspace(0, 6.28, 9)[:-1]], 0); k = np.argmin(np.hypot(*(q - stage).T) - .5 * h[ok] + 5 * tall); t['pos'] = [float(q[k][0]), float(q[k][1]), float(h[ok][k])]   # where nothing tall stands round it
         else:   # on the floor, as near its spot as it fits
             P, g = s.cells() if w.max() < 3 else (np.array([stage + off]), s.ground([stage + off])); r = float(np.hypot(*w)) * .8; ok = np.ones(len(P), bool)
             if w.max() < 3: ok = np.array([True if r < .3 else (np.abs(s.ground(p + r * np.array([[math.cos(a), math.sin(a)] for a in np.linspace(0, 6.28, 13)])) - z) < (.1 if not s.m['ext'] else .5)).all() for p, z in zip(P, g)])
@@ -192,9 +192,9 @@ def solve(E, sh, focus, boxes, talls, lookdir, prev, axis):
     """the best camera for one shot. boxes: [(lo, hi)] that must be in the frame, the first is the subject. Returns (camera, score, notes)"""
     np = E.np; P = E.P; size = sh['size']; man = focus in E.people; lo = np.min([b[0] for b in boxes], 0); hi = np.max([b[1] for b in boxes], 0); C = (lo + hi) / 2; span = hi - lo; fill = BODY[size][2] if man else THING[size]; mid = MID.get(size, .5); want = sh.get('angle', ''); cand = []; b = P.b; why = {}
     H0 = max((boxes[0][1][2] - boxes[0][0][2]) / fill if man else 0, span[2] / (fill if len(boxes) == 1 else .84)); face = math.degrees(math.atan2(lookdir[0], -lookdir[1])) if lookdir is not None else None   # azimuth of a camera that looks him in the eyes
-    el = ((-9, -5) if size == 'LOW' or want == 'low' else (24, 34) if size == 'HIGH' or want == 'high' else (3, 10, 20) if size == 'EWS' else (-3, 1, 6) if man else (4, 14, 26)); scr = (.5,) if size in WIDE or not man else (.5, .42, .58)
+    el = ((26, 38, 50) if not man and size not in WIDE and want != 'low' and span[2] < .22 * max(span[:2]) else (-9, -5) if size == 'LOW' or want == 'low' else (24, 34) if size == 'HIGH' or want == 'high' else (3, 10, 20) if size == 'EWS' else (-3, 1, 6) if man else (4, 14, 26)); scr = (.5,) if size in WIDE or not man or len(boxes) > 1 else (.5, .42, .58)
     for az in range(0, 360, 12):
-        a = math.radians(az); width = abs(span[0] * math.cos(a)) + abs(span[1] * math.sin(a)); deep = abs(span[0] * math.sin(a)) + abs(span[1] * math.cos(a)); H = max(H0, width / (9 / 16 * (.86 if man or len(boxes) > 1 else 1.5 if size == 'ECU' else min(.92, fill + .2))))
+        a = math.radians(az); width = abs(span[0] * math.cos(a)) + abs(span[1] * math.sin(a)); deep = abs(span[0] * math.sin(a)) + abs(span[1] * math.cos(a)); H = max(H0, width / (9 / 16 * (.86 if man or len(boxes) > 1 else 1.1 if size == 'ECU' else min(.92, fill + .2))))
         for e in el:
             for lens in LENS[size]:
                 for k in (1.0, 1.22) if size not in WIDE or man else (1.0, 1.22, .82, .66, .54):   # a tall thing in a small place: closer, cropped at the top at worst
@@ -213,7 +213,10 @@ def solve(E, sh, focus, boxes, talls, lookdir, prev, axis):
                         s -= .12 * (k > 1) + (1 - k) * 1.1 * (k < 1) + .05 * abs(LENS[size].index(lens) - 1) + (.1 if e == el[-1] and len(el) > 2 else 0); cand.append((s, dict(loc=L, target=tgt, lens=lens, focus=float(dist)), f, az))
     if not cand: return None, -9, f'every camera is {max(why, key=why.get)}'
     cand.sort(key=lambda q: -q[0]); pts = [np.array(corners((x[0] + (x[1] - x[0]) * .12, x[1] - (x[1] - x[0]) * .12)) + [tuple((x[0] + x[1]) / 2)]) for x in boxes]; best = (None, -9, ''); tried = {}; own = [E.pid[focus], E.pid[focus] + 1] if man else [i for i, n in enumerate(E.N) if n.split('|')[0].split('.')[0].startswith(focus.split('.')[0])]
-    hd = E.head(focus, talls) if man else None; n = 0
+    hd = E.head(focus, talls) if man else None; n = 0; skin = None
+    if not man and not boxes[0][0][2] < P.z - 5:   # points all over the thing itself: its corners alone do not tell that a bottle stands in front of it
+        k = np.isin(E.I, own) & ((E.T.mean(1) >= boxes[0][0] - .01) & (E.T.mean(1) <= boxes[0][1] + .01)).all(1); q = E.T[k].mean(1); a = np.linalg.norm(np.cross(E.T[k][:, 1] - E.T[k][:, 0], E.T[k][:, 2] - E.T[k][:, 0]), axis=1); skin = q[np.random.default_rng(1).choice(len(q), 80, p=a / a.sum())] + [0, 0, .004] if len(q) and a.sum() > 0 else None
+        if skin is not None: top = skin[:, 2] >= boxes[0][0][2] + .3 * span[2]; skin = skin[top] if top.sum() > 15 else skin
     def no(w): tried[w] = tried.get(w, 0) + 1
     for s, c, f, az in cand:
         if s + 1.2 < best[1] or n > 260: break
@@ -224,8 +227,9 @@ def solve(E, sh, focus, boxes, talls, lookdir, prev, axis):
             s -= .9 * (1 - chest)
         else:
             q = E.seen(e, pts[0], own)
+            if skin is not None: q = E.seen(e, skin, own)
             if q < .34: no(f'{focus} is covered'); continue
-            s += .5 * min(q, .8)
+            s += .5 * min(q, .8) - 1.6 * max(0, .85 - q) * (size not in WIDE)
         for k, x in enumerate(pts[1:]):
             q = max(E.seen(e, x), E.seen(e, x, [i for i, n_ in enumerate(E.N) if n_.split('|')[0] in str(sh.get('_with', []))]));
             if q < .3: no('something else that must be seen is covered'); s -= .9
@@ -317,7 +321,7 @@ def direct(path):
                 if sh.get('crowd'):
                     q = sh['crowd']; cp, ca = crowd(P, q, list(pos.values())); faces = q.get('expr', 'neutral'); faces = [faces] if isinstance(faces, str) else faces
                     for i, (c, p) in enumerate(cp.items()): d = who_of(q.get('do', 'idle')); d['expr'] = faces[i % len(faces)]; people[c] = person(P, c, d, p, ca, talls[c]); people[c]['t'] = round((i * .37) % 1, 2)
-                box = lambda c: (lambda x, y, z, h, B: (np.array([x - .4, y - .25, z + B[0] * h]), np.array([x + .4, y + .25, z + B[1] * h])))(*people[c]['pos'], talls[c], BODY[size])
+                box = lambda c: (lambda x, y, z, h, B: (np.array([x - .5, y - .25, z + B[0] * h]), np.array([x + .5, y + .25, z + B[1] * h])))(*people[c]['pos'], talls[c], BODY[size])
                 focus = sh.get('focus') or (next(iter(W)) if W else 'crowd' if sh.get('crowd') else 'place'); also = list(sh.get('also', [])) + [d['at'] for c, d in W.items() if d.get('at') and d['at'] not in W and c == focus and size in ('WS', 'MWS', 'MS', 'TWO', 'EWS')] + ([c for c in W if c != focus] if size in ('TWO', 'OTS', 'WS', 'MWS', 'EWS') and focus in W else []); key = focus
                 if focus == 'crowd': ids = sh['crowd']['ids']; bb = [box(c) for c in ids]; first = (np.min([q[0] for q in bb], 0), np.max([q[1] for q in bb], 0)); first = (first[0], first[1]); key = ids[0]
                 elif focus == 'place': x, y = P.m['stage']; q = P.m['line'][1]; first = (np.array([x - 1.8, y - .5, P.z]), np.array([x + 1.8, y + .5, P.z + 3.0]))
@@ -327,6 +331,7 @@ def direct(path):
                 for n in dict.fromkeys(also):
                     q = box(n) if n in people else P.box(n)
                     if n in people or max((q[1] - q[0])[:2]) < 3.4 or n in sh.get('also', []): boxes.append(q)
+                if sh.get('crowd') and size in WIDE and focus in people and focus not in sh['crowd']['ids']: bb = [box(c) for c in sh['crowd']['ids']]; boxes.append((np.min([q[0] for q in bb], 0), np.max([q[1] for q in bb], 0)))   # a crowd the shot speaks of is in the picture, not at its edge
                 sh['_with'] = also; E = Eye(P, people, talls); lead = focus if focus in people else None; ld = None
                 if lead or focus == 'crowd': c = lead or key; v = np.array(people[c]['face']) - people[c]['pos'][:2]; ld = v / (np.hypot(*v) + 1e-6)
                 ak = '|'.join(sorted(W)) or focus; axis = (people[lead]['pos'], ld, P.side.get(ak)) if lead else None; c = None
@@ -375,4 +380,15 @@ def apply(M, path):
     M.BEATS = B; M.OUT = out; M.WORLD = dict(cast_dir=getattr(M, 'CAST_DIR', os.path.join(out, 'cast')), locations=L); M.REFS = getattr(M, 'REFS', None) or refs_of(M.BRIEF); M.NEEDS = getattr(M, 'NEEDS', None) or [dict(id=n, what=n, category='prop', importance='hero', kind=t['kind']) for p in M.PLACES.values() for n, t in p.get('things', {}).items()]; return M
 
 
-if __name__ == '__main__': direct(os.path.abspath(sys.argv[1]))
+def offer():
+    """everything a film module may name, read from the code itself"""
+    import costume; T = lambda *p: open(os.path.join(ROOT, *p)).read(); C = {}; kit = T('..', '..', 'experimental', 'mromi_style', 'kit', 'src', 'engine', 'chars', 'charparts.ts')
+    J = subprocess.run([os.environ['BPY'], '-c', 'import sys, json; sys.path.insert(0, sys.argv[1]); import scene_templates as st, env_assets, assets_lib as al; env_assets.register(); print("LIST" + json.dumps({k: v[2] for k, v in al.CATALOGUE.items()}))', os.path.join(ROOT, 'tools')], capture_output=True, text=True).stdout
+    [C.setdefault(t.split()[0], []).append(k) for k, t in json.loads(J[J.index('LIST') + 4:].splitlines()[0]).items()]
+    print('PLACES (kind)  ', ', '.join(k for k in eb.ENVS)); print('THINGS (kind)'); [print(f'  {t}: ' + ', '.join(sorted(v))) for t, v in sorted(C.items())]; print('  real models: ' + ', '.join('cc0:' + m for m in json.loads(T('assets', 'cc0_manifest.json'))['models']))
+    print('SIZES          ', ', '.join(BODY)); print('SPOTS          ', ', '.join(SPOTS)); print('DO             ', ', '.join(k + ('*' if v.get('target') else '') for k, v in actions.ACTIONS.items()), '  (* touches: give at=) idle, proud, think, talk, present, lean, crouch, shrug')
+    print('HOLD           ', re.search(r'for f in \((axe[^)]*)\)', T('tools', 'props_held.py')).group(1)); print('EXPR           ', ', '.join(re.findall(r'(\w+): \{e:', kit[kit.index('export const EXPR:'):]))); print('OUTFITS by year'); [print(f"  {d['from']}-{d['to']}: " + ', '.join(d['outfits'])) for d in sorted(costume.eras().values(), key=lambda d: d['from'])]
+    from shot_director import INTENTS; print('INTENTS        ', ', '.join(INTENTS))
+
+
+if __name__ == '__main__': offer() if '--list' in sys.argv else direct(os.path.abspath(sys.argv[1]))

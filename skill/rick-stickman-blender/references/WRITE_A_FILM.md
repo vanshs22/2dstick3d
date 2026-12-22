@@ -1,0 +1,36 @@
+# Write a film: one file, no coordinates
+
+A film is `film_spec/<id>/story.py`. You write the story, who does what to which thing, and how big the shot is. The skill finds the floor, the poses, the camera and the light. Copy `film_spec/mould_1928/story.py` (one room), `film_spec/beach_2004/story.py` (child, outdoors) or `film_spec/otis_auto/story.py` (crowd, falling platform, two centuries) and change it.
+
+1. See what exists: `bash ../rick-stickman-3d/film3d/film.sh --list` (places, things, actions, faces, outfits by year).
+2. Look up the facts. Every `{f:id}` in the script needs a fact with a source you have opened.
+3. Write the script: 65 to 105 words for 30 seconds. First line: a contradiction or a danger, understood in two seconds. Last line answers the first. `{r}` marks a line that states no fact.
+4. Name the one thing the story turns on (the dish, the spring). If `--list` does not have it, build it first in `tools/env_assets.py` with its real parts and register it. A stand-in thing makes a stand-in film.
+5. Write `BEATS`, one per line, one to three shots each. `event` is what the viewer sees. `understand` is what he learns.
+6. Quick run: `N=6 RAYS=16 SIZE="--w 450 --h 800" bash ../rick-stickman-3d/film3d/film.sh film_spec/<id>/story.py <work dir>`. Read the `directed` lines: a score under 0.3 is a weak picture. Give another size, spot or angle.
+7. Open every still. Fault in the story: fix the module. Fault in a thing, place, light or camera choice: fix the builder or `studio/auto_direct.py`, so that the next film has it too.
+8. Full run without `N`, `RAYS` and `SIZE`, then `studio/sheets.py` for the contact sheet. No video before the contact sheet is approved.
+
+## The parts of a shot
+
+| Key | Meaning |
+|---|---|
+| `size` | `EWS WS HIGH LOW` wide, `MWS MS TWO OTS` middle, `MCU CU ECU` close. Change size from shot to shot. |
+| `who` | `{'anna': dict(do='grab', at='clock', look='clock', expr='happy', hold='flask', spot='left', on='hoist.deck')}`. Actions marked `*` touch the thing in `at`. A person stays where he was until told otherwise. |
+| `crowd` | `dict(ids=[...], look='hoist', do='gasp', expr=['shock', 'worried'], spot='right')` |
+| `focus` | person, thing, part of a thing (`'hoist.spring'`), `'crowd'` or `'place'` |
+| `state` | `{'hoist': dict(rope='cut')}`: builder options of a thing from this shot on |
+| `name`, `same` | give a camera a name and use it again: the strongest way to show a change |
+| `angle` | `front side behind low high`, only when the story needs it |
+| `move` | `push pull track crane tilt none` |
+| `at` | the word of the line on which the shot starts (not for the first shot) |
+
+A beat can also carry only `intent`, `agent`, `object`: the director writes its shots.
+
+## Rules that make it a story
+
+- A wide shot among the first three. A close shot of the thing before the line that explains it.
+- The face carries the line. Say `expr` for everybody the camera sees.
+- What `event` says must be drawn: a person who "points" needs `do='point'`. The run stops when it is not.
+- One place per beat. A flashback gets its own place.
+- Modern coda: give the place and the person a `year`.

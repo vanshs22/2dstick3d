@@ -1,0 +1,28 @@
+"""auto_direct on the laboratory: needs BPY (probes) and a python with embreex; run by run_all.sh when both are there."""
+import copy, json, os, sys, tempfile, unittest
+R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); sys.path[:0] = [os.path.join(R, 'studio'), os.path.join(R, 'tools')]
+import auto_direct as ad
+SRC = open(os.path.join(R, 'film_spec', 'mould_1928', 'story.py')).read()
+
+
+def run(beats=None, things=None):
+    d = tempfile.mkdtemp(); p = os.path.join(d, 'story.py'); s = SRC + f'\nOUT = {d!r}\n' + (f'PLACES["lab"]["things"] = {things!r}\n' if things else '') + (f'BEATS = {beats!r}\n' if beats else ''); open(p, 'w').write(s); ad.direct(p); return json.load(open(os.path.join(d, 'directed.json')))
+B = lambda **k: [dict(s=0, place='lab', shots=[dict(dict(size='MS', event='he stands in the room', understand='x'), **k)])]
+
+
+class T(unittest.TestCase):
+    def test_story(self):
+        J = run(); S = [s for s in J['shots']]; lab = ad.eb.layout('laboratory'); self.assertEqual(len(S), 9)
+        for s in S:
+            self.assertGreater(s['score'], .3, s['note']); x, y, z = s['cam']['loc']; b = lab['bounds']; self.assertTrue(b[0] <= x <= b[1] and b[2] <= y <= b[3] and z > lab['z'])
+            for p in s['people'].values(): self.assertLess(abs(p['pos'][2] - lab['z']), .15)   # feet on the floor
+    def test_no_overhang(self):
+        with self.assertRaisesRegex(SystemExit, 'does not fit'): run(B(who=dict(fleming='idle')), dict(dish=dict(kind='sofa', on='bench_lab')))
+    def test_errors_say_why(self):
+        with self.assertRaisesRegex(SystemExit, "nothing is called 'piano'"): run(B(size='CU', focus='piano'))
+        with self.assertRaisesRegex(SystemExit, 'not in ROLES'): run(B(who=dict(nobody='idle')))
+        with self.assertRaisesRegex(SystemExit, "cannot 'fly'"): run(B(who=dict(fleming='fly')))
+        with self.assertRaisesRegex(SystemExit, "says 'points'"): run(B(who=dict(fleming='idle'), event='he points at the dish'))
+
+
+if __name__ == '__main__': unittest.main()

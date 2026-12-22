@@ -39,7 +39,7 @@
    "environment": "beach",
    "character_action": "girl: idle (shock)",
    "object_action": "her eyes widen",
-   "camera_framing": "CU 40mm",
+   "camera_framing": "CU 55mm",
    "camera_movement": "none",
    "duration_s": 2.18,
    "sound_event": "room tone",
