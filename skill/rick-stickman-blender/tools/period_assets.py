@@ -226,12 +226,15 @@ def assembly_line(name='assembly_line', L=14.0, n=7, progress=(0, 1, 2, 3, 4, 5,
 
 def station_canopy(name='station_canopy', L=24.0, W=5.5, h=4.6, seed=1):
     """platform with edge stones, cast-iron columns with bracket spandrels, glazed + slatted canopy, valance board"""
+    from env_assets import tube
     R = Rig(name); ir = _m('painted_metal', '#2e3a34', 'iron'); wd = _m('wood', '#d8cdb0', 'valance'); gl = _m('glass', '#9ab6c0', 'glaze', alpha=0.4); pf = _m('stone', '#8f8a80', 'platform', scale=0.6)
     R.box((L, W, 0.9), (0, 0, 0.45), pf, bevel=0.02); R.box((L, 0.35, 0.08), (0, -W / 2 + 0.2, 0.92), _m('stone', '#cfc9bc', 'edge')); R.box((L, 0.06, 0.02), (0, -W / 2 + 0.55, 0.92), _m('paper', '#e8e2d0', 'whiteline'))
     n = int(L // 4) + 1
     for i in range(n):
         x = -L / 2 + 0.6 + i * (L - 1.2) / (n - 1); R.cyl(0.11, h, (x, 0.9, 0.9 + h / 2), ir, 'z', seg=12, r2=0.09); R.cyl(0.16, 0.3, (x, 0.9, 1.05), ir, 'z', seg=12); R.cyl(0.15, 0.2, (x, 0.9, h + 0.8), ir, 'z', seg=12, r2=0.2)
-        R.box((0.06, 1.4, 0.06), (x, 0.9 - 0.7, h + 0.62), ir, rot=(rad(-18), 0, 0) if False else (0, 0, 0)); R.box((0.05, 0.6, 0.6), (x, 0.55, h + 0.5), ir, rot=(rad(45), 0, 0))
+        R.box((0.07, W - 0.7, 0.1), (x, 0.3, h + 0.95), ir)   # the beam the roof lies on
+        for s in (-1, 1):   # cast spandrels: a curved arm, a ring in the corner, both reaching from column to beam
+            tube(R, [(x, 0.9 + s * (0.09 + 1.3 * (1 - math.cos(q))), h - 0.35 + 1.25 * math.sin(q)) for q in [i_ * math.pi / 16 for i_ in range(9)]], .035, ir); tube(R, [(x, 0.9 + s * (.42 + .2 * math.cos(q)), h + .66 + .2 * math.sin(q)) for q in [i_ * math.pi / 8 for i_ in range(17)]], .022, ir)
     R.box((L, W - 0.2, 0.08), (0, 0.3, h + 1.05), _m('wood', '#6a5a46', 'roofboard')); R.box((L, 2.2, 0.06), (0, 0.5, h + 1.15), gl, rot=(rad(-6), 0, 0)); R.box((L, 0.05, 0.45), (0, -W / 2 + 0.3, h + 0.85), wd)
     R.box((0.2, 3.0, 2.2), (L / 2 - 3, 1.7, 2.0), _m('brick', '#7a3a2a', 'wall'))  # waiting-room wall stub
     return R.root

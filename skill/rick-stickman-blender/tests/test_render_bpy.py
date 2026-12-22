@@ -73,5 +73,19 @@ class FaceWhite(unittest.TestCase):
             with self.subTest(theme=th):
                 self.assertGreater(v, 0.78); self.assertLess(s, 0.15); self.assertLess(r - b, 0.12)
 
+class Shaft(unittest.TestCase):
+    """an axe held in both fists points where the action says (0 = the way the person faces, negative = up), for people facing left too: it once swung to the mirror side."""
+    def test_axe_direction(self):
+        import json, props_held
+        F = os.path.join(HERE, '..', '..', '..', 'film', 'otis_1854'); J = lambda n: json.load(open(os.path.join(F, n))); cast = kc.Cast(J('scene_specs/hall.json')['cast_dir']); n = 0
+        for s in J('shots.json')['shots']:
+            c = s['characters'].get('cutter')
+            if not c or not (c.get('held') or {}).get('shaft'): continue
+            cam = tuple(s['camera']['loc']); pos = tuple(c['pos']); yaw = math.atan2(c['face'][0] - pos[0], -(c['face'][1] - pos[1])); d = dict(act=c['act'], expr=c['expr'], t=c.get('t', 0), seat=None); d.update({k: c[k] for k in ('hands', 'grip', 'view', 'dir') if k in c})
+            cast.place('cutter', d, pos, yaw, cam, scale=1.2); props_held.attach(cast, 'cutter', c['held'], cam, 1.2, c['dir']); bpy.context.view_layer.update(); live = cast.live['cutter']; root = [o for o in live if o.get('held_by')][0]
+            v = (live[0].matrix_world.to_3x3().inverted() @ root.matrix_world.to_3x3() @ Vector((1, 0, 0))).normalized(); a = math.radians(c['held']['deg']); n += 1
+            self.assertGreater(v.x * c['dir'] * math.cos(a) - v.z * math.sin(a), .7, (s['id'], c['phase'], tuple(v)))
+        self.assertGreater(n, 3)
+
 if __name__ == '__main__':
     unittest.main(argv=[sys.argv[0]], verbosity=1)

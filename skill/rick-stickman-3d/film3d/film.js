@@ -34,7 +34,7 @@ function surface(m) {
       .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>\n${glass ? '' : `{ float a = n3(vO * 5.3), b = n3(vO * 23.), c = n3(vO * vec3(210., 210., 14.)); roughnessFactor = clamp(roughnessFactor + ${m.metalness > .5 ? '.07' : '.22'} * (a * .6 + b * .4 - .5) + ${(m.metalness > .5 ? .16 : .05).toFixed(2)} * (c - .5), .05, 1.); ${m.map ? '' : 'diffuseColor.rgb *= 1. + .16 * (a - .5) + .09 * (b - .5);'} }`}`)
       .replace('#include <shadowmap_pars_fragment>', '#include <shadowmap_pars_fragment>')
       .replace('#include <lights_fragment_maps>', THREE.ShaderChunk.lights_fragment_maps.replace('iblIrradiance += getIBLIrradiance( geometryNormal );', '') + `
-        irradiance += vBake; ${m.metalness > .5 ? 'radiance = mix(vec3(dot(radiance, vec3(.2126, .7152, .0722))), radiance, .45);' : ''} radiance *= clamp(dot(vBake, vec3(.333)) / uProbe, .05, 1.4);`)   // a corner no light reaches must not mirror the bright room
+        irradiance += vBake; ${m.metalness > .5 && !/pane|curtain|lobby/.test(m.name) ? 'radiance = mix(vec3(dot(radiance, vec3(.2126, .7152, .0722))), radiance, .45);' : ''} radiance *= clamp(dot(vBake, vec3(.333)) / uProbe, .05, 1.4);`)   // a corner no light reaches must not mirror the bright room
       .replace('#include <opaque_fragment>', (glass ? `vec3 sp = reflectedLight.directSpecular + reflectedLight.indirectSpecular; float body = diffuseColor.a * .28, fr = .04 + .96 * pow(1. - abs(dot(normal, normalize(vViewPosition))), 5.), cover = clamp(body + fr, 0., 1.);
         gl_FragColor = vec4(reflectedLight.indirectDiffuse * body + reflectedLight.directDiffuse * body + sp, cover);` : '#include <opaque_fragment>') + '\n' + (glass ? '' : AIR.main)); };
   return m;

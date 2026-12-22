@@ -93,7 +93,7 @@ def room(ctx, R):
     import sbl, materials_lib as ml
     m = lambda k, c, r, **o: ml.get(k, c, region=r, **o); w, d, h = R['size']; t = .16; wm = m(R['wall'][0], R['wall'][1], 'wall'); wood = m('wood', '#efe4cc', 'trim'); B = lambda n, s, l, mt, bv=0.0: sbl.box(n, size=s, loc=l, mat=mt, bevel=bv)
     B('floor', (w + 2 * t, d + 6, .1), (0, d / 2 - 3, -.05), m(R['floor'][0], R['floor'][1], 'floor')); B('ceiling', (w + 2 * t, d + 5, .1), (0, d / 2 - 2.5, h + .05), m('plaster', '#efe9dc', 'ceiling'))
-    if R.get('era') == 'today':   # a suspended ceiling: tiles between thin rails, flat light panels let into it
+    if R.get('era') == 'today' and R.get('lamp') == 'panel':   # offices and lobbies, not homes: a suspended ceiling: tiles between thin rails, flat light panels let into it
         tr, gl = m('metal', '#d7dade', 'ceil_rail'), sbl.principled('ceil_light', '#fffaf0', emit='#fff4e2', emit_strength=2.6); [B('crail', (.024, d + 1, .012), (-w / 2 + (k + .5) * .6, d / 2 - .5, h - .006), tr) for k in range(int(w / .6) + 1)]; [B('crail', (w, .024, .012), (0, .6 * k - .6, h - .006), tr) for k in range(int(d / .6) + 2)]
         nx = max(1, round(w / 2.4)); [B('cpanel', (.56, 1.16, .014), (-w / 2 + (int((i + .5) * w / nx / .6) + 1) * .6, 1.2 + 2.4 * j, h - .008), gl) for i in range(nx) for j in range(int(d / 2.4))]
     B('wall_back', (w + 2 * t, t, h), (0, d + t / 2, h / 2), wm); B('wall_left', (t, d + 5, h), (-w / 2 - t / 2, d / 2 - 2.5, h / 2), wm)
@@ -126,10 +126,11 @@ def room(ctx, R):
             for sx in (-1, 1): sbl.box('panel', size=(1.2, .6, .03), loc=(sx * 1.9, (i + .5) * d / 3, h - .02), mat=sbl.principled('panel_e', '#ffffff', emit='#f4f8ff', emit_strength=5.0))
         _area('panel_light', (0, d / 2, h - .06), (0, d / 2, 0), 190, '#f4f8ff', w * .6, d * .7)
     elif R.get('lamp'):
-        for y in ([d * .45] if d < 6.5 else [d * .3, d * .7]): _prop(ctx, R['lamp'], 0 if d >= 6.5 else 1.0, y, 0, h - .0, layer='lighting')
+        if not any('handelier' in k for k, *_ in R['dress']):   # one kind of ceiling lamp per room
+          for y in ([d * .45] if d < 6.5 else [d * .3, d * .7]): _prop(ctx, R['lamp'], 0 if d >= 6.5 else 1.0, y, 0, h - .0, layer='lighting')
         import bpy
         for y in ([d * .45] if d < 6.5 else [d * .3, d * .7]):
-            l = bpy.data.lights.new('env_lamp', 'POINT'); l.energy = 28; l.color = (1, .72, .42); l.shadow_soft_size = .12; o = bpy.data.objects.new('env_lamp', l); sbl.link(o); o.location = (0 if d >= 6.5 else 1.0, y, h - .95)
+            l = bpy.data.lights.new('env_lamp', 'POINT'); l.energy = 28; l.color = (1, .85, .66); l.shadow_soft_size = .12; o = bpy.data.objects.new('env_lamp', l); sbl.link(o); o.location = (0 if d >= 6.5 else 1.0, y, h - .95)
     _sun(ctx, (-.80, .25, -.62), 6.0)
     sbl.plane('outside', size=(12, 30), loc=(w / 2 + 14, d / 2, -.4), mat=ml.get('grass', '#6f8f4a', region='garden')); [ctx.put('tree_oak', (w / 2 + 9 + i % 2 * 4, y), seed=i + 2, h=6.5, layer='background') for i, y in enumerate((-2, 3, 8, 12))]
     for k, x, y, yaw, o in R['dress']: _prop(ctx, k, x, y, yaw, **o)
@@ -223,7 +224,8 @@ def _countryside(ctx, y0=-20, clear=lambda x, y: False, hills=True, grass='#7f9a
     fn = lambda x, y: 0.0 if clear(x, y) else -.04 + (max(0, abs(x) - flat) ** 1.25 * .05 + max(0, y - 62) ** 1.15 * .055) * (1 + .5 * _n2(x, y, .02)) + .1 * _n2(x, y, .11)
     m = [ml.get('grass', grass, region='field', tsize=5.0), ml.get('grass', '#a9a552', region='field2', tsize=5.0), ml.get('soil', '#8a6a44', region='field3', tsize=4.0), ml.get('grass', '#5f8444', region='field4', tsize=5.0)]
     if hills: terrain('land', -190, 190, y0, 300, fn, m, lambda x, y, z, s: 0 if abs(x) < 24 and y < 60 else [0, 1, 3, 2, 0, 3][int(((x + 400) // 34) * 7 + ((y + 200) // 40) * 3) % 6], step=4.0); ctx.layers['background'] += 1; ctx.layers['terrain'] += 1
-    av = lambda x, y: clear(x, y) or ctx.avoid(x, y); ctx.layers['vegetation'] += len(al.scatter(list(trees), (-95, 95, 6, 170), n, avoid=lambda x, y: av(x, y) or abs(x) < 9 and y < 60, seed=5, scale=(.9, 1.9), lod='lo', ground_z=fn))
+    av = lambda x, y: clear(x, y) or ctx.avoid(x, y); near = lambda x, y: y < 52 and abs(x) < 42; tv = lambda x, y: av(x, y) or abs(x) < 9 and y < 60   # a scaled-up tree has scaled-up leaves: near ones are full trees at life size
+    ctx.layers['vegetation'] += len(al.scatter(list(trees), (-40, 40, 6, 50), n // 4, avoid=tv, seed=6, scale=(.9, 1.2), lod='mid', ground_z=fn)) + len(al.scatter(list(trees), (-95, 95, 6, 170), n - n // 4, avoid=lambda x, y: tv(x, y) or near(x, y), seed=5, scale=(1.0, 1.5), lod='lo', ground_z=fn))
     if tufts: ctx.layers['foreground'] += len(al.scatter(['tuft'], (-16, 16, -9, 22), tufts, avoid=av, seed=8, scale=(.8, 1.7), ground_z=fn)) + len(al.scatter(['flower_patch', 'bush'], (-18, 18, -8, 30), 26, avoid=av, seed=9, scale=(.5, 1.0), ground_z=fn))
     return fn
 

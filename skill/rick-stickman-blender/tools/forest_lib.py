@@ -111,8 +111,8 @@ class Batch:
 def _cluster(R, c, rad, sp, mats, rnd, lod, basis=None, hang=0.0, tier=0.5, shape=None, nmul=1.0, Lmul=1.0):
     """one foliage mass: smooth lumpy dark core (closes gaps) + leaves on a noisy shell; light on top, dark underneath. rad=(a,b,c) ellipsoid radii, basis=orientation."""
     S = SPECIES[sp]; shape = shape or S['leaf']; B = Batch(); c = Vector(c); basis = basis or (Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1)))
-    n = int(S['n'] * nmul * {'hi': 1.3, 'mid': 1.0, 'lo': .55, 'far': .3}[lod] * max(.45, (rad[0] * rad[1] * rad[2]) ** (1 / 3) / (S['cr'] * 9)) ** .0 * 1.0)
-    Lm = {'hi': 1.0, 'mid': 1.25, 'lo': 1.9, 'far': 3.0}[lod] * Lmul
+    n = int(S['n'] * nmul * {'hi': 1.3, 'mid': 1.0, 'lo': .8, 'far': .3}[lod] * max(.45, (rad[0] * rad[1] * rad[2]) ** (1 / 3) / (S['cr'] * 9)) ** .0 * 1.0)
+    Lm = {'hi': 1.0, 'mid': 1.25, 'lo': 1.5, 'far': 3.0}[lod] * Lmul
     if S.get('core', .72) > 0: B.blob(c, tuple(x * S.get('core', .72) for x in rad), S.get('coremi', 1), rnd, amp=.28, sub=1 if lod in ('lo', 'far') else 2, basis=basis)
     for _ in range(n):
         th = rnd.uniform(0, math.tau); ph = math.acos(rnd.uniform(-.85, 1)); rr = rnd.uniform(.62, 1.05)
@@ -166,7 +166,7 @@ def tree(species='oak', h=None, seed=1, lod='mid', autumn=0.0, mature=False, tin
                 a = a0 + k * math.tau / 5 + rnd.uniform(-.25, .25); dirh = Vector((math.cos(a), math.sin(a), -S['droop'] + .12 * t - (.3 * (1 - t) if S['shape'] == 'cone' else -.05))).normalized(); o = Vector(pts[min(8, int(z / h * 8))]); p0 = Vector((o.x, o.y, z))
                 tip = p0 + dirh * wid; tip.z = max(tip.z, .25); mid = p0 + dirh * wid * .5 + Vector((0, 0, wid * .05)); _tube(R, [p0, mid, tip], [tr * .25 * (1 - t * .6), tr * .15, tr * .04], bark, seg=4, rnd=rnd, name='bough')
                 ex = dirh; ey = ex.cross(Vector((0, 0, 1))).normalized(); ez = ey.cross(ex).normalized(); rr = wid * (.62 if S['shape'] == 'cone' else .5)
-                _cluster(R, p0 + dirh * wid * .58, (rr, rr * .55 if S['shape'] == 'cone' else rr * .8, rr * .2), species, mats, rnd, lod, basis=(ex, ey, ez), tier=t, nmul=.9)
+                _cluster(R, p0 + dirh * wid * .58, (rr, rr * .55 if S['shape'] == 'cone' else rr * .8, rr * .2), species, mats, rnd, lod, basis=(ex, ey, ez), tier=t, **(dict(nmul=.35, Lmul=1.6) if lod == 'lo' else dict(nmul=.9)))   # a conifer has some 40 boughs: far ones get few, longer sprays
         _cluster(R, top + Vector((0, 0, h * .03)), (h * .035, h * .035, h * .07) if S['shape'] == 'cone' else (h * .09, h * .09, h * .05), species, mats, rnd, lod, tier=1.0, nmul=.6)
     else:
         npr = rnd.randint(*S['prim']); ga = rnd.uniform(0, math.tau); z0 = h * S['clear']
@@ -387,19 +387,23 @@ def build_forest(ctx, spec):
         ang = math.atan2(c['target'][1] - c['loc'][1], c['target'][0] - c['loc'][0])
         for side in (-1, 1):
             a = ang + side * math.radians(rnd.uniform(20, 30)); r_ = rnd.uniform(7.0, 11.0); x, y = c['loc'][0] + math.cos(a) * r_, c['loc'][1] + math.sin(a) * r_
-            if free(x, y, 1.5): tree_at(_wchoice(rnd, ft['zones']['edge']), x, y, 'hi'); occ.append((x, y, 1.8))
+            if free(x, y, 1.5): tree_at(_wchoice(rnd, ft['zones']['edge']), x, y, 'mid' if spec.get('web') else 'hi'); occ.append((x, y, 1.8))
     noisef = lambda x, y: .5 + .5 * math.sin(x * .09 + 1.3) * math.cos(y * .07 + spec.get('seed', 1)) + .25 * math.sin((x + y) * .21)
-    zones = (('edge', 4, 14, 'hi', 1.0, 55), ('mid', 14, 38, 'mid', 1.0, 150), ('dense', 38, 85, 'lo', 1.15, 160))
+    zones = (('edge', 4, 14, 'hi', 1.0, 55), ('mid', 14, 38, 'mid', 1.0, 150), ('dense', 38, 85, 'lo', 1.15, 160)); far_n = spec.get('far_n', 170); seen = lambda x, y: True
+    if spec.get('web'):   # three.js holds every tree as real triangles (Cycles repeats one): trees stand where a lens can see them, each one step lighter. The near ring stays closed for shade
+        zones = (('edge', 4, 14, 'mid', 1.0, 24), ('mid', 14, 38, 'lo', 1.0, 60), ('dense', 38, 85, 'lo', 1.15, 60)); far_n = 70
+        A = [(c['loc'][0], c['loc'][1], math.atan2(c['target'][1] - c['loc'][1], c['target'][0] - c['loc'][0])) for c in cams]
+        if A: seen = lambda x, y: any(abs((math.atan2(y - b, x - a) - t + math.pi) % math.tau - math.pi) < .65 for a, b, t in A)
     for zn, r0, r1, lod, sc, cap in zones:
         n = 0; tries = 0
         while n < cap * dens and tries < cap * 40:
             tries += 1; a = rnd.uniform(0, math.tau); r_ = math.sqrt(rnd.uniform(r0 * r0, r1 * r1)); x, y = fx + math.cos(a) * r_, fy + math.sin(a) * r_
-            if rnd.random() > noisef(x, y) * dens * (.8 if zn == 'edge' else 1.0) or not free(x, y, ft['spacing'] * (1.25 if zn == 'dense' else 1.0)): continue
+            if rnd.random() > noisef(x, y) * dens * (.8 if zn == 'edge' else 1.0) or not free(x, y, ft['spacing'] * (1.25 if zn == 'dense' else 1.0)) or zn != 'edge' and not seen(x, y): continue
             tree_at(_wchoice(rnd, ft['zones'][zn]), x, y, lod, sc, mature=(zn == 'dense')); occ.append((x, y, ft['spacing'] * .5)); n += 1
     fn = 0; tries = 0   # far canopy masses
-    while fn < spec.get('far_n', 170) * dens and tries < 6000:
+    while fn < far_n * dens and tries < 6000:
         tries += 1; a = rnd.uniform(0, math.tau); r_ = rnd.uniform(85, 210); x, y = fx + math.cos(a) * r_, fy + math.sin(a) * r_
-        if any(math.hypot(x - a_, y - b_) < 9 for a_, b_, _ in occ[-60:]): continue
+        if not seen(x, y) or any(math.hypot(x - a_, y - b_) < 9 for a_, b_, _ in occ[-60:]): continue
         t = (r_ - 85) / 125; tree_at(_wchoice(rnd, ft['zones']['far']), x, y, 'far', rnd.uniform(1.1, 1.8), mature=True, tint=lr.RIGS[ft['theme']]['haze'][0:1] + (.25 + .5 * t,) if False else (lr.RIGS[ft['theme']]['haze'][0], .18 + .5 * t)); occ.append((x, y, 6)); fn += 1
     # understory + floor, camera-aware fans
     kinds = {'grass': (.12, .3, .6), 'sap': ('birch', 'oak', 'maple', 'spruce')}

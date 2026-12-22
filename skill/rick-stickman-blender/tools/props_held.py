@@ -41,7 +41,7 @@ def attach(cast, cid, held, cam, scale=1.0, dr=1):
     b = math.atan2(cam[0] - root.location.x, -(cam[1] - root.location.y)); fw = Vector((math.sin(b), -math.cos(b), 0)); rt = Vector((math.cos(b), math.sin(b), 0)); a = math.radians(held.get('deg', 0)); near = lambda q: min(hs, key=lambda o: ((inv @ at(o)).x - q[0] * dr) ** 2 + ((inv @ at(o)).z - q[1]) ** 2)
     if held.get('shaft'):   # both fists on it: the shaft runs through the two hands as drawn, not through an angle somebody typed
         G = [near(held['shaft'][h]) for h in 'RL']; v = at(G[0]) - at(G[1])
-        if G[0] is not G[1] and v.length > .06: a = math.atan2(-v.z * dr, v.dot(rt) * dr)
+        if G[0] is not G[1] and v.length > .06: a = math.atan2(-v.z, v.dot(rt) * dr)
     elif held.get('at'): G = [min(hs, key=lambda o: (at(o) - Vector(held['at'])).length)]
     else: G = [(max if held.get('hand', 'R') == 'R' else min)(hs, key=lambda o: (inv @ at(o)).x * dr)]   # R = the hand on the side the person faces
     p = at(G[0]); R = Rig(f'KCP_{cid}_{held["kind"]}'); KINDS[held['kind']](R)

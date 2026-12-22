@@ -161,12 +161,13 @@ class World:
         return E * math.pi / np.maximum(W, 1)[:, None], W / rays
 
 
-def solve(w, gs, rays, first, rng):
-    """irradiance on groups: one sample per CELL and facing, shared by all corners in it, then two light smoothing passes"""
+def solve(w, gs, rays, first, rng, eyes=()):
+    """irradiance on groups: one sample per cell and facing, shared by all corners in it (a cell is CELL wide, or .006 x the distance to the nearest camera), then two light smoothing passes"""
     P = np.vstack([q['P'] for q in gs]); N = np.vstack([q['N'] for q in gs]); off = np.cumsum([0] + [len(q['P']) for q in gs[:-1]]); F = np.vstack([q['F'] + o for q, o in zip(gs, off)]); c = P[F].mean(1); near = np.zeros_like(P); cnt = np.zeros(len(P))
     for j in range(3): np.add.at(near, F[:, j], c); np.add.at(cnt, F[:, j], 1)
     near = near / np.maximum(cnt, 1)[:, None]; v = near - P; ln = np.linalg.norm(v, axis=1, keepdims=True); S = P + v * np.minimum(.35, .05 / np.maximum(ln, 1e-6))   # a little inward: corners often sit inside a neighbour
-    key = np.c_[np.round(S / CELL).astype('i8'), np.round(N * 2).astype('i8')]; h = (key * np.array([73856093, 19349663, 83492791, 1299709, 15485863, 32452843])).sum(1); _, ix, inv = np.unique(h, return_index=True, return_inverse=True); inv = inv.ravel()
+    lv = np.zeros(len(S)) if not len(eyes) else np.clip(np.floor(np.log2(np.maximum(np.min([np.linalg.norm(S - e, axis=1) for e in eyes], axis=0) * .006 / CELL, 1))), 0, 6)   # doubling steps, so neighbours mostly share a size
+    key = np.c_[lv.astype('i8'), np.round(S / (CELL * 2 ** lv)[:, None]).astype('i8'), np.round(N * 2).astype('i8')]; h = (key * np.array([6542989, 73856093, 19349663, 83492791, 1299709, 15485863, 32452843])).sum(1); _, ix, inv = np.unique(h, return_index=True, return_inverse=True); inv = inv.ravel()
     E, ok = [], []
     for i in range(0, len(ix), 120000): j = ix[i:i + 120000]; e, k = w.gather(S[j], N[j], rays, rng, first); E.append(e + w.direct(S[j], N[j], rng, sun=False)); ok.append(k)
     E = np.vstack(E); wt = np.clip(np.concatenate(ok) - .3, 1e-3, 1); fi = inv[F]; same = (N[F[:, 0]] * N[F[:, 1]]).sum(1) > .8
@@ -194,7 +195,7 @@ def people(w, cards, rng):
 def run(d, place, M, rays, only):
     rng = np.random.default_rng(1); t = time.time(); pl = M['places'][place]; lamps = [l for l in pl['lamps'] if l['type'] == 'SUN' or pl['interior'] or l['type'] == 'POINT']; sky = Sky(f'{d}/sky_{place}.hdr'); raw, lit = f'{d}/set_{place}.glb', f'{d}/set_{place}.lit.glb'   # outdoors the studio fill lamps go: real bounce replaces them
     eyes = [np.array(s[k]['eye']) for s in M['shots'] if s['place'] == place for k in 'ab']; done = os.path.exists(lit) and os.path.getmtime(lit) > os.path.getmtime(raw); g, B = load(lit if done else raw); S = groups(g, B, eyes); ms = materials(g, B); w = World([(S, *ms)], sky, lamps); w.D = w.direct(w.V, np.vstack([q['N'] for q in w.solid]), rng)
-    if not done: n = solve(w, S, max(16, rays // 3), True, rng); w.B = np.vstack([q['E'] for q in w.solid]); solve(w, S, rays, False, rng); save(lit, g, B, S); print(f'BAKED {place}: {len(w.V)} corners, {len(w.F)} faces, {n} samples, {time.time() - t:.0f} s', flush=True)
+    if not done: n = solve(w, S, max(16, rays // 3), True, rng, eyes); w.B = np.vstack([q['E'] for q in w.solid]); solve(w, S, rays, False, rng, eyes); save(lit, g, B, S); print(f'BAKED {place}: {len(w.V)} corners, {len(w.F)} faces, {n} samples, {time.time() - t:.0f} s', flush=True)
     w.B = np.vstack([q['E'] for q in w.solid])
     for s in M['shots']:
         if s['place'] != place or only and s['id'] not in only: continue

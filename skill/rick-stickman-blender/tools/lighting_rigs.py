@@ -27,13 +27,13 @@ RIGS = {
     'night':         dict(kind='ext', key=(70, 35, 0.35, '#8fa8e0', 2.0), fill=0.50, fill_col='#5a6fa8', rim=0.60, rim_col='#9fb8ff', amb=(0.08, '#1a2448'), ev=0.6, haze=('#10182c', 0.35), grade=((0.97, 0.99, 1.04), (0.95, 1.0, 1.08), 0.90), tod='night', practicals=True),
     'sunset':        dict(kind='ext', key=(110, 5, 6.0, '#ff8a4a', 3.0), fill=0.30, fill_col='#7f8fc0', rim=0.50, rim_col='#ff8a4a', amb=(0.45, '#e09a7a'), ev=-0.2, haze=('#e8a67e', 0.55), grade=((1.0, 0.97, 0.97), (1.08, 0.97, 0.84), 1.10), tod='sunset'),
     'dawn':          dict(kind='ext', key=(80, 8, 3.0, '#ffd2b8', 3.0), fill=0.40, fill_col='#9db4e0', rim=0.30, rim_col='#ffd2b8', amb=(0.55, '#b4bfe0'), ev=0.0, haze=('#c8cfe8', 0.58), grade=((0.99, 0.99, 1.03), (1.02, 1.0, 0.95), 0.92), tod='dawn'),
-    'warm_interior': dict(kind='int', key=(40, 45, 900.0, '#ffd9a0', 1.2), fill=0.35, fill_col='#ffe9c8', rim=0.15, rim_col='#ffe0b0', amb=(0.12, '#d8b890'), ev=0.3, haze=('#ead4b0', 0.10), grade=((1.0, 0.99, 0.97), (1.04, 1.0, 0.92), 1.00), tod='interior', practicals=True),
+    'warm_interior': dict(kind='int', key=(40, 45, 900.0, '#ffeacb', 1.2), fill=0.35, fill_col='#ffe9c8', rim=0.15, rim_col='#ffe0b0', amb=(0.12, '#d8b890'), ev=0.3, haze=('#ead4b0', 0.10), grade=((1.0, 0.99, 0.98), (1.015, 1.0, 0.975), .92), tod='interior', practicals=True),
     'industrial_day': dict(kind='ext', key=(52, 36, 5.0, '#fff0d8', 1.8), fill=0.35, fill_col='#cfe0f2', rim=0.28, rim_col='#fff0d8', amb=(0.9, '#bcd0e6'), ev=0.0, haze=('#c9d6e4', 0.22), grade=((1.0, 1.0, 1.01), (1.03, 1.0, 0.96), 1.0), tod='afternoon'),
     'factory_daylight': dict(kind='int', key=(40, 45, 700.0, '#fff0d8', 2.0), fill=0.4, fill_col='#dfe8f5', rim=0.25, rim_col='#fff0d8', amb=(0.25, '#b9c6d6'), ev=0.0, haze=('#b9b8b2', 0.14), grade=((1.0, 1.0, 1.01), (1.03, 1.0, 0.96), 1.0), tod='interior'),
-    'warm_afternoon_int': dict(kind='int', key=(40, 45, 420.0, '#ffd9a0', 1.6), fill=0.5, fill_col='#ffe9c8', rim=0.3, rim_col='#ffe0b0', amb=(0.30, '#d8c4a4'), ev=0.2, haze=('#e8cfa4', 0.10), grade=((1.0, 0.99, 0.98), (1.04, 1.0, 0.93), 1.05), tod='interior'),
+    'warm_afternoon_int': dict(kind='int', key=(40, 45, 420.0, '#ffeacb', 1.6), fill=0.5, fill_col='#ffe9c8', rim=0.3, rim_col='#ffe0b0', amb=(0.30, '#d8c4a4'), ev=0.2, haze=('#e8cfa4', 0.10), grade=((1.0, 0.99, 0.98), (1.015, 1.0, 0.975), .92), tod='interior'),
     'hall_daylight': dict(kind='ext', env_sun=True, key=(55, 48, 2.2, '#fff4e0', 1.5), fill=0.5, fill_col='#fff1dc', rim=0.45, rim_col='#fff4e0', amb=(1.0, '#bcd4ee'), ev=0.1, haze=('#dfe6ea', 0.22), grade=((1.0, 0.995, 0.99), (1.03, 1.0, 0.96), 1.05), tod='day', mist=(12.0, 90.0)),
     'cool_interior': dict(kind='int', key=(40, 45, 700.0, '#e6f0ff', 1.5), fill=0.45, fill_col='#dce8f8', rim=0.15, rim_col='#d0e0ff', amb=(0.15, '#b8c8dc'), ev=0.2, haze=('#c8d4e4', 0.10), grade=((0.99, 1.0, 1.02), (0.98, 1.0, 1.04), 0.90), tod='interior'),
-    'dramatic_interior': dict(kind='int', key=(85, 30, 1100.0, '#ffcf90', 0.6), fill=0.10, fill_col='#506080', rim=0.50, rim_col='#ffcf90', amb=(0.04, '#303850'), ev=0.4, haze=('#241c18', 0.12), grade=((0.98, 0.985, 1.0), (1.06, 1.0, 0.90), 1.05), tod='interior', practicals=True),
+    'dramatic_interior': dict(kind='int', key=(85, 30, 1100.0, '#ffcf90', 0.6), fill=0.10, fill_col='#506080', rim=0.50, rim_col='#ffcf90', amb=(0.04, '#303850'), ev=0.4, haze=('#241c18', 0.12), grade=((0.98, 0.985, 1.0), (1.06, 1.0, 0.90), 1.05), tod='interior', practicals=True, window='night'),
 }
 NAMES = list(RIGS)
 # painted sky per time of day: (zenith, middle, horizon, cloud lit side, cloud shade, cloud amount 0..1). The references never show a grey or empty sky (car 26.6 s, 20.0 s; train 21.0 s; scientist 37.6 s).
@@ -96,7 +96,9 @@ def apply(sc, name, subject=(0, 0, 1.0), cam=(0, -6, 1.6), room=None, key_scale=
             rp = S - D * 0 + Vector((-D.x, -D.y, 0)).normalized() * 3.5 + Vector((0, 0, 2.5))
             out['rim'] = _lamp('rig_rim', 'AREA', rp, en * R['rim'] * 120.0, R['rim_col'], size=1.5, target=S + Vector((0, 0, 1.0)))
     else:
-        w = bpy.data.worlds.new('rig_room'); sc.world = w; w.use_nodes = True; bgn = w.node_tree.nodes['Background']; bgn.inputs['Color'].default_value = hexlin(R['amb'][1]); bgn.inputs['Strength'].default_value = R['amb'][0]
+        w = bpy.data.worlds.new('rig_room'); sc.world = w; tod = R.get('window', 'day')
+        if tod: painted_sky(w, tod, strength=.55, seed=3.0)   # what the windows look onto, and the cool light that comes in there
+        else: w.use_nodes = True; bgn = w.node_tree.nodes['Background']; bgn.inputs['Color'].default_value = hexlin(R['amb'][1]); bgn.inputs['Strength'].default_value = R['amb'][0]
         rw, rd, rh = room or (5.0, 4.5, 2.6); en = en * key_scale; key_scale, ks = 1.0, key_scale   # key_scale dims the whole rig when the room owns windows, lamps and sun (env_builders)
         wp = Vector((S.x + (rw / 2 - 0.1) * (1 if D.x >= 0 else -1), S.y + D.y * 1.5, rh * 0.62))
         out['key'] = _lamp('rig_key', 'AREA', wp, en * key_scale, col, size=max(0.8, rw * 0.25 * soft), target=S + Vector((0, 0, 0.9)))
@@ -104,7 +106,7 @@ def apply(sc, name, subject=(0, 0, 1.0), cam=(0, -6, 1.6), room=None, key_scale=
         if R['rim'] > 0.01:
             out['rim'] = _lamp('rig_rim', 'AREA', S + Vector((-D.x, -D.y, 0)).normalized() * 2.0 + Vector((0, 0, 2.0)), en * R['rim'] * 0.5, R['rim_col'], size=1.0, target=S + Vector((0, 0, 1)))
         if R.get('practicals'):
-            out['lamp'] = _lamp('rig_practical', 'POINT', (S.x - rw * 0.3, S.y + rd * 0.2, rh * 0.55), (120.0 if name == 'warm_interior' else 80.0) * ks, '#ffcf90', size=0.12)
+            out['lamp'] = _lamp('rig_practical', 'POINT', (S.x - rw * 0.3, S.y + rd * 0.2, rh * 0.55), (120.0 if name == 'warm_interior' else 80.0) * ks, '#ffe0b8', size=0.12)
     if R['kind'] == 'int':   # interiors: short mist range so the compositor haze pass exists and tints far walls only
         sc.world.mist_settings.use_mist = True; sc.world.mist_settings.start = 3.0; sc.world.mist_settings.depth = 40.0; sc.view_layers[0].use_pass_mist = True; sc.view_layers[0].use_pass_z = True
     out['grade'] = R['grade']; out['haze'] = R['haze']

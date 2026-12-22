@@ -125,7 +125,7 @@ if __name__ == '__main__':
     tmp = os.path.join(out, 'tmp'); os.makedirs(tmp, exist_ok=True); mf = os.path.join(out, 'manifest.json'); locs = list(dict.fromkeys(s['location'] for s in shots if s['id'] in ids))
     if len(locs) > 1:   # one process per place: bpy 4.2 crashes when a scene is rebuilt after an export
         import subprocess; sys.exit(max([abs(subprocess.call([sys.executable, __file__, film, ','.join(s['id'] for s in shots if s['id'] in ids and s['location'] == l), out])) for l in locs]))
-    loc = locs[0]; sp = json.load(open(os.path.join(film, 'scene_specs', loc + '.json'))); sp['shots'] = [s for s in sp['shots'] if s['id'] in ids]; ctx = st.build(sp); sc = ctx.sc; fixed = {o.name for o in bpy.data.objects}; at = {}; eyes = [Vector(q['loc']) for s in shots if s['location'] == loc for q in (s['camera'], s.get('camera_end') or {}) if q.get('loc')]
+    loc = locs[0]; sp = json.load(open(os.path.join(film, 'scene_specs', loc + '.json'))); sp['web'] = True; sp['shots'] = [s for s in sp['shots'] if s['id'] in ids]; ctx = st.build(sp); sc = ctx.sc; fixed = {o.name for o in bpy.data.objects}; at = {}; eyes = [Vector(q['loc']) for s in shots if s['location'] == loc for q in (s['camera'], s.get('camera_end') or {}) if q.get('loc')]
     M = json.load(open(mf)) if os.path.exists(mf) else dict(film=os.path.basename(film.rstrip('/')), places={}, shots=[])
     for n, sh in enumerate(sp['shots']):
         s = next(x for x in shots if x['id'] == sh['id']); st.stage_shot(sp, ctx, sh, ctx.cams[sh['id']]); bpy.context.view_layer.update(); th = (sh.get('light_mod') or {}).get('theme') or st._theme(sp); R = lr.RIGS[th]
