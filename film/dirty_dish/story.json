@@ -209,14 +209,14 @@
      "object": null,
      "cam": {
       "loc": [
-       -0.85,
-       -1.565,
-       0.989
+       -0.135,
+       -1.544,
+       0.99
       ],
       "target": [
-       -0.85,
+       -0.851,
        1.826,
-       1.267
+       1.273
       ],
       "lens": 20,
       "fstop": 8,
@@ -232,14 +232,14 @@
        "focus": "doctor",
        "cam": {
         "loc": [
-         -0.85,
-         -1.565,
-         0.989
+         -0.135,
+         -1.544,
+         0.99
         ],
         "target": [
-         -0.85,
+         -0.851,
          1.826,
-         1.267
+         1.273
         ],
         "lens": 20.0,
         "focus_on": [
@@ -256,16 +256,16 @@
        "pull": false,
        "cam": {
         "loc": [
-         -1.3,
-         -0.129,
-         1.135
+         -1.512,
+         -0.835,
+         1.148
         ],
         "target": [
-         -0.959,
-         1.845,
+         -0.744,
+         1.794,
          1.1
         ],
-        "lens": 20.0,
+        "lens": 28.0,
         "focus_on": [
          -0.85,
          1.82,
@@ -290,18 +290,18 @@
         0.0
        ],
        "face": [
-        -3.85,
-        2.42
+        2.092,
+        2.408
        ]
       }
      },
      "assets": [
       {
        "id": "near",
-       "kind": "chair",
+       "kind": "cc0:wooden_crate_01",
        "at": [
-        -0.25,
-        0.38
+        -0.13,
+        0.14
        ],
        "z": 0.0,
        "yaw": 0,
@@ -774,33 +774,31 @@
     {
      "event": "the doctor points at his find and the helper shrugs",
      "talk": true,
-     "sfx": [
-      "sleeve whoosh@0.3"
-     ],
+     "sfx": [],
      "transition": "dissolve",
      "understand": "the doctor points at his find and the helper shrugs",
      "role": "worse",
      "shot": "TWO",
      "loc": "lab",
-     "subject": "doctor#4",
-     "agent": "doctor",
+     "subject": "helper",
+     "agent": "helper",
      "object": null,
      "cam": {
       "loc": [
-       1.543,
-       2.355,
-       0.947
+       -2.035,
+       -0.871,
+       1.469
       ],
       "target": [
-       -0.79,
-       2.6,
-       1.07
+       -0.464,
+       2.659,
+       1.685
       ],
       "lens": 20,
       "fstop": 5.6,
       "focus_on": [
-       -0.97,
-       2.9,
+       -0.01,
+       2.3,
        1.27
       ]
      },
@@ -809,6 +807,20 @@
      "to": null,
      "move": "none",
      "people": {
+      "helper": {
+       "expr": "smirk",
+       "act": "shrug",
+       "t": 0.4,
+       "pos": [
+        -0.01,
+        2.3,
+        0.0
+       ],
+       "face": [
+        -0.97,
+        2.9
+       ]
+      },
       "doctor": {
        "expr": "worried",
        "act": "point",
@@ -821,16 +833,71 @@
         0.0
        ],
        "face": [
-        -0.61,
+        -0.01,
         2.3
        ]
-      },
+      }
+     },
+     "assets": [
+      {
+       "id": "near",
+       "kind": "chair",
+       "at": [
+        -1.33,
+        0.14
+       ],
+       "z": 0.0,
+       "yaw": 0,
+       "opts": {}
+      }
+     ],
+     "act": "shrug",
+     "expr": "smirk"
+    },
+    {
+     "event": "his helper speaks",
+     "talk": true,
+     "sfx": [],
+     "at": 5,
+     "understand": "the doctor points at his find and the helper shrugs",
+     "role": "worse",
+     "shot": "MCU",
+     "loc": "lab",
+     "subject": "helper#2",
+     "agent": "helper",
+     "object": null,
+     "cam": {
+      "loc": [
+       -1.795,
+       2.488,
+       1.241
+      ],
+      "target": [
+       -0.001,
+       2.383,
+       1.21
+      ],
+      "lens": 24,
+      "fstop": 3.2,
+      "focus_on": [
+       -0.01,
+       2.3,
+       1.27
+      ]
+     },
+     "path": null,
+     "fx": [],
+     "to": null,
+     "move": "none",
+     "people": {
       "helper": {
        "expr": "smirk",
-       "act": "shrug",
-       "t": 0.4,
+       "act": "talk",
+       "t": 0.3,
+       "action": "speak",
+       "phase": "main",
        "pos": [
-        -0.61,
+        -0.01,
         2.3,
         0.0
        ],
@@ -843,79 +910,10 @@
      "assets": [
       {
        "id": "near",
-       "kind": "cc0:wooden_crate_01",
-       "at": [
-        0.23,
-        2.78
-       ],
-       "z": 0.0,
-       "yaw": 0,
-       "opts": {}
-      }
-     ],
-     "act": "point",
-     "expr": "worried"
-    },
-    {
-     "event": "the doctor speaks",
-     "talk": true,
-     "sfx": [],
-     "at": 5,
-     "understand": "the doctor points at his find and the helper shrugs",
-     "role": "worse",
-     "shot": "MCU",
-     "loc": "lab",
-     "subject": "doctor#3",
-     "agent": "doctor",
-     "object": null,
-     "cam": {
-      "loc": [
-       1.442,
-       1.507,
-       1.259
-      ],
-      "target": [
-       -1.019,
-       2.816,
-       1.21
-      ],
-      "lens": 32,
-      "fstop": 3.2,
-      "focus_on": [
-       -0.97,
-       2.9,
-       1.27
-      ]
-     },
-     "path": null,
-     "fx": [],
-     "to": null,
-     "move": "none",
-     "people": {
-      "doctor": {
-       "expr": "worried",
-       "act": "talk",
-       "t": 0.3,
-       "action": "speak",
-       "phase": "main",
-       "pos": [
-        -0.97,
-        2.9,
-        0.0
-       ],
-       "face": [
-        -0.61,
-        2.3
-       ]
-      }
-     },
-     "assets": [
-      {
-       "id": "near",
        "kind": "chair",
        "at": [
-        0.35,
-        1.82
+        -0.85,
+        2.66
        ],
        "z": 0.0,
        "yaw": 0,
@@ -923,7 +921,7 @@
       }
      ],
      "act": "talk",
-     "expr": "worried"
+     "expr": "smirk"
     }
    ],
    "loc": null
@@ -1077,14 +1075,14 @@
      "role": "answer",
      "shot": "MCU",
      "loc": "lab",
-     "subject": "doctor#5",
+     "subject": "doctor#4",
      "agent": "doctor",
      "object": null,
      "cam": {
       "loc": [
-       1.872,
-       -0.291,
-       1.266
+       0.627,
+       -0.695,
+       1.05
       ],
       "target": [
        -0.01,
@@ -1105,9 +1103,9 @@
        "focus": "doctor",
        "cam": {
         "loc": [
-         1.872,
-         -0.291,
-         1.266
+         0.627,
+         -0.695,
+         1.05
         ],
         "target": [
          -0.01,
@@ -1129,13 +1127,13 @@
        "pull": true,
        "cam": {
         "loc": [
-         0.442,
-         -0.263,
-         0.794
+         0.533,
+         -0.254,
+         0.793
         ],
         "target": [
-         -0.129,
-         2.276,
+         -0.009,
+         2.297,
          0.984
         ],
         "lens": 24.0,
@@ -1367,21 +1365,21 @@
      "role": "echo",
      "shot": "MCU",
      "loc": "lab",
-     "subject": "doctor#5",
+     "subject": "doctor#4",
      "agent": "doctor",
      "object": null,
      "cam": {
       "loc": [
-       1.751,
-       0.714,
-       1.251
+       -0.01,
+       -0.49,
+       1.064
       ],
       "target": [
-       -0.084,
-       2.218,
+       0.088,
+       2.3,
        1.21
       ],
-      "lens": 24,
+      "lens": 32,
       "fstop": 3.2,
       "focus_on": [
        -0.01,
@@ -1395,16 +1393,16 @@
        "focus": "doctor",
        "cam": {
         "loc": [
-         1.751,
-         0.714,
-         1.251
+         -0.01,
+         -0.49,
+         1.064
         ],
         "target": [
-         -0.084,
-         2.218,
+         0.088,
+         2.3,
          1.21
         ],
-        "lens": 24.0,
+        "lens": 32.0,
         "focus_on": [
          -0.01,
          2.3,
@@ -1419,13 +1417,13 @@
        "pull": true,
        "cam": {
         "loc": [
-         0.983,
-         -0.157,
-         0.791
+         1.157,
+         -0.094,
+         0.79
         ],
         "target": [
-         -0.009,
-         2.297,
+         0.103,
+         2.352,
          0.985
         ],
         "lens": 24.0,

@@ -1,6 +1,6 @@
 {
- "key": "3e1cbac35ad2edfc8bc6fcf7495b5744fb41eeaa",
- "source": "d2ee1a264925b5a799697481c28c924fcb65a334",
+ "key": "6a39cd1d4fce0d55ec370ea3e4412c8f0ee827c6",
+ "source": "3902e98daae5fbd31b534d2940ae249b6b6991d4",
  "shots": [
   {
    "beat": 0,
@@ -204,18 +204,18 @@
       0.0
      ],
      "face": [
-      -3.85,
-      2.42
+      2.092,
+      2.408
      ]
     }
    },
    "assets": [
     {
      "id": "near",
-     "kind": "chair",
+     "kind": "cc0:wooden_crate_01",
      "at": [
-      -0.25,
-      0.38
+      -0.13,
+      0.14
      ],
      "z": 0.0,
      "yaw": 0,
@@ -224,14 +224,14 @@
    ],
    "cam": {
     "loc": [
-     -0.85,
-     -1.565,
-     0.989
+     -0.135,
+     -1.544,
+     0.99
     ],
     "target": [
-     -0.85,
+     -0.851,
      1.826,
-     1.267
+     1.273
     ],
     "lens": 20,
     "fstop": 8,
@@ -247,14 +247,14 @@
      "focus": "doctor",
      "cam": {
       "loc": [
-       -0.85,
-       -1.565,
-       0.989
+       -0.135,
+       -1.544,
+       0.99
       ],
       "target": [
-       -0.85,
+       -0.851,
        1.826,
-       1.267
+       1.273
       ],
       "lens": 20.0,
       "focus_on": [
@@ -271,16 +271,16 @@
      "pull": false,
      "cam": {
       "loc": [
-       -1.3,
-       -0.129,
-       1.135
+       -1.512,
+       -0.835,
+       1.148
       ],
       "target": [
-       -0.959,
-       1.845,
+       -0.744,
+       1.794,
        1.1
       ],
-      "lens": 20.0,
+      "lens": 28.0,
       "focus_on": [
        -0.85,
        1.82,
@@ -292,8 +292,8 @@
    "fx": [],
    "to": null,
    "move": "none",
-   "score": 1.26,
-   "note": "rich 0.92 layers 0.75 biggest 0.27 near 0.00 sky 0.00 az 0",
+   "score": 1.3,
+   "note": "rich 0.93 layers 0.75 biggest 0.24 near 0.00 sky 0.00 az 12",
    "spec": {
     "size": "WS",
     "focus": "doctor",
@@ -446,7 +446,7 @@
    "fx": [],
    "to": null,
    "move": "none",
-   "score": 0.89,
+   "score": 0.34,
    "note": "rich 1.02 layers 0.75 biggest 0.18 near 0.01 sky 0.00 az 0",
    "spec": {
     "size": "MWS",
@@ -694,7 +694,7 @@
    ],
    "to": null,
    "move": "none",
-   "score": 1.06,
+   "score": 0.51,
    "note": "rich 0.98 layers 0.50 biggest 0.22 near 0.00 sky 0.00 az 0",
    "spec": {
     "size": "MCU",
@@ -878,20 +878,34 @@
    "beat": 5,
    "shot": 0,
    "place": "lab",
-   "focus": "doctor",
+   "focus": "helper",
    "box": [
     [
-     -1.35,
-     2.65,
+     -0.39,
+     2.05,
      0.3
     ],
     [
-     -0.59,
-     3.15,
+     0.37,
+     2.55,
      1.84
     ]
    ],
    "people": {
+    "helper": {
+     "expr": "smirk",
+     "act": "shrug",
+     "t": 0.4,
+     "pos": [
+      -0.01,
+      2.3,
+      0.0
+     ],
+     "face": [
+      -0.97,
+      2.9
+     ]
+    },
     "doctor": {
      "expr": "worried",
      "act": "point",
@@ -904,16 +918,97 @@
       0.0
      ],
      "face": [
-      -0.61,
+      -0.01,
       2.3
      ]
+    }
+   },
+   "assets": [
+    {
+     "id": "near",
+     "kind": "chair",
+     "at": [
+      -1.33,
+      0.14
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {}
+    }
+   ],
+   "cam": {
+    "loc": [
+     -2.035,
+     -0.871,
+     1.469
+    ],
+    "target": [
+     -0.464,
+     2.659,
+     1.685
+    ],
+    "lens": 20,
+    "fstop": 5.6,
+    "focus_on": [
+     -0.01,
+     2.3,
+     1.27
+    ]
+   },
+   "path": null,
+   "fx": [],
+   "to": null,
+   "move": "none",
+   "score": -0.63,
+   "note": "rich 1.00 layers 0.75 biggest 0.31 near 0.06 sky 0.02 az 336",
+   "spec": {
+    "size": "TWO",
+    "focus": "helper",
+    "event": "the doctor points at his find and the helper shrugs",
+    "who": {
+     "helper": {
+      "do": "shrug",
+      "expr": "smirk"
+     },
+     "doctor": {
+      "do": "point",
+      "expr": "worried",
+      "look": "helper"
+     }
     },
+    "talk": true,
+    "sfx": [],
+    "transition": "dissolve",
+    "understand": "the doctor points at his find and the helper shrugs",
+    "role": "worse"
+   }
+  },
+  {
+   "beat": 5,
+   "shot": 1,
+   "place": "lab",
+   "focus": "helper",
+   "box": [
+    [
+     -0.51,
+     2.05,
+     0.6
+    ],
+    [
+     0.49,
+     2.55,
+     1.82
+    ]
+   ],
+   "people": {
     "helper": {
      "expr": "smirk",
-     "act": "shrug",
-     "t": 0.4,
+     "act": "talk",
+     "t": 0.3,
+     "action": "speak",
+     "phase": "main",
      "pos": [
-      -0.61,
+      -0.01,
       2.3,
       0.0
      ],
@@ -926,107 +1021,10 @@
    "assets": [
     {
      "id": "near",
-     "kind": "cc0:wooden_crate_01",
-     "at": [
-      0.23,
-      2.78
-     ],
-     "z": 0.0,
-     "yaw": 0,
-     "opts": {}
-    }
-   ],
-   "cam": {
-    "loc": [
-     1.543,
-     2.355,
-     0.947
-    ],
-    "target": [
-     -0.79,
-     2.6,
-     1.07
-    ],
-    "lens": 20,
-    "fstop": 5.6,
-    "focus_on": [
-     -0.97,
-     2.9,
-     1.27
-    ]
-   },
-   "path": null,
-   "fx": [],
-   "to": null,
-   "move": "none",
-   "score": 0.5,
-   "note": "rich 0.77 layers 0.50 biggest 0.31 near 0.00 sky 0.00 az 84",
-   "spec": {
-    "size": "TWO",
-    "focus": "doctor",
-    "event": "the doctor points at his find and the helper shrugs",
-    "who": {
-     "doctor": {
-      "do": "point",
-      "expr": "worried"
-     },
-     "helper": {
-      "do": "shrug",
-      "expr": "smirk",
-      "look": "doctor"
-     }
-    },
-    "talk": true,
-    "sfx": [
-     "sleeve whoosh@0.3"
-    ],
-    "transition": "dissolve",
-    "understand": "the doctor points at his find and the helper shrugs",
-    "role": "worse"
-   }
-  },
-  {
-   "beat": 5,
-   "shot": 1,
-   "place": "lab",
-   "focus": "doctor",
-   "box": [
-    [
-     -1.47,
-     2.65,
-     0.6
-    ],
-    [
-     -0.47,
-     3.15,
-     1.82
-    ]
-   ],
-   "people": {
-    "doctor": {
-     "expr": "worried",
-     "act": "talk",
-     "t": 0.3,
-     "action": "speak",
-     "phase": "main",
-     "pos": [
-      -0.97,
-      2.9,
-      0.0
-     ],
-     "face": [
-      -0.61,
-      2.3
-     ]
-    }
-   },
-   "assets": [
-    {
-     "id": "near",
      "kind": "chair",
      "at": [
-      0.35,
-      1.82
+      -0.85,
+      2.66
      ],
      "z": 0.0,
      "yaw": 0,
@@ -1035,20 +1033,20 @@
    ],
    "cam": {
     "loc": [
-     1.442,
-     1.507,
-     1.259
+     -1.795,
+     2.488,
+     1.241
     ],
     "target": [
-     -1.019,
-     2.816,
+     -0.001,
+     2.383,
      1.21
     ],
-    "lens": 32,
+    "lens": 24,
     "fstop": 3.2,
     "focus_on": [
-     -0.97,
-     2.9,
+     -0.01,
+     2.3,
      1.27
     ]
    },
@@ -1056,17 +1054,17 @@
    "fx": [],
    "to": null,
    "move": "none",
-   "score": 0.88,
-   "note": "rich 0.73 layers 0.50 biggest 0.36 near 0.00 sky 0.00 az 60",
+   "score": 1.04,
+   "note": "rich 0.89 layers 0.75 biggest 0.23 near 0.00 sky 0.02 az 264",
    "spec": {
     "size": "MCU",
-    "focus": "doctor",
-    "event": "the doctor speaks",
+    "focus": "helper",
+    "event": "his helper speaks",
     "who": {
-     "doctor": {
+     "helper": {
       "do": "speak:main",
-      "expr": "worried",
-      "look": "helper"
+      "expr": "smirk",
+      "look": "doctor"
      }
     },
     "talk": true,
@@ -1291,9 +1289,9 @@
    "assets": [],
    "cam": {
     "loc": [
-     1.872,
-     -0.291,
-     1.266
+     0.627,
+     -0.695,
+     1.05
     ],
     "target": [
      -0.01,
@@ -1314,9 +1312,9 @@
      "focus": "doctor",
      "cam": {
       "loc": [
-       1.872,
-       -0.291,
-       1.266
+       0.627,
+       -0.695,
+       1.05
       ],
       "target": [
        -0.01,
@@ -1338,13 +1336,13 @@
      "pull": true,
      "cam": {
       "loc": [
-       0.442,
-       -0.263,
-       0.794
+       0.533,
+       -0.254,
+       0.793
       ],
       "target": [
-       -0.129,
-       2.276,
+       -0.009,
+       2.297,
        0.984
       ],
       "lens": 24.0,
@@ -1371,8 +1369,8 @@
    ],
    "to": null,
    "move": "none",
-   "score": 0.76,
-   "note": "rich 0.95 layers 0.50 biggest 0.22 near 0.00 sky 0.00 az 36",
+   "score": 0.72,
+   "note": "rich 0.97 layers 0.50 biggest 0.19 near 0.00 sky 0.00 az 12",
    "spec": {
     "size": "MCU",
     "focus": "doctor",
@@ -1653,16 +1651,16 @@
    "assets": [],
    "cam": {
     "loc": [
-     1.751,
-     0.714,
-     1.251
+     -0.01,
+     -0.49,
+     1.064
     ],
     "target": [
-     -0.084,
-     2.218,
+     0.088,
+     2.3,
      1.21
     ],
-    "lens": 24,
+    "lens": 32,
     "fstop": 3.2,
     "focus_on": [
      -0.01,
@@ -1676,16 +1674,16 @@
      "focus": "doctor",
      "cam": {
       "loc": [
-       1.751,
-       0.714,
-       1.251
+       -0.01,
+       -0.49,
+       1.064
       ],
       "target": [
-       -0.084,
-       2.218,
+       0.088,
+       2.3,
        1.21
       ],
-      "lens": 24.0,
+      "lens": 32.0,
       "focus_on": [
        -0.01,
        2.3,
@@ -1700,13 +1698,13 @@
      "pull": true,
      "cam": {
       "loc": [
-       0.983,
-       -0.157,
-       0.791
+       1.157,
+       -0.094,
+       0.79
       ],
       "target": [
-       -0.009,
-       2.297,
+       0.103,
+       2.352,
        0.985
       ],
       "lens": 24.0,
@@ -1732,8 +1730,8 @@
    ],
    "to": null,
    "move": "none",
-   "score": 0.9,
-   "note": "rich 0.82 layers 0.50 biggest 0.30 near 0.00 sky 0.00 az 48",
+   "score": 1.08,
+   "note": "rich 0.99 layers 0.50 biggest 0.22 near 0.00 sky 0.00 az 0",
    "spec": {
     "size": "MCU",
     "focus": "doctor",

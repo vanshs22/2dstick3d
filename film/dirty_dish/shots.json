@@ -164,18 +164,18 @@
    "movement": "none",
    "camera": {
     "loc": [
-     -0.85,
-     -1.565,
-     0.989
+     -0.135,
+     -1.544,
+     0.99
     ],
     "tgt": [
-     -0.85,
+     -0.851,
      1.826,
-     1.267
+     1.273
     ],
     "lens": 20,
     "fstop": 8,
-    "focus": 3.397
+    "focus": 3.451
    },
    "camera_notes": [],
    "characters": {
@@ -191,8 +191,8 @@
       0.0
      ],
      "face": [
-      -3.85,
-      2.42
+      2.092,
+      2.408
      ]
     }
    },
@@ -210,33 +210,33 @@
     {
      "t": 0.0,
      "loc": [
-      -0.85,
-      -1.565,
-      0.989
+      -0.135,
+      -1.544,
+      0.99
      ],
      "tgt": [
-      -0.85,
+      -0.851,
       1.826,
-      1.267
+      1.273
      ],
      "lens": 20.0,
-     "focus": 3.397,
+     "focus": 3.451,
      "pull": false
     },
     {
      "t": 2.41,
      "loc": [
-      -1.3,
-      -0.129,
-      1.135
+      -1.512,
+      -0.835,
+      1.148
      ],
      "tgt": [
-      -0.959,
-      1.845,
+      -0.744,
+      1.794,
       1.1
      ],
-     "lens": 20.0,
-     "focus": 2.005,
+     "lens": 28.0,
+     "focus": 2.739,
      "pull": false
     }
    ],
@@ -250,10 +250,10 @@
    "assets": [
     {
      "id": "near",
-     "kind": "chair",
+     "kind": "cc0:wooden_crate_01",
      "at": [
-      -0.25,
-      0.38
+      -0.13,
+      0.14
      ],
      "z": 0.0,
      "yaw": 0,
@@ -816,28 +816,42 @@
    "location": "lab",
    "purpose": "worse: He showed it to everyone. \"How nice,\" they said, and went to lunch.",
    "visual_objective": "worse: He showed it to everyone. \"How nice,\" they said, and went to lunch.",
-   "subject": "doctor#4",
+   "subject": "helper",
    "size": "MS",
    "shot": "TWO",
    "angle": "eye",
    "movement": "none",
    "camera": {
     "loc": [
-     1.543,
-     2.355,
-     0.947
+     -2.035,
+     -0.871,
+     1.469
     ],
     "tgt": [
-     -0.79,
-     2.6,
-     1.07
+     -0.464,
+     2.659,
+     1.685
     ],
     "lens": 20,
     "fstop": 5.6,
-    "focus": 2.592
+    "focus": 3.768
    },
    "camera_notes": [],
    "characters": {
+    "helper": {
+     "act": "shrug",
+     "expr": "smirk",
+     "t": 0.4,
+     "pos": [
+      -0.01,
+      2.3,
+      0.0
+     ],
+     "face": [
+      -0.97,
+      2.9
+     ]
+    },
     "doctor": {
      "act": "point",
      "expr": "worried",
@@ -850,29 +864,14 @@
       0.0
      ],
      "face": [
-      -0.61,
+      -0.01,
       2.3
-     ]
-    },
-    "helper": {
-     "act": "shrug",
-     "expr": "smirk",
-     "t": 0.4,
-     "pos": [
-      -0.61,
-      2.3,
-      0.0
-     ],
-     "face": [
-      -0.97,
-      2.9
      ]
     }
    },
    "state": {},
    "must_see": [
-    "doctor#4",
-    "doctor"
+    "helper"
    ],
    "keys": [],
    "craft": [],
@@ -891,10 +890,10 @@
    "assets": [
     {
      "id": "near",
-     "kind": "cc0:wooden_crate_01",
+     "kind": "chair",
      "at": [
-      0.23,
-      2.78
+      -1.33,
+      0.14
      ],
      "z": 0.0,
      "yaw": 0,
@@ -915,14 +914,12 @@
    "holds": [],
    "narration_relation": "illustrates",
    "visual_event": "the doctor points at his find and the helper shrugs",
-   "sfx": [
-    "sleeve whoosh@0.3"
-   ],
+   "sfx": [],
    "emotion": "hushed, slow",
    "role": "worse",
    "action": {
-    "agent": "doctor",
-    "act": "point",
+    "agent": "helper",
+    "act": "shrug",
     "object": null,
     "event": "the doctor points at his find and the helper shrugs"
    }
@@ -935,49 +932,49 @@
    "location": "lab",
    "purpose": "worse: He showed it to everyone. \"How nice,\" they said, and went to lunch.",
    "visual_objective": "worse: He showed it to everyone. \"How nice,\" they said, and went to lunch.",
-   "subject": "doctor#3",
+   "subject": "helper#2",
    "size": "MCU",
    "shot": "MCU",
    "angle": "eye",
    "movement": "none",
    "camera": {
     "loc": [
-     1.442,
-     1.507,
-     1.259
+     -1.795,
+     2.488,
+     1.241
     ],
     "tgt": [
-     -1.019,
-     2.816,
+     -0.001,
+     2.383,
      1.21
     ],
-    "lens": 32,
+    "lens": 24,
     "fstop": 3.2,
-    "focus": 2.785
+    "focus": 1.795
    },
    "camera_notes": [],
    "characters": {
-    "doctor": {
+    "helper": {
      "act": "talk",
-     "expr": "worried",
+     "expr": "smirk",
      "t": 0.3,
      "action": "speak",
      "phase": "main",
      "pos": [
-      -0.97,
-      2.9,
+      -0.01,
+      2.3,
       0.0
      ],
      "face": [
-      -0.61,
-      2.3
+      -0.97,
+      2.9
      ]
     }
    },
    "state": {},
    "must_see": [
-    "doctor#3",
-    "doctor"
+    "helper#2",
+    "helper"
    ],
    "keys": [],
    "craft": [],
@@ -988,7 +985,7 @@
    "camera_path": null,
    "settle": false,
    "energy": 2,
-   "speaker": "doctor",
+   "speaker": "helper",
    "fx": [],
    "talk": [
     [
@@ -1007,8 +1004,8 @@
      "id": "near",
      "kind": "chair",
      "at": [
-      0.35,
-      1.82
+      -0.85,
+      2.66
      ],
      "z": 0.0,
      "yaw": 0,
@@ -1028,15 +1025,15 @@
    "narration_i": 5,
    "holds": [],
    "narration_relation": "illustrates",
-   "visual_event": "the doctor speaks",
+   "visual_event": "his helper speaks",
    "sfx": [],
    "emotion": "hushed, slow",
    "role": "worse",
    "action": {
-    "agent": "doctor",
+    "agent": "helper",
     "act": "talk",
     "object": null,
-    "event": "the doctor speaks"
+    "event": "his helper speaks"
    }
   },
   {
@@ -1185,16 +1182,16 @@
    "location": "lab",
    "purpose": "answer: So he grew more of it, squeezed out the juice, and named it penicillin",
    "visual_objective": "answer: So he grew more of it, squeezed out the juice, and named it penicillin",
-   "subject": "doctor#5",
+   "subject": "doctor#4",
    "size": "MCU",
    "shot": "MCU",
    "angle": "eye",
    "movement": "none",
    "camera": {
     "loc": [
-     1.872,
-     -0.291,
-     1.266
+     0.627,
+     -0.695,
+     1.05
     ],
     "tgt": [
      -0.01,
@@ -1203,7 +1200,7 @@
     ],
     "lens": 32,
     "fstop": 3.2,
-    "focus": 3.202
+    "focus": 3.07
    },
    "camera_notes": [],
    "characters": {
@@ -1239,7 +1236,7 @@
    },
    "state": {},
    "must_see": [
-    "doctor#5",
+    "doctor#4",
     "doctor"
    ],
    "keys": [],
@@ -1252,9 +1249,9 @@
     {
      "t": 0.0,
      "loc": [
-      1.872,
-      -0.291,
-      1.266
+      0.627,
+      -0.695,
+      1.05
      ],
      "tgt": [
       -0.01,
@@ -1262,23 +1259,23 @@
       1.21
      ],
      "lens": 32.0,
-     "focus": 3.202,
+     "focus": 3.07,
      "pull": false
     },
     {
      "t": 1.33,
      "loc": [
-      0.442,
-      -0.263,
-      0.794
+      0.533,
+      -0.254,
+      0.793
      ],
      "tgt": [
-      -0.129,
-      2.276,
+      -0.009,
+      2.297,
       0.984
      ],
      "lens": 24.0,
-     "focus": 2.646,
+     "focus": 2.654,
      "pull": true
     }
    ],
@@ -1546,25 +1543,25 @@
    "location": "lab",
    "purpose": "echo: More lives than any doctor: all because one man never washed his dish.",
    "visual_objective": "echo: More lives than any doctor: all because one man never washed his dish.",
-   "subject": "doctor#5",
+   "subject": "doctor#4",
    "size": "MCU",
    "shot": "MCU",
    "angle": "eye",
    "movement": "none",
    "camera": {
     "loc": [
-     1.751,
-     0.714,
-     1.251
+     -0.01,
+     -0.49,
+     1.064
     ],
     "tgt": [
-     -0.084,
-     2.218,
+     0.088,
+     2.3,
      1.21
     ],
-    "lens": 24,
+    "lens": 32,
     "fstop": 3.2,
-    "focus": 2.37
+    "focus": 2.798
    },
    "camera_notes": [],
    "characters": {
@@ -1600,7 +1597,7 @@
    },
    "state": {},
    "must_see": [
-    "doctor#5",
+    "doctor#4",
     "doctor"
    ],
    "keys": [],
@@ -1613,33 +1610,33 @@
     {
      "t": 0.0,
      "loc": [
-      1.751,
-      0.714,
-      1.251
+      -0.01,
+      -0.49,
+      1.064
      ],
      "tgt": [
-      -0.084,
-      2.218,
+      0.088,
+      2.3,
       1.21
      ],
-     "lens": 24.0,
-     "focus": 2.37,
+     "lens": 32.0,
+     "focus": 2.798,
      "pull": false
     },
     {
      "t": 1.81,
      "loc": [
-      0.983,
-      -0.157,
-      0.791
+      1.157,
+      -0.094,
+      0.79
      ],
      "tgt": [
-      -0.009,
-      2.297,
+      0.103,
+      2.352,
       0.985
      ],
      "lens": 24.0,
-     "focus": 2.693,
+     "focus": 2.706,
      "pull": true
     }
    ],

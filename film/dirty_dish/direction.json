@@ -130,20 +130,20 @@
     "shot_008"
    ],
    "narrative_purpose": "show the task being done by a person",
-   "main_subject": "doctor#4",
-   "visual_event": "the doctor points at his find and the helper shrugs / then the doctor speaks",
+   "main_subject": "helper",
+   "visual_event": "the doctor points at his find and the helper shrugs / then his helper speaks",
    "required_characters": [
     "doctor",
     "helper"
    ],
    "required_objects": [],
    "environment": "lab",
-   "character_action": "doctor: point (worried); helper: shrug (smirk)",
+   "character_action": "helper: shrug (smirk); doctor: point (worried)",
    "object_action": "the doctor points at his find and the helper shrugs",
-   "camera_framing": "TWO 20mm -> MCU 32mm",
+   "camera_framing": "TWO 20mm -> MCU 24mm",
    "camera_movement": "none -> none",
    "duration_s": 3.52,
-   "sound_event": "sleeve whoosh@0.3",
+   "sound_event": "room tone",
    "transition": "cut",
    "comparison": false
   },
@@ -179,7 +179,7 @@
     "shot_010"
    ],
    "narrative_purpose": "show the task being done by a person",
-   "main_subject": "doctor#5",
+   "main_subject": "doctor#4",
    "visual_event": "the doctor holds up a flask of the juice",
    "required_characters": [
     "doctor"
@@ -227,7 +227,7 @@
     "shot_013"
    ],
    "narrative_purpose": "show the task being done by a person",
-   "main_subject": "doctor#5",
+   "main_subject": "doctor#4",
    "visual_event": "the doctor holds up his flask in the crowded laboratory",
    "required_characters": [
     "doctor"
@@ -236,7 +236,7 @@
    "environment": "lab",
    "character_action": "doctor: idle (proud)",
    "object_action": "the doctor holds up his flask in the crowded laboratory",
-   "camera_framing": "MCU 24mm",
+   "camera_framing": "MCU 32mm",
    "camera_movement": "none",
    "duration_s": 4.84,
    "sound_event": "sleeve whoosh@0.3",
