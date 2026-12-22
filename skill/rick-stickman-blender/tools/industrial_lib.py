@@ -46,10 +46,11 @@ def _window_bay(R, x, y0, y1, side, V, h, glow):
     for i in range(1, nx): R.box((0.07, 0.04, H), (x - side * 0.02, y0 + L * i / nx, zc), steel)
     for j in range(1, nz): R.box((0.07, L, 0.04), (x - side * 0.02, yc, z0 + H * j / nz), steel)
     R.box((0.2, L + 0.06, 0.1), (x - side * 0.08, yc, z0 - 0.05), trim, bevel=0.015); R.box((0.24, L + 0.1, 0.18), (x, yc, z1 + 0.09), trim, bevel=0.015)   # sill + lintel
-    if glow: o = _emit('win_out', (L, H), (x + side * 0.35, yc, zc), (0, math.pi / 2 * side, 0), '#cfe0f2', glow); o.rotation_euler = (math.pi / 2, 0, math.pi / 2 if side > 0 else -math.pi / 2); R._add(o, tuple(o.location), tuple(o.rotation_euler))
+    if glow: o = _emit('win_out', (L, H), (x + side * 0.35, yc, zc), (0, math.pi / 2 * side, 0), '#cfe0f2' if glow > .5 else '#5f86d8', glow); o.rotation_euler = (math.pi / 2, 0, math.pi / 2 if side > 0 else -math.pi / 2); R._add(o, tuple(o.location), tuple(o.rotation_euler))
 
 
-def factory_hall(ctx, w=16.0, d=44.0, h=7.5, variant='brick_mill', seed=3, window_glow=2.2, shafting=True, pipes=True, storage=True, light=True, lux=0.35):
+def factory_hall(ctx, w=16.0, d=44.0, h=7.5, variant='brick_mill', seed=3, window_glow=2.2, shafting=True, pipes=True, storage=True, light=True, lux=0.35, night=False):
+    if night: window_glow, lux = .10, .012   # moon behind the panes, warm pools under the hanging lamps
     V = VARIANTS[variant]; rnd = random.Random(seed); R = Rig('factory_hall_' + variant); bay = V['bay']; nb = max(2, int(d // bay)); bay = d / nb; hw = w / 2; t = 0.5
     wall = _m(V['wall'], V['wall_col'], 'hallwall', scale=0.22 if V['wall'] == 'brick' else 1.2, variation=0.4, wear=0.3, bump=0.6); pier = _m(V['wall'], V['pier_col'], 'pier', scale=0.22 if V['wall'] == 'brick' else 1.2, variation=0.35, wear=0.3)
     steel = _m('painted_metal', V['steel'], 'steel', rough=0.5, wear=0.35); dark = _m('metal', '#26282a', 'darkiron', rough=0.5, wear=0.3); conc = _m('concrete', V['floor_col'], 'hallfloor', scale=1.6, variation=0.35, wear=0.3, bump=0.3)
@@ -76,7 +77,7 @@ def factory_hall(ctx, w=16.0, d=44.0, h=7.5, variant='brick_mill', seed=3, windo
     doorw = min(5.0, w * 0.3); R.box((doorw, 0.12, 4.2), (0, d - 0.02, 2.1), _m('wood', '#2e2a24', 'bigdoor', scale=0.3), bevel=0.02); R.box((doorw + 0.5, 0.2, 0.3), (0, d - 0.06, 4.35), _m('concrete', V['trim'], 'dlintel'))
     for s in (-1, 1): R.box((0.3, 0.2, 4.3), (s * (doorw / 2 + 0.15), d - 0.06, 2.15), _m('concrete', V['trim'], 'dpost'))
     for s in (-1, 1):   # high windows on the back wall flank the door
-        R.box((2.2, 0.06, 1.6), (s * (w * 0.32), d - 0.02, h - 2.2), _m('glass', '#bcd0dc', 'pane', alpha=0.25)); _emit('bw', (2.2, 1.6), (s * (w * 0.32), d + 0.4, h - 2.2), (math.pi / 2, 0, 0), '#cfe0f2', window_glow * 0.7)
+        R.box((2.2, 0.06, 1.6), (s * (w * 0.32), d - 0.02, h - 2.2), _m('glass', '#bcd0dc', 'pane', alpha=0.25)); _emit('bw', (2.2, 1.6), (s * (w * 0.32), d + 0.4, h - 2.2), (math.pi / 2, 0, 0), '#cfe0f2' if not night else '#5f86d8', window_glow * 0.7)
     R.box((w + 1.0, 0.5, h), (0, -0.25, h / 2), wall); R.box((doorw, 0.12, 4.2), (0, 0.02, 2.1), _m('wood', '#2e2a24', 'bigdoor', scale=0.3), bevel=0.02); R.box((doorw + 0.5, 0.2, 0.3), (0, 0.06, 4.35), _m('concrete', V['trim'], 'dlintel'))   # closed front: the hall is a room, not a stage set
     # columns (two rows), girders, trusses, purlins, deck, skylights
     for s in (-1, 1):
@@ -98,7 +99,7 @@ def factory_hall(ctx, w=16.0, d=44.0, h=7.5, variant='brick_mill', seed=3, windo
     for k in range(-3, 4): R.box((0.14, d, 0.2), (k * w / 7, d / 2, h - 0.12), steel if V['roof'] != 'timber' else _m('wood', '#6a563b', 'joist', scale=0.3), bevel=0.01)   # purlins
     if light:
         for k in range(0, nb, 1):   # skylight strip between trusses
-            yc = k * bay + bay / 2; R._add(_emit('sky', (w * 0.34, bay * 0.55), (0, yc, h - 0.03), (math.pi, 0, 0), '#e4eef8', window_glow * 0.9), (0, yc, h - 0.03), (math.pi, 0, 0))   # bright skylight panel in the ceiling plane
+            yc = k * bay + bay / 2; R._add(_emit('sky', (w * 0.34, bay * 0.55), (0, yc, h - 0.03), (math.pi, 0, 0), '#e4eef8' if not night else '#5f86d8', window_glow * 0.9), (0, yc, h - 0.03), (math.pi, 0, 0))   # bright skylight panel in the ceiling plane
             if k % 2 == 0: R._add(_lamp('sky_light', (0, yc, h - 0.6), 1500.0 * lux, '#eef3fa', w * 0.3, rot=(0, 0, 0), sy=bay * 0.5), (0, yc, h - 0.6), (0, 0, 0))
     # line shafting: shaft, hangers, pulleys, belts
     if shafting:
@@ -128,6 +129,7 @@ def factory_hall(ctx, w=16.0, d=44.0, h=7.5, variant='brick_mill', seed=3, windo
         for s in (-1, 1):
             y = i * bay + bay / 2; x = s * w * 0.25 + 0.0; R.cyl(0.01, 1.1, (x, y, h - 0.75), dark, 'z', seg=6); R.cyl(0.04, 0.2, (x, y, h - 1.4), _m('painted_metal', '#2f4a3a', 'shade'), 'z', r2=0.3, seg=20)
             R._add(_emit('bulb', (0.22, 0.22), (x, y, h - 1.52), (math.pi, 0, 0), '#ffe2b0', 40.0), (x, y, h - 1.52), (math.pi, 0, 0))
+            if night and i % 2 == 0 and y < 20: ld = bpy.data.lights.new('hall_lamp', 'POINT'); ld.energy = 330; ld.color = (1, .72, .42); ld.shadow_soft_size = .14; o = bpy.data.objects.new('hall_lamp', ld); sbl.link(o); o.location = (x, y, h - 1.7)
     for o in R.parts:   # see-through parts (glass, emitters) never count as camera occluders
         mt = o.data.materials[0].name if getattr(o.data, 'materials', None) and o.data.materials else ''
         if mt.startswith('ml_glass') or (mt.endswith('_m') and not mt.startswith('ml_')): o['no_occlude'] = True

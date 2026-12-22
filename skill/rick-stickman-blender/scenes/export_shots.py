@@ -179,7 +179,7 @@ def travel(sc, s, a):
     if not K: return {}
     import motion; who = str(s.get('subject')).split('#')[0]; d = s['characters'].get(who); off = None
     if d and d.get('act') in motion.WALK and not d.get('seat'): off = [[a - b for a, b in zip(q['pos'][:2], d['pos'])] for q in motion.track(s, who, d, d.get('scale', s.get('char_scale', 1.0)))[0]]   # the camera walks with somebody who walks, a little behind
-    for c, go in ((None, .85), (.015, .6), (.006, .35), (0, .15)):
+    for c, go in ((None, .85), (.04, .75), (.015, .6), (.006, .35), (0, .15)):
         R = cp.table(K, s['duration'], s.get('settle'), s.get('energy', 3), 1 if int(s['id'][-3:]) % 2 else -1, c)
         if off: R = [[r[0] + go * o[0], r[1] + go * o[1], r[2], r[3] + .94 * o[0], r[4] + .94 * o[1], *r[5:]] for r, o in zip(R, off + off[-1:] * len(R))]
         rows = [[*kit(r[:3]), *kit(r[3:6]), r[6], r[7]] for r in R]; cam = lambda r: dict(eye=r[:3], aim=r[3:6], lens=r[6], roll=0)
@@ -187,6 +187,13 @@ def travel(sc, s, a):
         if not bad: break
     else: print('WARN', s['id'], f'the camera path runs into something at {bad[0] / 30:.1f} s', flush=True)
     return dict(a=cam(rows[0]), b=cam(rows[-1]), cam=rows, keys=[cam(rows[min(len(rows) - 1, round(k['t'] * 30))]) for k in K], ref=a['eye'])
+
+
+def shown(f, s):
+    """a glint on "hit" sits on the thing somebody holds up, not on his face"""
+    H = [o for o in bpy.context.scene.objects if o.type == 'MESH' and o.name.startswith('KCP_')] if f['kind'] == 'glint' and f.get('on') == 'hit' else []
+    if not H: return f['pos']
+    P = [H[0].matrix_world @ Vector(q) for q in H[0].bound_box]; return [sum(p[i] for p in P) / 8 for i in (0, 1)] + [max(p[2] for p in P) * .7 + min(p[2] for p in P) * .3]
 
 
 def drift(sc, s, a, b):
@@ -216,6 +223,6 @@ if __name__ == '__main__':
             k = (sh.get('light_mod') or {}).get('key_scale', 1); M['places'][loc] = dict(theme=th, tint=R['grade'][1], sat=R['grade'][2], lamps=[{**l, 'intensity': l['intensity'] / k} if l['type'] == 'SUN' else l for l in lamps(sc)], exposure=2 ** sc.view_settings.exposure, interior=R['kind'] == 'int', own_sun=bool(R.get('env_sun')))
         mv = moving(ctx, sh, s, out); write_glb(sc, os.path.join(out, s['id'] + '.glb'), tmp, lambda o: o not in fixed, eyes); sts = states(sc, ctx, sh, s, out, tmp, eyes); c, e = s['camera'], {**s['camera'], **(s.get('camera_end') or {})}; cam = lambda q: dict(eye=kit(q['loc']), aim=kit(q['tgt']), lens=q['lens'], roll=q.get('roll', 0)); lm = sh.get('light_mod') or {}; ca, cb_ = drift(sc, s, cam(c), cam(e)) if ctx.cast is None or ctx.cast.tracks else (cam(c), cam(e))
         lock = open(mf + '.lock', 'w'); fcntl.flock(lock, fcntl.LOCK_EX); mine = M['places'][loc]; M = read(); M['places'][loc] = mine   # another place may have written meanwhile
-        M['shots'] = sorted([x for x in M['shots'] if x['id'] != s['id']] + [dict(id=s['id'], place=loc, start=s['start'], duration=s['duration'], **{**dict(a=ca, b=cb_), **travel(sc, s, cam(c))}, fx=[{**f, 'pos': kit(f['pos'])} for f in s.get('fx', [])], still=s.get('still') or .5, move=mv, **sts, fstop=c['fstop'], focus=c['focus'], sat=(lm.get('grade') or {}).get('sat_mul', 1), haze=(lm.get('grade') or {}).get('haze_scale', 1), key=lm.get('key_scale', 1), curve=s.get('time_curve'))], key=lambda x: x['start'])
+        M['shots'] = sorted([x for x in M['shots'] if x['id'] != s['id']] + [dict(id=s['id'], place=loc, start=s['start'], duration=s['duration'], **{**dict(a=ca, b=cb_), **travel(sc, s, cam(c))}, fx=[{**f, 'pos': kit(shown(f, s))} for f in s.get('fx', [])], still=s.get('still') or .5, move=mv, **sts, fstop=c['fstop'], focus=c['focus'], sat=(lm.get('grade') or {}).get('sat_mul', 1), haze=(lm.get('grade') or {}).get('haze_scale', 1), key=lm.get('key_scale', 1), curve=s.get('time_curve'))], key=lambda x: x['start'])
         json.dump(M, open(mf + '.new', 'w'), indent=1); os.replace(mf + '.new', mf); lock.close(); print('SHOT', s['id'], flush=True)
     sys.stdout.flush(); os._exit(0)

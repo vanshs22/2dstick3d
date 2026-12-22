@@ -1,0 +1,200 @@
+{
+ "id": "yard",
+ "template": "env",
+ "theme": "warm_afternoon",
+ "seed": 7,
+ "res": [
+  360,
+  640
+ ],
+ "samples": 24,
+ "subjects": {
+  "boy": [
+   [
+    0.46,
+    8.79,
+    0.047
+   ],
+   [
+    1.46,
+    9.29,
+    1.312
+   ]
+  ],
+  "boy#2": [
+   [
+    -0.98,
+    8.79,
+    0.055
+   ],
+   [
+    0.02,
+    9.29,
+    1.32
+   ]
+  ]
+ },
+ "assets": [
+  {
+   "kind": "crate",
+   "at": [
+    1.68,
+    9.04
+   ],
+   "yaw": 0,
+   "z": -0.007,
+   "opts": {},
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  },
+  {
+   "kind": "soda_glass",
+   "at": [
+    1.384,
+    9.01
+   ],
+   "yaw": 0,
+   "z": 0.773,
+   "opts": {},
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  }
+ ],
+ "shots": [
+  {
+   "id": "shot_002",
+   "shot": "MWS",
+   "subject": "boy",
+   "purpose": "setup: He was eleven, and stirring himself a soda with a wooden stick.",
+   "camera": {
+    "loc": [
+     1.603,
+     6.027,
+     0.733
+    ],
+    "target": [
+     0.963,
+     9.041,
+     0.727
+    ],
+    "lens": 32,
+    "fstop": 5.6,
+    "focus": 3.068
+   },
+   "faces": [],
+   "also": [],
+   "assets": [
+    {
+     "id": "near",
+     "kind": "milk_churn",
+     "at": [
+      0.72,
+      7.6
+     ],
+     "z": 0.028,
+     "yaw": 0,
+     "opts": {}
+    }
+   ],
+   "narration": "He was eleven, and stirring himself a soda with a wooden stick.",
+   "chars": [
+    {
+     "id": "boy",
+     "act": "lean",
+     "expr": "happy",
+     "roll": 6,
+     "hands": {
+      "R": [
+       1.303,
+       9.04,
+       0.773
+      ]
+     },
+     "grip": "fist",
+     "action": "operate",
+     "phase": "contact",
+     "pos": [
+      0.96,
+      9.04,
+      0.047
+     ],
+     "face": [
+      1.384,
+      9.01
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_003",
+   "shot": "WS",
+   "subject": "boy#2",
+   "purpose": "question: Then he got bored and wandered off. So how does a forgotten drink end ",
+   "camera": {
+    "loc": [
+     -1.938,
+     7.033,
+     0.731
+    ],
+    "target": [
+     -0.477,
+     9.043,
+     0.935
+    ],
+    "lens": 20,
+    "fstop": 8,
+    "focus": 2.488
+   },
+   "faces": [],
+   "also": [
+    "boy"
+   ],
+   "assets": [
+    {
+     "id": "near",
+     "kind": "milk_churn",
+     "at": [
+      -1.68,
+      8.44
+     ],
+     "z": -0.006,
+     "yaw": 0,
+     "opts": {}
+    }
+   ],
+   "narration": "Then he got bored and wandered off. So how does a forgotten drink end up in every freezer in the world?",
+   "chars": [
+    {
+     "id": "boy",
+     "act": "walk",
+     "expr": "tired",
+     "t": 0.25,
+     "action": "walk",
+     "phase": "main",
+     "pos": [
+      -0.48,
+      9.04,
+      0.055
+     ],
+     "face": [
+      -3.48,
+      9.64
+     ]
+    }
+   ]
+  }
+ ],
+ "cast_dir": "/home/user/2dstick3d/film/ice_pop/cast",
+ "zfight_fix": false,
+ "zfight": false,
+ "scene_gate": false,
+ "bounds": null,
+ "env": {
+  "kind": "farm",
+  "opts": {},
+  "clear": []
+ },
+ "clear_view": false
+}

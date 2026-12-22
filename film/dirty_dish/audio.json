@@ -1,0 +1,301 @@
+{
+ "narration": [
+  {
+   "i": 0,
+   "t0": 0.08,
+   "t1": 2.864,
+   "delivery": "calm, warm",
+   "emphasis": [],
+   "pause_after": 0.2
+  },
+  {
+   "i": 1,
+   "t0": 2.914,
+   "t1": 8.138,
+   "delivery": "calm, warm",
+   "emphasis": [],
+   "pause_after": 0.2
+  },
+  {
+   "i": 2,
+   "t0": 8.188,
+   "t1": 10.406,
+   "delivery": "curious, even",
+   "emphasis": [],
+   "pause_after": 0.2
+  },
+  {
+   "i": 3,
+   "t0": 10.456,
+   "t1": 13.97,
+   "delivery": "driving, faster",
+   "emphasis": [
+    "A"
+   ],
+   "pause_after": 0.2
+  },
+  {
+   "i": 4,
+   "t0": 14.02,
+   "t1": 18.175,
+   "delivery": "driving, faster",
+   "emphasis": [
+    "Around"
+   ],
+   "pause_after": 0.2
+  },
+  {
+   "i": 5,
+   "t0": 18.225,
+   "t1": 21.694,
+   "delivery": "hushed, slow",
+   "emphasis": [],
+   "pause_after": 0.2
+  },
+  {
+   "i": 6,
+   "t0": 21.744,
+   "t1": 26.353,
+   "delivery": "hushed, slow",
+   "emphasis": [
+    "The"
+   ],
+   "pause_after": 0.2
+  },
+  {
+   "i": 7,
+   "t0": 26.403,
+   "t1": 29.885,
+   "delivery": "hushed, slow",
+   "emphasis": [],
+   "pause_after": 0.2
+  },
+  {
+   "i": 8,
+   "t0": 29.935,
+   "t1": 33.52,
+   "delivery": "hushed, slow",
+   "emphasis": [],
+   "pause_after": 0.2
+  },
+  {
+   "i": 9,
+   "t0": 33.57,
+   "t1": 37.907,
+   "delivery": "curious, even",
+   "emphasis": [],
+   "pause_after": 0.2
+  }
+ ],
+ "music": {
+  "rows": [
+   [
+    0.0,
+    2.914,
+    4
+   ],
+   [
+    2.914,
+    8.188,
+    2
+   ],
+   [
+    8.188,
+    10.456,
+    3
+   ],
+   [
+    10.456,
+    14.02,
+    1
+   ],
+   [
+    14.02,
+    17.07,
+    4
+   ],
+   [
+    17.07,
+    18.225,
+    4
+   ],
+   [
+    18.225,
+    21.744,
+    2
+   ],
+   [
+    21.744,
+    26.403,
+    3
+   ],
+   [
+    26.403,
+    29.935,
+    5
+   ],
+   [
+    29.935,
+    33.57,
+    3
+   ],
+   [
+    33.57,
+    38.41,
+    3
+   ]
+  ],
+  "answer": 26.403,
+  "mood": "playful",
+  "direction": "sparse strings under narration, tempo follows tension; drop out for the reveal line",
+  "tension_curve": [
+   0.0,
+   0.22,
+   0.43,
+   0.62,
+   0.78,
+   0.9,
+   0.97,
+   1.0,
+   1,
+   0.55
+  ]
+ },
+ "ambience": {
+  "lab": "laboratory",
+  "dark": "laboratory at night",
+  "home": "parlour"
+ },
+ "events": [
+  {
+   "shot": "shot_001",
+   "t": 0.2,
+   "sound": "bright sting",
+   "why": "a glass dish lies on a crowded bench",
+   "level_db": -12
+  },
+  {
+   "shot": "shot_001",
+   "t": 0.86,
+   "sound": "bright sting",
+   "why": "a glass dish lies on a crowded bench",
+   "level_db": -18
+  },
+  {
+   "shot": "shot_002",
+   "t": 3.01,
+   "sound": "footsteps on tile",
+   "why": "the doctor walks away from his crowded bench",
+   "level_db": -12
+  },
+  {
+   "shot": "shot_003",
+   "t": 8.49,
+   "sound": "hand takes it",
+   "why": "the doctor takes up a forgotten dish",
+   "level_db": -12
+  },
+  {
+   "shot": "shot_005",
+   "t": 14.17,
+   "sound": "one voice",
+   "why": "the doctor leans over the dish and his eyes widen",
+   "level_db": -12
+  },
+  {
+   "shot": "shot_006",
+   "t": 17.27,
+   "sound": "bright sting",
+   "why": "a clear ring shows round the mould in the dish",
+   "level_db": -12
+  },
+  {
+   "shot": "shot_007",
+   "t": 18.53,
+   "sound": "sleeve whoosh",
+   "why": "the doctor points at his find and the helper shrugs",
+   "level_db": -12
+  },
+  {
+   "shot": "shot_009",
+   "t": 26.4,
+   "sound": "big reveal",
+   "why": "the doctor holds up a flask of the juice",
+   "level_db": -12
+  },
+  {
+   "shot": "shot_009",
+   "t": 29.04,
+   "sound": "bright sting",
+   "why": "the doctor holds up a flask of the juice",
+   "level_db": -18
+  },
+  {
+   "shot": "shot_010",
+   "t": 30.23,
+   "sound": "crowd cheer",
+   "why": "a girl cheers beside her mother",
+   "level_db": -12
+  },
+  {
+   "shot": "shot_011",
+   "t": 33.87,
+   "sound": "sleeve whoosh",
+   "why": "the doctor holds up his flask in the crowded laboratory",
+   "level_db": -12
+  }
+ ],
+ "transitions": [
+  {
+   "at": 2.914,
+   "kind": "dissolve",
+   "sound": "soft low swell",
+   "shot": "shot_002"
+  },
+  {
+   "at": 8.188,
+   "kind": "dissolve",
+   "sound": "soft low swell",
+   "shot": "shot_003"
+  },
+  {
+   "at": 10.456,
+   "kind": "dissolve",
+   "sound": "soft low swell",
+   "shot": "shot_004"
+  },
+  {
+   "at": 14.02,
+   "kind": "dissolve",
+   "sound": "soft low swell",
+   "shot": "shot_005"
+  },
+  {
+   "at": 18.225,
+   "kind": "dissolve",
+   "sound": "soft low swell",
+   "shot": "shot_007"
+  },
+  {
+   "at": 21.744,
+   "kind": "dissolve",
+   "sound": "soft low swell",
+   "shot": "shot_008"
+  },
+  {
+   "at": 29.935,
+   "kind": "dissolve",
+   "sound": "soft low swell",
+   "shot": "shot_010"
+  },
+  {
+   "at": 33.57,
+   "kind": "dissolve",
+   "sound": "soft low swell",
+   "shot": "shot_011"
+  }
+ ],
+ "ducking": "music and ambience duck 9 dB while narration plays; sfx peaks kept under narration level",
+ "subtitle_sync": "subtitles.json words are narration word timestamps",
+ "total_s": 38.41
+}

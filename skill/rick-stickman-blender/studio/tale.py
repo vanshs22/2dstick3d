@@ -101,7 +101,7 @@ def movie(T):
         b = dict(r, i=i, kind=T['places'][pl := r.get('place') or (pl if i else next(iter(T['places'])))]['kind'], names={**names, **{k: k for p in T['places'].values() for k in p.get('things', {})}}); b['hit'] = 'break_' if b.get('hit') == 'break' else b.get('hit'); shots = sq.SEQ[r['scene']][2](b); shots[0].setdefault('transition', r.get('join') or ('dissolve' if i and r['energy'] < 5 else 'cut' if i else None)); shots = [{k: v for k, v in s.items() if v is not None} for s in shots]
         for s in shots: s['understand'] = r.get('understand') or r['shows']; s['role'] = r['part']
         B.append(dict(s=i, intent='process', energy=r['energy'], shots=shots, **({'place': r['place']} if r.get('place') else {}))); S.append(r['say'] + (f"{{f:{r['fact']}}}" if r.get('fact') else '{r}'))
-    return dict(BRIEF=brief, SCRIPT=S, ROLES={k: {q: w for q, w in v.items() if q != 'name'} for k, v in T['roles'].items()}, PLACES=T['places'], BEATS=B)
+    return dict(BRIEF=brief, SCRIPT=S, ROLES={k: {q: w for q, w in v.items() if q != 'name'} for k, v in T['roles'].items()}, PLACES={n: {**p, 'opts': {'night': True, **p.get('opts', {})}} if p['kind'] == 'factory' and p.get('light') in ('night', 'dramatic_interior', 'candle') else p for n, p in T['places'].items()}, BEATS=B)
 
 
 def write(form):

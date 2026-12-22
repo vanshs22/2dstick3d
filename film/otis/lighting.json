@@ -1,0 +1,76 @@
+{
+ "shots": {
+  "shot_001": {
+   "rig": "hall_daylight",
+   "sources": [
+    "daylight"
+   ]
+  },
+  "shot_002": {
+   "rig": "hall_daylight",
+   "sources": [
+    "daylight"
+   ]
+  },
+  "shot_003": {
+   "rig": "hall_daylight",
+   "sources": [
+    "daylight"
+   ]
+  },
+  "shot_004": {
+   "rig": "dramatic_interior",
+   "sources": [
+    "daylight"
+   ]
+  },
+  "shot_005": {
+   "rig": "dramatic_interior",
+   "sources": [
+    "daylight"
+   ]
+  },
+  "shot_006": {
+   "rig": "dramatic_interior",
+   "sources": [
+    "daylight"
+   ]
+  },
+  "shot_007": {
+   "rig": "hall_daylight",
+   "sources": [
+    "daylight"
+   ]
+  },
+  "shot_008": {
+   "rig": "hall_daylight",
+   "sources": [
+    "daylight"
+   ]
+  },
+  "shot_009": {
+   "rig": "hall_daylight",
+   "sources": [
+    "daylight"
+   ]
+  },
+  "shot_010": {
+   "rig": "hall_daylight",
+   "sources": [
+    "daylight"
+   ]
+  },
+  "shot_011": {
+   "rig": "hall_daylight",
+   "sources": [
+    "daylight"
+   ]
+  },
+  "shot_012": {
+   "rig": "cool_interior",
+   "sources": [
+    "daylight"
+   ]
+  }
+ }
+}

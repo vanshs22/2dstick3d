@@ -1,0 +1,158 @@
+{
+ "otis": {
+  "who": "man",
+  "cast": {
+   "era": "1850s",
+   "outfit": "inventor",
+   "body": {
+    "hairCol": "#3a2a22",
+    "seed": "otis_inventor",
+    "hair": "buzz",
+    "skin": 0.7
+   }
+  }
+ },
+ "cutter": {
+  "who": "man",
+  "cast": {
+   "era": "1850s",
+   "outfit": "worker",
+   "body": {
+    "hairCol": "#3a2a22",
+    "seed": "otis_cutter",
+    "hair": "curly",
+    "skin": 0.56
+   }
+  }
+ },
+ "hand": {
+  "who": "man",
+  "cast": {
+   "era": "1850s",
+   "outfit": "worker",
+   "body": {
+    "hairCol": "#6a4a2a",
+    "seed": "otis_worker",
+    "hair": "curly",
+    "skin": 0.41
+   }
+  }
+ },
+ "lady": {
+  "who": "youngwoman",
+  "cast": {
+   "era": "1850s",
+   "outfit": "lady",
+   "body": {
+    "hairCol": "#3a2a22",
+    "seed": "otis_lady",
+    "hair": "wave",
+    "skin": 0.46
+   }
+  }
+ },
+ "gent": {
+  "who": "man",
+  "cast": {
+   "era": "1850s",
+   "outfit": "gentleman",
+   "body": {
+    "hairCol": "#3a2a22",
+    "seed": "otis_gentleman",
+    "hair": "curly",
+    "skin": 0.4
+   }
+  }
+ },
+ "rose": {
+  "who": "youngwoman",
+  "cast": {
+   "era": "1850s",
+   "outfit": "lady_rose",
+   "body": {
+    "hairCol": "#c08a4a",
+    "seed": "otis_rose lady",
+    "hair": "wave",
+    "skin": 0.83
+   }
+  }
+ },
+ "dandy": {
+  "who": "man",
+  "cast": {
+   "era": "1850s",
+   "outfit": "dandy",
+   "body": {
+    "hairCol": "#3a2a22",
+    "seed": "otis_dandy",
+    "hair": "part",
+    "skin": 0.38
+   }
+  }
+ },
+ "kid": {
+  "who": "kid",
+  "cast": {
+   "era": "1850s",
+   "outfit": "child",
+   "body": {
+    "hairCol": "#3a2a22",
+    "seed": "otis_kid",
+    "hair": "curly",
+    "skin": 0.33
+   }
+  }
+ },
+ "porter": {
+  "who": "man",
+  "cast": {
+   "era": "1850s",
+   "outfit": "worker",
+   "body": {
+    "hairCol": "#3a2a22",
+    "seed": "otis_porter",
+    "hair": "part",
+    "skin": 0.8
+   }
+  }
+ },
+ "showman": {
+  "who": "man",
+  "cast": {
+   "era": "1850s",
+   "outfit": "showman",
+   "body": {
+    "hairCol": "#3a2a22",
+    "seed": "otis_showman",
+    "hair": "slick",
+    "skin": 0.71
+   }
+  }
+ },
+ "clerk": {
+  "who": "man",
+  "cast": {
+   "era": "1850s",
+   "outfit": "gentleman",
+   "body": {
+    "hairCol": "#8a8a8a",
+    "seed": "otis_clerk",
+    "hair": "part",
+    "skin": 0.62
+   }
+  }
+ },
+ "rider": {
+  "who": "youngwoman",
+  "cast": {
+   "era": "today",
+   "outfit": "blazer",
+   "body": {
+    "hairCol": "#3a2a22",
+    "seed": "otis_passenger",
+    "hair": "ponytail",
+    "skin": 0.56
+   }
+  }
+ }
+}

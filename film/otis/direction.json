@@ -1,0 +1,269 @@
+{
+ "sentences": [
+  {
+   "i": 0,
+   "text": "A man once stood high above a crowd, and had his own rope cut.",
+   "shots": [
+    "shot_001"
+   ],
+   "narrative_purpose": "show the task being done by a person",
+   "main_subject": "otis",
+   "visual_event": "Otis stands on a platform high over a crowd",
+   "required_characters": [
+    "clerk",
+    "dandy",
+    "gent",
+    "kid",
+    "lady",
+    "otis",
+    "porter",
+    "rose",
+    "showman"
+   ],
+   "required_objects": [],
+   "environment": "hall",
+   "character_action": "otis: proud (smirk); lady: idle (worried); gent: idle (worried); rose: idle (worried); dandy: idle (worried); kid: idle (worried); porter: idle (worried); showman: idle (worried); clerk: idle (worried)",
+   "object_action": "Otis stands on a platform high over a crowd",
+   "camera_framing": "MCU 32mm",
+   "camera_movement": "none",
+   "duration_s": 3.55,
+   "sound_event": "room tone",
+   "transition": "cut",
+   "comparison": false
+  },
+  {
+   "i": 1,
+   "text": "He was a mechanic from a bed factory, and he pointed at the rope. \"Cut it,\" he said.",
+   "shots": [
+    "shot_002"
+   ],
+   "narrative_purpose": "show the task being done by a person",
+   "main_subject": "otis#2",
+   "visual_event": "Otis points and gives the order himself",
+   "required_characters": [
+    "otis"
+   ],
+   "required_objects": [],
+   "environment": "hall",
+   "character_action": "otis: point (proud)",
+   "object_action": "Otis points and gives the order himself",
+   "camera_framing": "MS 28mm",
+   "camera_movement": "none",
+   "duration_s": 4.12,
+   "sound_event": "sleeve whoosh@0.3",
+   "transition": "dissolve",
+   "comparison": false
+  },
+  {
+   "i": 2,
+   "text": "So why would anybody ask to be dropped?",
+   "shots": [
+    "shot_003"
+   ],
+   "narrative_purpose": "show the task being done by a person",
+   "main_subject": "crowd",
+   "visual_event": "faces in the crowd gasp and look up",
+   "required_characters": [
+    "clerk",
+    "dandy",
+    "gent",
+    "kid",
+    "lady",
+    "porter",
+    "rose",
+    "showman"
+   ],
+   "required_objects": [],
+   "environment": "hall",
+   "character_action": "lady: idle (worried); gent: idle (shock); rose: idle (surprised); dandy: idle (worried); kid: idle (shock); porter: idle (surprised); showman: idle (worried); clerk: idle (shock)",
+   "object_action": "faces in the crowd gasp and look up",
+   "camera_framing": "WS 20mm",
+   "camera_movement": "none",
+   "duration_s": 2.01,
+   "sound_event": "crowd gasp@0.2",
+   "transition": "dissolve",
+   "comparison": false
+  },
+  {
+   "i": 3,
+   "text": "Because back then, when a hoist rope broke, everything on it came down like a piano out of a window.",
+   "shots": [
+    "shot_004",
+    "shot_005"
+   ],
+   "narrative_purpose": "show the task being done by a person",
+   "main_subject": "bad",
+   "visual_event": "a loaded platform falls beside a worker / then the worker jumps back from the crash",
+   "required_characters": [
+    "hand"
+   ],
+   "required_objects": [
+    "bad"
+   ],
+   "environment": "warehouse",
+   "character_action": "hand: shrug (shock)",
+   "object_action": "a loaded platform falls beside a worker",
+   "camera_framing": "MS 20mm -> MCU 32mm",
+   "camera_movement": "push -> none",
+   "duration_s": 4.97,
+   "sound_event": "heavy crash@0.522; one voice@0.1",
+   "transition": "cut",
+   "comparison": false
+  },
+  {
+   "i": 4,
+   "text": "And nobody walked away from that.",
+   "shots": [
+    "shot_006"
+   ],
+   "narrative_purpose": "show the task being done by a person",
+   "main_subject": "hand",
+   "visual_event": "the worker stares at the wreck in the dark",
+   "required_characters": [
+    "hand"
+   ],
+   "required_objects": [],
+   "environment": "warehouse",
+   "character_action": "hand: idle (sad)",
+   "object_action": "the worker stares at the wreck in the dark",
+   "camera_framing": "MCU 32mm",
+   "camera_movement": "none",
+   "duration_s": 1.82,
+   "sound_event": "room tone",
+   "transition": "dissolve",
+   "comparison": false
+  },
+  {
+   "i": 5,
+   "text": "You see, on top of his platform sat an old wagon spring. The pull of the rope kept it bent. And the rails had teeth.",
+   "shots": [
+    "shot_007"
+   ],
+   "narrative_purpose": "show the task being done by a person",
+   "main_subject": "hoist.spring",
+   "visual_event": "the bowed spring sits on the beam with the rope pulling it",
+   "required_characters": [],
+   "required_objects": [
+    "hoist.spring"
+   ],
+   "environment": "hall",
+   "character_action": "none (insert / environment shot)",
+   "object_action": "the bowed spring sits on the beam with the rope pulling it",
+   "camera_framing": "MS 28mm",
+   "camera_movement": "none",
+   "duration_s": 6.23,
+   "sound_event": "room tone",
+   "transition": "dissolve",
+   "comparison": false
+  },
+  {
+   "i": 6,
+   "text": "Then the axe came down. The rope snapped, the platform fell a few inches, and stopped.",
+   "shots": [
+    "shot_008",
+    "shot_009"
+   ],
+   "narrative_purpose": "show the task being done by a person",
+   "main_subject": "cutter",
+   "visual_event": "the cutter swings the axe at the rope / then the platform drops and Otis lands with bent knees",
+   "required_characters": [
+    "clerk",
+    "cutter",
+    "dandy",
+    "gent",
+    "kid",
+    "lady",
+    "otis",
+    "porter",
+    "rose",
+    "showman"
+   ],
+   "required_objects": [],
+   "environment": "hall",
+   "character_action": "cutter: idle (angry)",
+   "object_action": "the cutter swings the axe at the rope",
+   "camera_framing": "MS 28mm -> MWS 24mm",
+   "camera_movement": "none -> none",
+   "duration_s": 4.6,
+   "sound_event": "axe whoosh@0.1; crowd gasp@0.35; heavy crash@0.25; rope snap@0.655",
+   "transition": "cut",
+   "comparison": false
+  },
+  {
+   "i": 7,
+   "text": "The spring had jumped flat, straight into the teeth.",
+   "shots": [
+    "shot_010"
+   ],
+   "narrative_purpose": "show the task being done by a person",
+   "main_subject": "hoist.pawl",
+   "visual_event": "the red catch is jammed in the teeth",
+   "required_characters": [],
+   "required_objects": [
+    "hoist.pawl"
+   ],
+   "environment": "hall",
+   "character_action": "none (insert / environment shot)",
+   "object_action": "the red catch is jammed in the teeth",
+   "camera_framing": "MS 28mm",
+   "camera_movement": "none",
+   "duration_s": 2.44,
+   "sound_event": "room tone",
+   "transition": "dissolve",
+   "comparison": false
+  },
+  {
+   "i": 8,
+   "text": "And the crowd went wild.",
+   "shots": [
+    "shot_011"
+   ],
+   "narrative_purpose": "show the task being done by a person",
+   "main_subject": "crowd",
+   "visual_event": "the same people throw up their arms and cheer",
+   "required_characters": [
+    "clerk",
+    "dandy",
+    "gent",
+    "kid",
+    "lady",
+    "porter",
+    "rose",
+    "showman"
+   ],
+   "required_objects": [],
+   "environment": "hall",
+   "character_action": "lady: cheer (happy); gent: cheer (grin); rose: cheer (happy); dandy: cheer (grin); kid: cheer (happy); porter: cheer (grin); showman: cheer (happy); clerk: cheer (grin)",
+   "object_action": "the same people throw up their arms and cheer",
+   "camera_framing": "WS 20mm",
+   "camera_movement": "none",
+   "duration_s": 1.47,
+   "sound_event": "crowd gasp@0.2",
+   "transition": "dissolve",
+   "comparison": false
+  },
+  {
+   "i": 9,
+   "text": "So every time those doors close, you trust a man who had his own rope cut.",
+   "shots": [
+    "shot_012"
+   ],
+   "narrative_purpose": "show the task being done by a person",
+   "main_subject": "rider",
+   "visual_event": "the doors slide shut on her easy smile",
+   "required_characters": [
+    "rider"
+   ],
+   "required_objects": [],
+   "environment": "lobby",
+   "character_action": "rider: idle (happy)",
+   "object_action": "the doors slide shut on her easy smile",
+   "camera_framing": "MCU 24mm",
+   "camera_movement": "none",
+   "duration_s": 4.51,
+   "sound_event": "bright sting@3.38",
+   "transition": "dissolve",
+   "comparison": false
+  }
+ ]
+}

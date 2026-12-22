@@ -1,0 +1,93 @@
+{
+ "boy": {
+  "id": "boy",
+  "role": "",
+  "costume": "cap and braces",
+  "cast": {
+   "era": "1910s",
+   "outfit": "child",
+   "body": {
+    "hairCol": "#a8442a",
+    "seed": "frank",
+    "hair": "curly",
+    "skin": 0.29
+   }
+  },
+  "who": "kid",
+  "age_range": "adult",
+  "height_m": 1.75,
+  "personality": "",
+  "emotional_range": "",
+  "distinctive": "red hair",
+  "period_context": "1905, San Francisco Bay, California; wardrobe era 1920s"
+ },
+ "pop": {
+  "id": "pop",
+  "year": 1923,
+  "role": "",
+  "costume": "suit",
+  "cast": {
+   "era": "1920s",
+   "outfit": "gentleman",
+   "body": {
+    "hairCol": "#8a3a26",
+    "seed": "frankold",
+    "hair": "curly",
+    "skin": 0.36
+   }
+  },
+  "who": "man",
+  "age_range": "adult",
+  "height_m": 1.75,
+  "personality": "",
+  "emotional_range": "",
+  "distinctive": "red hair",
+  "period_context": "1905, San Francisco Bay, California; wardrobe era 1920s"
+ },
+ "son": {
+  "id": "son",
+  "year": 1923,
+  "role": "",
+  "costume": "shorts",
+  "cast": {
+   "era": "1920s",
+   "outfit": "child",
+   "body": {
+    "hairCol": "#3a2a22",
+    "seed": "son",
+    "hair": "part",
+    "skin": 0.56
+   }
+  },
+  "who": "kid",
+  "age_range": "adult",
+  "height_m": 1.75,
+  "personality": "",
+  "emotional_range": "",
+  "distinctive": "dark hair",
+  "period_context": "1905, San Francisco Bay, California; wardrobe era 1920s"
+ },
+ "girl": {
+  "id": "girl",
+  "year": 1923,
+  "role": "",
+  "costume": "dress",
+  "cast": {
+   "era": "1920s",
+   "outfit": "girl_child",
+   "body": {
+    "hairCol": "#e0b050",
+    "seed": "girl",
+    "hair": "bob",
+    "skin": 0.71
+   }
+  },
+  "who": "kid",
+  "age_range": "adult",
+  "height_m": 1.75,
+  "personality": "",
+  "emotional_range": "",
+  "distinctive": "fair hair",
+  "period_context": "1905, San Francisco Bay, California; wardrobe era 1920s"
+ }
+}

@@ -1,0 +1,254 @@
+{
+ "id": "warehouse",
+ "template": "env",
+ "theme": "dramatic_interior",
+ "seed": 7,
+ "res": [
+  360,
+  640
+ ],
+ "samples": 24,
+ "subjects": {
+  "bad": [
+   [
+    -1.89,
+    6.987,
+    -0.055
+   ],
+   [
+    2.68,
+    9.89,
+    5.57
+   ]
+  ],
+  "hand": [
+   [
+    -1.46,
+    6.51,
+    0.6
+   ],
+   [
+    -0.46,
+    7.01,
+    1.82
+   ]
+  ]
+ },
+ "assets": [],
+ "shots": [
+  {
+   "id": "shot_004",
+   "shot": "MS",
+   "subject": "bad",
+   "purpose": "worse: Because back then, when a hoist rope broke, everything on it came down",
+   "camera": {
+    "loc": [
+     2.618,
+     18.658,
+     3.505
+    ],
+    "target": [
+     0.395,
+     8.2,
+     2.757
+    ],
+    "lens": 20,
+    "fstop": 4,
+    "focus": 10.486
+   },
+   "faces": [],
+   "also": [
+    "hand"
+   ],
+   "assets": [
+    {
+     "id": "bad",
+     "kind": "hoist",
+     "at": [
+      0.0,
+      9.04
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {
+      "p": 0.16,
+      "h": 5.3,
+      "rope": "broken",
+      "safety": false,
+      "staging": false,
+      "load": 5
+     }
+    },
+    {
+     "id": "near",
+     "kind": "cc0:old_military_crate",
+     "at": [
+      0.24,
+      13.12
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {}
+    }
+   ],
+   "narration": "Because back then, when a hoist rope broke, everything on it came down like a piano out of a window.",
+   "chars": [
+    {
+     "id": "hand",
+     "act": "shrug",
+     "expr": "shock",
+     "roll": -9,
+     "action": "react",
+     "phase": "main",
+     "pos": [
+      -0.96,
+      6.76,
+      0.0
+     ],
+     "face": [
+      0.395,
+      8.438
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_005",
+   "shot": "MCU",
+   "subject": "hand",
+   "purpose": "worse: Because back then, when a hoist rope broke, everything on it came down",
+   "camera": {
+    "loc": [
+     1.449,
+     8.151,
+     1.064
+    ],
+    "target": [
+     -1.009,
+     6.844,
+     1.21
+    ],
+    "lens": 32,
+    "fstop": 3.2,
+    "focus": 2.963
+   },
+   "faces": [],
+   "also": [],
+   "assets": [
+    {
+     "id": "bad",
+     "kind": "hoist",
+     "at": [
+      0.0,
+      9.04
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {
+      "p": 0.16,
+      "h": 5.3,
+      "rope": "broken",
+      "safety": false,
+      "staging": false,
+      "load": 5
+     }
+    }
+   ],
+   "narration": "Because back then, when a hoist rope broke, everything on it came down like a piano out of a window.",
+   "chars": [
+    {
+     "id": "hand",
+     "act": "shrug",
+     "expr": "shock",
+     "roll": -9,
+     "action": "react",
+     "phase": "main",
+     "pos": [
+      -0.96,
+      6.76,
+      0.0
+     ],
+     "face": [
+      0.395,
+      8.438
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_006",
+   "shot": "MCU",
+   "subject": "hand",
+   "purpose": "worse: And nobody walked away from that.",
+   "camera": {
+    "loc": [
+     1.325,
+     7.0,
+     1.25
+    ],
+    "target": [
+     -0.968,
+     6.84,
+     1.21
+    ],
+    "lens": 32,
+    "fstop": 3.2,
+    "focus": 2.298
+   },
+   "faces": [],
+   "also": [],
+   "assets": [
+    {
+     "id": "bad",
+     "kind": "hoist",
+     "at": [
+      0.0,
+      9.04
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {
+      "p": 0.16,
+      "h": 5.3,
+      "rope": "broken",
+      "safety": false,
+      "staging": false,
+      "load": 5
+     }
+    }
+   ],
+   "narration": "And nobody walked away from that.",
+   "chars": [
+    {
+     "id": "hand",
+     "act": "idle",
+     "expr": "sad",
+     "t": 0.07,
+     "pos": [
+      -0.96,
+      6.76,
+      0.0
+     ],
+     "face": [
+      0.395,
+      8.438
+     ]
+    }
+   ]
+  }
+ ],
+ "cast_dir": "/home/user/2dstick3d/film/otis/cast",
+ "zfight_fix": false,
+ "zfight": false,
+ "scene_gate": false,
+ "bounds": null,
+ "env": {
+  "kind": "factory",
+  "opts": {
+   "night": true,
+   "d": 26
+  },
+  "clear": []
+ },
+ "clear_view": false
+}

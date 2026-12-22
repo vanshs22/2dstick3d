@@ -1,0 +1,33 @@
+{
+ "scenes": [
+  {
+   "id": "lab",
+   "location": "lab",
+   "shots": [
+    "shot_001",
+    "shot_002",
+    "shot_003",
+    "shot_005",
+    "shot_006",
+    "shot_007",
+    "shot_008",
+    "shot_009",
+    "shot_011"
+   ]
+  },
+  {
+   "id": "dark",
+   "location": "dark",
+   "shots": [
+    "shot_004"
+   ]
+  },
+  {
+   "id": "home",
+   "location": "home",
+   "shots": [
+    "shot_010"
+   ]
+  }
+ ]
+}

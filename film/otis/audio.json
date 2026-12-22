@@ -1,0 +1,298 @@
+{
+ "narration": [
+  {
+   "i": 0,
+   "t0": 0.08,
+   "t1": 3.504,
+   "delivery": "calm, warm",
+   "emphasis": [],
+   "pause_after": 0.2
+  },
+  {
+   "i": 1,
+   "t0": 3.554,
+   "t1": 7.624,
+   "delivery": "calm, warm",
+   "emphasis": [],
+   "pause_after": 0.2
+  },
+  {
+   "i": 2,
+   "t0": 7.674,
+   "t1": 9.635,
+   "delivery": "curious, even",
+   "emphasis": [],
+   "pause_after": 0.2
+  },
+  {
+   "i": 3,
+   "t0": 9.685,
+   "t1": 14.606,
+   "delivery": "driving, faster",
+   "emphasis": [],
+   "pause_after": 0.2
+  },
+  {
+   "i": 4,
+   "t0": 14.656,
+   "t1": 16.431,
+   "delivery": "driving, faster",
+   "emphasis": [],
+   "pause_after": 0.2
+  },
+  {
+   "i": 5,
+   "t0": 16.481,
+   "t1": 22.661,
+   "delivery": "hushed, slow",
+   "emphasis": [
+    "The",
+    "And"
+   ],
+   "pause_after": 0.2
+  },
+  {
+   "i": 6,
+   "t0": 22.711,
+   "t1": 27.265,
+   "delivery": "hushed, slow",
+   "emphasis": [
+    "The"
+   ],
+   "pause_after": 0.2
+  },
+  {
+   "i": 7,
+   "t0": 27.315,
+   "t1": 29.703,
+   "delivery": "hushed, slow",
+   "emphasis": [],
+   "pause_after": 0.2
+  },
+  {
+   "i": 8,
+   "t0": 29.753,
+   "t1": 31.168,
+   "delivery": "hushed, slow",
+   "emphasis": [],
+   "pause_after": 0.2
+  },
+  {
+   "i": 9,
+   "t0": 31.218,
+   "t1": 35.234,
+   "delivery": "curious, even",
+   "emphasis": [],
+   "pause_after": 0.2
+  }
+ ],
+ "music": {
+  "rows": [
+   [
+    0.0,
+    3.554,
+    4
+   ],
+   [
+    3.554,
+    7.674,
+    2
+   ],
+   [
+    7.674,
+    9.685,
+    3
+   ],
+   [
+    9.685,
+    11.135,
+    4
+   ],
+   [
+    11.135,
+    14.656,
+    4
+   ],
+   [
+    14.656,
+    16.481,
+    1
+   ],
+   [
+    16.481,
+    22.711,
+    3
+   ],
+   [
+    22.711,
+    24.021,
+    5
+   ],
+   [
+    24.021,
+    27.315,
+    5
+   ],
+   [
+    27.315,
+    29.753,
+    3
+   ],
+   [
+    29.753,
+    31.218,
+    4
+   ],
+   [
+    31.218,
+    35.73,
+    3
+   ]
+  ],
+  "answer": 22.711,
+  "mood": "playful",
+  "direction": "sparse strings under narration, tempo follows tension; drop out for the reveal line",
+  "tension_curve": [
+   0.0,
+   0.22,
+   0.43,
+   0.62,
+   0.78,
+   0.9,
+   0.97,
+   1.0,
+   1,
+   0.55
+  ]
+ },
+ "ambience": {
+  "hall": "hall",
+  "warehouse": "machine hall: belts, distant hammering, steam hiss",
+  "lobby": "traffic hum, crowd"
+ },
+ "events": [
+  {
+   "shot": "shot_002",
+   "t": 3.85,
+   "sound": "sleeve whoosh",
+   "why": "Otis points and gives the order himself",
+   "level_db": -12
+  },
+  {
+   "shot": "shot_003",
+   "t": 7.87,
+   "sound": "crowd gasp",
+   "why": "faces in the crowd gasp and look up",
+   "level_db": -12
+  },
+  {
+   "shot": "shot_004",
+   "t": 10.21,
+   "sound": "heavy crash",
+   "why": "a loaded platform falls beside a worker",
+   "level_db": -12
+  },
+  {
+   "shot": "shot_005",
+   "t": 11.23,
+   "sound": "one voice",
+   "why": "the worker jumps back from the crash",
+   "level_db": -12
+  },
+  {
+   "shot": "shot_008",
+   "t": 22.81,
+   "sound": "axe whoosh",
+   "why": "the cutter swings the axe at the rope",
+   "level_db": -12
+  },
+  {
+   "shot": "shot_008",
+   "t": 23.37,
+   "sound": "rope snap",
+   "why": "the cutter swings the axe at the rope",
+   "level_db": -18
+  },
+  {
+   "shot": "shot_009",
+   "t": 24.27,
+   "sound": "heavy crash",
+   "why": "the platform drops and Otis lands with bent knees",
+   "level_db": -12
+  },
+  {
+   "shot": "shot_009",
+   "t": 24.37,
+   "sound": "crowd gasp",
+   "why": "the platform drops and Otis lands with bent knees",
+   "level_db": -18
+  },
+  {
+   "shot": "shot_011",
+   "t": 29.95,
+   "sound": "crowd gasp",
+   "why": "the same people throw up their arms and cheer",
+   "level_db": -12
+  },
+  {
+   "shot": "shot_012",
+   "t": 34.6,
+   "sound": "bright sting",
+   "why": "the doors slide shut on her easy smile",
+   "level_db": -12
+  }
+ ],
+ "transitions": [
+  {
+   "at": 3.554,
+   "kind": "dissolve",
+   "sound": "soft low swell",
+   "shot": "shot_002"
+  },
+  {
+   "at": 7.674,
+   "kind": "dissolve",
+   "sound": "soft low swell",
+   "shot": "shot_003"
+  },
+  {
+   "at": 9.685,
+   "kind": "dissolve",
+   "sound": "soft low swell",
+   "shot": "shot_004"
+  },
+  {
+   "at": 14.656,
+   "kind": "dissolve",
+   "sound": "soft low swell",
+   "shot": "shot_006"
+  },
+  {
+   "at": 16.481,
+   "kind": "dissolve",
+   "sound": "soft low swell",
+   "shot": "shot_007"
+  },
+  {
+   "at": 27.315,
+   "kind": "dissolve",
+   "sound": "soft low swell",
+   "shot": "shot_010"
+  },
+  {
+   "at": 29.753,
+   "kind": "dissolve",
+   "sound": "soft low swell",
+   "shot": "shot_011"
+  },
+  {
+   "at": 31.218,
+   "kind": "dissolve",
+   "sound": "soft low swell",
+   "shot": "shot_012"
+  }
+ ],
+ "ducking": "music and ambience duck 9 dB while narration plays; sfx peaks kept under narration level",
+ "subtitle_sync": "subtitles.json words are narration word timestamps",
+ "total_s": 35.73
+}

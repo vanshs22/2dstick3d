@@ -1,0 +1,15 @@
+{
+ "width": 1080,
+ "height": 1920,
+ "fps": 30,
+ "engine": "cycles",
+ "samples": 128,
+ "denoise": true,
+ "preview": {
+  "width": 360,
+  "height": 640,
+  "samples": 16
+ },
+ "deterministic": true,
+ "colour": "filmic/agx per rig"
+}

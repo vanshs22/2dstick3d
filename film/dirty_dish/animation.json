@@ -1,0 +1,753 @@
+{
+ "fps": 30,
+ "deterministic": true,
+ "shots": {
+  "shot_001": {
+   "characters": {
+    "doctor": {
+     "act": "lookSide",
+     "expr": "surprised",
+     "t0": 0.0,
+     "t1": 2.914,
+     "anticipation": 0.12,
+     "action": "look",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "idle",
+       "phase": "anticipation"
+      },
+      {
+       "frame": 22,
+       "act": "lookSide",
+       "t": 0.3,
+       "phase": "main"
+      },
+      {
+       "frame": 52,
+       "act": "lookSide",
+       "t": 0.6,
+       "phase": "contact"
+      },
+      {
+       "frame": 66,
+       "act": "think",
+       "phase": "follow"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     -2.03,
+     1.593,
+     1.585
+    ],
+    "end": [
+     -2.03,
+     1.593,
+     1.585
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [
+    {
+     "id": "dish",
+     "event": "a glass dish lies on a crowded bench",
+     "t0": 0.0,
+     "t1": 2.914,
+     "ease": "smooth"
+    }
+   ],
+   "environment": []
+  },
+  "shot_002": {
+   "characters": {
+    "doctor": {
+     "act": "walk",
+     "expr": "happy",
+     "t0": 0.0,
+     "t1": 5.274,
+     "anticipation": 0.12,
+     "action": "walk",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "walk",
+       "t": 0.0,
+       "phase": "anticipation"
+      },
+      {
+       "frame": 40,
+       "act": "walk",
+       "t": 0.25,
+       "phase": "main"
+      },
+      {
+       "frame": 95,
+       "act": "walk",
+       "t": 0.5,
+       "phase": "contact"
+      },
+      {
+       "frame": 119,
+       "act": "walk",
+       "t": 0.75,
+       "phase": "follow"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     -0.85,
+     -1.565,
+     0.989
+    ],
+    "end": [
+     -0.85,
+     -1.565,
+     0.989
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [
+    {
+     "id": "near",
+     "kind": "chair",
+     "state": {},
+     "t0": 0.0,
+     "t1": 5.274
+    }
+   ],
+   "environment": []
+  },
+  "shot_003": {
+   "characters": {
+    "doctor": {
+     "act": "idle",
+     "expr": "worried",
+     "t0": 0.0,
+     "t1": 2.268,
+     "anticipation": 0.12,
+     "action": "grab",
+     "storyboard_phase": "contact",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "idle",
+       "hands": {
+        "R": {
+         "local": [
+          0.05,
+          0.58
+         ]
+        }
+       },
+       "grip": "fist",
+       "phase": "anticipation"
+      },
+      {
+       "frame": 17,
+       "act": "idle",
+       "hands": {
+        "R": {
+         "local": [
+          0.28,
+          0.7
+         ]
+        }
+       },
+       "grip": "fist",
+       "phase": "main"
+      },
+      {
+       "frame": 41,
+       "act": "idle",
+       "hands": {
+        "R": [
+         -1.415,
+         2.39,
+         0.936
+        ]
+       },
+       "grip": "fist",
+       "phase": "contact"
+      },
+      {
+       "frame": 51,
+       "act": "idle",
+       "hands": {
+        "R": {
+         "local": [
+          0.18,
+          0.72
+         ]
+        }
+       },
+       "grip": "fist",
+       "phase": "follow"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     -1.073,
+     -0.063,
+     0.977
+    ],
+    "end": [
+     -1.073,
+     -0.063,
+     0.977
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [
+    {
+     "id": "near",
+     "kind": "cc0:wooden_crate_01",
+     "state": {},
+     "t0": 0.0,
+     "t1": 2.268
+    },
+    {
+     "id": "dish",
+     "event": "the doctor takes up a forgotten dish",
+     "t0": 0.0,
+     "t1": 2.268,
+     "ease": "smooth"
+    }
+   ],
+   "environment": []
+  },
+  "shot_004": {
+   "characters": {},
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     -1.165,
+     1.407,
+     1.174
+    ],
+    "end": [
+     -1.165,
+     1.407,
+     1.174
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [
+    {
+     "id": "dish",
+     "event": "the dish lies alone in the dark laboratory",
+     "t0": 0.0,
+     "t1": 3.564,
+     "ease": "smooth"
+    }
+   ],
+   "environment": []
+  },
+  "shot_005": {
+   "characters": {
+    "doctor": {
+     "act": "lookSide",
+     "expr": "shock",
+     "t0": 0.0,
+     "t1": 3.05,
+     "anticipation": 0.12,
+     "action": "look",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "idle",
+       "phase": "anticipation"
+      },
+      {
+       "frame": 23,
+       "act": "lookSide",
+       "t": 0.3,
+       "phase": "main"
+      },
+      {
+       "frame": 55,
+       "act": "lookSide",
+       "t": 0.6,
+       "phase": "contact"
+      },
+      {
+       "frame": 69,
+       "act": "think",
+       "phase": "follow"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     -0.97,
+     0.11,
+     1.064
+    ],
+    "end": [
+     -0.97,
+     0.11,
+     1.064
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [
+    {
+     "id": "near",
+     "kind": "chair",
+     "state": {},
+     "t0": 0.0,
+     "t1": 3.05
+    }
+   ],
+   "environment": []
+  },
+  "shot_006": {
+   "characters": {
+    "doctor": {
+     "act": "lookSide",
+     "expr": "shock",
+     "t0": 0.0,
+     "t1": 1.155,
+     "anticipation": 0.12,
+     "action": "look",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "idle",
+       "phase": "anticipation"
+      },
+      {
+       "frame": 9,
+       "act": "lookSide",
+       "t": 0.3,
+       "phase": "main"
+      },
+      {
+       "frame": 21,
+       "act": "lookSide",
+       "t": 0.6,
+       "phase": "contact"
+      },
+      {
+       "frame": 26,
+       "act": "think",
+       "phase": "follow"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     -2.011,
+     1.618,
+     1.561
+    ],
+    "end": [
+     -2.011,
+     1.618,
+     1.561
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [
+    {
+     "id": "dish",
+     "event": "a clear ring shows round the mould in the dish",
+     "t0": 0.0,
+     "t1": 1.155,
+     "ease": "smooth"
+    }
+   ],
+   "environment": []
+  },
+  "shot_007": {
+   "characters": {
+    "doctor": {
+     "act": "point",
+     "expr": "worried",
+     "t0": 0.0,
+     "t1": 3.519,
+     "anticipation": 0.12,
+     "action": "point",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "idle",
+       "hands": {
+        "R": {
+         "local": [
+          0.12,
+          0.62
+         ]
+        }
+       },
+       "grip": "point",
+       "phase": "anticipation"
+      },
+      {
+       "frame": 26,
+       "act": "point",
+       "t": 0.3,
+       "phase": "main"
+      },
+      {
+       "frame": 63,
+       "act": "point",
+       "t": 0.6,
+       "phase": "contact"
+      },
+      {
+       "frame": 79,
+       "act": "talk",
+       "phase": "follow"
+      }
+     ]
+    },
+    "helper": {
+     "act": "shrug",
+     "expr": "smirk",
+     "t0": 0.0,
+     "t1": 3.519,
+     "anticipation": 0.12
+    }
+   },
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     1.543,
+     2.355,
+     0.947
+    ],
+    "end": [
+     1.543,
+     2.355,
+     0.947
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [
+    {
+     "id": "near",
+     "kind": "cc0:wooden_crate_01",
+     "state": {},
+     "t0": 0.0,
+     "t1": 3.519
+    }
+   ],
+   "environment": []
+  },
+  "shot_008": {
+   "characters": {
+    "doctor": {
+     "act": "idle",
+     "expr": "neutral",
+     "t0": 0.0,
+     "t1": 4.659,
+     "anticipation": 0.12
+    }
+   },
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     -0.868,
+     1.328,
+     1.503
+    ],
+    "end": [
+     -0.868,
+     1.328,
+     1.503
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [
+    {
+     "id": "dish",
+     "event": "the camera moves over the dish and shows the clear ring",
+     "t0": 0.0,
+     "t1": 4.659,
+     "ease": "smooth"
+    }
+   ],
+   "environment": []
+  },
+  "shot_009": {
+   "characters": {
+    "doctor": {
+     "act": "idle",
+     "expr": "grin",
+     "t0": 0.0,
+     "t1": 3.532,
+     "anticipation": 0.12,
+     "action": "hold_up",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "idle",
+       "hands": {
+        "R": {
+         "local": [
+          0.2,
+          0.7
+         ]
+        }
+       },
+       "grip": "fist",
+       "phase": "anticipation"
+      },
+      {
+       "frame": 26,
+       "act": "idle",
+       "hands": {
+        "R": {
+         "local": [
+          0.34,
+          1.05
+         ]
+        }
+       },
+       "grip": "fist",
+       "phase": "main"
+      },
+      {
+       "frame": 64,
+       "act": "idle",
+       "hands": {
+        "R": {
+         "local": [
+          0.33,
+          1.12
+         ]
+        }
+       },
+       "grip": "fist",
+       "phase": "contact"
+      },
+      {
+       "frame": 79,
+       "act": "proud",
+       "hands": {
+        "R": {
+         "local": [
+          0.33,
+          1.08
+         ]
+        }
+       },
+       "grip": "fist",
+       "phase": "follow"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     1.872,
+     -0.291,
+     1.266
+    ],
+    "end": [
+     1.872,
+     -0.291,
+     1.266
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [],
+   "environment": []
+  },
+  "shot_010": {
+   "characters": {
+    "child": {
+     "act": "cheer",
+     "expr": "happy",
+     "t0": 0.0,
+     "t1": 3.635,
+     "anticipation": 0.12,
+     "action": "cheer",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "crouch",
+       "expr": "happy",
+       "t": 0.3,
+       "phase": "anticipation"
+      },
+      {
+       "frame": 27,
+       "act": "cheer",
+       "expr": "happy",
+       "t": 0.3,
+       "phase": "main"
+      },
+      {
+       "frame": 65,
+       "act": "cheer",
+       "expr": "happy",
+       "t": 0.5,
+       "phase": "contact"
+      },
+      {
+       "frame": 82,
+       "act": "bounce",
+       "expr": "happy",
+       "phase": "follow"
+      }
+     ]
+    },
+    "nurse": {
+     "act": "idle",
+     "expr": "happy",
+     "t0": 0.0,
+     "t1": 3.635,
+     "anticipation": 0.12
+    }
+   },
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     -1.524,
+     -0.456,
+     1.098
+    ],
+    "end": [
+     -1.524,
+     -0.456,
+     1.098
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [],
+   "environment": []
+  },
+  "shot_011": {
+   "characters": {
+    "doctor": {
+     "act": "idle",
+     "expr": "proud",
+     "t0": 0.0,
+     "t1": 4.84,
+     "anticipation": 0.12,
+     "action": "hold_up",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "idle",
+       "hands": {
+        "R": {
+         "local": [
+          0.2,
+          0.7
+         ]
+        }
+       },
+       "grip": "fist",
+       "phase": "anticipation"
+      },
+      {
+       "frame": 36,
+       "act": "idle",
+       "hands": {
+        "R": {
+         "local": [
+          0.34,
+          1.05
+         ]
+        }
+       },
+       "grip": "fist",
+       "phase": "main"
+      },
+      {
+       "frame": 87,
+       "act": "idle",
+       "hands": {
+        "R": {
+         "local": [
+          0.33,
+          1.12
+         ]
+        }
+       },
+       "grip": "fist",
+       "phase": "contact"
+      },
+      {
+       "frame": 109,
+       "act": "proud",
+       "hands": {
+        "R": {
+         "local": [
+          0.33,
+          1.08
+         ]
+        }
+       },
+       "grip": "fist",
+       "phase": "follow"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     1.751,
+     0.714,
+     1.251
+    ],
+    "end": [
+     1.751,
+     0.714,
+     1.251
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [],
+   "environment": []
+  }
+ }
+}

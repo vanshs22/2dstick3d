@@ -1,0 +1,243 @@
+{
+ "hall": {
+  "id": "hall",
+  "summary": "iron-and-glass exhibition hall",
+  "template": "env",
+  "template_opts": {
+   "env": {
+    "kind": "exhibition_hall",
+    "opts": {},
+    "clear": []
+   },
+   "clear_view": false
+  },
+  "light": "hall_daylight",
+  "sources": [
+   "daylight"
+  ],
+  "ambience": "hall",
+  "seed": 7,
+  "assets": [],
+  "states": [
+   {
+    "id": "hoist",
+    "kind": "hoist",
+    "location": "hall",
+    "at": [
+     0,
+     0
+    ],
+    "opts": {
+     "p": 4.9,
+     "rope": "taut"
+    },
+    "need": "hoist"
+   }
+  ],
+  "subjects": {
+   "otis": [
+    [
+     1.713,
+     13.357,
+     5.9
+    ],
+    [
+     2.713,
+     13.857,
+     7.12
+    ]
+   ],
+   "otis#2": [
+    [
+     1.433,
+     13.357,
+     5.66
+    ],
+    [
+     2.993,
+     13.857,
+     7.14
+    ]
+   ],
+   "crowd": [
+    [
+     -0.74,
+     9.71,
+     0.0
+    ],
+    [
+     2.9,
+     11.05,
+     1.882
+    ]
+   ],
+   "hoist.spring": [
+    [
+     -1.022,
+     13.965,
+     7.378
+    ],
+    [
+     1.022,
+     14.115,
+     7.663
+    ]
+   ],
+   "cutter": [
+    [
+     2.16,
+     13.17,
+     5.61
+    ],
+    [
+     3.4,
+     13.67,
+     7.09
+    ]
+   ],
+   "otis#3": [
+    [
+     1.713,
+     13.357,
+     5.3
+    ],
+    [
+     2.713,
+     13.857,
+     7.16
+    ]
+   ],
+   "hoist.pawl": [
+    [
+     -1.153,
+     13.98,
+     7.359
+    ],
+    [
+     1.153,
+     14.1,
+     7.421
+    ]
+   ]
+  }
+ },
+ "warehouse": {
+  "id": "warehouse",
+  "summary": "a dim brick warehouse",
+  "template": "env",
+  "template_opts": {
+   "env": {
+    "kind": "factory",
+    "opts": {
+     "night": true,
+     "d": 26
+    },
+    "clear": []
+   },
+   "clear_view": false
+  },
+  "light": "dramatic_interior",
+  "sources": [
+   "daylight"
+  ],
+  "ambience": "factory",
+  "seed": 7,
+  "assets": [],
+  "states": [
+   {
+    "id": "bad",
+    "kind": "hoist",
+    "location": "warehouse",
+    "at": [
+     0,
+     0
+    ],
+    "opts": {
+     "p": 2.3,
+     "h": 5.3,
+     "rope": "broken",
+     "safety": false,
+     "staging": false,
+     "load": 4
+    },
+    "need": "bad"
+   }
+  ],
+  "subjects": {
+   "bad": [
+    [
+     -1.89,
+     6.987,
+     -0.055
+    ],
+    [
+     2.68,
+     9.89,
+     5.57
+    ]
+   ],
+   "hand": [
+    [
+     -1.46,
+     6.51,
+     0.6
+    ],
+    [
+     -0.46,
+     7.01,
+     1.82
+    ]
+   ]
+  }
+ },
+ "lobby": {
+  "id": "lobby",
+  "summary": "a lift lobby today",
+  "template": "env",
+  "template_opts": {
+   "env": {
+    "kind": "office_modern",
+    "opts": {},
+    "clear": []
+   },
+   "clear_view": false
+  },
+  "light": "cool_interior",
+  "sources": [
+   "daylight"
+  ],
+  "ambience": "modern",
+  "seed": 7,
+  "assets": [],
+  "states": [
+   {
+    "id": "lift",
+    "kind": "lift_modern",
+    "location": "lobby",
+    "at": [
+     0,
+     0
+    ],
+    "opts": {
+     "open": 0.9
+    },
+    "need": "lift"
+   }
+  ],
+  "year": 2024,
+  "subjects": {
+   "rider": [
+    [
+     -0.55,
+     3.29,
+     0.63
+    ],
+    [
+     0.45,
+     3.79,
+     1.85
+    ]
+   ]
+  }
+ }
+}

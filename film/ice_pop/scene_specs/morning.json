@@ -1,0 +1,343 @@
+{
+ "id": "morning",
+ "template": "env",
+ "theme": "dawn",
+ "seed": 7,
+ "res": [
+  360,
+  640
+ ],
+ "samples": 24,
+ "subjects": {
+  "drink": [
+   [
+    1.303,
+    8.929,
+    0.773
+   ],
+   [
+    1.466,
+    9.092,
+    1.146
+   ]
+  ],
+  "boy": [
+   [
+    0.22,
+    8.43,
+    0.439
+   ],
+   [
+    1.22,
+    8.93,
+    1.269
+   ]
+  ],
+  "boy#2": [
+   [
+    0.1,
+    8.79,
+    0.453
+   ],
+   [
+    1.1,
+    9.29,
+    1.283
+   ]
+  ]
+ },
+ "assets": [
+  {
+   "kind": "crate",
+   "at": [
+    1.68,
+    9.04
+   ],
+   "yaw": 0,
+   "z": -0.007,
+   "opts": {},
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  },
+  {
+   "kind": "soda_glass",
+   "at": [
+    1.384,
+    9.01
+   ],
+   "yaw": 0,
+   "z": 0.773,
+   "opts": {
+    "frozen": true
+   },
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  }
+ ],
+ "shots": [
+  {
+   "id": "shot_001",
+   "shot": "CU",
+   "subject": "drink",
+   "purpose": "oddity: The ice pop was invented by a boy who forgot to clean up.",
+   "camera": {
+    "loc": [
+     1.384,
+     7.995,
+     1.03
+    ],
+    "target": [
+     1.384,
+     9.01,
+     0.959
+    ],
+    "lens": 40,
+    "fstop": 2.8,
+    "focus": 1.017
+   },
+   "faces": [],
+   "also": [
+    "boy"
+   ],
+   "assets": [],
+   "narration": "The ice pop was invented by a boy who forgot to clean up.",
+   "chars": [
+    {
+     "id": "boy",
+     "act": "lookSide",
+     "expr": "surprised",
+     "t": 0.3,
+     "action": "look",
+     "phase": "main",
+     "pos": [
+      0.72,
+      8.68,
+      0.031
+     ],
+     "face": [
+      1.384,
+      9.01
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_005",
+   "shot": "MCU",
+   "subject": "boy",
+   "purpose": "worse: By morning, it was solid ice, with the stick stuck right in the middle",
+   "camera": {
+    "loc": [
+     2.496,
+     8.103,
+     0.886
+    ],
+    "target": [
+     0.747,
+     8.763,
+     0.854
+    ],
+    "lens": 24,
+    "fstop": 3.2,
+    "focus": 1.867
+   },
+   "faces": [],
+   "also": [],
+   "assets": [
+    {
+     "id": "near",
+     "kind": "milk_churn",
+     "at": [
+      1.32,
+      8.08
+     ],
+     "z": 0.05,
+     "yaw": 0,
+     "opts": {}
+    }
+   ],
+   "narration": "By morning, it was solid ice, with the stick stuck right in the middle.",
+   "chars": [
+    {
+     "id": "boy",
+     "act": "lookSide",
+     "expr": "surprised",
+     "t": 0.3,
+     "action": "look",
+     "phase": "main",
+     "pos": [
+      0.72,
+      8.68,
+      0.031
+     ],
+     "face": [
+      1.384,
+      9.01
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_006",
+   "shot": "ECU",
+   "subject": "drink",
+   "purpose": "worse: By morning, it was solid ice, with the stick stuck right in the middle",
+   "camera": {
+    "loc": [
+     1.384,
+     8.105,
+     1.185
+    ],
+    "target": [
+     1.384,
+     9.01,
+     0.959
+    ],
+    "lens": 50,
+    "fstop": 4,
+    "focus": 0.933
+   },
+   "faces": [],
+   "also": [
+    "boy"
+   ],
+   "assets": [],
+   "narration": "By morning, it was solid ice, with the stick stuck right in the middle.",
+   "chars": [
+    {
+     "id": "boy",
+     "act": "lookSide",
+     "expr": "surprised",
+     "t": 0.3,
+     "action": "look",
+     "phase": "main",
+     "pos": [
+      0.72,
+      8.68,
+      0.031
+     ],
+     "face": [
+      1.384,
+      9.01
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_007",
+   "shot": "MS",
+   "subject": "drink",
+   "purpose": "you_see: You see, freezing water grips wood like glue. The stick had become a h",
+   "camera": {
+    "loc": [
+     1.384,
+     8.019,
+     1.029
+    ],
+    "target": [
+     1.384,
+     9.01,
+     0.959
+    ],
+    "lens": 28,
+    "fstop": 4,
+    "focus": 0.993
+   },
+   "faces": [],
+   "also": [
+    "boy"
+   ],
+   "assets": [],
+   "narration": "You see, freezing water grips wood like glue. The stick had become a handle.",
+   "chars": [
+    {
+     "id": "boy",
+     "act": "think",
+     "expr": "surprised",
+     "t": 0.4,
+     "pos": [
+      0.72,
+      8.68,
+      0.031
+     ],
+     "face": [
+      1.384,
+      9.01
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_008",
+   "shot": "MCU",
+   "subject": "boy#2",
+   "purpose": "answer: So he pulled, and the whole drink came out in one piece. Then he licke",
+   "camera": {
+    "loc": [
+     -1.28,
+     6.452,
+     0.7
+    ],
+    "target": [
+     0.6,
+     9.04,
+     0.868
+    ],
+    "lens": 32,
+    "fstop": 3.2,
+    "focus": 3.206
+   },
+   "faces": [],
+   "also": [
+    "boy"
+   ],
+   "assets": [],
+   "narration": "So he pulled, and the whole drink came out in one piece. Then he licked it.",
+   "chars": [
+    {
+     "id": "boy",
+     "act": "idle",
+     "expr": "shock",
+     "hands": {
+      "R": {
+       "local": [
+        0.34,
+        1.05
+       ]
+      }
+     },
+     "grip": "fist",
+     "held": {
+      "kind": "ice_pop",
+      "hand": "R",
+      "deg": 0
+     },
+     "action": "hold_up",
+     "phase": "main",
+     "pos": [
+      0.6,
+      9.04,
+      0.045
+     ],
+     "face": [
+      -0.6,
+      6.44
+     ]
+    }
+   ]
+  }
+ ],
+ "cast_dir": "/home/user/2dstick3d/film/ice_pop/cast",
+ "zfight_fix": false,
+ "zfight": false,
+ "scene_gate": false,
+ "bounds": null,
+ "env": {
+  "kind": "farm",
+  "opts": {},
+  "clear": []
+ },
+ "clear_view": false
+}

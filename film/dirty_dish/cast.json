@@ -1,0 +1,54 @@
+{
+ "doctor": {
+  "who": "man",
+  "cast": {
+   "era": "1920s",
+   "outfit": "scientist",
+   "body": {
+    "hairCol": "#8a8580",
+    "seed": "fleming",
+    "hair": "curly",
+    "skin": 0.25
+   }
+  }
+ },
+ "helper": {
+  "who": "man",
+  "cast": {
+   "era": "1920s",
+   "outfit": "clerk",
+   "body": {
+    "hairCol": "#2a2018",
+    "seed": "helper",
+    "hair": "curly",
+    "skin": 0.78
+   }
+  }
+ },
+ "nurse": {
+  "who": "youngwoman",
+  "cast": {
+   "era": "1920s",
+   "outfit": "lady",
+   "body": {
+    "hairCol": "#a8442a",
+    "seed": "nurse",
+    "hair": "bun",
+    "skin": 0.2
+   }
+  }
+ },
+ "child": {
+  "who": "kid",
+  "cast": {
+   "era": "1920s",
+   "outfit": "girl_child",
+   "body": {
+    "hairCol": "#e0b050",
+    "seed": "sickgirl",
+    "hair": "pigtails",
+    "skin": 0.35
+   }
+  }
+ }
+}

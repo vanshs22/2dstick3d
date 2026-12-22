@@ -161,7 +161,7 @@ def stand(P, cid, d, taken, lead):
         if d.get('side'): cost += (np.sign(rel[:, 0]) != dict(left=-1, right=1).get(d['side'], np.sign(rel[:, 0]))) * 3
         k = int(np.argmin(cost)); k0 = k
         for _ in range(d.get('alt', 0)): cost = cost + 4 * (np.hypot(*(cells - cells[k]).T) < .7); k = int(np.argmin(cost))
-        if gap[k] > 1.35 and d.get('alt'): k = k0
+        if gap[k] > (1.35 if d.get('tall', 1) > .9 else max(.5, gap[k0] + .05)) and d.get('alt'): k = k0   # another place for the camera's sake must still be within a child's arm
         if gap[k] > 1.35: raise SystemExit(f"{cid} cannot get to '{d['at']}' in '{P.id}': nearest free floor is {gap[k]:.1f} m away")
         return [*map(float, cells[k]), float(g[k])]
     if d.get('at') in lead: base = np.array(lead[d['at']][:2]) + np.array([-.95 if lead[d['at']][0] >= stage[0] else .95, .1])

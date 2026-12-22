@@ -17,3 +17,4 @@ skill/rick-stickman-blender/film_spec/*_cast/dump*
 skill/rick-stickman-blender/assets/probes/
 film/*/cast/dump*
 film/*/probe_jobs.json
+film/*/cast/

@@ -1,0 +1,267 @@
+{
+ "otis": {
+  "id": "otis",
+  "role": "",
+  "costume": "inventor",
+  "cast": {
+   "era": "1850s",
+   "outfit": "inventor",
+   "body": {
+    "hairCol": "#3a2a22",
+    "seed": "otis_inventor",
+    "hair": "buzz",
+    "skin": 0.7
+   }
+  },
+  "who": "man",
+  "age_range": "adult",
+  "height_m": 1.75,
+  "personality": "",
+  "emotional_range": "",
+  "distinctive": "inventor",
+  "period_context": "1854, New York City, USA; wardrobe era today"
+ },
+ "cutter": {
+  "id": "cutter",
+  "role": "",
+  "costume": "worker",
+  "cast": {
+   "era": "1850s",
+   "outfit": "worker",
+   "body": {
+    "hairCol": "#3a2a22",
+    "seed": "otis_cutter",
+    "hair": "curly",
+    "skin": 0.56
+   }
+  },
+  "who": "man",
+  "age_range": "adult",
+  "height_m": 1.75,
+  "personality": "",
+  "emotional_range": "",
+  "distinctive": "worker",
+  "period_context": "1854, New York City, USA; wardrobe era today"
+ },
+ "hand": {
+  "id": "hand",
+  "role": "",
+  "costume": "worker",
+  "cast": {
+   "era": "1850s",
+   "outfit": "worker",
+   "body": {
+    "hairCol": "#6a4a2a",
+    "seed": "otis_worker",
+    "hair": "curly",
+    "skin": 0.41
+   }
+  },
+  "who": "man",
+  "age_range": "adult",
+  "height_m": 1.75,
+  "personality": "",
+  "emotional_range": "",
+  "distinctive": "worker",
+  "period_context": "1854, New York City, USA; wardrobe era today"
+ },
+ "lady": {
+  "id": "lady",
+  "role": "",
+  "costume": "lady",
+  "cast": {
+   "era": "1850s",
+   "outfit": "lady",
+   "body": {
+    "hairCol": "#3a2a22",
+    "seed": "otis_lady",
+    "hair": "wave",
+    "skin": 0.46
+   }
+  },
+  "who": "youngwoman",
+  "age_range": "adult",
+  "height_m": 1.75,
+  "personality": "",
+  "emotional_range": "",
+  "distinctive": "lady",
+  "period_context": "1854, New York City, USA; wardrobe era today"
+ },
+ "gent": {
+  "id": "gent",
+  "role": "",
+  "costume": "gentleman",
+  "cast": {
+   "era": "1850s",
+   "outfit": "gentleman",
+   "body": {
+    "hairCol": "#3a2a22",
+    "seed": "otis_gentleman",
+    "hair": "curly",
+    "skin": 0.4
+   }
+  },
+  "who": "man",
+  "age_range": "adult",
+  "height_m": 1.75,
+  "personality": "",
+  "emotional_range": "",
+  "distinctive": "gentleman",
+  "period_context": "1854, New York City, USA; wardrobe era today"
+ },
+ "rose": {
+  "id": "rose",
+  "role": "",
+  "costume": "lady_rose",
+  "cast": {
+   "era": "1850s",
+   "outfit": "lady_rose",
+   "body": {
+    "hairCol": "#c08a4a",
+    "seed": "otis_rose lady",
+    "hair": "wave",
+    "skin": 0.83
+   }
+  },
+  "who": "youngwoman",
+  "age_range": "adult",
+  "height_m": 1.75,
+  "personality": "",
+  "emotional_range": "",
+  "distinctive": "lady_rose",
+  "period_context": "1854, New York City, USA; wardrobe era today"
+ },
+ "dandy": {
+  "id": "dandy",
+  "role": "",
+  "costume": "dandy",
+  "cast": {
+   "era": "1850s",
+   "outfit": "dandy",
+   "body": {
+    "hairCol": "#3a2a22",
+    "seed": "otis_dandy",
+    "hair": "part",
+    "skin": 0.38
+   }
+  },
+  "who": "man",
+  "age_range": "adult",
+  "height_m": 1.75,
+  "personality": "",
+  "emotional_range": "",
+  "distinctive": "dandy",
+  "period_context": "1854, New York City, USA; wardrobe era today"
+ },
+ "kid": {
+  "id": "kid",
+  "role": "",
+  "costume": "child",
+  "cast": {
+   "era": "1850s",
+   "outfit": "child",
+   "body": {
+    "hairCol": "#3a2a22",
+    "seed": "otis_kid",
+    "hair": "curly",
+    "skin": 0.33
+   }
+  },
+  "who": "kid",
+  "age_range": "adult",
+  "height_m": 1.75,
+  "personality": "",
+  "emotional_range": "",
+  "distinctive": "child",
+  "period_context": "1854, New York City, USA; wardrobe era today"
+ },
+ "porter": {
+  "id": "porter",
+  "role": "",
+  "costume": "worker",
+  "cast": {
+   "era": "1850s",
+   "outfit": "worker",
+   "body": {
+    "hairCol": "#3a2a22",
+    "seed": "otis_porter",
+    "hair": "part",
+    "skin": 0.8
+   }
+  },
+  "who": "man",
+  "age_range": "adult",
+  "height_m": 1.75,
+  "personality": "",
+  "emotional_range": "",
+  "distinctive": "worker",
+  "period_context": "1854, New York City, USA; wardrobe era today"
+ },
+ "showman": {
+  "id": "showman",
+  "role": "",
+  "costume": "showman",
+  "cast": {
+   "era": "1850s",
+   "outfit": "showman",
+   "body": {
+    "hairCol": "#3a2a22",
+    "seed": "otis_showman",
+    "hair": "slick",
+    "skin": 0.71
+   }
+  },
+  "who": "man",
+  "age_range": "adult",
+  "height_m": 1.75,
+  "personality": "",
+  "emotional_range": "",
+  "distinctive": "showman",
+  "period_context": "1854, New York City, USA; wardrobe era today"
+ },
+ "clerk": {
+  "id": "clerk",
+  "role": "",
+  "costume": "gentleman",
+  "cast": {
+   "era": "1850s",
+   "outfit": "gentleman",
+   "body": {
+    "hairCol": "#8a8a8a",
+    "seed": "otis_clerk",
+    "hair": "part",
+    "skin": 0.62
+   }
+  },
+  "who": "man",
+  "age_range": "adult",
+  "height_m": 1.75,
+  "personality": "",
+  "emotional_range": "",
+  "distinctive": "gentleman",
+  "period_context": "1854, New York City, USA; wardrobe era today"
+ },
+ "rider": {
+  "id": "rider",
+  "year": 2024,
+  "role": "",
+  "costume": "blazer",
+  "cast": {
+   "era": "today",
+   "outfit": "blazer",
+   "body": {
+    "hairCol": "#3a2a22",
+    "seed": "otis_passenger",
+    "hair": "ponytail",
+    "skin": 0.56
+   }
+  },
+  "who": "youngwoman",
+  "age_range": "adult",
+  "height_m": 1.75,
+  "personality": "",
+  "emotional_range": "",
+  "distinctive": "blazer",
+  "period_context": "1854, New York City, USA; wardrobe era today"
+ }
+}

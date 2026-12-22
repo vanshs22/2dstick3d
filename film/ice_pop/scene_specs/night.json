@@ -1,0 +1,92 @@
+{
+ "id": "night",
+ "template": "env",
+ "theme": "night",
+ "seed": 7,
+ "res": [
+  360,
+  640
+ ],
+ "samples": 24,
+ "subjects": {
+  "drink": [
+   [
+    1.303,
+    8.929,
+    0.773
+   ],
+   [
+    1.466,
+    9.092,
+    1.146
+   ]
+  ]
+ },
+ "assets": [
+  {
+   "kind": "crate",
+   "at": [
+    1.68,
+    9.04
+   ],
+   "yaw": 0,
+   "z": -0.007,
+   "opts": {},
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  },
+  {
+   "kind": "soda_glass",
+   "at": [
+    1.384,
+    9.01
+   ],
+   "yaw": 0,
+   "z": 0.773,
+   "opts": {},
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  }
+ ],
+ "shots": [
+  {
+   "id": "shot_004",
+   "shot": "WS",
+   "subject": "drink",
+   "purpose": "worse: That night, the cold came down like a hammer. Nobody came back for the",
+   "camera": {
+    "loc": [
+     1.384,
+     8.217,
+     1.015
+    ],
+    "target": [
+     1.384,
+     9.016,
+     1.038
+    ],
+    "lens": 20,
+    "fstop": 8,
+    "focus": 0.795
+   },
+   "faces": [],
+   "also": [],
+   "assets": [],
+   "narration": "That night, the cold came down like a hammer. Nobody came back for the glass.",
+   "chars": []
+  }
+ ],
+ "cast_dir": "/home/user/2dstick3d/film/ice_pop/cast",
+ "zfight_fix": false,
+ "zfight": false,
+ "scene_gate": false,
+ "bounds": null,
+ "env": {
+  "kind": "farm",
+  "opts": {},
+  "clear": []
+ },
+ "clear_view": false
+}

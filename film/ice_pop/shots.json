@@ -1,0 +1,1478 @@
+{
+ "shots": [
+  {
+   "id": "shot_001",
+   "start": 0.0,
+   "duration": 3.069,
+   "scene": "morning",
+   "location": "morning",
+   "purpose": "oddity: The ice pop was invented by a boy who forgot to clean up.",
+   "visual_objective": "oddity: The ice pop was invented by a boy who forgot to clean up.",
+   "subject": "drink",
+   "size": "CU",
+   "shot": "CU",
+   "angle": "eye",
+   "movement": "none",
+   "camera": {
+    "loc": [
+     1.384,
+     7.995,
+     1.03
+    ],
+    "tgt": [
+     1.384,
+     9.01,
+     0.959
+    ],
+    "lens": 40,
+    "fstop": 2.8,
+    "focus": 1.017
+   },
+   "camera_notes": [],
+   "characters": {
+    "boy": {
+     "act": "lookSide",
+     "expr": "surprised",
+     "t": 0.3,
+     "action": "look",
+     "phase": "main",
+     "pos": [
+      0.72,
+      8.68,
+      0.031
+     ],
+     "face": [
+      1.384,
+      9.01
+     ]
+    }
+   },
+   "state": {},
+   "must_see": [
+    "drink",
+    "boy"
+   ],
+   "keys": [],
+   "craft": [],
+   "light_mod": null,
+   "sfx_fx": null,
+   "time_curve": null,
+   "still": null,
+   "camera_path": [
+    {
+     "t": 0.0,
+     "loc": [
+      1.384,
+      7.995,
+      1.03
+     ],
+     "tgt": [
+      1.384,
+      9.01,
+      0.959
+     ],
+     "lens": 40.0,
+     "focus": 1.017,
+     "pull": false
+    },
+    {
+     "t": 1.47,
+     "loc": [
+      2.622,
+      5.114,
+      0.734
+     ],
+     "tgt": [
+      0.84,
+      8.767,
+      1.074
+     ],
+     "lens": 32.0,
+     "focus": 4.045,
+     "pull": true
+    }
+   ],
+   "settle": false,
+   "energy": 4,
+   "speaker": null,
+   "fx": [
+    {
+     "kind": "glint",
+     "t": 0.25,
+     "on": "drink",
+     "pos": [
+      1.384,
+      9.01,
+      1.052
+     ]
+    }
+   ],
+   "talk": [],
+   "audio_lead": 0.0,
+   "camera_end": null,
+   "assets": [],
+   "spoken": "The ice pop was invented by a boy who forgot to clean up.",
+   "notice": "",
+   "understand": "a glass of red ice stands with a stick in it",
+   "change": "",
+   "char_scale": 1.2,
+   "composition": "CU subject at (0.5, 0.5)",
+   "transition": "cut",
+   "lighting": "dawn",
+   "narration": "The ice pop was invented by a boy who forgot to clean up.",
+   "overlay": null,
+   "narration_i": 0,
+   "holds": [],
+   "narration_relation": "illustrates",
+   "visual_event": "a glass of red ice stands with a stick in it",
+   "sfx": [
+    "bright sting@0.2"
+   ],
+   "emotion": "calm, warm",
+   "role": "oddity",
+   "action": {
+    "agent": "boy",
+    "act": "lookSide",
+    "object": "drink",
+    "event": "a glass of red ice stands with a stick in it"
+   }
+  },
+  {
+   "id": "shot_002",
+   "start": 3.069,
+   "duration": 3.234,
+   "scene": "yard",
+   "location": "yard",
+   "purpose": "setup: He was eleven, and stirring himself a soda with a wooden stick.",
+   "visual_objective": "setup: He was eleven, and stirring himself a soda with a wooden stick.",
+   "subject": "boy",
+   "size": "MS",
+   "shot": "MWS",
+   "angle": "eye",
+   "movement": "none",
+   "camera": {
+    "loc": [
+     1.603,
+     6.027,
+     0.733
+    ],
+    "tgt": [
+     0.963,
+     9.041,
+     0.727
+    ],
+    "lens": 32,
+    "fstop": 5.6,
+    "focus": 3.068
+   },
+   "camera_notes": [],
+   "characters": {
+    "boy": {
+     "act": "lean",
+     "expr": "happy",
+     "roll": 6,
+     "hands": {
+      "R": [
+       1.303,
+       9.04,
+       0.773
+      ]
+     },
+     "grip": "fist",
+     "action": "operate",
+     "phase": "contact",
+     "pos": [
+      0.96,
+      9.04,
+      0.047
+     ],
+     "face": [
+      1.384,
+      9.01
+     ]
+    }
+   },
+   "state": {},
+   "must_see": [
+    "boy"
+   ],
+   "keys": [],
+   "craft": [],
+   "light_mod": null,
+   "sfx_fx": null,
+   "time_curve": null,
+   "still": null,
+   "camera_path": [
+    {
+     "t": 0.0,
+     "loc": [
+      1.603,
+      6.027,
+      0.733
+     ],
+     "tgt": [
+      0.963,
+      9.041,
+      0.727
+     ],
+     "lens": 32.0,
+     "focus": 3.068,
+     "pull": false
+    },
+    {
+     "t": 1.61,
+     "loc": [
+      1.841,
+      8.073,
+      1.032
+     ],
+     "tgt": [
+      1.384,
+      9.01,
+      0.959
+     ],
+     "lens": 40.0,
+     "focus": 1.045,
+     "pull": false
+    }
+   ],
+   "settle": false,
+   "energy": 2,
+   "speaker": null,
+   "fx": [],
+   "talk": [],
+   "audio_lead": 0.0,
+   "camera_end": null,
+   "assets": [
+    {
+     "id": "near",
+     "kind": "milk_churn",
+     "at": [
+      0.72,
+      7.6
+     ],
+     "z": 0.028,
+     "yaw": 0,
+     "opts": {}
+    }
+   ],
+   "spoken": "He was eleven, and stirring himself a soda with a wooden stick.",
+   "notice": "",
+   "understand": "the boy stirs a drink on a crate",
+   "change": "",
+   "char_scale": 1.2,
+   "composition": "MWS subject at (0.5, 0.5)",
+   "transition": "dissolve",
+   "lighting": "warm_afternoon",
+   "narration": "He was eleven, and stirring himself a soda with a wooden stick.",
+   "overlay": null,
+   "narration_i": 1,
+   "holds": [],
+   "narration_relation": "illustrates",
+   "visual_event": "the boy stirs a drink on a crate",
+   "sfx": [
+    "stir spoon@0.2",
+    "stir spoon@1.1"
+   ],
+   "emotion": "calm, warm",
+   "role": "setup",
+   "action": {
+    "agent": "boy",
+    "act": "lean",
+    "object": "drink",
+    "event": "the boy stirs a drink on a crate"
+   }
+  },
+  {
+   "id": "shot_003",
+   "start": 6.303,
+   "duration": 5.068,
+   "scene": "yard",
+   "location": "yard",
+   "purpose": "question: Then he got bored and wandered off. So how does a forgotten drink end ",
+   "visual_objective": "question: Then he got bored and wandered off. So how does a forgotten drink end ",
+   "subject": "boy#2",
+   "size": "WS",
+   "shot": "WS",
+   "angle": "eye",
+   "movement": "none",
+   "camera": {
+    "loc": [
+     -1.938,
+     7.033,
+     0.731
+    ],
+    "tgt": [
+     -0.477,
+     9.043,
+     0.935
+    ],
+    "lens": 20,
+    "fstop": 8,
+    "focus": 2.488
+   },
+   "camera_notes": [],
+   "characters": {
+    "boy": {
+     "act": "walk",
+     "expr": "tired",
+     "t": 0.25,
+     "action": "walk",
+     "phase": "main",
+     "pos": [
+      -0.48,
+      9.04,
+      0.055
+     ],
+     "face": [
+      -3.48,
+      9.64
+     ]
+    }
+   },
+   "state": {},
+   "must_see": [
+    "boy#2",
+    "boy"
+   ],
+   "keys": [],
+   "craft": [],
+   "light_mod": null,
+   "sfx_fx": null,
+   "time_curve": null,
+   "still": null,
+   "camera_path": [
+    {
+     "t": 0.0,
+     "loc": [
+      -1.938,
+      7.033,
+      0.731
+     ],
+     "tgt": [
+      -0.477,
+      9.043,
+      0.935
+     ],
+     "lens": 20.0,
+     "focus": 2.488,
+     "pull": false
+    },
+    {
+     "t": 1.85,
+     "loc": [
+      -2.147,
+      6.745,
+      0.853
+     ],
+     "tgt": [
+      -0.388,
+      8.973,
+      0.803
+     ],
+     "lens": 28.0,
+     "focus": 2.837,
+     "pull": false
+    },
+    {
+     "t": 3.45,
+     "loc": [
+      -2.017,
+      5.419,
+      0.733
+     ],
+     "tgt": [
+      -0.48,
+      9.04,
+      0.939
+     ],
+     "lens": 40.0,
+     "focus": 3.938,
+     "pull": false
+    }
+   ],
+   "settle": false,
+   "energy": 3,
+   "speaker": null,
+   "fx": [],
+   "talk": [],
+   "audio_lead": 0.0,
+   "camera_end": null,
+   "assets": [
+    {
+     "id": "near",
+     "kind": "milk_churn",
+     "at": [
+      -1.68,
+      8.44
+     ],
+     "z": -0.006,
+     "yaw": 0,
+     "opts": {}
+    }
+   ],
+   "spoken": "Then he got bored and wandered off. So how does a forgotten drink end up in every freezer in the world?",
+   "notice": "",
+   "understand": "the boy walks off and leaves the glass behind",
+   "change": "",
+   "char_scale": 1.2,
+   "composition": "WS subject at (0.5, 0.5)",
+   "transition": "dissolve",
+   "lighting": "warm_afternoon",
+   "narration": "Then he got bored and wandered off. So how does a forgotten drink end up in every freezer in the world?",
+   "overlay": null,
+   "narration_i": 2,
+   "holds": [],
+   "narration_relation": "illustrates",
+   "visual_event": "the boy walks off and leaves the glass behind",
+   "sfx": [
+    "footsteps on grass@0.1"
+   ],
+   "emotion": "curious, even",
+   "role": "question",
+   "action": {
+    "agent": "boy",
+    "act": "walk",
+    "object": null,
+    "event": "the boy walks off and leaves the glass behind"
+   }
+  },
+  {
+   "id": "shot_004",
+   "start": 11.371,
+   "duration": 4.209,
+   "scene": "night",
+   "location": "night",
+   "purpose": "worse: That night, the cold came down like a hammer. Nobody came back for the",
+   "visual_objective": "worse: That night, the cold came down like a hammer. Nobody came back for the",
+   "subject": "drink",
+   "size": "WS",
+   "shot": "WS",
+   "angle": "eye",
+   "movement": "none",
+   "camera": {
+    "loc": [
+     1.384,
+     8.217,
+     1.015
+    ],
+    "tgt": [
+     1.384,
+     9.016,
+     1.038
+    ],
+    "lens": 20,
+    "fstop": 8,
+    "focus": 0.795
+   },
+   "camera_notes": [],
+   "characters": {},
+   "state": {},
+   "must_see": [
+    "drink"
+   ],
+   "keys": [],
+   "craft": [],
+   "light_mod": null,
+   "sfx_fx": null,
+   "time_curve": null,
+   "still": null,
+   "camera_path": [
+    {
+     "t": 0.0,
+     "loc": [
+      1.384,
+      8.217,
+      1.015
+     ],
+     "tgt": [
+      1.384,
+      9.016,
+      1.038
+     ],
+     "lens": 20.0,
+     "focus": 0.795,
+     "pull": false
+    },
+    {
+     "t": 1.89,
+     "loc": [
+      0.938,
+      8.095,
+      1.03
+     ],
+     "tgt": [
+      1.384,
+      9.01,
+      0.959
+     ],
+     "lens": 28.0,
+     "focus": 1.02,
+     "pull": false
+    }
+   ],
+   "settle": false,
+   "energy": 1,
+   "speaker": null,
+   "fx": [
+    {
+     "kind": "snow",
+     "t": 0.0,
+     "pos": [
+      1.384,
+      8.657,
+      1.5
+     ]
+    }
+   ],
+   "talk": [],
+   "audio_lead": 0.0,
+   "camera_end": null,
+   "assets": [],
+   "spoken": "That night, the cold came down like a hammer. Nobody came back for the glass.",
+   "notice": "",
+   "understand": "the glass stands alone in the dark yard",
+   "change": "",
+   "char_scale": 1.2,
+   "composition": "WS subject at (0.5, 0.5)",
+   "transition": "dissolve",
+   "lighting": "night",
+   "narration": "That night, the cold came down like a hammer. Nobody came back for the glass.",
+   "overlay": null,
+   "narration_i": 3,
+   "holds": [],
+   "narration_relation": "illustrates",
+   "visual_event": "the glass stands alone in the dark yard",
+   "sfx": [],
+   "emotion": "driving, faster",
+   "role": "worse",
+   "action": {
+    "agent": null,
+    "act": "stand",
+    "object": "drink",
+    "event": "the glass stands alone in the dark yard"
+   }
+  },
+  {
+   "id": "shot_005",
+   "start": 15.58,
+   "duration": 1.11,
+   "scene": "morning",
+   "location": "morning",
+   "purpose": "worse: By morning, it was solid ice, with the stick stuck right in the middle",
+   "visual_objective": "worse: By morning, it was solid ice, with the stick stuck right in the middle",
+   "subject": "boy",
+   "size": "MCU",
+   "shot": "MCU",
+   "angle": "eye",
+   "movement": "none",
+   "camera": {
+    "loc": [
+     2.496,
+     8.103,
+     0.886
+    ],
+    "tgt": [
+     0.747,
+     8.763,
+     0.854
+    ],
+    "lens": 24,
+    "fstop": 3.2,
+    "focus": 1.867
+   },
+   "camera_notes": [],
+   "characters": {
+    "boy": {
+     "act": "lookSide",
+     "expr": "surprised",
+     "t": 0.3,
+     "action": "look",
+     "phase": "main",
+     "pos": [
+      0.72,
+      8.68,
+      0.031
+     ],
+     "face": [
+      1.384,
+      9.01
+     ]
+    }
+   },
+   "state": {},
+   "must_see": [
+    "boy"
+   ],
+   "keys": [],
+   "craft": [],
+   "light_mod": null,
+   "sfx_fx": null,
+   "time_curve": null,
+   "still": null,
+   "camera_path": null,
+   "settle": false,
+   "energy": 4,
+   "speaker": null,
+   "fx": [
+    {
+     "kind": "shock",
+     "t": 0.15,
+     "on": "boy",
+     "pos": [
+      0.72,
+      8.68,
+      0.995
+     ]
+    }
+   ],
+   "talk": [],
+   "audio_lead": 0.0,
+   "camera_end": null,
+   "assets": [
+    {
+     "id": "near",
+     "kind": "milk_churn",
+     "at": [
+      1.32,
+      8.08
+     ],
+     "z": 0.05,
+     "yaw": 0,
+     "opts": {}
+    }
+   ],
+   "spoken": "By morning, it was solid",
+   "notice": "",
+   "understand": "the boy finds the glass and his eyes widen",
+   "change": "",
+   "char_scale": 1.2,
+   "composition": "MCU subject at (0.5, 0.5)",
+   "transition": "dissolve",
+   "lighting": "dawn",
+   "narration": "By morning, it was solid ice, with the stick stuck right in the middle.",
+   "overlay": null,
+   "narration_i": 4,
+   "holds": [],
+   "narration_relation": "illustrates",
+   "visual_event": "the boy finds the glass and his eyes widen",
+   "sfx": [
+    "one voice@0.15"
+   ],
+   "emotion": "driving, faster",
+   "role": "worse",
+   "action": {
+    "agent": "boy",
+    "act": "lookSide",
+    "object": null,
+    "event": "the boy finds the glass and his eyes widen"
+   }
+  },
+  {
+   "id": "shot_006",
+   "start": 16.69,
+   "duration": 2.477,
+   "scene": "morning",
+   "location": "morning",
+   "purpose": "worse: By morning, it was solid ice, with the stick stuck right in the middle",
+   "visual_objective": "worse: By morning, it was solid ice, with the stick stuck right in the middle",
+   "subject": "drink",
+   "size": "ECU",
+   "shot": "ECU",
+   "angle": "eye",
+   "movement": "none",
+   "camera": {
+    "loc": [
+     1.384,
+     8.105,
+     1.185
+    ],
+    "tgt": [
+     1.384,
+     9.01,
+     0.959
+    ],
+    "lens": 50,
+    "fstop": 4,
+    "focus": 0.933
+   },
+   "camera_notes": [],
+   "characters": {
+    "boy": {
+     "act": "lookSide",
+     "expr": "surprised",
+     "t": 0.3,
+     "action": "look",
+     "phase": "main",
+     "pos": [
+      0.72,
+      8.68,
+      0.031
+     ],
+     "face": [
+      1.384,
+      9.01
+     ]
+    }
+   },
+   "state": {},
+   "must_see": [
+    "drink"
+   ],
+   "keys": [],
+   "craft": [],
+   "light_mod": null,
+   "sfx_fx": null,
+   "time_curve": null,
+   "still": null,
+   "camera_path": [
+    {
+     "t": 0.0,
+     "loc": [
+      1.384,
+      8.105,
+      1.185
+     ],
+     "tgt": [
+      1.384,
+      9.01,
+      0.959
+     ],
+     "lens": 50.0,
+     "focus": 0.933,
+     "pull": false
+    },
+    {
+     "t": 1.0,
+     "loc": [
+      1.158,
+      8.029,
+      1.03
+     ],
+     "tgt": [
+      1.384,
+      9.01,
+      0.959
+     ],
+     "lens": 28.0,
+     "focus": 1.009,
+     "pull": true
+    }
+   ],
+   "settle": false,
+   "energy": 4,
+   "speaker": null,
+   "fx": [
+    {
+     "kind": "glint",
+     "t": 0.25,
+     "on": "drink",
+     "pos": [
+      1.384,
+      9.01,
+      1.052
+     ]
+    }
+   ],
+   "talk": [],
+   "audio_lead": 0.0,
+   "camera_end": null,
+   "assets": [],
+   "spoken": "ice, with the stick stuck right in the middle.",
+   "notice": "",
+   "understand": "the boy finds the glass and his eyes widen",
+   "change": "",
+   "char_scale": 1.2,
+   "composition": "ECU subject at (0.5, 0.5)",
+   "transition": "cut",
+   "lighting": "dawn",
+   "narration": "By morning, it was solid ice, with the stick stuck right in the middle.",
+   "overlay": null,
+   "narration_i": 4,
+   "holds": [],
+   "narration_relation": "illustrates",
+   "visual_event": "ice stands over the rim round the stick",
+   "sfx": [
+    "bright sting@0.2"
+   ],
+   "emotion": "driving, faster",
+   "role": "worse",
+   "action": {
+    "agent": "boy",
+    "act": "lookSide",
+    "object": "drink",
+    "event": "ice stands over the rim round the stick"
+   }
+  },
+  {
+   "id": "shot_007",
+   "start": 19.167,
+   "duration": 3.915,
+   "scene": "morning",
+   "location": "morning",
+   "purpose": "you_see: You see, freezing water grips wood like glue. The stick had become a h",
+   "visual_objective": "you_see: You see, freezing water grips wood like glue. The stick had become a h",
+   "subject": "drink",
+   "size": "MS",
+   "shot": "MS",
+   "angle": "eye",
+   "movement": "none",
+   "camera": {
+    "loc": [
+     1.384,
+     8.019,
+     1.029
+    ],
+    "tgt": [
+     1.384,
+     9.01,
+     0.959
+    ],
+    "lens": 28,
+    "fstop": 4,
+    "focus": 0.993
+   },
+   "camera_notes": [],
+   "characters": {
+    "boy": {
+     "act": "think",
+     "expr": "surprised",
+     "t": 0.4,
+     "pos": [
+      0.72,
+      8.68,
+      0.031
+     ],
+     "face": [
+      1.384,
+      9.01
+     ]
+    }
+   },
+   "state": {},
+   "must_see": [
+    "drink",
+    "boy"
+   ],
+   "keys": [],
+   "craft": [],
+   "light_mod": null,
+   "sfx_fx": null,
+   "time_curve": null,
+   "still": null,
+   "camera_path": [
+    {
+     "t": 0.0,
+     "loc": [
+      1.384,
+      8.019,
+      1.029
+     ],
+     "tgt": [
+      1.384,
+      9.01,
+      0.959
+     ],
+     "lens": 28.0,
+     "focus": 0.993,
+     "pull": false
+    },
+    {
+     "t": 0.91,
+     "loc": [
+      1.152,
+      8.005,
+      1.031
+     ],
+     "tgt": [
+      1.384,
+      9.01,
+      0.959
+     ],
+     "lens": 40.0,
+     "focus": 1.034,
+     "pull": false
+    },
+    {
+     "t": 2.73,
+     "loc": [
+      2.622,
+      5.114,
+      0.734
+     ],
+     "tgt": [
+      0.84,
+      8.767,
+      1.074
+     ],
+     "lens": 32.0,
+     "focus": 4.045,
+     "pull": true
+    }
+   ],
+   "settle": false,
+   "energy": 2,
+   "speaker": null,
+   "fx": [],
+   "talk": [],
+   "audio_lead": 0.0,
+   "camera_end": null,
+   "assets": [],
+   "spoken": "You see, freezing water grips wood like glue. The stick had become a handle.",
+   "notice": "",
+   "understand": "the ice holds the stick tight",
+   "change": "",
+   "char_scale": 1.2,
+   "composition": "MS subject at (0.5, 0.5)",
+   "transition": "dissolve",
+   "lighting": "dawn",
+   "narration": "You see, freezing water grips wood like glue. The stick had become a handle.",
+   "overlay": null,
+   "narration_i": 5,
+   "holds": [],
+   "narration_relation": "illustrates",
+   "visual_event": "the ice holds the stick tight",
+   "sfx": [],
+   "emotion": "hushed, slow",
+   "role": "you_see",
+   "action": {
+    "agent": "boy",
+    "act": "think",
+    "object": "drink",
+    "event": "the ice holds the stick tight"
+   }
+  },
+  {
+   "id": "shot_008",
+   "start": 23.082,
+   "duration": 3.954,
+   "scene": "morning",
+   "location": "morning",
+   "purpose": "answer: So he pulled, and the whole drink came out in one piece. Then he licke",
+   "visual_objective": "answer: So he pulled, and the whole drink came out in one piece. Then he licke",
+   "subject": "boy#2",
+   "size": "MCU",
+   "shot": "MCU",
+   "angle": "eye",
+   "movement": "none",
+   "camera": {
+    "loc": [
+     -1.28,
+     6.452,
+     0.7
+    ],
+    "tgt": [
+     0.6,
+     9.04,
+     0.868
+    ],
+    "lens": 32,
+    "fstop": 3.2,
+    "focus": 3.206
+   },
+   "camera_notes": [],
+   "characters": {
+    "boy": {
+     "act": "idle",
+     "expr": "shock",
+     "hands": {
+      "R": {
+       "local": [
+        0.34,
+        1.05
+       ]
+      }
+     },
+     "grip": "fist",
+     "held": {
+      "kind": "ice_pop",
+      "hand": "R",
+      "deg": 0
+     },
+     "action": "hold_up",
+     "phase": "main",
+     "pos": [
+      0.6,
+      9.04,
+      0.045
+     ],
+     "face": [
+      -0.6,
+      6.44
+     ]
+    }
+   },
+   "state": {},
+   "must_see": [
+    "boy#2",
+    "boy"
+   ],
+   "keys": [],
+   "craft": [],
+   "light_mod": null,
+   "sfx_fx": null,
+   "time_curve": null,
+   "still": null,
+   "camera_path": [
+    {
+     "t": 0.0,
+     "loc": [
+      -1.28,
+      6.452,
+      0.7
+     ],
+     "tgt": [
+      0.6,
+      9.04,
+      0.868
+     ],
+     "lens": 32.0,
+     "focus": 3.206,
+     "pull": false
+    },
+    {
+     "t": 1.79,
+     "loc": [
+      -0.852,
+      7.042,
+      0.721
+     ],
+     "tgt": [
+      0.507,
+      9.109,
+      0.729
+     ],
+     "lens": 24.0,
+     "focus": 2.477,
+     "pull": true
+    }
+   ],
+   "settle": false,
+   "energy": 5,
+   "speaker": null,
+   "fx": [
+    {
+     "kind": "glint",
+     "t": 1.04,
+     "on": "hit",
+     "power": 1.2999999999999998,
+     "pos": [
+      0.6,
+      9.04,
+      1.075
+     ]
+    }
+   ],
+   "talk": [],
+   "audio_lead": 0.0,
+   "camera_end": null,
+   "assets": [],
+   "spoken": "So he pulled, and the whole drink came out in one piece. Then he licked it.",
+   "notice": "",
+   "understand": "the boy holds the ice up by its stick",
+   "change": "",
+   "char_scale": 1.2,
+   "composition": "MCU subject at (0.5, 0.5)",
+   "transition": "cut",
+   "lighting": "dawn",
+   "narration": "So he pulled, and the whole drink came out in one piece. Then he licked it.",
+   "overlay": null,
+   "narration_i": 6,
+   "holds": [],
+   "narration_relation": "illustrates",
+   "visual_event": "the boy holds the ice up by its stick",
+   "sfx": [
+    "big reveal@0.0",
+    "bright sting@1.04"
+   ],
+   "emotion": "hushed, slow",
+   "role": "answer",
+   "action": {
+    "agent": "boy",
+    "act": "idle",
+    "object": null,
+    "event": "the boy holds the ice up by its stick"
+   }
+  },
+  {
+   "id": "shot_009",
+   "start": 27.036,
+   "duration": 3.65,
+   "scene": "home",
+   "location": "home",
+   "purpose": "after: Years later, he named it after himself. His children had a better idea",
+   "visual_objective": "after: Years later, he named it after himself. His children had a better idea",
+   "subject": "son",
+   "size": "MS",
+   "shot": "TWO",
+   "angle": "eye",
+   "movement": "none",
+   "camera": {
+    "loc": [
+     -1.517,
+     -0.442,
+     1.064
+    ],
+    "tgt": [
+     -0.289,
+     2.316,
+     1.232
+    ],
+    "lens": 20,
+    "fstop": 5.6,
+    "focus": 3.085
+   },
+   "camera_notes": [],
+   "characters": {
+    "son": {
+     "act": "present",
+     "expr": "grin",
+     "t": 0.4,
+     "action": "speak",
+     "phase": "contact",
+     "pos": [
+      0.05,
+      2.21,
+      0.024
+     ],
+     "face": [
+      -0.67,
+      2.33
+     ]
+    },
+    "girl": {
+     "act": "idle",
+     "expr": "happy",
+     "hands": {
+      "R": {
+       "local": [
+        0.34,
+        1.05
+       ]
+      }
+     },
+     "grip": "fist",
+     "action": "hold_up",
+     "phase": "main",
+     "pos": [
+      -0.67,
+      2.33,
+      0.024
+     ],
+     "face": [
+      0.05,
+      2.21
+     ]
+    }
+   },
+   "state": {},
+   "must_see": [
+    "son"
+   ],
+   "keys": [],
+   "craft": [],
+   "light_mod": null,
+   "sfx_fx": null,
+   "time_curve": null,
+   "still": null,
+   "camera_path": null,
+   "settle": false,
+   "energy": 3,
+   "speaker": null,
+   "fx": [],
+   "talk": [],
+   "audio_lead": 0.0,
+   "camera_end": null,
+   "assets": [],
+   "spoken": "Years later, he named it after himself. His children had a better idea:",
+   "notice": "",
+   "understand": "his son speaks up beside his sister",
+   "change": "",
+   "char_scale": 1.2,
+   "composition": "TWO subject at (0.5, 0.5)",
+   "transition": "dissolve",
+   "lighting": "warm_interior",
+   "narration": "Years later, he named it after himself. His children had a better idea: \"It's Pop's sicle!\"",
+   "overlay": null,
+   "narration_i": 7,
+   "holds": [],
+   "narration_relation": "illustrates",
+   "visual_event": "his son speaks up beside his sister",
+   "sfx": [],
+   "emotion": "hushed, slow",
+   "role": "after",
+   "action": {
+    "agent": "son",
+    "act": "present",
+    "object": null,
+    "event": "his son speaks up beside his sister"
+   }
+  },
+  {
+   "id": "shot_010",
+   "start": 30.686,
+   "duration": 1.134,
+   "scene": "home",
+   "location": "home",
+   "purpose": "after: Years later, he named it after himself. His children had a better idea",
+   "visual_objective": "after: Years later, he named it after himself. His children had a better idea",
+   "subject": "son#2",
+   "size": "MCU",
+   "shot": "MCU",
+   "angle": "eye",
+   "movement": "none",
+   "camera": {
+    "loc": [
+     -1.723,
+     1.634,
+     0.749
+    ],
+    "tgt": [
+     0.023,
+     2.293,
+     0.847
+    ],
+    "lens": 24,
+    "fstop": 3.2,
+    "focus": 1.869
+   },
+   "camera_notes": [],
+   "characters": {
+    "son": {
+     "act": "present",
+     "expr": "grin",
+     "t": 0.4,
+     "action": "speak",
+     "phase": "contact",
+     "pos": [
+      0.05,
+      2.21,
+      0.024
+     ],
+     "face": [
+      -0.67,
+      2.33
+     ]
+    }
+   },
+   "state": {},
+   "must_see": [
+    "son#2",
+    "son"
+   ],
+   "keys": [],
+   "craft": [],
+   "light_mod": null,
+   "sfx_fx": null,
+   "time_curve": null,
+   "still": null,
+   "camera_path": null,
+   "settle": false,
+   "energy": 3,
+   "speaker": "son",
+   "fx": [],
+   "talk": [
+    [
+     0.07,
+     0.17
+    ],
+    [
+     0.17,
+     0.39
+    ],
+    [
+     0.582,
+     1.034
+    ]
+   ],
+   "audio_lead": 0.0,
+   "camera_end": null,
+   "assets": [
+    {
+     "id": "near",
+     "kind": "chair",
+     "at": [
+      -0.55,
+      1.61
+     ],
+     "z": 0.024,
+     "yaw": 0,
+     "opts": {}
+    }
+   ],
+   "spoken": "\"It's Pop's sicle!\"",
+   "notice": "",
+   "understand": "his son speaks up beside his sister",
+   "change": "",
+   "char_scale": 1.2,
+   "composition": "MCU subject at (0.5, 0.5)",
+   "transition": "cut",
+   "lighting": "warm_interior",
+   "narration": "Years later, he named it after himself. His children had a better idea: \"It's Pop's sicle!\"",
+   "overlay": null,
+   "narration_i": 7,
+   "holds": [],
+   "narration_relation": "illustrates",
+   "visual_event": "his son speaks",
+   "sfx": [],
+   "emotion": "hushed, slow",
+   "role": "after",
+   "action": {
+    "agent": "son",
+    "act": "present",
+    "object": null,
+    "event": "his son speaks"
+   }
+  },
+  {
+   "id": "shot_011",
+   "start": 31.82,
+   "duration": 5.07,
+   "scene": "home",
+   "location": "home",
+   "purpose": "echo: The first dessert ever invented by not doing the dishes: all because a",
+   "visual_objective": "echo: The first dessert ever invented by not doing the dishes: all because a",
+   "subject": "pop",
+   "size": "MCU",
+   "shot": "MCU",
+   "angle": "eye",
+   "movement": "none",
+   "camera": {
+    "loc": [
+     0.05,
+     -0.58,
+     1.088
+    ],
+    "tgt": [
+     -0.048,
+     2.21,
+     1.234
+    ],
+    "lens": 32,
+    "fstop": 3.2,
+    "focus": 2.798
+   },
+   "camera_notes": [],
+   "characters": {
+    "pop": {
+     "act": "idle",
+     "expr": "proud",
+     "hands": {
+      "R": {
+       "local": [
+        0.34,
+        1.05
+       ]
+      }
+     },
+     "grip": "fist",
+     "held": {
+      "kind": "ice_pop",
+      "hand": "R",
+      "deg": 0
+     },
+     "action": "hold_up",
+     "phase": "main",
+     "pos": [
+      0.05,
+      2.21,
+      0.024
+     ],
+     "face": [
+      -1.15,
+      -0.39
+     ]
+    }
+   },
+   "state": {},
+   "must_see": [
+    "pop"
+   ],
+   "keys": [],
+   "craft": [],
+   "light_mod": null,
+   "sfx_fx": null,
+   "time_curve": null,
+   "still": null,
+   "camera_path": [
+    {
+     "t": 0.0,
+     "loc": [
+      0.05,
+      -0.58,
+      1.088
+     ],
+     "tgt": [
+      -0.048,
+      2.21,
+      1.234
+     ],
+     "lens": 32.0,
+     "focus": 2.798,
+     "pull": false
+    },
+    {
+     "t": 2.05,
+     "loc": [
+      -0.725,
+      -1.145,
+      1.014
+     ],
+     "tgt": [
+      0.051,
+      2.216,
+      1.297
+     ],
+     "lens": 20.0,
+     "focus": 3.455,
+     "pull": true
+    }
+   ],
+   "settle": true,
+   "energy": 4,
+   "speaker": null,
+   "fx": [
+    {
+     "kind": "glint",
+     "t": 4.16,
+     "on": "hit",
+     "pos": [
+      0.05,
+      2.21,
+      1.539
+     ]
+    }
+   ],
+   "talk": [],
+   "audio_lead": 0.0,
+   "camera_end": null,
+   "assets": [],
+   "spoken": "The first dessert ever invented by not doing the dishes: all because a boy forgot to clean up.",
+   "notice": "",
+   "understand": "the grown inventor holds up an ice pop",
+   "change": "",
+   "char_scale": 1.2,
+   "composition": "MCU subject at (0.5, 0.5)",
+   "transition": "dissolve",
+   "lighting": "warm_interior",
+   "narration": "The first dessert ever invented by not doing the dishes: all because a boy forgot to clean up.",
+   "overlay": null,
+   "narration_i": 8,
+   "holds": [],
+   "narration_relation": "illustrates",
+   "visual_event": "the grown inventor holds up an ice pop",
+   "sfx": [
+    "sleeve whoosh@0.3"
+   ],
+   "emotion": "curious, even",
+   "role": "echo",
+   "action": {
+    "agent": "pop",
+    "act": "idle",
+    "object": null,
+    "event": "the grown inventor holds up an ice pop"
+   }
+  }
+ ],
+ "total_s": 36.89
+}

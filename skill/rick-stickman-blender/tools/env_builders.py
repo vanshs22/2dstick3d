@@ -289,9 +289,9 @@ def farm(ctx):
     ctx.ground_fn = fn
 
 
-def factory(ctx, d=36, variant='brick_mill'):
+def factory(ctx, d=36, variant='brick_mill', night=False):
     import industrial_lib as il
-    ctx.hall = il.factory_hall(ctx, w=14, d=d, h=7.0, variant=variant, seed=21)
+    ctx.hall = il.factory_hall(ctx, w=14, d=d, h=7.0, variant=variant, seed=21, night=night)
     for s in (-1, 1): [ctx.put('belt_machine', (s * 4.9, y), -90 * s, layer='main_structures') for y in range(5, int(d) - 6, 5)]
     ctx.put('boiler', (0, d - 3), 90, layer='background')
     for k, x, y, yw, o in (('workbench', -2.4, 15, 90, {}), ('cc0:old_drill_press', 2.5, 13, 180, dict(height=1.9)), ('parts_bin', 2.2, 6.2, 0, {}), ('crate_stack', -2.6, 5.0, 8, {}), ('cc0:hand_truck', 2.0, 19, 40, dict(height=1.2)), ('cc0:wine_barrel_01', -2.3, 20, 0, dict(height=.95)), ('cc0:Barrel_01', 2.4, 24, 0, dict(height=.9)), ('tool_rack', -2.6, 25, 90, {})): _prop(ctx, k, x, y, yw, layer='midground', **o)

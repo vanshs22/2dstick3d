@@ -1,0 +1,2217 @@
+{
+ "fps": 30,
+ "deterministic": true,
+ "shots": {
+  "shot_001": {
+   "characters": {
+    "otis": {
+     "act": "proud",
+     "expr": "smirk",
+     "t0": 0.0,
+     "t1": 3.554,
+     "anticipation": 0.12
+    },
+    "lady": {
+     "act": "idle",
+     "expr": "worried",
+     "t0": 0.0,
+     "t1": 3.554,
+     "anticipation": 0.12
+    },
+    "gent": {
+     "act": "idle",
+     "expr": "worried",
+     "t0": 0.0,
+     "t1": 3.554,
+     "anticipation": 0.12
+    },
+    "rose": {
+     "act": "idle",
+     "expr": "worried",
+     "t0": 0.0,
+     "t1": 3.554,
+     "anticipation": 0.12
+    },
+    "dandy": {
+     "act": "idle",
+     "expr": "worried",
+     "t0": 0.0,
+     "t1": 3.554,
+     "anticipation": 0.12
+    },
+    "kid": {
+     "act": "idle",
+     "expr": "worried",
+     "t0": 0.0,
+     "t1": 3.554,
+     "anticipation": 0.12
+    },
+    "porter": {
+     "act": "idle",
+     "expr": "worried",
+     "t0": 0.0,
+     "t1": 3.554,
+     "anticipation": 0.12
+    },
+    "showman": {
+     "act": "idle",
+     "expr": "worried",
+     "t0": 0.0,
+     "t1": 3.554,
+     "anticipation": 0.12
+    },
+    "clerk": {
+     "act": "idle",
+     "expr": "worried",
+     "t0": 0.0,
+     "t1": 3.554,
+     "anticipation": 0.12
+    }
+   },
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     0.331,
+     11.016,
+     6.566
+    ],
+    "end": [
+     0.331,
+     11.016,
+     6.566
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [
+    {
+     "id": "hoist",
+     "kind": "hoist",
+     "state": {
+      "p": 4.9,
+      "rope": "taut"
+     },
+     "t0": 0.0,
+     "t1": 3.554
+    }
+   ],
+   "environment": []
+  },
+  "shot_002": {
+   "characters": {
+    "otis": {
+     "act": "point",
+     "expr": "proud",
+     "t0": 0.0,
+     "t1": 4.12,
+     "anticipation": 0.12,
+     "action": "point",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "idle",
+       "hands": {
+        "R": {
+         "local": [
+          0.12,
+          0.62
+         ]
+        }
+       },
+       "grip": "point",
+       "phase": "anticipation"
+      },
+      {
+       "frame": 31,
+       "act": "point",
+       "t": 0.3,
+       "phase": "main"
+      },
+      {
+       "frame": 74,
+       "act": "point",
+       "t": 0.6,
+       "phase": "contact"
+      },
+      {
+       "frame": 93,
+       "act": "talk",
+       "phase": "follow"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     -0.123,
+     10.391,
+     6.192
+    ],
+    "end": [
+     -0.123,
+     10.391,
+     6.192
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [
+    {
+     "id": "hoist",
+     "kind": "hoist",
+     "state": {
+      "p": 4.9,
+      "rope": "taut"
+     },
+     "t0": 0.0,
+     "t1": 4.12
+    }
+   ],
+   "environment": []
+  },
+  "shot_003": {
+   "characters": {
+    "lady": {
+     "act": "idle",
+     "expr": "worried",
+     "t0": 0.0,
+     "t1": 2.011,
+     "anticipation": 0.12,
+     "action": "gasp",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "idle",
+       "expr": "worried",
+       "phase": "anticipation"
+      },
+      {
+       "frame": 15,
+       "act": "idle",
+       "expr": "shock",
+       "hands": {
+        "R": {
+         "local": [
+          0.1,
+          0.92
+         ]
+        },
+        "L": {
+         "local": [
+          -0.1,
+          0.92
+         ]
+        }
+       },
+       "grip": "open",
+       "roll": -5,
+       "phase": "main"
+      },
+      {
+       "frame": 36,
+       "act": "idle",
+       "expr": "shock",
+       "hands": {
+        "R": {
+         "local": [
+          0.12,
+          0.95
+         ]
+        },
+        "L": {
+         "local": [
+          -0.12,
+          0.95
+         ]
+        }
+       },
+       "grip": "open",
+       "phase": "contact"
+      },
+      {
+       "frame": 45,
+       "act": "idle",
+       "expr": "surprised",
+       "phase": "follow"
+      }
+     ]
+    },
+    "gent": {
+     "act": "idle",
+     "expr": "shock",
+     "t0": 0.0,
+     "t1": 2.011,
+     "anticipation": 0.12,
+     "action": "gasp",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "idle",
+       "expr": "worried",
+       "phase": "anticipation"
+      },
+      {
+       "frame": 15,
+       "act": "idle",
+       "expr": "shock",
+       "hands": {
+        "R": {
+         "local": [
+          0.1,
+          0.92
+         ]
+        },
+        "L": {
+         "local": [
+          -0.1,
+          0.92
+         ]
+        }
+       },
+       "grip": "open",
+       "roll": -5,
+       "phase": "main"
+      },
+      {
+       "frame": 36,
+       "act": "idle",
+       "expr": "shock",
+       "hands": {
+        "R": {
+         "local": [
+          0.12,
+          0.95
+         ]
+        },
+        "L": {
+         "local": [
+          -0.12,
+          0.95
+         ]
+        }
+       },
+       "grip": "open",
+       "phase": "contact"
+      },
+      {
+       "frame": 45,
+       "act": "idle",
+       "expr": "surprised",
+       "phase": "follow"
+      }
+     ]
+    },
+    "rose": {
+     "act": "idle",
+     "expr": "surprised",
+     "t0": 0.0,
+     "t1": 2.011,
+     "anticipation": 0.12,
+     "action": "gasp",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "idle",
+       "expr": "worried",
+       "phase": "anticipation"
+      },
+      {
+       "frame": 15,
+       "act": "idle",
+       "expr": "shock",
+       "hands": {
+        "R": {
+         "local": [
+          0.1,
+          0.92
+         ]
+        },
+        "L": {
+         "local": [
+          -0.1,
+          0.92
+         ]
+        }
+       },
+       "grip": "open",
+       "roll": -5,
+       "phase": "main"
+      },
+      {
+       "frame": 36,
+       "act": "idle",
+       "expr": "shock",
+       "hands": {
+        "R": {
+         "local": [
+          0.12,
+          0.95
+         ]
+        },
+        "L": {
+         "local": [
+          -0.12,
+          0.95
+         ]
+        }
+       },
+       "grip": "open",
+       "phase": "contact"
+      },
+      {
+       "frame": 45,
+       "act": "idle",
+       "expr": "surprised",
+       "phase": "follow"
+      }
+     ]
+    },
+    "dandy": {
+     "act": "idle",
+     "expr": "worried",
+     "t0": 0.0,
+     "t1": 2.011,
+     "anticipation": 0.12,
+     "action": "gasp",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "idle",
+       "expr": "worried",
+       "phase": "anticipation"
+      },
+      {
+       "frame": 15,
+       "act": "idle",
+       "expr": "shock",
+       "hands": {
+        "R": {
+         "local": [
+          0.1,
+          0.92
+         ]
+        },
+        "L": {
+         "local": [
+          -0.1,
+          0.92
+         ]
+        }
+       },
+       "grip": "open",
+       "roll": -5,
+       "phase": "main"
+      },
+      {
+       "frame": 36,
+       "act": "idle",
+       "expr": "shock",
+       "hands": {
+        "R": {
+         "local": [
+          0.12,
+          0.95
+         ]
+        },
+        "L": {
+         "local": [
+          -0.12,
+          0.95
+         ]
+        }
+       },
+       "grip": "open",
+       "phase": "contact"
+      },
+      {
+       "frame": 45,
+       "act": "idle",
+       "expr": "surprised",
+       "phase": "follow"
+      }
+     ]
+    },
+    "kid": {
+     "act": "idle",
+     "expr": "shock",
+     "t0": 0.0,
+     "t1": 2.011,
+     "anticipation": 0.12,
+     "action": "gasp",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "idle",
+       "expr": "worried",
+       "phase": "anticipation"
+      },
+      {
+       "frame": 15,
+       "act": "idle",
+       "expr": "shock",
+       "hands": {
+        "R": {
+         "local": [
+          0.1,
+          0.92
+         ]
+        },
+        "L": {
+         "local": [
+          -0.1,
+          0.92
+         ]
+        }
+       },
+       "grip": "open",
+       "roll": -5,
+       "phase": "main"
+      },
+      {
+       "frame": 36,
+       "act": "idle",
+       "expr": "shock",
+       "hands": {
+        "R": {
+         "local": [
+          0.12,
+          0.95
+         ]
+        },
+        "L": {
+         "local": [
+          -0.12,
+          0.95
+         ]
+        }
+       },
+       "grip": "open",
+       "phase": "contact"
+      },
+      {
+       "frame": 45,
+       "act": "idle",
+       "expr": "surprised",
+       "phase": "follow"
+      }
+     ]
+    },
+    "porter": {
+     "act": "idle",
+     "expr": "surprised",
+     "t0": 0.0,
+     "t1": 2.011,
+     "anticipation": 0.12,
+     "action": "gasp",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "idle",
+       "expr": "worried",
+       "phase": "anticipation"
+      },
+      {
+       "frame": 15,
+       "act": "idle",
+       "expr": "shock",
+       "hands": {
+        "R": {
+         "local": [
+          0.1,
+          0.92
+         ]
+        },
+        "L": {
+         "local": [
+          -0.1,
+          0.92
+         ]
+        }
+       },
+       "grip": "open",
+       "roll": -5,
+       "phase": "main"
+      },
+      {
+       "frame": 36,
+       "act": "idle",
+       "expr": "shock",
+       "hands": {
+        "R": {
+         "local": [
+          0.12,
+          0.95
+         ]
+        },
+        "L": {
+         "local": [
+          -0.12,
+          0.95
+         ]
+        }
+       },
+       "grip": "open",
+       "phase": "contact"
+      },
+      {
+       "frame": 45,
+       "act": "idle",
+       "expr": "surprised",
+       "phase": "follow"
+      }
+     ]
+    },
+    "showman": {
+     "act": "idle",
+     "expr": "worried",
+     "t0": 0.0,
+     "t1": 2.011,
+     "anticipation": 0.12,
+     "action": "gasp",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "idle",
+       "expr": "worried",
+       "phase": "anticipation"
+      },
+      {
+       "frame": 15,
+       "act": "idle",
+       "expr": "shock",
+       "hands": {
+        "R": {
+         "local": [
+          0.1,
+          0.92
+         ]
+        },
+        "L": {
+         "local": [
+          -0.1,
+          0.92
+         ]
+        }
+       },
+       "grip": "open",
+       "roll": -5,
+       "phase": "main"
+      },
+      {
+       "frame": 36,
+       "act": "idle",
+       "expr": "shock",
+       "hands": {
+        "R": {
+         "local": [
+          0.12,
+          0.95
+         ]
+        },
+        "L": {
+         "local": [
+          -0.12,
+          0.95
+         ]
+        }
+       },
+       "grip": "open",
+       "phase": "contact"
+      },
+      {
+       "frame": 45,
+       "act": "idle",
+       "expr": "surprised",
+       "phase": "follow"
+      }
+     ]
+    },
+    "clerk": {
+     "act": "idle",
+     "expr": "shock",
+     "t0": 0.0,
+     "t1": 2.011,
+     "anticipation": 0.12,
+     "action": "gasp",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "idle",
+       "expr": "worried",
+       "phase": "anticipation"
+      },
+      {
+       "frame": 15,
+       "act": "idle",
+       "expr": "shock",
+       "hands": {
+        "R": {
+         "local": [
+          0.1,
+          0.92
+         ]
+        },
+        "L": {
+         "local": [
+          -0.1,
+          0.92
+         ]
+        }
+       },
+       "grip": "open",
+       "roll": -5,
+       "phase": "main"
+      },
+      {
+       "frame": 36,
+       "act": "idle",
+       "expr": "shock",
+       "hands": {
+        "R": {
+         "local": [
+          0.12,
+          0.95
+         ]
+        },
+        "L": {
+         "local": [
+          -0.12,
+          0.95
+         ]
+        }
+       },
+       "grip": "open",
+       "phase": "contact"
+      },
+      {
+       "frame": 45,
+       "act": "idle",
+       "expr": "surprised",
+       "phase": "follow"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     -0.363,
+     17.17,
+     1.062
+    ],
+    "end": [
+     -0.363,
+     17.17,
+     1.062
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [
+    {
+     "id": "hoist",
+     "kind": "hoist",
+     "state": {
+      "p": 4.9,
+      "rope": "taut"
+     },
+     "t0": 0.0,
+     "t1": 2.011
+    },
+    {
+     "id": "near",
+     "kind": "cc0:wooden_crate_02",
+     "state": {},
+     "t0": 0.0,
+     "t1": 2.011
+    }
+   ],
+   "environment": []
+  },
+  "shot_004": {
+   "characters": {
+    "hand": {
+     "act": "shrug",
+     "expr": "shock",
+     "t0": 0.0,
+     "t1": 1.45,
+     "anticipation": 0.12,
+     "action": "react",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "idle",
+       "expr": "surprised",
+       "phase": "anticipation"
+      },
+      {
+       "frame": 11,
+       "act": "shrug",
+       "expr": "shock",
+       "roll": -9,
+       "phase": "main"
+      },
+      {
+       "frame": 26,
+       "act": "bounce",
+       "expr": "shock",
+       "roll": -6,
+       "phase": "contact"
+      },
+      {
+       "frame": 33,
+       "act": "idle",
+       "expr": "worried",
+       "phase": "follow"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "move": "push",
+    "ease": "smooth",
+    "start": [
+     2.618,
+     18.658,
+     3.505
+    ],
+    "end": [
+     2.329,
+     17.298,
+     3.408
+    ],
+    "end_target": [
+     0.395,
+     8.2,
+     2.757
+    ],
+    "end_lens": 20
+   },
+   "objects": [
+    {
+     "id": "bad",
+     "kind": "hoist",
+     "state": {
+      "p": 0.16,
+      "h": 5.3,
+      "rope": "broken",
+      "safety": false,
+      "staging": false,
+      "load": 5
+     },
+     "t0": 0.0,
+     "t1": 1.45
+    },
+    {
+     "id": "near",
+     "kind": "cc0:old_military_crate",
+     "state": {},
+     "t0": 0.0,
+     "t1": 1.45
+    },
+    {
+     "id": "bad",
+     "event": "a loaded platform falls beside a worker",
+     "t0": 0.0,
+     "t1": 1.45,
+     "ease": "smooth"
+    }
+   ],
+   "environment": []
+  },
+  "shot_005": {
+   "characters": {
+    "hand": {
+     "act": "shrug",
+     "expr": "shock",
+     "t0": 0.0,
+     "t1": 3.521,
+     "anticipation": 0.12,
+     "action": "react",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "idle",
+       "expr": "surprised",
+       "phase": "anticipation"
+      },
+      {
+       "frame": 26,
+       "act": "shrug",
+       "expr": "shock",
+       "roll": -9,
+       "phase": "main"
+      },
+      {
+       "frame": 63,
+       "act": "bounce",
+       "expr": "shock",
+       "roll": -6,
+       "phase": "contact"
+      },
+      {
+       "frame": 79,
+       "act": "idle",
+       "expr": "worried",
+       "phase": "follow"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     1.449,
+     8.151,
+     1.064
+    ],
+    "end": [
+     1.449,
+     8.151,
+     1.064
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [
+    {
+     "id": "bad",
+     "kind": "hoist",
+     "state": {
+      "p": 0.16,
+      "h": 5.3,
+      "rope": "broken",
+      "safety": false,
+      "staging": false,
+      "load": 5
+     },
+     "t0": 0.0,
+     "t1": 3.521
+    }
+   ],
+   "environment": []
+  },
+  "shot_006": {
+   "characters": {
+    "hand": {
+     "act": "idle",
+     "expr": "sad",
+     "t0": 0.0,
+     "t1": 1.825,
+     "anticipation": 0.12
+    }
+   },
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     1.325,
+     7.0,
+     1.25
+    ],
+    "end": [
+     1.325,
+     7.0,
+     1.25
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [
+    {
+     "id": "bad",
+     "kind": "hoist",
+     "state": {
+      "p": 0.16,
+      "h": 5.3,
+      "rope": "broken",
+      "safety": false,
+      "staging": false,
+      "load": 5
+     },
+     "t0": 0.0,
+     "t1": 1.825
+    }
+   ],
+   "environment": []
+  },
+  "shot_007": {
+   "characters": {},
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     0.0,
+     8.408,
+     10.267
+    ],
+    "end": [
+     0.0,
+     8.408,
+     10.267
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [
+    {
+     "id": "hoist",
+     "kind": "hoist",
+     "state": {
+      "p": 4.9,
+      "rope": "taut"
+     },
+     "t0": 0.0,
+     "t1": 6.23
+    },
+    {
+     "id": "hoist.spring",
+     "event": "the bowed spring sits on the beam with the rope pulling it",
+     "t0": 0.0,
+     "t1": 6.23,
+     "ease": "smooth"
+    }
+   ],
+   "environment": []
+  },
+  "shot_008": {
+   "characters": {
+    "cutter": {
+     "act": "idle",
+     "expr": "angry",
+     "t0": 0.0,
+     "t1": 1.31,
+     "anticipation": 0.12,
+     "action": "chop",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "idle",
+       "roll": -8,
+       "hands": {
+        "R": {
+         "local": [
+          0.02,
+          1.12
+         ]
+        },
+        "L": {
+         "local": [
+          0.118,
+          0.981
+         ]
+        }
+       },
+       "grip": "fist",
+       "held": {
+        "kind": "axe",
+        "hand": "R",
+        "deg": -125,
+        "shaft": {
+         "R": [
+          0.02,
+          1.12
+         ],
+         "L": [
+          0.118,
+          0.981
+         ]
+        }
+       },
+       "phase": "anticipation"
+      },
+      {
+       "frame": 10,
+       "act": "idle",
+       "roll": 6,
+       "hands": {
+        "R": {
+         "local": [
+          0.3,
+          1.0
+         ]
+        },
+        "L": {
+         "local": [
+          0.161,
+          0.902
+         ]
+        }
+       },
+       "grip": "fist",
+       "held": {
+        "kind": "axe",
+        "hand": "R",
+        "deg": -35,
+        "shaft": {
+         "R": [
+          0.3,
+          1.0
+         ],
+         "L": [
+          0.161,
+          0.902
+         ]
+        }
+       },
+       "phase": "main"
+      },
+      {
+       "frame": 24,
+       "act": "lean",
+       "roll": 12,
+       "hands": {
+        "R": {
+         "local": [
+          0.38,
+          0.82
+         ]
+        },
+        "L": {
+         "local": [
+          0.212,
+          0.844
+         ]
+        }
+       },
+       "grip": "fist",
+       "held": {
+        "kind": "axe",
+        "hand": "R",
+        "deg": 8,
+        "shaft": {
+         "R": [
+          0.38,
+          0.82
+         ],
+         "L": [
+          0.212,
+          0.844
+         ]
+        }
+       },
+       "phase": "contact"
+      },
+      {
+       "frame": 29,
+       "act": "idle",
+       "roll": 2,
+       "hands": {
+        "R": {
+         "local": [
+          0.3,
+          0.5
+         ]
+        },
+        "L": {
+         "local": [
+          0.161,
+          0.598
+         ]
+        }
+       },
+       "grip": "fist",
+       "held": {
+        "kind": "axe",
+        "hand": "R",
+        "deg": 35,
+        "shaft": {
+         "R": [
+          0.3,
+          0.5
+         ],
+         "L": [
+          0.161,
+          0.598
+         ]
+        }
+       },
+       "phase": "follow"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     1.409,
+     10.342,
+     6.409
+    ],
+    "end": [
+     1.409,
+     10.342,
+     6.409
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [
+    {
+     "id": "hoist",
+     "kind": "hoist",
+     "state": {
+      "p": 4.9,
+      "rope": "taut"
+     },
+     "t0": 0.0,
+     "t1": 1.31
+    }
+   ],
+   "environment": []
+  },
+  "shot_009": {
+   "characters": {
+    "otis": {
+     "act": "cheer",
+     "expr": "shock",
+     "t0": 0.0,
+     "t1": 3.294,
+     "anticipation": 0.12,
+     "action": "drop",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "idle",
+       "expr": "worried",
+       "phase": "anticipation"
+      },
+      {
+       "frame": 25,
+       "act": "cheer",
+       "expr": "shock",
+       "dz": 0.14,
+       "t": 0.3,
+       "phase": "main"
+      },
+      {
+       "frame": 59,
+       "act": "idle",
+       "expr": "shock",
+       "hands": {
+        "R": {
+         "local": [
+          0.36,
+          0.58
+         ]
+        },
+        "L": {
+         "local": [
+          -0.36,
+          0.58
+         ]
+        }
+       },
+       "grip": "open",
+       "phase": "contact"
+      },
+      {
+       "frame": 74,
+       "act": "proud",
+       "expr": "happy",
+       "phase": "follow"
+      }
+     ]
+    },
+    "lady": {
+     "act": "idle",
+     "expr": "shock",
+     "t0": 0.0,
+     "t1": 3.294,
+     "anticipation": 0.12,
+     "action": "gasp",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "idle",
+       "expr": "worried",
+       "phase": "anticipation"
+      },
+      {
+       "frame": 25,
+       "act": "idle",
+       "expr": "shock",
+       "hands": {
+        "R": {
+         "local": [
+          0.1,
+          0.92
+         ]
+        },
+        "L": {
+         "local": [
+          -0.1,
+          0.92
+         ]
+        }
+       },
+       "grip": "open",
+       "roll": -5,
+       "phase": "main"
+      },
+      {
+       "frame": 59,
+       "act": "idle",
+       "expr": "shock",
+       "hands": {
+        "R": {
+         "local": [
+          0.12,
+          0.95
+         ]
+        },
+        "L": {
+         "local": [
+          -0.12,
+          0.95
+         ]
+        }
+       },
+       "grip": "open",
+       "phase": "contact"
+      },
+      {
+       "frame": 74,
+       "act": "idle",
+       "expr": "surprised",
+       "phase": "follow"
+      }
+     ]
+    },
+    "gent": {
+     "act": "idle",
+     "expr": "shock",
+     "t0": 0.0,
+     "t1": 3.294,
+     "anticipation": 0.12,
+     "action": "gasp",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "idle",
+       "expr": "worried",
+       "phase": "anticipation"
+      },
+      {
+       "frame": 25,
+       "act": "idle",
+       "expr": "shock",
+       "hands": {
+        "R": {
+         "local": [
+          0.1,
+          0.92
+         ]
+        },
+        "L": {
+         "local": [
+          -0.1,
+          0.92
+         ]
+        }
+       },
+       "grip": "open",
+       "roll": -5,
+       "phase": "main"
+      },
+      {
+       "frame": 59,
+       "act": "idle",
+       "expr": "shock",
+       "hands": {
+        "R": {
+         "local": [
+          0.12,
+          0.95
+         ]
+        },
+        "L": {
+         "local": [
+          -0.12,
+          0.95
+         ]
+        }
+       },
+       "grip": "open",
+       "phase": "contact"
+      },
+      {
+       "frame": 74,
+       "act": "idle",
+       "expr": "surprised",
+       "phase": "follow"
+      }
+     ]
+    },
+    "rose": {
+     "act": "idle",
+     "expr": "shock",
+     "t0": 0.0,
+     "t1": 3.294,
+     "anticipation": 0.12,
+     "action": "gasp",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "idle",
+       "expr": "worried",
+       "phase": "anticipation"
+      },
+      {
+       "frame": 25,
+       "act": "idle",
+       "expr": "shock",
+       "hands": {
+        "R": {
+         "local": [
+          0.1,
+          0.92
+         ]
+        },
+        "L": {
+         "local": [
+          -0.1,
+          0.92
+         ]
+        }
+       },
+       "grip": "open",
+       "roll": -5,
+       "phase": "main"
+      },
+      {
+       "frame": 59,
+       "act": "idle",
+       "expr": "shock",
+       "hands": {
+        "R": {
+         "local": [
+          0.12,
+          0.95
+         ]
+        },
+        "L": {
+         "local": [
+          -0.12,
+          0.95
+         ]
+        }
+       },
+       "grip": "open",
+       "phase": "contact"
+      },
+      {
+       "frame": 74,
+       "act": "idle",
+       "expr": "surprised",
+       "phase": "follow"
+      }
+     ]
+    },
+    "dandy": {
+     "act": "idle",
+     "expr": "shock",
+     "t0": 0.0,
+     "t1": 3.294,
+     "anticipation": 0.12,
+     "action": "gasp",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "idle",
+       "expr": "worried",
+       "phase": "anticipation"
+      },
+      {
+       "frame": 25,
+       "act": "idle",
+       "expr": "shock",
+       "hands": {
+        "R": {
+         "local": [
+          0.1,
+          0.92
+         ]
+        },
+        "L": {
+         "local": [
+          -0.1,
+          0.92
+         ]
+        }
+       },
+       "grip": "open",
+       "roll": -5,
+       "phase": "main"
+      },
+      {
+       "frame": 59,
+       "act": "idle",
+       "expr": "shock",
+       "hands": {
+        "R": {
+         "local": [
+          0.12,
+          0.95
+         ]
+        },
+        "L": {
+         "local": [
+          -0.12,
+          0.95
+         ]
+        }
+       },
+       "grip": "open",
+       "phase": "contact"
+      },
+      {
+       "frame": 74,
+       "act": "idle",
+       "expr": "surprised",
+       "phase": "follow"
+      }
+     ]
+    },
+    "kid": {
+     "act": "idle",
+     "expr": "shock",
+     "t0": 0.0,
+     "t1": 3.294,
+     "anticipation": 0.12,
+     "action": "gasp",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "idle",
+       "expr": "worried",
+       "phase": "anticipation"
+      },
+      {
+       "frame": 25,
+       "act": "idle",
+       "expr": "shock",
+       "hands": {
+        "R": {
+         "local": [
+          0.1,
+          0.92
+         ]
+        },
+        "L": {
+         "local": [
+          -0.1,
+          0.92
+         ]
+        }
+       },
+       "grip": "open",
+       "roll": -5,
+       "phase": "main"
+      },
+      {
+       "frame": 59,
+       "act": "idle",
+       "expr": "shock",
+       "hands": {
+        "R": {
+         "local": [
+          0.12,
+          0.95
+         ]
+        },
+        "L": {
+         "local": [
+          -0.12,
+          0.95
+         ]
+        }
+       },
+       "grip": "open",
+       "phase": "contact"
+      },
+      {
+       "frame": 74,
+       "act": "idle",
+       "expr": "surprised",
+       "phase": "follow"
+      }
+     ]
+    },
+    "porter": {
+     "act": "idle",
+     "expr": "shock",
+     "t0": 0.0,
+     "t1": 3.294,
+     "anticipation": 0.12,
+     "action": "gasp",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "idle",
+       "expr": "worried",
+       "phase": "anticipation"
+      },
+      {
+       "frame": 25,
+       "act": "idle",
+       "expr": "shock",
+       "hands": {
+        "R": {
+         "local": [
+          0.1,
+          0.92
+         ]
+        },
+        "L": {
+         "local": [
+          -0.1,
+          0.92
+         ]
+        }
+       },
+       "grip": "open",
+       "roll": -5,
+       "phase": "main"
+      },
+      {
+       "frame": 59,
+       "act": "idle",
+       "expr": "shock",
+       "hands": {
+        "R": {
+         "local": [
+          0.12,
+          0.95
+         ]
+        },
+        "L": {
+         "local": [
+          -0.12,
+          0.95
+         ]
+        }
+       },
+       "grip": "open",
+       "phase": "contact"
+      },
+      {
+       "frame": 74,
+       "act": "idle",
+       "expr": "surprised",
+       "phase": "follow"
+      }
+     ]
+    },
+    "showman": {
+     "act": "idle",
+     "expr": "shock",
+     "t0": 0.0,
+     "t1": 3.294,
+     "anticipation": 0.12,
+     "action": "gasp",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "idle",
+       "expr": "worried",
+       "phase": "anticipation"
+      },
+      {
+       "frame": 25,
+       "act": "idle",
+       "expr": "shock",
+       "hands": {
+        "R": {
+         "local": [
+          0.1,
+          0.92
+         ]
+        },
+        "L": {
+         "local": [
+          -0.1,
+          0.92
+         ]
+        }
+       },
+       "grip": "open",
+       "roll": -5,
+       "phase": "main"
+      },
+      {
+       "frame": 59,
+       "act": "idle",
+       "expr": "shock",
+       "hands": {
+        "R": {
+         "local": [
+          0.12,
+          0.95
+         ]
+        },
+        "L": {
+         "local": [
+          -0.12,
+          0.95
+         ]
+        }
+       },
+       "grip": "open",
+       "phase": "contact"
+      },
+      {
+       "frame": 74,
+       "act": "idle",
+       "expr": "surprised",
+       "phase": "follow"
+      }
+     ]
+    },
+    "clerk": {
+     "act": "idle",
+     "expr": "shock",
+     "t0": 0.0,
+     "t1": 3.294,
+     "anticipation": 0.12,
+     "action": "gasp",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "idle",
+       "expr": "worried",
+       "phase": "anticipation"
+      },
+      {
+       "frame": 25,
+       "act": "idle",
+       "expr": "shock",
+       "hands": {
+        "R": {
+         "local": [
+          0.1,
+          0.92
+         ]
+        },
+        "L": {
+         "local": [
+          -0.1,
+          0.92
+         ]
+        }
+       },
+       "grip": "open",
+       "roll": -5,
+       "phase": "main"
+      },
+      {
+       "frame": 59,
+       "act": "idle",
+       "expr": "shock",
+       "hands": {
+        "R": {
+         "local": [
+          0.12,
+          0.95
+         ]
+        },
+        "L": {
+         "local": [
+          -0.12,
+          0.95
+         ]
+        }
+       },
+       "grip": "open",
+       "phase": "contact"
+      },
+      {
+       "frame": 74,
+       "act": "idle",
+       "expr": "surprised",
+       "phase": "follow"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     0.629,
+     11.427,
+     6.277
+    ],
+    "end": [
+     0.629,
+     11.427,
+     6.277
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [
+    {
+     "id": "hoist",
+     "kind": "hoist",
+     "state": {
+      "p": 4.83,
+      "rope": "cut"
+     },
+     "t0": 0.0,
+     "t1": 3.294
+    }
+   ],
+   "environment": []
+  },
+  "shot_010": {
+   "characters": {},
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     0.0,
+     7.711,
+     10.477
+    ],
+    "end": [
+     0.0,
+     7.711,
+     10.477
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [
+    {
+     "id": "hoist",
+     "kind": "hoist",
+     "state": {
+      "p": 4.83,
+      "rope": "cut"
+     },
+     "t0": 0.0,
+     "t1": 2.438
+    },
+    {
+     "id": "hoist.pawl",
+     "event": "the red catch is jammed in the teeth",
+     "t0": 0.0,
+     "t1": 2.438,
+     "ease": "smooth"
+    }
+   ],
+   "environment": []
+  },
+  "shot_011": {
+   "characters": {
+    "lady": {
+     "act": "cheer",
+     "expr": "happy",
+     "t0": 0.0,
+     "t1": 1.465,
+     "anticipation": 0.12,
+     "action": "cheer",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "crouch",
+       "expr": "happy",
+       "t": 0.3,
+       "phase": "anticipation"
+      },
+      {
+       "frame": 11,
+       "act": "cheer",
+       "expr": "happy",
+       "t": 0.3,
+       "phase": "main"
+      },
+      {
+       "frame": 26,
+       "act": "cheer",
+       "expr": "happy",
+       "t": 0.5,
+       "phase": "contact"
+      },
+      {
+       "frame": 33,
+       "act": "bounce",
+       "expr": "happy",
+       "phase": "follow"
+      }
+     ]
+    },
+    "gent": {
+     "act": "cheer",
+     "expr": "grin",
+     "t0": 0.0,
+     "t1": 1.465,
+     "anticipation": 0.12,
+     "action": "cheer",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "crouch",
+       "expr": "happy",
+       "t": 0.3,
+       "phase": "anticipation"
+      },
+      {
+       "frame": 11,
+       "act": "cheer",
+       "expr": "happy",
+       "t": 0.3,
+       "phase": "main"
+      },
+      {
+       "frame": 26,
+       "act": "cheer",
+       "expr": "happy",
+       "t": 0.5,
+       "phase": "contact"
+      },
+      {
+       "frame": 33,
+       "act": "bounce",
+       "expr": "happy",
+       "phase": "follow"
+      }
+     ]
+    },
+    "rose": {
+     "act": "cheer",
+     "expr": "happy",
+     "t0": 0.0,
+     "t1": 1.465,
+     "anticipation": 0.12,
+     "action": "cheer",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "crouch",
+       "expr": "happy",
+       "t": 0.3,
+       "phase": "anticipation"
+      },
+      {
+       "frame": 11,
+       "act": "cheer",
+       "expr": "happy",
+       "t": 0.3,
+       "phase": "main"
+      },
+      {
+       "frame": 26,
+       "act": "cheer",
+       "expr": "happy",
+       "t": 0.5,
+       "phase": "contact"
+      },
+      {
+       "frame": 33,
+       "act": "bounce",
+       "expr": "happy",
+       "phase": "follow"
+      }
+     ]
+    },
+    "dandy": {
+     "act": "cheer",
+     "expr": "grin",
+     "t0": 0.0,
+     "t1": 1.465,
+     "anticipation": 0.12,
+     "action": "cheer",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "crouch",
+       "expr": "happy",
+       "t": 0.3,
+       "phase": "anticipation"
+      },
+      {
+       "frame": 11,
+       "act": "cheer",
+       "expr": "happy",
+       "t": 0.3,
+       "phase": "main"
+      },
+      {
+       "frame": 26,
+       "act": "cheer",
+       "expr": "happy",
+       "t": 0.5,
+       "phase": "contact"
+      },
+      {
+       "frame": 33,
+       "act": "bounce",
+       "expr": "happy",
+       "phase": "follow"
+      }
+     ]
+    },
+    "kid": {
+     "act": "cheer",
+     "expr": "happy",
+     "t0": 0.0,
+     "t1": 1.465,
+     "anticipation": 0.12,
+     "action": "cheer",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "crouch",
+       "expr": "happy",
+       "t": 0.3,
+       "phase": "anticipation"
+      },
+      {
+       "frame": 11,
+       "act": "cheer",
+       "expr": "happy",
+       "t": 0.3,
+       "phase": "main"
+      },
+      {
+       "frame": 26,
+       "act": "cheer",
+       "expr": "happy",
+       "t": 0.5,
+       "phase": "contact"
+      },
+      {
+       "frame": 33,
+       "act": "bounce",
+       "expr": "happy",
+       "phase": "follow"
+      }
+     ]
+    },
+    "porter": {
+     "act": "cheer",
+     "expr": "grin",
+     "t0": 0.0,
+     "t1": 1.465,
+     "anticipation": 0.12,
+     "action": "cheer",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "crouch",
+       "expr": "happy",
+       "t": 0.3,
+       "phase": "anticipation"
+      },
+      {
+       "frame": 11,
+       "act": "cheer",
+       "expr": "happy",
+       "t": 0.3,
+       "phase": "main"
+      },
+      {
+       "frame": 26,
+       "act": "cheer",
+       "expr": "happy",
+       "t": 0.5,
+       "phase": "contact"
+      },
+      {
+       "frame": 33,
+       "act": "bounce",
+       "expr": "happy",
+       "phase": "follow"
+      }
+     ]
+    },
+    "showman": {
+     "act": "cheer",
+     "expr": "happy",
+     "t0": 0.0,
+     "t1": 1.465,
+     "anticipation": 0.12,
+     "action": "cheer",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "crouch",
+       "expr": "happy",
+       "t": 0.3,
+       "phase": "anticipation"
+      },
+      {
+       "frame": 11,
+       "act": "cheer",
+       "expr": "happy",
+       "t": 0.3,
+       "phase": "main"
+      },
+      {
+       "frame": 26,
+       "act": "cheer",
+       "expr": "happy",
+       "t": 0.5,
+       "phase": "contact"
+      },
+      {
+       "frame": 33,
+       "act": "bounce",
+       "expr": "happy",
+       "phase": "follow"
+      }
+     ]
+    },
+    "clerk": {
+     "act": "cheer",
+     "expr": "grin",
+     "t0": 0.0,
+     "t1": 1.465,
+     "anticipation": 0.12,
+     "action": "cheer",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "crouch",
+       "expr": "happy",
+       "t": 0.3,
+       "phase": "anticipation"
+      },
+      {
+       "frame": 11,
+       "act": "cheer",
+       "expr": "happy",
+       "t": 0.3,
+       "phase": "main"
+      },
+      {
+       "frame": 26,
+       "act": "cheer",
+       "expr": "happy",
+       "t": 0.5,
+       "phase": "contact"
+      },
+      {
+       "frame": 33,
+       "act": "bounce",
+       "expr": "happy",
+       "phase": "follow"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     -1.836,
+     16.929,
+     1.066
+    ],
+    "end": [
+     -1.836,
+     16.929,
+     1.066
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [
+    {
+     "id": "hoist",
+     "kind": "hoist",
+     "state": {
+      "p": 4.83,
+      "rope": "cut"
+     },
+     "t0": 0.0,
+     "t1": 1.465
+    },
+    {
+     "id": "near",
+     "kind": "cc0:wooden_crate_02",
+     "state": {},
+     "t0": 0.0,
+     "t1": 1.465
+    }
+   ],
+   "environment": []
+  },
+  "shot_012": {
+   "characters": {
+    "rider": {
+     "act": "idle",
+     "expr": "happy",
+     "t0": 0.0,
+     "t1": 4.512,
+     "anticipation": 0.12
+    }
+   },
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     -0.05,
+     1.413,
+     1.129
+    ],
+    "end": [
+     -0.05,
+     1.413,
+     1.129
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [
+    {
+     "id": "lift",
+     "kind": "lift_modern",
+     "state": {
+      "open": 0.42
+     },
+     "t0": 0.0,
+     "t1": 4.512
+    }
+   ],
+   "environment": []
+  }
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "references": [
+  {
+   "source": "https://www.guinnessworldrecords.com/world-records/72451-first-safety-elevator-lift",
+   "title": "www.guinnessworldrecords.com",
+   "date": "1854",
+   "context": "New York City, USA",
+   "object": "At the Crystal Palace exhibition in New York in 1854 Otis stood on a raised platform above a crowd and had the hoisting rope cut.",
+   "relevance": "facts of the narration",
+   "confidence": "high",
+   "uncertainty": "none known",
+   "kind": "secondary"
+  },
+  {
+   "source": "https://www.wikipedia.org/wiki/Elisha_Otis",
+   "title": "www.wikipedia.org",
+   "date": "1854",
+   "context": "New York City, USA",
+   "object": "Otis was a mechanic at a bedstead factory when he built his safety hoist.",
+   "relevance": "facts of the narration",
+   "confidence": "medium",
+   "uncertainty": "none known",
+   "kind": "secondary"
+  },
+  {
+   "source": "https://www.asme.org/topics-resources/content/elisha-graves-otis",
+   "title": "www.asme.org",
+   "date": "1854",
+   "context": "New York City, USA",
+   "object": "A wagon spring on top of the platform, held bent by the lifting cable, snapped into toothed bars on both rails when the cable failed; the platform dropped a few inches.",
+   "relevance": "facts of the narration",
+   "confidence": "high",
+   "uncertainty": "none known",
+   "kind": "secondary"
+  }
+ ]
+}

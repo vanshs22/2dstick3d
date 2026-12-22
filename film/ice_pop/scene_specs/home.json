@@ -1,0 +1,247 @@
+{
+ "id": "home",
+ "template": "env",
+ "theme": "warm_interior",
+ "seed": 7,
+ "res": [
+  360,
+  640
+ ],
+ "samples": 24,
+ "subjects": {
+  "son": [
+   [
+    -0.33,
+    1.96,
+    0.228
+   ],
+   [
+    0.43,
+    2.46,
+    1.275
+   ]
+  ],
+  "son#2": [
+   [
+    -0.45,
+    1.96,
+    0.432
+   ],
+   [
+    0.55,
+    2.46,
+    1.262
+   ]
+  ],
+  "pop": [
+   [
+    -0.45,
+    1.96,
+    0.624
+   ],
+   [
+    0.55,
+    2.46,
+    1.844
+   ]
+  ]
+ },
+ "assets": [],
+ "shots": [
+  {
+   "id": "shot_009",
+   "shot": "TWO",
+   "subject": "son",
+   "purpose": "after: Years later, he named it after himself. His children had a better idea",
+   "camera": {
+    "loc": [
+     -1.517,
+     -0.442,
+     1.064
+    ],
+    "target": [
+     -0.289,
+     2.316,
+     1.232
+    ],
+    "lens": 20,
+    "fstop": 5.6,
+    "focus": 3.085
+   },
+   "faces": [],
+   "also": [],
+   "assets": [],
+   "narration": "Years later, he named it after himself. His children had a better idea: \"It's Pop's sicle!\"",
+   "chars": [
+    {
+     "id": "son",
+     "act": "present",
+     "expr": "grin",
+     "t": 0.4,
+     "action": "speak",
+     "phase": "contact",
+     "pos": [
+      0.05,
+      2.21,
+      0.024
+     ],
+     "face": [
+      -0.67,
+      2.33
+     ]
+    },
+    {
+     "id": "girl",
+     "act": "idle",
+     "expr": "happy",
+     "hands": {
+      "R": {
+       "local": [
+        0.34,
+        1.05
+       ]
+      }
+     },
+     "grip": "fist",
+     "action": "hold_up",
+     "phase": "main",
+     "pos": [
+      -0.67,
+      2.33,
+      0.024
+     ],
+     "face": [
+      0.05,
+      2.21
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_010",
+   "shot": "MCU",
+   "subject": "son#2",
+   "purpose": "after: Years later, he named it after himself. His children had a better idea",
+   "camera": {
+    "loc": [
+     -1.723,
+     1.634,
+     0.749
+    ],
+    "target": [
+     0.023,
+     2.293,
+     0.847
+    ],
+    "lens": 24,
+    "fstop": 3.2,
+    "focus": 1.869
+   },
+   "faces": [],
+   "also": [
+    "son"
+   ],
+   "assets": [
+    {
+     "id": "near",
+     "kind": "chair",
+     "at": [
+      -0.55,
+      1.61
+     ],
+     "z": 0.024,
+     "yaw": 0,
+     "opts": {}
+    }
+   ],
+   "narration": "Years later, he named it after himself. His children had a better idea: \"It's Pop's sicle!\"",
+   "chars": [
+    {
+     "id": "son",
+     "act": "present",
+     "expr": "grin",
+     "t": 0.4,
+     "action": "speak",
+     "phase": "contact",
+     "pos": [
+      0.05,
+      2.21,
+      0.024
+     ],
+     "face": [
+      -0.67,
+      2.33
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_011",
+   "shot": "MCU",
+   "subject": "pop",
+   "purpose": "echo: The first dessert ever invented by not doing the dishes: all because a",
+   "camera": {
+    "loc": [
+     0.05,
+     -0.58,
+     1.088
+    ],
+    "target": [
+     -0.048,
+     2.21,
+     1.234
+    ],
+    "lens": 32,
+    "fstop": 3.2,
+    "focus": 2.798
+   },
+   "faces": [],
+   "also": [],
+   "assets": [],
+   "narration": "The first dessert ever invented by not doing the dishes: all because a boy forgot to clean up.",
+   "chars": [
+    {
+     "id": "pop",
+     "act": "idle",
+     "expr": "proud",
+     "hands": {
+      "R": {
+       "local": [
+        0.34,
+        1.05
+       ]
+      }
+     },
+     "grip": "fist",
+     "held": {
+      "kind": "ice_pop",
+      "hand": "R",
+      "deg": 0
+     },
+     "action": "hold_up",
+     "phase": "main",
+     "pos": [
+      0.05,
+      2.21,
+      0.024
+     ],
+     "face": [
+      -1.15,
+      -0.39
+     ]
+    }
+   ]
+  }
+ ],
+ "cast_dir": "/home/user/2dstick3d/film/ice_pop/cast",
+ "zfight_fix": false,
+ "zfight": false,
+ "scene_gate": false,
+ "bounds": null,
+ "env": {
+  "kind": "parlour",
+  "opts": {},
+  "clear": []
+ },
+ "clear_view": false
+}

@@ -1,0 +1,95 @@
+{
+ "id": "lobby",
+ "template": "env",
+ "theme": "cool_interior",
+ "seed": 7,
+ "res": [
+  360,
+  640
+ ],
+ "samples": 24,
+ "subjects": {
+  "rider": [
+   [
+    -0.55,
+    3.29,
+    0.63
+   ],
+   [
+    0.45,
+    3.79,
+    1.85
+   ]
+  ]
+ },
+ "assets": [],
+ "shots": [
+  {
+   "id": "shot_012",
+   "shot": "MCU",
+   "subject": "rider",
+   "purpose": "echo: So every time those doors close, you trust a man who had his own rope ",
+   "camera": {
+    "loc": [
+     -0.05,
+     1.413,
+     1.129
+    ],
+    "target": [
+     0.049,
+     3.54,
+     1.24
+    ],
+    "lens": 24,
+    "fstop": 3.2,
+    "focus": 2.134
+   },
+   "faces": [],
+   "also": [],
+   "assets": [
+    {
+     "id": "lift",
+     "kind": "lift_modern",
+     "at": [
+      -0.05,
+      2.42
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {
+      "open": 0.42
+     }
+    }
+   ],
+   "narration": "So every time those doors close, you trust a man who had his own rope cut.",
+   "chars": [
+    {
+     "id": "rider",
+     "act": "idle",
+     "expr": "happy",
+     "t": 0.58,
+     "pos": [
+      -0.05,
+      3.54,
+      0.03
+     ],
+     "face": [
+      1.15,
+      0.94
+     ]
+    }
+   ]
+  }
+ ],
+ "cast_dir": "/home/user/2dstick3d/film/otis/cast",
+ "zfight_fix": false,
+ "zfight": false,
+ "scene_gate": false,
+ "bounds": null,
+ "env": {
+  "kind": "office_modern",
+  "opts": {},
+  "clear": []
+ },
+ "clear_view": false
+}

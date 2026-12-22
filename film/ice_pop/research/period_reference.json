@@ -1,0 +1,37 @@
+{
+ "references": [
+  {
+   "source": "https://www.npr.org/sections/thesalt/2015/07/22/425294957/how-an-11-year-old-boy-invented-the-popsicle",
+   "title": "www.npr.org",
+   "date": "1905",
+   "context": "San Francisco Bay, California",
+   "object": "In 1905 Frank Epperson, eleven, left a soda-powder drink with its stirring stick outside overnight and found it frozen.",
+   "relevance": "facts of the narration",
+   "confidence": "medium",
+   "uncertainty": "none known",
+   "kind": "secondary"
+  },
+  {
+   "source": "https://lemelson.mit.edu/resources/frank-epperson",
+   "title": "lemelson.mit.edu",
+   "date": "1905",
+   "context": "San Francisco Bay, California",
+   "object": "He sought a patent as a grown man, in the 1920s.",
+   "relevance": "facts of the narration",
+   "confidence": "high",
+   "uncertainty": "none known",
+   "kind": "secondary"
+  },
+  {
+   "source": "https://kqed.org/bayareabites/98186/how-a-bay-area-11-year-old-invented-the-popsicle",
+   "title": "kqed.org",
+   "date": "1905",
+   "context": "San Francisco Bay, California",
+   "object": "He called it Eppsicle; his children called it Pop's sicle.",
+   "relevance": "facts of the narration",
+   "confidence": "medium",
+   "uncertainty": "none known",
+   "kind": "secondary"
+  }
+ ]
+}

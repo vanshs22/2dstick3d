@@ -1,0 +1,54 @@
+{
+ "boy": {
+  "who": "kid",
+  "cast": {
+   "era": "1910s",
+   "outfit": "child",
+   "body": {
+    "hairCol": "#a8442a",
+    "seed": "frank",
+    "hair": "curly",
+    "skin": 0.29
+   }
+  }
+ },
+ "pop": {
+  "who": "man",
+  "cast": {
+   "era": "1920s",
+   "outfit": "gentleman",
+   "body": {
+    "hairCol": "#8a3a26",
+    "seed": "frankold",
+    "hair": "curly",
+    "skin": 0.36
+   }
+  }
+ },
+ "son": {
+  "who": "kid",
+  "cast": {
+   "era": "1920s",
+   "outfit": "child",
+   "body": {
+    "hairCol": "#3a2a22",
+    "seed": "son",
+    "hair": "part",
+    "skin": 0.56
+   }
+  }
+ },
+ "girl": {
+  "who": "kid",
+  "cast": {
+   "era": "1920s",
+   "outfit": "girl_child",
+   "body": {
+    "hairCol": "#e0b050",
+    "seed": "girl",
+    "hair": "bob",
+    "skin": 0.71
+   }
+  }
+ }
+}

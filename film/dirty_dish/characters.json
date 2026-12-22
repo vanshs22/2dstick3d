@@ -1,0 +1,90 @@
+{
+ "doctor": {
+  "id": "doctor",
+  "role": "",
+  "costume": "white coat",
+  "cast": {
+   "era": "1920s",
+   "outfit": "scientist",
+   "body": {
+    "hairCol": "#8a8580",
+    "seed": "fleming",
+    "hair": "curly",
+    "skin": 0.25
+   }
+  },
+  "who": "man",
+  "age_range": "adult",
+  "height_m": 1.75,
+  "personality": "",
+  "emotional_range": "",
+  "distinctive": "grey hair",
+  "period_context": "1928, London; wardrobe era 1920s"
+ },
+ "helper": {
+  "id": "helper",
+  "role": "",
+  "costume": "waistcoat",
+  "cast": {
+   "era": "1920s",
+   "outfit": "clerk",
+   "body": {
+    "hairCol": "#2a2018",
+    "seed": "helper",
+    "hair": "curly",
+    "skin": 0.78
+   }
+  },
+  "who": "man",
+  "age_range": "adult",
+  "height_m": 1.75,
+  "personality": "",
+  "emotional_range": "",
+  "distinctive": "dark hair",
+  "period_context": "1928, London; wardrobe era 1920s"
+ },
+ "nurse": {
+  "id": "nurse",
+  "role": "",
+  "costume": "day dress",
+  "cast": {
+   "era": "1920s",
+   "outfit": "lady",
+   "body": {
+    "hairCol": "#a8442a",
+    "seed": "nurse",
+    "hair": "bun",
+    "skin": 0.2
+   }
+  },
+  "who": "youngwoman",
+  "age_range": "adult",
+  "height_m": 1.75,
+  "personality": "",
+  "emotional_range": "",
+  "distinctive": "red hair",
+  "period_context": "1928, London; wardrobe era 1920s"
+ },
+ "child": {
+  "id": "child",
+  "role": "",
+  "costume": "dress",
+  "cast": {
+   "era": "1920s",
+   "outfit": "girl_child",
+   "body": {
+    "hairCol": "#e0b050",
+    "seed": "sickgirl",
+    "hair": "pigtails",
+    "skin": 0.35
+   }
+  },
+  "who": "kid",
+  "age_range": "adult",
+  "height_m": 1.75,
+  "personality": "",
+  "emotional_range": "",
+  "distinctive": "fair hair",
+  "period_context": "1928, London; wardrobe era 1920s"
+ }
+}

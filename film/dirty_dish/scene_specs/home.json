@@ -1,0 +1,98 @@
+{
+ "id": "home",
+ "template": "env",
+ "theme": "warm_interior",
+ "seed": 7,
+ "res": [
+  360,
+  640
+ ],
+ "samples": 24,
+ "subjects": {
+  "child": [
+   [
+    -0.33,
+    1.96,
+    0.228
+   ],
+   [
+    0.43,
+    2.46,
+    1.275
+   ]
+  ]
+ },
+ "assets": [],
+ "shots": [
+  {
+   "id": "shot_010",
+   "shot": "TWO",
+   "subject": "child",
+   "purpose": "after: Years later it was a medicine, and children who should have died went ",
+   "camera": {
+    "loc": [
+     -1.524,
+     -0.456,
+     1.098
+    ],
+    "target": [
+     -0.307,
+     2.278,
+     1.529
+    ],
+    "lens": 20,
+    "fstop": 5.6,
+    "focus": 3.103
+   },
+   "faces": [],
+   "also": [],
+   "assets": [],
+   "narration": "Years later it was a medicine, and children who should have died went home.",
+   "chars": [
+    {
+     "id": "child",
+     "act": "cheer",
+     "expr": "happy",
+     "t": 0.3,
+     "action": "cheer",
+     "phase": "main",
+     "pos": [
+      0.05,
+      2.21,
+      0.024
+     ],
+     "face": [
+      -0.67,
+      2.33
+     ]
+    },
+    {
+     "id": "nurse",
+     "act": "idle",
+     "expr": "happy",
+     "t": 0.09,
+     "pos": [
+      -0.67,
+      2.33,
+      0.024
+     ],
+     "face": [
+      0.05,
+      2.21
+     ]
+    }
+   ]
+  }
+ ],
+ "cast_dir": "/home/user/2dstick3d/film/dirty_dish/cast",
+ "zfight_fix": false,
+ "zfight": false,
+ "scene_gate": false,
+ "bounds": null,
+ "env": {
+  "kind": "parlour",
+  "opts": {},
+  "clear": []
+ },
+ "clear_view": false
+}

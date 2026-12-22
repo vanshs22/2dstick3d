@@ -1,0 +1,112 @@
+{
+ "id": "dark",
+ "template": "env",
+ "theme": "night",
+ "seed": 7,
+ "res": [
+  360,
+  640
+ ],
+ "samples": 24,
+ "subjects": {
+  "dish": [
+   [
+    -1.675,
+    2.13,
+    0.92
+   ],
+   [
+    -1.415,
+    2.39,
+    0.962
+   ]
+  ]
+ },
+ "assets": [
+  {
+   "kind": "petri_dish",
+   "at": [
+    -1.545,
+    2.26
+   ],
+   "yaw": 0,
+   "z": 0.92,
+   "opts": {},
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  }
+ ],
+ "shots": [
+  {
+   "id": "shot_004",
+   "shot": "WS",
+   "subject": "dish",
+   "purpose": "worse: While he was away, something crept into that dish. A speck of mould.",
+   "camera": {
+    "loc": [
+     -1.165,
+     1.407,
+     1.174
+    ],
+    "target": [
+     -1.555,
+     2.281,
+     1.034
+    ],
+    "lens": 20,
+    "fstop": 8,
+    "focus": 0.962
+   },
+   "faces": [],
+   "also": [],
+   "assets": [],
+   "narration": "While he was away, something crept into that dish. A speck of mould.",
+   "chars": []
+  }
+ ],
+ "cast_dir": "/home/user/2dstick3d/film/dirty_dish/cast",
+ "zfight_fix": false,
+ "zfight": false,
+ "scene_gate": false,
+ "bounds": null,
+ "env": {
+  "kind": "laboratory",
+  "opts": {},
+  "clear": [
+   "chemistry_set_part",
+   "chemistry_set_part.001",
+   "chemistry_set_part.002",
+   "chemistry_set_part.025",
+   "chemistry_set_part.026",
+   "chemistry_set_part.027",
+   "chemistry_set_part.028",
+   "chemistry_set_part.032",
+   "chemistry_set_part.033",
+   "chemistry_set_part.034",
+   "chemistry_set_part.035",
+   "chemistry_set_part.037",
+   "chemistry_set_part.038",
+   "chemistry_set_part.039",
+   "chemistry_set_part.040",
+   "chemistry_set_part.041",
+   "chemistry_set_part.042",
+   "chemistry_set_part.043",
+   "chemistry_set_part.044",
+   "chemistry_set_part.045",
+   "chemistry_set_part.046",
+   "chemistry_set_part.047",
+   "chemistry_set_part.049",
+   "flasks_013.001",
+   "flasks_014.001",
+   "flasks_015.001",
+   "flasks_016.001",
+   "flasks_017.001",
+   "flasks_018.001",
+   "flasks_019.001",
+   "flasks_020.001",
+   "flasks_021.001"
+  ]
+ },
+ "clear_view": false
+}

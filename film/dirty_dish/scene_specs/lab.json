@@ -1,0 +1,652 @@
+{
+ "id": "lab",
+ "template": "env",
+ "theme": "cool_interior",
+ "seed": 7,
+ "res": [
+  360,
+  640
+ ],
+ "samples": 24,
+ "subjects": {
+  "dish": [
+   [
+    -1.675,
+    2.13,
+    0.92
+   ],
+   [
+    -1.415,
+    2.39,
+    0.962
+   ]
+  ],
+  "doctor": [
+   [
+    -1.35,
+    1.57,
+    0.0
+   ],
+   [
+    -0.35,
+    2.07,
+    1.86
+   ]
+  ],
+  "doctor#2": [
+   [
+    -1.47,
+    2.65,
+    0.0
+   ],
+   [
+    -0.47,
+    3.15,
+    1.86
+   ]
+  ],
+  "doctor#3": [
+   [
+    -1.47,
+    2.65,
+    0.6
+   ],
+   [
+    -0.47,
+    3.15,
+    1.82
+   ]
+  ],
+  "doctor#4": [
+   [
+    -1.35,
+    2.65,
+    0.3
+   ],
+   [
+    -0.59,
+    3.15,
+    1.84
+   ]
+  ],
+  "doctor#5": [
+   [
+    -0.51,
+    2.05,
+    0.6
+   ],
+   [
+    0.49,
+    2.55,
+    1.82
+   ]
+  ]
+ },
+ "assets": [
+  {
+   "kind": "petri_dish",
+   "at": [
+    -1.545,
+    2.26
+   ],
+   "yaw": 0,
+   "z": 0.92,
+   "opts": {},
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  }
+ ],
+ "shots": [
+  {
+   "id": "shot_001",
+   "shot": "CU",
+   "subject": "dish",
+   "purpose": "oddity: One dirty dish has saved more lives than any doctor.",
+   "camera": {
+    "loc": [
+     -2.03,
+     1.593,
+     1.585
+    ],
+    "target": [
+     -1.545,
+     2.26,
+     0.941
+    ],
+    "lens": 28,
+    "fstop": 2.8,
+    "focus": 1.046
+   },
+   "faces": [],
+   "also": [
+    "doctor"
+   ],
+   "assets": [],
+   "narration": "One dirty dish has saved more lives than any doctor.",
+   "chars": [
+    {
+     "id": "doctor",
+     "act": "lookSide",
+     "expr": "surprised",
+     "t": 0.3,
+     "action": "look",
+     "phase": "main",
+     "pos": [
+      -0.85,
+      1.82,
+      0.0
+     ],
+     "face": [
+      -1.545,
+      2.26
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_002",
+   "shot": "WS",
+   "subject": "doctor",
+   "purpose": "setup: It belonged to a scientist who left his lab like a teenager leaves his",
+   "camera": {
+    "loc": [
+     -0.85,
+     -1.565,
+     0.989
+    ],
+    "target": [
+     -0.85,
+     1.826,
+     1.267
+    ],
+    "lens": 20,
+    "fstop": 8,
+    "focus": 3.397
+   },
+   "faces": [],
+   "also": [],
+   "assets": [
+    {
+     "id": "near",
+     "kind": "chair",
+     "at": [
+      -0.25,
+      0.38
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {}
+    }
+   ],
+   "narration": "It belonged to a scientist who left his lab like a teenager leaves his bedroom, and went on holiday.",
+   "chars": [
+    {
+     "id": "doctor",
+     "act": "walk",
+     "expr": "happy",
+     "t": 0.25,
+     "action": "walk",
+     "phase": "main",
+     "pos": [
+      -0.85,
+      1.82,
+      0.0
+     ],
+     "face": [
+      -3.85,
+      2.42
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_003",
+   "shot": "MWS",
+   "subject": "doctor#2",
+   "purpose": "question: So how did the washing up become a miracle?",
+   "camera": {
+    "loc": [
+     -1.073,
+     -0.063,
+     0.977
+    ],
+    "target": [
+     -1.073,
+     2.641,
+     0.986
+    ],
+    "lens": 24,
+    "fstop": 5.6,
+    "focus": 2.979
+   },
+   "faces": [],
+   "also": [
+    "doctor"
+   ],
+   "assets": [
+    {
+     "id": "near",
+     "kind": "cc0:wooden_crate_01",
+     "at": [
+      -0.73,
+      1.34
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {}
+    }
+   ],
+   "narration": "So how did the washing up become a miracle?",
+   "chars": [
+    {
+     "id": "doctor",
+     "act": "idle",
+     "expr": "worried",
+     "hands": {
+      "R": [
+       -1.415,
+       2.39,
+       0.936
+      ]
+     },
+     "grip": "fist",
+     "action": "grab",
+     "phase": "contact",
+     "pos": [
+      -0.97,
+      2.9,
+      0.0
+     ],
+     "face": [
+      -1.545,
+      2.26
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_005",
+   "shot": "MCU",
+   "subject": "doctor#3",
+   "purpose": "worse: Then he came home, and stared. Around the mould, every single germ was",
+   "camera": {
+    "loc": [
+     -0.97,
+     0.11,
+     1.064
+    ],
+    "target": [
+     -1.068,
+     2.9,
+     1.21
+    ],
+    "lens": 32,
+    "fstop": 3.2,
+    "focus": 2.798
+   },
+   "faces": [],
+   "also": [
+    "doctor"
+   ],
+   "assets": [
+    {
+     "id": "near",
+     "kind": "chair",
+     "at": [
+      -0.85,
+      0.86
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {}
+    }
+   ],
+   "narration": "Then he came home, and stared. Around the mould, every single germ was dead.",
+   "chars": [
+    {
+     "id": "doctor",
+     "act": "lookSide",
+     "expr": "shock",
+     "t": 0.3,
+     "action": "look",
+     "phase": "main",
+     "pos": [
+      -0.97,
+      2.9,
+      0.0
+     ],
+     "face": [
+      -1.545,
+      2.26
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_006",
+   "shot": "ECU",
+   "subject": "dish",
+   "purpose": "worse: Then he came home, and stared. Around the mould, every single germ was",
+   "camera": {
+    "loc": [
+     -2.011,
+     1.618,
+     1.561
+    ],
+    "target": [
+     -1.545,
+     2.26,
+     0.941
+    ],
+    "lens": 35,
+    "fstop": 4,
+    "focus": 1.007
+   },
+   "faces": [],
+   "also": [
+    "doctor"
+   ],
+   "assets": [],
+   "narration": "Then he came home, and stared. Around the mould, every single germ was dead.",
+   "chars": [
+    {
+     "id": "doctor",
+     "act": "lookSide",
+     "expr": "shock",
+     "t": 0.3,
+     "action": "look",
+     "phase": "main",
+     "pos": [
+      -0.97,
+      2.9,
+      0.0
+     ],
+     "face": [
+      -1.545,
+      2.26
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_007",
+   "shot": "TWO",
+   "subject": "doctor#4",
+   "purpose": "worse: He showed it to everyone. \"How nice,\" they said, and went to lunch.",
+   "camera": {
+    "loc": [
+     1.543,
+     2.355,
+     0.947
+    ],
+    "target": [
+     -0.79,
+     2.6,
+     1.07
+    ],
+    "lens": 20,
+    "fstop": 5.6,
+    "focus": 2.592
+   },
+   "faces": [],
+   "also": [
+    "doctor"
+   ],
+   "assets": [
+    {
+     "id": "near",
+     "kind": "cc0:wooden_crate_01",
+     "at": [
+      0.35,
+      2.78
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {}
+    }
+   ],
+   "narration": "He showed it to everyone. \"How nice,\" they said, and went to lunch.",
+   "chars": [
+    {
+     "id": "doctor",
+     "act": "point",
+     "expr": "worried",
+     "t": 0.3,
+     "action": "point",
+     "phase": "main",
+     "pos": [
+      -0.97,
+      2.9,
+      0.0
+     ],
+     "face": [
+      -0.61,
+      2.3
+     ]
+    },
+    {
+     "id": "helper",
+     "act": "shrug",
+     "expr": "smirk",
+     "t": 0.4,
+     "pos": [
+      -0.61,
+      2.3,
+      0.0
+     ],
+     "face": [
+      -0.97,
+      2.9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_008",
+   "shot": "MS",
+   "subject": "dish",
+   "purpose": "you_see: You see, a germ lives inside a wall. The mould leaks a juice that stop",
+   "camera": {
+    "loc": [
+     -0.868,
+     1.328,
+     1.503
+    ],
+    "target": [
+     -1.545,
+     2.26,
+     0.941
+    ],
+    "lens": 28,
+    "fstop": 4,
+    "focus": 1.282
+   },
+   "faces": [],
+   "also": [
+    "doctor"
+   ],
+   "assets": [],
+   "narration": "You see, a germ lives inside a wall. The mould leaks a juice that stops it building one.",
+   "chars": [
+    {
+     "id": "doctor",
+     "act": "idle",
+     "expr": "neutral",
+     "t": 0.87,
+     "pos": [
+      -0.97,
+      2.9,
+      0.0
+     ],
+     "face": [
+      -1.545,
+      2.26
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_009",
+   "shot": "MCU",
+   "subject": "doctor#5",
+   "purpose": "answer: So he grew more of it, squeezed out the juice, and named it penicillin",
+   "camera": {
+    "loc": [
+     1.872,
+     -0.291,
+     1.266
+    ],
+    "target": [
+     -0.01,
+     2.3,
+     1.21
+    ],
+    "lens": 32,
+    "fstop": 3.2,
+    "focus": 3.202
+   },
+   "faces": [],
+   "also": [
+    "doctor"
+   ],
+   "assets": [],
+   "narration": "So he grew more of it, squeezed out the juice, and named it penicillin.",
+   "chars": [
+    {
+     "id": "doctor",
+     "act": "idle",
+     "expr": "grin",
+     "hands": {
+      "R": {
+       "local": [
+        0.34,
+        1.05
+       ]
+      }
+     },
+     "grip": "fist",
+     "held": {
+      "kind": "flask",
+      "hand": "R",
+      "deg": 0
+     },
+     "action": "hold_up",
+     "phase": "main",
+     "pos": [
+      -0.01,
+      2.3,
+      0.0
+     ],
+     "face": [
+      1.19,
+      -0.3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_011",
+   "shot": "MCU",
+   "subject": "doctor#5",
+   "purpose": "echo: More lives than any doctor: all because one man never washed his dish.",
+   "camera": {
+    "loc": [
+     1.751,
+     0.714,
+     1.251
+    ],
+    "target": [
+     -0.084,
+     2.218,
+     1.21
+    ],
+    "lens": 24,
+    "fstop": 3.2,
+    "focus": 2.37
+   },
+   "faces": [],
+   "also": [
+    "doctor"
+   ],
+   "assets": [],
+   "narration": "More lives than any doctor: all because one man never washed his dish.",
+   "chars": [
+    {
+     "id": "doctor",
+     "act": "idle",
+     "expr": "proud",
+     "hands": {
+      "R": {
+       "local": [
+        0.34,
+        1.05
+       ]
+      }
+     },
+     "grip": "fist",
+     "held": {
+      "kind": "flask",
+      "hand": "R",
+      "deg": 0
+     },
+     "action": "hold_up",
+     "phase": "main",
+     "pos": [
+      -0.01,
+      2.3,
+      0.0
+     ],
+     "face": [
+      1.19,
+      -0.3
+     ]
+    }
+   ]
+  }
+ ],
+ "cast_dir": "/home/user/2dstick3d/film/dirty_dish/cast",
+ "zfight_fix": false,
+ "zfight": false,
+ "scene_gate": false,
+ "bounds": null,
+ "env": {
+  "kind": "laboratory",
+  "opts": {},
+  "clear": [
+   "chemistry_set_part",
+   "chemistry_set_part.001",
+   "chemistry_set_part.002",
+   "chemistry_set_part.025",
+   "chemistry_set_part.026",
+   "chemistry_set_part.027",
+   "chemistry_set_part.028",
+   "chemistry_set_part.032",
+   "chemistry_set_part.033",
+   "chemistry_set_part.034",
+   "chemistry_set_part.035",
+   "chemistry_set_part.037",
+   "chemistry_set_part.038",
+   "chemistry_set_part.039",
+   "chemistry_set_part.040",
+   "chemistry_set_part.041",
+   "chemistry_set_part.042",
+   "chemistry_set_part.043",
+   "chemistry_set_part.044",
+   "chemistry_set_part.045",
+   "chemistry_set_part.046",
+   "chemistry_set_part.047",
+   "chemistry_set_part.049",
+   "flasks_013.001",
+   "flasks_014.001",
+   "flasks_015.001",
+   "flasks_016.001",
+   "flasks_017.001",
+   "flasks_018.001",
+   "flasks_019.001",
+   "flasks_020.001",
+   "flasks_021.001"
+  ]
+ },
+ "clear_view": false
+}

@@ -1,0 +1,194 @@
+{
+ "assets": [
+  {
+   "year": 1905,
+   "id": "crate",
+   "kind": "crate",
+   "location": "yard",
+   "at": [
+    1.68,
+    9.04
+   ],
+   "yaw": 0,
+   "opts": {},
+   "decision": "REUSE",
+   "source": "tools/period_assets.py / assets_lib.py"
+  },
+  {
+   "year": 1905,
+   "id": "drink",
+   "kind": "soda_glass",
+   "location": "yard",
+   "at": [
+    1.384,
+    9.01
+   ],
+   "yaw": 0,
+   "opts": {},
+   "decision": "REUSE",
+   "source": "tools/period_assets.py / assets_lib.py"
+  },
+  {
+   "year": 1905,
+   "id": "crate",
+   "kind": "crate",
+   "location": "night",
+   "at": [
+    1.68,
+    9.04
+   ],
+   "yaw": 0,
+   "opts": {},
+   "decision": "REUSE",
+   "source": "tools/period_assets.py / assets_lib.py"
+  },
+  {
+   "year": 1905,
+   "id": "drink",
+   "kind": "soda_glass",
+   "location": "night",
+   "at": [
+    1.384,
+    9.01
+   ],
+   "yaw": 0,
+   "opts": {},
+   "decision": "REUSE",
+   "source": "tools/period_assets.py / assets_lib.py"
+  },
+  {
+   "year": 1905,
+   "id": "crate",
+   "kind": "crate",
+   "location": "morning",
+   "at": [
+    1.68,
+    9.04
+   ],
+   "yaw": 0,
+   "opts": {},
+   "decision": "REUSE",
+   "source": "tools/period_assets.py / assets_lib.py"
+  },
+  {
+   "year": 1905,
+   "id": "drink",
+   "kind": "soda_glass",
+   "location": "morning",
+   "at": [
+    1.384,
+    9.01
+   ],
+   "yaw": 0,
+   "opts": {
+    "frozen": true
+   },
+   "decision": "REUSE",
+   "source": "tools/period_assets.py / assets_lib.py"
+  }
+ ],
+ "decisions": [
+  {
+   "decision": "REUSE",
+   "kind": "crate",
+   "why": "approved catalogue asset valid for 1905",
+   "id": "crate",
+   "what": "crate",
+   "importance": "hero",
+   "licence": "project-original"
+  },
+  {
+   "decision": "MODEL",
+   "kind": "soda_glass",
+   "why": "no catalogue asset for a hero object: model it",
+   "steps": [
+    "reference collection (period_reference.json)",
+    "object analysis (parts + how it is constructed)",
+    "silhouette design",
+    "proportion spec (dimensions_m)",
+    "primary geometry",
+    "secondary geometry",
+    "tertiary detail",
+    "material assignment (materials_lib kinds)",
+    "texture work (bump/variation/wear)",
+    "lighting test (asset_sheet.py)",
+    "close-up validation (hero_preview.py)",
+    "multi-angle validation",
+    "export validation (export_assets.py + qa_gates.fix_zfight)"
+   ],
+   "references_needed": true,
+   "id": "drink",
+   "what": "drink",
+   "importance": "hero",
+   "licence": "project-original"
+  },
+  {
+   "decision": "REUSE",
+   "kind": "crate",
+   "why": "approved catalogue asset valid for 1905",
+   "id": "crate",
+   "what": "crate",
+   "importance": "hero",
+   "licence": "project-original"
+  },
+  {
+   "decision": "MODEL",
+   "kind": "soda_glass",
+   "why": "no catalogue asset for a hero object: model it",
+   "steps": [
+    "reference collection (period_reference.json)",
+    "object analysis (parts + how it is constructed)",
+    "silhouette design",
+    "proportion spec (dimensions_m)",
+    "primary geometry",
+    "secondary geometry",
+    "tertiary detail",
+    "material assignment (materials_lib kinds)",
+    "texture work (bump/variation/wear)",
+    "lighting test (asset_sheet.py)",
+    "close-up validation (hero_preview.py)",
+    "multi-angle validation",
+    "export validation (export_assets.py + qa_gates.fix_zfight)"
+   ],
+   "references_needed": true,
+   "id": "drink",
+   "what": "drink",
+   "importance": "hero",
+   "licence": "project-original"
+  },
+  {
+   "decision": "REUSE",
+   "kind": "crate",
+   "why": "approved catalogue asset valid for 1905",
+   "id": "crate",
+   "what": "crate",
+   "importance": "hero",
+   "licence": "project-original"
+  },
+  {
+   "decision": "MODEL",
+   "kind": "soda_glass",
+   "why": "no catalogue asset for a hero object: model it",
+   "steps": [
+    "reference collection (period_reference.json)",
+    "object analysis (parts + how it is constructed)",
+    "silhouette design",
+    "proportion spec (dimensions_m)",
+    "primary geometry",
+    "secondary geometry",
+    "tertiary detail",
+    "material assignment (materials_lib kinds)",
+    "texture work (bump/variation/wear)",
+    "lighting test (asset_sheet.py)",
+    "close-up validation (hero_preview.py)",
+    "multi-angle validation",
+    "export validation (export_assets.py + qa_gates.fix_zfight)"
+   ],
+   "references_needed": true,
+   "id": "drink",
+   "what": "drink",
+   "importance": "hero",
+   "licence": "project-original"
+  }
+ ]
+}

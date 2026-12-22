@@ -1,0 +1,34 @@
+{
+ "scenes": [
+  {
+   "id": "hall",
+   "location": "hall",
+   "shots": [
+    "shot_001",
+    "shot_002",
+    "shot_003",
+    "shot_007",
+    "shot_008",
+    "shot_009",
+    "shot_010",
+    "shot_011"
+   ]
+  },
+  {
+   "id": "warehouse",
+   "location": "warehouse",
+   "shots": [
+    "shot_004",
+    "shot_005",
+    "shot_006"
+   ]
+  },
+  {
+   "id": "lobby",
+   "location": "lobby",
+   "shots": [
+    "shot_012"
+   ]
+  }
+ ]
+}
