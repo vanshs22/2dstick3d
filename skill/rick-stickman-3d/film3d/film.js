@@ -1,0 +1,100 @@
+// The film renderer. Each picture is n quick drawings added up: every drawing moves the eye on the lens disc, the sun inside its disc and the frame by part of a pixel,
+// so blur, soft shadows and smooth edges are the real thing and not a filter. Bounced light comes from bake.py (_BAKE). Same time in, same picture out.
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {HDRLoader} from 'three/addons/loaders/HDRLoader.js';
+import {FullScreenQuad} from 'three/addons/postprocessing/Pass.js';
+
+const Q = new URLSearchParams(location.search), W = +(Q.get('w') || 540), H = +(Q.get('h') || 960), V = (a) => new THREE.Vector3(...a), M = await (await fetch('/data/manifest.json')).json();
+const R = new THREE.WebGLRenderer({preserveDrawingBuffer: true, antialias: false}); R.setSize(W, H); R.toneMapping = THREE.NoToneMapping; R.outputColorSpace = THREE.LinearSRGBColorSpace; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.shadowMap.autoUpdate = false; document.body.append(R.domElement);
+const gl = R.getContext(), dbg = gl.getExtension('WEBGL_debug_renderer_info'); window.GPU = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : '?';
+const target = (w, h, depth, type = THREE.HalfFloatType) => new THREE.WebGLRenderTarget(w, h, {type, depthBuffer: depth, generateMipmaps: false}), one = target(W, H, true), sum = target(W, H, false, THREE.FloatType), g1 = target(W >> 2, H >> 2, false), g2 = target(W >> 2, H >> 2, false), g3 = target(W >> 4, H >> 4, false), g4 = target(W >> 4, H >> 4, false);
+const halton = (i, b) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; }, ease = (x) => x * x * (3 - 2 * x);
+
+// ---- surfaces
+const air = {uAir: {value: 0}, uAirCol: {value: new THREE.Color()}, uBeam: {value: new THREE.Color()}, uSunM: {value: new THREE.Matrix4()}, uK: {value: 0}, uProbe: {value: 1}, uSunK: {value: 1}};
+const AIR = {pars: 'varying vec3 vW; uniform float uAir, uK; uniform vec3 uAirCol, uBeam; uniform mat4 uSunM;\nfloat hash2(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }\n',
+  // one random point along the view ray per drawing: does the sun reach it? n drawings make the beam
+  main: `{ vec3 r = vW - cameraPosition; float L = length(r), f = 1. - exp(-L * uAir); float beam = 1.;
+    #if NUM_DIR_LIGHT_SHADOWS > 0
+      vec3 p = cameraPosition + r * fract(hash2(gl_FragCoord.xy) + uK); vec4 c = uSunM * vec4(p, 1.); beam = getShadow(directionalShadowMap[0], vec2(2048.), 1., 0., 1., c);
+    #endif
+    gl_FragColor.rgb = mix(gl_FragColor.rgb, uAirCol, f) + uBeam * beam * f; }`};
+function surface(m, white) {
+  m.side = THREE.DoubleSide; for (const k of ['map', 'normalMap', 'roughnessMap']) if (m[k]) m[k].anisotropy = 8; if (m.normalMap) m.normalScale.setScalar(1.3);
+  m.onBeforeCompile = (s) => { Object.assign(s.uniforms, air);
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 bake; varying vec3 vBake, vW;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvBake = bake; vW = (modelMatrix * vec4(position, 1.)).xyz;');
+    s.fragmentShader = s.fragmentShader.replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n' + AIR.pars + 'varying vec3 vBake; uniform float uProbe;')
+      .replace('#include <shadowmap_pars_fragment>', '#include <shadowmap_pars_fragment>')
+      .replace('#include <lights_fragment_maps>', THREE.ShaderChunk.lights_fragment_maps.replace('iblIrradiance += getIBLIrradiance( geometryNormal );', '') + `
+        irradiance += vBake; radiance *= clamp(dot(vBake, vec3(.333)) / uProbe, .05, 1.4);`)   // a corner no light reaches must not mirror the bright room
+      .replace('#include <opaque_fragment>', '#include <opaque_fragment>\n' + AIR.main); };
+  return m;
+}
+const cards = [];
+function card(p, mesh) {   // people are drawn art: their own colours times the light where they stand. Alpha 0 tells the grade to leave their colours alone
+  const b = mesh.geometry.getAttribute('_bake'), E = b ? [b.getX(0), b.getY(0), b.getZ(0)] : [3, 3, 3], m = new THREE.MeshBasicMaterial({map: p.map, alphaTest: .5, side: THREE.DoubleSide}), u = {uE: {value: V(E)}}; p.map.anisotropy = 8;
+  m.onBeforeCompile = (s) => { Object.assign(s.uniforms, u); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uE;').replace('#include <opaque_fragment>', 'gl_FragColor = vec4(outgoingLight * uE, 0.);'); };
+  cards.push({mesh, u, sun: mesh.userData.sun ?? 0, E: V(E)}); return m;
+}
+const load = async (url) => { const g = (await new GLTFLoader().loadAsync(url)).scene, made = new Map(); const L = []; g.traverse((o) => { if (o.isMesh) L.push(o); });
+  for (const o of L) { const p = o.material, isCard = p.name.startsWith('card_'); if (isCard) o.material = card(p, o); else { o.geometry.setAttribute('bake', o.geometry.getAttribute('_bake')); if (!made.has(p)) made.set(p, surface(p)); o.material = made.get(p); } o.castShadow = !p.transparent && !isCard || isCard; o.receiveShadow = !isCard; }
+  return g; };
+const blobTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 4, 64, 64, 64); g.addColorStop(0, 'rgba(0,0,0,.62)'); g.addColorStop(.45, 'rgba(0,0,0,.26)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
+function feet(g) {   // the dark patch where a body meets the floor
+  const seen = []; g.traverse((o) => { if (!o.isMesh || o.userData.feet === undefined) return; const c = new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()); if (seen.some((s) => Math.hypot(s.x - c.x, s.z - c.z) < .5)) return; c.y = o.userData.feet; seen.push(c); });
+  for (const c of seen) { const b = new THREE.Mesh(new THREE.PlaneGeometry(1.05, .62), new THREE.MeshBasicMaterial({map: blobTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, blending: THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor})); b.rotation.x = -Math.PI / 2; b.position.copy(c); b.position.y += .012; g.add(b); }
+}
+
+// ---- place and shot
+const S = new THREE.Scene(), cam = new THREE.PerspectiveCamera(); let place = null, shot = null, set = null, props = null, sun = null, env = null; const pm = new THREE.PMREMGenerator(R);
+async function goPlace(id) {
+  if (place === id) return; place = id; const P = M.places[id]; for (const o of [set, sun, sun?.target]) if (o) S.remove(o);
+  const sky = await new HDRLoader().loadAsync(`/data/sky_${id}.hdr`); sky.mapping = THREE.EquirectangularReflectionMapping; S.background = sky; set = await load(`/data/set_${id}.lit.glb`); S.add(set);
+  const l = P.lamps.filter((x) => x.type === 'SUN').sort((a, b) => b.intensity - a.intensity)[0]; sun = null; if (l) { sun = new THREE.DirectionalLight(new THREE.Color(...l.color), l.intensity); sun.dir = V(l.dir); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0006; sun.shadow.normalBias = .02; S.add(sun, sun.target); }
+}
+async function goShot(id) {
+  if (shot?.id === id) return; const s = M.shots.find((x) => x.id === id); await goPlace(s.place); shot = s; if (props) S.remove(props); cards.length = 0; props = await load(`/data/${id}.lit.glb`); feet(props); S.add(props); const P = M.places[s.place];
+  // what shiny things mirror: the real room, seen from between the eye and the subject
+  S.environment = null; air.uAir.value = 0; const cube = new THREE.WebGLCubeRenderTarget(128, {type: THREE.HalfFloatType}), cc = new THREE.CubeCamera(.1, 400, cube), eye = V(s.a.eye), aim = V(s.a.aim).sub(eye).setLength(s.focus); cc.position.copy(eye).addScaledVector(aim, .6); props.visible = false; if (sun) { aimSun(eye.clone().add(aim), s.focus, 0, 1); R.shadowMap.needsUpdate = true; } cc.update(R, S); props.visible = true; env?.dispose(); env = pm.fromCubemap(cube.texture); S.environment = env.texture;
+  const px = new Uint16Array(128 * 128 * 4), mean = new THREE.Color(0, 0, 0); let n = 0; for (let f = 0; f < 6; f++) { R.readRenderTargetPixels(cube, 0, 0, 128, 128, px, f); for (let i = 0; i < px.length; i += 28) { mean.r += Math.min(8, THREE.DataUtils.fromHalfFloat(px[i])); mean.g += Math.min(8, THREE.DataUtils.fromHalfFloat(px[i + 1])); mean.b += Math.min(8, THREE.DataUtils.fromHalfFloat(px[i + 2])); n++; } } mean.multiplyScalar(1 / n); air.uProbe.value = Math.PI * (mean.r + mean.g + mean.b) / 3; cube.dispose();
+  air.uAirCol.value.copy(mean); air.air = P.air ?? (P.interior ? .008 : .0022); air.uBeam.value.set(...(sun ? [sun.color.r, sun.color.g, sun.color.b] : [0, 0, 0])).multiplyScalar(sun ? sun.intensity * (P.beam ?? .1) : 0);
+  S.updateMatrixWorld(true);
+}
+function aimSun(at, reach, k, n) {   // the map covers what this lens can see and no more
+  const r = THREE.MathUtils.clamp(reach * 2.2, 5, 26), d = sun.dir.clone(), a = new THREE.Vector3(0, 1, 0).cross(d).normalize(), b = d.clone().cross(a), q = Math.sqrt((k + .5) / n) * .012, f = k * 2.39996; d.addScaledVector(a, Math.cos(f) * q).addScaledVector(b, Math.sin(f) * q).normalize();
+  sun.target.position.copy(at); sun.position.copy(at).addScaledVector(d, -60); Object.assign(sun.shadow.camera, {left: -r, right: r, top: r, bottom: -r, near: 1, far: 120}); sun.shadow.camera.updateProjectionMatrix(); sun.updateMatrixWorld(); sun.target.updateMatrixWorld();
+}
+
+// ---- lens and film
+const vs = 'varying vec2 v; void main() { v = uv; gl_Position = vec4(position.xy, 0., 1.); }', quad = (fragmentShader, u, o = {}) => { const m = new THREE.ShaderMaterial({uniforms: Object.fromEntries(Object.entries(u).map(([k, x]) => [k, {value: x}])), vertexShader: vs, fragmentShader: 'varying vec2 v;\n' + fragmentShader, depthTest: false, depthWrite: false, toneMapped: false, ...o}), q = new FullScreenQuad(m); q.u = m.uniforms; return q; };
+const add = quad('uniform sampler2D t; uniform float w; void main() { vec4 c = texture2D(t, v); gl_FragColor = vec4(min(c.rgb, vec3(24.)), c.a) * w; }', {t: null, w: 1}, {blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.OneFactor, blendDstAlpha: THREE.OneFactor});
+const blur = quad('uniform sampler2D t; uniform vec2 d; uniform float cut, e; void main() { vec3 s = vec3(0.); float n = 0.; for (int i = -6; i <= 6; i++) { float w = exp(-float(i * i) / 14.); vec3 c = texture2D(t, v + d * float(i)).rgb; if (cut > 0.) c = max(c * e - cut, 0.); s += c * w; n += w; } gl_FragColor = vec4(s / n, 1.); }', {t: null, d: new THREE.Vector2(), cut: 0, e: 1});
+const grade = quad(`#define saturate2(a) clamp(a, 0., 1.)
+  uniform sampler2D t, b1, b2; uniform float e, sat, con, seed; uniform vec2 px;
+  vec3 agxC(vec3 x) { vec3 a = x * x, b = a * a; return 15.5 * b * a - 40.14 * b * x + 31.96 * b - 6.868 * a * x + .4298 * a + .1191 * x - .00232; }
+  vec3 agx(vec3 c) { const mat3 I = mat3(.842479062253094, .0423282422610123, .0423756549057051, .0784335999999992, .878468636469772, .0784336, .0792237451477643, .0791661274605434, .879142973793104), O = mat3(1.19687900512017, -.0528968517574562, -.0529716355144438, -.0980208811401368, 1.15190312990417, -.0980434501171241, -.0990297440797205, -.0989611768448433, 1.15107367264116);
+    c = I * max(c, 0.); c = clamp((log2(max(c, 1e-10)) + 12.47393) / 16.5, 0., 1.); c = agxC(c); float l = dot(c, vec3(.2126, .7152, .0722)); c = l + sat * (pow(max(c, 0.), vec3(con)) - l); return O * c; }
+  float h(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+  void main() { vec2 c = v - .5; vec4 a = texture2D(t, v); vec3 glow = texture2D(b1, v).rgb * .1 + texture2D(b2, v).rgb * .08;
+    vec3 x = a.rgb * e + glow, scene = agx(x), y = a.rgb * e; vec3 art = mix(y * 12.92, 1.055 * pow(max(y, 1e-5), vec3(1. / 2.4)) - .055, step(.0031308, y));
+    float m = 1. - a.a; vec3 o = m > .999 ? art : agx((a.rgb * e) / max(a.a, .35) * min(1., a.a / .35) + glow) * (1. - m) + art * step(.001, m) * m; if (m > .001 && m <= .999) o = mix(scene, art, m);
+    o *= 1. - .34 * smoothstep(.25, .85, length(c * vec2(.8, 1.))) ; o += (h(gl_FragCoord.xy + seed) - .5) * .022; gl_FragColor = vec4(o, 1.); }`, {t: sum.texture, b1: g1.texture, b2: g3.texture, e: 1, sat: 1.2, con: 1.25, seed: 0, px: new THREE.Vector2(1 / W, 1 / H)});
+const run = (q, to) => { R.setRenderTarget(to); q.render(R); };
+
+function lens(s, p, k, n) {
+  const eye = V(s.a.eye).lerp(V(s.b.eye), p), aim = V(s.a.aim).lerp(V(s.b.aim), p), f = s.a.lens + (s.b.lens - s.a.lens) * p; cam.position.copy(eye); cam.up.set(0, 1, 0); cam.fov = 2 * Math.atan(12.45 / f) * 180 / Math.PI; cam.aspect = W / H; cam.near = .08; cam.far = 600; cam.lookAt(aim); cam.rotateZ((s.a.roll + (s.b.roll - s.a.roll) * p) * Math.PI / 180); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+  const F = s.focus * eye.distanceTo(aim) / V(s.a.eye).distanceTo(V(s.a.aim)), ap = f / 1000 / s.fstop / 2 * 1.6, r = Math.sqrt((k + .5) / n) * ap, a = k * 2.39996, x = Math.cos(a) * r, y = Math.sin(a) * r, e = cam.projectionMatrix.elements;
+  cam.position.addScaledVector(new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), x).addScaledVector(new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1), y); cam.updateMatrixWorld(); e[8] += -e[0] * x / F + 2 * (halton(k + 1, 2) - .5) / W; e[9] += -e[5] * y / F + 2 * (halton(k + 1, 3) - .5) / H; cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert(); return {eye, aim, F};
+}
+window.shoot = async (id, t, n, fps = 30) => {   // t: seconds inside the shot
+  await goShot(id); const s = shot, P = M.places[s.place], e = P.exposure * 1.45 * (s.key ?? 1); air.uAir.value = air.air; R.setRenderTarget(sum); R.setClearColor(0, 0); R.clear(); R.setClearColor(0, 1); const T0 = performance.now();
+  for (const c of cards) {   // drawn people keep readable faces: light moves them between .68 and 1 and lends a third of its colour
+    const E = c.E.clone().multiplyScalar(1 / Math.PI); if (sun) E.add(new THREE.Vector3(sun.color.r, sun.color.g, sun.color.b).multiplyScalar(sun.intensity * .5 / Math.PI * c.sun)); const l = Math.max(1e-4, E.x * .2126 + E.y * .7152 + E.z * .0722); c.u.uE.value.copy(E).multiplyScalar(1 / l).lerp(new THREE.Vector3(1, 1, 1), .67).multiplyScalar(THREE.MathUtils.clamp(.55 + .45 * l * e, .68, 1) / e); }
+  for (let k = 0; k < n; k++) { const L = lens(s, ease(Math.min(1, Math.max(0, (t + ((k + .5) / n - .5) * .5 / fps) / s.duration))), k, n); air.uK.value = (k * .61803398875) % 1;
+    if (sun) { aimSun(L.eye.clone().lerp(L.aim, Math.min(1, L.F / L.eye.distanceTo(L.aim)) * .8), L.F, k, n); R.shadowMap.needsUpdate = true; }
+    if (sun) { sun.shadow.updateMatrices(sun); air.uSunM.value = sun.shadow.matrix; } R.setRenderTarget(one); R.render(S, cam); add.u.t.value = one.texture; add.u.w.value = 1 / n; R.autoClear = false; run(add, sum); R.autoClear = true; }
+  const step = (q, from, to, dx, dy, cut) => { q.u.t.value = from.texture; q.u.d.value.set(dx, dy); q.u.cut.value = cut; q.u.e.value = e; run(q, to); }; step(blur, sum, g2, 1.5 / g1.width, 0, 1.1); step(blur, g2, g1, 0, 1.5 / g1.height, 0); step(blur, g1, g4, 1.2 / g3.width, 0, 0); step(blur, g4, g3, 0, 1.2 / g3.height, 0);
+  grade.u.e.value = e; grade.u.sat.value = 1.36 * (s.sat ?? 1); grade.u.seed.value = Math.round((s.start + t) * fps) % 97; run(grade, null); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); return {ms: Math.round(performance.now() - T0), gain: +e.toFixed(3), probe: +air.uProbe.value.toFixed(2)};
+};
+window.MANIFEST = M; window.READY = true;

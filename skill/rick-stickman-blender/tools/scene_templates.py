@@ -297,6 +297,24 @@ def place_characters(ctx, cam, chars=None):
     import contacts; ctx.contacts = contacts.check(ctx.cast, ch, tuple(cam['loc'])); [print('CONTACT_FAIL', r) for r in ctx.contacts if not r['ok']]
 
 
+def stage_shot(spec, ctx, sh, cam):
+    """camera, light, machine states and people of one shot. Both renderers start from the scene this leaves: Blender renders it, export_shots.py writes it for three.js. Returns the camera object"""
+    sc = ctx.sc
+    clear_rig(sc)
+    for o in [o for o in sc.objects if o.name.startswith('cam_')]: bpy.data.objects.remove(o, do_unlink=True)
+    co = cg.to_blender(cam, 'cam_' + sh['id'], sc); sc.camera = co; sp = ctx.subjects[sh['subject']]; c = [sum(p[i] for p in sp) / len(sp) for i in range(3)]
+    lm = sh.get('light_mod') or {}; th = lm.get('theme') or _theme(spec); gr = {**spec.get('grade', {}), **lm.get('grade', {})}   # craft light terms change one shot, not the place
+    rig = lr.apply(sc, th, subject=tuple(c), cam=cam['loc'], room=spec.get('room'), key_scale=spec.get('key_scale', getattr(ctx, 'env', {}).get('key_scale', 1.0)) * lm.get('key_scale', 1.0))
+    lr.grade(sc, th, **{k: v for k, v in gr.items() if k in ('haze_scale', 'sat_mul', 'warm_shift')})
+    if sh.get('see_through'): ml.tune_glass(**(sh['see_through'] if isinstance(sh['see_through'], dict) else {}))   # shooting through glass: reflections must not hide what is behind
+    for o in getattr(ctx, 'shot_objs', []): bpy.data.objects.remove(o, do_unlink=True)
+    ctx.shot_objs = []; before = set(bpy.data.objects); nr = len(ctx.roots)
+    for a in sh.get('assets', []): ctx.put(a['kind'], a['at'], a.get('yaw', 0), a.get('z', 0.0), layer='main_structures', **a.get('opts', {}))   # the state of a machine in THIS shot (rope whole / cut, doors open / shut)
+    ctx.shot_objs = [o for o in bpy.data.objects if o not in before]; del ctx.roots[nr:]
+    place_characters(ctx, cam, sh.get('chars'))
+    return co
+
+
 def shoot(spec, ctx, out_dir):
     os.makedirs(out_dir, exist_ok=True); sc = ctx.sc; res = {}; cams = []
     for sh in spec['shots']:
@@ -305,18 +323,7 @@ def shoot(spec, ctx, out_dir):
             bd = spec.get('bounds') or ((lambda H: (-H['w'] / 2 + 0.8, H['w'] / 2 - 0.8, 0.9, H['d'] - 1.0, 0.9, H['h'] - 1.0))(ctx.hall) if getattr(ctx, 'hall', None) else None)
             cam, note = clear_view(ctx, cam, ctx.subjects[sh['subject']], bd)
             if note: cam['clear_note'] = note; ctx.cams[sh['id']] = cam; print('CLEAR_VIEW', sh['id'], note)
-        cams.append(cam); clear_rig(sc)
-        for o in [o for o in sc.objects if o.name.startswith('cam_')]: bpy.data.objects.remove(o, do_unlink=True)
-        co = cg.to_blender(cam, 'cam_' + sh['id'], sc); sc.camera = co; sp = ctx.subjects[sh['subject']]; c = [sum(p[i] for p in sp) / len(sp) for i in range(3)]
-        lm = sh.get('light_mod') or {}; th = lm.get('theme') or _theme(spec); gr = {**spec.get('grade', {}), **lm.get('grade', {})}   # craft light terms change one shot, not the place
-        rig = lr.apply(sc, th, subject=tuple(c), cam=cam['loc'], room=spec.get('room'), key_scale=spec.get('key_scale', getattr(ctx, 'env', {}).get('key_scale', 1.0)) * lm.get('key_scale', 1.0))
-        lr.grade(sc, th, **{k: v for k, v in gr.items() if k in ('haze_scale', 'sat_mul', 'warm_shift')})
-        if sh.get('see_through'): ml.tune_glass(**(sh['see_through'] if isinstance(sh['see_through'], dict) else {}))   # shooting through glass: reflections must not hide what is behind
-        for o in getattr(ctx, 'shot_objs', []): bpy.data.objects.remove(o, do_unlink=True)
-        ctx.shot_objs = []; before = set(bpy.data.objects); nr = len(ctx.roots)
-        for a in sh.get('assets', []): ctx.put(a['kind'], a['at'], a.get('yaw', 0), a.get('z', 0.0), layer='main_structures', **a.get('opts', {}))   # the state of a machine in THIS shot (rope whole / cut, doors open / shut)
-        ctx.shot_objs = [o for o in bpy.data.objects if o not in before]; del ctx.roots[nr:]
-        place_characters(ctx, cam, sh.get('chars'))
+        cams.append(cam); co = stage_shot(spec, ctx, sh, cam)
         sc.render.filepath = os.path.join(out_dir, f"shot_{sh['id']}.png"); bpy.ops.render.render(write_still=True)
         G = qg.Gate(sc, f"{spec['id']}_{sh['id']}")
         faces = tuple(n for n in ctx.subjects if n in sh.get('faces', []))

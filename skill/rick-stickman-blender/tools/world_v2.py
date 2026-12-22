@@ -207,12 +207,12 @@ def _gn_scatter(name, coll, group, density, dist_min, scale, seed, tilt=0.0, ali
     L.new(dens_out, dp.inputs['Density Factor'])
     ci = N.new('GeometryNodeCollectionInfo'); ci.inputs['Collection'].default_value = coll; ci.inputs['Separate Children'].default_value = True; ci.inputs['Reset Children'].default_value = True
     ip = N.new('GeometryNodeInstanceOnPoints'); ip.inputs['Pick Instance'].default_value = True
-    ri = N.new('FunctionNodeRandomValue'); ri.data_type = 'INT'; ri.inputs[4].default_value = 0; ri.inputs[5].default_value = 997; ri.inputs['Seed'].default_value = seed + 1
-    rr = N.new('FunctionNodeRandomValue'); rr.data_type = 'FLOAT_VECTOR'; rr.inputs[0].default_value = (-tilt, -tilt, 0); rr.inputs[1].default_value = (tilt, tilt, 6.283); rr.inputs['Seed'].default_value = seed + 2
-    rs = N.new('FunctionNodeRandomValue'); rs.data_type = 'FLOAT'; rs.inputs[2].default_value = scale[0]; rs.inputs[3].default_value = scale[1]; rs.inputs['Seed'].default_value = seed + 3
-    e2r = N.new('FunctionNodeEulerToRotation'); L.new(rr.outputs[0], e2r.inputs[0])
-    L.new(dp.outputs['Points'], ip.inputs['Points']); L.new(ci.outputs[0], ip.inputs['Instance']); L.new(ri.outputs[2], ip.inputs['Instance Index'])
-    L.new(e2r.outputs[0], ip.inputs['Rotation']); L.new(rs.outputs[1], ip.inputs['Scale'])
+    ri, ri_o = bcompat.rand_node(N, 'INT', 0, 997, seed + 1)
+    rr, rr_o = bcompat.rand_node(N, 'FLOAT_VECTOR', (-tilt, -tilt, 0), (tilt, tilt, 6.283), seed + 2)
+    rs, rs_o = bcompat.rand_node(N, 'FLOAT', scale[0], scale[1], seed + 3)
+    e2r = N.new('FunctionNodeEulerToRotation'); L.new(rr_o, e2r.inputs[0])
+    L.new(dp.outputs['Points'], ip.inputs['Points']); L.new(ci.outputs[0], ip.inputs['Instance']); L.new(ri_o, ip.inputs['Instance Index'])
+    L.new(e2r.outputs[0], ip.inputs['Rotation']); L.new(rs_o, ip.inputs['Scale'])
     j = N.new('GeometryNodeJoinGeometry'); L.new(gi.outputs[0], j.inputs[0]); L.new(ip.outputs[0], j.inputs[0]); L.new(j.outputs[0], go.inputs[0])
     return ng
 

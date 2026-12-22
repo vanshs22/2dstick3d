@@ -1,0 +1,107 @@
+"""export_shots: a staged film written for the three.js film renderer (skill/rick-stickman-3d/film3d). No Blender render: bpy is only the modelling library here.
+    <bpy python> scenes/export_shots.py film/<id> all|shot_001,shot_013 <out dir>
+Per place: set_<place>.glb (what never changes) and sky_<place>.hdr. Per shot: <shot>.glb (machine states, held things, people). manifest.json has cameras, lamps, times. glTF cannot hold our node shaders, so each material gets a twin: the same CC0 texture tinted to the same colour, a normal map made from its height map, and box UVs in metres."""
+import bpy, json, math, os, sys
+import numpy as np
+from PIL import Image
+from mathutils import Vector
+H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.join(H, '..', 'tools'), H]
+import scene_templates as st, lighting_rigs as lr
+PX = 512
+
+
+def _lin(a): return np.where(a <= .04045, a / 12.92, ((a + .055) / 1.055) ** 2.4)
+def _srgb(a): a = np.clip(a, 0, 1); return np.where(a <= .0031308, a * 12.92, 1.055 * a ** (1 / 2.4) - .055)
+def _open(im): return Image.open(bpy.path.abspath(im.filepath)).convert('RGB').resize((PX, PX), Image.LANCZOS)
+
+
+def twin(m, tmp, done={}):
+    """(glTF-safe material, tile size in m or None). A material whose textures use its own UVs keeps those UVs"""
+    if m.name in done: return done[m.name]
+    t = bpy.data.materials.new('x_' + m.name); t.use_nodes = True; nt = t.node_tree; b = nt.nodes['Principled BSDF']; N = m.node_tree.nodes; size = None
+    p = next((n for n in N if n.bl_idname == 'ShaderNodeBsdfPrincipled'), None); ims = [n for n in N if n.bl_idname == 'ShaderNodeTexImage' and n.image]; box = [n for n in ims if n.projection == 'BOX']
+    if p:
+        for k in ('Base Color', 'Roughness', 'Metallic', 'Alpha', 'Emission Color', 'Emission Strength', 'Coat Weight'):
+            if k in p.inputs: b.inputs[k].default_value = p.inputs[k].default_value
+        if p.inputs['Base Color'].is_linked: b.inputs['Base Color'].default_value = st.sbl.hexlin(m['ml_color']) if m.get('ml_color') else next((n.outputs[0].default_value for n in N if n.bl_idname == 'ShaderNodeRGB'), (.5, .5, .5, 1))
+    em = next((n for n in N if n.bl_idname == 'ShaderNodeEmission'), None)
+    if em and not ims: b.inputs['Emission Color'].default_value = em.inputs['Color'].default_value; b.inputs['Emission Strength'].default_value = min(4, em.inputs['Strength'].default_value)
+    def tex(im, sock, data=False):
+        n = nt.nodes.new('ShaderNodeTexImage'); n.image = im; im.colorspace_settings.name = 'Non-Color' if data else im.colorspace_settings.name; nt.links.new(n.outputs[0], sock); return n
+    if box:
+        sc = next(n for n in N if n.bl_idname == 'ShaderNodeMapping').inputs['Scale'].default_value[0]; size = 1 / sc; key = lambda w: next((n.image for n in box if w in os.path.basename(n.image.filepath)), None)
+        sat = next(n.inputs['Saturation'].default_value for n in N if n.bl_idname == 'ShaderNodeHueSaturation'); gain = np.array(next(n.inputs[1].default_value for n in N if n.bl_idname == 'ShaderNodeVectorMath' and n.operation == 'MULTIPLY'))
+        a = _lin(np.asarray(_open(key('Diffuse'))) / 255.0); g = a.mean(2, keepdims=True); a = (g + (a - g) * sat) * gain; f = os.path.join(tmp, t.name + '_c.jpg'); Image.fromarray((_srgb(a) * 255).astype('uint8')).save(f, quality=88); tex(bpy.data.images.load(f), b.inputs['Base Color'])
+        bu = next((n for n in N if n.bl_idname == 'ShaderNodeBump' and n.inputs['Height'].is_linked), None)
+        if bu and key('Displacement'):
+            h = np.asarray(_open(key('Displacement')).convert('L')) / 255.0 * bu.inputs['Distance'].default_value * .8 / (size / PX); dx = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) / 2; dy = (np.roll(h, 1, 0) - np.roll(h, -1, 0)) / 2
+            n = np.dstack([-dx, -dy, np.ones_like(h)]); n /= np.linalg.norm(n, axis=2, keepdims=True); f = os.path.join(tmp, t.name + '_n.png'); Image.fromarray(((n * .5 + .5) * 255).astype('uint8')).save(f); nm = nt.nodes.new('ShaderNodeNormalMap'); tex(bpy.data.images.load(f), nm.inputs['Color'], True); nt.links.new(nm.outputs[0], b.inputs['Normal'])
+    elif ims:
+        im = next((n for n in ims if n.image.colorspace_settings.name == 'sRGB'), ims[0]); n = tex(im.image, b.inputs['Base Color'])
+        if any(l.from_node == im and l.from_socket.name == 'Alpha' for l in m.node_tree.links): nt.links.new(n.outputs['Alpha'], b.inputs['Alpha'])
+        if m.name.startswith('kc_'): t.name = 'card_' + m.name[3:]   # the kit draws cards unlit, as Blender does
+    done[m.name] = (t, size); return done[m.name]
+
+
+def box_uv(me, sizes):
+    """UVs in tiles from object-space position, projected along each face's main axis (the same rule as Blender's BOX projection, without its blend)"""
+    n = len(me.polygons)
+    if not n: return
+    co = np.empty(len(me.vertices) * 3, 'f'); me.vertices.foreach_get('co', co); co = co.reshape(-1, 3); vi = np.empty(len(me.loops), 'i'); me.loops.foreach_get('vertex_index', vi); no = np.empty(n * 3, 'f'); me.polygons.foreach_get('normal', no); ax = np.abs(no.reshape(-1, 3)).argmax(1)
+    tot = np.empty(n, 'i'); me.polygons.foreach_get('loop_total', tot); mi = np.empty(n, 'i'); me.polygons.foreach_get('material_index', mi); ax = np.repeat(ax, tot); s = np.repeat(np.array([z or 0 for z in sizes] + [0])[np.minimum(mi, len(sizes))], tot); P = co[vi]
+    uv = np.where((ax == 0)[:, None], P[:, [1, 2]], np.where((ax == 1)[:, None], P[:, [0, 2]], P[:, [0, 1]])); keep = s == 0; uv = uv / np.where(keep, 1, s)[:, None]; L = me.uv_layers.active or me.uv_layers.new(name='uv'); old = np.empty(len(me.loops) * 2, 'f'); L.data.foreach_get('uv', old); uv[keep] = old.reshape(-1, 2)[keep]; L.data.foreach_set('uv', uv.astype('f').ravel())
+
+
+def write_glb(sc, path, tmp, keep):
+    dg = bpy.context.evaluated_depsgraph_get(); dg.update(); new = []; cache = {}; out = bpy.data.scenes.new('export')
+    for i in dg.object_instances:
+        o = i.object
+        if not keep((i.parent if i.is_instance else o).original.name) or o.type != 'MESH' or o.hide_render or o.original.hide_render or not (i.show_self or i.is_instance): continue
+        k = o.original.name if not i.is_instance else 'i_' + o.name
+        if k not in cache:
+            me = bpy.data.meshes.new_from_object(o, depsgraph=dg); tw = [twin(m, tmp) if m and m.node_tree else (m, None) for m in me.materials]
+            if any(z for _, z in tw): box_uv(me, [z for _, z in tw])
+            for j, (t, _) in enumerate(tw): me.materials[j] = t
+            cache[k] = me
+        new.append((k, cache[k], i.matrix_world.copy()))
+    for k, me, mw in new:
+        if len(me.polygons): q = bpy.data.objects.new('x_' + k, me); q.matrix_world = mw; out.collection.objects.link(q)
+    bpy.context.window.scene = out; bpy.ops.export_scene.gltf(filepath=path, use_active_scene=True, export_yup=True, export_apply=False, export_animations=False, export_image_format='AUTO')
+    bpy.context.window.scene = sc; [bpy.data.objects.remove(o, do_unlink=True) for o in list(out.objects)]; bpy.data.scenes.remove(out); [bpy.data.meshes.remove(m) for m in cache.values()]; return len(new)
+
+
+def write_sky(sc, path):
+    s = bpy.data.scenes.new('sky'); s.world = sc.world; s.render.engine = 'CYCLES'; s.cycles.samples = 4; s.cycles.device = 'CPU'; s.render.resolution_x, s.render.resolution_y = 1024, 512
+    c = bpy.data.cameras.new('pano'); c.type = 'PANO'
+    try: c.panorama_type = 'EQUIRECTANGULAR'
+    except AttributeError: c.cycles.panorama_type = 'EQUIRECTANGULAR'
+    o = bpy.data.objects.new('pano', c); o.rotation_euler = (math.pi / 2, 0, -math.pi / 2); o.location = (0, 0, 1.5); s.collection.objects.link(o); s.camera = o; s.render.image_settings.file_format = 'HDR'; s.render.filepath = path
+    bpy.ops.render.render(write_still=True, scene=s.name); bpy.data.objects.remove(o); bpy.data.scenes.remove(s)   # looks along +X so three.js needs no turn
+
+
+def kit(p): return [round(p[0], 4), round(p[2], 4), round(-p[1], 4)]
+def lamps(sc):
+    L = []
+    for o in sc.objects:
+        if o.type != 'LIGHT' or o.hide_render: continue
+        d = o.data; z = o.matrix_world.to_quaternion() @ Vector((0, 0, -1)); e = d.energy
+        L.append(dict(type=d.type, pos=kit(o.matrix_world.translation), dir=kit(z), color=[round(c, 4) for c in d.color], intensity=round(e if d.type == 'SUN' else e / math.pi if d.type == 'AREA' else e / (4 * math.pi), 3), size=round(getattr(d, 'size', getattr(d, 'shadow_soft_size', 0)), 3)))
+    return sorted(L, key=lambda l: -l['intensity'])
+
+
+if __name__ == '__main__':
+    film, ids, out = sys.argv[1], sys.argv[2], os.path.abspath(sys.argv[3]); shots = json.load(open(os.path.join(film, 'shots.json')))['shots']; ids = [s['id'] for s in shots] if ids == 'all' else ids.split(',')
+    tmp = os.path.join(out, 'tmp'); os.makedirs(tmp, exist_ok=True); mf = os.path.join(out, 'manifest.json'); locs = list(dict.fromkeys(s['location'] for s in shots if s['id'] in ids))
+    if len(locs) > 1:   # one process per place: bpy 4.2 crashes when a scene is rebuilt after an export
+        import subprocess; sys.exit(max([abs(subprocess.call([sys.executable, __file__, film, ','.join(s['id'] for s in shots if s['id'] in ids and s['location'] == l), out])) for l in locs]))
+    loc = locs[0]; sp = json.load(open(os.path.join(film, 'scene_specs', loc + '.json'))); sp['shots'] = [s for s in sp['shots'] if s['id'] in ids]; ctx = st.build(sp); sc = ctx.sc; fixed = {o.name for o in bpy.data.objects}
+    M = json.load(open(mf)) if os.path.exists(mf) else dict(film=os.path.basename(film.rstrip('/')), places={}, shots=[])
+    for n, sh in enumerate(sp['shots']):
+        s = next(x for x in shots if x['id'] == sh['id']); st.stage_shot(sp, ctx, sh, ctx.cams[sh['id']]); bpy.context.view_layer.update(); th = (sh.get('light_mod') or {}).get('theme') or st._theme(sp); R = lr.RIGS[th]
+        if n == 0:   # one light for the whole place: shots of one place must agree
+            k = write_glb(sc, os.path.join(out, f'set_{loc}.glb'), tmp, lambda o: o in fixed); write_sky(sc, os.path.join(out, f'sky_{loc}.hdr')); print('SET', loc, k, 'objects', flush=True)
+            M['places'][loc] = dict(lamps=lamps(sc), exposure=2 ** sc.view_settings.exposure, interior=R['kind'] == 'int', own_sun=bool(R.get('env_sun')))
+        write_glb(sc, os.path.join(out, s['id'] + '.glb'), tmp, lambda o: o not in fixed); c, e = s['camera'], {**s['camera'], **(s.get('camera_end') or {})}; cam = lambda q: dict(eye=kit(q['loc']), aim=kit(q['tgt']), lens=q['lens'], roll=q.get('roll', 0)); lm = sh.get('light_mod') or {}
+        M['shots'] = sorted([x for x in M['shots'] if x['id'] != s['id']] + [dict(id=s['id'], place=loc, start=s['start'], duration=s['duration'], a=cam(c), b=cam(e), fstop=c['fstop'], focus=c['focus'], sat=(lm.get('grade') or {}).get('sat_mul', 1), key=lm.get('key_scale', 1))], key=lambda x: x['start'])
+        json.dump(M, open(mf, 'w'), indent=1); print('SHOT', s['id'], flush=True)
+    sys.stdout.flush(); os._exit(0)

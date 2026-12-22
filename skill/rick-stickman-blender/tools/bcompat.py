@@ -23,6 +23,11 @@ def math(nt, op, b=None, clamp=False):
     if b is not None: n.inputs[1].default_value = b
     return n
 
+def rand_node(N, kind, lo, hi, seed=0):
+    """Random Value node. Up to 5.2 it holds one hidden Min / Max / Value set per data type; 5.3 keeps only the set in use. The enabled sockets are the right ones in both. Returns (node, value output)"""
+    n = N.new('FunctionNodeRandomValue'); n.data_type = kind; on = lambda c, nm: next(s for s in c if s.name == nm and s.enabled)
+    on(n.inputs, 'Min').default_value = lo; on(n.inputs, 'Max').default_value = hi; on(n.inputs, 'Seed').default_value = seed; return n, on(n.outputs, 'Value')
+
 class Mix:
     """colour mix with the same handles in both versions: .fac .a .b .out"""
     def __init__(self, nt, blend='MIX', fac=None):

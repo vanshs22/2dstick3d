@@ -384,8 +384,8 @@ def road(name='road', L=60.0, W=7.0, kerb=True, lines=True, wet=False, seed=3, s
     """worn country / town road: crowned asphalt (two lane slabs meeting at a raised centre seam), darker tyre-wear strips in each lane, tar patches and hairline cracks at random,
     gravel shoulders both sides, worn edge + centre lines (broken, uneven length), optional kerbs and puddles when wet. All surface layers sit 3-6 mm apart (no z-fight)."""
     R = Rig(name); rnd = random.Random(seed); wetc = wet
-    asp = ml.get('asphalt', '#5c5e64', region='asphalt') if not wet else ml.get('asphalt', '#3c3f46', region='wet', rough=0.25); dark = ml.get('asphalt', '#53555b' if not wet else '#34373d', region='wear')
-    patch = ml.get('asphalt', '#48494e', region='tar'); grav = ml.get('gravel', '#9a9285', region='gravel'); line = _mat('plastic', '#e4e0cc', 'line')
+    asp = ml.get('asphalt', '#7d7f86', region='asphalt') if not wet else ml.get('asphalt', '#3c3f46', region='wet', rough=0.25); dark = ml.get('asphalt', '#70727a' if not wet else '#34373d', region='wear')
+    patch = ml.get('asphalt', '#65666d', region='tar'); grav = ml.get('gravel', '#9a9285', region='gravel'); line = _mat('plastic', '#e4e0cc', 'line')
     R.box((L, W, 0.1), (0, 0, -0.05), asp)
     for sy in (-1, 1):
         R.box((L, shoulder, 0.09), (0, sy * (W / 2 + shoulder / 2 + (0.22 if kerb else 0) - 0.02), -0.049), grav)                                   # gravel shoulder, slightly lower
@@ -398,7 +398,7 @@ def road(name='road', L=60.0, W=7.0, kerb=True, lines=True, wet=False, seed=3, s
     if lines:
         x = -L / 2 + 0.5
         while x < L / 2 - 2.5:
-            ln = rnd.uniform(1.6, 2.2); R.box((ln, 0.14, 0.006), (x + ln / 2, 0, 0.007), line); x += ln + rnd.uniform(1.4, 2.2)
+            ln = rnd.uniform(1.6, 2.2); R.box((ln, 0.14, 0.006), (x + ln / 2, 0, 0.012), line); x += ln + rnd.uniform(1.4, 2.2)
         for s_ in (-1, 1): R.box((L, 0.1, 0.006), (0, s_ * (W / 2 - 0.22), 0.007), line)
     if kerb:
         for s_ in (-1, 1): R.box((L, 0.22, 0.16), (0, s_ * (W / 2 + 0.11), 0.03), _mat('concrete', '#a9a69f', 'kerb'), bevel=0.02)
