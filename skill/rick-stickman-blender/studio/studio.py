@@ -9,6 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..
 import direction, story_intel as si, period_db as pdb, shot_director as sd, visual_bible as vb, film_spec as fs, asset_plan as ap, costume, research, audio_plan, router, qa_visual, catalogue
 def produce(M, out):
     """M = module/namespace with BRIEF SCRIPT BEATS WORLD REFS NEEDS ROLES. Returns the canonical dict (and writes it)."""
+    if hasattr(M, 'PLACES'): import auto_direct; M = auto_direct.apply(M, M.__file__); out = M.OUT
     B = M.BRIEF; year = B['year']
     story = si.develop(B, M.SCRIPT, M.BEATS)
     period = pdb.spec(year, B['region'], B.get('period_notes', '')); period['verification'] = 'studio/period_db.py tables + film research/period_reference.json'
@@ -53,7 +54,7 @@ HERE_T = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools')
 
 def main(a):
     if a[0] == 'build':
-        import importlib.util; sp = importlib.util.spec_from_file_location('film_module', a[1]); M = importlib.util.module_from_spec(sp); sp.loader.exec_module(M); c = produce(M, M.OUT); print('built', M.OUT, len(c['shots']), 'shots', c['story']['duration_s'], 's')
+        import importlib.util; sp = importlib.util.spec_from_file_location('film_module', a[1]); M = importlib.util.module_from_spec(sp); sp.loader.exec_module(M); c = produce(M, getattr(M, 'OUT', None)); print('built', M.OUT, len(c['shots']), 'shots', c['story']['duration_s'], 's')
     elif a[0] == 'check':
         e, w = fs.validate(a[1]); q = qa_visual.spec_checks(a[1]); [print('WARN', x) for x in w]; [print('ERROR', x) for x in e + q]; print(len(e) + len(q), 'errors', len(w), 'warnings'); sys.exit(1 if e or q else 0)
     elif a[0] == 'route':

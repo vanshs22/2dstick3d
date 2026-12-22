@@ -1,0 +1,303 @@
+{
+ "era": "1920s",
+ "from": 1920,
+ "to": 1939,
+ "note": "Between the wars: wide suits and fedoras, cloche-like close hats, straight low-waisted dresses with a long bead string, flat caps for work. Greys, tobacco, bottle green, dusty rose.",
+ "outfits": {
+  "gentleman": {
+   "shape": "suit",
+   "main": "#efe6d0",
+   "second": "#efe6d0",
+   "accent": "#5a2a1c",
+   "pants": "#5a5650",
+   "shoe": "#2a1c14",
+   "hat": "fedora",
+   "hatCol": "#5a544c",
+   "hatBand": "#241f1c",
+   "hair": [
+    "part",
+    "slick",
+    "wave",
+    "bald"
+   ],
+   "mustache": 0.4,
+   "glasses": 0.2,
+   "layers": [
+    {
+     "k": "shirt",
+     "col": "#efe6d0",
+     "collar": "band"
+    },
+    {
+     "k": "trousers",
+     "col": "#5a5650",
+     "belt": "#2a1d1a",
+     "from": -0.09
+    },
+    {
+     "k": "coat",
+     "col": "#6a645c",
+     "open": 0.08,
+     "depth": 0.36,
+     "to": 0.1,
+     "lapel": true,
+     "buttons": 2
+    },
+    {
+     "k": "tie",
+     "col": "#7a2f2c"
+    }
+   ]
+  },
+  "clerk": {
+   "shape": "vest",
+   "main": "#efe6d0",
+   "second": "#efe6d0",
+   "accent": "#5a2a1c",
+   "pants": "#4a4640",
+   "shoe": "#2a1c14",
+   "hat": null,
+   "hatCol": "#3a3430",
+   "hatBand": "#241a14",
+   "hair": [
+    "part",
+    "slick",
+    "wave",
+    "bald"
+   ],
+   "mustache": 0.3,
+   "glasses": 0.6,
+   "layers": [
+    {
+     "k": "shirt",
+     "col": "#efe6d0",
+     "collar": "band"
+    },
+    {
+     "k": "trousers",
+     "col": "#4a4640",
+     "belt": "#2a1d1a",
+     "from": -0.09
+    },
+    {
+     "k": "coat",
+     "col": "#7a6a50",
+     "open": 0.09,
+     "depth": 0.34,
+     "to": -0.09,
+     "lapel": false,
+     "buttons": 5
+    },
+    {
+     "k": "tie",
+     "col": "#2f4f46",
+     "style": "bow"
+    }
+   ]
+  },
+  "worker": {
+   "shape": "overalls",
+   "main": "#b9a98a",
+   "second": "#b9a98a",
+   "accent": "#5a2a1c",
+   "pants": "#3f4a5a",
+   "shoe": "#2e221a",
+   "hat": "cap",
+   "hatCol": "#5a5650",
+   "hatBand": "#2a2620",
+   "hair": [
+    "part",
+    "buzz"
+   ],
+   "mustache": 0.3,
+   "glasses": 0.2,
+   "layers": [
+    {
+     "k": "shirt",
+     "col": "#b9a98a",
+     "collar": "band"
+    },
+    {
+     "k": "trousers",
+     "col": "#3f4a5a",
+     "belt": "#2a1d1a",
+     "from": -0.12
+    },
+    {
+     "k": "braces",
+     "col": "#5a3a24"
+    }
+   ]
+  },
+  "lady": {
+   "shape": "dress",
+   "main": "#b06a68",
+   "second": "#b06a68",
+   "accent": "#5a2a1c",
+   "pants": "#b06a68",
+   "shoe": "#2a1c14",
+   "hat": "bonnet",
+   "hatCol": "#7a3f44",
+   "hatBand": "#f0e2cc",
+   "hair": [
+    "bob",
+    "wave",
+    "bun"
+   ],
+   "mustache": false,
+   "glasses": 0.1,
+   "layers": [
+    {
+     "k": "collar",
+     "style": "round",
+     "col": "#f0e2cc"
+    },
+    {
+     "k": "skirt",
+     "col": "#a05c5c",
+     "pleats": true,
+     "from": -0.1
+    },
+    {
+     "k": "beads",
+     "col": "#fffaf0"
+    },
+    {
+     "k": "belt",
+     "col": "#5a2f34",
+     "buckle": "#b8903a"
+    }
+   ],
+   "hem": 0.02
+  },
+  "lady_green": {
+   "shape": "dress",
+   "main": "#5f7f6a",
+   "second": "#5f7f6a",
+   "accent": "#5a2a1c",
+   "pants": "#5f7f6a",
+   "shoe": "#2a1c14",
+   "hat": null,
+   "hatCol": "#3a3430",
+   "hatBand": "#241a14",
+   "hair": [
+    "bob",
+    "wave",
+    "bun"
+   ],
+   "mustache": false,
+   "glasses": 0.2,
+   "layers": [
+    {
+     "k": "collar",
+     "style": "high",
+     "col": "#efe6d0"
+    },
+    {
+     "k": "skirt",
+     "col": "#527060",
+     "pleats": true,
+     "from": -0.1
+    },
+    {
+     "k": "belt",
+     "col": "#2f4038",
+     "buckle": "#b8903a"
+    }
+   ],
+   "hem": 0.02
+  },
+  "scientist": {
+   "shape": "suit",
+   "main": "#f4f1e8",
+   "second": "#f4f1e8",
+   "accent": "#5a2a1c",
+   "pants": "#3c3a40",
+   "shoe": "#241a14",
+   "hat": null,
+   "hatCol": "#3a3430",
+   "hatBand": "#241a14",
+   "hair": [
+    "part",
+    "slick",
+    "wave",
+    "bald"
+   ],
+   "mustache": 0.4,
+   "glasses": 0.6,
+   "layers": [
+    {
+     "k": "shirt",
+     "col": "#efe9da",
+     "collar": "high"
+    },
+    {
+     "k": "trousers",
+     "col": "#3c3a40",
+     "belt": "#2a1d1a",
+     "from": -0.09
+    },
+    {
+     "k": "tie",
+     "col": "#5a2a2a"
+    },
+    {
+     "k": "coat",
+     "col": "#f6f4ee",
+     "open": 0.09,
+     "depth": 0.34,
+     "to": 0.2,
+     "lapel": true,
+     "buttons": 3
+    }
+   ],
+   "hem": 0.06
+  },
+  "child": {
+   "shape": "kid",
+   "main": "#efe6d0",
+   "second": "#efe6d0",
+   "accent": "#5a2a1c",
+   "pants": "#6a5a48",
+   "shoe": "#3a2a1e",
+   "hat": "cap",
+   "hatCol": "#7a6e5c",
+   "hatBand": "#3a3228",
+   "hair": [
+    "kid",
+    "bob",
+    "pigtails",
+    "part"
+   ],
+   "mustache": false,
+   "glasses": 0.05,
+   "layers": [
+    {
+     "k": "shirt",
+     "col": "#efe6d0",
+     "collar": "none"
+    },
+    {
+     "k": "collar",
+     "style": "round",
+     "col": "#ffffff"
+    },
+    {
+     "k": "trousers",
+     "col": "#6a5a48",
+     "belt": "#2a1d1a",
+     "from": -0.1
+    },
+    {
+     "k": "braces",
+     "col": "#7a5a3a"
+    }
+   ],
+   "body": {
+    "height": 0.66,
+    "head": 1.12,
+    "torso": 1.0
+   }
+  }
+ }
+}

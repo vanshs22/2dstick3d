@@ -1,0 +1,72 @@
+{
+ "narration": [
+  {
+   "i": 0,
+   "t0": 0.1,
+   "t1": 2.281,
+   "delivery": "calm, warm",
+   "emphasis": [],
+   "pause_after": 0.28
+  },
+  {
+   "i": 1,
+   "t0": 2.331,
+   "t1": 4.465,
+   "delivery": "curious, even",
+   "emphasis": [],
+   "pause_after": 0.28
+  },
+  {
+   "i": 2,
+   "t0": 4.515,
+   "t1": 7.722,
+   "delivery": "driving, faster",
+   "emphasis": [],
+   "pause_after": 0.28
+  },
+  {
+   "i": 3,
+   "t0": 7.772,
+   "t1": 9.981,
+   "delivery": "hushed, slow",
+   "emphasis": [],
+   "pause_after": 0.28
+  },
+  {
+   "i": 4,
+   "t0": 10.031,
+   "t1": 12.002,
+   "delivery": "hushed, slow",
+   "emphasis": [],
+   "pause_after": 0.28
+  },
+  {
+   "i": 5,
+   "t0": 12.052,
+   "t1": 15.236,
+   "delivery": "curious, even",
+   "emphasis": [],
+   "pause_after": 0.28
+  }
+ ],
+ "music": {
+  "direction": "sparse strings under narration, tempo follows tension; drop out for the reveal line",
+  "tension_curve": [
+   0.0,
+   0.39,
+   0.72,
+   0.94,
+   1,
+   0.55
+  ]
+ },
+ "ambience": {
+  "beach": "beach",
+  "home": "traffic hum, crowd"
+ },
+ "events": [],
+ "transitions": [],
+ "ducking": "music and ambience duck 9 dB while narration plays; sfx peaks kept under narration level",
+ "subtitle_sync": "subtitles.json words are narration word timestamps",
+ "total_s": 15.79
+}

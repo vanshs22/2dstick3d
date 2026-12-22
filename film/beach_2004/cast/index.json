@@ -1,0 +1,14 @@
+{
+"girl|idle|worried|front|1|0.1": 0,
+"girl|idle|shock|front|1|0.1": 1,
+"mum|point|neutral|front|1|0.3": 2,
+"girl|point|worried|front|1|0.3": 3,
+"dad|idle|neutral|back|1|0.89": 4,
+"dad|shrug|shock|front|1|0.0": 5,
+"guard|point|worried|front|1|0.3": 6,
+"girl|run|shock|back|1|0.0": 7,
+"dad|run|worried|back|1|0.37": 8,
+"mum|run|shock|back|1|0.74": 9,
+"guest|run|worried|back|1|0.11": 10,
+"girl|idle|happy|front|1|0.1": 11
+}

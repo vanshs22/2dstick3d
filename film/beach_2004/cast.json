@@ -1,0 +1,54 @@
+{
+ "girl": {
+  "who": "kid",
+  "cast": {
+   "era": "today",
+   "outfit": "child",
+   "body": {
+    "seed": "tilly",
+    "hairCol": "#c08a3e",
+    "hair": "bob"
+   }
+  }
+ },
+ "dad": {
+  "who": "man",
+  "cast": {
+   "era": "today",
+   "outfit": "hoodie",
+   "body": {
+    "seed": "dad"
+   }
+  }
+ },
+ "mum": {
+  "who": "youngwoman",
+  "cast": {
+   "era": "today",
+   "outfit": "sundress",
+   "body": {
+    "seed": "mum"
+   }
+  }
+ },
+ "guard": {
+  "who": "man",
+  "cast": {
+   "era": "today",
+   "outfit": "lifeguard",
+   "body": {
+    "seed": "guard"
+   }
+  }
+ },
+ "guest": {
+  "who": "youngwoman",
+  "cast": {
+   "era": "today",
+   "outfit": "sundress",
+   "body": {
+    "seed": "guest"
+   }
+  }
+ }
+}

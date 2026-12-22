@@ -1,0 +1,99 @@
+{
+ "girl": {
+  "id": "girl",
+  "role": "schoolgirl",
+  "costume": "t-shirt",
+  "cast": {
+   "era": "today",
+   "outfit": "child",
+   "body": {
+    "seed": "tilly",
+    "hairCol": "#c08a3e",
+    "hair": "bob"
+   }
+  },
+  "who": "kid",
+  "age_range": "adult",
+  "height_m": 1.75,
+  "personality": "",
+  "emotional_range": "",
+  "distinctive": "small, bright shirt",
+  "period_context": "2004, Thailand; wardrobe era today"
+ },
+ "dad": {
+  "id": "dad",
+  "role": "father",
+  "costume": "hoodie",
+  "cast": {
+   "era": "today",
+   "outfit": "hoodie",
+   "body": {
+    "seed": "dad"
+   }
+  },
+  "who": "man",
+  "age_range": "adult",
+  "height_m": 1.75,
+  "personality": "",
+  "emotional_range": "",
+  "distinctive": "tall",
+  "period_context": "2004, Thailand; wardrobe era today"
+ },
+ "mum": {
+  "id": "mum",
+  "role": "mother",
+  "costume": "dress",
+  "cast": {
+   "era": "today",
+   "outfit": "sundress",
+   "body": {
+    "seed": "mum"
+   }
+  },
+  "who": "youngwoman",
+  "age_range": "adult",
+  "height_m": 1.75,
+  "personality": "",
+  "emotional_range": "",
+  "distinctive": "sundress",
+  "period_context": "2004, Thailand; wardrobe era today"
+ },
+ "guard": {
+  "id": "guard",
+  "role": "guard",
+  "costume": "t-shirt",
+  "cast": {
+   "era": "today",
+   "outfit": "lifeguard",
+   "body": {
+    "seed": "guard"
+   }
+  },
+  "who": "man",
+  "age_range": "adult",
+  "height_m": 1.75,
+  "personality": "",
+  "emotional_range": "",
+  "distinctive": "dark hair",
+  "period_context": "2004, Thailand; wardrobe era today"
+ },
+ "guest": {
+  "id": "guest",
+  "role": "guest",
+  "costume": "blazer",
+  "cast": {
+   "era": "today",
+   "outfit": "sundress",
+   "body": {
+    "seed": "guest"
+   }
+  },
+  "who": "youngwoman",
+  "age_range": "adult",
+  "height_m": 1.75,
+  "personality": "",
+  "emotional_range": "",
+  "distinctive": "light hair",
+  "period_context": "2004, Thailand; wardrobe era today"
+ }
+}

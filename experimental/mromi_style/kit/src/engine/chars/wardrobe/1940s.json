@@ -1,15 +1,201 @@
 {
-  "era": "1940s", "from": 1940, "to": 1949,
-  "note": "Wartime / post-war utility clothing (research: studio/period_db.py 1940s). Tailored wool suits and trilbies, utility dresses with aprons, headscarves, work coats. Muted navy, brown, bottle green, rust.",
-  "outfits": {
-    "husband": {"shape": "suit", "main": "#efe6d0", "second": "#efe6d0", "accent": "#7a3a24", "pants": "#4a4a54", "shoe": "#241a14", "hem": 0.08,
-      "hat": "fedora", "hatCol": "#5a4a3a", "hatBand": "#2a2018", "hair": ["part", "slick"], "mustache": 0.4, "glasses": 0.2,
-      "layers": [{"k": "shirt", "col": "#efe6d0", "collar": "high"}, {"k": "coat", "col": "#4e4a52", "open": 0.07, "depth": 0.3, "lapel": true, "buttons": 3, "to": 0.17}, {"k": "tie", "style": "long", "col": "#7a3a24"}]},
-    "housewife": {"shape": "dress", "main": "#5a7a6a", "second": "#efe6d0", "accent": "#b86a3a", "shoe": "#3a241a", "hem": 0.08,
-      "hair": ["wave", "bun", "bob"], "mustache": false, "glasses": 0.1,
-      "layers": [{"k": "collar", "style": "peter", "col": "#efe6d0"}, {"k": "belt", "col": "#3a241a", "buckle": "#b8903a"}, {"k": "skirt", "col": "#5a7a6a", "from": -0.17, "pleats": true}, {"k": "apron", "col": "#e6dcc0"}]},
-    "worker": {"shape": "overalls", "main": "#c8bc9c", "second": "#3a4a5a", "accent": "#7a5a3a", "pants": "#3a4a5a", "shoe": "#2a1d1a",
-      "hat": "cap", "hatCol": "#4a4a50", "hatBand": "#2a2a30", "hair": ["part", "buzz"], "mustache": 0.5, "glasses": false,
-      "layers": [{"k": "shirt", "col": "#c8bc9c", "collar": "band"}, {"k": "trousers", "col": "#3a4a5a", "from": -0.12, "belt": "#2a1d1a"}, {"k": "braces", "col": "#5a3a24"}]}
+ "era": "1940s",
+ "from": 1940,
+ "to": 1949,
+ "note": "Wartime / post-war utility clothing (research: studio/period_db.py 1940s). Tailored wool suits and trilbies, utility dresses with aprons, headscarves, work coats. Muted navy, brown, bottle green, rust.",
+ "outfits": {
+  "husband": {
+   "shape": "suit",
+   "main": "#efe6d0",
+   "second": "#efe6d0",
+   "accent": "#7a3a24",
+   "pants": "#4a4a54",
+   "shoe": "#241a14",
+   "hem": 0.08,
+   "hat": "fedora",
+   "hatCol": "#5a4a3a",
+   "hatBand": "#2a2018",
+   "hair": [
+    "part",
+    "slick"
+   ],
+   "mustache": 0.4,
+   "glasses": 0.2,
+   "layers": [
+    {
+     "k": "shirt",
+     "col": "#efe6d0",
+     "collar": "high"
+    },
+    {
+     "k": "coat",
+     "col": "#4e4a52",
+     "open": 0.07,
+     "depth": 0.3,
+     "lapel": true,
+     "buttons": 3,
+     "to": 0.17
+    },
+    {
+     "k": "tie",
+     "style": "long",
+     "col": "#7a3a24"
+    }
+   ]
+  },
+  "housewife": {
+   "shape": "dress",
+   "main": "#5a7a6a",
+   "second": "#efe6d0",
+   "accent": "#b86a3a",
+   "shoe": "#3a241a",
+   "hem": 0.08,
+   "hair": [
+    "wave",
+    "bun",
+    "bob"
+   ],
+   "mustache": false,
+   "glasses": 0.1,
+   "layers": [
+    {
+     "k": "collar",
+     "style": "peter",
+     "col": "#efe6d0"
+    },
+    {
+     "k": "belt",
+     "col": "#3a241a",
+     "buckle": "#b8903a"
+    },
+    {
+     "k": "skirt",
+     "col": "#5a7a6a",
+     "from": -0.17,
+     "pleats": true
+    },
+    {
+     "k": "apron",
+     "col": "#e6dcc0"
+    }
+   ]
+  },
+  "worker": {
+   "shape": "overalls",
+   "main": "#c8bc9c",
+   "second": "#3a4a5a",
+   "accent": "#7a5a3a",
+   "pants": "#3a4a5a",
+   "shoe": "#2a1d1a",
+   "hat": "cap",
+   "hatCol": "#4a4a50",
+   "hatBand": "#2a2a30",
+   "hair": [
+    "part",
+    "buzz"
+   ],
+   "mustache": 0.5,
+   "glasses": false,
+   "layers": [
+    {
+     "k": "shirt",
+     "col": "#c8bc9c",
+     "collar": "band"
+    },
+    {
+     "k": "trousers",
+     "col": "#3a4a5a",
+     "from": -0.12,
+     "belt": "#2a1d1a"
+    },
+    {
+     "k": "braces",
+     "col": "#5a3a24"
+    }
+   ]
+  },
+  "child": {
+   "shape": "kid",
+   "main": "#b9c4a8",
+   "second": "#b9c4a8",
+   "accent": "#5a2a1c",
+   "pants": "#5a4a38",
+   "shoe": "#3a2a1e",
+   "hat": null,
+   "hatCol": "#3a3430",
+   "hatBand": "#241a14",
+   "hair": [
+    "kid",
+    "bob",
+    "pigtails",
+    "part"
+   ],
+   "mustache": false,
+   "glasses": 0.1,
+   "layers": [
+    {
+     "k": "shirt",
+     "col": "#b9c4a8",
+     "collar": "band"
+    },
+    {
+     "k": "trousers",
+     "col": "#5a4a38",
+     "belt": "#2a1d1a",
+     "from": -0.1
+    }
+   ],
+   "body": {
+    "height": 0.66,
+    "head": 1.12,
+    "torso": 1.0
+   }
+  },
+  "scientist": {
+   "shape": "suit",
+   "main": "#f4f1e8",
+   "second": "#f4f1e8",
+   "accent": "#5a2a1c",
+   "pants": "#3c3a40",
+   "shoe": "#241a14",
+   "hat": null,
+   "hatCol": "#3a3430",
+   "hatBand": "#241a14",
+   "hair": [
+    "part",
+    "slick",
+    "wave",
+    "bald"
+   ],
+   "mustache": 0.4,
+   "glasses": 0.6,
+   "layers": [
+    {
+     "k": "shirt",
+     "col": "#efe9da",
+     "collar": "high"
+    },
+    {
+     "k": "trousers",
+     "col": "#3c3a40",
+     "belt": "#2a1d1a",
+     "from": -0.09
+    },
+    {
+     "k": "tie",
+     "col": "#6a2a2a"
+    },
+    {
+     "k": "coat",
+     "col": "#f6f4ee",
+     "open": 0.09,
+     "depth": 0.34,
+     "to": 0.2,
+     "lapel": true,
+     "buttons": 3
+    }
+   ],
+   "hem": 0.02
   }
+ }
 }

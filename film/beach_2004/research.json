@@ -1,0 +1,24 @@
+{
+ "references": [
+  {
+   "source": "https://en.wikipedia.org/wiki/Tilly_Smith",
+   "title": "en.wikipedia.org",
+   "date": "2004",
+   "context": "Thailand",
+   "object": "A ten-year-old British girl recognised the signs of a tsunami from a geography lesson and the beach was cleared.",
+   "relevance": "facts of the narration",
+   "confidence": "high",
+   "uncertainty": "none known",
+   "kind": "secondary"
+  }
+ ],
+ "claims": [
+  {
+   "id": "girl",
+   "text": "A ten-year-old British girl recognised the signs of a tsunami from a geography lesson and the beach was cleared.",
+   "status": "verified",
+   "source": "https://en.wikipedia.org/wiki/Tilly_Smith",
+   "confidence": "high"
+  }
+ ]
+}

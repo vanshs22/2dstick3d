@@ -1,0 +1,131 @@
+{
+ "beach": {
+  "id": "beach",
+  "summary": "a holiday beach",
+  "template": "env",
+  "template_opts": {
+   "env": {
+    "kind": "beach",
+    "opts": {}
+   },
+   "clear_view": false
+  },
+  "light": "bright_day",
+  "sources": [
+   "daylight"
+  ],
+  "ambience": "beach",
+  "seed": 7,
+  "assets": [],
+  "states": [],
+  "subjects": {
+   "girl": [
+    [
+     0.1,
+     7.79,
+     0.396
+    ],
+    [
+     0.9,
+     8.29,
+     1.661
+    ]
+   ],
+   "girl#2": [
+    [
+     0.1,
+     7.79,
+     0.94
+    ],
+    [
+     0.9,
+     8.29,
+     1.62
+    ]
+   ],
+   "girl#3": [
+    [
+     0.1,
+     7.79,
+     0.6
+    ],
+    [
+     0.9,
+     8.29,
+     1.647
+    ]
+   ],
+   "dad": [
+    [
+     -0.86,
+     7.91,
+     0.993
+    ],
+    [
+     -0.06,
+     8.41,
+     2.213
+    ]
+   ],
+   "guard": [
+    [
+     -0.98,
+     7.79,
+     0.401
+    ],
+    [
+     -0.18,
+     8.29,
+     2.261
+    ]
+   ]
+  }
+ },
+ "home": {
+  "id": "home",
+  "summary": "a school room",
+  "template": "env",
+  "template_opts": {
+   "env": {
+    "kind": "office_modern",
+    "opts": {}
+   },
+   "clear_view": false
+  },
+  "light": "cool_interior",
+  "sources": [
+   "daylight"
+  ],
+  "ambience": "modern",
+  "seed": 7,
+  "assets": [
+   {
+    "id": "map",
+    "kind": "blackboard",
+    "at": [
+     -0.05,
+     8.3
+    ],
+    "z": 0.0,
+    "yaw": 0,
+    "opts": {},
+    "location": "home"
+   }
+  ],
+  "states": [],
+  "subjects": {
+   "mum": [
+    [
+     0.99,
+     7.69,
+     0.36
+    ],
+    [
+     1.79,
+     8.19,
+     1.84
+    ]
+   ]
+  }
+ }
+}

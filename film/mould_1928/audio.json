@@ -1,0 +1,99 @@
+{
+ "narration": [
+  {
+   "i": 0,
+   "t0": 0.1,
+   "t1": 2.048,
+   "delivery": "calm, warm",
+   "emphasis": [],
+   "pause_after": 0.28
+  },
+  {
+   "i": 1,
+   "t0": 2.098,
+   "t1": 5.489,
+   "delivery": "curious, even",
+   "emphasis": [
+    "1928,",
+    "Alexander",
+    "Fleming"
+   ],
+   "pause_after": 0.28
+  },
+  {
+   "i": 2,
+   "t0": 5.539,
+   "t1": 8.187,
+   "delivery": "driving, faster",
+   "emphasis": [],
+   "pause_after": 0.28
+  },
+  {
+   "i": 3,
+   "t0": 8.237,
+   "t1": 11.097,
+   "delivery": "driving, faster",
+   "emphasis": [],
+   "pause_after": 0.28
+  },
+  {
+   "i": 4,
+   "t0": 11.147,
+   "t1": 13.049,
+   "delivery": "hushed, slow",
+   "emphasis": [],
+   "pause_after": 0.28
+  },
+  {
+   "i": 5,
+   "t0": 13.099,
+   "t1": 15.234,
+   "delivery": "hushed, slow",
+   "emphasis": [],
+   "pause_after": 0.28
+  },
+  {
+   "i": 6,
+   "t0": 15.284,
+   "t1": 16.581,
+   "delivery": "curious, even",
+   "emphasis": [],
+   "pause_after": 0.28
+  }
+ ],
+ "music": {
+  "direction": "sparse strings under narration, tempo follows tension; drop out for the reveal line",
+  "tension_curve": [
+   0.0,
+   0.33,
+   0.62,
+   0.85,
+   0.97,
+   1,
+   0.55
+  ]
+ },
+ "ambience": {
+  "lab": "laboratory"
+ },
+ "events": [
+  {
+   "shot": "shot_002",
+   "t": 2.25,
+   "sound": "workshop murmur",
+   "why": "Fleming walks into the crowded laboratory",
+   "level_db": -12
+  },
+  {
+   "shot": "shot_002",
+   "t": 2.6,
+   "sound": "footsteps on boards",
+   "why": "Fleming walks into the crowded laboratory",
+   "level_db": -18
+  }
+ ],
+ "transitions": [],
+ "ducking": "music and ambience duck 9 dB while narration plays; sfx peaks kept under narration level",
+ "subtitle_sync": "subtitles.json words are narration word timestamps",
+ "total_s": 17.13
+}

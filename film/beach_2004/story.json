@@ -1,0 +1,871 @@
+{
+ "title": "The Girl Who Read the Sea",
+ "topic": "a schoolgirl recognises a tsunami",
+ "year": 2004,
+ "region": "Thailand",
+ "kind": "survival",
+ "structure": {
+  "name": "human",
+  "stages": [
+   "hook",
+   "decision",
+   "conflict",
+   "consequences",
+   "conclusion"
+  ]
+ },
+ "hook": {
+  "type": "dangerous_situation",
+  "line": "A ten-year-old saw the sea do something wrong.",
+  "score": 2.5,
+  "alternatives": []
+ },
+ "facts": [
+  {
+   "id": "girl",
+   "text": "A ten-year-old British girl recognised the signs of a tsunami from a geography lesson and the beach was cleared.",
+   "status": "verified",
+   "source": "https://en.wikipedia.org/wiki/Tilly_Smith",
+   "confidence": "high"
+  }
+ ],
+ "beats": [
+  {
+   "s": 0,
+   "place": "beach",
+   "shots": [
+    {
+     "event": "a small girl stands still on a wide beach and watches the sea",
+     "understand": "she alone has noticed",
+     "shot": "WS",
+     "loc": "beach",
+     "subject": "girl",
+     "agent": "girl",
+     "object": null,
+     "cam": {
+      "loc": [
+       -1.718,
+       4.987,
+       1.094
+      ],
+      "target": [
+       0.502,
+       8.043,
+       1.263
+      ],
+      "lens": 32,
+      "fstop": 8,
+      "focus_on": [
+       0.5,
+       8.04,
+       1.26
+      ]
+     },
+     "to": null,
+     "move": "none",
+     "people": {
+      "girl": {
+       "expr": "worried",
+       "act": "idle",
+       "t": 0.1,
+       "pos": [
+        0.5,
+        8.04,
+        0.396
+       ],
+       "face": [
+        -2.5,
+        6.84
+       ]
+      }
+     },
+     "assets": [],
+     "act": "idle",
+     "expr": "worried"
+    }
+   ],
+   "intent": "process",
+   "loc": "beach"
+  },
+  {
+   "s": 1,
+   "shots": [
+    {
+     "event": "her eyes widen",
+     "understand": "she knows",
+     "shot": "CU",
+     "loc": "beach",
+     "subject": "girl#2",
+     "agent": "girl",
+     "object": null,
+     "cam": {
+      "loc": [
+       -1.928,
+       5.854,
+       1.337
+      ],
+      "target": [
+       0.439,
+       8.108,
+       1.28
+      ],
+      "lens": 40,
+      "fstop": 2.8,
+      "focus_on": [
+       0.5,
+       8.04,
+       1.26
+      ]
+     },
+     "to": null,
+     "move": "none",
+     "people": {
+      "girl": {
+       "expr": "shock",
+       "act": "idle",
+       "t": 0.1,
+       "pos": [
+        0.5,
+        8.04,
+        0.396
+       ],
+       "face": [
+        -2.5,
+        6.84
+       ]
+      }
+     },
+     "assets": [],
+     "act": "idle",
+     "expr": "shock"
+    }
+   ],
+   "intent": "process",
+   "loc": null
+  },
+  {
+   "s": 2,
+   "place": "home",
+   "shots": [
+    {
+     "event": "a teacher points at the board",
+     "understand": "the lesson",
+     "shot": "MS",
+     "loc": "home",
+     "subject": "mum",
+     "agent": "mum",
+     "object": "map",
+     "cam": {
+      "loc": [
+       -0.753,
+       2.877,
+       1.449
+      ],
+      "target": [
+       0.048,
+       8.069,
+       0.898
+      ],
+      "lens": 20,
+      "fstop": 4,
+      "focus_on": [
+       1.39,
+       7.94,
+       1.27
+      ]
+     },
+     "to": null,
+     "move": "none",
+     "people": {
+      "mum": {
+       "expr": "neutral",
+       "act": "point",
+       "t": 0.3,
+       "action": "point",
+       "phase": "main",
+       "pos": [
+        1.39,
+        7.94,
+        0.0
+       ],
+       "face": [
+        0.413,
+        7.052
+       ]
+      }
+     },
+     "assets": [],
+     "act": "point",
+     "expr": "neutral"
+    }
+   ],
+   "intent": "process",
+   "loc": "home"
+  },
+  {
+   "s": 3,
+   "place": "beach",
+   "shots": [
+    {
+     "event": "she points and pleads with her father",
+     "understand": "will he listen",
+     "shot": "TWO",
+     "loc": "beach",
+     "subject": "girl#3",
+     "agent": "girl",
+     "object": null,
+     "cam": {
+      "loc": [
+       -2.956,
+       10.78,
+       1.207
+      ],
+      "target": [
+       -0.096,
+       7.972,
+       1.417
+      ],
+      "lens": 26,
+      "fstop": 5.6,
+      "focus_on": [
+       0.5,
+       8.04,
+       1.26
+      ]
+     },
+     "to": null,
+     "move": "none",
+     "people": {
+      "girl": {
+       "expr": "worried",
+       "act": "point",
+       "t": 0.3,
+       "action": "point",
+       "phase": "main",
+       "pos": [
+        0.5,
+        8.04,
+        0.396
+       ],
+       "face": [
+        -0.46,
+        8.16
+       ]
+      },
+      "dad": {
+       "expr": "neutral",
+       "act": "idle",
+       "t": 0.89,
+       "pos": [
+        -0.46,
+        8.16,
+        0.393
+       ],
+       "face": [
+        0.5,
+        8.04
+       ]
+      }
+     },
+     "assets": [],
+     "act": "point",
+     "expr": "worried"
+    },
+    {
+     "at": "he",
+     "event": "his face turns to shock",
+     "understand": "he believes her",
+     "shot": "MCU",
+     "loc": "beach",
+     "subject": "dad",
+     "agent": "dad",
+     "object": null,
+     "cam": {
+      "loc": [
+       1.688,
+       8.858,
+       1.485
+      ],
+      "target": [
+       -0.436,
+       8.085,
+       1.603
+      ],
+      "lens": 32,
+      "fstop": 3.2,
+      "focus_on": [
+       -0.46,
+       8.16,
+       1.663
+      ]
+     },
+     "to": null,
+     "move": "none",
+     "people": {
+      "dad": {
+       "expr": "shock",
+       "act": "shrug",
+       "roll": -9,
+       "action": "react",
+       "phase": "main",
+       "pos": [
+        -0.46,
+        8.16,
+        0.393
+       ],
+       "face": [
+        0.5,
+        8.04
+       ]
+      }
+     },
+     "assets": [],
+     "act": "shrug",
+     "expr": "shock"
+    }
+   ],
+   "intent": "process",
+   "loc": "beach"
+  },
+  {
+   "s": 4,
+   "shots": [
+    {
+     "event": "the guard points inland and people are running up the beach",
+     "understand": "everybody leaves",
+     "shot": "HIGH",
+     "loc": "beach",
+     "subject": "guard",
+     "agent": "guard",
+     "object": null,
+     "cam": {
+      "loc": [
+       -0.58,
+       3.289,
+       3.446
+      ],
+      "target": [
+       -0.58,
+       8.172,
+       1.627
+      ],
+      "lens": 20,
+      "fstop": 8,
+      "focus_on": [
+       -0.58,
+       8.04,
+       1.671
+      ]
+     },
+     "to": null,
+     "move": "none",
+     "people": {
+      "guard": {
+       "expr": "worried",
+       "act": "point",
+       "t": 0.3,
+       "action": "point",
+       "phase": "main",
+       "pos": [
+        -0.58,
+        8.04,
+        0.401
+       ],
+       "face": [
+        0.62,
+        5.44
+       ]
+      },
+      "girl": {
+       "expr": "shock",
+       "act": "run",
+       "t": 0.0,
+       "action": "run",
+       "phase": "main",
+       "pos": [
+        0.86,
+        7.92,
+        0.407
+       ],
+       "face": [
+        0.5,
+        14.0
+       ]
+      },
+      "dad": {
+       "expr": "worried",
+       "act": "run",
+       "t": 0.37,
+       "action": "run",
+       "phase": "main",
+       "pos": [
+        1.58,
+        8.04,
+        0.401
+       ],
+       "face": [
+        0.5,
+        14.0
+       ]
+      },
+      "mum": {
+       "expr": "shock",
+       "act": "run",
+       "t": 0.74,
+       "action": "run",
+       "phase": "main",
+       "pos": [
+        2.3,
+        8.28,
+        0.395
+       ],
+       "face": [
+        0.5,
+        14.0
+       ]
+      },
+      "guest": {
+       "expr": "worried",
+       "act": "run",
+       "t": 0.11,
+       "action": "run",
+       "phase": "main",
+       "pos": [
+        2.06,
+        7.32,
+        0.445
+       ],
+       "face": [
+        0.5,
+        14.0
+       ]
+      }
+     },
+     "assets": [],
+     "act": "point",
+     "expr": "worried"
+    }
+   ],
+   "intent": "process",
+   "loc": null
+  },
+  {
+   "s": 5,
+   "intent": "finale",
+   "agent": "girl",
+   "subject": "girl",
+   "act": "idle",
+   "expr": "happy",
+   "shots": [
+    {
+     "role": "overview",
+     "event": "girl stands in the middle of it all and the whole place comes into view",
+     "shot": "WS",
+     "loc": "beach",
+     "subject": "girl",
+     "agent": "girl",
+     "object": null,
+     "cam": {
+      "loc": [
+       1.48,
+       5.838,
+       1.282
+      ],
+      "target": [
+       0.49,
+       8.063,
+       1.268
+      ],
+      "lens": 20,
+      "fstop": 8,
+      "focus_on": [
+       0.5,
+       8.04,
+       1.26
+      ]
+     },
+     "to": null,
+     "move": "none",
+     "people": {
+      "girl": {
+       "expr": "happy",
+       "act": "idle",
+       "t": 0.1,
+       "pos": [
+        0.5,
+        8.04,
+        0.396
+       ],
+       "face": [
+        -0.7,
+        5.44
+       ]
+      }
+     },
+     "assets": [],
+     "act": "idle",
+     "expr": "happy"
+    }
+   ],
+   "loc": null
+  }
+ ],
+ "narration": [
+  {
+   "i": 0,
+   "text": "A ten-year-old saw the sea do something wrong.",
+   "t0": 0.1,
+   "t1": 2.281,
+   "words": [
+    {
+     "w": "A",
+     "t0": 0.1,
+     "t1": 0.263
+    },
+    {
+     "w": "ten-year-old",
+     "t0": 0.263,
+     "t1": 0.634
+    },
+    {
+     "w": "saw",
+     "t0": 0.634,
+     "t1": 0.843
+    },
+    {
+     "w": "the",
+     "t0": 0.843,
+     "t1": 1.052
+    },
+    {
+     "w": "sea",
+     "t0": 1.052,
+     "t1": 1.262
+    },
+    {
+     "w": "do",
+     "t0": 1.262,
+     "t1": 1.448
+    },
+    {
+     "w": "something",
+     "t0": 1.448,
+     "t1": 1.795
+    },
+    {
+     "w": "wrong.",
+     "t0": 1.795,
+     "t1": 2.051
+    }
+   ],
+   "pause_after": 0.28,
+   "emphasis": [],
+   "tension": 0.0,
+   "delivery": "calm, warm"
+  },
+  {
+   "i": 1,
+   "text": "The water was pulling away from the beach.",
+   "t0": 2.331,
+   "t1": 4.465,
+   "words": [
+    {
+     "w": "The",
+     "t0": 2.331,
+     "t1": 2.54
+    },
+    {
+     "w": "water",
+     "t0": 2.54,
+     "t1": 2.795
+    },
+    {
+     "w": "was",
+     "t0": 2.795,
+     "t1": 3.005
+    },
+    {
+     "w": "pulling",
+     "t0": 3.005,
+     "t1": 3.306
+    },
+    {
+     "w": "away",
+     "t0": 3.306,
+     "t1": 3.538
+    },
+    {
+     "w": "from",
+     "t0": 3.538,
+     "t1": 3.771
+    },
+    {
+     "w": "the",
+     "t0": 3.771,
+     "t1": 3.98
+    },
+    {
+     "w": "beach.",
+     "t0": 3.98,
+     "t1": 4.235
+    }
+   ],
+   "pause_after": 0.28,
+   "emphasis": [],
+   "tension": 0.39,
+   "delivery": "curious, even"
+  },
+  {
+   "i": 2,
+   "text": "Two weeks before, a teacher had shown her class what that means.",
+   "t0": 4.515,
+   "t1": 7.722,
+   "words": [
+    {
+     "w": "Two",
+     "t0": 4.515,
+     "t1": 4.725
+    },
+    {
+     "w": "weeks",
+     "t0": 4.725,
+     "t1": 4.98
+    },
+    {
+     "w": "before,",
+     "t0": 4.98,
+     "t1": 5.258
+    },
+    {
+     "w": "a",
+     "t0": 5.378,
+     "t1": 5.542
+    },
+    {
+     "w": "teacher",
+     "t0": 5.542,
+     "t1": 5.843
+    },
+    {
+     "w": "had",
+     "t0": 5.843,
+     "t1": 6.052
+    },
+    {
+     "w": "shown",
+     "t0": 6.052,
+     "t1": 6.308
+    },
+    {
+     "w": "her",
+     "t0": 6.308,
+     "t1": 6.517
+    },
+    {
+     "w": "class",
+     "t0": 6.517,
+     "t1": 6.772
+    },
+    {
+     "w": "what",
+     "t0": 6.772,
+     "t1": 7.005
+    },
+    {
+     "w": "that",
+     "t0": 7.005,
+     "t1": 7.237
+    },
+    {
+     "w": "means.",
+     "t0": 7.237,
+     "t1": 7.492
+    }
+   ],
+   "pause_after": 0.28,
+   "emphasis": [],
+   "tension": 0.72,
+   "delivery": "driving, faster"
+  },
+  {
+   "i": 3,
+   "text": "She told her father, and he believed her.",
+   "t0": 7.772,
+   "t1": 9.981,
+   "words": [
+    {
+     "w": "She",
+     "t0": 7.772,
+     "t1": 7.982
+    },
+    {
+     "w": "told",
+     "t0": 7.982,
+     "t1": 8.214
+    },
+    {
+     "w": "her",
+     "t0": 8.214,
+     "t1": 8.423
+    },
+    {
+     "w": "father,",
+     "t0": 8.423,
+     "t1": 8.702
+    },
+    {
+     "w": "and",
+     "t0": 8.822,
+     "t1": 9.031
+    },
+    {
+     "w": "he",
+     "t0": 9.031,
+     "t1": 9.217
+    },
+    {
+     "w": "believed",
+     "t0": 9.217,
+     "t1": 9.542
+    },
+    {
+     "w": "her.",
+     "t0": 9.542,
+     "t1": 9.751
+    }
+   ],
+   "pause_after": 0.28,
+   "emphasis": [],
+   "tension": 0.94,
+   "delivery": "hushed, slow"
+  },
+  {
+   "i": 4,
+   "text": "The guards called everyone off the sand.",
+   "t0": 10.031,
+   "t1": 12.002,
+   "words": [
+    {
+     "w": "The",
+     "t0": 10.031,
+     "t1": 10.24
+    },
+    {
+     "w": "guards",
+     "t0": 10.24,
+     "t1": 10.519
+    },
+    {
+     "w": "called",
+     "t0": 10.519,
+     "t1": 10.797
+    },
+    {
+     "w": "everyone",
+     "t0": 10.797,
+     "t1": 11.121
+    },
+    {
+     "w": "off",
+     "t0": 11.121,
+     "t1": 11.331
+    },
+    {
+     "w": "the",
+     "t0": 11.331,
+     "t1": 11.54
+    },
+    {
+     "w": "sand.",
+     "t0": 11.54,
+     "t1": 11.772
+    }
+   ],
+   "pause_after": 0.28,
+   "emphasis": [],
+   "tension": 1,
+   "delivery": "hushed, slow"
+  },
+  {
+   "i": 5,
+   "text": "Minutes later the wave came, and nobody on that beach was lost.",
+   "t0": 12.052,
+   "t1": 15.236,
+   "words": [
+    {
+     "w": "Minutes",
+     "t0": 12.052,
+     "t1": 12.354
+    },
+    {
+     "w": "later",
+     "t0": 12.354,
+     "t1": 12.609
+    },
+    {
+     "w": "the",
+     "t0": 12.609,
+     "t1": 12.818
+    },
+    {
+     "w": "wave",
+     "t0": 12.818,
+     "t1": 13.051
+    },
+    {
+     "w": "came,",
+     "t0": 13.051,
+     "t1": 13.283
+    },
+    {
+     "w": "and",
+     "t0": 13.403,
+     "t1": 13.612
+    },
+    {
+     "w": "nobody",
+     "t0": 13.612,
+     "t1": 13.891
+    },
+    {
+     "w": "on",
+     "t0": 13.891,
+     "t1": 14.077
+    },
+    {
+     "w": "that",
+     "t0": 14.077,
+     "t1": 14.309
+    },
+    {
+     "w": "beach",
+     "t0": 14.309,
+     "t1": 14.565
+    },
+    {
+     "w": "was",
+     "t0": 14.565,
+     "t1": 14.774
+    },
+    {
+     "w": "lost.",
+     "t0": 14.774,
+     "t1": 15.006
+    }
+   ],
+   "pause_after": 0.28,
+   "emphasis": [],
+   "tension": 0.55,
+   "delivery": "curious, even"
+  }
+ ],
+ "duration_s": 15.79,
+ "warnings": [
+  "no specific detail (number or name) in body"
+ ],
+ "audience": "general",
+ "creative_reconstructions": [
+  "Faces, clothes and the exact beach are invented."
+ ],
+ "logline": "A geography lesson clears a beach in time."
+}

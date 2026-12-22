@@ -1,0 +1,150 @@
+{
+ "sentences": [
+  {
+   "i": 0,
+   "text": "A ten-year-old saw the sea do something wrong.",
+   "shots": [
+    "shot_001"
+   ],
+   "narrative_purpose": "show the task being done by a person",
+   "main_subject": "girl",
+   "visual_event": "a small girl stands still on a wide beach and watches the sea",
+   "required_characters": [
+    "girl"
+   ],
+   "required_objects": [],
+   "environment": "beach",
+   "character_action": "girl: idle (worried)",
+   "object_action": "a small girl stands still on a wide beach and watches the sea",
+   "camera_framing": "WS 32mm",
+   "camera_movement": "none",
+   "duration_s": 2.33,
+   "sound_event": "room tone",
+   "transition": "cut",
+   "comparison": false
+  },
+  {
+   "i": 1,
+   "text": "The water was pulling away from the beach.",
+   "shots": [
+    "shot_002"
+   ],
+   "narrative_purpose": "show the task being done by a person",
+   "main_subject": "girl#2",
+   "visual_event": "her eyes widen",
+   "required_characters": [
+    "girl"
+   ],
+   "required_objects": [],
+   "environment": "beach",
+   "character_action": "girl: idle (shock)",
+   "object_action": "her eyes widen",
+   "camera_framing": "CU 40mm",
+   "camera_movement": "none",
+   "duration_s": 2.18,
+   "sound_event": "room tone",
+   "transition": "cut",
+   "comparison": false
+  },
+  {
+   "i": 2,
+   "text": "Two weeks before, a teacher had shown her class what that means.",
+   "shots": [
+    "shot_003"
+   ],
+   "narrative_purpose": "show the task being done by a person",
+   "main_subject": "mum",
+   "visual_event": "a teacher points at the board",
+   "required_characters": [
+    "mum"
+   ],
+   "required_objects": [
+    "map"
+   ],
+   "environment": "home",
+   "character_action": "mum: point (neutral)",
+   "object_action": "a teacher points at the board",
+   "camera_framing": "MS 20mm",
+   "camera_movement": "none",
+   "duration_s": 3.26,
+   "sound_event": "room tone",
+   "transition": "cut",
+   "comparison": false
+  },
+  {
+   "i": 3,
+   "text": "She told her father, and he believed her.",
+   "shots": [
+    "shot_004",
+    "shot_005"
+   ],
+   "narrative_purpose": "show the task being done by a person",
+   "main_subject": "girl#3",
+   "visual_event": "she points and pleads with her father / then his face turns to shock",
+   "required_characters": [
+    "dad",
+    "girl"
+   ],
+   "required_objects": [],
+   "environment": "beach",
+   "character_action": "girl: point (worried); dad: idle (neutral)",
+   "object_action": "she points and pleads with her father",
+   "camera_framing": "TWO 26mm -> MCU 32mm",
+   "camera_movement": "none -> none",
+   "duration_s": 2.26,
+   "sound_event": "room tone",
+   "transition": "cut",
+   "comparison": false
+  },
+  {
+   "i": 4,
+   "text": "The guards called everyone off the sand.",
+   "shots": [
+    "shot_006"
+   ],
+   "narrative_purpose": "show the task being done by a person",
+   "main_subject": "guard",
+   "visual_event": "the guard points inland and people are running up the beach",
+   "required_characters": [
+    "dad",
+    "girl",
+    "guard",
+    "guest",
+    "mum"
+   ],
+   "required_objects": [],
+   "environment": "beach",
+   "character_action": "guard: point (worried); girl: run (shock); dad: run (worried); mum: run (shock); guest: run (worried)",
+   "object_action": "the guard points inland and people are running up the beach",
+   "camera_framing": "HIGH 20mm",
+   "camera_movement": "none",
+   "duration_s": 2.02,
+   "sound_event": "room tone",
+   "transition": "cut",
+   "comparison": false
+  },
+  {
+   "i": 5,
+   "text": "Minutes later the wave came, and nobody on that beach was lost.",
+   "shots": [
+    "shot_007"
+   ],
+   "narrative_purpose": "state the conclusion visually",
+   "main_subject": "girl",
+   "visual_event": "girl stands in the middle of it all and the whole place comes into view",
+   "required_characters": [
+    "girl"
+   ],
+   "required_objects": [],
+   "environment": "beach",
+   "character_action": "girl: idle (happy)",
+   "object_action": "girl stands in the middle of it all and the whole place comes into view",
+   "camera_framing": "WS 20mm",
+   "camera_movement": "none",
+   "duration_s": 3.74,
+   "sound_event": "room tone",
+   "transition": "cut",
+   "comparison": true
+  }
+ ]
+}

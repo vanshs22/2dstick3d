@@ -1,0 +1,283 @@
+{
+ "era": "1960s",
+ "from": 1960,
+ "to": 1969,
+ "note": "Slim suits, narrow ties, short sleeves and pocket pens for engineers, A-line dresses in flat bright colours.",
+ "outfits": {
+  "businessman": {
+   "shape": "suit",
+   "main": "#f4f1ea",
+   "second": "#f4f1ea",
+   "accent": "#5a2a1c",
+   "pants": "#33363e",
+   "shoe": "#16161a",
+   "hat": null,
+   "hatCol": "#3a3430",
+   "hatBand": "#241a14",
+   "hair": [
+    "part",
+    "slick",
+    "wave",
+    "bald"
+   ],
+   "mustache": 0.05,
+   "glasses": 0.3,
+   "layers": [
+    {
+     "k": "shirt",
+     "col": "#f4f1ea",
+     "collar": "band"
+    },
+    {
+     "k": "trousers",
+     "col": "#33363e",
+     "belt": "#2a1d1a",
+     "from": -0.09
+    },
+    {
+     "k": "coat",
+     "col": "#3c4048",
+     "open": 0.06,
+     "depth": 0.32,
+     "to": 0.05,
+     "lapel": true,
+     "buttons": 2
+    },
+    {
+     "k": "tie",
+     "col": "#1c1e26",
+     "style": "skinny"
+    }
+   ]
+  },
+  "engineer": {
+   "shape": "vest",
+   "main": "#f4f1ea",
+   "second": "#f4f1ea",
+   "accent": "#5a2a1c",
+   "pants": "#4a4f58",
+   "shoe": "#1a1618",
+   "hat": null,
+   "hatCol": "#3a3430",
+   "hatBand": "#241a14",
+   "hair": [
+    "buzz",
+    "part",
+    "bald"
+   ],
+   "mustache": 0.05,
+   "glasses": 0.7,
+   "layers": [
+    {
+     "k": "shirt",
+     "col": "#f4f1ea",
+     "collar": "band"
+    },
+    {
+     "k": "trousers",
+     "col": "#4a4f58",
+     "belt": "#2a1d1a",
+     "from": -0.09
+    },
+    {
+     "k": "tie",
+     "col": "#1c2a4a",
+     "style": "skinny"
+    },
+    {
+     "k": "pocket",
+     "col": "#dfe6ee"
+    }
+   ]
+  },
+  "lady": {
+   "shape": "dress",
+   "main": "#e8743a",
+   "second": "#e8743a",
+   "accent": "#5a2a1c",
+   "pants": "#e8743a",
+   "shoe": "#f4ead6",
+   "hat": null,
+   "hatCol": "#3a3430",
+   "hatBand": "#241a14",
+   "hair": [
+    "bob",
+    "wave",
+    "bun"
+   ],
+   "mustache": false,
+   "glasses": 0.2,
+   "layers": [
+    {
+     "k": "collar",
+     "style": "round",
+     "col": "#fffaf0"
+    },
+    {
+     "k": "skirt",
+     "col": "#e8743a",
+     "pleats": false,
+     "from": -0.2
+    },
+    {
+     "k": "belt",
+     "col": "#fffaf0",
+     "buckle": "#e8743a"
+    }
+   ]
+  },
+  "lady_blue": {
+   "shape": "dress",
+   "main": "#4a8ab0",
+   "second": "#4a8ab0",
+   "accent": "#5a2a1c",
+   "pants": "#4a8ab0",
+   "shoe": "#f4ead6",
+   "hat": null,
+   "hatCol": "#3a3430",
+   "hatBand": "#241a14",
+   "hair": [
+    "bob",
+    "wave",
+    "bun"
+   ],
+   "mustache": false,
+   "glasses": 0.2,
+   "layers": [
+    {
+     "k": "dots",
+     "col": "#f4ead6",
+     "r": 0.01,
+     "gap": 0.08,
+     "from": -0.5
+    },
+    {
+     "k": "belt",
+     "col": "#f4ead6",
+     "buckle": "#b8903a"
+    }
+   ]
+  },
+  "worker": {
+   "shape": "overalls",
+   "main": "#7a90a8",
+   "second": "#7a90a8",
+   "accent": "#5a2a1c",
+   "pants": "#3a4a6a",
+   "shoe": "#2e221a",
+   "hat": "cap",
+   "hatCol": "#3a4a6a",
+   "hatBand": "#241a14",
+   "hair": [
+    "part",
+    "buzz"
+   ],
+   "mustache": 0.2,
+   "glasses": 0.2,
+   "layers": [
+    {
+     "k": "shirt",
+     "col": "#7a90a8",
+     "collar": "band"
+    },
+    {
+     "k": "trousers",
+     "col": "#3a4a6a",
+     "belt": "#2a1d1a",
+     "from": -0.12
+    }
+   ]
+  },
+  "scientist": {
+   "shape": "suit",
+   "main": "#f4f1e8",
+   "second": "#f4f1e8",
+   "accent": "#5a2a1c",
+   "pants": "#3c3a40",
+   "shoe": "#241a14",
+   "hat": null,
+   "hatCol": "#3a3430",
+   "hatBand": "#241a14",
+   "hair": [
+    "part",
+    "slick",
+    "wave",
+    "bald"
+   ],
+   "mustache": 0.4,
+   "glasses": 0.6,
+   "layers": [
+    {
+     "k": "shirt",
+     "col": "#efe9da",
+     "collar": "high"
+    },
+    {
+     "k": "trousers",
+     "col": "#3c3a40",
+     "belt": "#2a1d1a",
+     "from": -0.09
+    },
+    {
+     "k": "tie",
+     "col": "#1c2a4a"
+    },
+    {
+     "k": "coat",
+     "col": "#f6f4ee",
+     "open": 0.09,
+     "depth": 0.34,
+     "to": 0.2,
+     "lapel": true,
+     "buttons": 3
+    }
+   ],
+   "hem": 0.02
+  },
+  "child": {
+   "shape": "kid",
+   "main": "#4aa0a0",
+   "second": "#4aa0a0",
+   "accent": "#5a2a1c",
+   "pants": "#5a4a3a",
+   "shoe": "#3a2a1e",
+   "hat": null,
+   "hatCol": "#3a3430",
+   "hatBand": "#241a14",
+   "hair": [
+    "kid",
+    "bob",
+    "pigtails",
+    "part"
+   ],
+   "mustache": false,
+   "glasses": 0.1,
+   "layers": [
+    {
+     "k": "shirt",
+     "col": "#4aa0a0",
+     "collar": "round"
+    },
+    {
+     "k": "trousers",
+     "col": "#5a4a3a",
+     "belt": "#2a1d1a",
+     "from": -0.1
+    },
+    {
+     "k": "stripes",
+     "col": "#f4ead6",
+     "dir": "h",
+     "gap": 0.12,
+     "to": -0.12,
+     "from": -0.36
+    }
+   ],
+   "body": {
+    "height": 0.66,
+    "head": 1.12,
+    "torso": 1.0
+   }
+  }
+ }
+}

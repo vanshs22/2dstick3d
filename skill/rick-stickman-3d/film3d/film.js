@@ -88,11 +88,17 @@ async function goShot(id) {
   S.environment = null; air.uAir.value = 0; const cube = new THREE.WebGLCubeRenderTarget(128, {type: THREE.HalfFloatType}), cc = new THREE.CubeCamera(.1, 400, cube), eye = V(s.a.eye), aim = V(s.a.aim).sub(eye).setLength(s.focus); cc.position.copy(eye).addScaledVector(aim, .6); props.visible = false; if (sun) { aimSun(eye.clone().add(aim), s.focus, 0, 1); R.shadowMap.needsUpdate = true; } cc.update(R, S); props.visible = true; env?.dispose(); env = pm.fromCubemap(cube.texture); S.environment = env.texture;
   const px = new Uint16Array(128 * 128 * 4), mean = new THREE.Color(0, 0, 0); let n = 0; for (let f = 0; f < 6; f++) { R.readRenderTargetPixels(cube, 0, 0, 128, 128, px, f); for (let i = 0; i < px.length; i += 28) { mean.r += Math.min(8, THREE.DataUtils.fromHalfFloat(px[i])); mean.g += Math.min(8, THREE.DataUtils.fromHalfFloat(px[i + 1])); mean.b += Math.min(8, THREE.DataUtils.fromHalfFloat(px[i + 2])); n++; } } mean.multiplyScalar(1 / n); air.uProbe.value = Math.PI * (mean.r + mean.g + mean.b) / 3; cube.dispose();
   air.uAirCol.value.copy(mean); air.air = (P.air ?? (P.interior ? .0025 : .0012)) * (s.haze ?? 1); air.uBeam.value.set(...(sun ? [sun.color.r, sun.color.g, sun.color.b] : [0, 0, 0])).multiplyScalar(sun?.isDirectionalLight ? sun.intensity * (P.beam ?? .1) : 0);
-  S.updateMatrixWorld(true);
+  S.updateMatrixWorld(true); meter(s);
 }
+function meter(s) {   // the camera's light meter: a dark place (deep forest, cellar) is exposed until its middle tone can be read; one reading per shot, so it never flickers
+  const w = 45, h = 80, rt = new THREE.WebGLRenderTarget(w, h, {type: THREE.HalfFloatType}), px = new Uint16Array(w * h * 4), l = [], L = lens(s, 0, 0, 1); if (sun) { aimSun(L.eye.clone().lerp(L.aim, Math.min(1, L.F / L.eye.distanceTo(L.aim)) * .8), L.F, 0, 1); R.shadowMap.needsUpdate = true; sun.shadow.updateMatrices(sun); air.uSunM.value = sun.shadow.matrix; }
+  R.setRenderTarget(rt); R.setClearColor(0, 1); R.clear(); R.render(S, cam); R.readRenderTargetPixels(rt, 0, 0, w, h, px); R.setRenderTarget(null); rt.dispose(); for (let i = 0; i < px.length; i += 4) l.push(THREE.DataUtils.fromHalfFloat(px[i]) * .2126 + THREE.DataUtils.fromHalfFloat(px[i + 1]) * .7152 + THREE.DataUtils.fromHalfFloat(px[i + 2]) * .0722); l.sort((a, b) => a - b);
+  s.mid = l[l.length >> 1] * M.places[s.place].exposure * 1.6 * (s.key ?? 1); s.lift = s.dark ? 1 : THREE.MathUtils.clamp((METER / Math.max(1e-4, s.mid)) ** .7, 1, 2.4);
+}
+const METER = .1;
 function aimSun(at, reach, k, n) {   // the map covers what this lens can see and no more
   if (sun.isSpotLight) { const w = sun.lamp.size; sun.position.set(...sun.lamp.pos).add(new THREE.Vector3(halton(k + 1, 2) - .5, halton(k + 1, 3) - .5, halton(k + 1, 5) - .5).multiplyScalar(w * .8)); sun.target.position.copy(sun.position).add(sun.dir); sun.updateMatrixWorld(); sun.target.updateMatrixWorld(); return; }
-  const r = THREE.MathUtils.clamp(reach * 2.2, 5, 26), d = sun.dir.clone(), a = new THREE.Vector3(0, 1, 0).cross(d).normalize(), b = d.clone().cross(a), q = Math.sqrt((k + .5) / n) * .012, f = k * 2.39996; d.addScaledVector(a, Math.cos(f) * q).addScaledVector(b, Math.sin(f) * q).normalize();
+  const r = THREE.MathUtils.clamp(reach * 2.2, 5, 26), d = sun.dir.clone(), a = new THREE.Vector3(0, 1, 0).cross(d).normalize(), b = d.clone().cross(a), q = Math.sqrt((k + .5) / n) * .02, f = k * 2.39996; d.addScaledVector(a, Math.cos(f) * q).addScaledVector(b, Math.sin(f) * q).normalize();
   sun.target.position.copy(at); sun.position.copy(at).addScaledVector(d, -60); Object.assign(sun.shadow.camera, {left: -r, right: r, top: r, bottom: -r, near: 1, far: 120}); sun.shadow.camera.updateProjectionMatrix(); sun.updateMatrixWorld(); sun.target.updateMatrixWorld();
 }
 
@@ -121,7 +127,7 @@ function lens(s, p, k, n) {
   cam.position.addScaledVector(new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), x).addScaledVector(new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1), y); cam.updateMatrixWorld(); e[8] += -e[0] * x / F + 2 * (halton(k + 1, 2) - .5) / W; e[9] += -e[5] * y / F + 2 * (halton(k + 1, 3) - .5) / H; cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert(); return {eye, aim, F};
 }
 window.shoot = async (id, t, n, fps = 30) => {   // t: seconds inside the shot
-  await goShot(id); const s = shot, P = M.places[s.place], e = P.exposure * 1.6 * (s.key ?? 1); air.uAir.value = air.air; R.setRenderTarget(sum); R.setClearColor(0, 0); R.clear(); R.setClearColor(0, 1); const T0 = performance.now();
+  await goShot(id); const s = shot, P = M.places[s.place], e = P.exposure * 1.6 * (s.key ?? 1) * s.lift; air.uAir.value = air.air; R.setRenderTarget(sum); R.setClearColor(0, 0); R.clear(); R.setClearColor(0, 1); const T0 = performance.now();
   if (sun) { lamp.uL.value.copy(sun.dir).negate().normalize(); lamp.uWarm.value.copy(sun.color); }
   for (const c of cards) { c.u.uVis.value = Math.min(1, sun?.isSpotLight ? c.sun * sun.intensity / Math.PI : c.sun);   // drawn people keep readable faces: light moves them between .78 and 1 and lends a third of its colour
     const E = c.E.clone().multiplyScalar(1 / Math.PI); if (sun) E.add(new THREE.Vector3(sun.color.r, sun.color.g, sun.color.b).multiplyScalar(sun.intensity * .5 / Math.PI * c.sun)); const l = Math.max(1e-4, E.x * .2126 + E.y * .7152 + E.z * .0722); c.u.uE.value.copy(E).multiplyScalar(1 / l).lerp(new THREE.Vector3(1, 1, 1), .67).multiplyScalar(THREE.MathUtils.clamp(.6 + .5 * l * e, .78, 1) / e); }
@@ -129,6 +135,6 @@ window.shoot = async (id, t, n, fps = 30) => {   // t: seconds inside the shot
     if (sun) { aimSun(L.eye.clone().lerp(L.aim, Math.min(1, L.F / L.eye.distanceTo(L.aim)) * .8), L.F, k, n); R.shadowMap.needsUpdate = true; }
     if (sun) { sun.shadow.updateMatrices(sun); air.uSunM.value = sun.shadow.matrix; } R.setRenderTarget(one); R.render(S, cam); add.u.t.value = one.texture; add.u.w.value = 1 / n; R.autoClear = false; run(add, sum); R.autoClear = true; }
   const step = (q, from, to, dx, dy, cut) => { q.u.t.value = from.texture; q.u.d.value.set(dx, dy); q.u.cut.value = cut; q.u.e.value = e; run(q, to); }; step(blur, sum, g2, 1.5 / g1.width, 0, 1.1); step(blur, g2, g1, 0, 1.5 / g1.height, 0); step(blur, g1, g4, 1.2 / g3.width, 0, 0); step(blur, g4, g3, 0, 1.2 / g3.height, 0);
-  grade.u.e.value = e; grade.u.sat.value = 1.5 * (P.sat ?? 1); grade.u.wash.value = s.sat ?? 1; grade.u.con.value = 1.42; grade.u.tint.value.set(...(P.tint ?? [1, 1, 1]).map((x) => x ** 3)); grade.u.seed.value = Math.round((s.start + t) * fps) % 97; run(grade, null); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); return {ms: Math.round(performance.now() - T0), gain: +e.toFixed(3), probe: +air.uProbe.value.toFixed(2)};
+  grade.u.e.value = e; grade.u.sat.value = 1.5 * (P.sat ?? 1); grade.u.wash.value = s.sat ?? 1; grade.u.con.value = 1.42; grade.u.tint.value.set(...(P.tint ?? [1, 1, 1]).map((x) => x ** 3)); grade.u.seed.value = Math.round((s.start + t) * fps) % 97; run(grade, null); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); return {ms: Math.round(performance.now() - T0), gain: +e.toFixed(3), mid: +s.mid.toFixed(3), probe: +air.uProbe.value.toFixed(2)};
 };
 window.MANIFEST = M; window.READY = true;

@@ -1,0 +1,23 @@
+{
+ "scenes": [
+  {
+   "id": "beach",
+   "location": "beach",
+   "shots": [
+    "shot_001",
+    "shot_002",
+    "shot_004",
+    "shot_005",
+    "shot_006",
+    "shot_007"
+   ]
+  },
+  {
+   "id": "home",
+   "location": "home",
+   "shots": [
+    "shot_003"
+   ]
+  }
+ ]
+}

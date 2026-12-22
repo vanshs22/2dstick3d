@@ -20,12 +20,20 @@ import W1970 from './wardrobe/1970s.json';
 // @ts-ignore json import
 import W1990 from './wardrobe/1990s.json';
 // @ts-ignore json import
+import W1700 from './wardrobe/1700s.json';
+// @ts-ignore json import
+import W1920 from './wardrobe/1920s.json';
+// @ts-ignore json import
+import W1960 from './wardrobe/1960s.json';
+// @ts-ignore json import
+import W1980 from './wardrobe/1980s.json';
+// @ts-ignore json import
 import WNOW from './wardrobe/today.json';
 
 type G = CanvasRenderingContext2D;
 type Pt = [number, number];
-export type Era = '1850s' | '1890s' | '1910s' | '1940s' | '1950s' | '1970s' | '1990s' | 'today';
-export const ERAS: Record<Era, any> = {'1850s': W1850, '1890s': W1890, '1910s': W1910, '1940s': W1940, '1950s': W1950, '1970s': W1970, '1990s': W1990, today: WNOW};
+export type Era = '1980s' | '1960s' | '1920s' | '1700s' | '1850s' | '1890s' | '1910s' | '1940s' | '1950s' | '1970s' | '1990s' | 'today';
+export const ERAS: Record<Era, any> = {'1980s': W1980, '1960s': W1960, '1920s': W1920, '1700s': W1700, '1850s': W1850, '1890s': W1890, '1910s': W1910, '1940s': W1940, '1950s': W1950, '1970s': W1970, '1990s': W1990, today: WNOW};
 export type Hair = 'part' | 'slick' | 'kid' | 'bob' | 'wave' | 'bun' | 'bald' | 'buzz' | 'curly' | 'long' | 'ponytail' | 'pigtails';
 export const HAIR12: Hair[] = ['part', 'slick', 'kid', 'bob', 'wave', 'bun', 'bald', 'buzz', 'curly', 'long', 'ponytail', 'pigtails'];
 export type Body = {height?: number; torso?: number; head?: number; nose?: number; ears?: number; hair?: Hair; skin?: number; seed?: string; hairCol?: string};
@@ -54,7 +62,7 @@ export function skinTone(t: number): string {
   const [t0, c0] = SKIN[i - 1], [t1, c1] = SKIN[i], k = (t - t0) / (t1 - t0), a = hex(c0), b = hex(c1);
   return '#' + a.map((v, j) => Math.round(v + (b[j] - v) * k).toString(16).padStart(2, '0')).join('');
 }
-const HAIR_COLS = ['#1e1612', '#2a1f1a', '#3a2a22', '#4a2a1e', '#6a4a2a', '#8a5a30', '#b8782a', '#e0b050', '#a8442a', '#8d8a90', '#dedbe4'];
+const HAIR_COLS = ['#1e1612', '#2a1f1a', '#3a2a22', '#4a2a1e', '#6a4a2a', '#8a5a30', '#b8782a', '#e0b050', '#a8442a', '#8d8a90', '#a9a5ab'];
 
 // ---------- wardrobe lookup ----------
 export const eraOf = (year: number): Era | null => (Object.keys(ERAS) as Era[]).find((e) => year >= ERAS[e].from && year <= ERAS[e].to) ?? null;

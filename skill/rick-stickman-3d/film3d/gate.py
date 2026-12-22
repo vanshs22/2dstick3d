@@ -68,7 +68,7 @@ def main(d, only):
                     say('leaves', 'FAIL', name, share)
                 if not m['px'] and not m['clear'] and not m['glow'] and m['metal'] < .5 and share > LIMIT['plain']: say('plain', 'WARN' if 'painted_metal' in name else 'FAIL', name, share)   # paint on steel is plain in life too: film.js gives it wear and patchy shine
                 if m['lum'] < .012 and not m['glow'] and not m['clear'] and share > LIMIT['black']: say('black', 'WARN', name, share)
-                if share > LIMIT['empty']: say('empty', 'WARN', name, share)
+                if share > LIMIT['empty']: say('empty', 'FAIL', name, share)
                 if m['px'] and share > .03:
                     q = f[k]; good = w.t[q] > 1e-12; dens = np.sqrt(w.t[q][good] / np.maximum(w.a[q][good], 1e-12) * m['px'][0] * m['px'][1]); near = ppm / tt[k][good]   # texels per metre against screen pixels per metre
                     if len(near): r = float(np.percentile(near / np.maximum(dens, 1e-6), 70)); r > LIMIT['soft'] and say('soft', 'WARN', name, r); tiles = float(np.median(ppm / tt[k][good] / np.maximum(dens / m['px'][0], 1e-6))); share > .2 and tiles / 1080 < LIMIT['tiled'] and say('tiled', 'WARN', name, tiles / 1080)
@@ -80,7 +80,7 @@ def main(d, only):
                 if (a < .2).any(): continue
                 rt = np.cross(fw, (0, 1, 0)); rt /= np.linalg.norm(rt); up = np.cross(rt, fw); hh = 12.45 / c['lens']; x, y = v @ rt / a / hh * 16 / 9, v @ up / a / hh
                 if (np.abs(x) > .95).any() or (np.abs(y) > .95).any(): continue
-                pp, dd = w.look(c['eye'], v / r[:, None]); cov = (pp >= 0) & (dd < r - .12) & np.array([not w.m[w.M[z]]['card'] and not w.m[w.M[z]]['clear'] if z >= 0 else False for z in pp]); cov.mean() >= .75 and say('hidden', 'WARN', f"head at {np.round(q['P'].mean(0), 1).tolist()}", cov.mean())
+                pp, dd = w.look(c['eye'], v / r[:, None]); cov = (pp >= 0) & (dd < r - .12) & np.array([not w.m[w.M[z]]['card'] and not w.m[w.M[z]]['clear'] if z >= 0 else False for z in pp]); cov.mean() >= .75 and say('hidden', 'FAIL' if len(left) == 1 else 'WARN', f"head at {np.round(q['P'].mean(0), 1).tolist()}", cov.mean())
             for q in [x['q'] for x in w.m if x['card'] and x['name'].split('_')[1] == 'foot2'] if c is s['a'] else []:
                 o = q['P'].mean(0); low = q['P'][:, 1].min(); pp, dd = w.look([o[0], o[1] + .5, o[2]], np.array([[0, -1., 0]])); on = o[1] + .5 - dd[0] if pp[0] >= 0 and not w.m[w.M[pp[0]]]['card'] else None; on is not None and abs(low - on) > .16 and say('floats', 'WARN', f'feet at {np.round(o, 1).tolist()}', low - on)
     json.dump(dict(faults=faults, limits=LIMIT), open(f'{d}/realism.json', 'w'), indent=1); bad = sum(x['level'] == 'FAIL' for x in faults); [print(x['level'], x['shot'], x['kind'], x['what'], x['value']) for x in faults]; print(f'realism gate: {bad} fail, {len(faults) - bad} warn'); return bad

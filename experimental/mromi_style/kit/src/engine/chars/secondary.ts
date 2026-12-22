@@ -54,9 +54,9 @@ function tex(key: string, w: number, h: number, ax: number, ay: number, draw: (g
 }
 const fillInk = (g: CanvasRenderingContext2D, col: string, w = 0.0085) => { g.fillStyle = col; g.fill(); g.lineWidth = w; g.strokeStyle = INK; g.stroke(); };
 
-/** hair that moves: long styles get a side lock hanging from the ear (anchor = its top), short styles a cowlick on the crown (anchor = its root) */
+/** hair that moves: long styles get a side lock hanging from the ear (anchor = its top), other short styles a cowlick on the crown (anchor = its root) */
 export const hairIsLock = (who: Who) => ['bob', 'wave', 'bun'].includes(LOOKS[who].hairStyle);
-export const hairHides = (who: Who) => !!LOOKS[who].hat && !hairIsLock(who);   // a hat covers the crown
+export const hairHides = (who: Who) => (!!LOOKS[who].hat || LOOKS[who].hairStyle === 'bald') && !hairIsLock(who);   // a hat covers the crown, a bald head has no cowlick
 export function hairTex(who: Who): PartTex {
   const L = LOOKS[who];
   if (hairIsLock(who)) return tex(`sec:lock:${L.hair}`, 0.09, 0.19, 0.045, 0.012, (g) => { g.beginPath(); g.moveTo(-0.024, 0); g.quadraticCurveTo(-0.03, 0.09, 0.004, 0.16); g.quadraticCurveTo(0.03, 0.09, 0.024, 0); g.closePath(); fillInk(g, L.hair); });

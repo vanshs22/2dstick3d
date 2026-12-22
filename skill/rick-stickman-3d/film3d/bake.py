@@ -14,7 +14,7 @@ CT = {5121: 'u1', 5123: 'u2', 5125: 'u4', 5126: 'f4', 5120: 'i1', 5122: 'i2'}; N
 
 # ---- GLB in / out
 def load(p):
-    b = open(p, 'rb').read(); n = struct.unpack('<I', b[12:16])[0]; return json.loads(b[20:20 + n]), memoryview(b)[28 + n:]
+    b = open(p, 'rb').read(); n = struct.unpack('<I', b[12:16])[0]; g = json.loads(b[20:20 + n]); [g.setdefault(k, []) for k in ('nodes', 'meshes', 'materials', 'accessors', 'bufferViews')]; return g, memoryview(b)[28 + n:]   # a shot of the bare place holds nothing of its own
 def acc(g, B, i):
     a = g['accessors'][i]; v = g['bufferViews'][a['bufferView']]; t = np.dtype(CT[a['componentType']]); k = NC[a['type']]; o = v.get('byteOffset', 0) + a.get('byteOffset', 0); st = v.get('byteStride')
     if st and st != t.itemsize * k: return np.ndarray((a['count'], k), t, B, o, (st, t.itemsize)).copy()

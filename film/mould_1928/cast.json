@@ -1,0 +1,24 @@
+{
+ "fleming": {
+  "who": "man",
+  "cast": {
+   "era": "1920s",
+   "outfit": "scientist",
+   "body": {
+    "hairCol": "#8a8580",
+    "seed": "fleming"
+   }
+  }
+ },
+ "helper": {
+  "who": "man",
+  "cast": {
+   "era": "1920s",
+   "outfit": "clerk",
+   "body": {
+    "hairCol": "#2a2018",
+    "seed": "helper"
+   }
+  }
+ }
+}

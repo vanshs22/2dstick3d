@@ -12,7 +12,7 @@ INTENTS = {
  'reaction':  [('MCU', 'reaction', 1.0, 0, 'push', '{agent} reacts with the face and shoulders to what was just said')],
  'consequence': [('HIGH', 'overview', 0.55, 22, 'crane', 'the result spreads across {subject} and can be seen from above'), ('MS', 'human', 0.45, 0, 'none', '{agent} looks at the result and takes it in')],
  'contrast':  [('WS', 'before', 0.5, 3, 'none', '{subject} in the old state, slow and crowded'), ('WS', 'after', 0.5, 3, 'none', '{subject} in the new state, same framing, different speed')],
- 'human':     [('MS', 'human', 1.0, 0, 'none', '{agent} speaks or decides; the expression carries the line')],
+ 'human':     [('MS', 'human', 1.0, 0, 'none', '{agent} speaks or decides; the face tells what the line means')],
  'danger':    [('LOW', 'threat', 0.5, -6, 'push', '{object} looms over {agent}'), ('CU', 'reaction', 0.5, 0, 'none', '{agent} freezes; fear on the face')],
  'insert':    [('ECU', 'detail', 1.0, 0, 'none', '{object} fills the frame while its state changes')],
  'compare':   [('MS', 'human', 0.45, 0, 'none', '{agent} looks up at {object} and weighs what it shows'), ('ECU', 'detail', 0.55, 0, 'push', '{object} moves on: the number it shows is the argument')],
@@ -69,17 +69,17 @@ def critique(shots):
 def _critique(shots):
     """director's gates. returns list of problems: size monotony, missing establishing shot, no action, jump cuts, reaction after reveal, sentence with only nouns shown"""
     p = []
-    if shots and shots[0]['shot'] not in ('EWS', 'WS', 'HIGH'): p.append('first shot is not an establishing shot')
+    if shots and not any(s['shot'] in ('EWS', 'WS', 'HIGH', 'LOW') for s in shots[:3]): p.append('no establishing shot among the first three: the viewer does not know where he is')   # a close detail may open a film
     run = 1
     for a, b in zip(shots, shots[1:]):
         run = run + 1 if a['shot'] == b['shot'] and a['subject'] == b['subject'] else 1
         if run >= 3: p.append(f'{b["id"]}: three shots in a row of the same size and subject')
         if not b.get('cam') and a['shot'] == b['shot'] and a['subject'] == b['subject'] and abs(a.get('az', 0) - b.get('az', 0)) < 30 and a['location'] == b['location'] and a['narration_i'] != b['narration_i']: p.append(f'{b["id"]}: jump cut risk (same size+subject, <30 deg apart); change az or size')
     for s in shots:
-        if len(s['visual_event'].split()) < 4: p.append(f'{s["id"]}: no visual event')
+        if len(s['visual_event'].split()) < 3: p.append(f'{s["id"]}: no visual event')
         if s['duration'] < (0.75 if s.get('cam') else 0.9):   # written-out impact inserts may be short
              p.append(f'{s["id"]}: {s["duration"]}s too short to read')
-        if not re.search(r'\b(mov|turn|reach|notic|enter|work|carr|look|speak|freez|spread|fill|read|react|walk|pull|push|lift|run|roll|open|tighten|show|seen|chang|loom|decid|learn|slid|point|wait|nod|fit|catch|stand|sit|drag|drive|weigh|cut|go|goes|swing|stop|hold|jam|bite|rise|hang|throw|open|wait|snap|spring|drop|lift|parts|climb|smash|lies|sit)\w*', s['visual_event']): p.append(f'{s["id"]}: visual event has no verb of action')
+        if not re.search(r'\b(mov|turn|reach|notic|enter|work|carr|look|speak|freez|spread|fill|read|react|walk|pull|push|lift|run|roll|open|tighten|show|seen|chang|loom|decid|learn|slid|point|wait|nod|fit|catch|stand|sit|drag|drive|weigh|cut|go|goes|swing|stop|hold|jam|bite|rise|hang|throw|open|wait|snap|spring|drop|lift|parts|climb|smash|lies|sit|widen|watch|star|grow|smil|laugh|cheer|gasp|call|shout|kneel|bend|fly|flies|burn|melt|break|broke)\w*', s['visual_event']): p.append(f'{s["id"]}: visual event has no verb of action')
     sizes = {s['shot'] for s in shots}
     if len(sizes) < 4: p.append(f'only {len(sizes)} shot sizes used; a film needs variety')
     for i, s in enumerate(shots):

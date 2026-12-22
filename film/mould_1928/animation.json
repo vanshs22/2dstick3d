@@ -1,0 +1,567 @@
+{
+ "fps": 30,
+ "deterministic": true,
+ "shots": {
+  "shot_001": {
+   "characters": {},
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     -1.474,
+     0.788,
+     1.176
+    ],
+    "end": [
+     -1.474,
+     0.788,
+     1.176
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [
+    {
+     "id": "dish",
+     "event": "glass dishes and flasks stand forgotten on the bench",
+     "t0": 0.0,
+     "t1": 2.098,
+     "ease": "smooth"
+    }
+   ],
+   "environment": []
+  },
+  "shot_002": {
+   "characters": {
+    "fleming": {
+     "act": "walk",
+     "expr": "neutral",
+     "t0": 0.0,
+     "t1": 2.466,
+     "anticipation": 0.12,
+     "action": "walk",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "walk",
+       "t": 0.0,
+       "phase": "anticipation"
+      },
+      {
+       "frame": 18,
+       "act": "walk",
+       "t": 0.25,
+       "phase": "main"
+      },
+      {
+       "frame": 44,
+       "act": "walk",
+       "t": 0.5,
+       "phase": "contact"
+      },
+      {
+       "frame": 55,
+       "act": "walk",
+       "t": 0.75,
+       "phase": "follow"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     -0.723,
+     -1.053,
+     0.99
+    ],
+    "end": [
+     -0.723,
+     -1.053,
+     0.99
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [],
+   "environment": []
+  },
+  "shot_003": {
+   "characters": {
+    "fleming": {
+     "act": "lookSide",
+     "expr": "worried",
+     "t0": 0.0,
+     "t1": 0.975,
+     "anticipation": 0.12,
+     "action": "look",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "idle",
+       "phase": "anticipation"
+      },
+      {
+       "frame": 7,
+       "act": "lookSide",
+       "t": 0.3,
+       "phase": "main"
+      },
+      {
+       "frame": 18,
+       "act": "lookSide",
+       "t": 0.6,
+       "phase": "contact"
+      },
+      {
+       "frame": 22,
+       "act": "think",
+       "phase": "follow"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     -0.01,
+     0.569,
+     1.24
+    ],
+    "end": [
+     -0.01,
+     0.569,
+     1.24
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [],
+   "environment": []
+  },
+  "shot_004": {
+   "characters": {
+    "fleming": {
+     "act": "idle",
+     "expr": "neutral",
+     "t0": 0.0,
+     "t1": 2.698,
+     "anticipation": 0.12,
+     "action": "grab",
+     "storyboard_phase": "contact",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "idle",
+       "hands": {
+        "R": {
+         "local": [
+          0.05,
+          0.58
+         ]
+        }
+       },
+       "grip": "fist",
+       "phase": "anticipation"
+      },
+      {
+       "frame": 20,
+       "act": "idle",
+       "hands": {
+        "R": {
+         "local": [
+          0.28,
+          0.7
+         ]
+        }
+       },
+       "grip": "fist",
+       "phase": "main"
+      },
+      {
+       "frame": 49,
+       "act": "idle",
+       "hands": {
+        "R": [
+         -1.357,
+         1.582,
+         0.936
+        ]
+       },
+       "grip": "fist",
+       "phase": "contact"
+      },
+      {
+       "frame": 61,
+       "act": "idle",
+       "hands": {
+        "R": {
+         "local": [
+          0.18,
+          0.72
+         ]
+        }
+       },
+       "grip": "fist",
+       "phase": "follow"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     1.516,
+     5.276,
+     1.564
+    ],
+    "end": [
+     1.516,
+     5.276,
+     1.564
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [
+    {
+     "id": "dish",
+     "event": "he reaches for the forgotten dish on the bench",
+     "t0": 0.0,
+     "t1": 2.698,
+     "ease": "smooth"
+    }
+   ],
+   "environment": []
+  },
+  "shot_005": {
+   "characters": {},
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     -1.474,
+     0.946,
+     1.165
+    ],
+    "end": [
+     -1.474,
+     0.946,
+     1.165
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [
+    {
+     "id": "dish",
+     "event": "the dish fills the frame, light goes through the glass",
+     "t0": 0.0,
+     "t1": 1.63,
+     "ease": "smooth"
+    }
+   ],
+   "environment": []
+  },
+  "shot_006": {
+   "characters": {
+    "fleming": {
+     "act": "lookSide",
+     "expr": "surprised",
+     "t0": 0.0,
+     "t1": 1.28,
+     "anticipation": 0.12,
+     "action": "look",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "idle",
+       "phase": "anticipation"
+      },
+      {
+       "frame": 10,
+       "act": "lookSide",
+       "t": 0.3,
+       "phase": "main"
+      },
+      {
+       "frame": 23,
+       "act": "lookSide",
+       "t": 0.6,
+       "phase": "contact"
+      },
+      {
+       "frame": 29,
+       "act": "think",
+       "phase": "follow"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     0.455,
+     2.702,
+     1.173
+    ],
+    "end": [
+     0.455,
+     2.702,
+     1.173
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [
+    {
+     "id": "dish",
+     "event": "his eyes widen",
+     "t0": 0.0,
+     "t1": 1.28,
+     "ease": "smooth"
+    }
+   ],
+   "environment": []
+  },
+  "shot_007": {
+   "characters": {
+    "fleming": {
+     "act": "point",
+     "expr": "happy",
+     "t0": 0.0,
+     "t1": 1.952,
+     "anticipation": 0.12,
+     "action": "point",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "idle",
+       "hands": {
+        "R": {
+         "local": [
+          0.12,
+          0.62
+         ]
+        }
+       },
+       "grip": "point",
+       "phase": "anticipation"
+      },
+      {
+       "frame": 15,
+       "act": "point",
+       "t": 0.3,
+       "phase": "main"
+      },
+      {
+       "frame": 35,
+       "act": "point",
+       "t": 0.6,
+       "phase": "contact"
+      },
+      {
+       "frame": 44,
+       "act": "talk",
+       "phase": "follow"
+      }
+     ]
+    },
+    "helper": {
+     "act": "idle",
+     "expr": "surprised",
+     "t0": 0.0,
+     "t1": 1.952,
+     "anticipation": 0.12
+    }
+   },
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     -0.061,
+     -3.147,
+     1.166
+    ],
+    "end": [
+     -0.061,
+     -3.147,
+     1.166
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [
+    {
+     "id": "dish",
+     "event": "he points at the dish and his assistant leans in",
+     "t0": 0.0,
+     "t1": 1.952,
+     "ease": "smooth"
+    }
+   ],
+   "environment": []
+  },
+  "shot_008": {
+   "characters": {
+    "helper": {
+     "act": "talk",
+     "expr": "neutral",
+     "t0": 0.0,
+     "t1": 2.185,
+     "anticipation": 0.12,
+     "action": "speak",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "idle",
+       "phase": "anticipation"
+      },
+      {
+       "frame": 16,
+       "act": "talk",
+       "t": 0.3,
+       "phase": "main"
+      },
+      {
+       "frame": 39,
+       "act": "present",
+       "t": 0.4,
+       "phase": "contact"
+      },
+      {
+       "frame": 49,
+       "act": "talk",
+       "t": 0.8,
+       "phase": "follow"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     -0.703,
+     3.896,
+     0.975
+    ],
+    "end": [
+     -0.703,
+     3.896,
+     0.975
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [
+    {
+     "id": "fleming",
+     "event": "helper speaks or decides; the face tells what the line means",
+     "t0": 0.0,
+     "t1": 2.185,
+     "ease": "smooth"
+    }
+   ],
+   "environment": []
+  },
+  "shot_009": {
+   "characters": {
+    "fleming": {
+     "act": "idle",
+     "expr": "happy",
+     "t0": 0.0,
+     "t1": 1.846,
+     "anticipation": 0.12,
+     "action": "hold_up",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "idle",
+       "hands": {
+        "R": {
+         "local": [
+          0.15,
+          0.7
+         ]
+        }
+       },
+       "grip": "fist",
+       "phase": "anticipation"
+      },
+      {
+       "frame": 14,
+       "act": "idle",
+       "hands": {
+        "R": {
+         "local": [
+          0.26,
+          1.05
+         ]
+        }
+       },
+       "grip": "fist",
+       "phase": "main"
+      },
+      {
+       "frame": 33,
+       "act": "idle",
+       "hands": {
+        "R": {
+         "local": [
+          0.24,
+          1.12
+         ]
+        }
+       },
+       "grip": "fist",
+       "phase": "contact"
+      },
+      {
+       "frame": 42,
+       "act": "proud",
+       "hands": {
+        "R": {
+         "local": [
+          0.24,
+          1.08
+         ]
+        }
+       },
+       "grip": "fist",
+       "phase": "follow"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     -0.257,
+     -0.453,
+     0.99
+    ],
+    "end": [
+     -0.257,
+     -0.453,
+     0.99
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [],
+   "environment": []
+  }
+ }
+}

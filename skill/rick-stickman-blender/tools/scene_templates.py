@@ -117,9 +117,14 @@ def background_belt(ctx, spec):
     ctx.layers['background'] += len(objs)
 
 
+def put_any(ctx, a):
+    """a story thing: a catalogue kind or a Poly Haven model ('cc0:<id>'). One that is not there stops the film"""
+    import env_builders as eb; o = eb._prop(ctx, a['kind'], a['at'][0], a['at'][1], a.get('yaw', 0), a.get('z', 0.0), layer=a.get('layer', 'main_structures'), **a.get('opts', {}))
+    if o is None: raise RuntimeError(f"{a['kind']} is not fetched: python3 tools/cc0.py fetch")
+    return o
 def place_assets(ctx):
     for a in ctx.spec.get('assets', []):
-        o = ctx.put(a['kind'], a['at'], a.get('yaw', 0), a.get('z', 0.0), layer=a.get('layer', 'main_structures'), **a.get('opts', {}))
+        o = put_any(ctx, a)
         if a.get('subject'): o['subject'] = True
         if a.get('clear', 0): ctx.clear.append((a['at'][0], a['at'][1], a['clear']))
 
@@ -312,7 +317,7 @@ def stage_shot(spec, ctx, sh, cam):
     if sh.get('see_through'): ml.tune_glass(**(sh['see_through'] if isinstance(sh['see_through'], dict) else {}))   # shooting through glass: reflections must not hide what is behind
     for o in getattr(ctx, 'shot_objs', []): bpy.data.objects.remove(o, do_unlink=True)
     ctx.shot_objs = []; before = set(bpy.data.objects); nr = len(ctx.roots)
-    for a in sh.get('assets', []): ctx.put(a['kind'], a['at'], a.get('yaw', 0), a.get('z', 0.0), layer='main_structures', **a.get('opts', {}))   # the state of a machine in THIS shot (rope whole / cut, doors open / shut)
+    for a in sh.get('assets', []): put_any(ctx, a)   # the state of a machine in THIS shot (rope whole / cut, doors open / shut)
     ctx.shot_objs = [o for o in bpy.data.objects if o not in before]; del ctx.roots[nr:]
     place_characters(ctx, cam, sh.get('chars'))
     return co

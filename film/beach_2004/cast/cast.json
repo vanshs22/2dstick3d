@@ -1,0 +1,195 @@
+{
+"cast": [
+{
+"who": "kid",
+"act": "idle",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"t": 0.08000000000000002,
+"cast": {
+"era": "today",
+"outfit": "child",
+"body": {
+"seed": "tilly",
+"hairCol": "#c08a3e",
+"hair": "bob"
+}
+}
+},
+{
+"who": "kid",
+"act": "idle",
+"expr": "shock",
+"view": "front",
+"dir": 1,
+"t": 0.08000000000000002,
+"cast": {
+"era": "today",
+"outfit": "child",
+"body": {
+"seed": "tilly",
+"hairCol": "#c08a3e",
+"hair": "bob"
+}
+}
+},
+{
+"who": "youngwoman",
+"act": "point",
+"expr": "neutral",
+"view": "front",
+"dir": 1,
+"t": 0.24,
+"cast": {
+"era": "today",
+"outfit": "sundress",
+"body": {
+"seed": "mum"
+}
+}
+},
+{
+"who": "kid",
+"act": "point",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"t": 0.24,
+"cast": {
+"era": "today",
+"outfit": "child",
+"body": {
+"seed": "tilly",
+"hairCol": "#c08a3e",
+"hair": "bob"
+}
+}
+},
+{
+"who": "man",
+"act": "idle",
+"expr": "neutral",
+"view": "back",
+"dir": 1,
+"t": 0.7120000000000001,
+"cast": {
+"era": "today",
+"outfit": "hoodie",
+"body": {
+"seed": "dad"
+}
+}
+},
+{
+"who": "man",
+"act": "shrug",
+"expr": "shock",
+"view": "front",
+"dir": 1,
+"t": 0.0,
+"cast": {
+"era": "today",
+"outfit": "hoodie",
+"body": {
+"seed": "dad"
+}
+}
+},
+{
+"who": "man",
+"act": "point",
+"expr": "worried",
+"view": "front",
+"dir": 1,
+"t": 0.24,
+"cast": {
+"era": "today",
+"outfit": "lifeguard",
+"body": {
+"seed": "guard"
+}
+}
+},
+{
+"who": "kid",
+"act": "run",
+"expr": "shock",
+"view": "back",
+"dir": 1,
+"t": 0.0,
+"cast": {
+"era": "today",
+"outfit": "child",
+"body": {
+"seed": "tilly",
+"hairCol": "#c08a3e",
+"hair": "bob"
+}
+}
+},
+{
+"who": "man",
+"act": "run",
+"expr": "worried",
+"view": "back",
+"dir": 1,
+"t": 0.296,
+"cast": {
+"era": "today",
+"outfit": "hoodie",
+"body": {
+"seed": "dad"
+}
+}
+},
+{
+"who": "youngwoman",
+"act": "run",
+"expr": "shock",
+"view": "back",
+"dir": 1,
+"t": 0.592,
+"cast": {
+"era": "today",
+"outfit": "sundress",
+"body": {
+"seed": "mum"
+}
+}
+},
+{
+"who": "youngwoman",
+"act": "run",
+"expr": "worried",
+"view": "back",
+"dir": 1,
+"t": 0.08800000000000001,
+"cast": {
+"era": "today",
+"outfit": "sundress",
+"body": {
+"seed": "guest"
+}
+}
+},
+{
+"who": "kid",
+"act": "idle",
+"expr": "happy",
+"view": "front",
+"dir": 1,
+"t": 0.08000000000000002,
+"cast": {
+"era": "today",
+"outfit": "child",
+"body": {
+"seed": "tilly",
+"hairCol": "#c08a3e",
+"hair": "bob"
+}
+}
+}
+],
+"chardump": true
+}

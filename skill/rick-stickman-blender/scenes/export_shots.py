@@ -1,7 +1,7 @@
 """export_shots: a staged film written for the three.js film renderer (skill/rick-stickman-3d/film3d). No Blender picture is used: bpy is the modelling library here. The one thing it renders is the empty sky, a small panorama that lights outdoor sets.
     <bpy python> scenes/export_shots.py film/<id> all|shot_001,shot_013 <out dir>
 Per place: set_<place>.glb (what never changes) and sky_<place>.hdr. Per shot: <shot>.glb (machine states, held things, people). manifest.json has cameras, lamps, times. glTF cannot hold our node shaders, so each material gets a twin: the same CC0 texture tinted to the same colour, a normal map made from its height map, and box UVs in metres."""
-import bpy, json, math, os, sys
+import bpy, json, math, os, re, sys
 import numpy as np
 from PIL import Image
 from mathutils import Vector
@@ -12,7 +12,8 @@ PX = 512
 
 def _lin(a): return np.where(a <= .04045, a / 12.92, ((a + .055) / 1.055) ** 2.4)
 def _srgb(a): a = np.clip(a, 0, 1); return np.where(a <= .0031308, a * 12.92, 1.055 * a ** (1 / 2.4) - .055)
-def _open(im): return Image.open(bpy.path.abspath(im.filepath)).convert('RGB').resize((PX, PX), Image.LANCZOS)
+GROUND = re.compile(r'sand|soil|grass|snow|gravel|cobble|rock|platform|paving|asphalt|field|alp', re.I)   # seen from a low camera right in front of the lens: twice the pixels
+def _open(im, px=PX): return Image.open(bpy.path.abspath(im.filepath)).convert('RGB').resize((px, px), Image.LANCZOS)
 
 
 def twin(m, tmp, done={}):
@@ -29,12 +30,12 @@ def twin(m, tmp, done={}):
     def tex(im, sock, data=False):
         n = nt.nodes.new('ShaderNodeTexImage'); n.image = im; im.colorspace_settings.name = 'Non-Color' if data else im.colorspace_settings.name; nt.links.new(n.outputs[0], sock); return n
     if box:
-        sc = next(n for n in N if n.bl_idname == 'ShaderNodeMapping').inputs['Scale'].default_value[0]; size = 1 / sc; key = lambda w: next((n.image for n in box if w in os.path.basename(n.image.filepath)), None)
+        PX = 1024 if GROUND.search(m.name) else globals()['PX']; sc = next(n for n in N if n.bl_idname == 'ShaderNodeMapping').inputs['Scale'].default_value[0]; size = 1 / sc; key = lambda w: next((n.image for n in box if w in os.path.basename(n.image.filepath)), None)
         sat = next(n.inputs['Saturation'].default_value for n in N if n.bl_idname == 'ShaderNodeHueSaturation'); gain = np.array(next(n.inputs[1].default_value for n in N if n.bl_idname == 'ShaderNodeVectorMath' and n.operation == 'MULTIPLY'))
-        a = _lin(np.asarray(_open(key('Diffuse'))) / 255.0); g = a.mean(2, keepdims=True); a = (g + (a - g) * sat) * gain; f = os.path.join(tmp, t.name + '_c.jpg'); Image.fromarray((_srgb(a) * 255).astype('uint8')).save(f, quality=88); tex(bpy.data.images.load(f), b.inputs['Base Color'])
+        a = _lin(np.asarray(_open(key('Diffuse'), PX)) / 255.0); g = a.mean(2, keepdims=True); a = (g + (a - g) * sat) * gain; f = os.path.join(tmp, t.name + '_c.jpg'); Image.fromarray((_srgb(a) * 255).astype('uint8')).save(f, quality=88); tex(bpy.data.images.load(f), b.inputs['Base Color'])
         bu = next((n for n in N if n.bl_idname == 'ShaderNodeBump' and n.inputs['Height'].is_linked), None)
         if bu and key('Displacement'):
-            h = np.asarray(_open(key('Displacement')).convert('L')) / 255.0 * bu.inputs['Distance'].default_value * .8 / (size / PX); dx = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) / 2; dy = (np.roll(h, 1, 0) - np.roll(h, -1, 0)) / 2
+            h = np.asarray(_open(key('Displacement'), PX).convert('L')) / 255.0 * bu.inputs['Distance'].default_value * .8 / (size / PX); dx = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) / 2; dy = (np.roll(h, 1, 0) - np.roll(h, -1, 0)) / 2
             n = np.dstack([-dx, -dy, np.ones_like(h)]); n /= np.linalg.norm(n, axis=2, keepdims=True); f = os.path.join(tmp, t.name + '_n.png'); Image.fromarray(((n * .5 + .5) * 255).astype('uint8')).save(f); nm = nt.nodes.new('ShaderNodeNormalMap'); tex(bpy.data.images.load(f), nm.inputs['Color'], True); nt.links.new(nm.outputs[0], b.inputs['Normal'])
     elif ims:
         im = next((n for n in ims if n.image.colorspace_settings.name == 'sRGB'), ims[0]); n = tex(im.image, b.inputs['Base Color'])

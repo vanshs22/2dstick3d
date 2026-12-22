@@ -1,0 +1,47 @@
+{
+ "span": [
+  1920,
+  1939
+ ],
+ "light": [
+  "sun",
+  "electric bulb",
+  "neon (late)"
+ ],
+ "power": "electric",
+ "transport": [
+  "sedan with running boards",
+  "bus",
+  "tram",
+  "steam locomotive",
+  "biplane"
+ ],
+ "buildings": [
+  "art deco facade",
+  "brick",
+  "cinema"
+ ],
+ "clothing": [
+  "fedora",
+  "cloche hat",
+  "suit with waistcoat",
+  "drop-waist dress"
+ ],
+ "materials": [
+  "brick",
+  "steel",
+  "bakelite",
+  "chrome"
+ ],
+ "signs": "art deco lettering, enamel signs",
+ "palette": [
+  "#6a5a4a",
+  "#3c4a52",
+  "#a08a62"
+ ],
+ "year": 1928,
+ "era": "1920s_30s",
+ "region": "London",
+ "notes": "",
+ "verification": "studio/period_db.py tables + film research/period_reference.json"
+}

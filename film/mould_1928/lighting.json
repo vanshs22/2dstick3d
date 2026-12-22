@@ -1,0 +1,58 @@
+{
+ "shots": {
+  "shot_001": {
+   "rig": "cool_interior",
+   "sources": [
+    "daylight"
+   ]
+  },
+  "shot_002": {
+   "rig": "cool_interior",
+   "sources": [
+    "daylight"
+   ]
+  },
+  "shot_003": {
+   "rig": "cool_interior",
+   "sources": [
+    "daylight"
+   ]
+  },
+  "shot_004": {
+   "rig": "cool_interior",
+   "sources": [
+    "daylight"
+   ]
+  },
+  "shot_005": {
+   "rig": "cool_interior",
+   "sources": [
+    "daylight"
+   ]
+  },
+  "shot_006": {
+   "rig": "cool_interior",
+   "sources": [
+    "daylight"
+   ]
+  },
+  "shot_007": {
+   "rig": "cool_interior",
+   "sources": [
+    "daylight"
+   ]
+  },
+  "shot_008": {
+   "rig": "cool_interior",
+   "sources": [
+    "daylight"
+   ]
+  },
+  "shot_009": {
+   "rig": "cool_interior",
+   "sources": [
+    "daylight"
+   ]
+  }
+ }
+}

@@ -1,0 +1,499 @@
+{
+ "fps": 30,
+ "deterministic": true,
+ "shots": {
+  "shot_001": {
+   "characters": {
+    "girl": {
+     "act": "idle",
+     "expr": "worried",
+     "t0": 0.0,
+     "t1": 2.331,
+     "anticipation": 0.12
+    }
+   },
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     -1.718,
+     4.987,
+     1.094
+    ],
+    "end": [
+     -1.718,
+     4.987,
+     1.094
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [],
+   "environment": []
+  },
+  "shot_002": {
+   "characters": {
+    "girl": {
+     "act": "idle",
+     "expr": "shock",
+     "t0": 0.0,
+     "t1": 2.184,
+     "anticipation": 0.12
+    }
+   },
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     -1.928,
+     5.854,
+     1.337
+    ],
+    "end": [
+     -1.928,
+     5.854,
+     1.337
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [],
+   "environment": []
+  },
+  "shot_003": {
+   "characters": {
+    "mum": {
+     "act": "point",
+     "expr": "neutral",
+     "t0": 0.0,
+     "t1": 3.257,
+     "anticipation": 0.12,
+     "action": "point",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "idle",
+       "hands": {
+        "R": {
+         "local": [
+          0.12,
+          0.62
+         ]
+        }
+       },
+       "grip": "point",
+       "phase": "anticipation"
+      },
+      {
+       "frame": 24,
+       "act": "point",
+       "t": 0.3,
+       "phase": "main"
+      },
+      {
+       "frame": 59,
+       "act": "point",
+       "t": 0.6,
+       "phase": "contact"
+      },
+      {
+       "frame": 73,
+       "act": "talk",
+       "phase": "follow"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     -0.753,
+     2.877,
+     1.449
+    ],
+    "end": [
+     -0.753,
+     2.877,
+     1.449
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [
+    {
+     "id": "map",
+     "event": "a teacher points at the board",
+     "t0": 0.0,
+     "t1": 3.257,
+     "ease": "smooth"
+    }
+   ],
+   "environment": []
+  },
+  "shot_004": {
+   "characters": {
+    "girl": {
+     "act": "point",
+     "expr": "worried",
+     "t0": 0.0,
+     "t1": 1.189,
+     "anticipation": 0.12,
+     "action": "point",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "idle",
+       "hands": {
+        "R": {
+         "local": [
+          0.12,
+          0.62
+         ]
+        }
+       },
+       "grip": "point",
+       "phase": "anticipation"
+      },
+      {
+       "frame": 9,
+       "act": "point",
+       "t": 0.3,
+       "phase": "main"
+      },
+      {
+       "frame": 21,
+       "act": "point",
+       "t": 0.6,
+       "phase": "contact"
+      },
+      {
+       "frame": 27,
+       "act": "talk",
+       "phase": "follow"
+      }
+     ]
+    },
+    "dad": {
+     "act": "idle",
+     "expr": "neutral",
+     "t0": 0.0,
+     "t1": 1.189,
+     "anticipation": 0.12
+    }
+   },
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     -2.956,
+     10.78,
+     1.207
+    ],
+    "end": [
+     -2.956,
+     10.78,
+     1.207
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [],
+   "environment": []
+  },
+  "shot_005": {
+   "characters": {
+    "dad": {
+     "act": "shrug",
+     "expr": "shock",
+     "t0": 0.0,
+     "t1": 1.07,
+     "anticipation": 0.12,
+     "action": "react",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "idle",
+       "expr": "surprised",
+       "phase": "anticipation"
+      },
+      {
+       "frame": 8,
+       "act": "shrug",
+       "expr": "shock",
+       "roll": -9,
+       "phase": "main"
+      },
+      {
+       "frame": 19,
+       "act": "bounce",
+       "expr": "shock",
+       "roll": -6,
+       "phase": "contact"
+      },
+      {
+       "frame": 24,
+       "act": "idle",
+       "expr": "worried",
+       "phase": "follow"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     1.688,
+     8.858,
+     1.485
+    ],
+    "end": [
+     1.688,
+     8.858,
+     1.485
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [],
+   "environment": []
+  },
+  "shot_006": {
+   "characters": {
+    "guard": {
+     "act": "point",
+     "expr": "worried",
+     "t0": 0.0,
+     "t1": 2.021,
+     "anticipation": 0.12,
+     "action": "point",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "idle",
+       "hands": {
+        "R": {
+         "local": [
+          0.12,
+          0.62
+         ]
+        }
+       },
+       "grip": "point",
+       "phase": "anticipation"
+      },
+      {
+       "frame": 15,
+       "act": "point",
+       "t": 0.3,
+       "phase": "main"
+      },
+      {
+       "frame": 36,
+       "act": "point",
+       "t": 0.6,
+       "phase": "contact"
+      },
+      {
+       "frame": 45,
+       "act": "talk",
+       "phase": "follow"
+      }
+     ]
+    },
+    "girl": {
+     "act": "run",
+     "expr": "shock",
+     "t0": 0.0,
+     "t1": 2.021,
+     "anticipation": 0.12,
+     "action": "run",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "crouch",
+       "t": 0.3,
+       "phase": "anticipation"
+      },
+      {
+       "frame": 15,
+       "act": "run",
+       "t": 0.2,
+       "phase": "main"
+      },
+      {
+       "frame": 36,
+       "act": "run",
+       "t": 0.4,
+       "phase": "contact"
+      },
+      {
+       "frame": 45,
+       "act": "run",
+       "t": 0.6,
+       "phase": "follow"
+      }
+     ]
+    },
+    "dad": {
+     "act": "run",
+     "expr": "worried",
+     "t0": 0.0,
+     "t1": 2.021,
+     "anticipation": 0.12,
+     "action": "run",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "crouch",
+       "t": 0.3,
+       "phase": "anticipation"
+      },
+      {
+       "frame": 15,
+       "act": "run",
+       "t": 0.2,
+       "phase": "main"
+      },
+      {
+       "frame": 36,
+       "act": "run",
+       "t": 0.4,
+       "phase": "contact"
+      },
+      {
+       "frame": 45,
+       "act": "run",
+       "t": 0.6,
+       "phase": "follow"
+      }
+     ]
+    },
+    "mum": {
+     "act": "run",
+     "expr": "shock",
+     "t0": 0.0,
+     "t1": 2.021,
+     "anticipation": 0.12,
+     "action": "run",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "crouch",
+       "t": 0.3,
+       "phase": "anticipation"
+      },
+      {
+       "frame": 15,
+       "act": "run",
+       "t": 0.2,
+       "phase": "main"
+      },
+      {
+       "frame": 36,
+       "act": "run",
+       "t": 0.4,
+       "phase": "contact"
+      },
+      {
+       "frame": 45,
+       "act": "run",
+       "t": 0.6,
+       "phase": "follow"
+      }
+     ]
+    },
+    "guest": {
+     "act": "run",
+     "expr": "worried",
+     "t0": 0.0,
+     "t1": 2.021,
+     "anticipation": 0.12,
+     "action": "run",
+     "storyboard_phase": "main",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "crouch",
+       "t": 0.3,
+       "phase": "anticipation"
+      },
+      {
+       "frame": 15,
+       "act": "run",
+       "t": 0.2,
+       "phase": "main"
+      },
+      {
+       "frame": 36,
+       "act": "run",
+       "t": 0.4,
+       "phase": "contact"
+      },
+      {
+       "frame": 45,
+       "act": "run",
+       "t": 0.6,
+       "phase": "follow"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     -0.58,
+     3.289,
+     3.446
+    ],
+    "end": [
+     -0.58,
+     3.289,
+     3.446
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [],
+   "environment": []
+  },
+  "shot_007": {
+   "characters": {
+    "girl": {
+     "act": "idle",
+     "expr": "happy",
+     "t0": 0.0,
+     "t1": 3.738,
+     "anticipation": 0.12
+    }
+   },
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     1.48,
+     5.838,
+     1.282
+    ],
+    "end": [
+     1.48,
+     5.838,
+     1.282
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [],
+   "environment": []
+  }
+ }
+}

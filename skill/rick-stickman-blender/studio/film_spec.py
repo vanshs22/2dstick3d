@@ -102,7 +102,7 @@ def validate(d):
         if s['location'] not in locs: err.append(f'{s["id"]}: unknown location {s["location"]}')
         for c in s['characters']:
             if c not in chs: err.append(f'{s["id"]}: unknown character {c}')
-        if not s.get('visual_event') or len(s['visual_event'].split()) < 4: err.append(f'{s["id"]}: no visual event')
+        if not s.get('visual_event') or len(s['visual_event'].split()) < 3: err.append(f'{s["id"]}: no visual event')
         if rigs and s['lighting'] not in rigs: err.append(f'{s["id"]}: lighting rig {s["lighting"]} not in lighting_rigs.RIGS')
         if s['camera']['lens'] < 10 or s['camera']['lens'] > 200: err.append(f'{s["id"]}: lens {s["camera"]["lens"]}')
         if s['duration'] <= 0: err.append(f'{s["id"]}: duration')

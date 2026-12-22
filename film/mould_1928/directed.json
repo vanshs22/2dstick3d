@@ -1,0 +1,668 @@
+{
+ "source": "5d7b036b34ad5d59aba46ff9b488866c06c6555c",
+ "shots": [
+  {
+   "beat": 0,
+   "shot": 0,
+   "place": "lab",
+   "focus": "dish",
+   "box": [
+    [
+     -1.591,
+     1.582,
+     0.934
+    ],
+    [
+     -1.357,
+     2.914,
+     1.214
+    ]
+   ],
+   "people": {},
+   "assets": [],
+   "cam": {
+    "loc": [
+     -1.474,
+     0.788,
+     1.176
+    ],
+    "target": [
+     -1.474,
+     2.248,
+     1.074
+    ],
+    "lens": 40,
+    "fstop": 2.8,
+    "focus_on": [
+     -1.474,
+     2.248,
+     1.074
+    ]
+   },
+   "to": null,
+   "move": "none",
+   "score": 1.5,
+   "note": "rich 1.03 layers 1.00 biggest 0.22 near 0.02 sky 0.00 az 0",
+   "spec": {
+    "size": "CU",
+    "focus": "dish",
+    "event": "glass dishes and flasks stand forgotten on the bench",
+    "understand": "something small matters here"
+   }
+  },
+  {
+   "beat": 1,
+   "shot": 0,
+   "place": "lab",
+   "focus": "fleming",
+   "box": [
+    [
+     -0.41,
+     2.05,
+     0.0
+    ],
+    [
+     0.39,
+     2.55,
+     1.86
+    ]
+   ],
+   "people": {
+    "fleming": {
+     "expr": "neutral",
+     "act": "walk",
+     "t": 0.25,
+     "action": "walk",
+     "phase": "main",
+     "pos": [
+      -0.01,
+      2.3,
+      0.0
+     ],
+     "face": [
+      1.19,
+      -0.3
+     ]
+    }
+   },
+   "assets": [],
+   "cam": {
+    "loc": [
+     -0.723,
+     -1.053,
+     0.99
+    ],
+    "target": [
+     -0.009,
+     2.306,
+     1.271
+    ],
+    "lens": 20,
+    "fstop": 8,
+    "focus_on": [
+     -0.01,
+     2.3,
+     1.27
+    ]
+   },
+   "to": null,
+   "move": "none",
+   "score": 1.29,
+   "note": "rich 0.91 layers 0.75 biggest 0.28 near 0.00 sky 0.01 az 348",
+   "spec": {
+    "size": "WS",
+    "who": {
+     "fleming": "walk"
+    },
+    "event": "Fleming walks into the crowded laboratory",
+    "understand": "he has been away"
+   }
+  },
+  {
+   "beat": 1,
+   "shot": 1,
+   "place": "lab",
+   "focus": "fleming",
+   "box": [
+    [
+     -0.41,
+     2.05,
+     0.6
+    ],
+    [
+     0.39,
+     2.55,
+     1.82
+    ]
+   ],
+   "people": {
+    "fleming": {
+     "expr": "worried",
+     "act": "lookSide",
+     "t": 0.3,
+     "action": "look",
+     "phase": "main",
+     "pos": [
+      -0.01,
+      2.3,
+      0.0
+     ],
+     "face": [
+      1.19,
+      -0.3
+     ]
+    }
+   },
+   "assets": [],
+   "cam": {
+    "loc": [
+     -0.01,
+     0.569,
+     1.24
+    ],
+    "target": [
+     0.071,
+     2.3,
+     1.21
+    ],
+    "lens": 24,
+    "fstop": 3.2,
+    "focus_on": [
+     -0.01,
+     2.3,
+     1.27
+    ]
+   },
+   "to": null,
+   "move": "none",
+   "score": 1.05,
+   "note": "rich 0.91 layers 0.75 biggest 0.29 near 0.00 sky 0.00 az 0",
+   "spec": {
+    "at": "messy",
+    "size": "MCU",
+    "who": {
+     "fleming": {
+      "do": "look",
+      "expr": "worried"
+     }
+    },
+    "event": "he looks over the mess",
+    "understand": "he is not pleased"
+   }
+  },
+  {
+   "beat": 2,
+   "shot": 0,
+   "place": "lab",
+   "focus": "fleming",
+   "box": [
+    [
+     -1.37,
+     0.49,
+     0.36
+    ],
+    [
+     -0.57,
+     0.99,
+     1.84
+    ]
+   ],
+   "people": {
+    "fleming": {
+     "expr": "neutral",
+     "act": "idle",
+     "hands": {
+      "R": [
+       -1.357,
+       1.582,
+       0.936
+      ]
+     },
+     "grip": "fist",
+     "action": "grab",
+     "phase": "contact",
+     "pos": [
+      -0.97,
+      0.74,
+      0.0
+     ],
+     "face": [
+      -1.474,
+      2.248
+     ]
+    }
+   },
+   "assets": [],
+   "cam": {
+    "loc": [
+     1.516,
+     5.276,
+     1.564
+    ],
+    "target": [
+     -1.282,
+     1.848,
+     1.1
+    ],
+    "lens": 20,
+    "fstop": 4,
+    "focus_on": [
+     -0.97,
+     0.74,
+     1.27
+    ]
+   },
+   "to": null,
+   "move": "none",
+   "score": 0.75,
+   "note": "rich 0.93 layers 0.75 biggest 0.30 near 0.19 sky 0.00 az 144",
+   "spec": {
+    "size": "MS",
+    "who": {
+     "fleming": {
+      "do": "grab",
+      "at": "dish"
+     }
+    },
+    "event": "he reaches for the forgotten dish on the bench",
+    "understand": "he is about to clean it"
+   }
+  },
+  {
+   "beat": 3,
+   "shot": 0,
+   "place": "lab",
+   "focus": "dish",
+   "box": [
+    [
+     -1.591,
+     1.582,
+     0.934
+    ],
+    [
+     -1.357,
+     2.914,
+     1.214
+    ]
+   ],
+   "people": {},
+   "assets": [],
+   "cam": {
+    "loc": [
+     -1.474,
+     0.946,
+     1.165
+    ],
+    "target": [
+     -1.474,
+     2.248,
+     1.074
+    ],
+    "lens": 50,
+    "fstop": 4,
+    "focus_on": [
+     -1.474,
+     2.248,
+     1.074
+    ]
+   },
+   "to": null,
+   "move": "none",
+   "score": 1.49,
+   "note": "rich 0.98 layers 1.00 biggest 0.29 near 0.00 sky 0.00 az 0",
+   "spec": {
+    "size": "ECU",
+    "focus": "dish",
+    "event": "the dish fills the frame, light goes through the glass",
+    "understand": "something grew here"
+   }
+  },
+  {
+   "beat": 3,
+   "shot": 1,
+   "place": "lab",
+   "focus": "fleming",
+   "box": [
+    [
+     -1.37,
+     0.49,
+     0.8
+    ],
+    [
+     -0.57,
+     0.99,
+     1.8
+    ]
+   ],
+   "people": {
+    "fleming": {
+     "expr": "surprised",
+     "act": "lookSide",
+     "t": 0.3,
+     "action": "look",
+     "phase": "main",
+     "pos": [
+      -0.97,
+      0.74,
+      0.0
+     ],
+     "face": [
+      -1.474,
+      2.248
+     ]
+    }
+   },
+   "assets": [],
+   "cam": {
+    "loc": [
+     0.455,
+     2.702,
+     1.173
+    ],
+    "target": [
+     -1.049,
+     0.797,
+     1.3
+    ],
+    "lens": 28,
+    "fstop": 2.8,
+    "focus_on": [
+     -0.97,
+     0.74,
+     1.27
+    ]
+   },
+   "to": null,
+   "move": "none",
+   "score": 0.66,
+   "note": "rich 0.76 layers 0.50 biggest 0.37 near 0.00 sky 0.00 az 144",
+   "spec": {
+    "at": "every",
+    "size": "CU",
+    "who": {
+     "fleming": {
+      "do": "look",
+      "at": "dish",
+      "expr": "surprised"
+     }
+    },
+    "event": "his eyes widen",
+    "understand": "he sees it"
+   }
+  },
+  {
+   "beat": 4,
+   "shot": 0,
+   "place": "lab",
+   "focus": "fleming",
+   "box": [
+    [
+     -1.37,
+     2.65,
+     0.3
+    ],
+    [
+     -0.57,
+     3.15,
+     1.84
+    ]
+   ],
+   "people": {
+    "fleming": {
+     "expr": "happy",
+     "act": "point",
+     "t": 0.3,
+     "action": "point",
+     "phase": "main",
+     "pos": [
+      -0.97,
+      2.9,
+      0.0
+     ],
+     "face": [
+      -1.474,
+      2.248
+     ]
+    },
+    "helper": {
+     "expr": "surprised",
+     "act": "idle",
+     "t": 0.8,
+     "pos": [
+      1.07,
+      2.3,
+      0.0
+     ],
+     "face": [
+      -1.474,
+      2.248
+     ]
+    }
+   },
+   "assets": [],
+   "cam": {
+    "loc": [
+     -0.061,
+     -3.147,
+     1.166
+    ],
+    "target": [
+     -0.37,
+     2.366,
+     1.07
+    ],
+    "lens": 20,
+    "fstop": 5.6,
+    "focus_on": [
+     -0.97,
+     2.9,
+     1.27
+    ]
+   },
+   "to": null,
+   "move": "none",
+   "score": 1.01,
+   "note": "rich 0.84 layers 0.75 biggest 0.36 near 0.04 sky 0.00 az 0",
+   "spec": {
+    "size": "TWO",
+    "who": {
+     "fleming": {
+      "do": "point",
+      "at": "dish",
+      "look": "dish",
+      "expr": "happy"
+     },
+     "helper": {
+      "do": "idle",
+      "look": "dish",
+      "spot": "right",
+      "expr": "surprised"
+     }
+    },
+    "event": "he points at the dish and his assistant leans in",
+    "understand": "he shares it"
+   }
+  },
+  {
+   "beat": 5,
+   "shot": 0,
+   "place": "lab",
+   "focus": "helper",
+   "box": [
+    [
+     0.67,
+     2.05,
+     0.36
+    ],
+    [
+     1.47,
+     2.55,
+     1.84
+    ]
+   ],
+   "people": {
+    "helper": {
+     "expr": "neutral",
+     "act": "talk",
+     "t": 0.3,
+     "action": "speak",
+     "phase": "main",
+     "pos": [
+      1.07,
+      2.3,
+      0.0
+     ],
+     "face": [
+      -0.97,
+      2.9
+     ]
+    }
+   },
+   "assets": [],
+   "cam": {
+    "loc": [
+     -0.703,
+     3.896,
+     0.975
+    ],
+    "target": [
+     1.006,
+     2.229,
+     1.1
+    ],
+    "lens": 28,
+    "fstop": 4,
+    "focus_on": [
+     1.07,
+     2.3,
+     1.27
+    ]
+   },
+   "to": null,
+   "move": "none",
+   "score": 1.1,
+   "note": "rich 0.90 layers 0.75 biggest 0.20 near 0.00 sky 0.03 az 228",
+   "spec": {
+    "size": "MS",
+    "move": "none",
+    "role": "human",
+    "event": "helper speaks or decides; the face tells what the line means",
+    "focus": "helper",
+    "who": {
+     "helper": {
+      "do": "speak",
+      "phase": "main",
+      "at": null,
+      "look": "fleming",
+      "expr": "neutral"
+     }
+    }
+   }
+  },
+  {
+   "beat": 6,
+   "shot": 0,
+   "place": "lab",
+   "focus": "fleming",
+   "box": [
+    [
+     -1.37,
+     2.65,
+     0.0
+    ],
+    [
+     -0.57,
+     3.15,
+     1.86
+    ]
+   ],
+   "people": {
+    "fleming": {
+     "expr": "happy",
+     "act": "idle",
+     "hands": {
+      "R": {
+       "local": [
+        0.26,
+        1.05
+       ]
+      }
+     },
+     "grip": "fist",
+     "held": {
+      "kind": "flask",
+      "hand": "R",
+      "deg": 0
+     },
+     "action": "hold_up",
+     "phase": "main",
+     "pos": [
+      -0.97,
+      2.9,
+      0.0
+     ],
+     "face": [
+      0.23,
+      0.3
+     ]
+    }
+   },
+   "assets": [],
+   "cam": {
+    "loc": [
+     -0.257,
+     -0.453,
+     0.99
+    ],
+    "target": [
+     -0.971,
+     2.906,
+     1.271
+    ],
+    "lens": 20,
+    "fstop": 8,
+    "focus_on": [
+     -0.97,
+     2.9,
+     1.27
+    ]
+   },
+   "to": null,
+   "move": "none",
+   "score": 1.15,
+   "note": "rich 0.99 layers 0.75 biggest 0.21 near 0.00 sky 0.00 az 12",
+   "spec": {
+    "size": "WS",
+    "who": {
+     "fleming": {
+      "do": "hold_up",
+      "hold": "flask",
+      "expr": "happy"
+     }
+    },
+    "focus": "fleming",
+    "angle": "front",
+    "move": "pull",
+    "event": "he holds the flask up to the light",
+    "understand": "this is the find of the century"
+   }
+  }
+ ],
+ "things": {
+  "lab": [
+   {
+    "id": "dish",
+    "kind": "flasks",
+    "at": [
+     -1.518,
+     2.114
+    ],
+    "z": 0.934,
+    "yaw": 90,
+    "opts": {
+     "seed": 4
+    }
+   }
+  ]
+ }
+}

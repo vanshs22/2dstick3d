@@ -140,10 +140,10 @@ def palm(name='palm', h=7.0, seed=1):
     rnd = random.Random(seed); R = Rig(name); bk = _m('wood', '#8a6a4a', 'bark'); lf = [_m('leaves', c, f'frond{i}') for i, c in enumerate(('#3f8a3a', '#5aa045', '#76b04a'))]; lean = rnd.uniform(.5, 1.5); p = Vector((0, 0, 0)); n = 14
     for i in range(n): t = (i + 1) / n; q = Vector((lean * t * t, .15 * math.sin(t * 3), h * t)); _bar(R, p, q + (q - p) * .06, .19 - .08 * t, bk, 10); p = q
     for i in range(15):
-        a = i * math.tau / 15 + rnd.uniform(-.2, .2); L = rnd.uniform(2.3, 3.1); up = rnd.uniform(.15, 1.0); V = []; F = []; m = 16
+        a = i * math.tau / 15 + rnd.uniform(-.2, .2); L = rnd.uniform(2.3, 3.1); up = rnd.uniform(.15, 1.0); V = []; F = []; m = 38
         for k in range(m):
             t = k / (m - 1); c = p + Vector((math.cos(a) * L * t, math.sin(a) * L * t, up * t * 1.6 - 2.3 * t * t)); sd = Vector((-math.sin(a), math.cos(a), 0)); w = .62 * math.sin(math.pi * min(1, t * .9 + .12)); fw = Vector((math.cos(a), math.sin(a), 0))
-            for s in (-1, 1): b = len(V); V += [c, c + fw * .16, c + sd * s * w + fw * .32 + Vector((0, 0, -.32 * w)), ]; F.append((b, b + 1, b + 2) if s > 0 else (b + 1, b, b + 2))
+            for s in (-1, 1): b = len(V); V += [c, c + fw * .075, c + sd * s * w + fw * .3 + Vector((0, 0, -.42 * w)), ]; F.append((b, b + 1, b + 2) if s > 0 else (b + 1, b, b + 2))
         mesh(R, V, F, lf[i % 3])
     for k in range(4): R.sph(.15, tuple(p + Vector((math.cos(k * 1.6) * .2, math.sin(k * 1.6) * .2, -.18))), _m('wood', '#6a4528', 'nut'))
     return R.root

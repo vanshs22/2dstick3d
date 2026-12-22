@@ -1,0 +1,543 @@
+{
+ "id": "lab",
+ "template": "env",
+ "theme": "cool_interior",
+ "seed": 7,
+ "res": [
+  360,
+  640
+ ],
+ "samples": 24,
+ "subjects": {
+  "dish": [
+   [
+    -1.591,
+    1.582,
+    0.934
+   ],
+   [
+    -1.357,
+    2.914,
+    1.214
+   ]
+  ],
+  "fleming": [
+   [
+    -0.41,
+    2.05,
+    0.0
+   ],
+   [
+    0.39,
+    2.55,
+    1.86
+   ]
+  ],
+  "fleming#2": [
+   [
+    -0.41,
+    2.05,
+    0.6
+   ],
+   [
+    0.39,
+    2.55,
+    1.82
+   ]
+  ],
+  "fleming#3": [
+   [
+    -1.37,
+    0.49,
+    0.36
+   ],
+   [
+    -0.57,
+    0.99,
+    1.84
+   ]
+  ],
+  "fleming#4": [
+   [
+    -1.37,
+    0.49,
+    0.8
+   ],
+   [
+    -0.57,
+    0.99,
+    1.8
+   ]
+  ],
+  "fleming#5": [
+   [
+    -1.37,
+    2.65,
+    0.3
+   ],
+   [
+    -0.57,
+    3.15,
+    1.84
+   ]
+  ],
+  "helper": [
+   [
+    0.67,
+    2.05,
+    0.36
+   ],
+   [
+    1.47,
+    2.55,
+    1.84
+   ]
+  ],
+  "fleming#6": [
+   [
+    -1.37,
+    2.65,
+    0.0
+   ],
+   [
+    -0.57,
+    3.15,
+    1.86
+   ]
+  ]
+ },
+ "assets": [
+  {
+   "kind": "flasks",
+   "at": [
+    -1.518,
+    2.114
+   ],
+   "yaw": 90,
+   "z": 0.934,
+   "opts": {
+    "seed": 4
+   },
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  }
+ ],
+ "shots": [
+  {
+   "id": "shot_001",
+   "shot": "CU",
+   "subject": "dish",
+   "purpose": "process: One dirty dish saved millions of lives.",
+   "camera": {
+    "loc": [
+     -1.474,
+     0.788,
+     1.176
+    ],
+    "target": [
+     -1.474,
+     2.248,
+     1.074
+    ],
+    "lens": 40,
+    "fstop": 2.8,
+    "focus": 1.464
+   },
+   "faces": [],
+   "also": [],
+   "assets": [],
+   "narration": "One dirty dish saved millions of lives.",
+   "chars": []
+  },
+  {
+   "id": "shot_002",
+   "shot": "WS",
+   "subject": "fleming",
+   "purpose": "process: In 1928, Alexander Fleming came back from holiday to a messy laborator",
+   "camera": {
+    "loc": [
+     -0.723,
+     -1.053,
+     0.99
+    ],
+    "target": [
+     -0.009,
+     2.306,
+     1.271
+    ],
+    "lens": 20,
+    "fstop": 8,
+    "focus": 3.439
+   },
+   "faces": [],
+   "also": [],
+   "assets": [],
+   "narration": "In 1928, Alexander Fleming came back from holiday to a messy laboratory.",
+   "chars": [
+    {
+     "id": "fleming",
+     "act": "walk",
+     "expr": "neutral",
+     "t": 0.25,
+     "action": "walk",
+     "phase": "main",
+     "pos": [
+      -0.01,
+      2.3,
+      0.0
+     ],
+     "face": [
+      1.19,
+      -0.3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_003",
+   "shot": "MCU",
+   "subject": "fleming#2",
+   "purpose": "process: In 1928, Alexander Fleming came back from holiday to a messy laborator",
+   "camera": {
+    "loc": [
+     -0.01,
+     0.569,
+     1.24
+    ],
+    "target": [
+     0.071,
+     2.3,
+     1.21
+    ],
+    "lens": 24,
+    "fstop": 3.2,
+    "focus": 1.731
+   },
+   "faces": [],
+   "also": [
+    "fleming"
+   ],
+   "assets": [],
+   "narration": "In 1928, Alexander Fleming came back from holiday to a messy laboratory.",
+   "chars": [
+    {
+     "id": "fleming",
+     "act": "lookSide",
+     "expr": "worried",
+     "t": 0.3,
+     "action": "look",
+     "phase": "main",
+     "pos": [
+      -0.01,
+      2.3,
+      0.0
+     ],
+     "face": [
+      1.19,
+      -0.3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_004",
+   "shot": "MS",
+   "subject": "fleming#3",
+   "purpose": "process: On his bench lay a dish he had forgotten to wash.",
+   "camera": {
+    "loc": [
+     1.516,
+     5.276,
+     1.564
+    ],
+    "target": [
+     -1.282,
+     1.848,
+     1.1
+    ],
+    "lens": 20,
+    "fstop": 4,
+    "focus": 5.181
+   },
+   "faces": [],
+   "also": [
+    "fleming"
+   ],
+   "assets": [],
+   "narration": "On his bench lay a dish he had forgotten to wash.",
+   "chars": [
+    {
+     "id": "fleming",
+     "act": "idle",
+     "expr": "neutral",
+     "hands": {
+      "R": [
+       -1.357,
+       1.582,
+       0.936
+      ]
+     },
+     "grip": "fist",
+     "action": "grab",
+     "phase": "contact",
+     "pos": [
+      -0.97,
+      0.74,
+      0.0
+     ],
+     "face": [
+      -1.474,
+      2.248
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_005",
+   "shot": "ECU",
+   "subject": "dish",
+   "purpose": "process: Mould had crept in, and around it every germ was dead.",
+   "camera": {
+    "loc": [
+     -1.474,
+     0.946,
+     1.165
+    ],
+    "target": [
+     -1.474,
+     2.248,
+     1.074
+    ],
+    "lens": 50,
+    "fstop": 4,
+    "focus": 1.305
+   },
+   "faces": [],
+   "also": [],
+   "assets": [],
+   "narration": "Mould had crept in, and around it every germ was dead.",
+   "chars": []
+  },
+  {
+   "id": "shot_006",
+   "shot": "CU",
+   "subject": "fleming#4",
+   "purpose": "process: Mould had crept in, and around it every germ was dead.",
+   "camera": {
+    "loc": [
+     0.455,
+     2.702,
+     1.173
+    ],
+    "target": [
+     -1.049,
+     0.797,
+     1.3
+    ],
+    "lens": 28,
+    "fstop": 2.8,
+    "focus": 2.427
+   },
+   "faces": [],
+   "also": [
+    "fleming"
+   ],
+   "assets": [],
+   "narration": "Mould had crept in, and around it every germ was dead.",
+   "chars": [
+    {
+     "id": "fleming",
+     "act": "lookSide",
+     "expr": "surprised",
+     "t": 0.3,
+     "action": "look",
+     "phase": "main",
+     "pos": [
+      -0.97,
+      0.74,
+      0.0
+     ],
+     "face": [
+      -1.474,
+      2.248
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_007",
+   "shot": "TWO",
+   "subject": "fleming#5",
+   "purpose": "process: He called his assistant over to look.",
+   "camera": {
+    "loc": [
+     -0.061,
+     -3.147,
+     1.166
+    ],
+    "target": [
+     -0.37,
+     2.366,
+     1.07
+    ],
+    "lens": 20,
+    "fstop": 5.6,
+    "focus": 6.116
+   },
+   "faces": [],
+   "also": [
+    "fleming"
+   ],
+   "assets": [],
+   "narration": "He called his assistant over to look.",
+   "chars": [
+    {
+     "id": "fleming",
+     "act": "point",
+     "expr": "happy",
+     "t": 0.3,
+     "action": "point",
+     "phase": "main",
+     "pos": [
+      -0.97,
+      2.9,
+      0.0
+     ],
+     "face": [
+      -1.474,
+      2.248
+     ]
+    },
+    {
+     "id": "helper",
+     "act": "idle",
+     "expr": "surprised",
+     "t": 0.8,
+     "pos": [
+      1.07,
+      2.3,
+      0.0
+     ],
+     "face": [
+      -1.474,
+      2.248
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_008",
+   "shot": "MS",
+   "subject": "helper",
+   "purpose": "human: Neither of them knew what it would become.",
+   "camera": {
+    "loc": [
+     -0.703,
+     3.896,
+     0.975
+    ],
+    "target": [
+     1.006,
+     2.229,
+     1.1
+    ],
+    "lens": 28,
+    "fstop": 4,
+    "focus": 2.404
+   },
+   "faces": [],
+   "also": [],
+   "assets": [],
+   "narration": "Neither of them knew what it would become.",
+   "chars": [
+    {
+     "id": "helper",
+     "act": "talk",
+     "expr": "neutral",
+     "t": 0.3,
+     "action": "speak",
+     "phase": "main",
+     "pos": [
+      1.07,
+      2.3,
+      0.0
+     ],
+     "face": [
+      -0.97,
+      2.9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_009",
+   "shot": "WS",
+   "subject": "fleming#6",
+   "purpose": "process: That mould was penicillin.",
+   "camera": {
+    "loc": [
+     -0.257,
+     -0.453,
+     0.99
+    ],
+    "target": [
+     -0.971,
+     2.906,
+     1.271
+    ],
+    "lens": 20,
+    "fstop": 8,
+    "focus": 3.439
+   },
+   "faces": [],
+   "also": [
+    "fleming"
+   ],
+   "assets": [],
+   "narration": "That mould was penicillin.",
+   "chars": [
+    {
+     "id": "fleming",
+     "act": "idle",
+     "expr": "happy",
+     "hands": {
+      "R": {
+       "local": [
+        0.26,
+        1.05
+       ]
+      }
+     },
+     "grip": "fist",
+     "held": {
+      "kind": "flask",
+      "hand": "R",
+      "deg": 0
+     },
+     "action": "hold_up",
+     "phase": "main",
+     "pos": [
+      -0.97,
+      2.9,
+      0.0
+     ],
+     "face": [
+      0.23,
+      0.3
+     ]
+    }
+   ]
+  }
+ ],
+ "cast_dir": "/home/user/2dstick3d/film/mould_1928/cast",
+ "zfight_fix": false,
+ "zfight": false,
+ "scene_gate": false,
+ "bounds": null,
+ "env": {
+  "kind": "laboratory",
+  "opts": {}
+ },
+ "clear_view": false
+}

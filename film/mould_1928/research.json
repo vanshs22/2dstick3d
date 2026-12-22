@@ -1,0 +1,24 @@
+{
+ "references": [
+  {
+   "source": "https://www.acs.org/education/whatischemistry/landmarks/flemingpenicillin.html",
+   "title": "www.acs.org",
+   "date": "1928",
+   "context": "London",
+   "object": "Fleming came back from holiday in September 1928 and found mould on a dish of bacteria, with clear space round it.",
+   "relevance": "facts of the narration",
+   "confidence": "high",
+   "uncertainty": "none known",
+   "kind": "secondary"
+  }
+ ],
+ "claims": [
+  {
+   "id": "dish",
+   "text": "Fleming came back from holiday in September 1928 and found mould on a dish of bacteria, with clear space round it.",
+   "status": "verified",
+   "source": "https://www.acs.org/education/whatischemistry/landmarks/flemingpenicillin.html",
+   "confidence": "high"
+  }
+ ]
+}

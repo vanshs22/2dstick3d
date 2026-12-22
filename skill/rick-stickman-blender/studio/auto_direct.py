@@ -1,0 +1,378 @@
+"""auto_direct: a film module without one coordinate becomes a staged and shot film. The author says who does what to which thing, where to look and how big the shot is; this file finds the free floor, turns people to
+each other, puts a hand on the thing, and tries every camera round them against the REAL geometry of the place (scenes/probe.py), so nothing hides a face, no lens looks out of an open wall and no frame is one flat surface.
+    BPY=... <python with numpy + embreex> studio/auto_direct.py <film module.py>        writes film/<id>/directed.json; studio.py build reads it
+    PLACES = {'shop': dict(kind='workshop', summary='...', things={'clock': dict(kind='cc0:mantel_clock_01', opts=dict(height=.3), on='workbench')})}
+    shot   = dict(size='MS', who={'anna': dict(do='grab', at='clock', expr='happy')}, focus='anna', move='push', event='...', understand='...')
+    who    : 'action[:phase]' or dict(do, at=thing, look=person|thing|'camera'|'away', on=thing[.part], spot=SPOTS, expr, hold=prop, side='left|right|far')      a person stays where he was until told otherwise
+    crowd  : dict(ids=[...], look=..., do=..., expr=..., spot=...)       state: {'hoist': dict(rope='cut')} = builder options of a thing from this shot on
+    focus  : person | thing | thing.part | 'crowd' | 'place'             also: more things that must be in the frame     same: 'name of an earlier shot' = its camera again     angle: 'front|side|behind|low|high'
+A shot that cannot be shot is an error that says why. Units metres, +Y into the picture, as everywhere in the kit."""
+import hashlib, importlib.util, json, math, os, re, subprocess, sys
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..'); sys.path[:0] = [p for p in (HERE, os.path.join(ROOT, 'tools')) if p not in sys.path]
+import camera_grammar as cg, actions, env_builders as eb
+K = 1.2   # people are drawn 1.2 times their own metres in these places (scene_templates.place_characters)
+SPOTS = dict(centre=(0, 0), left=(-1.05, .1), right=(1.05, .1), back=(-.4, 1.7), front=(.5, -1.6), front_left=(-1.0, -1.4), front_right=(1.1, -1.4), back_left=(-1.4, 1.6), back_right=(1.4, 1.6), far=(0, 6.0), far_left=(-2.6, 6.5), far_right=(2.6, 6.5))
+# part of a standing person that a size shows (metres from the feet), share of the frame height it fills, where its middle sits (0 bottom .. 1 top), lens list
+BODY = dict(ECU=(.92, 1.55, .95), CU=(.80, 1.80, .82), MCU=(.60, 1.82, .78), MS=(.36, 1.84, .78), TWO=(.30, 1.84, .70), OTS=(.40, 1.84, .60), MWS=(.0, 1.86, .74), LOW=(.0, 1.86, .62), POV=(.0, 1.86, .6), WS=(.0, 1.86, .46), HIGH=(.0, 1.86, .36), EWS=(.0, 1.86, .20))
+THING = dict(ECU=.88, CU=.64, MCU=.52, MS=.46, TWO=.46, OTS=.4, MWS=.42, LOW=.6, POV=.5, WS=.42, HIGH=.4, EWS=.22); MID = dict(WS=.42, EWS=.34, HIGH=.45, LOW=.44, MWS=.48)
+LENS = dict(ECU=(35, 50, 70), CU=(28, 40, 55), MCU=(24, 32, 45), MS=(20, 28, 38), TWO=(20, 26, 35), OTS=(20, 28, 36), MWS=(18, 24, 32), LOW=(16, 20, 26), POV=(20, 28, 36), WS=(16, 20, 26, 32), HIGH=(16, 20, 26), EWS=(15, 18, 22, 28)); WIDE = ('EWS', 'WS', 'HIGH', 'LOW'); ORDER = ['EWS', 'HIGH', 'WS', 'LOW', 'MWS', 'POV', 'TWO', 'MS', 'OTS', 'MCU', 'CU', 'ECU']
+SOUND = dict(exhibition_hall='hall', factory='factory', workshop='factory', street_modern='modern', office_modern='modern', living_room='modern')
+# words of an event that the drawing must carry: (word, actions that show it, faces that show it)
+CARRY = [(r'\bpoint(s|ing)?\b(?! of)', {'point'}, None), (r'\bgasp', {'gasp', 'react'}, None), (r'\bcheer', {'cheer'}, None), (r'\bwalk(s|ing)\b', {'walk', 'carry'}, None), (r'\brun(s|ning)\b(?! (along|up|down|through))', {'run'}, None), (r'\bsmil|\bgrin|\blaugh', None, {'happy', 'smirk', 'grin'}),
+         (r'\bfear|\bfrighten|\bafraid|\bterrif', None, {'fearful', 'worried', 'shock'}), (r'\bshock|\bwiden', None, {'shock', 'surprised'}), (r'\bsit(s|ting)\b', {'sit'}, None), (r'\bread(s|ing)\b', {'read'}, None), (r'\bcarr(y|ies|ying)\b', {'carry'}, None)]
+# what a beat without written shots draws: role -> (phase, action when the beat gives none, face when it gives none)
+ROLE = dict(geography=('main', 'idle', 'neutral'), action=('main', 'operate', 'neutral'), context=('anticipation', 'look', 'neutral'), detail=('contact', None, None), setup=(None, 'idle', 'neutral'), reaction=('main', 'react', 'surprised'), discovery=(None, None, None), overview=('main', 'idle', 'neutral'), human=('main', 'speak', 'neutral'), before=('anticipation', 'idle', 'neutral'), after=('follow', 'idle', 'happy'), threat=('anticipation', 'react', 'worried'))
+
+
+def load(path): s = importlib.util.spec_from_file_location('film_module', path); M = importlib.util.module_from_spec(s); s.loader.exec_module(M); return M
+def out_of(M, path): return getattr(M, 'OUT', None) or os.path.join(ROOT, '..', '..', 'film', os.path.basename(os.path.dirname(os.path.abspath(path))))
+def place_spec(pid, p):
+    k = p['kind']
+    if k not in eb.ENVS: raise SystemExit(f"place '{pid}': no builder for '{k}'. There are: {', '.join(eb.ENVS)}. Build a new one in tools/env_builders.py (skills/env docs) or choose the nearest; never let it pass")
+    m = eb.layout(k); return dict(id=pid, template=m.get('template', 'env'), forest=p.get('season', 'summer'), theme=p.get('light') or m['theme'], seed=p.get('seed', 7), subjects=dict(stage=[[m['stage'][0] - .5, m['stage'][1] - .5, m['z']], [m['stage'][0] + .5, m['stage'][1] + .5, m['z'] + 1.8]]), assets=[], shots=[], bounds=None, clear_view=False, scene_gate=False, zfight_fix=False, zfight=False, env=dict(kind=k, opts=p.get('opts', {})))
+def who_of(v): d = dict(do=v) if isinstance(v, str) else dict(v); a, _, ph = d.get('do', 'idle').partition(':'); d['do'] = a; d['phase'] = d.get('phase') or ph or None; return d
+
+
+def written(beat, text):
+    """the shots of a beat; a beat with only an intent gets them from the director's table, each with its own pose and face"""
+    if beat.get('shots'): return [dict(s) for s in beat['shots']]
+    from shot_director import INTENTS, fill
+    out = []; words = [w for w in re.sub(r'[^\w\s\'-]', '', text).split()]; tmpl = INTENTS[beat['intent']]; acc = 0.0
+    for i, (code, role, w, el, move, ev) in enumerate(tmpl):
+        ph, act, face = ROLE.get(role, ('main', 'idle', 'neutral')); a = beat.get('agent'); do = beat.get('act') if beat.get('act') and role not in ('setup', 'reaction', 'threat') else act; sh = dict(size=beat.get('size') if i == 0 and beat.get('size') else code, move=move if move != 'pan' else 'track', role=role, event=beat.get('event_' + role) or fill(ev, beat), focus=beat.get('object') if role in ('detail', 'discovery') else beat.get('subject') or a)
+        if a and role == 'overview' and beat.get('subject', a) == a: sh.update(size='WS', move='pull', event=beat.get('event_overview') or f'{a} stands in the middle of it all and the whole place comes into view')   # from above one person leaves an empty floor
+        if a and do and role != 'discovery': sh['who'] = {a: dict(do=do, phase=ph, at=beat.get('object') if actions.ACTIONS.get(do, {}).get('target') else None, look=beat.get('object') or beat.get('look'), expr=beat.get('expr') if beat.get('expr') and role not in ('reaction', 'threat') else face)}
+        if beat.get('state') and role in ('after', 'detail', 'overview', 'discovery'): sh['state'] = beat['state']
+        if i: n = max(1, min(len(words) - 1, round(acc * len(words)))); u = [q for q in range(n, len(words)) if words.index(words[q]) == q]; sh['at'] = words[u[0]] if u else words[n]
+        acc += w; out.append(sh)
+    return out
+
+
+def walk(M):
+    """(beat, shot, place) in story order: a place lasts until another one is named"""
+    pl = next(iter(M.PLACES))
+    for b in M.BEATS:
+        for sh in b.get('shots') or [b]: pl = sh.get('place') or b.get('place') or pl; yield b, sh, pl
+
+
+# ------------------------------------------------------------------------------------------------------------ geometry
+class Place:
+    """the probed triangles of a place plus the things the story puts into it"""
+    def __init__(s, pid, p, probes):
+        import numpy as np; s.np = np; s.id = pid; s.p = p; s.m = eb.layout(p['kind']); s.z = s.m['z']; s.b = s.m['bounds']; s.inside = not s.m['ext'] and p['kind'] in eb.ROOMS; d = np.load(probes[pid]); s.T, s.I, s.L, s.N = d['T'], d['I'], d['L'], list(d['N']); s.probes = probes; s.things = {}; s.at = {}; s.state = {}; s.side = {}; s.last = None; s.mem = {}
+        s.roots = {}
+        for i, n in enumerate(s.N): s.roots.setdefault(n.split('|')[0], []).append(i)
+        s.lo = {}; o = np.argsort(s.I, kind='stable'); cut = np.searchsorted(s.I[o], np.arange(len(s.N) + 1)); s.box_of = [(s.T[o[a:b]].reshape(-1, 3).min(0), s.T[o[a:b]].reshape(-1, 3).max(0)) if b > a else None for a, b in zip(cut, cut[1:])]
+        s.floor = s.scene(s.T); s.free = None; [s.add(n, t) for n, t in p.get('things', {}).items()]
+    def scene(s, T):
+        from embreex import rtcore_scene as rs; from embreex.mesh_construction import TriangleMesh; q = rs.EmbreeScene(); return q, TriangleMesh(q, T.astype('f4'))   # the mesh must live as long as the scene
+    def hit(s, sc, o, d): np = s.np; r = sc[0].run(np.broadcast_to(np.asarray(o, 'f4'), d.shape).copy(), np.asarray(d, 'f4'), output=True); return r['primID'].astype('i8'), r['tfar']
+    def ground(s, xy, top=1.95, sc=None): np = s.np; xy = np.asarray(xy, float).reshape(-1, 2); o = np.c_[xy, np.full(len(xy), s.z + top)]; p, t = s.hit(sc or s.full(), o, np.tile([[0, 0, -1.0]], (len(xy), 1))); return np.where(p >= 0, s.z + top - t, -99.0)
+    def full(s):   # place + things as they stand now
+        key = json.dumps([(n, s.state.get(n), s.things[n]['pos']) for n in s.things], default=str, sort_keys=True)
+        if s.mem.get('k') != key: g = [s.geo(n) for n in s.things]; np = s.np; T = np.concatenate([s.T] + [x[0] for x in g]); names = list(s.N); I = [s.I]; [(I.append(x[1] + len(names)), names.extend(f'{n}|' + y.split('|', 1)[1] for y in x[2])) for n, x in zip(s.things, g)]; L = np.concatenate([s.L] + [x[3] for x in g]); s.mem = dict(k=key, T=T, I=np.concatenate(I), N=names, L=L, sc=s.scene(T))
+        return s.mem['sc']
+    def geo(s, n):
+        t = s.things[n]; d = s.np.load(s.probes[thing_key(t, s.state.get(n))]); a = math.radians(t.get('yaw', 0)); c, q = math.cos(a), math.sin(a); R = s.np.array([[c, q, 0], [-q, c, 0], [0, 0, 1]]); return (d['T'] @ R + s.np.array(t['pos'])).astype('f4'), d['I'], list(d['N']), d['L']
+    def known(s): return sorted(set(s.things) | {re.sub(r'(_\d+)?(\.\d+)?$', '', r) for r in s.roots if not re.match(r'(floor|wall|joist|garden|win|land|path|yard|sky|ceil|skirt|Empty|beam)', r)})
+    def box(s, name):
+        """(lo, hi) of a thing, of a part of it ('hoist.spring': the part's object or material carries that word) or of what the place is dressed with ('workbench')"""
+        np = s.np; base, _, part = name.partition('.')
+        if base in s.things:
+            T, I, N, _ = s.geo(base)
+            if part: k = np.isin(I, [i for i, n in enumerate(N) if part.lower() in n.lower()]); T = T[k]
+            if not len(T): raise SystemExit(f"place '{s.id}': '{base}' has no part '{part}'. Parts: {', '.join(sorted({re.sub(r'^ml_|_[0-9]+$', '', n.split('|')[2]) for n in N}))}")
+            return T.reshape(-1, 3).min(0), T.reshape(-1, 3).max(0)
+        R = [r for r in s.roots if base.lower() in r.lower()]
+        if not R: raise SystemExit(f"place '{s.id}' ({s.p['kind']}): nothing is called '{name}'. There are: {', '.join(s.known())}. Or add it to the place's things")
+        out = []
+        for r in R:
+            b = [s.box_of[i] for i in s.roots[r] if s.box_of[i] is not None and (not part or part.lower() in s.N[i].lower())]
+            if b: out.append((np.min([x[0] for x in b], 0), np.max([x[1] for x in b], 0)))
+        st = np.array(s.m['stage']); return min(out, key=lambda b: np.hypot(*((b[0] + b[1])[:2] / 2 - st)))
+    def cells(s):
+        """floor points where a person can stand: level ground for a body's width all round"""
+        np = s.np; key = ('cells', s.mem.get('k')); s.full(); x0, x1, y0, y1 = s.b[:4]; cx, cy = s.m['stage']; X, Y = np.meshgrid(np.arange(max(x0, cx - 6), min(x1, cx + 6), .12), np.arange(max(y0, cy - 5), min(y1, cy + 9), .12)); P = np.c_[X.ravel(), Y.ravel()]; g = s.ground(P); ok = np.abs(g - s.z) < (.14 if not s.m['ext'] else .8)
+        for a in range(8): e = s.ground(P + .27 * np.array([math.cos(a * math.pi / 4), math.sin(a * math.pi / 4)])); ok &= np.abs(e - g) < (.09 if not s.m['ext'] else .16)
+        if not ok.any(): raise SystemExit(f"place '{s.id}': no free floor near the stage")
+        return P[ok], g[ok]
+    def add(s, n, t):
+        t = dict(t); np = s.np; d = np.load(s.probes[thing_key(t)])['T'].reshape(-1, 3); lo, hi = d.min(0), d.max(0); w = (hi - lo)[:2] / 2; stage = np.array(s.m['stage']); off = t.get('spot', 'centre'); off = np.array(SPOTS[off] if isinstance(off, str) else off, float) * (1 if s.inside else max(1, w.max() / .8))
+        if t.get('on'):
+            b = s.box(t['on']); X, Y = np.meshgrid(np.linspace(b[0][0] + .05, b[1][0] - .05, 25), np.linspace(b[0][1] + .05, b[1][1] - .05, 25)); P = np.c_[X.ravel(), Y.ravel()]; h = s.ground(P, top=max(1.95, b[1][2] - s.z + .3)); top = max(1.95, b[1][2] - s.z + .3)
+            for yaw in dict.fromkeys((t.get('yaw', 0), t.get('yaw', 0) + 90)):   # all of it lies on the surface, nothing hangs over the edge; turned a quarter if only that fits
+                y_ = math.radians(yaw); M2 = np.array([[math.cos(y_), math.sin(y_)], [-math.sin(y_), math.cos(y_)]]); ok = (h > b[0][2] + .12) & (h < b[1][2] + .4)
+                for u in np.linspace(0, 1, max(3, int(w[0] / .06))):
+                    for v in np.linspace(0, 1, max(3, int(w[1] / .06))): ok &= np.abs(s.ground(P + (lo[:2] + (hi - lo)[:2] * [u, v]) @ M2, top=top) - h) < .02
+                if ok.any(): t['yaw'] = yaw; break
+            else: raise SystemExit(f"place '{s.id}': '{n}' ({2 * w[0]:.2f} x {2 * w[1]:.2f} m) does not fit on the free top of '{t['on']}'")
+            q = P[ok]; k = np.argmin(np.hypot(*(q - stage).T) - .5 * h[ok]); t['pos'] = [float(q[k][0]), float(q[k][1]), float(h[ok][k])]
+        else:   # on the floor, as near its spot as it fits
+            P, g = s.cells() if w.max() < 3 else (np.array([stage + off]), s.ground([stage + off])); r = float(np.hypot(*w)) * .8; ok = np.ones(len(P), bool)
+            if w.max() < 3: ok = np.array([True if r < .3 else (np.abs(s.ground(p + r * np.array([[math.cos(a), math.sin(a)] for a in np.linspace(0, 6.28, 13)])) - z) < (.1 if not s.m['ext'] else .5)).all() for p, z in zip(P, g)])
+            if not ok.any(): raise SystemExit(f"place '{s.id}': '{n}' ({2 * w[0]:.1f} x {2 * w[1]:.1f} m) does not fit on the free floor")
+            q = P[ok]; k = np.argmin(np.hypot(*(q - stage - off).T)); t['pos'] = [float(q[k][0]), float(q[k][1]), float(g[ok][k]) if s.m['ext'] else s.z]
+        s.things[n] = t; s.mem = {}
+
+
+def thing_key(t, state=None): return 'thing:' + json.dumps([t['kind'], {**t.get('opts', {}), **(state or {})}], sort_keys=True)
+
+
+# ------------------------------------------------------------------------------------------------------------ people
+def stand(P, cid, d, taken, lead):
+    """where a person's feet are in this shot"""
+    np = P.np; cells, g = P.cells(); far = np.min([np.hypot(*(cells - q[:2]).T) for q in taken], 0) if taken else np.full(len(cells), 9.0); old = P.at.get(cid); stage = np.array(P.m['stage'])
+    if d.get('on'):
+        b = P.box(d['on']); X, Y = np.meshgrid(np.linspace(b[0][0] + .25, b[1][0] - .25, 9), np.linspace(b[0][1] + .2, b[1][1] - .2, 7)); q = np.c_[X.ravel(), Y.ravel()]; z = P.ground(q, top=b[1][2] - P.z + .03); ok = np.abs(z - b[1][2]) < .06; m = np.array([(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2]) + (np.array(SPOTS[d['spot']]) * .35 if d.get('spot') else 0)
+        if not ok.any(): raise SystemExit(f"{cid} cannot stand on '{d['on']}': its top is not free")
+        k = np.argmin(np.hypot(*(q[ok] - m).T)); return [*map(float, q[ok][k]), float(b[1][2])]
+    if d.get('at') and d['at'] not in lead:
+        b = P.box(d['at']); c = (b[0] + b[1])[:2] / 2; near = np.maximum(np.maximum(b[0][:2] - cells, cells - b[1][:2]), 0); gap = np.hypot(*near.T); rel = cells - c; sideways = np.abs(rel[:, 0]) / (np.hypot(*rel.T) + 1e-6); cost = np.abs(gap - .42) * 2.2 + (gap > 1.0) * 6 + (1 - sideways) * .5 + (rel[:, 1] > .5) * .7 + np.maximum(0, .72 - far) * 9 + .06 * np.hypot(*(cells - (old[:2] if old else stage)).T)
+        if d.get('side'): cost += (np.sign(rel[:, 0]) != dict(left=-1, right=1).get(d['side'], np.sign(rel[:, 0]))) * 3
+        k = int(np.argmin(cost)); k0 = k
+        for _ in range(d.get('alt', 0)): cost = cost + 4 * (np.hypot(*(cells - cells[k]).T) < .7); k = int(np.argmin(cost))
+        if gap[k] > 1.35 and d.get('alt'): k = k0
+        if gap[k] > 1.35: raise SystemExit(f"{cid} cannot get to '{d['at']}' in '{P.id}': nearest free floor is {gap[k]:.1f} m away")
+        return [*map(float, cells[k]), float(g[k])]
+    if d.get('at') in lead: base = np.array(lead[d['at']][:2]) + np.array([-.95 if lead[d['at']][0] >= stage[0] else .95, .1])
+    elif d.get('spot'): base = stage + np.array(SPOTS[d['spot']])
+    elif old: return old
+    else: base = stage + np.array([(0, 0), (-1.0, .15), (1.0, .2), (-.5, 1.1), (.6, 1.2), (1.6, .9), (-1.6, .9)][len(taken) % 7])
+    k = int(np.argmin(np.hypot(*(cells - base).T) + np.maximum(0, .78 - far) * 9)); return [*map(float, cells[k]), float(g[k])]
+
+
+def crowd(P, c, taken):
+    """rows of people with shoulders overlapping and heads in the gaps, all turned to what they look at"""
+    np = P.np; cells, g = P.cells(); look = P.box(c['look']) if c.get('look') else None; stage = np.array(P.m['stage']); aim = (look[0] + look[1])[:2] / 2 if look else stage + [0, 6]; base = stage + np.array(SPOTS[c['spot']]) if c.get('spot') else None
+    if base is None: v = np.array([0, -1.0]); gap = np.array([aim[0], (look[0][1] if look else aim[1]) - 2.4]); base = gap
+    f = aim - base; f = f / (np.hypot(*f) + 1e-6); r = np.array([f[1], -f[0]]); out = []; n = len(c['ids']); per = max(3, math.ceil(math.sqrt(n * 2.0))); used = list(taken)
+    for i in range(n):
+        row, k = divmod(i, per); m = min(per, n - row * per); want = base - f * row * .8 + r * ((k - (m - 1) / 2) * .74 + (.37 if row % 2 else 0)); far = np.min([np.hypot(*(cells - q[:2]).T) for q in used], 0) if used else np.full(len(cells), 9.0); j = int(np.argmin(np.hypot(*(cells - want).T) + np.maximum(0, .62 - far) * 9)); p = [*map(float, cells[j]), float(g[j])]; used.append(p); out.append(p)
+    return dict(zip(c['ids'], out)), aim
+
+
+def person(P, cid, d, pos, look, tall):
+    """shot-character fields of one person: pose of the action, hands on the thing, face to what he looks at"""
+    do, ph = d['do'], d.get('phase'); f = list(map(float, look)); base = dict(expr=d.get('expr', 'neutral'))
+    if do in ('idle', 'stand'): q = dict(act='idle', t=round((sum(map(ord, cid)) * .37) % 1, 2))
+    elif do in actions.ACTIONS:
+        a = actions.ACTIONS[do]; ph = ph or ('contact' if a.get('target') else 'main'); tg = {}
+        if a.get('target'):
+            if not d.get('at'): raise SystemExit(f"{cid}: '{do}' touches something: say at='<thing>'")
+            b = P.box(d['at']); np = P.np; h = P.z if not d.get('on') else pos[2]; p = np.clip([pos[0], pos[1], h + .78 * K * tall], b[0], b[1]); p[2] = min(max(p[2], h + .42), h + 1.5); tg = dict(target=[round(float(x), 3) for x in p])
+            if a.get('both'): r = np.array([-(p[1] - pos[1]), p[0] - pos[0]]); r = r / (np.hypot(*r) + 1e-6) * .16; tg['target2'] = [round(float(p[0] + r[0]), 3), round(float(p[1] + r[1]), 3), round(float(p[2]) - .06, 3)]
+        q = actions.pose(do, ph, prop=d.get('hold'), expr=d.get('expr'), **tg); base['expr'] = q.pop('expr', base['expr'])
+    else: q = dict(act=do, t=.4)
+    if d.get('hold') and 'held' not in q: q.update(hands=dict(R=dict(local=[.2, .62])), grip='fist', held=dict(kind=d['hold'], hand='R', deg=0))
+    return dict(base, **q, pos=[round(x, 3) for x in pos], face=[round(f[0], 3), round(f[1], 3)])
+
+
+# ------------------------------------------------------------------------------------------------------------ camera
+class Eye:
+    """a scene ready to be looked at: place, things and stand-ins for the people"""
+    def __init__(s, P, people, talls):
+        np = P.np; P.full(); s.P = P; s.np = np; s.people = people; T, I, N = [P.mem['T']], [P.mem['I']], list(P.mem['N']); s.pid = {}
+        for c, q in people.items():
+            h = K * talls[c] / 1.2; x, y, z = q['pos']; lo = 0 if q['act'] not in ('sit_chair', 'sit_ground') else -.35; B = [([x - .24, y - .14, z + .02], [x + .24, y + .14, z + 1.0 * h + lo]), ([x - .30, y - .2, z + .92 * h + lo], [x + .30, y + .2, z + 1.62 * h + lo])]; s.pid[c] = len(N)
+            for k, (a, b) in enumerate(B):
+                v = np.array([[b[0] if i & 1 else a[0], b[1] if i & 2 else a[1], b[2] if i & 4 else a[2]] for i in range(8)], 'f4'); F = np.array([(0, 1, 5), (0, 5, 4), (1, 3, 7), (1, 7, 5), (3, 2, 6), (3, 6, 7), (2, 0, 4), (2, 4, 6), (4, 5, 7), (4, 7, 6), (0, 3, 1), (0, 2, 3)]); T.append(v[F]); I.append(np.full(12, len(N))); N.append(f'person|{c}|{("body", "head")[k]}')
+        s.T, s.I, s.N = np.concatenate(T), np.concatenate(I), N; s.L = np.concatenate([P.mem['L'], np.zeros(len(s.T) - len(P.mem['L']), bool)]); k = ~s.L; s.idx = np.nonzero(k)[0]; s.sc = P.scene(s.T[k]); u = {}; s.grp = np.array([u.setdefault(re.sub(r'\.\d+', '', n.split('|')[0]) + '|' + n.split('|')[2], len(u)) for n in N]); s.isp = np.array([n.startswith('person|') for n in N])
+    def head(s, c, talls): x, y, z = s.people[c]['pos']; h = K * talls[c] / 1.2; return s.np.array([x, y, z + 1.27 * h])
+    def seen(s, eye, pts, own=()):
+        """share of points that nothing covers"""
+        np = s.np; v = pts - eye; r = np.linalg.norm(v, axis=1); p, t = s.P.hit(s.sc, eye, v / r[:, None]); ok = (p < 0) | (t > r - .06); w = np.where(p >= 0, s.I[s.idx[np.maximum(p, 0)]], -1); return float((ok | np.isin(w, list(own))).mean())
+    def grid(s, cam, w=27, h=48):
+        np = s.np; e = np.array(cam['loc']); f = np.array(cam['target']) - e; f /= np.linalg.norm(f); r = np.cross(f, (0, 0, 1)); r /= np.linalg.norm(r); u = np.cross(r, f); H = 12.45 / cam['lens']; x, y = np.meshgrid(2 * (np.arange(w) + .5) / w - 1, 1 - 2 * (np.arange(h) + .5) / h); d = f + r * (x.ravel() * H * 9 / 16)[:, None] + u * (y.ravel() * H)[:, None]; d /= np.linalg.norm(d, axis=1, keepdims=True); p, t = s.P.hit(s.sc, e, d); return np.where(p >= 0, s.I[s.idx[np.maximum(p, 0)]], -1), np.where(p >= 0, t, 1e6), e + d * np.minimum(t, 1e4)[:, None]
+
+
+def corners(b): return [(b[i][0], b[j][1], b[k][2]) for i in (0, 1) for j in (0, 1) for k in (0, 1)]
+
+
+def solve(E, sh, focus, boxes, talls, lookdir, prev, axis):
+    """the best camera for one shot. boxes: [(lo, hi)] that must be in the frame, the first is the subject. Returns (camera, score, notes)"""
+    np = E.np; P = E.P; size = sh['size']; man = focus in E.people; lo = np.min([b[0] for b in boxes], 0); hi = np.max([b[1] for b in boxes], 0); C = (lo + hi) / 2; span = hi - lo; fill = BODY[size][2] if man else THING[size]; mid = MID.get(size, .5); want = sh.get('angle', ''); cand = []; b = P.b; why = {}
+    H0 = max((boxes[0][1][2] - boxes[0][0][2]) / fill if man else 0, span[2] / (fill if len(boxes) == 1 else .84)); face = math.degrees(math.atan2(lookdir[0], -lookdir[1])) if lookdir is not None else None   # azimuth of a camera that looks him in the eyes
+    el = ((-9, -5) if size == 'LOW' or want == 'low' else (24, 34) if size == 'HIGH' or want == 'high' else (3, 10, 20) if size == 'EWS' else (-3, 1, 6) if man else (4, 14, 26)); scr = (.5,) if size in WIDE or not man else (.5, .42, .58)
+    for az in range(0, 360, 12):
+        a = math.radians(az); width = abs(span[0] * math.cos(a)) + abs(span[1] * math.sin(a)); deep = abs(span[0] * math.sin(a)) + abs(span[1] * math.cos(a)); H = max(H0, width / (9 / 16 * (.86 if man or len(boxes) > 1 else 1.5 if size == 'ECU' else min(.92, fill + .2))))
+        for e in el:
+            for lens in LENS[size]:
+                for k in (1.0, 1.22) if size not in WIDE or man else (1.0, 1.22, .82, .66, .54):   # a tall thing in a small place: closer, cropped at the top at worst
+                    D = H * k * lens / 24.9 + deep / 2 * (.55 if man else 1.0); er = math.radians(e); L = np.array([C[0] + D * math.cos(er) * math.sin(a), C[1] - D * math.cos(er) * math.cos(a), C[2] + D * math.sin(er)]); fl = P.z + .22
+                    if L[2] < fl: L[2] = fl
+                    if not (b[0] <= L[0] <= b[1] and b[2] <= L[1] <= b[3] and L[2] <= max(b[5], C[2] + 2.5)): why['outside the place'] = why.get('outside the place', 0) + 1; continue
+                    for sx in scr:
+                        f = C - L; dist = np.linalg.norm(f); f /= dist; r = np.cross(f, (0, 0, 1)); r /= np.linalg.norm(r); u = np.cross(r, f); vis = dist * 24.9 / lens; tgt = C + r * (.5 - sx) * vis * 9 / 16 + u * (.5 - mid) * vis; s = 0.0
+                        if face is not None and man:
+                            t = abs((az - face + 180) % 360 - 180); s += {'front': -abs(t - 8) / 25, 'side': -abs(t - 85) / 25, 'behind': -abs(t - 155) / 25}.get(want, (-max(0, t - 48) / 38 - max(0, 14 - t) / 60) if size not in ('OTS', 'EWS') else -abs(t - 150) / 30 if size == 'OTS' else -max(0, t - 95) / 80); right = lookdir @ r[:2]; s += .16 if (right > .25 and sx < .5) or (right < -.25 and sx > .5) else -.1 if sx != .5 else 0
+                        elif not man and want != 'behind': t = abs((az + 180) % 360 - 180); s -= max(0, t - 35) / 60 * (1 if len(boxes) == 1 else .4)
+                        for x in boxes[man:]: q = (x[1] - x[0])[:2]; s -= max(0, abs((az + 180) % 360 - 180) - 50) / 40 if q[1] < .3 * q[0] else 0   # a board or a picture is read from its front
+                        if size in WIDE: line = P.m['line']; q = np.array(line[1]) - np.array(line[0]); s += .35 * max(0, float(f[:2] @ q / np.hypot(*q)))
+                        if axis is not None: side = np.sign(axis[1][0] * (L[1] - axis[0][1]) - axis[1][1] * (L[0] - axis[0][0])); s -= .55 if axis[2] and side != axis[2] else 0
+                        if prev: g = math.degrees(math.acos(max(-1, min(1, float(f @ prev['dir']))))); s -= (.6 if g < 24 and abs(ORDER.index(size) - ORDER.index(prev['size'])) < 2 else 0) + (.25 if g > 150 else 0)
+                        s -= .12 * (k > 1) + (1 - k) * 1.1 * (k < 1) + .05 * abs(LENS[size].index(lens) - 1) + (.1 if e == el[-1] and len(el) > 2 else 0); cand.append((s, dict(loc=L, target=tgt, lens=lens, focus=float(dist)), f, az))
+    if not cand: return None, -9, f'every camera is {max(why, key=why.get)}'
+    cand.sort(key=lambda q: -q[0]); pts = [np.array(corners((x[0] + (x[1] - x[0]) * .12, x[1] - (x[1] - x[0]) * .12)) + [tuple((x[0] + x[1]) / 2)]) for x in boxes]; best = (None, -9, ''); tried = {}; own = [E.pid[focus], E.pid[focus] + 1] if man else [i for i, n in enumerate(E.N) if n.split('|')[0].split('.')[0].startswith(focus.split('.')[0])]
+    hd = E.head(focus, talls) if man else None; n = 0
+    def no(w): tried[w] = tried.get(w, 0) + 1
+    for s, c, f, az in cand:
+        if s + 1.2 < best[1] or n > 260: break
+        n += 1; e = c['loc']; v = c['target'] - e; back = -f[:2]
+        if man:   # the drawn head is a card that faces the lens
+            r = np.cross(f, (0, 0, 1)); r /= np.linalg.norm(r); ring = np.array([hd + r * .24 * math.cos(q) + np.array([0, 0, .27]) * math.sin(q) for q in np.linspace(0, 6.28, 9)[:-1]] + [hd]); q = E.seen(e, ring, own); chest = E.seen(e, np.array([hd + r * x - [0, 0, z] for x in (-.18, 0, .18) for z in (.4, .55, .7, .85)]), own)
+            if q < (.99 if size != 'EWS' else .7): no('the face is covered'); continue
+            s -= .9 * (1 - chest)
+        else:
+            q = E.seen(e, pts[0], own)
+            if q < .34: no(f'{focus} is covered'); continue
+            s += .5 * min(q, .8)
+        for k, x in enumerate(pts[1:]):
+            q = max(E.seen(e, x), E.seen(e, x, [i for i, n_ in enumerate(E.N) if n_.split('|')[0] in str(sh.get('_with', []))]));
+            if q < .3: no('something else that must be seen is covered'); s -= .9
+        w, d, X = E.grid(c); hit = w >= 0; near = float((d < .42 * c['focus']).mean())
+        if d.min() < .22: no('the lens is inside something'); continue
+        if near > .34: no('something close fills the frame'); continue
+        if P.inside:
+            void = float(((X[:, 1] < b[2] - .2) & ~((np.abs(X[:, 0]) > P.m['size'][0] / 2 + .1))).mean() + (~hit).mean() * .5)
+            if void > .015: no('the lens looks out of the open side of the room'); continue
+        g = np.where(hit, E.grp[np.maximum(w, 0)], -1); _, m = np.unique(g, return_counts=True); m = m / len(g); rich = float(-(m * np.log2(m)).sum()) / 3.6; big = float(m.max()); sky = float((~hit).mean()); z = [float(((d >= a_) & (d < b_)).mean()) for a_, b_ in ((0, .75 * c['focus']), (.75 * c['focus'], 1.35 * c['focus']), (1.35 * c['focus'], 3.5 * c['focus']), (3.5 * c['focus'], 1e9))]; lay = sum(q > .05 for q in z) / 4
+        s += .75 * min(rich, 1) + .35 * lay - 1.6 * max(0, big - .36) - (1.3 * max(0, sky - .42) if P.m['ext'] else 0) - .8 * max(0, near - .12)
+        for o in E.people:   # another head cut by the edge of the frame, or a head in front of the subject
+            if o == focus: continue
+            q, zz = cg.project(dict(loc=e, target=c['target'], lens=c['lens'], aspect=9 / 16), E.head(o, talls))
+            if q and zz > .2: rr = .3 / (zz * 24.9 / c['lens']); edge = min(abs(q[0]), abs(1 - q[0])) * 9 / 16; s -= .9 if edge < rr and -.02 < q[1] < 1.02 else 0
+        if s > best[1]: best = (dict(c, dir=f, az=az), s, f'rich {rich:.2f} layers {lay:.2f} biggest {big:.2f} near {near:.2f} sky {sky:.2f} az {az}')
+    if best[0] is None: return None, -9, max(tried, key=tried.get) if tried else 'no camera'
+    return best
+
+
+def end_of(E, c, kind, focus_pt):
+    """where the camera is when the shot ends. A move that would run into something is made smaller, then dropped"""
+    np = E.np; L, T = np.array(c['loc']), np.array(c['target']); f = T - L; f = f / np.linalg.norm(f); r = np.cross(f, (0, 0, 1)); r /= np.linalg.norm(r); D = c['focus']
+    for k in (1, .5):
+        a = dict(push=f * D * .13, pull=-f * D * .13, track=r * D * .12, crane=np.array([0, 0, D * .14]), tilt=0 * f).get(kind); t = T + (np.array([0, 0, D * .16]) if kind == 'tilt' else r * D * .10 if kind == 'track' else 0 * f)
+        if a is None: return None
+        q = L + a * k; b = E.P.b
+        if not (b[0] <= q[0] <= b[1] and b[2] <= q[1] <= b[3]): continue
+        _, d, X = E.grid(dict(loc=q, target=t, lens=c['lens']), 9, 16)
+        if d.min() > .25 and E.seen(q, focus_pt[None]) > .5 and not (E.P.inside and ((X[:, 1] < b[2] - .2) & (np.abs(X[:, 0]) < E.P.m['size'][0] / 2)).mean() > .02): return dict(loc=[round(float(x), 3) for x in q], **({'target': [round(float(x), 3) for x in t]} if kind in ('tilt', 'track') else {}))
+    return None
+
+
+# ------------------------------------------------------------------------------------------------------------ the film
+def probes(M, out):
+    J = {}
+    src = hashlib.sha1(b''.join(open(os.path.join(ROOT, 'tools', f), 'rb').read() for f in sorted(os.listdir(os.path.join(ROOT, 'tools'))) if f.endswith('.py') and f not in ('camera_grammar.py', 'actions.py', 'lighting_rigs.py')) + open(os.path.join(ROOT, 'scenes', 'probe.py'), 'rb').read()).hexdigest()
+    cd = os.environ.get('PROBES') or os.path.join(ROOT, 'assets', 'probes'); os.makedirs(cd, exist_ok=True); name = lambda x: os.path.join(cd, hashlib.sha1((src + x).encode()).hexdigest()[:16] + '.npz')
+    for pid, p in M.PLACES.items():
+        sp = place_spec(pid, p); J[pid] = dict(out=name(json.dumps(sp, sort_keys=True)), place=sp)
+        for n, t in p.get('things', {}).items():
+            st = [None]; cur = {}
+            for _, sh, pl in walk(M):
+                if pl == pid and n in (sh.get('state') or {}): cur = {**cur, **sh['state'][n]}; st.append(dict(cur))
+            for q in st: k = thing_key(t, q); J[k] = dict(out=name(k), thing=dict(kind=t['kind'], opts={**t.get('opts', {}), **(q or {})}))
+    f = os.path.join(out, 'probe_jobs.json'); json.dump(list(J.values()), open(f, 'w'))
+    if any(not os.path.exists(j['out']) for j in J.values()):
+        if subprocess.call([os.environ['BPY'], os.path.join(ROOT, 'scenes', 'probe.py'), f]): raise SystemExit('a place or thing could not be built: see above')
+    return {k: j['out'] for k, j in J.items()}
+
+
+def direct(path):
+    M = load(path); out = os.path.realpath(out_of(M, path)); os.makedirs(out, exist_ok=True); import numpy as np; pr = probes(M, out); talls = {c: r.get('tall', .68 if r.get('who') == 'kid' else 1.0) for c, r in M.ROLES.items()}; PL = {}; res = []; errs = []; names = {}; prev = None; place = None
+    clean = [re.sub(r'\s*\{[^}]*\}', '', x) for x in M.SCRIPT]
+    for bi, b in enumerate(M.BEATS):
+        for si, sh in enumerate(written(b, clean[b['s']])):
+            pid = sh.get('place') or b.get('place') or place; tag = f"line {b['s']} shot {si + 1}"
+            if pid not in M.PLACES: raise SystemExit(f"{tag}: place '{pid}' is not in PLACES")
+            P = PL.get(pid) or PL.setdefault(pid, Place(pid, M.PLACES[pid], pr)); prev = prev if pid == place else None; place = pid; size = sh['size']
+            if size not in BODY: raise SystemExit(f"{tag}: size '{size}' is not one of {', '.join(BODY)}")
+            for n, q in (sh.get('state') or {}).items():
+                if n not in P.things: raise SystemExit(f"{tag}: state for '{n}', which is not one of the things of '{pid}'")
+                P.state[n] = {**(P.state.get(n) or {}), **q}; P.mem = {}
+            W = {c: who_of(v) for c, v in (sh.get('who') or {}).items()}; bad = [c for c in list(W) + list((sh.get('crowd') or {}).get('ids', [])) if c not in M.ROLES]
+            if bad: raise SystemExit(f"{tag}: {', '.join(bad)} not in ROLES")
+            for c, d in W.items():
+                if d['do'] not in actions.ACTIONS and d['do'] not in ('idle', 'stand', 'proud', 'think', 'talk', 'present', 'lean', 'crouch', 'shrug', 'lookSide', 'bounce'): raise SystemExit(f"{tag}: {c} cannot '{d['do']}'. Actions: {', '.join(actions.ACTIONS)}, idle, proud, think, talk, present, lean, crouch, shrug")
+            best = None; tries = 4 if any(d.get('at') and d['at'] not in W for d in W.values()) and not sh.get('same') else 1
+            for alt in range(tries):   # a person at a thing can stand on several sides of it: take the side that gives the best picture
+                pos = {}
+                for c, d in W.items(): pos[c] = stand(P, c, dict(d, alt=alt), list(pos.values()), pos)
+                people = {}; talk = [c for c in W]
+                def aim(c, d, sh=sh):
+                    l = d.get('look') or (d.get('at') if d.get('at') else None)
+                    if l == 'camera': return None
+                    if l in pos and l != c: return np.array(pos[l][:2])
+                    if l in M.ROLES:   # someone who is not in this shot: where he was last
+                        return np.array(P.at[l][:2]) if l in P.at else None
+                    if l == 'away': return np.array(pos[c][:2]) + [3.0 if pos[c][0] < P.m['stage'][0] else -3.0, -1.2]
+                    if l:
+                        x = P.box(l); m = (x[0] + x[1])[:2] / 2; w = (x[1] - x[0])[:2]
+                        if w[1] < .3 * w[0] and x[1][2] - x[0][2] > .5: v = m - pos[c][:2]; v = v / (np.hypot(*v) + 1e-6) + [0, -1.1]; m = np.array(pos[c][:2]) + v   # at a board he is turned half to us, as a teacher is
+                        return m
+                    o = [q for q in talk if q != c]; return np.array(pos[o[0]][:2]) if o else None
+                looks = {c: aim(c, d) for c, d in W.items()}; stage = np.array(P.m['stage'])
+                for c, d in W.items():
+                    if looks[c] is None: looks[c] = np.array(pos[c][:2]) + [1.2 if pos[c][0] <= stage[0] else -1.2, -2.6]   # a quarter turn from the default view: never flat on, never away
+                    people[c] = person(P, c, d, pos[c], looks[c], talls[c])
+                if sh.get('crowd'):
+                    q = sh['crowd']; cp, ca = crowd(P, q, list(pos.values())); faces = q.get('expr', 'neutral'); faces = [faces] if isinstance(faces, str) else faces
+                    for i, (c, p) in enumerate(cp.items()): d = who_of(q.get('do', 'idle')); d['expr'] = faces[i % len(faces)]; people[c] = person(P, c, d, p, ca, talls[c]); people[c]['t'] = round((i * .37) % 1, 2)
+                box = lambda c: (lambda x, y, z, h, B: (np.array([x - .4, y - .25, z + B[0] * h]), np.array([x + .4, y + .25, z + B[1] * h])))(*people[c]['pos'], talls[c], BODY[size])
+                focus = sh.get('focus') or (next(iter(W)) if W else 'crowd' if sh.get('crowd') else 'place'); also = list(sh.get('also', [])) + [d['at'] for c, d in W.items() if d.get('at') and d['at'] not in W and c == focus and size in ('WS', 'MWS', 'MS', 'TWO', 'EWS')] + ([c for c in W if c != focus] if size in ('TWO', 'OTS', 'WS', 'MWS', 'EWS') and focus in W else []); key = focus
+                if focus == 'crowd': ids = sh['crowd']['ids']; bb = [box(c) for c in ids]; first = (np.min([q[0] for q in bb], 0), np.max([q[1] for q in bb], 0)); first = (first[0], first[1]); key = ids[0]
+                elif focus == 'place': x, y = P.m['stage']; q = P.m['line'][1]; first = (np.array([x - 1.8, y - .5, P.z]), np.array([x + 1.8, y + .5, P.z + 3.0]))
+                elif focus in people: first = box(focus)
+                else: first = P.box(focus)
+                boxes = [first]
+                for n in dict.fromkeys(also):
+                    q = box(n) if n in people else P.box(n)
+                    if n in people or max((q[1] - q[0])[:2]) < 3.4 or n in sh.get('also', []): boxes.append(q)
+                sh['_with'] = also; E = Eye(P, people, talls); lead = focus if focus in people else None; ld = None
+                if lead or focus == 'crowd': c = lead or key; v = np.array(people[c]['face']) - people[c]['pos'][:2]; ld = v / (np.hypot(*v) + 1e-6)
+                ak = '|'.join(sorted(W)) or focus; axis = (people[lead]['pos'], ld, P.side.get(ak)) if lead else None; c = None
+                if sh.get('same'):
+                    if sh['same'] not in names: raise SystemExit(f"{tag}: same='{sh['same']}': no earlier shot has that name")
+                    c = names[sh['same']]; note = 'camera of ' + sh['same']; score = 0
+                else: c, score, note = solve(E, sh, focus if focus != 'crowd' else key, boxes, talls, ld, prev, axis)
+                if best is None or score > best[0]: best = (score, c, note, pos, people, talk, looks, boxes, first, E, axis)
+                if score > .75: break
+            score, c, note, pos, people, talk, looks, boxes, first, E, axis = best; P.at.update(pos)
+            if c is None: errs.append(f"{tag} ({size} of {focus} in {pid}): {note}. Use another size, another spot, or another place"); res.append(None); continue
+            if sh.get('name'): names[sh['name']] = c
+            if lead and not P.side.get(ak): P.side[ak] = float(np.sign(ld[0] * (c['loc'][1] - people[lead]['pos'][1]) - ld[1] * (c['loc'][0] - people[lead]['pos'][0])))
+            prev = dict(dir=c['dir'], size=size); mv = sh.get('move', 'none' if sh.get('same') else 'push'); mid = E.head(lead, talls) if lead else (first[0] + first[1]) / 2; to = end_of(E, c, mv, mid) if mv != 'none' else None
+            for rx, acts, fc in CARRY:   # what the text claims, the drawing must show
+                if people and re.search(rx, sh.get('event', ''), re.I) and not any((acts and p.get('action', p['act']) in acts) or (fc and p['expr'] in fc) for p in people.values()): errs.append(f"{tag}: the event says '{re.search(rx, sh['event'], re.I).group(0)}' but nobody in the shot does or looks it: {', '.join(c + ' ' + p.get('action', p['act']) + '/' + p['expr'] for c, p in people.items())}")
+            fs = {**dict(EWS=11, WS=8, HIGH=8, LOW=7, MWS=5.6, TWO=5.6, OTS=4.5, POV=5.6, MS=4, MCU=3.2, CU=2.8, ECU=4)}[size]; focus_on = mid
+            moving = {n: dict(id=n, kind=t['kind'], at=[round(x, 3) for x in t['pos'][:2]], z=round(t['pos'][2], 3), yaw=t.get('yaw', 0), opts={**t.get('opts', {}), **(P.state.get(n) or {})}) for n, t in P.things.items() if n in changing(M, pid)}
+            res.append(dict(beat=bi, shot=si, place=pid, focus=focus, box=[[round(float(x), 3) for x in q] for q in first], people=people, assets=list(moving.values()), cam=dict(loc=[round(float(x), 3) for x in c['loc']], target=[round(float(x), 3) for x in c['target']], lens=c['lens'], fstop=fs, focus_on=[round(float(x), 3) for x in focus_on]), to=to, move=mv if to or mv == 'none' else 'none', score=round(float(score), 2), note=note, spec={k: v for k, v in sh.items() if k[0] != '_'}))
+            print(f"{tag:16} {size:4}{focus:14} score {score:5.2f}  lens {c['lens']}  {note}", flush=True)
+    if errs: raise SystemExit('NOT DIRECTED\n  ' + '\n  '.join(errs))
+    static = {pid: [dict(id=n, kind=t['kind'], at=[round(x, 3) for x in t['pos'][:2]], z=round(t['pos'][2], 3), yaw=t.get('yaw', 0), opts=t.get('opts', {})) for n, t in P.things.items() if n not in changing(M, pid)] for pid, P in PL.items()}
+    json.dump(dict(source=hashlib.sha1(open(path, 'rb').read()).hexdigest(), shots=res, things=static), open(os.path.join(out, 'directed.json'), 'w'), indent=1); weak = [r for r in res if r['score'] < .35 and not r['spec'].get('same')]; print('directed', len(res), 'shots;', len(weak), 'weak:', *[f"line {M.BEATS[r['beat']]['s']} shot {r['shot'] + 1}" for r in weak])
+def changing(M, pid): return {n for _, sh, pl in walk(M) if pl == pid for n in (sh.get('state') or {})}
+
+
+def refs_of(B):
+    from research import ref; F = {}; [F.setdefault(f['source'], []).append(f) for f in B['facts']]
+    return [ref(u, q[0].get('title') or u.split('/')[2], str(B['year']), B['region'], '; '.join(f['text'] for f in q)[:200], 'facts of the narration', q[0].get('confidence', 'medium'), '; '.join(f['uncertainty'] for f in q if f.get('uncertainty')) or 'none known', 'secondary') for u, q in F.items()]
+
+
+def apply(M, path):
+    """the module with cameras, people and places filled in, in the form studio.produce reads"""
+    out = os.path.realpath(out_of(M, path)); f = os.path.join(out, 'directed.json')
+    if not os.path.exists(f) or json.load(open(f))['source'] != hashlib.sha1(open(path, 'rb').read()).hexdigest(): raise SystemExit(f'{path} has no cameras yet, or changed since: run studio/auto_direct.py on it first (film.sh does)')
+    D = json.load(open(f)); B = [dict(b, shots=[], intent=b.get('intent') or 'process', loc=b.get('place') or None) for b in M.BEATS]; subj = {p: {} for p in M.PLACES}
+    for r in D['shots']:
+        s = r['spec']; n = r['focus']; S = subj[r['place']]
+        while n in S and S[n] != r['box']: n = (n.rsplit('#', 1)[0]) + '#' + str(int(n.rsplit('#', 1)[1]) + 1 if '#' in n else 2)
+        S[n] = r['box']; lead = r['focus'] if r['focus'] in r['people'] else next(iter(r['people']), None); lead_do = r['people'].get(lead, {}); hand = next((q.get('at') for q in (s.get('who') or {}).values() if isinstance(q, dict) and q.get('at')), None)
+        B[r['beat']]['shots'].append({**{k: v for k, v in s.items() if k in ('at', 'role', 'event', 'understand', 'notice', 'change', 'sfx', 'craft', 'transition', 'overlay', 'light', 'light_mod', 'audio_lead', 'purpose')}, 'shot': s['size'], 'loc': r['place'], 'subject': n, 'agent': lead, 'object': s.get('object') or hand or (r['focus'] if r['focus'] not in r['people'] and r['focus'] not in ('place', 'crowd') else B[r['beat']].get('object')),
+            'cam': r['cam'], 'to': r['to'], 'move': r['move'], 'people': r['people'], 'assets': r['assets'], 'act': lead_do.get('act', 'stand'), 'expr': lead_do.get('expr', 'neutral')})
+    L = {}
+    for pid, p in M.PLACES.items():
+        sp = place_spec(pid, p); L[pid] = dict(summary=p.get('summary', p['kind'].replace('_', ' ')), template=sp['template'], template_opts=dict(env=sp['env'], clear_view=False, **({'forest': sp['forest']} if sp['template'] == 'forest' else {})), light=sp['theme'], sources=p.get('sources', ['daylight']), ambience=p.get('ambience', SOUND.get(p['kind'], p['kind'])), seed=sp['seed'], assets=[dict(a, location=pid) for a in D['things'].get(pid, [])], states=[dict(id=n, kind=t['kind'], location=pid, at=[0, 0], opts=t.get('opts', {}), need=n) for n, t in p.get('things', {}).items() if n in changing(M, pid)], subjects=subj[pid] or dict(stage=sp['subjects']['stage']), **({'year': p['year']} if p.get('year') else {}))
+    M.BEATS = B; M.OUT = out; M.WORLD = dict(cast_dir=getattr(M, 'CAST_DIR', os.path.join(out, 'cast')), locations=L); M.REFS = getattr(M, 'REFS', None) or refs_of(M.BRIEF); M.NEEDS = getattr(M, 'NEEDS', None) or [dict(id=n, what=n, category='prop', importance='hero', kind=t['kind']) for p in M.PLACES.values() for n, t in p.get('things', {}).items()]; return M
+
+
+if __name__ == '__main__': direct(os.path.abspath(sys.argv[1]))

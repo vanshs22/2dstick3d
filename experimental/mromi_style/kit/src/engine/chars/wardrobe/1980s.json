@@ -1,0 +1,257 @@
+{
+ "era": "1980s",
+ "from": 1980,
+ "to": 1989,
+ "note": "Wide shoulders, windbreakers, bright sweats, big collars.",
+ "outfits": {
+  "businessman": {
+   "shape": "suit",
+   "main": "#dfe6ee",
+   "second": "#dfe6ee",
+   "accent": "#5a2a1c",
+   "pants": "#4a4e5a",
+   "shoe": "#1a1618",
+   "hat": null,
+   "hatCol": "#3a3430",
+   "hatBand": "#241a14",
+   "hair": [
+    "part",
+    "slick",
+    "wave",
+    "bald"
+   ],
+   "mustache": 0.4,
+   "glasses": 0.4,
+   "layers": [
+    {
+     "k": "shirt",
+     "col": "#dfe6ee",
+     "collar": "band"
+    },
+    {
+     "k": "trousers",
+     "col": "#4a4e5a",
+     "belt": "#2a1d1a",
+     "from": -0.09
+    },
+    {
+     "k": "coat",
+     "col": "#5a5f6c",
+     "open": 0.1,
+     "depth": 0.38,
+     "to": 0.06,
+     "lapel": true,
+     "buttons": 2
+    },
+    {
+     "k": "tie",
+     "col": "#a8322a"
+    }
+   ]
+  },
+  "windbreaker": {
+   "shape": "overalls",
+   "main": "#2f7fb0",
+   "second": "#2f7fb0",
+   "accent": "#5a2a1c",
+   "pants": "#3a4a6a",
+   "shoe": "#f4ead6",
+   "hat": null,
+   "hatCol": "#3a3430",
+   "hatBand": "#241a14",
+   "hair": [
+    "part",
+    "curly",
+    "wave"
+   ],
+   "mustache": 0.3,
+   "glasses": 0.2,
+   "layers": [
+    {
+     "k": "trousers",
+     "col": "#3a4a6a",
+     "belt": "#2a1d1a",
+     "from": -0.12
+    },
+    {
+     "k": "coat",
+     "col": "#2f7fb0",
+     "open": 0.04,
+     "depth": 0.2,
+     "to": -0.05,
+     "lapel": false,
+     "zip": true
+    },
+    {
+     "k": "stripes",
+     "col": "#f2b234",
+     "dir": "h",
+     "gap": 0.3,
+     "to": -0.15,
+     "from": -0.32
+    }
+   ]
+  },
+  "power_suit": {
+   "shape": "dress",
+   "main": "#a83a6a",
+   "second": "#a83a6a",
+   "accent": "#5a2a1c",
+   "pants": "#a83a6a",
+   "shoe": "#1a1618",
+   "hat": null,
+   "hatCol": "#3a3430",
+   "hatBand": "#241a14",
+   "hair": [
+    "curly",
+    "wave",
+    "bob"
+   ],
+   "mustache": false,
+   "glasses": 0.3,
+   "layers": [
+    {
+     "k": "shirt",
+     "col": "#fffaf0",
+     "collar": "band"
+    },
+    {
+     "k": "coat",
+     "col": "#a83a6a",
+     "open": 0.09,
+     "depth": 0.36,
+     "to": -0.05,
+     "lapel": true,
+     "buttons": 2
+    },
+    {
+     "k": "skirt",
+     "col": "#a83a6a",
+     "pleats": false,
+     "from": -0.12
+    }
+   ]
+  },
+  "worker": {
+   "shape": "overalls",
+   "main": "#c8862a",
+   "second": "#c8862a",
+   "accent": "#5a2a1c",
+   "pants": "#4a4640",
+   "shoe": "#2e221a",
+   "hat": "cap",
+   "hatCol": "#2a4a7a",
+   "hatBand": "#f4ead6",
+   "hair": [
+    "part",
+    "curly"
+   ],
+   "mustache": 0.5,
+   "glasses": 0.2,
+   "layers": [
+    {
+     "k": "shirt",
+     "col": "#c8862a",
+     "collar": "band"
+    },
+    {
+     "k": "trousers",
+     "col": "#4a4640",
+     "belt": "#2a1d1a",
+     "from": -0.12
+    }
+   ]
+  },
+  "scientist": {
+   "shape": "suit",
+   "main": "#f4f1e8",
+   "second": "#f4f1e8",
+   "accent": "#5a2a1c",
+   "pants": "#3c3a40",
+   "shoe": "#241a14",
+   "hat": null,
+   "hatCol": "#3a3430",
+   "hatBand": "#241a14",
+   "hair": [
+    "part",
+    "slick",
+    "wave",
+    "bald"
+   ],
+   "mustache": 0.4,
+   "glasses": 0.6,
+   "layers": [
+    {
+     "k": "shirt",
+     "col": "#efe9da",
+     "collar": "high"
+    },
+    {
+     "k": "trousers",
+     "col": "#3c3a40",
+     "belt": "#2a1d1a",
+     "from": -0.09
+    },
+    {
+     "k": "tie",
+     "col": "#7a2f2c"
+    },
+    {
+     "k": "coat",
+     "col": "#f6f4ee",
+     "open": 0.09,
+     "depth": 0.34,
+     "to": 0.2,
+     "lapel": true,
+     "buttons": 3
+    }
+   ],
+   "hem": 0.02
+  },
+  "child": {
+   "shape": "kid",
+   "main": "#e8503a",
+   "second": "#e8503a",
+   "accent": "#5a2a1c",
+   "pants": "#3a4a6a",
+   "shoe": "#f4ead6",
+   "hat": null,
+   "hatCol": "#3a3430",
+   "hatBand": "#241a14",
+   "hair": [
+    "kid",
+    "bob",
+    "pigtails",
+    "part"
+   ],
+   "mustache": false,
+   "glasses": 0.1,
+   "layers": [
+    {
+     "k": "shirt",
+     "col": "#e8503a",
+     "collar": "round"
+    },
+    {
+     "k": "trousers",
+     "col": "#3a4a6a",
+     "belt": "#2a1d1a",
+     "from": -0.1
+    },
+    {
+     "k": "stripes",
+     "col": "#f2d234",
+     "dir": "h",
+     "gap": 0.13,
+     "to": -0.12,
+     "from": -0.36
+    }
+   ],
+   "body": {
+    "height": 0.66,
+    "head": 1.12,
+    "torso": 1.0
+   }
+  }
+ }
+}

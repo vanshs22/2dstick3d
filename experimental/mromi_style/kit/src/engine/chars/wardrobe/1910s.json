@@ -1,18 +1,253 @@
 {
-  "era": "1910s", "from": 1900, "to": 1919,
-  "note": "Edwardian / early motor age (research: studio/period_db.py edwardian_1900s). Flat caps and bowlers, waistcoats with shirtsleeves, collarless work shirts, ankle-length skirts, aprons. Wool and cotton drill, muted browns, greys and oatmeal; no synthetic colours.",
-  "outfits": {
-    "factory_worker": {"shape": "overalls", "main": "#d9cfb4", "second": "#4a4036", "accent": "#6a4a2c", "pants": "#4a3f34", "shoe": "#2e221a",
-      "hat": "cap", "hatCol": "#6a665c", "hatBand": "#3a3830", "hair": ["part", "buzz", "kid"], "mustache": 0.6, "glasses": false,
-      "layers": [{"k": "shirt", "col": "#d9cfb4", "collar": "band"}, {"k": "trousers", "col": "#4a3f34", "from": -0.12, "belt": "#2a1d1a"}, {"k": "braces", "col": "#5a3a24"}, {"k": "plaid", "col": "rgba(90,70,50,.22)"}]},
-    "foreman": {"shape": "vest", "main": "#efe6d0", "second": "#efe6d0", "accent": "#5a2a1c", "pants": "#3a3a40", "shoe": "#241a14",
-      "hat": "bowler", "hatCol": "#3e3028", "hatBand": "#1c1410", "hair": ["part", "slick"], "mustache": 0.8, "glasses": 0.2,
-      "layers": [{"k": "shirt", "col": "#efe6d0", "collar": "high"}, {"k": "trousers", "col": "#3a3a40", "from": -0.09, "belt": "#2a1d1a"}, {"k": "coat", "col": "#4a4a52", "open": 0.09, "depth": 0.34, "buttons": 5, "to": -0.09}, {"k": "tie", "style": "bow", "col": "#5a2a1c"}]},
-    "gentleman": {"shape": "suit", "main": "#efe6d0", "second": "#efe6d0", "accent": "#1a1820", "pants": "#3a3640", "shoe": "#1a1618", "hem": 0.08,
-      "hat": "bowler", "hatCol": "#24201c", "hatBand": "#3c3844", "hair": ["part", "slick", "bald"], "mustache": 0.7, "glasses": 0.2,
-      "layers": [{"k": "shirt", "col": "#efe6d0", "collar": "high"}, {"k": "coat", "col": "#363440", "open": 0.07, "depth": 0.3, "lapel": true, "buttons": 3, "to": 0.17}, {"k": "tie", "style": "bow", "col": "#1a1820"}]},
-    "lady": {"shape": "dress", "main": "#5a3a3a", "second": "#efe6d0", "accent": "#d8c8a0", "shoe": "#241a14", "hem": 0.03,
-      "hat": "bonnet", "hatCol": "#d8c8a0", "hatBand": "#5a3a3a", "hair": ["bun", "long", "wave"], "mustache": false, "glasses": 0.1,
-      "layers": [{"k": "collar", "style": "high", "col": "#efe6d0"}, {"k": "belt", "col": "#2a1a1a", "buckle": "#b8903a"}, {"k": "skirt", "col": "#5a3a3a", "from": -0.17, "pleats": true}]}
+ "era": "1910s",
+ "from": 1900,
+ "to": 1919,
+ "note": "Edwardian / early motor age (research: studio/period_db.py edwardian_1900s). Flat caps and bowlers, waistcoats with shirtsleeves, collarless work shirts, ankle-length skirts, aprons. Wool and cotton drill, muted browns, greys and oatmeal; no synthetic colours.",
+ "outfits": {
+  "factory_worker": {
+   "shape": "overalls",
+   "main": "#d9cfb4",
+   "second": "#4a4036",
+   "accent": "#6a4a2c",
+   "pants": "#4a3f34",
+   "shoe": "#2e221a",
+   "hat": "cap",
+   "hatCol": "#6a665c",
+   "hatBand": "#3a3830",
+   "hair": [
+    "part",
+    "buzz",
+    "kid"
+   ],
+   "mustache": 0.6,
+   "glasses": false,
+   "layers": [
+    {
+     "k": "shirt",
+     "col": "#d9cfb4",
+     "collar": "band"
+    },
+    {
+     "k": "trousers",
+     "col": "#4a3f34",
+     "from": -0.12,
+     "belt": "#2a1d1a"
+    },
+    {
+     "k": "braces",
+     "col": "#5a3a24"
+    },
+    {
+     "k": "plaid",
+     "col": "rgba(90,70,50,.22)"
+    }
+   ]
+  },
+  "foreman": {
+   "shape": "vest",
+   "main": "#efe6d0",
+   "second": "#efe6d0",
+   "accent": "#5a2a1c",
+   "pants": "#3a3a40",
+   "shoe": "#241a14",
+   "hat": "bowler",
+   "hatCol": "#3e3028",
+   "hatBand": "#1c1410",
+   "hair": [
+    "part",
+    "slick"
+   ],
+   "mustache": 0.8,
+   "glasses": 0.2,
+   "layers": [
+    {
+     "k": "shirt",
+     "col": "#efe6d0",
+     "collar": "high"
+    },
+    {
+     "k": "trousers",
+     "col": "#3a3a40",
+     "from": -0.09,
+     "belt": "#2a1d1a"
+    },
+    {
+     "k": "coat",
+     "col": "#4a4a52",
+     "open": 0.09,
+     "depth": 0.34,
+     "buttons": 5,
+     "to": -0.09
+    },
+    {
+     "k": "tie",
+     "style": "bow",
+     "col": "#5a2a1c"
+    }
+   ]
+  },
+  "gentleman": {
+   "shape": "suit",
+   "main": "#efe6d0",
+   "second": "#efe6d0",
+   "accent": "#1a1820",
+   "pants": "#3a3640",
+   "shoe": "#1a1618",
+   "hem": 0.08,
+   "hat": "bowler",
+   "hatCol": "#24201c",
+   "hatBand": "#3c3844",
+   "hair": [
+    "part",
+    "slick",
+    "bald"
+   ],
+   "mustache": 0.7,
+   "glasses": 0.2,
+   "layers": [
+    {
+     "k": "shirt",
+     "col": "#efe6d0",
+     "collar": "high"
+    },
+    {
+     "k": "coat",
+     "col": "#363440",
+     "open": 0.07,
+     "depth": 0.3,
+     "lapel": true,
+     "buttons": 3,
+     "to": 0.17
+    },
+    {
+     "k": "tie",
+     "style": "bow",
+     "col": "#1a1820"
+    }
+   ]
+  },
+  "lady": {
+   "shape": "dress",
+   "main": "#5a3a3a",
+   "second": "#efe6d0",
+   "accent": "#d8c8a0",
+   "shoe": "#241a14",
+   "hem": 0.03,
+   "hat": "bonnet",
+   "hatCol": "#d8c8a0",
+   "hatBand": "#5a3a3a",
+   "hair": [
+    "bun",
+    "long",
+    "wave"
+   ],
+   "mustache": false,
+   "glasses": 0.1,
+   "layers": [
+    {
+     "k": "collar",
+     "style": "high",
+     "col": "#efe6d0"
+    },
+    {
+     "k": "belt",
+     "col": "#2a1a1a",
+     "buckle": "#b8903a"
+    },
+    {
+     "k": "skirt",
+     "col": "#5a3a3a",
+     "from": -0.17,
+     "pleats": true
+    }
+   ]
+  },
+  "child": {
+   "shape": "kid",
+   "main": "#e8dcc0",
+   "second": "#e8dcc0",
+   "accent": "#5a2a1c",
+   "pants": "#4a4238",
+   "shoe": "#3a2a1e",
+   "hat": "cap",
+   "hatCol": "#6a665c",
+   "hatBand": "#241a14",
+   "hair": [
+    "kid",
+    "bob",
+    "pigtails",
+    "part"
+   ],
+   "mustache": false,
+   "glasses": 0.1,
+   "layers": [
+    {
+     "k": "shirt",
+     "col": "#e8dcc0",
+     "collar": "none"
+    },
+    {
+     "k": "trousers",
+     "col": "#4a4238",
+     "belt": "#2a1d1a",
+     "from": -0.1
+    },
+    {
+     "k": "braces",
+     "col": "#5a3a24"
+    }
+   ],
+   "body": {
+    "height": 0.66,
+    "head": 1.12,
+    "torso": 1.0
+   }
+  },
+  "scientist": {
+   "shape": "suit",
+   "main": "#f4f1e8",
+   "second": "#f4f1e8",
+   "accent": "#5a2a1c",
+   "pants": "#3c3a40",
+   "shoe": "#241a14",
+   "hat": null,
+   "hatCol": "#3a3430",
+   "hatBand": "#241a14",
+   "hair": [
+    "part",
+    "slick",
+    "wave",
+    "bald"
+   ],
+   "mustache": 0.4,
+   "glasses": 0.6,
+   "layers": [
+    {
+     "k": "shirt",
+     "col": "#efe9da",
+     "collar": "high"
+    },
+    {
+     "k": "trousers",
+     "col": "#3c3a40",
+     "belt": "#2a1d1a",
+     "from": -0.09
+    },
+    {
+     "k": "tie",
+     "col": "#3a2a4a"
+    },
+    {
+     "k": "coat",
+     "col": "#f6f4ee",
+     "open": 0.09,
+     "depth": 0.34,
+     "to": 0.2,
+     "lapel": true,
+     "buttons": 3
+    }
+   ],
+   "hem": 0.08
   }
+ }
 }

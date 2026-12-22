@@ -1,0 +1,262 @@
+{
+ "era": "1700s",
+ "from": 1700,
+ "to": 1839,
+ "note": "Long open coats over a buttoned waistcoat, white neckcloth, breeches read as dark trousers; gowns with fitted waist and white collar, aprons and caps for working women. Natural dyes: madder, indigo, walnut.",
+ "outfits": {
+  "gentleman": {
+   "shape": "suit",
+   "main": "#f0e8d6",
+   "second": "#f0e8d6",
+   "accent": "#5a2a1c",
+   "pants": "#3a3a44",
+   "shoe": "#1c1614",
+   "hat": null,
+   "hatCol": "#3a3430",
+   "hatBand": "#241a14",
+   "hair": [
+    "ponytail",
+    "wave"
+   ],
+   "mustache": false,
+   "glasses": 0.1,
+   "layers": [
+    {
+     "k": "shirt",
+     "col": "#f0e8d6",
+     "collar": "high"
+    },
+    {
+     "k": "trousers",
+     "col": "#3a3a44",
+     "belt": "#2a1d1a",
+     "from": -0.09
+    },
+    {
+     "k": "coat",
+     "col": "#8a7a50",
+     "open": 0.12,
+     "depth": 0.36,
+     "to": -0.06,
+     "lapel": false,
+     "buttons": 6
+    },
+    {
+     "k": "coat",
+     "col": "#34506a",
+     "open": 0.2,
+     "depth": 0.4,
+     "to": 0.2,
+     "lapel": true
+    },
+    {
+     "k": "scarf",
+     "col": "#f6f0e0"
+    }
+   ],
+   "hem": 0.08
+  },
+  "merchant": {
+   "shape": "suit",
+   "main": "#f0e8d6",
+   "second": "#f0e8d6",
+   "accent": "#5a2a1c",
+   "pants": "#4a3a2c",
+   "shoe": "#1c1614",
+   "hat": "top",
+   "hatCol": "#2c2622",
+   "hatBand": "#14100e",
+   "hair": [
+    "wave",
+    "ponytail"
+   ],
+   "mustache": false,
+   "glasses": 0.2,
+   "layers": [
+    {
+     "k": "shirt",
+     "col": "#f0e8d6",
+     "collar": "high"
+    },
+    {
+     "k": "trousers",
+     "col": "#4a3a2c",
+     "belt": "#2a1d1a",
+     "from": -0.09
+    },
+    {
+     "k": "coat",
+     "col": "#7a3430",
+     "open": 0.14,
+     "depth": 0.38,
+     "to": 0.2,
+     "lapel": true,
+     "buttons": 5
+    },
+    {
+     "k": "scarf",
+     "col": "#f6f0e0"
+    }
+   ],
+   "hem": 0.08
+  },
+  "worker": {
+   "shape": "vest",
+   "main": "#e4d6b8",
+   "second": "#e4d6b8",
+   "accent": "#5a2a1c",
+   "pants": "#5a4a38",
+   "shoe": "#2e221a",
+   "hat": "cap",
+   "hatCol": "#5a4a3a",
+   "hatBand": "#3a2e24",
+   "hair": [
+    "ponytail",
+    "wave",
+    "kid"
+   ],
+   "mustache": false,
+   "glasses": 0.2,
+   "layers": [
+    {
+     "k": "shirt",
+     "col": "#e4d6b8",
+     "collar": "band"
+    },
+    {
+     "k": "trousers",
+     "col": "#5a4a38",
+     "belt": "#2a1d1a",
+     "from": -0.09
+    },
+    {
+     "k": "coat",
+     "col": "#7a5a3a",
+     "open": 0.12,
+     "depth": 0.34,
+     "to": -0.09,
+     "lapel": false,
+     "buttons": 4
+    }
+   ]
+  },
+  "lady": {
+   "shape": "dress",
+   "main": "#5a6f9a",
+   "second": "#5a6f9a",
+   "accent": "#5a2a1c",
+   "pants": "#5a6f9a",
+   "shoe": "#241a14",
+   "hat": "bonnet",
+   "hatCol": "#f4ecd8",
+   "hatBand": "#5a6f9a",
+   "hair": [
+    "bun",
+    "wave"
+   ],
+   "mustache": false,
+   "glasses": 0.05,
+   "layers": [
+    {
+     "k": "collar",
+     "style": "high",
+     "col": "#f6f0e0"
+    },
+    {
+     "k": "belt",
+     "col": "#3a4a70",
+     "buckle": "#b8903a"
+    },
+    {
+     "k": "skirt",
+     "col": "#5a6f9a",
+     "pleats": true,
+     "from": -0.17
+    }
+   ],
+   "hem": 0.06
+  },
+  "maid": {
+   "shape": "dress",
+   "main": "#8a5a44",
+   "second": "#8a5a44",
+   "accent": "#5a2a1c",
+   "pants": "#8a5a44",
+   "shoe": "#241a14",
+   "hat": "bonnet",
+   "hatCol": "#f6f0e0",
+   "hatBand": "#d8ccb4",
+   "hair": [
+    "bun",
+    "long"
+   ],
+   "mustache": false,
+   "glasses": 0,
+   "layers": [
+    {
+     "k": "collar",
+     "style": "round",
+     "col": "#f6f0e0"
+    },
+    {
+     "k": "skirt",
+     "col": "#8a5a44",
+     "pleats": true,
+     "from": -0.17
+    },
+    {
+     "k": "apron",
+     "col": "#f4ecdc",
+     "from": -0.2
+    }
+   ],
+   "hem": 0.06
+  },
+  "child": {
+   "shape": "kid",
+   "main": "#e4d6b8",
+   "second": "#e4d6b8",
+   "accent": "#5a2a1c",
+   "pants": "#5a5040",
+   "shoe": "#2e221a",
+   "hat": null,
+   "hatCol": "#3a3430",
+   "hatBand": "#241a14",
+   "hair": [
+    "kid",
+    "bob",
+    "pigtails",
+    "part"
+   ],
+   "mustache": false,
+   "glasses": 0,
+   "layers": [
+    {
+     "k": "shirt",
+     "col": "#e4d6b8",
+     "collar": "none"
+    },
+    {
+     "k": "trousers",
+     "col": "#5a5040",
+     "belt": "#2a1d1a",
+     "from": -0.1
+    },
+    {
+     "k": "coat",
+     "col": "#6a7a5a",
+     "open": 0.12,
+     "depth": 0.34,
+     "to": -0.09,
+     "lapel": false,
+     "buttons": 3
+    }
+   ],
+   "body": {
+    "height": 0.66,
+    "head": 1.12,
+    "torso": 1.0
+   }
+  }
+ }
+}

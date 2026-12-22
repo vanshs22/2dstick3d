@@ -1,0 +1,2880 @@
+{
+ "source": "c0e522342372a95b35364286fc68f8df8e76ebe1",
+ "shots": [
+  {
+   "beat": 0,
+   "shot": 0,
+   "place": "hall",
+   "focus": "hoist",
+   "box": [
+    [
+     -1.58,
+     13.165,
+     0.0
+    ],
+    [
+     3.43,
+     14.89,
+     8.67
+    ]
+   ],
+   "people": {
+    "otis": {
+     "expr": "neutral",
+     "act": "proud",
+     "t": 0.4,
+     "pos": [
+      2.213,
+      14.04,
+      5.3
+     ],
+     "face": [
+      -0.787,
+      12.84
+     ]
+    },
+    "cutter": {
+     "expr": "neutral",
+     "act": "idle",
+     "roll": -8,
+     "hands": {
+      "R": {
+       "local": [
+        0.02,
+        1.12
+       ]
+      },
+      "L": {
+       "local": [
+        0.118,
+        0.981
+       ]
+      }
+     },
+     "grip": "fist",
+     "held": {
+      "kind": "axe",
+      "hand": "R",
+      "deg": -125,
+      "shaft": {
+       "R": [
+        0.02,
+        1.12
+       ],
+       "L": [
+        0.118,
+        0.981
+       ]
+      }
+     },
+     "action": "chop",
+     "phase": "anticipation",
+     "pos": [
+      2.78,
+      13.42,
+      5.25
+     ],
+     "face": [
+      1.0,
+      14.04
+     ]
+    },
+    "lady": {
+     "expr": "worried",
+     "act": "idle",
+     "t": 0.0,
+     "pos": [
+      -0.24,
+      10.8,
+      0.022
+     ],
+     "face": [
+      0.925,
+      14.028
+     ]
+    },
+    "gent": {
+     "expr": "worried",
+     "act": "idle",
+     "t": 0.37,
+     "pos": [
+      0.6,
+      10.8,
+      0.022
+     ],
+     "face": [
+      0.925,
+      14.028
+     ]
+    },
+    "rose": {
+     "expr": "worried",
+     "act": "idle",
+     "t": 0.74,
+     "pos": [
+      1.32,
+      10.8,
+      0.022
+     ],
+     "face": [
+      0.925,
+      14.028
+     ]
+    },
+    "dandy": {
+     "expr": "worried",
+     "act": "idle",
+     "t": 0.11,
+     "pos": [
+      2.04,
+      10.8,
+      -0.0
+     ],
+     "face": [
+      0.925,
+      14.028
+     ]
+    },
+    "kid": {
+     "expr": "worried",
+     "act": "idle",
+     "t": 0.48,
+     "pos": [
+      0.24,
+      9.96,
+      0.022
+     ],
+     "face": [
+      0.925,
+      14.028
+     ]
+    },
+    "porter": {
+     "expr": "worried",
+     "act": "idle",
+     "t": 0.85,
+     "pos": [
+      0.96,
+      9.96,
+      0.022
+     ],
+     "face": [
+      0.925,
+      14.028
+     ]
+    },
+    "showman": {
+     "expr": "worried",
+     "act": "idle",
+     "t": 0.22,
+     "pos": [
+      1.68,
+      9.96,
+      -0.0
+     ],
+     "face": [
+      0.925,
+      14.028
+     ]
+    },
+    "clerk": {
+     "expr": "worried",
+     "act": "idle",
+     "t": 0.59,
+     "pos": [
+      2.4,
+      9.96,
+      -0.0
+     ],
+     "face": [
+      0.925,
+      14.028
+     ]
+    }
+   },
+   "assets": [
+    {
+     "id": "hoist",
+     "kind": "hoist",
+     "at": [
+      0.0,
+      14.04
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {
+      "p": 4.9,
+      "rope": "taut"
+     }
+    }
+   ],
+   "cam": {
+    "loc": [
+     0.925,
+     -6.274,
+     5.399
+    ],
+    "target": [
+     0.925,
+     14.31,
+     9.727
+    ],
+    "lens": 15,
+    "fstop": 11,
+    "focus_on": [
+     0.925,
+     14.028,
+     4.335
+    ]
+   },
+   "to": {
+    "loc": [
+     0.925,
+     -3.688,
+     5.943
+    ]
+   },
+   "move": "push",
+   "score": 1.4,
+   "note": "rich 0.76 layers 1.00 biggest 0.46 near 0.00 sky 0.46 az 0",
+   "spec": {
+    "size": "EWS",
+    "focus": "hoist",
+    "who": {
+     "otis": {
+      "do": "proud",
+      "on": "hoist.deck",
+      "look": "away"
+     },
+     "cutter": {
+      "do": "chop",
+      "phase": "anticipation",
+      "on": "hoist.skirt",
+      "look": "hoist.rope"
+     }
+    },
+    "crowd": {
+     "ids": [
+      "lady",
+      "gent",
+      "rose",
+      "dandy",
+      "kid",
+      "porter",
+      "showman",
+      "clerk"
+     ],
+     "look": "hoist",
+     "expr": "worried"
+    },
+    "event": "a man stands on a raised platform in a great glass hall while a second man lifts an axe beside his rope",
+    "understand": "someone is about to do something dangerous on purpose"
+   }
+  },
+  {
+   "beat": 0,
+   "shot": 1,
+   "place": "hall",
+   "focus": "otis",
+   "box": [
+    [
+     1.813,
+     13.79,
+     5.6
+    ],
+    [
+     2.613,
+     14.29,
+     7.14
+    ]
+   ],
+   "people": {
+    "otis": {
+     "expr": "neutral",
+     "act": "point",
+     "t": 0.3,
+     "action": "point",
+     "phase": "main",
+     "pos": [
+      2.213,
+      14.04,
+      5.3
+     ],
+     "face": [
+      2.78,
+      13.42
+     ]
+    },
+    "cutter": {
+     "expr": "neutral",
+     "act": "idle",
+     "roll": -8,
+     "hands": {
+      "R": {
+       "local": [
+        0.02,
+        1.12
+       ]
+      },
+      "L": {
+       "local": [
+        0.118,
+        0.981
+       ]
+      }
+     },
+     "grip": "fist",
+     "held": {
+      "kind": "axe",
+      "hand": "R",
+      "deg": -125,
+      "shaft": {
+       "R": [
+        0.02,
+        1.12
+       ],
+       "L": [
+        0.118,
+        0.981
+       ]
+      }
+     },
+     "action": "chop",
+     "phase": "anticipation",
+     "pos": [
+      2.78,
+      13.42,
+      5.25
+     ],
+     "face": [
+      1.0,
+      14.04
+     ]
+    }
+   },
+   "assets": [
+    {
+     "id": "hoist",
+     "kind": "hoist",
+     "at": [
+      0.0,
+      14.04
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {
+      "p": 4.9,
+      "rope": "taut"
+     }
+    }
+   ],
+   "cam": {
+    "loc": [
+     7.33,
+     13.222,
+     6.43
+    ],
+    "target": [
+     2.48,
+     13.575,
+     6.345
+    ],
+    "lens": 35,
+    "fstop": 5.6,
+    "focus_on": [
+     2.213,
+     14.04,
+     6.57
+    ]
+   },
+   "to": null,
+   "move": "none",
+   "score": 1.08,
+   "note": "rich 0.99 layers 1.00 biggest 0.28 near 0.06 sky 0.28 az 84",
+   "spec": {
+    "at": "ordered",
+    "size": "TWO",
+    "who": {
+     "otis": {
+      "do": "point",
+      "on": "hoist.deck",
+      "look": "cutter"
+     },
+     "cutter": {
+      "do": "chop",
+      "phase": "anticipation",
+      "on": "hoist.skirt",
+      "look": "hoist.rope"
+     }
+    },
+    "event": "Otis points at the rope and the cutter holds his axe ready",
+    "understand": "he gives the order himself"
+   }
+  },
+  {
+   "beat": 1,
+   "shot": 0,
+   "place": "hall",
+   "focus": "crowd",
+   "box": [
+    [
+     -0.64,
+     9.71,
+     0.267
+    ],
+    [
+     2.8,
+     11.05,
+     1.862
+    ]
+   ],
+   "people": {
+    "lady": {
+     "expr": "worried",
+     "act": "idle",
+     "hands": {
+      "R": {
+       "local": [
+        0.1,
+        0.92
+       ]
+      },
+      "L": {
+       "local": [
+        -0.1,
+        0.92
+       ]
+      }
+     },
+     "grip": "open",
+     "roll": -5,
+     "action": "gasp",
+     "phase": "main",
+     "pos": [
+      -0.24,
+      10.8,
+      0.022
+     ],
+     "face": [
+      0.925,
+      14.028
+     ],
+     "t": 0.0
+    },
+    "gent": {
+     "expr": "shock",
+     "act": "idle",
+     "hands": {
+      "R": {
+       "local": [
+        0.1,
+        0.92
+       ]
+      },
+      "L": {
+       "local": [
+        -0.1,
+        0.92
+       ]
+      }
+     },
+     "grip": "open",
+     "roll": -5,
+     "action": "gasp",
+     "phase": "main",
+     "pos": [
+      0.6,
+      10.8,
+      0.022
+     ],
+     "face": [
+      0.925,
+      14.028
+     ],
+     "t": 0.37
+    },
+    "rose": {
+     "expr": "surprised",
+     "act": "idle",
+     "hands": {
+      "R": {
+       "local": [
+        0.1,
+        0.92
+       ]
+      },
+      "L": {
+       "local": [
+        -0.1,
+        0.92
+       ]
+      }
+     },
+     "grip": "open",
+     "roll": -5,
+     "action": "gasp",
+     "phase": "main",
+     "pos": [
+      1.32,
+      10.8,
+      0.022
+     ],
+     "face": [
+      0.925,
+      14.028
+     ],
+     "t": 0.74
+    },
+    "dandy": {
+     "expr": "worried",
+     "act": "idle",
+     "hands": {
+      "R": {
+       "local": [
+        0.1,
+        0.92
+       ]
+      },
+      "L": {
+       "local": [
+        -0.1,
+        0.92
+       ]
+      }
+     },
+     "grip": "open",
+     "roll": -5,
+     "action": "gasp",
+     "phase": "main",
+     "pos": [
+      2.04,
+      10.8,
+      -0.0
+     ],
+     "face": [
+      0.925,
+      14.028
+     ],
+     "t": 0.11
+    },
+    "kid": {
+     "expr": "shock",
+     "act": "idle",
+     "hands": {
+      "R": {
+       "local": [
+        0.1,
+        0.92
+       ]
+      },
+      "L": {
+       "local": [
+        -0.1,
+        0.92
+       ]
+      }
+     },
+     "grip": "open",
+     "roll": -5,
+     "action": "gasp",
+     "phase": "main",
+     "pos": [
+      0.24,
+      9.96,
+      0.022
+     ],
+     "face": [
+      0.925,
+      14.028
+     ],
+     "t": 0.48
+    },
+    "porter": {
+     "expr": "surprised",
+     "act": "idle",
+     "hands": {
+      "R": {
+       "local": [
+        0.1,
+        0.92
+       ]
+      },
+      "L": {
+       "local": [
+        -0.1,
+        0.92
+       ]
+      }
+     },
+     "grip": "open",
+     "roll": -5,
+     "action": "gasp",
+     "phase": "main",
+     "pos": [
+      0.96,
+      9.96,
+      0.022
+     ],
+     "face": [
+      0.925,
+      14.028
+     ],
+     "t": 0.85
+    },
+    "showman": {
+     "expr": "worried",
+     "act": "idle",
+     "hands": {
+      "R": {
+       "local": [
+        0.1,
+        0.92
+       ]
+      },
+      "L": {
+       "local": [
+        -0.1,
+        0.92
+       ]
+      }
+     },
+     "grip": "open",
+     "roll": -5,
+     "action": "gasp",
+     "phase": "main",
+     "pos": [
+      1.68,
+      9.96,
+      -0.0
+     ],
+     "face": [
+      0.925,
+      14.028
+     ],
+     "t": 0.22
+    },
+    "clerk": {
+     "expr": "shock",
+     "act": "idle",
+     "hands": {
+      "R": {
+       "local": [
+        0.1,
+        0.92
+       ]
+      },
+      "L": {
+       "local": [
+        -0.1,
+        0.92
+       ]
+      }
+     },
+     "grip": "open",
+     "roll": -5,
+     "action": "gasp",
+     "phase": "main",
+     "pos": [
+      2.4,
+      9.96,
+      -0.0
+     ],
+     "face": [
+      0.925,
+      14.028
+     ],
+     "t": 0.59
+    }
+   },
+   "assets": [
+    {
+     "id": "hoist",
+     "kind": "hoist",
+     "at": [
+      0.0,
+      14.04
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {
+      "p": 4.9,
+      "rope": "taut"
+     }
+    }
+   ],
+   "cam": {
+    "loc": [
+     3.585,
+     22.166,
+     1.275
+    ],
+    "target": [
+     1.08,
+     10.38,
+     1.064
+    ],
+    "lens": 38,
+    "fstop": 4,
+    "focus_on": [
+     1.08,
+     10.38,
+     1.064
+    ]
+   },
+   "to": null,
+   "move": "none",
+   "score": 0.91,
+   "note": "rich 0.83 layers 1.00 biggest 0.30 near 0.12 sky 0.21 az 168",
+   "spec": {
+    "size": "MS",
+    "name": "faces",
+    "focus": "crowd",
+    "crowd": {
+     "ids": [
+      "lady",
+      "gent",
+      "rose",
+      "dandy",
+      "kid",
+      "porter",
+      "showman",
+      "clerk"
+     ],
+     "look": "hoist",
+     "do": "gasp",
+     "expr": [
+      "worried",
+      "shock",
+      "surprised"
+     ]
+    },
+    "angle": "front",
+    "event": "faces in the crowd look up and nobody moves",
+    "understand": "the danger is real to them"
+   }
+  },
+  {
+   "beat": 1,
+   "shot": 1,
+   "place": "warehouse",
+   "focus": "bad",
+   "box": [
+    [
+     -2.725,
+     6.847,
+     0.0
+    ],
+    [
+     2.68,
+     10.697,
+     5.57
+    ]
+   ],
+   "people": {
+    "hand": {
+     "expr": "shock",
+     "act": "shrug",
+     "roll": -9,
+     "action": "react",
+     "phase": "main",
+     "pos": [
+      0.0,
+      9.04,
+      0.008
+     ],
+     "face": [
+      -0.023,
+      8.772
+     ]
+    }
+   },
+   "assets": [
+    {
+     "id": "bad",
+     "kind": "hoist",
+     "at": [
+      0.0,
+      9.04
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {
+      "p": 2.3,
+      "h": 5.3,
+      "rope": "broken",
+      "safety": false,
+      "staging": false,
+      "load": 4
+     }
+    }
+   ],
+   "cam": {
+    "loc": [
+     -0.023,
+     1.779,
+     2.173
+    ],
+    "target": [
+     -0.023,
+     8.715,
+     3.438
+    ],
+    "lens": 16,
+    "fstop": 7,
+    "focus_on": [
+     -0.023,
+     8.772,
+     2.785
+    ]
+   },
+   "to": null,
+   "move": "none",
+   "score": 1.25,
+   "note": "rich 1.08 layers 0.50 biggest 0.22 near 0.00 sky 0.00 az 0",
+   "spec": {
+    "at": "hoist",
+    "place": "warehouse",
+    "size": "LOW",
+    "focus": "bad",
+    "who": {
+     "hand": {
+      "do": "react",
+      "look": "bad"
+     }
+    },
+    "craft": [
+     "dutch_angle",
+     "muted_memory"
+    ],
+    "event": "the rope parts and the loaded platform falls past a worker who throws himself back",
+    "understand": "what a broken rope means"
+   }
+  },
+  {
+   "beat": 2,
+   "shot": 0,
+   "place": "warehouse",
+   "focus": "bad",
+   "box": [
+    [
+     -1.89,
+     6.987,
+     -0.055
+    ],
+    [
+     2.68,
+     9.89,
+     5.57
+    ]
+   ],
+   "people": {
+    "hand": {
+     "expr": "shock",
+     "act": "idle",
+     "hands": {
+      "R": {
+       "local": [
+        0.1,
+        0.92
+       ]
+      },
+      "L": {
+       "local": [
+        -0.1,
+        0.92
+       ]
+      }
+     },
+     "grip": "open",
+     "roll": -5,
+     "action": "gasp",
+     "phase": "main",
+     "pos": [
+      0.0,
+      9.04,
+      0.008
+     ],
+     "face": [
+      0.395,
+      8.438
+     ]
+    }
+   },
+   "assets": [
+    {
+     "id": "bad",
+     "kind": "hoist",
+     "at": [
+      0.0,
+      9.04
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {
+      "p": 0.16,
+      "h": 5.3,
+      "rope": "broken",
+      "safety": false,
+      "staging": false,
+      "load": 5
+     }
+    }
+   ],
+   "cam": {
+    "loc": [
+     5.579,
+     1.304,
+     4.956
+    ],
+    "target": [
+     0.234,
+     8.66,
+     3.855
+    ],
+    "lens": 16,
+    "fstop": 8,
+    "focus_on": [
+     0.395,
+     8.438,
+     2.757
+    ]
+   },
+   "to": null,
+   "move": "none",
+   "score": 1.12,
+   "note": "rich 0.92 layers 0.75 biggest 0.35 near 0.20 sky 0.00 az 36",
+   "spec": {
+    "size": "WS",
+    "focus": "bad",
+    "state": {
+     "bad": {
+      "p": 0.16,
+      "load": 5
+     }
+    },
+    "who": {
+     "hand": {
+      "do": "gasp",
+      "look": "bad"
+     }
+    },
+    "craft": [
+     "muted_memory"
+    ],
+    "event": "the platform lies smashed under burst crates and the worker stares at it",
+    "understand": "nobody would survive this"
+   }
+  },
+  {
+   "beat": 3,
+   "shot": 0,
+   "place": "hall",
+   "focus": "otis",
+   "box": [
+    [
+     1.813,
+     13.79,
+     5.9
+    ],
+    [
+     2.613,
+     14.29,
+     7.12
+    ]
+   ],
+   "people": {
+    "otis": {
+     "expr": "smirk",
+     "act": "idle",
+     "t": 0.39,
+     "pos": [
+      2.213,
+      14.04,
+      5.3
+     ],
+     "face": [
+      -0.787,
+      12.84
+     ]
+    }
+   },
+   "assets": [
+    {
+     "id": "hoist",
+     "kind": "hoist",
+     "at": [
+      0.0,
+      14.04
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {
+      "p": 4.9,
+      "rope": "taut"
+     }
+    }
+   ],
+   "cam": {
+    "loc": [
+     0.602,
+     11.823,
+     6.558
+    ],
+    "target": [
+     2.135,
+     14.096,
+     6.51
+    ],
+    "lens": 32,
+    "fstop": 3.2,
+    "focus_on": [
+     2.213,
+     14.04,
+     6.57
+    ]
+   },
+   "to": null,
+   "move": "none",
+   "score": 1.12,
+   "note": "rich 0.93 layers 0.75 biggest 0.22 near 0.00 sky 0.22 az 324",
+   "spec": {
+    "size": "MCU",
+    "who": {
+     "otis": {
+      "do": "idle",
+      "on": "hoist.deck",
+      "expr": "smirk",
+      "look": "away"
+     }
+    },
+    "event": "Otis looks out over the hall with a small smile",
+    "understand": "he knows something they do not"
+   }
+  },
+  {
+   "beat": 3,
+   "shot": 1,
+   "place": "hall",
+   "focus": "otis",
+   "box": [
+    [
+     1.813,
+     13.79,
+     5.7
+    ],
+    [
+     2.613,
+     14.29,
+     7.14
+    ]
+   ],
+   "people": {
+    "otis": {
+     "expr": "neutral",
+     "act": "idle",
+     "t": 0.39,
+     "pos": [
+      2.213,
+      14.04,
+      5.3
+     ],
+     "face": [
+      -0.787,
+      12.84
+     ]
+    },
+    "lady": {
+     "expr": "neutral",
+     "act": "idle",
+     "t": 0.0,
+     "pos": [
+      -0.24,
+      10.8,
+      0.022
+     ],
+     "face": [
+      0.925,
+      14.028
+     ]
+    },
+    "gent": {
+     "expr": "neutral",
+     "act": "idle",
+     "t": 0.37,
+     "pos": [
+      0.6,
+      10.8,
+      0.022
+     ],
+     "face": [
+      0.925,
+      14.028
+     ]
+    },
+    "rose": {
+     "expr": "neutral",
+     "act": "idle",
+     "t": 0.74,
+     "pos": [
+      1.32,
+      10.8,
+      0.022
+     ],
+     "face": [
+      0.925,
+      14.028
+     ]
+    },
+    "dandy": {
+     "expr": "neutral",
+     "act": "idle",
+     "t": 0.11,
+     "pos": [
+      2.04,
+      10.8,
+      -0.0
+     ],
+     "face": [
+      0.925,
+      14.028
+     ]
+    },
+    "kid": {
+     "expr": "neutral",
+     "act": "idle",
+     "t": 0.48,
+     "pos": [
+      0.24,
+      9.96,
+      0.022
+     ],
+     "face": [
+      0.925,
+      14.028
+     ]
+    },
+    "porter": {
+     "expr": "neutral",
+     "act": "idle",
+     "t": 0.85,
+     "pos": [
+      0.96,
+      9.96,
+      0.022
+     ],
+     "face": [
+      0.925,
+      14.028
+     ]
+    },
+    "showman": {
+     "expr": "neutral",
+     "act": "idle",
+     "t": 0.22,
+     "pos": [
+      1.68,
+      9.96,
+      -0.0
+     ],
+     "face": [
+      0.925,
+      14.028
+     ]
+    },
+    "clerk": {
+     "expr": "neutral",
+     "act": "idle",
+     "t": 0.59,
+     "pos": [
+      2.4,
+      9.96,
+      -0.0
+     ],
+     "face": [
+      0.925,
+      14.028
+     ]
+    }
+   },
+   "assets": [
+    {
+     "id": "hoist",
+     "kind": "hoist",
+     "at": [
+      0.0,
+      14.04
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {
+      "p": 4.9,
+      "rope": "taut"
+     }
+    }
+   ],
+   "cam": {
+    "loc": [
+     5.125,
+     13.734,
+     6.267
+    ],
+    "target": [
+     2.201,
+     13.923,
+     6.42
+    ],
+    "lens": 28,
+    "fstop": 4.5,
+    "focus_on": [
+     2.213,
+     14.04,
+     6.57
+    ]
+   },
+   "to": null,
+   "move": "none",
+   "score": 1.07,
+   "note": "rich 0.90 layers 1.00 biggest 0.36 near 0.00 sky 0.36 az 84",
+   "spec": {
+    "at": "built",
+    "size": "OTS",
+    "focus": "otis",
+    "angle": "behind",
+    "who": {
+     "otis": {
+      "do": "idle",
+      "on": "hoist.deck",
+      "look": "away"
+     }
+    },
+    "crowd": {
+     "ids": [
+      "lady",
+      "gent",
+      "rose",
+      "dandy",
+      "kid",
+      "porter",
+      "showman",
+      "clerk"
+     ],
+     "look": "hoist"
+    },
+    "event": "from behind his shoulder the whole crowd looks up at him",
+    "understand": "they see a man and a rope, not the device"
+   }
+  },
+  {
+   "beat": 4,
+   "shot": 0,
+   "place": "hall",
+   "focus": "hoist.spring",
+   "box": [
+    [
+     -1.022,
+     13.965,
+     7.378
+    ],
+    [
+     1.022,
+     14.115,
+     7.663
+    ]
+   ],
+   "people": {},
+   "assets": [
+    {
+     "id": "hoist",
+     "kind": "hoist",
+     "at": [
+      0.0,
+      14.04
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {
+      "p": 4.9,
+      "rope": "taut"
+     }
+    }
+   ],
+   "cam": {
+    "loc": [
+     0.0,
+     7.033,
+     8.01
+    ],
+    "target": [
+     0.0,
+     14.04,
+     7.521
+    ],
+    "lens": 40,
+    "fstop": 2.8,
+    "focus_on": [
+     0.0,
+     14.04,
+     7.521
+    ]
+   },
+   "to": null,
+   "move": "none",
+   "score": 1.31,
+   "note": "rich 0.86 layers 0.75 biggest 0.30 near 0.00 sky 0.30 az 0",
+   "spec": {
+    "size": "CU",
+    "focus": "hoist.spring",
+    "name": "spring",
+    "event": "the bowed spring sits on the crossbeam with the rope pulling at its middle",
+    "understand": "this is the hidden device"
+   }
+  },
+  {
+   "beat": 5,
+   "shot": 0,
+   "place": "hall",
+   "focus": "hoist.clamp",
+   "box": [
+    [
+     -0.441,
+     13.965,
+     7.457
+    ],
+    [
+     0.441,
+     14.115,
+     7.697
+    ]
+   ],
+   "people": {},
+   "assets": [
+    {
+     "id": "hoist",
+     "kind": "hoist",
+     "at": [
+      0.0,
+      14.04
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {
+      "p": 4.9,
+      "rope": "taut"
+     }
+    }
+   ],
+   "cam": {
+    "loc": [
+     1.425,
+     10.84,
+     8.45
+    ],
+    "target": [
+     0.0,
+     14.04,
+     7.577
+    ],
+    "lens": 50,
+    "fstop": 4,
+    "focus_on": [
+     0.0,
+     14.04,
+     7.577
+    ]
+   },
+   "to": null,
+   "move": "none",
+   "score": 1.33,
+   "note": "rich 1.01 layers 0.50 biggest 0.22 near 0.00 sky 0.12 az 24",
+   "spec": {
+    "size": "ECU",
+    "focus": "hoist.clamp",
+    "move": "tilt",
+    "event": "the tight rope pulls the middle of the spring up and holds it bent",
+    "understand": "rope tight means spring bent"
+   }
+  },
+  {
+   "beat": 5,
+   "shot": 1,
+   "place": "hall",
+   "focus": "hoist.pawl",
+   "box": [
+    [
+     -1.033,
+     13.98,
+     7.379
+    ],
+    [
+     1.033,
+     14.1,
+     7.441
+    ]
+   ],
+   "people": {},
+   "assets": [
+    {
+     "id": "hoist",
+     "kind": "hoist",
+     "at": [
+      0.0,
+      14.04
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {
+      "p": 4.9,
+      "rope": "taut"
+     }
+    }
+   ],
+   "cam": {
+    "loc": [
+     0.0,
+     5.987,
+     7.973
+    ],
+    "target": [
+     0.0,
+     14.04,
+     7.41
+    ],
+    "lens": 50,
+    "fstop": 4,
+    "focus_on": [
+     0.0,
+     14.04,
+     7.41
+    ]
+   },
+   "to": {
+    "loc": [
+     0.0,
+     7.034,
+     7.9
+    ]
+   },
+   "move": "push",
+   "score": 1.23,
+   "note": "rich 0.87 layers 0.50 biggest 0.34 near 0.00 sky 0.34 az 0",
+   "spec": {
+    "at": "rails",
+    "size": "ECU",
+    "focus": "hoist.pawl",
+    "name": "catch",
+    "event": "iron teeth run up the rail and the red catch waits beside them",
+    "understand": "there is something to bite into"
+   }
+  },
+  {
+   "beat": 6,
+   "shot": 0,
+   "place": "hall",
+   "focus": "cutter",
+   "box": [
+    [
+     2.38,
+     13.17,
+     5.61
+    ],
+    [
+     3.18,
+     13.67,
+     7.09
+    ]
+   ],
+   "people": {
+    "cutter": {
+     "expr": "angry",
+     "act": "idle",
+     "roll": 6,
+     "hands": {
+      "R": {
+       "local": [
+        0.3,
+        1.0
+       ]
+      },
+      "L": {
+       "local": [
+        0.161,
+        0.902
+       ]
+      }
+     },
+     "grip": "fist",
+     "held": {
+      "kind": "axe",
+      "hand": "R",
+      "deg": -35,
+      "shaft": {
+       "R": [
+        0.3,
+        1.0
+       ],
+       "L": [
+        0.161,
+        0.902
+       ]
+      }
+     },
+     "action": "chop",
+     "phase": "main",
+     "pos": [
+      2.78,
+      13.42,
+      5.25
+     ],
+     "face": [
+      1.0,
+      14.04
+     ]
+    }
+   },
+   "assets": [
+    {
+     "id": "hoist",
+     "kind": "hoist",
+     "at": [
+      0.0,
+      14.04
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {
+      "p": 4.9,
+      "rope": "taut"
+     }
+    }
+   ],
+   "cam": {
+    "loc": [
+     1.005,
+     15.018,
+     6.392
+    ],
+    "target": [
+     2.716,
+     13.349,
+     6.35
+    ],
+    "lens": 28,
+    "fstop": 4,
+    "focus_on": [
+     2.78,
+     13.42,
+     6.52
+    ]
+   },
+   "to": null,
+   "move": "none",
+   "score": 1.22,
+   "note": "rich 0.94 layers 1.00 biggest 0.22 near 0.00 sky 0.22 az 228",
+   "spec": {
+    "size": "MS",
+    "who": {
+     "cutter": {
+      "do": "chop",
+      "phase": "main",
+      "on": "hoist.skirt",
+      "look": "hoist.rope",
+      "expr": "angry"
+     }
+    },
+    "event": "the cutter swings the axe down toward the rope",
+    "understand": "no way back"
+   }
+  },
+  {
+   "beat": 7,
+   "shot": 0,
+   "place": "hall",
+   "focus": "cutter",
+   "box": [
+    [
+     2.38,
+     13.17,
+     5.85
+    ],
+    [
+     3.18,
+     13.67,
+     7.07
+    ]
+   ],
+   "people": {
+    "cutter": {
+     "expr": "angry",
+     "act": "lean",
+     "roll": 12,
+     "hands": {
+      "R": {
+       "local": [
+        0.38,
+        0.82
+       ]
+      },
+      "L": {
+       "local": [
+        0.212,
+        0.844
+       ]
+      }
+     },
+     "grip": "fist",
+     "held": {
+      "kind": "axe",
+      "hand": "R",
+      "deg": 8,
+      "shaft": {
+       "R": [
+        0.38,
+        0.82
+       ],
+       "L": [
+        0.212,
+        0.844
+       ]
+      }
+     },
+     "action": "chop",
+     "phase": "contact",
+     "pos": [
+      2.78,
+      13.42,
+      5.25
+     ],
+     "face": [
+      1.061,
+      14.04
+     ]
+    }
+   },
+   "assets": [
+    {
+     "id": "hoist",
+     "kind": "hoist",
+     "at": [
+      0.0,
+      14.04
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {
+      "p": 4.9,
+      "rope": "cut"
+     }
+    }
+   ],
+   "cam": {
+    "loc": [
+     1.248,
+     14.8,
+     6.496
+    ],
+    "target": [
+     2.716,
+     13.348,
+     6.46
+    ],
+    "lens": 24,
+    "fstop": 3.2,
+    "focus_on": [
+     2.78,
+     13.42,
+     6.52
+    ]
+   },
+   "to": null,
+   "move": "none",
+   "score": 1.19,
+   "note": "rich 0.97 layers 1.00 biggest 0.22 near 0.00 sky 0.22 az 228",
+   "spec": {
+    "size": "MCU",
+    "state": {
+     "hoist": {
+      "rope": "cut"
+     }
+    },
+    "craft": [
+     "smash_cut"
+    ],
+    "who": {
+     "cutter": {
+      "do": "chop",
+      "phase": "contact",
+      "on": "hoist.skirt",
+      "look": "hoist.rope",
+      "expr": "angry"
+     }
+    },
+    "event": "the axe goes through and the rope ends spring apart",
+    "understand": "it is done"
+   }
+  },
+  {
+   "beat": 7,
+   "shot": 1,
+   "place": "hall",
+   "focus": "otis",
+   "box": [
+    [
+     1.813,
+     13.79,
+     5.3
+    ],
+    [
+     2.613,
+     14.29,
+     7.16
+    ]
+   ],
+   "people": {
+    "otis": {
+     "expr": "shock",
+     "act": "cheer",
+     "dz": 0.14,
+     "t": 0.3,
+     "action": "drop",
+     "phase": "main",
+     "pos": [
+      2.213,
+      14.04,
+      5.3
+     ],
+     "face": [
+      -0.787,
+      12.84
+     ]
+    },
+    "lady": {
+     "expr": "shock",
+     "act": "idle",
+     "hands": {
+      "R": {
+       "local": [
+        0.1,
+        0.92
+       ]
+      },
+      "L": {
+       "local": [
+        -0.1,
+        0.92
+       ]
+      }
+     },
+     "grip": "open",
+     "roll": -5,
+     "action": "gasp",
+     "phase": "main",
+     "pos": [
+      -0.24,
+      10.8,
+      0.022
+     ],
+     "face": [
+      0.925,
+      14.028
+     ],
+     "t": 0.0
+    },
+    "gent": {
+     "expr": "shock",
+     "act": "idle",
+     "hands": {
+      "R": {
+       "local": [
+        0.1,
+        0.92
+       ]
+      },
+      "L": {
+       "local": [
+        -0.1,
+        0.92
+       ]
+      }
+     },
+     "grip": "open",
+     "roll": -5,
+     "action": "gasp",
+     "phase": "main",
+     "pos": [
+      0.6,
+      10.8,
+      0.022
+     ],
+     "face": [
+      0.925,
+      14.028
+     ],
+     "t": 0.37
+    },
+    "rose": {
+     "expr": "shock",
+     "act": "idle",
+     "hands": {
+      "R": {
+       "local": [
+        0.1,
+        0.92
+       ]
+      },
+      "L": {
+       "local": [
+        -0.1,
+        0.92
+       ]
+      }
+     },
+     "grip": "open",
+     "roll": -5,
+     "action": "gasp",
+     "phase": "main",
+     "pos": [
+      1.32,
+      10.8,
+      0.022
+     ],
+     "face": [
+      0.925,
+      14.028
+     ],
+     "t": 0.74
+    },
+    "dandy": {
+     "expr": "shock",
+     "act": "idle",
+     "hands": {
+      "R": {
+       "local": [
+        0.1,
+        0.92
+       ]
+      },
+      "L": {
+       "local": [
+        -0.1,
+        0.92
+       ]
+      }
+     },
+     "grip": "open",
+     "roll": -5,
+     "action": "gasp",
+     "phase": "main",
+     "pos": [
+      2.04,
+      10.8,
+      -0.0
+     ],
+     "face": [
+      0.925,
+      14.028
+     ],
+     "t": 0.11
+    },
+    "kid": {
+     "expr": "shock",
+     "act": "idle",
+     "hands": {
+      "R": {
+       "local": [
+        0.1,
+        0.92
+       ]
+      },
+      "L": {
+       "local": [
+        -0.1,
+        0.92
+       ]
+      }
+     },
+     "grip": "open",
+     "roll": -5,
+     "action": "gasp",
+     "phase": "main",
+     "pos": [
+      0.24,
+      9.96,
+      0.022
+     ],
+     "face": [
+      0.925,
+      14.028
+     ],
+     "t": 0.48
+    },
+    "porter": {
+     "expr": "shock",
+     "act": "idle",
+     "hands": {
+      "R": {
+       "local": [
+        0.1,
+        0.92
+       ]
+      },
+      "L": {
+       "local": [
+        -0.1,
+        0.92
+       ]
+      }
+     },
+     "grip": "open",
+     "roll": -5,
+     "action": "gasp",
+     "phase": "main",
+     "pos": [
+      0.96,
+      9.96,
+      0.022
+     ],
+     "face": [
+      0.925,
+      14.028
+     ],
+     "t": 0.85
+    },
+    "showman": {
+     "expr": "shock",
+     "act": "idle",
+     "hands": {
+      "R": {
+       "local": [
+        0.1,
+        0.92
+       ]
+      },
+      "L": {
+       "local": [
+        -0.1,
+        0.92
+       ]
+      }
+     },
+     "grip": "open",
+     "roll": -5,
+     "action": "gasp",
+     "phase": "main",
+     "pos": [
+      1.68,
+      9.96,
+      -0.0
+     ],
+     "face": [
+      0.925,
+      14.028
+     ],
+     "t": 0.22
+    },
+    "clerk": {
+     "expr": "shock",
+     "act": "idle",
+     "hands": {
+      "R": {
+       "local": [
+        0.1,
+        0.92
+       ]
+      },
+      "L": {
+       "local": [
+        -0.1,
+        0.92
+       ]
+      }
+     },
+     "grip": "open",
+     "roll": -5,
+     "action": "gasp",
+     "phase": "main",
+     "pos": [
+      2.4,
+      9.96,
+      -0.0
+     ],
+     "face": [
+      0.925,
+      14.028
+     ],
+     "t": 0.59
+    }
+   },
+   "assets": [
+    {
+     "id": "hoist",
+     "kind": "hoist",
+     "at": [
+      0.0,
+      14.04
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {
+      "p": 4.9,
+      "rope": "cut"
+     }
+    }
+   ],
+   "cam": {
+    "loc": [
+     0.805,
+     10.877,
+     6.29
+    ],
+    "target": [
+     2.215,
+     14.045,
+     6.575
+    ],
+    "lens": 20,
+    "fstop": 8,
+    "focus_on": [
+     2.213,
+     14.04,
+     6.57
+    ]
+   },
+   "to": null,
+   "move": "none",
+   "score": 1.33,
+   "note": "rich 1.02 layers 0.75 biggest 0.27 near 0.00 sky 0.27 az 336",
+   "spec": {
+    "at": "platform",
+    "size": "WS",
+    "focus": "otis",
+    "who": {
+     "otis": {
+      "do": "drop:main",
+      "on": "hoist.deck",
+      "look": "away"
+     }
+    },
+    "crowd": {
+     "ids": [
+      "lady",
+      "gent",
+      "rose",
+      "dandy",
+      "kid",
+      "porter",
+      "showman",
+      "clerk"
+     ],
+     "look": "hoist",
+     "do": "gasp",
+     "expr": "shock"
+    },
+    "event": "the platform drops and Otis lifts off the boards",
+    "understand": "he is falling"
+   }
+  },
+  {
+   "beat": 7,
+   "shot": 2,
+   "place": "hall",
+   "focus": "otis",
+   "box": [
+    [
+     1.813,
+     13.79,
+     5.66
+    ],
+    [
+     2.613,
+     14.29,
+     7.14
+    ]
+   ],
+   "people": {
+    "otis": {
+     "expr": "shock",
+     "act": "idle",
+     "hands": {
+      "R": {
+       "local": [
+        0.36,
+        0.58
+       ]
+      },
+      "L": {
+       "local": [
+        -0.36,
+        0.58
+       ]
+      }
+     },
+     "grip": "open",
+     "action": "drop",
+     "phase": "contact",
+     "pos": [
+      2.213,
+      14.04,
+      5.3
+     ],
+     "face": [
+      -0.787,
+      12.84
+     ]
+    }
+   },
+   "assets": [
+    {
+     "id": "hoist",
+     "kind": "hoist",
+     "at": [
+      0.0,
+      14.04
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {
+      "p": 4.83,
+      "rope": "cut"
+     }
+    }
+   ],
+   "cam": {
+    "loc": [
+     0.786,
+     12.076,
+     6.442
+    ],
+    "target": [
+     2.134,
+     14.097,
+     6.4
+    ],
+    "lens": 28,
+    "fstop": 4,
+    "focus_on": [
+     2.213,
+     14.04,
+     6.57
+    ]
+   },
+   "to": null,
+   "move": "none",
+   "score": 1.11,
+   "note": "rich 0.92 layers 0.75 biggest 0.21 near 0.00 sky 0.20 az 324",
+   "spec": {
+    "at": "inches",
+    "size": "MS",
+    "state": {
+     "hoist": {
+      "p": 4.83
+     }
+    },
+    "who": {
+     "otis": {
+      "do": "drop:contact",
+      "on": "hoist.deck",
+      "look": "away"
+     }
+    },
+    "event": "the platform stops dead and he lands with bent knees",
+    "understand": "it held"
+   }
+  },
+  {
+   "beat": 8,
+   "shot": 0,
+   "place": "hall",
+   "focus": "hoist.pawl",
+   "box": [
+    [
+     -1.153,
+     13.98,
+     7.359
+    ],
+    [
+     1.153,
+     14.1,
+     7.421
+    ]
+   ],
+   "people": {},
+   "assets": [
+    {
+     "id": "hoist",
+     "kind": "hoist",
+     "at": [
+      0.0,
+      14.04
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {
+      "p": 4.83,
+      "rope": "cut"
+     }
+    }
+   ],
+   "cam": {
+    "loc": [
+     0.0,
+     5.987,
+     7.973
+    ],
+    "target": [
+     0.0,
+     14.04,
+     7.41
+    ],
+    "lens": 50,
+    "fstop": 4,
+    "focus_on": [
+     0.0,
+     14.04,
+     7.39
+    ]
+   },
+   "to": null,
+   "move": "none",
+   "score": 0.0,
+   "note": "camera of catch",
+   "spec": {
+    "size": "ECU",
+    "same": "catch",
+    "focus": "hoist.pawl",
+    "event": "the same view: the red catch is jammed in the teeth",
+    "understand": "no rope, no bend, so the catch bites"
+   }
+  },
+  {
+   "beat": 8,
+   "shot": 1,
+   "place": "hall",
+   "focus": "hoist.spring",
+   "box": [
+    [
+     -1.107,
+     13.965,
+     7.267
+    ],
+    [
+     1.107,
+     14.115,
+     7.433
+    ]
+   ],
+   "people": {},
+   "assets": [
+    {
+     "id": "hoist",
+     "kind": "hoist",
+     "at": [
+      0.0,
+      14.04
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {
+      "p": 4.83,
+      "rope": "cut"
+     }
+    }
+   ],
+   "cam": {
+    "loc": [
+     0.0,
+     7.033,
+     8.01
+    ],
+    "target": [
+     0.0,
+     14.04,
+     7.521
+    ],
+    "lens": 40,
+    "fstop": 2.8,
+    "focus_on": [
+     0.0,
+     14.04,
+     7.35
+    ]
+   },
+   "to": null,
+   "move": "none",
+   "score": 0.0,
+   "note": "camera of spring",
+   "spec": {
+    "at": "straight",
+    "size": "CU",
+    "same": "spring",
+    "focus": "hoist.spring",
+    "event": "the whole spring lies straight with the dead rope hanging loose above it",
+    "understand": "the spring snapped flat"
+   }
+  },
+  {
+   "beat": 9,
+   "shot": 0,
+   "place": "hall",
+   "focus": "otis",
+   "box": [
+    [
+     1.813,
+     13.79,
+     5.3
+    ],
+    [
+     2.613,
+     14.29,
+     7.16
+    ]
+   ],
+   "people": {
+    "otis": {
+     "expr": "happy",
+     "act": "present",
+     "t": 0.4,
+     "pos": [
+      2.213,
+      14.04,
+      5.3
+     ],
+     "face": [
+      -0.787,
+      12.84
+     ]
+    }
+   },
+   "assets": [
+    {
+     "id": "hoist",
+     "kind": "hoist",
+     "at": [
+      0.0,
+      14.04
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {
+      "p": 4.83,
+      "rope": "cut"
+     }
+    }
+   ],
+   "cam": {
+    "loc": [
+     0.223,
+     12.248,
+     6.277
+    ],
+    "target": [
+     2.13,
+     14.134,
+     6.286
+    ],
+    "lens": 24,
+    "fstop": 5.6,
+    "focus_on": [
+     2.213,
+     14.04,
+     6.57
+    ]
+   },
+   "to": null,
+   "move": "none",
+   "score": 1.18,
+   "note": "rich 0.90 layers 1.00 biggest 0.24 near 0.00 sky 0.24 az 312",
+   "spec": {
+    "size": "MWS",
+    "who": {
+     "otis": {
+      "do": "present",
+      "on": "hoist.deck",
+      "expr": "happy",
+      "look": "away"
+     }
+    },
+    "event": "Otis stands up and opens his arms to the people below",
+    "understand": "he is safe"
+   }
+  },
+  {
+   "beat": 10,
+   "shot": 0,
+   "place": "hall",
+   "focus": "crowd",
+   "box": [
+    [
+     -0.64,
+     9.71,
+     0.267
+    ],
+    [
+     2.8,
+     11.05,
+     1.862
+    ]
+   ],
+   "people": {
+    "lady": {
+     "expr": "happy",
+     "act": "cheer",
+     "t": 0.0,
+     "action": "cheer",
+     "phase": "main",
+     "pos": [
+      -0.24,
+      10.8,
+      0.022
+     ],
+     "face": [
+      0.925,
+      14.028
+     ]
+    },
+    "gent": {
+     "expr": "grin",
+     "act": "cheer",
+     "t": 0.37,
+     "action": "cheer",
+     "phase": "main",
+     "pos": [
+      0.6,
+      10.8,
+      0.022
+     ],
+     "face": [
+      0.925,
+      14.028
+     ]
+    },
+    "rose": {
+     "expr": "happy",
+     "act": "cheer",
+     "t": 0.74,
+     "action": "cheer",
+     "phase": "main",
+     "pos": [
+      1.32,
+      10.8,
+      0.022
+     ],
+     "face": [
+      0.925,
+      14.028
+     ]
+    },
+    "dandy": {
+     "expr": "grin",
+     "act": "cheer",
+     "t": 0.11,
+     "action": "cheer",
+     "phase": "main",
+     "pos": [
+      2.04,
+      10.8,
+      -0.0
+     ],
+     "face": [
+      0.925,
+      14.028
+     ]
+    },
+    "kid": {
+     "expr": "happy",
+     "act": "cheer",
+     "t": 0.48,
+     "action": "cheer",
+     "phase": "main",
+     "pos": [
+      0.24,
+      9.96,
+      0.022
+     ],
+     "face": [
+      0.925,
+      14.028
+     ]
+    },
+    "porter": {
+     "expr": "grin",
+     "act": "cheer",
+     "t": 0.85,
+     "action": "cheer",
+     "phase": "main",
+     "pos": [
+      0.96,
+      9.96,
+      0.022
+     ],
+     "face": [
+      0.925,
+      14.028
+     ]
+    },
+    "showman": {
+     "expr": "happy",
+     "act": "cheer",
+     "t": 0.22,
+     "action": "cheer",
+     "phase": "main",
+     "pos": [
+      1.68,
+      9.96,
+      -0.0
+     ],
+     "face": [
+      0.925,
+      14.028
+     ]
+    },
+    "clerk": {
+     "expr": "grin",
+     "act": "cheer",
+     "t": 0.59,
+     "action": "cheer",
+     "phase": "main",
+     "pos": [
+      2.4,
+      9.96,
+      -0.0
+     ],
+     "face": [
+      0.925,
+      14.028
+     ]
+    }
+   },
+   "assets": [
+    {
+     "id": "hoist",
+     "kind": "hoist",
+     "at": [
+      0.0,
+      14.04
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {
+      "p": 4.83,
+      "rope": "cut"
+     }
+    }
+   ],
+   "cam": {
+    "loc": [
+     3.585,
+     22.166,
+     1.275
+    ],
+    "target": [
+     1.08,
+     10.38,
+     1.064
+    ],
+    "lens": 38,
+    "fstop": 4,
+    "focus_on": [
+     1.08,
+     10.38,
+     1.064
+    ]
+   },
+   "to": null,
+   "move": "none",
+   "score": 0.0,
+   "note": "camera of faces",
+   "spec": {
+    "size": "MS",
+    "same": "faces",
+    "focus": "crowd",
+    "crowd": {
+     "ids": [
+      "lady",
+      "gent",
+      "rose",
+      "dandy",
+      "kid",
+      "porter",
+      "showman",
+      "clerk"
+     ],
+     "look": "hoist",
+     "do": "cheer",
+     "expr": [
+      "happy",
+      "grin"
+     ]
+    },
+    "event": "the same people throw up their arms and cheer",
+    "understand": "fear has turned into trust"
+   }
+  },
+  {
+   "beat": 10,
+   "shot": 1,
+   "place": "city",
+   "focus": "rider",
+   "box": [
+    [
+     6.8,
+     8.79,
+     0.08
+    ],
+    [
+     7.6,
+     9.29,
+     1.94
+    ]
+   ],
+   "people": {
+    "rider": {
+     "expr": "happy",
+     "act": "walk",
+     "t": 0.25,
+     "action": "walk",
+     "phase": "main",
+     "pos": [
+      7.2,
+      9.04,
+      0.08
+     ],
+     "face": [
+      4.2,
+      7.84
+     ]
+    }
+   },
+   "assets": [],
+   "cam": {
+    "loc": [
+     6.146,
+     6.672,
+     0.599
+    ],
+    "target": [
+     7.188,
+     9.012,
+     1.204
+    ],
+    "lens": 20,
+    "fstop": 7,
+    "focus_on": [
+     7.2,
+     9.04,
+     1.35
+    ]
+   },
+   "to": null,
+   "move": "none",
+   "score": 1.42,
+   "note": "rich 1.08 layers 1.00 biggest 0.22 near 0.00 sky 0.01 az 336",
+   "spec": {
+    "at": "buildings",
+    "place": "city",
+    "size": "LOW",
+    "focus": "rider",
+    "who": {
+     "rider": {
+      "do": "walk",
+      "expr": "happy",
+      "look": "away"
+     }
+    },
+    "move": "tilt",
+    "event": "glass towers rise over a street as a woman walks past",
+    "understand": "tall cities followed"
+   }
+  },
+  {
+   "beat": 11,
+   "shot": 0,
+   "place": "lobby",
+   "focus": "lift",
+   "box": [
+    [
+     -2.64,
+     2.32,
+     -0.1
+    ],
+    [
+     2.54,
+     4.365,
+     3.4
+    ]
+   ],
+   "people": {
+    "rider": {
+     "expr": "neutral",
+     "act": "walk",
+     "t": 0.25,
+     "action": "walk",
+     "phase": "main",
+     "pos": [
+      -0.29,
+      4.46,
+      0.0
+     ],
+     "face": [
+      -0.05,
+      3.342
+     ]
+    }
+   },
+   "assets": [
+    {
+     "id": "lift",
+     "kind": "lift_modern",
+     "at": [
+      -0.05,
+      2.42
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {
+      "open": 0.9
+     }
+    }
+   ],
+   "cam": {
+    "loc": [
+     -0.05,
+     -4.104,
+     2.171
+    ],
+    "target": [
+     -0.05,
+     3.394,
+     2.392
+    ],
+    "lens": 20,
+    "fstop": 8,
+    "focus_on": [
+     -0.05,
+     3.342,
+     1.65
+    ]
+   },
+   "to": {
+    "loc": [
+     -0.05,
+     -3.134,
+     2.199
+    ]
+   },
+   "move": "push",
+   "score": 0.81,
+   "note": "rich 0.73 layers 0.50 biggest 0.38 near 0.30 sky 0.00 az 0",
+   "spec": {
+    "size": "WS",
+    "focus": "lift",
+    "who": {
+     "rider": {
+      "do": "walk",
+      "look": "lift",
+      "spot": "back"
+     }
+    },
+    "event": "she walks into a waiting lift without a thought",
+    "understand": "we all do this every day"
+   }
+  },
+  {
+   "beat": 11,
+   "shot": 1,
+   "place": "lobby",
+   "focus": "rider",
+   "box": [
+    [
+     -0.45,
+     3.29,
+     0.39
+    ],
+    [
+     0.35,
+     3.79,
+     1.87
+    ]
+   ],
+   "people": {
+    "rider": {
+     "expr": "happy",
+     "act": "idle",
+     "t": 0.58,
+     "pos": [
+      -0.05,
+      3.54,
+      0.03
+     ],
+     "face": [
+      1.15,
+      0.94
+     ]
+    }
+   },
+   "assets": [
+    {
+     "id": "lift",
+     "kind": "lift_modern",
+     "at": [
+      -0.05,
+      2.42
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {
+      "open": 0.42
+     }
+    }
+   ],
+   "cam": {
+    "loc": [
+     0.304,
+     1.873,
+     1.16
+    ],
+    "target": [
+     -0.05,
+     3.54,
+     1.13
+    ],
+    "lens": 20,
+    "fstop": 4,
+    "focus_on": [
+     -0.05,
+     3.54,
+     1.3
+    ]
+   },
+   "to": null,
+   "move": "none",
+   "score": 0.46,
+   "note": "rich 0.70 layers 0.75 biggest 0.26 near 0.24 sky 0.00 az 12",
+   "spec": {
+    "at": "trusting",
+    "size": "MS",
+    "state": {
+     "lift": {
+      "open": 0.42
+     }
+    },
+    "who": {
+     "rider": {
+      "do": "idle",
+      "on": "lift.cabfloor",
+      "look": "camera",
+      "expr": "happy"
+     }
+    },
+    "angle": "front",
+    "event": "the doors slide shut on her easy smile",
+    "understand": "his proof is still at work above her head"
+   }
+  }
+ ],
+ "things": {
+  "hall": [],
+  "warehouse": [],
+  "city": [],
+  "lobby": []
+ }
+}

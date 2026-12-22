@@ -13,13 +13,18 @@ def era_for_year(year):
         if d['from'] <= year <= d['to']: return k, 0
     k = min(E, key=lambda k: min(abs(year - E[k]['from']), abs(year - E[k]['to']))); return k, min(abs(year - E[k]['from']), abs(year - E[k]['to']))
 KIT_WHO = {'man': 'man', 'woman': 'youngwoman', 'kid': 'kid', 'cop': 'cop'}
+WOMEN = ('lady', 'housewife', 'poodle', 'sundress', 'power_suit', 'hippie', 'preppy')
+def default_outfit(who, outfits):
+    """a role that names no outfit still gets clothes of its own kind and time"""
+    f = lambda o: any(w in o for w in WOMEN); c = [o for o in outfits if 'child' in o] if who == 'kid' else [o for o in outfits if f(o)] if who == 'woman' else [o for o in outfits if not f(o) and 'child' not in o]
+    return (c or [o for o in outfits if who != 'man' or not f(o)] or list(outfits))[0]
 def cast_for(year, roles):
     """roles = {id: dict(outfit='factory_worker', who='man', body={...})}"""
     era, gap = era_for_year(year); E = eras()[era]; out = {}
     for cid, r in roles.items():
         era = era_for_year(r.get('year', year))[0]; E = eras()[era]
-        o = r.get('outfit') or list(E['outfits'])[0]
-        if o not in E['outfits']: raise ValueError(f'{cid}: outfit {o} not in era {era}: {list(E["outfits"])}')
+        o = r.get('outfit') or default_outfit(r.get('who', 'man'), E['outfits'])
+        if o not in E['outfits']: raise ValueError(f'{cid}: outfit {o} not in era {era}: {list(E["outfits"])}. Leave outfit out to get one that fits')
         out[cid] = dict(who=KIT_WHO.get(r.get('who', 'man'), r.get('who')), cast=dict(era=era, outfit=o, body=r.get('body', {})))
     return out, dict(era=era, gap_years=gap)
 def check(cast, year):

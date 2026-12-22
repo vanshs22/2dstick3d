@@ -1,0 +1,53 @@
+{
+ "span": [
+  2000,
+  2100
+ ],
+ "light": [
+  "led",
+  "sodium",
+  "neon",
+  "daylight"
+ ],
+ "power": "electric grid",
+ "transport": [
+  "sedan",
+  "suv",
+  "bus",
+  "tram",
+  "metro",
+  "bicycle",
+  "e-scooter"
+ ],
+ "buildings": [
+  "glass tower",
+  "concrete",
+  "apartment block",
+  "shopfront with LED signs"
+ ],
+ "clothing": [
+  "jeans",
+  "jacket",
+  "hoodie",
+  "sneakers",
+  "suit"
+ ],
+ "materials": [
+  "glass",
+  "steel",
+  "concrete",
+  "plastic",
+  "asphalt"
+ ],
+ "signs": "LED signs, sans-serif brand typography, traffic signals",
+ "palette": [
+  "#5a6068",
+  "#8a8e92",
+  "#c4262a"
+ ],
+ "year": 2004,
+ "era": "modern",
+ "region": "Thailand",
+ "notes": "",
+ "verification": "studio/period_db.py tables + film research/period_reference.json"
+}

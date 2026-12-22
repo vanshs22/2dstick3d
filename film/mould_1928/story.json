@@ -1,0 +1,946 @@
+{
+ "title": "The Dish He Should Have Washed",
+ "topic": "Fleming finds penicillin",
+ "year": 1928,
+ "region": "London",
+ "kind": "invention",
+ "structure": {
+  "name": "invention",
+  "stages": [
+   "hook",
+   "context",
+   "challenge",
+   "experiments",
+   "breakthrough",
+   "consequences"
+  ]
+ },
+ "hook": {
+  "type": "contradiction",
+  "line": "One dirty dish saved millions of lives.",
+  "score": 2.5,
+  "alternatives": []
+ },
+ "facts": [
+  {
+   "id": "dish",
+   "text": "Fleming came back from holiday in September 1928 and found mould on a dish of bacteria, with clear space round it.",
+   "status": "verified",
+   "source": "https://www.acs.org/education/whatischemistry/landmarks/flemingpenicillin.html",
+   "confidence": "high"
+  }
+ ],
+ "beats": [
+  {
+   "s": 0,
+   "place": "lab",
+   "shots": [
+    {
+     "event": "glass dishes and flasks stand forgotten on the bench",
+     "understand": "something small matters here",
+     "shot": "CU",
+     "loc": "lab",
+     "subject": "dish",
+     "agent": null,
+     "object": "dish",
+     "cam": {
+      "loc": [
+       -1.474,
+       0.788,
+       1.176
+      ],
+      "target": [
+       -1.474,
+       2.248,
+       1.074
+      ],
+      "lens": 40,
+      "fstop": 2.8,
+      "focus_on": [
+       -1.474,
+       2.248,
+       1.074
+      ]
+     },
+     "to": null,
+     "move": "none",
+     "people": {},
+     "assets": [],
+     "act": "stand",
+     "expr": "neutral"
+    }
+   ],
+   "intent": "process",
+   "loc": "lab"
+  },
+  {
+   "s": 1,
+   "shots": [
+    {
+     "event": "Fleming walks into the crowded laboratory",
+     "understand": "he has been away",
+     "shot": "WS",
+     "loc": "lab",
+     "subject": "fleming",
+     "agent": "fleming",
+     "object": null,
+     "cam": {
+      "loc": [
+       -0.723,
+       -1.053,
+       0.99
+      ],
+      "target": [
+       -0.009,
+       2.306,
+       1.271
+      ],
+      "lens": 20,
+      "fstop": 8,
+      "focus_on": [
+       -0.01,
+       2.3,
+       1.27
+      ]
+     },
+     "to": null,
+     "move": "none",
+     "people": {
+      "fleming": {
+       "expr": "neutral",
+       "act": "walk",
+       "t": 0.25,
+       "action": "walk",
+       "phase": "main",
+       "pos": [
+        -0.01,
+        2.3,
+        0.0
+       ],
+       "face": [
+        1.19,
+        -0.3
+       ]
+      }
+     },
+     "assets": [],
+     "act": "walk",
+     "expr": "neutral"
+    },
+    {
+     "at": "messy",
+     "event": "he looks over the mess",
+     "understand": "he is not pleased",
+     "shot": "MCU",
+     "loc": "lab",
+     "subject": "fleming#2",
+     "agent": "fleming",
+     "object": null,
+     "cam": {
+      "loc": [
+       -0.01,
+       0.569,
+       1.24
+      ],
+      "target": [
+       0.071,
+       2.3,
+       1.21
+      ],
+      "lens": 24,
+      "fstop": 3.2,
+      "focus_on": [
+       -0.01,
+       2.3,
+       1.27
+      ]
+     },
+     "to": null,
+     "move": "none",
+     "people": {
+      "fleming": {
+       "expr": "worried",
+       "act": "lookSide",
+       "t": 0.3,
+       "action": "look",
+       "phase": "main",
+       "pos": [
+        -0.01,
+        2.3,
+        0.0
+       ],
+       "face": [
+        1.19,
+        -0.3
+       ]
+      }
+     },
+     "assets": [],
+     "act": "lookSide",
+     "expr": "worried"
+    }
+   ],
+   "intent": "process",
+   "loc": null
+  },
+  {
+   "s": 2,
+   "shots": [
+    {
+     "event": "he reaches for the forgotten dish on the bench",
+     "understand": "he is about to clean it",
+     "shot": "MS",
+     "loc": "lab",
+     "subject": "fleming#3",
+     "agent": "fleming",
+     "object": "dish",
+     "cam": {
+      "loc": [
+       1.516,
+       5.276,
+       1.564
+      ],
+      "target": [
+       -1.282,
+       1.848,
+       1.1
+      ],
+      "lens": 20,
+      "fstop": 4,
+      "focus_on": [
+       -0.97,
+       0.74,
+       1.27
+      ]
+     },
+     "to": null,
+     "move": "none",
+     "people": {
+      "fleming": {
+       "expr": "neutral",
+       "act": "idle",
+       "hands": {
+        "R": [
+         -1.357,
+         1.582,
+         0.936
+        ]
+       },
+       "grip": "fist",
+       "action": "grab",
+       "phase": "contact",
+       "pos": [
+        -0.97,
+        0.74,
+        0.0
+       ],
+       "face": [
+        -1.474,
+        2.248
+       ]
+      }
+     },
+     "assets": [],
+     "act": "idle",
+     "expr": "neutral"
+    }
+   ],
+   "intent": "process",
+   "loc": null
+  },
+  {
+   "s": 3,
+   "shots": [
+    {
+     "event": "the dish fills the frame, light goes through the glass",
+     "understand": "something grew here",
+     "shot": "ECU",
+     "loc": "lab",
+     "subject": "dish",
+     "agent": null,
+     "object": "dish",
+     "cam": {
+      "loc": [
+       -1.474,
+       0.946,
+       1.165
+      ],
+      "target": [
+       -1.474,
+       2.248,
+       1.074
+      ],
+      "lens": 50,
+      "fstop": 4,
+      "focus_on": [
+       -1.474,
+       2.248,
+       1.074
+      ]
+     },
+     "to": null,
+     "move": "none",
+     "people": {},
+     "assets": [],
+     "act": "stand",
+     "expr": "neutral"
+    },
+    {
+     "at": "every",
+     "event": "his eyes widen",
+     "understand": "he sees it",
+     "shot": "CU",
+     "loc": "lab",
+     "subject": "fleming#4",
+     "agent": "fleming",
+     "object": "dish",
+     "cam": {
+      "loc": [
+       0.455,
+       2.702,
+       1.173
+      ],
+      "target": [
+       -1.049,
+       0.797,
+       1.3
+      ],
+      "lens": 28,
+      "fstop": 2.8,
+      "focus_on": [
+       -0.97,
+       0.74,
+       1.27
+      ]
+     },
+     "to": null,
+     "move": "none",
+     "people": {
+      "fleming": {
+       "expr": "surprised",
+       "act": "lookSide",
+       "t": 0.3,
+       "action": "look",
+       "phase": "main",
+       "pos": [
+        -0.97,
+        0.74,
+        0.0
+       ],
+       "face": [
+        -1.474,
+        2.248
+       ]
+      }
+     },
+     "assets": [],
+     "act": "lookSide",
+     "expr": "surprised"
+    }
+   ],
+   "intent": "process",
+   "loc": null
+  },
+  {
+   "s": 4,
+   "shots": [
+    {
+     "event": "he points at the dish and his assistant leans in",
+     "understand": "he shares it",
+     "shot": "TWO",
+     "loc": "lab",
+     "subject": "fleming#5",
+     "agent": "fleming",
+     "object": "dish",
+     "cam": {
+      "loc": [
+       -0.061,
+       -3.147,
+       1.166
+      ],
+      "target": [
+       -0.37,
+       2.366,
+       1.07
+      ],
+      "lens": 20,
+      "fstop": 5.6,
+      "focus_on": [
+       -0.97,
+       2.9,
+       1.27
+      ]
+     },
+     "to": null,
+     "move": "none",
+     "people": {
+      "fleming": {
+       "expr": "happy",
+       "act": "point",
+       "t": 0.3,
+       "action": "point",
+       "phase": "main",
+       "pos": [
+        -0.97,
+        2.9,
+        0.0
+       ],
+       "face": [
+        -1.474,
+        2.248
+       ]
+      },
+      "helper": {
+       "expr": "surprised",
+       "act": "idle",
+       "t": 0.8,
+       "pos": [
+        1.07,
+        2.3,
+        0.0
+       ],
+       "face": [
+        -1.474,
+        2.248
+       ]
+      }
+     },
+     "assets": [],
+     "act": "point",
+     "expr": "happy"
+    }
+   ],
+   "intent": "process",
+   "loc": null
+  },
+  {
+   "s": 5,
+   "intent": "human",
+   "agent": "helper",
+   "object": "fleming",
+   "expr": "neutral",
+   "shots": [
+    {
+     "role": "human",
+     "event": "helper speaks or decides; the face tells what the line means",
+     "shot": "MS",
+     "loc": "lab",
+     "subject": "helper",
+     "agent": "helper",
+     "object": "fleming",
+     "cam": {
+      "loc": [
+       -0.703,
+       3.896,
+       0.975
+      ],
+      "target": [
+       1.006,
+       2.229,
+       1.1
+      ],
+      "lens": 28,
+      "fstop": 4,
+      "focus_on": [
+       1.07,
+       2.3,
+       1.27
+      ]
+     },
+     "to": null,
+     "move": "none",
+     "people": {
+      "helper": {
+       "expr": "neutral",
+       "act": "talk",
+       "t": 0.3,
+       "action": "speak",
+       "phase": "main",
+       "pos": [
+        1.07,
+        2.3,
+        0.0
+       ],
+       "face": [
+        -0.97,
+        2.9
+       ]
+      }
+     },
+     "assets": [],
+     "act": "talk",
+     "expr": "neutral"
+    }
+   ],
+   "loc": null
+  },
+  {
+   "s": 6,
+   "shots": [
+    {
+     "event": "he holds the flask up to the light",
+     "understand": "this is the find of the century",
+     "shot": "WS",
+     "loc": "lab",
+     "subject": "fleming#6",
+     "agent": "fleming",
+     "object": null,
+     "cam": {
+      "loc": [
+       -0.257,
+       -0.453,
+       0.99
+      ],
+      "target": [
+       -0.971,
+       2.906,
+       1.271
+      ],
+      "lens": 20,
+      "fstop": 8,
+      "focus_on": [
+       -0.97,
+       2.9,
+       1.27
+      ]
+     },
+     "to": null,
+     "move": "none",
+     "people": {
+      "fleming": {
+       "expr": "happy",
+       "act": "idle",
+       "hands": {
+        "R": {
+         "local": [
+          0.26,
+          1.05
+         ]
+        }
+       },
+       "grip": "fist",
+       "held": {
+        "kind": "flask",
+        "hand": "R",
+        "deg": 0
+       },
+       "action": "hold_up",
+       "phase": "main",
+       "pos": [
+        -0.97,
+        2.9,
+        0.0
+       ],
+       "face": [
+        0.23,
+        0.3
+       ]
+      }
+     },
+     "assets": [],
+     "act": "idle",
+     "expr": "happy"
+    }
+   ],
+   "intent": "process",
+   "loc": null
+  }
+ ],
+ "narration": [
+  {
+   "i": 0,
+   "text": "One dirty dish saved millions of lives.",
+   "t0": 0.1,
+   "t1": 2.048,
+   "words": [
+    {
+     "w": "One",
+     "t0": 0.1,
+     "t1": 0.309
+    },
+    {
+     "w": "dirty",
+     "t0": 0.309,
+     "t1": 0.565
+    },
+    {
+     "w": "dish",
+     "t0": 0.565,
+     "t1": 0.797
+    },
+    {
+     "w": "saved",
+     "t0": 0.797,
+     "t1": 1.052
+    },
+    {
+     "w": "millions",
+     "t0": 1.052,
+     "t1": 1.377
+    },
+    {
+     "w": "of",
+     "t0": 1.377,
+     "t1": 1.563
+    },
+    {
+     "w": "lives.",
+     "t0": 1.563,
+     "t1": 1.818
+    }
+   ],
+   "pause_after": 0.28,
+   "emphasis": [],
+   "tension": 0.0,
+   "delivery": "calm, warm"
+  },
+  {
+   "i": 1,
+   "text": "In 1928, Alexander Fleming came back from holiday to a messy laboratory.",
+   "t0": 2.098,
+   "t1": 5.489,
+   "words": [
+    {
+     "w": "In",
+     "t0": 2.098,
+     "t1": 2.285
+    },
+    {
+     "w": "1928,",
+     "t0": 2.285,
+     "t1": 2.517
+    },
+    {
+     "w": "Alexander",
+     "t0": 2.637,
+     "t1": 2.984
+    },
+    {
+     "w": "Fleming",
+     "t0": 2.984,
+     "t1": 3.286
+    },
+    {
+     "w": "came",
+     "t0": 3.286,
+     "t1": 3.518
+    },
+    {
+     "w": "back",
+     "t0": 3.518,
+     "t1": 3.75
+    },
+    {
+     "w": "from",
+     "t0": 3.75,
+     "t1": 3.983
+    },
+    {
+     "w": "holiday",
+     "t0": 3.983,
+     "t1": 4.284
+    },
+    {
+     "w": "to",
+     "t0": 4.284,
+     "t1": 4.47
+    },
+    {
+     "w": "a",
+     "t0": 4.47,
+     "t1": 4.634
+    },
+    {
+     "w": "messy",
+     "t0": 4.634,
+     "t1": 4.889
+    },
+    {
+     "w": "laboratory.",
+     "t0": 4.889,
+     "t1": 5.259
+    }
+   ],
+   "pause_after": 0.28,
+   "emphasis": [
+    "1928,",
+    "Alexander",
+    "Fleming"
+   ],
+   "tension": 0.33,
+   "delivery": "curious, even"
+  },
+  {
+   "i": 2,
+   "text": "On his bench lay a dish he had forgotten to wash.",
+   "t0": 5.539,
+   "t1": 8.187,
+   "words": [
+    {
+     "w": "On",
+     "t0": 5.539,
+     "t1": 5.726
+    },
+    {
+     "w": "his",
+     "t0": 5.726,
+     "t1": 5.935
+    },
+    {
+     "w": "bench",
+     "t0": 5.935,
+     "t1": 6.19
+    },
+    {
+     "w": "lay",
+     "t0": 6.19,
+     "t1": 6.4
+    },
+    {
+     "w": "a",
+     "t0": 6.4,
+     "t1": 6.563
+    },
+    {
+     "w": "dish",
+     "t0": 6.563,
+     "t1": 6.795
+    },
+    {
+     "w": "he",
+     "t0": 6.795,
+     "t1": 6.982
+    },
+    {
+     "w": "had",
+     "t0": 6.982,
+     "t1": 7.191
+    },
+    {
+     "w": "forgotten",
+     "t0": 7.191,
+     "t1": 7.538
+    },
+    {
+     "w": "to",
+     "t0": 7.538,
+     "t1": 7.725
+    },
+    {
+     "w": "wash.",
+     "t0": 7.725,
+     "t1": 7.957
+    }
+   ],
+   "pause_after": 0.28,
+   "emphasis": [],
+   "tension": 0.62,
+   "delivery": "driving, faster"
+  },
+  {
+   "i": 3,
+   "text": "Mould had crept in, and around it every germ was dead.",
+   "t0": 8.237,
+   "t1": 11.097,
+   "words": [
+    {
+     "w": "Mould",
+     "t0": 8.237,
+     "t1": 8.492
+    },
+    {
+     "w": "had",
+     "t0": 8.492,
+     "t1": 8.702
+    },
+    {
+     "w": "crept",
+     "t0": 8.702,
+     "t1": 8.957
+    },
+    {
+     "w": "in,",
+     "t0": 8.957,
+     "t1": 9.143
+    },
+    {
+     "w": "and",
+     "t0": 9.263,
+     "t1": 9.473
+    },
+    {
+     "w": "around",
+     "t0": 9.473,
+     "t1": 9.751
+    },
+    {
+     "w": "it",
+     "t0": 9.751,
+     "t1": 9.937
+    },
+    {
+     "w": "every",
+     "t0": 9.937,
+     "t1": 10.193
+    },
+    {
+     "w": "germ",
+     "t0": 10.193,
+     "t1": 10.425
+    },
+    {
+     "w": "was",
+     "t0": 10.425,
+     "t1": 10.634
+    },
+    {
+     "w": "dead.",
+     "t0": 10.634,
+     "t1": 10.867
+    }
+   ],
+   "pause_after": 0.28,
+   "emphasis": [],
+   "tension": 0.85,
+   "delivery": "driving, faster"
+  },
+  {
+   "i": 4,
+   "text": "He called his assistant over to look.",
+   "t0": 11.147,
+   "t1": 13.049,
+   "words": [
+    {
+     "w": "He",
+     "t0": 11.147,
+     "t1": 11.333
+    },
+    {
+     "w": "called",
+     "t0": 11.333,
+     "t1": 11.611
+    },
+    {
+     "w": "his",
+     "t0": 11.611,
+     "t1": 11.821
+    },
+    {
+     "w": "assistant",
+     "t0": 11.821,
+     "t1": 12.168
+    },
+    {
+     "w": "over",
+     "t0": 12.168,
+     "t1": 12.4
+    },
+    {
+     "w": "to",
+     "t0": 12.4,
+     "t1": 12.587
+    },
+    {
+     "w": "look.",
+     "t0": 12.587,
+     "t1": 12.819
+    }
+   ],
+   "pause_after": 0.28,
+   "emphasis": [],
+   "tension": 0.97,
+   "delivery": "hushed, slow"
+  },
+  {
+   "i": 5,
+   "text": "Neither of them knew what it would become.",
+   "t0": 13.099,
+   "t1": 15.234,
+   "words": [
+    {
+     "w": "Neither",
+     "t0": 13.099,
+     "t1": 13.4
+    },
+    {
+     "w": "of",
+     "t0": 13.4,
+     "t1": 13.587
+    },
+    {
+     "w": "them",
+     "t0": 13.587,
+     "t1": 13.819
+    },
+    {
+     "w": "knew",
+     "t0": 13.819,
+     "t1": 14.051
+    },
+    {
+     "w": "what",
+     "t0": 14.051,
+     "t1": 14.284
+    },
+    {
+     "w": "it",
+     "t0": 14.284,
+     "t1": 14.47
+    },
+    {
+     "w": "would",
+     "t0": 14.47,
+     "t1": 14.726
+    },
+    {
+     "w": "become.",
+     "t0": 14.726,
+     "t1": 15.004
+    }
+   ],
+   "pause_after": 0.28,
+   "emphasis": [],
+   "tension": 1,
+   "delivery": "hushed, slow"
+  },
+  {
+   "i": 6,
+   "text": "That mould was penicillin.",
+   "t0": 15.284,
+   "t1": 16.581,
+   "words": [
+    {
+     "w": "That",
+     "t0": 15.284,
+     "t1": 15.516
+    },
+    {
+     "w": "mould",
+     "t0": 15.516,
+     "t1": 15.771
+    },
+    {
+     "w": "was",
+     "t0": 15.771,
+     "t1": 15.981
+    },
+    {
+     "w": "penicillin.",
+     "t0": 15.981,
+     "t1": 16.351
+    }
+   ],
+   "pause_after": 0.28,
+   "emphasis": [],
+   "tension": 0.55,
+   "delivery": "curious, even"
+  }
+ ],
+ "duration_s": 17.13,
+ "warnings": [],
+ "audience": "general",
+ "creative_reconstructions": [
+  "The laboratory and the assistant are invented."
+ ],
+ "logline": "A dirty dish left out over the holidays changes medicine."
+}

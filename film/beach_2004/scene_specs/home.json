@@ -1,0 +1,96 @@
+{
+ "id": "home",
+ "template": "env",
+ "theme": "cool_interior",
+ "seed": 7,
+ "res": [
+  360,
+  640
+ ],
+ "samples": 24,
+ "subjects": {
+  "mum": [
+   [
+    0.99,
+    7.69,
+    0.36
+   ],
+   [
+    1.79,
+    8.19,
+    1.84
+   ]
+  ]
+ },
+ "assets": [
+  {
+   "kind": "blackboard",
+   "at": [
+    -0.05,
+    8.3
+   ],
+   "yaw": 0,
+   "z": 0.0,
+   "opts": {},
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  }
+ ],
+ "shots": [
+  {
+   "id": "shot_003",
+   "shot": "MS",
+   "subject": "mum",
+   "purpose": "process: Two weeks before, a teacher had shown her class what that means.",
+   "camera": {
+    "loc": [
+     -0.753,
+     2.877,
+     1.449
+    ],
+    "target": [
+     0.048,
+     8.069,
+     0.898
+    ],
+    "lens": 20,
+    "fstop": 4,
+    "focus": 5.501
+   },
+   "faces": [],
+   "also": [],
+   "assets": [],
+   "narration": "Two weeks before, a teacher had shown her class what that means.",
+   "chars": [
+    {
+     "id": "mum",
+     "act": "point",
+     "expr": "neutral",
+     "t": 0.3,
+     "action": "point",
+     "phase": "main",
+     "pos": [
+      1.39,
+      7.94,
+      0.0
+     ],
+     "face": [
+      0.413,
+      7.052
+     ]
+    }
+   ]
+  }
+ ],
+ "cast_dir": "/home/user/2dstick3d/film/beach_2004/cast",
+ "zfight_fix": false,
+ "zfight": false,
+ "scene_gate": false,
+ "bounds": null,
+ "env": {
+  "kind": "office_modern",
+  "opts": {}
+ },
+ "clear_view": false
+}

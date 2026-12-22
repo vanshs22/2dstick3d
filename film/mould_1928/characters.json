@@ -1,0 +1,42 @@
+{
+ "fleming": {
+  "id": "fleming",
+  "role": "bacteriologist",
+  "costume": "suit",
+  "cast": {
+   "era": "1920s",
+   "outfit": "scientist",
+   "body": {
+    "hairCol": "#8a8580",
+    "seed": "fleming"
+   }
+  },
+  "who": "man",
+  "age_range": "adult",
+  "height_m": 1.75,
+  "personality": "",
+  "emotional_range": "",
+  "distinctive": "bow tie, grey hair",
+  "period_context": "1928, London; wardrobe era 1920s"
+ },
+ "helper": {
+  "id": "helper",
+  "role": "assistant",
+  "costume": "waistcoat",
+  "cast": {
+   "era": "1920s",
+   "outfit": "clerk",
+   "body": {
+    "hairCol": "#2a2018",
+    "seed": "helper"
+   }
+  },
+  "who": "man",
+  "age_range": "adult",
+  "height_m": 1.75,
+  "personality": "",
+  "emotional_range": "",
+  "distinctive": "younger, dark hair",
+  "period_context": "1928, London; wardrobe era 1920s"
+ }
+}
