@@ -227,8 +227,8 @@
 "who": "man",
 "act": "idle",
 "expr": "neutral",
-"view": "back",
-"dir": 1,
+"view": "side",
+"dir": -1,
 "t": 0.0,
 "cast": {
 "era": "1850s",
@@ -243,12 +243,12 @@
 },
 "reach2": {
 "pA": [
-0.118,
+-0.118,
 0.981,
 0.0
 ],
 "pB": [
-0.02,
+-0.02,
 1.12,
 0.0
 ],
@@ -652,7 +652,7 @@
 "who": "youngwoman",
 "act": "idle",
 "expr": "neutral",
-"view": "side",
+"view": "front",
 "dir": 1,
 "t": 0.592,
 "cast": {
@@ -671,7 +671,7 @@
 "who": "man",
 "act": "idle",
 "expr": "neutral",
-"view": "side",
+"view": "front",
 "dir": 1,
 "t": 0.08800000000000001,
 "cast": {
@@ -832,8 +832,8 @@
 "who": "man",
 "act": "cheer",
 "expr": "shock",
-"view": "side",
-"dir": -1,
+"view": "front",
+"dir": 1,
 "t": 0.24,
 "cast": {
 "era": "1850s",
@@ -851,8 +851,8 @@
 "who": "youngwoman",
 "act": "idle",
 "expr": "shock",
-"view": "back",
-"dir": 1,
+"view": "side",
+"dir": -1,
 "t": 0.0,
 "cast": {
 "era": "1850s",
@@ -867,12 +867,12 @@
 },
 "reach2": {
 "pA": [
--0.1,
+0.1,
 0.92,
 0.0
 ],
 "pB": [
-0.1,
+-0.1,
 0.92,
 0.0
 ],
@@ -884,8 +884,8 @@
 "who": "man",
 "act": "idle",
 "expr": "shock",
-"view": "back",
-"dir": 1,
+"view": "side",
+"dir": -1,
 "t": 0.296,
 "cast": {
 "era": "1850s",
@@ -900,12 +900,12 @@
 },
 "reach2": {
 "pA": [
--0.1,
+0.1,
 0.92,
 0.0
 ],
 "pB": [
-0.1,
+-0.1,
 0.92,
 0.0
 ],
@@ -917,8 +917,8 @@
 "who": "youngwoman",
 "act": "idle",
 "expr": "shock",
-"view": "back",
-"dir": 1,
+"view": "side",
+"dir": -1,
 "t": 0.592,
 "cast": {
 "era": "1850s",
@@ -933,12 +933,12 @@
 },
 "reach2": {
 "pA": [
--0.1,
+0.1,
 0.92,
 0.0
 ],
 "pB": [
-0.1,
+-0.1,
 0.92,
 0.0
 ],
@@ -950,8 +950,8 @@
 "who": "man",
 "act": "idle",
 "expr": "shock",
-"view": "back",
-"dir": 1,
+"view": "side",
+"dir": -1,
 "t": 0.08800000000000001,
 "cast": {
 "era": "1850s",
@@ -966,12 +966,12 @@
 },
 "reach2": {
 "pA": [
--0.1,
+0.1,
 0.92,
 0.0
 ],
 "pB": [
-0.1,
+-0.1,
 0.92,
 0.0
 ],
@@ -983,8 +983,8 @@
 "who": "kid",
 "act": "idle",
 "expr": "shock",
-"view": "back",
-"dir": 1,
+"view": "side",
+"dir": -1,
 "t": 0.384,
 "cast": {
 "era": "1850s",
@@ -999,12 +999,12 @@
 },
 "reach2": {
 "pA": [
--0.1,
+0.1,
 0.92,
 0.0
 ],
 "pB": [
-0.1,
+-0.1,
 0.92,
 0.0
 ],
@@ -1016,8 +1016,8 @@
 "who": "man",
 "act": "idle",
 "expr": "shock",
-"view": "back",
-"dir": 1,
+"view": "side",
+"dir": -1,
 "t": 0.68,
 "cast": {
 "era": "1850s",
@@ -1032,12 +1032,12 @@
 },
 "reach2": {
 "pA": [
--0.1,
+0.1,
 0.92,
 0.0
 ],
 "pB": [
-0.1,
+-0.1,
 0.92,
 0.0
 ],
@@ -1049,8 +1049,8 @@
 "who": "man",
 "act": "idle",
 "expr": "shock",
-"view": "back",
-"dir": 1,
+"view": "side",
+"dir": -1,
 "t": 0.17600000000000002,
 "cast": {
 "era": "1850s",
@@ -1065,12 +1065,12 @@
 },
 "reach2": {
 "pA": [
--0.1,
+0.1,
 0.92,
 0.0
 ],
 "pB": [
-0.1,
+-0.1,
 0.92,
 0.0
 ],
@@ -1082,8 +1082,8 @@
 "who": "man",
 "act": "idle",
 "expr": "shock",
-"view": "back",
-"dir": 1,
+"view": "side",
+"dir": -1,
 "t": 0.472,
 "cast": {
 "era": "1850s",
@@ -1098,12 +1098,12 @@
 },
 "reach2": {
 "pA": [
--0.1,
+0.1,
 0.92,
 0.0
 ],
 "pB": [
-0.1,
+-0.1,
 0.92,
 0.0
 ],
