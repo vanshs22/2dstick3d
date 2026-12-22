@@ -45,6 +45,11 @@ class T(unittest.TestCase):
         P = types.SimpleNamespace(np=np); P.scene = lambda T: ad.Place.scene(P, T); P.hit = lambda sc, o, d: ad.Place.hit(P, sc, o, d)
         E = ad.Eye.__new__(ad.Eye); E.np, E.P, E.T, E.I, E.L = np, P, np.concatenate([bar, box]), np.array([0, 1]), np.zeros(2, bool)
         self.assertEqual(E.seen(np.array([0, -5., 1.]), np.array([[0, 0, 1.]]), [1]), 0.0); self.assertEqual(E.seen(np.array([1., -5., 1.]), np.array([[1., 0, 1.]]), [1]), 1.0)
+    def test_head_clear_of_rope(self):
+        import types, numpy as np
+        from embreex import rtcore_scene; rope = np.array([[[-.02, 0, 0], [.02, 0, 0], [0, .02, 9]]], 'f4')
+        P = types.SimpleNamespace(np=np); sc = ad.Place.scene(P, rope); P.full = lambda: sc; P.hit = lambda sc, o, d: ad.Place.hit(P, sc, o, d)
+        near, far = ad.Place.headroom(P, np.array([[0, -.2], [0, -2.0]]), 0.0); self.assertLess(near, .25); self.assertEqual(far, .5)
     def test_sit(self):
         p = run(B(who=dict(fleming=dict(do='sit', at='WoodenChair', expr='happy')), size='MWS', event='he sits on the chair'))['shots'][0]['people']['fleming']; self.assertEqual(p['act'], 'sit_chair')
 

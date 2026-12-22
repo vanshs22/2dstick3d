@@ -96,6 +96,11 @@ class Place:
         np = s.np; b = s.box(name); X, Y = np.meshgrid(np.linspace(b[0][0] + .04, b[1][0] - .04, 21), np.linspace(b[0][1] + .04, b[1][1] - .04, 21)); q = np.c_[X.ravel(), Y.ravel()]; h = s.ground(q) - s.z; low = (h > .28) & (h < .66); high = h >= .66
         if low.sum() < 12: raise SystemExit(f"nobody can sit on '{name}' in '{s.id}': it has no free flat top between 0.28 and 0.66 m")
         v = q[low].mean(0) - q[high].mean(0) if high.sum() > 8 else np.array([0, -1.0]); k = int(np.argmax(np.abs(v))); d = np.zeros(2); d[k] = np.sign(v[k]) or -1; p = q[low].mean(0); p[k] = (b[1] if d[k] > 0 else b[0])[k] + d[k] * .04; return p, d
+    def headroom(s, xy, z):
+        """free distance (up to .5 m) round a head that stands at each of these points: ropes, posts and lamps that looking down at the floor cannot find"""
+        np = s.np; a = np.linspace(0, 2 * np.pi, 65)[:-1]; d = np.c_[np.cos(a), np.sin(a), 0 * a]; n = len(xy); z = np.broadcast_to(z, n); sc = s.full(); out = np.full(n, .5)
+        for h in (1.0, 1.25, 1.5): o = np.repeat(np.c_[xy, z + h], 64, 0); p, t = s.hit(sc, o, np.tile(d, (n, 1))); out = np.minimum(out, np.where(p >= 0, t, 9).reshape(n, 64).min(1))
+        return out
     def cells(s):
         """floor points where a person can stand: level ground for a body's width all round"""
         np = s.np; key = ('cells', s.mem.get('k')); s.full(); x0, x1, y0, y1 = s.b[:4]; cx, cy = s.m['stage']; X, Y = np.meshgrid(np.arange(max(x0, cx - 6), min(x1, cx + 6), .12), np.arange(max(y0, cy - 5), min(y1, cy + 9), .12)); P = np.c_[X.ravel(), Y.ravel()]; g = s.ground(P); ok = np.abs(g - s.z) < (.14 if not s.m['ext'] else .8)
@@ -104,7 +109,7 @@ class Place:
             b = s.box(n); w = (b[1] - b[0])[:2]
             if w.max() < 7 and b[1][2] - s.z > .3: ok &= ~((P > b[0][:2] - .2) & (P < b[1][:2] + .2)).all(1)
         if not ok.any(): raise SystemExit(f"place '{s.id}': no free floor near the stage")
-        return P[ok], g[ok]
+        P, g = P[ok], g[ok]; free = s.headroom(P, g) > .3; return (P[free], g[free]) if free.any() else (P, g)
     def clear(s, p, r):
         """the thing a story turns on stands free: loose pieces of the dressing within r of it leave the table, each with whatever it touches (a rack goes with its tubes)"""
         np = s.np; B = {}
@@ -145,7 +150,10 @@ def stand(P, cid, d, taken, lead):
     if d.get('on'):
         b = P.box(d['on']); X, Y = np.meshgrid(np.linspace(b[0][0] + .25, b[1][0] - .25, 9), np.linspace(b[0][1] + .2, b[1][1] - .2, 7)); q = np.c_[X.ravel(), Y.ravel()]; z = P.ground(q, top=b[1][2] - P.z + .03); ok = np.abs(z - b[1][2]) < .06; m = np.array([(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2]) + (np.array(SPOTS[d['spot']]) * .35 if d.get('spot') else 0)
         if not ok.any(): raise SystemExit(f"{cid} cannot stand on '{d['on']}': its top is not free")
-        k = np.argmin(np.hypot(*(q[ok] - m).T)); return [*map(float, q[ok][k]), float(b[1][2])]
+        q = q[ok]; apart = np.min([np.hypot(*(q - t[:2]).T) for t in taken], 0) if taken else 9.0; far_old = np.hypot(*(q - old[:2]).T) if old and abs(old[2] - b[1][2]) < .06 else None
+        cost = (.4 * np.hypot(*(q - m).T) if far_old is None or far_old.min() > .3 else far_old) + 5 * np.maximum(0, .76 - apart) + 4 * np.maximum(0, .44 - P.headroom(q, b[1][2])); k = int(np.argmin(cost))
+        for _ in range(d.get('alt', 0)): cost = cost + 4 * (np.hypot(*(q - q[k]).T) < .4); k = int(np.argmin(cost))
+        return [*map(float, q[k]), float(b[1][2])]
     if d['do'] == 'sit' and d.get('at'): p, _ = P.seat(d['at']); return [float(p[0]), float(p[1]), float(P.z)]
     if d.get('at') and d['at'] not in lead:
         b = P.box(d['at']); c = (b[0] + b[1])[:2] / 2; near = np.maximum(np.maximum(b[0][:2] - cells, cells - b[1][:2]), 0); gap = np.hypot(*near.T); rel = cells - c; sideways = np.abs(rel[:, 0]) / (np.hypot(*rel.T) + 1e-6); cost = np.abs(gap - .42) * 2.2 + (gap > 1.0) * 6 + (1 - sideways) * .5 + (rel[:, 1] > .5) * .7 + np.maximum(0, .72 - far) * 9 + .06 * np.hypot(*(cells - (old[:2] if old else stage)).T)
@@ -330,7 +338,7 @@ def direct(path):
             if bad: raise SystemExit(f"{tag}: {', '.join(bad)} not in ROLES")
             for c, d in W.items():
                 if d['do'] not in actions.ACTIONS and d['do'] not in ('idle', 'stand', 'proud', 'think', 'talk', 'present', 'lean', 'crouch', 'shrug', 'lookSide', 'bounce'): raise SystemExit(f"{tag}: {c} cannot '{d['do']}'. Actions: {', '.join(actions.ACTIONS)}, idle, proud, think, talk, present, lean, crouch, shrug")
-            best = None; tries = 4 if any(d.get('at') and d['at'] not in W for d in W.values()) and not sh.get('same') else 1
+            best = None; tries = 4 if any(d.get('on') or d.get('at') and d['at'] not in W for d in W.values()) and not sh.get('same') else 1
             for alt in range(tries):   # a person at a thing can stand on several sides of it: take the side that gives the best picture
                 pos = {}
                 for c, d in W.items(): pos[c] = stand(P, c, dict(d, alt=alt, close=size == 'TWO', tall=talls[c]), list(pos.values()), pos)   # two people in one frame stand together

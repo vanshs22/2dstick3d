@@ -66,7 +66,7 @@ def main(a):
         subprocess.check_call([sys.executable, T, 'list', sh, cd, '--cast', os.path.join(film, 'cast.json')]); n = len(json.load(open(os.path.join(cd, 'index.json')))); log = os.path.join(cd, 'dump.log')
         # three renders side by side over separate frame ranges, logs joined in order for the packer
         k = max(1, min(3, n // 4)); R = [(n * i // k, n * (i + 1) // k - 1) for i in range(k)]; import signal, time
-        def start(i): f = open(f'{log}.{i}', 'w'); return subprocess.Popen(['npx', 'remotion', 'render', 'src/index.ts', 'CastDump', os.path.abspath(os.path.join(cd, f'dump{i}.mp4')), f'--frames={R[i][0]}-{R[i][1]}', f'--props={os.path.abspath(os.path.join(cd, "cast.json"))}', '--log=verbose', '--concurrency=1'], cwd=kit, env=dict(os.environ, VIDEO='25_toaster'), stdout=f, stderr=subprocess.STDOUT, start_new_session=True)
+        def start(i): f = open(f'{log}.{i}', 'w'); return subprocess.Popen(['npx', 'remotion', 'render', 'src/cast.tsx', 'CastDump', os.path.abspath(os.path.join(cd, f'dump{i}.mp4')), f'--frames={R[i][0]}-{R[i][1]}', f'--props={os.path.abspath(os.path.join(cd, "cast.json"))}', '--log=verbose', '--concurrency=1', '--public-dir=public_cast'], cwd=kit, env=dict(os.environ, VIDEO='25_toaster'), stdout=f, stderr=subprocess.STDOUT, start_new_session=True)
         jobs = {i: start(i) for i in range(k)}; tries = dict.fromkeys(jobs, 1)   # a browser that never comes up writes nothing for ever: stop that part after 75 silent seconds and start it again
         while jobs:
             time.sleep(1)

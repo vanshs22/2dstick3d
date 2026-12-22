@@ -13,5 +13,6 @@ STEP="numpy, pillow and piper for python3 (checks, voice)"; python3 -c "import n
 STEP="voice model"; for f in en_US-ryan-high.onnx.json en_US-ryan-high.onnx; do [ -s "$H/$f" ] || { curl -sfL -o "$H/$f.part" "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/ryan/high/$f"; mv "$H/$f.part" "$H/$f"; }; done
 STEP="npm packages of the character kit"; [ -d "$KIT/node_modules/three" ] || (cd "$KIT" && npm ci --silent --no-audit --no-fund)
 STEP="playwright"; NODE_PATH=$(npm root -g) node -e "require('playwright')" 2> /dev/null || npm install -g --silent playwright
+STEP="textures and sky pictures of the character kit (Poly Haven, CC0)"; python3 "$KIT/tools/fetch_pbr.py" "$KIT/public/pbr"
 STEP="textures and models of Poly Haven (CC0)"; (cd "$SB" && python3 tools/cc0.py fetch | tail -1)
 printf 'export BPY=${BPY:-%q} GEO=${GEO:-%q} SFX=${SFX:-%q} VOICE=${VOICE:-%q}\n' "$H/bpy/bin/python" "$H/geo/bin/python" "$H/sfx/bin/python" "$H/en_US-ryan-high.onnx" > "$H/env.sh"; echo "setup complete: $H/env.sh"
