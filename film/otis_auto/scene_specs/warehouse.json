@@ -1,0 +1,204 @@
+{
+ "id": "warehouse",
+ "template": "env",
+ "theme": "factory_daylight",
+ "seed": 7,
+ "res": [
+  360,
+  640
+ ],
+ "samples": 24,
+ "subjects": {
+  "bad": [
+   [
+    -2.725,
+    6.847,
+    0.0
+   ],
+   [
+    2.68,
+    10.697,
+    5.57
+   ]
+  ],
+  "bad#2": [
+   [
+    -1.89,
+    6.987,
+    -0.055
+   ],
+   [
+    2.68,
+    9.89,
+    5.57
+   ]
+  ]
+ },
+ "assets": [],
+ "shots": [
+  {
+   "id": "shot_004",
+   "shot": "LOW",
+   "subject": "bad",
+   "purpose": "process: In 1854, everyone knew what happened when a hoist rope broke.",
+   "camera": {
+    "loc": [
+     -0.023,
+     1.779,
+     2.173
+    ],
+    "target": [
+     -0.023,
+     8.715,
+     3.438
+    ],
+    "lens": 16,
+    "fstop": 7,
+    "roll": 11,
+    "focus": 7.02
+   },
+   "faces": [],
+   "also": [],
+   "assets": [
+    {
+     "id": "bad",
+     "kind": "hoist",
+     "at": [
+      0.0,
+      9.04
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {
+      "p": 2.3,
+      "h": 5.3,
+      "rope": "broken",
+      "safety": false,
+      "staging": false,
+      "load": 4
+     }
+    }
+   ],
+   "narration": "In 1854, everyone knew what happened when a hoist rope broke.",
+   "chars": [
+    {
+     "id": "hand",
+     "act": "shrug",
+     "expr": "shock",
+     "roll": -9,
+     "action": "react",
+     "phase": "main",
+     "pos": [
+      0.0,
+      9.04,
+      0.008
+     ],
+     "face": [
+      -0.023,
+      8.772
+     ]
+    }
+   ],
+   "light_mod": {
+    "grade": {
+     "sat_mul": 0.55
+    }
+   }
+  },
+  {
+   "id": "shot_005",
+   "shot": "WS",
+   "subject": "bad#2",
+   "purpose": "process: The platform fell, and everything on it.",
+   "camera": {
+    "loc": [
+     5.579,
+     1.304,
+     4.956
+    ],
+    "target": [
+     0.234,
+     8.66,
+     3.855
+    ],
+    "lens": 16,
+    "fstop": 8,
+    "focus": 9.089
+   },
+   "faces": [],
+   "also": [],
+   "assets": [
+    {
+     "id": "bad",
+     "kind": "hoist",
+     "at": [
+      0.0,
+      9.04
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {
+      "p": 0.16,
+      "h": 5.3,
+      "rope": "broken",
+      "safety": false,
+      "staging": false,
+      "load": 5
+     }
+    }
+   ],
+   "narration": "The platform fell, and everything on it.",
+   "chars": [
+    {
+     "id": "hand",
+     "act": "idle",
+     "expr": "shock",
+     "hands": {
+      "R": {
+       "local": [
+        0.1,
+        0.92
+       ]
+      },
+      "L": {
+       "local": [
+        -0.1,
+        0.92
+       ]
+      }
+     },
+     "grip": "open",
+     "roll": -5,
+     "action": "gasp",
+     "phase": "main",
+     "pos": [
+      0.0,
+      9.04,
+      0.008
+     ],
+     "face": [
+      0.395,
+      8.438
+     ]
+    }
+   ],
+   "light_mod": {
+    "grade": {
+     "sat_mul": 0.55
+    }
+   }
+  }
+ ],
+ "cast_dir": "/home/user/2dstick3d/film/otis_auto/cast",
+ "zfight_fix": false,
+ "zfight": false,
+ "scene_gate": false,
+ "bounds": null,
+ "env": {
+  "kind": "factory",
+  "opts": {
+   "d": 26
+  }
+ },
+ "clear_view": false
+}

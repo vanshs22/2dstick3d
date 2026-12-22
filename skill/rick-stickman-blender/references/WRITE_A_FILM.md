@@ -32,5 +32,6 @@ A beat can also carry only `intent`, `agent`, `object`: the director writes its 
 - A wide shot among the first three. A close shot of the thing before the line that explains it.
 - The face carries the line. Say `expr` for everybody the camera sees.
 - What `event` says must be drawn: a person who "points" needs `do='point'`. The run stops when it is not.
+- The same place at another hour is a second entry in `PLACES` with the same `kind` and `things` and its own `light` (`night`, `dawn`, `rain`, ...).
 - One place per beat. A flashback gets its own place.
 - Modern coda: give the place and the person a `year`.

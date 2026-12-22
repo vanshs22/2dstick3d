@@ -1,0 +1,107 @@
+{
+ "references": [
+  {
+   "source": "https://www.asme.org/topics-resources/content/elisha-graves-otis",
+   "title": "Elisha Graves Otis (ASME)",
+   "date": "1854",
+   "context": "New York Crystal Palace",
+   "object": "wagon spring, ratchet bars, axe, fall of a few inches",
+   "relevance": "mechanism of the catch",
+   "confidence": "high",
+   "uncertainty": "biographical summary, no drawing",
+   "kind": "professional society"
+  },
+  {
+   "source": "https://www.guinnessworldrecords.com/world-records/72451-first-safety-elevator-lift",
+   "title": "First safety elevator (Guinness World Records)",
+   "date": "1854",
+   "context": "New York Crystal Palace",
+   "object": "platform, rope cut in public",
+   "relevance": "date and event",
+   "confidence": "medium",
+   "uncertainty": "short entry",
+   "kind": "secondary"
+  },
+  {
+   "source": "https://www.pbs.org/wgbh/theymadeamerica/whomade/otis_hi.html",
+   "title": "They Made America: Elisha Otis (PBS)",
+   "date": "1853-1854",
+   "context": "New York",
+   "object": "sabre instead of axe, date 1853",
+   "relevance": "shows where sources disagree",
+   "confidence": "medium",
+   "uncertainty": "date and tool differ from ASME",
+   "kind": "secondary"
+  },
+  {
+   "source": "https://www.scientificamerican.com/blog/anecdotes-from-the-archive/hold-the-elevator-how-otis-s-early-systems-worked/",
+   "title": "Hold the Elevator! How Otis's Early Systems Worked (Scientific American)",
+   "date": "1854 onward",
+   "context": "New York",
+   "object": "working of early Otis hoists",
+   "relevance": "mechanism",
+   "confidence": "medium",
+   "uncertainty": "blog on archive issues",
+   "kind": "secondary"
+  },
+  {
+   "source": "https://elevatorworld.com/?p=44063",
+   "title": "Elevator World on the Crystal Palace demonstration",
+   "date": "1854",
+   "context": "New York",
+   "object": "disputed details of the show",
+   "relevance": "which claims to leave out",
+   "confidence": "medium",
+   "uncertainty": "argues against parts of the legend",
+   "kind": "trade press"
+  }
+ ],
+ "claims": [
+  {
+   "id": "demo",
+   "text": "Otis demonstrated his safety hoist at the Crystal Palace exhibition in New York in 1854.",
+   "status": "verified",
+   "source": "https://www.asme.org/topics-resources/content/elisha-graves-otis",
+   "confidence": "high",
+   "uncertainty": "PBS gives 1853; ASME, Guinness and the Otis company give 1854"
+  },
+  {
+   "id": "cut",
+   "text": "He stood on the raised platform above the crowd and had the hoisting rope cut.",
+   "status": "verified",
+   "source": "https://www.guinnessworldrecords.com/world-records/72451-first-safety-elevator-lift",
+   "confidence": "high"
+  },
+  {
+   "id": "blade",
+   "text": "The rope was cut with an axe (Otis company, ASME), a sabre (PBS) or a knife (an illustration).",
+   "status": "disputed",
+   "source": "https://www.pbs.org/wgbh/theymadeamerica/whomade/otis_hi.html",
+   "confidence": "low",
+   "uncertainty": "sources disagree on the tool; the narration says \"blade\", the picture shows an axe"
+  },
+  {
+   "id": "spring",
+   "text": "The catch was a used wagon spring on top of the platform, joined to the lifting cable, with saw-toothed ratchet bars on both guide rails; when the cable failed the spring engaged the bars.",
+   "status": "verified",
+   "source": "https://www.asme.org/topics-resources/content/elisha-graves-otis",
+   "confidence": "high"
+  },
+  {
+   "id": "inches",
+   "text": "The platform dropped only a few inches.",
+   "status": "verified",
+   "source": "https://www.asme.org/topics-resources/content/elisha-graves-otis",
+   "confidence": "medium",
+   "uncertainty": "the exact distance is not recorded"
+  },
+  {
+   "id": "safe",
+   "text": "He called out that all was safe; the exact words differ between accounts.",
+   "status": "disputed",
+   "source": "https://elevatorworld.com/?p=44063",
+   "confidence": "low",
+   "uncertainty": "wording varies, so the line paraphrases"
+  }
+ ]
+}

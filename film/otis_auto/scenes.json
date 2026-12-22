@@ -1,0 +1,49 @@
+{
+ "scenes": [
+  {
+   "id": "hall",
+   "location": "hall",
+   "shots": [
+    "shot_001",
+    "shot_002",
+    "shot_003",
+    "shot_006",
+    "shot_007",
+    "shot_008",
+    "shot_009",
+    "shot_010",
+    "shot_011",
+    "shot_012",
+    "shot_013",
+    "shot_014",
+    "shot_015",
+    "shot_016",
+    "shot_017",
+    "shot_018"
+   ]
+  },
+  {
+   "id": "warehouse",
+   "location": "warehouse",
+   "shots": [
+    "shot_004",
+    "shot_005"
+   ]
+  },
+  {
+   "id": "city",
+   "location": "city",
+   "shots": [
+    "shot_019"
+   ]
+  },
+  {
+   "id": "lobby",
+   "location": "lobby",
+   "shots": [
+    "shot_020",
+    "shot_021"
+   ]
+  }
+ ]
+}

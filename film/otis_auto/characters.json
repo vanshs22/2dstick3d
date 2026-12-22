@@ -1,0 +1,257 @@
+{
+ "otis": {
+  "id": "otis",
+  "role": "inventor, 42",
+  "costume": "black stovepipe hat, blue frock coat, red cravat, moustache",
+  "cast": {
+   "era": "1850s",
+   "outfit": "inventor",
+   "body": {
+    "hairCol": "#3a2a22",
+    "seed": "otis",
+    "height": 1.04
+   }
+  },
+  "who": "man",
+  "age_range": "adult",
+  "height_m": 1.79,
+  "personality": "calm, precise, a showman when needed",
+  "emotional_range": "composed to open joy",
+  "distinctive": "blue coat and tall black hat",
+  "period_context": "1854, New York City, USA; wardrobe era today"
+ },
+ "cutter": {
+  "id": "cutter",
+  "role": "assistant with the axe",
+  "costume": "cap, shirtsleeves, braces",
+  "cast": {
+   "era": "1850s",
+   "outfit": "worker",
+   "body": {
+    "hairCol": "#3a2a22",
+    "seed": "otis_cutter",
+    "height": 1.0
+   }
+  },
+  "who": "man",
+  "age_range": "adult",
+  "height_m": 1.72,
+  "personality": "tense",
+  "emotional_range": "tense to shocked",
+  "distinctive": "shirtsleeves and braces",
+  "period_context": "1854, New York City, USA; wardrobe era today"
+ },
+ "lady": {
+  "id": "lady",
+  "role": "visitor, the face of the crowd",
+  "costume": "teal crinoline dress, straw bonnet",
+  "cast": {
+   "era": "1850s",
+   "outfit": "lady",
+   "body": {
+    "hairCol": "#3a2a22",
+    "seed": "otis_lady",
+    "height": 0.96
+   }
+  },
+  "who": "youngwoman",
+  "age_range": "adult",
+  "height_m": 1.65,
+  "personality": "afraid for him",
+  "emotional_range": "dread to laughter",
+  "distinctive": "teal dress",
+  "period_context": "1854, New York City, USA; wardrobe era today"
+ },
+ "gent": {
+  "id": "gent",
+  "role": "visitor at the exhibition",
+  "costume": "brown coat, tall brown hat",
+  "cast": {
+   "era": "1850s",
+   "outfit": "gentleman",
+   "body": {
+    "hairCol": "#3a2a22",
+    "seed": "otis_gent",
+    "height": 1.05
+   }
+  },
+  "who": "man",
+  "age_range": "adult",
+  "height_m": 1.81,
+  "personality": "",
+  "emotional_range": "",
+  "distinctive": "brown coat",
+  "period_context": "1854, New York City, USA; wardrobe era today"
+ },
+ "rose": {
+  "id": "rose",
+  "role": "visitor at the exhibition",
+  "costume": "rose dress, pale bonnet",
+  "cast": {
+   "era": "1850s",
+   "outfit": "lady_rose",
+   "body": {
+    "hairCol": "#3a2a22",
+    "seed": "otis_rose",
+    "height": 0.94
+   }
+  },
+  "who": "youngwoman",
+  "age_range": "adult",
+  "height_m": 1.62,
+  "personality": "",
+  "emotional_range": "",
+  "distinctive": "rose dress",
+  "period_context": "1854, New York City, USA; wardrobe era today"
+ },
+ "dandy": {
+  "id": "dandy",
+  "role": "visitor at the exhibition",
+  "costume": "green coat, grey hat, pale trousers",
+  "cast": {
+   "era": "1850s",
+   "outfit": "dandy",
+   "body": {
+    "hairCol": "#3a2a22",
+    "seed": "otis_dandy",
+    "height": 1.02
+   }
+  },
+  "who": "man",
+  "age_range": "adult",
+  "height_m": 1.75,
+  "personality": "",
+  "emotional_range": "",
+  "distinctive": "green coat",
+  "period_context": "1854, New York City, USA; wardrobe era today"
+ },
+ "kid": {
+  "id": "kid",
+  "role": "visitor at the exhibition",
+  "costume": "sailor suit",
+  "cast": {
+   "era": "1850s",
+   "outfit": "child",
+   "body": {
+    "hairCol": "#3a2a22",
+    "seed": "otis_kid",
+    "height": 1.0
+   }
+  },
+  "who": "kid",
+  "age_range": "adult",
+  "height_m": 1.72,
+  "personality": "",
+  "emotional_range": "",
+  "distinctive": "small, sailor suit",
+  "period_context": "1854, New York City, USA; wardrobe era today"
+ },
+ "porter": {
+  "id": "porter",
+  "role": "visitor at the exhibition",
+  "costume": "work shirt and cap",
+  "cast": {
+   "era": "1850s",
+   "outfit": "worker",
+   "body": {
+    "hairCol": "#3a2a22",
+    "seed": "otis_porter",
+    "height": 1.03
+   }
+  },
+  "who": "man",
+  "age_range": "adult",
+  "height_m": 1.77,
+  "personality": "",
+  "emotional_range": "",
+  "distinctive": "work shirt",
+  "period_context": "1854, New York City, USA; wardrobe era today"
+ },
+ "showman": {
+  "id": "showman",
+  "role": "visitor at the exhibition",
+  "costume": "crimson coat, red tall hat",
+  "cast": {
+   "era": "1850s",
+   "outfit": "showman",
+   "body": {
+    "hairCol": "#3a2a22",
+    "seed": "otis_showman",
+    "height": 1.06
+   }
+  },
+  "who": "man",
+  "age_range": "adult",
+  "height_m": 1.82,
+  "personality": "",
+  "emotional_range": "",
+  "distinctive": "crimson coat",
+  "period_context": "1854, New York City, USA; wardrobe era today"
+ },
+ "clerk": {
+  "id": "clerk",
+  "role": "visitor at the exhibition",
+  "costume": "brown coat, spectacles",
+  "cast": {
+   "era": "1850s",
+   "outfit": "gentleman",
+   "body": {
+    "hairCol": "#3a2a22",
+    "seed": "otis_clerk",
+    "height": 0.99
+   }
+  },
+  "who": "man",
+  "age_range": "adult",
+  "height_m": 1.7,
+  "personality": "",
+  "emotional_range": "",
+  "distinctive": "spectacles",
+  "period_context": "1854, New York City, USA; wardrobe era today"
+ },
+ "hand": {
+  "id": "hand",
+  "role": "warehouse worker (memory)",
+  "costume": "work shirt and cap",
+  "cast": {
+   "era": "1850s",
+   "outfit": "worker",
+   "body": {
+    "hairCol": "#3a2a22",
+    "seed": "otis_hand",
+    "height": 1.0
+   }
+  },
+  "who": "man",
+  "age_range": "adult",
+  "height_m": 1.72,
+  "personality": "",
+  "emotional_range": "",
+  "distinctive": "cap",
+  "period_context": "1854, New York City, USA; wardrobe era today"
+ },
+ "rider": {
+  "id": "rider",
+  "year": 2024,
+  "role": "present-day lift passenger",
+  "costume": "modern blazer",
+  "cast": {
+   "era": "today",
+   "outfit": "blazer",
+   "body": {
+    "hairCol": "#3a2a22",
+    "seed": "otis_rider",
+    "height": 0.97,
+    "skin": 0.42,
+    "hair": "bob"
+   }
+  },
+  "who": "youngwoman",
+  "age_range": "adult",
+  "height_m": 1.67,
+  "personality": "at ease",
+  "emotional_range": "",
+  "distinctive": "modern clothes",
+  "period_context": "1854, New York City, USA; wardrobe era today"
+ }
+}

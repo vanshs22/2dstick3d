@@ -1,5 +1,5 @@
 """env_assets: structures and props the environment builders need, each built from its real parts (frame, cover, fixings), registered in assets_lib.CATALOGUE.
-   church shop_modern cabin barn windpump lighthouse palm parasol towel rowboat hay_bale luggage bench_lab flasks petri_dish blackboard shavings
+   church shop_modern cabin barn windpump lighthouse palm parasol towel rowboat hay_bale luggage bench_lab flasks petri_dish soda_glass blackboard shavings
    Fronts face -Y, origin on the ground at the centre."""
 import bpy, bmesh, math, random
 from mathutils import Vector
@@ -140,10 +140,10 @@ def palm(name='palm', h=7.0, seed=1):
     rnd = random.Random(seed); R = Rig(name); bk = _m('wood', '#8a6a4a', 'bark'); lf = [_m('leaves', c, f'frond{i}') for i, c in enumerate(('#3f8a3a', '#5aa045', '#76b04a'))]; lean = rnd.uniform(.5, 1.5); p = Vector((0, 0, 0)); n = 14
     for i in range(n): t = (i + 1) / n; q = Vector((lean * t * t, .15 * math.sin(t * 3), h * t)); _bar(R, p, q + (q - p) * .06, .19 - .08 * t, bk, 10); p = q
     for i in range(15):
-        a = i * math.tau / 15 + rnd.uniform(-.2, .2); L = rnd.uniform(2.3, 3.1); up = rnd.uniform(.15, 1.0); V = []; F = []; m = 38
+        a = i * math.tau / 15 + rnd.uniform(-.2, .2); L = rnd.uniform(2.3, 3.1); up = rnd.uniform(.15, 1.0); V = []; F = []; m = 30   # ragged leaflets: a regular comb throws a woven pattern on the sand
         for k in range(m):
             t = k / (m - 1); c = p + Vector((math.cos(a) * L * t, math.sin(a) * L * t, up * t * 1.6 - 2.3 * t * t)); sd = Vector((-math.sin(a), math.cos(a), 0)); w = .62 * math.sin(math.pi * min(1, t * .9 + .12)); fw = Vector((math.cos(a), math.sin(a), 0))
-            for s in (-1, 1): b = len(V); V += [c, c + fw * .075, c + sd * s * w + fw * .3 + Vector((0, 0, -.42 * w)), ]; F.append((b, b + 1, b + 2) if s > 0 else (b + 1, b, b + 2))
+            for s in (-1, 1): b = len(V); j = rnd.uniform(.6, 1.15); V += [c, c + fw * rnd.uniform(.06, .1), c + sd * s * w * j + fw * rnd.uniform(.12, .5) + Vector((0, 0, -rnd.uniform(.25, .75) * w)), ]; F.append((b, b + 1, b + 2) if s > 0 else (b + 1, b, b + 2))
         mesh(R, V, F, lf[i % 3])
     for k in range(4): R.sph(.15, tuple(p + Vector((math.cos(k * 1.6) * .2, math.sin(k * 1.6) * .2, -.18))), _m('wood', '#6a4528', 'nut'))
     return R.root
@@ -223,6 +223,18 @@ def petri_dish(name='petri_dish', r=.13, seed=1, mould=True):
     return R.root
 
 
+def soda_glass(name='soda_glass', h=.24, col='#e2503a', frozen=False, stick=True):
+    """a tumbler of coloured soda with a stirring stick, larger than life; frozen=True: a dome of ice stands over the rim, frost on the glass"""
+    rnd = random.Random(3); R = Rig(name); r = h * .32; g = _m('glass', '#dff0f2', 'glassware'); dr = _m('snow' if frozen else 'ceramic', col, 'ice' if frozen else 'soda', **(dict(tsize=.25) if frozen else dict(rough=.12)))
+    R.cyl(r * .84, h * .72, (0, 0, h * .4), dr, 'z', r2=r * .95, seg=40); R.cyl(r * .9, h * .05, (0, 0, h * .025), g, 'z', seg=40); n = 40
+    V = [(q * math.cos(i * math.tau / n), q * math.sin(i * math.tau / n), z) for q, z in ((r * .9, 0), (r * 1.06, h), (r * 1.0, h), (r * .86, h * .05)) for i in range(n)]; mesh(R, V, [(k * n + i, k * n + (i + 1) % n, (k + 1) * n + (i + 1) % n, (k + 1) * n + i) for k in range(3) for i in range(n)], g, True)
+    if frozen:
+        R.sph((r * .97, r * .97, h * .16), (0, 0, h * .79), dr); fr = _m('snow', '#f2f8ff', 'frost', tsize=.2)
+        for k in range(60): a, z = rnd.uniform(0, 6.28), h * rnd.random() ** 1.6 * .8; q = r * (.92 + .16 * z / h); R.sph(r * rnd.uniform(.03, .08), (q * math.cos(a), q * math.sin(a), z + .01), fr)
+    if stick: R.box((h * .075, h * .03, h * 1.15), (r * .12, 0, h * .98), _m('wood', '#d9b27a', 'stick', tsize=.4), rot=(0, .1, 0), bevel=.003)
+    return R.root
+
+
 def blackboard(name='blackboard', w=2.0, h=1.1, legs=.85):
     """on its own stand; legs=0 hangs on a wall"""
     R = Rig(name); R.box((w, .04, h), (0, 0, h / 2), _m('concrete', '#24453a', 'slate', tsize=1.4)); f = _m('wood', '#8a5c36', 'frame'); [R.box((w + .12, .07, .07), (0, -.01, z), f, bevel=.01) for z in (0, h)]; [R.box((.07, .07, h), (s * (w / 2 + .03), -.01, h / 2), f, bevel=.01) for s in (-1, 1)]; R.box((w * .8, .1, .03), (0, -.07, -.03), f); ch = sbl.principled('chalk', '#eef2ea', rough=1.0)
@@ -270,7 +282,7 @@ def organic(name, blobs, mat, res=.045):
 
 
 FAMILIES = {k: (globals()[k], dim, tags) for k, dim, tags in (('church', (10, 22, 26), 'building background era:any'), ('shop_modern', (7.9, 8, 13), 'building street era:modern'), ('cabin', (6.6, 7, 5), 'building mountain'), ('barn', (10, 13, 9.5), 'building farm'), ('windpump', (2.6, 4, 10.6), 'farm'), ('lighthouse', (10, 5, 19), 'building coast'), ('palm', (6, 6, 7), 'vegetation beach'), ('parasol', (2.9, 2.9, 2.3), 'prop beach'), ('towel', (.9, 1.8, .04), 'prop beach'),
-    ('rowboat', (3.6, 1.4, .8), 'vehicle coast'), ('hay_bale', (1.25, 1.25, 1.25), 'prop farm'), ('luggage', (1, .6, 1), 'prop railway'), ('bench_lab', (3, .75, .92), 'interior laboratory'), ('flasks', (1.3, .3, .3), 'prop laboratory'), ('petri_dish', (.26, .26, .05), 'prop laboratory'), ('blackboard', (2.1, .1, 1.1), 'interior laboratory'), ('shavings', (2, 2, .06), 'prop workshop'), ('bookcase', (1, .32, 2.1), 'interior'), ('letters', (.4, .4, .2), 'prop office'))}
+    ('rowboat', (3.6, 1.4, .8), 'vehicle coast'), ('hay_bale', (1.25, 1.25, 1.25), 'prop farm'), ('luggage', (1, .6, 1), 'prop railway'), ('bench_lab', (3, .75, .92), 'interior laboratory'), ('flasks', (1.3, .3, .3), 'prop laboratory'), ('petri_dish', (.26, .26, .05), 'prop laboratory'), ('soda_glass', (.16, .16, .37), 'prop kitchen'), ('blackboard', (2.1, .1, 1.1), 'interior laboratory'), ('shavings', (2, 2, .06), 'prop workshop'), ('bookcase', (1, .32, 2.1), 'interior'), ('letters', (.4, .4, .2), 'prop office'))}
 def register():
     for k, v in FAMILIES.items(): al.CATALOGUE[k] = v
     return list(FAMILIES)

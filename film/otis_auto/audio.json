@@ -1,0 +1,232 @@
+{
+ "narration": [
+  {
+   "i": 0,
+   "t0": 0.1,
+   "t1": 3.508,
+   "delivery": "calm, warm",
+   "emphasis": [
+    "New",
+    "York"
+   ],
+   "pause_after": 0.26
+  },
+  {
+   "i": 1,
+   "t0": 3.558,
+   "t1": 6.296,
+   "delivery": "calm, warm",
+   "emphasis": [
+    "1854,"
+   ],
+   "pause_after": 0.26
+  },
+  {
+   "i": 2,
+   "t0": 6.346,
+   "t1": 8.218,
+   "delivery": "curious, even",
+   "emphasis": [],
+   "pause_after": 0.26
+  },
+  {
+   "i": 3,
+   "t0": 8.268,
+   "t1": 10.665,
+   "delivery": "curious, even",
+   "emphasis": [
+    "Elisha",
+    "Otis"
+   ],
+   "pause_after": 0.26
+  },
+  {
+   "i": 4,
+   "t0": 10.715,
+   "t1": 12.947,
+   "delivery": "driving, faster",
+   "emphasis": [],
+   "pause_after": 0.26
+  },
+  {
+   "i": 5,
+   "t0": 12.997,
+   "t1": 15.772,
+   "delivery": "driving, faster",
+   "emphasis": [
+    "And"
+   ],
+   "pause_after": 0.26
+  },
+  {
+   "i": 6,
+   "t0": 15.822,
+   "t1": 17.074,
+   "delivery": "hushed, slow",
+   "emphasis": [],
+   "pause_after": 0.26
+  },
+  {
+   "i": 7,
+   "t0": 17.124,
+   "t1": 20.279,
+   "delivery": "hushed, slow",
+   "emphasis": [
+    "The"
+   ],
+   "pause_after": 0.26
+  },
+  {
+   "i": 8,
+   "t0": 20.329,
+   "t1": 22.679,
+   "delivery": "hushed, slow",
+   "emphasis": [],
+   "pause_after": 0.26
+  },
+  {
+   "i": 9,
+   "t0": 22.729,
+   "t1": 24.357,
+   "delivery": "hushed, slow",
+   "emphasis": [],
+   "pause_after": 0.26
+  },
+  {
+   "i": 10,
+   "t0": 24.407,
+   "t1": 27.125,
+   "delivery": "curious, even",
+   "emphasis": [],
+   "pause_after": 0.26
+  },
+  {
+   "i": 11,
+   "t0": 27.175,
+   "t1": 30.317,
+   "delivery": "curious, even",
+   "emphasis": [],
+   "pause_after": 0.26
+  }
+ ],
+ "music": {
+  "direction": "sparse strings under narration, tempo follows tension; drop out for the reveal line",
+  "tension_curve": [
+   0.0,
+   0.18,
+   0.36,
+   0.52,
+   0.67,
+   0.79,
+   0.89,
+   0.96,
+   0.99,
+   1,
+   0.55,
+   0.55
+  ]
+ },
+ "ambience": {
+  "hall": "hall",
+  "warehouse": "machine hall: belts, distant hammering, steam hiss",
+  "city": "traffic hum, crowd",
+  "lobby": "traffic hum, crowd"
+ },
+ "events": [
+  {
+   "shot": "shot_001",
+   "t": 0.15,
+   "sound": "chain and rope creak",
+   "why": "a man stands on a raised platform in a great glass hall while a second man lifts",
+   "level_db": -12
+  },
+  {
+   "shot": "shot_002",
+   "t": 2.34,
+   "sound": "chain and rope creak",
+   "why": "Otis points at the rope and the cutter holds his axe ready",
+   "level_db": -12
+  },
+  {
+   "shot": "shot_003",
+   "t": 3.71,
+   "sound": "workshop murmur",
+   "why": "faces in the crowd look up and nobody moves",
+   "level_db": -12
+  },
+  {
+   "shot": "shot_004",
+   "t": 5.5,
+   "sound": "chain and rope creak",
+   "why": "the rope parts and the loaded platform falls past a worker who throws himself ba",
+   "level_db": -12
+  },
+  {
+   "shot": "shot_007",
+   "t": 9.18,
+   "sound": "workshop murmur",
+   "why": "from behind his shoulder the whole crowd looks up at him",
+   "level_db": -12
+  },
+  {
+   "shot": "shot_008",
+   "t": 10.87,
+   "sound": "chain and rope creak",
+   "why": "the bowed spring sits on the crossbeam with the rope pulling at its middle",
+   "level_db": -12
+  },
+  {
+   "shot": "shot_009",
+   "t": 13.15,
+   "sound": "chain and rope creak",
+   "why": "the tight rope pulls the middle of the spring up and holds it bent",
+   "level_db": -12
+  },
+  {
+   "shot": "shot_011",
+   "t": 15.97,
+   "sound": "chain and rope creak",
+   "why": "the cutter swings the axe down toward the rope",
+   "level_db": -12
+  },
+  {
+   "shot": "shot_012",
+   "t": 17.27,
+   "sound": "chain and rope creak",
+   "why": "the axe goes through and the rope ends spring apart",
+   "level_db": -12
+  },
+  {
+   "shot": "shot_016",
+   "t": 21.63,
+   "sound": "chain and rope creak",
+   "why": "the whole spring lies straight with the dead rope hanging loose above it",
+   "level_db": -12
+  },
+  {
+   "shot": "shot_019",
+   "t": 26.06,
+   "sound": "footsteps on boards",
+   "why": "glass towers rise over a street as a woman walks past",
+   "level_db": -12
+  },
+  {
+   "shot": "shot_020",
+   "t": 27.32,
+   "sound": "footsteps on boards",
+   "why": "she walks into a waiting lift without a thought",
+   "level_db": -12
+  },
+  {
+   "shot": "shot_021",
+   "t": 28.88,
+   "sound": "door",
+   "why": "the doors slide shut on her easy smile",
+   "level_db": -12
+  }
+ ],
+ "transitions": [],
+ "ducking": "music and ambience duck 9 dB while narration plays; sfx peaks kept under narration level",
+ "subtitle_sync": "subtitles.json words are narration word timestamps",
+ "total_s": 30.87
+}

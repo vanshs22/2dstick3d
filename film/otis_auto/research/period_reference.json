@@ -1,0 +1,59 @@
+{
+ "references": [
+  {
+   "source": "https://www.asme.org/topics-resources/content/elisha-graves-otis",
+   "title": "Elisha Graves Otis (ASME)",
+   "date": "1854",
+   "context": "New York Crystal Palace",
+   "object": "wagon spring, ratchet bars, axe, fall of a few inches",
+   "relevance": "mechanism of the catch",
+   "confidence": "high",
+   "uncertainty": "biographical summary, no drawing",
+   "kind": "professional society"
+  },
+  {
+   "source": "https://www.guinnessworldrecords.com/world-records/72451-first-safety-elevator-lift",
+   "title": "First safety elevator (Guinness World Records)",
+   "date": "1854",
+   "context": "New York Crystal Palace",
+   "object": "platform, rope cut in public",
+   "relevance": "date and event",
+   "confidence": "medium",
+   "uncertainty": "short entry",
+   "kind": "secondary"
+  },
+  {
+   "source": "https://www.pbs.org/wgbh/theymadeamerica/whomade/otis_hi.html",
+   "title": "They Made America: Elisha Otis (PBS)",
+   "date": "1853-1854",
+   "context": "New York",
+   "object": "sabre instead of axe, date 1853",
+   "relevance": "shows where sources disagree",
+   "confidence": "medium",
+   "uncertainty": "date and tool differ from ASME",
+   "kind": "secondary"
+  },
+  {
+   "source": "https://www.scientificamerican.com/blog/anecdotes-from-the-archive/hold-the-elevator-how-otis-s-early-systems-worked/",
+   "title": "Hold the Elevator! How Otis's Early Systems Worked (Scientific American)",
+   "date": "1854 onward",
+   "context": "New York",
+   "object": "working of early Otis hoists",
+   "relevance": "mechanism",
+   "confidence": "medium",
+   "uncertainty": "blog on archive issues",
+   "kind": "secondary"
+  },
+  {
+   "source": "https://elevatorworld.com/?p=44063",
+   "title": "Elevator World on the Crystal Palace demonstration",
+   "date": "1854",
+   "context": "New York",
+   "object": "disputed details of the show",
+   "relevance": "which claims to leave out",
+   "confidence": "medium",
+   "uncertainty": "argues against parts of the legend",
+   "kind": "trade press"
+  }
+ ]
+}

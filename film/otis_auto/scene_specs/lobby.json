@@ -1,0 +1,166 @@
+{
+ "id": "lobby",
+ "template": "env",
+ "theme": "cool_interior",
+ "seed": 7,
+ "res": [
+  360,
+  640
+ ],
+ "samples": 24,
+ "subjects": {
+  "lift": [
+   [
+    -2.64,
+    2.32,
+    -0.1
+   ],
+   [
+    2.54,
+    4.365,
+    3.4
+   ]
+  ],
+  "rider": [
+   [
+    -0.55,
+    3.29,
+    0.39
+   ],
+   [
+    0.45,
+    3.79,
+    1.87
+   ]
+  ]
+ },
+ "assets": [],
+ "shots": [
+  {
+   "id": "shot_020",
+   "shot": "WS",
+   "subject": "lift",
+   "purpose": "process: Every time those doors close, you are trusting what he proved that day",
+   "camera": {
+    "loc": [
+     -0.05,
+     -4.104,
+     2.171
+    ],
+    "target": [
+     -0.05,
+     3.394,
+     2.392
+    ],
+    "lens": 20,
+    "fstop": 8,
+    "focus": 7.464
+   },
+   "faces": [],
+   "also": [
+    "rider"
+   ],
+   "assets": [
+    {
+     "id": "lift",
+     "kind": "lift_modern",
+     "at": [
+      -0.05,
+      2.42
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {
+      "open": 0.9
+     }
+    }
+   ],
+   "narration": "Every time those doors close, you are trusting what he proved that day.",
+   "chars": [
+    {
+     "id": "rider",
+     "act": "walk",
+     "expr": "neutral",
+     "t": 0.25,
+     "action": "walk",
+     "phase": "main",
+     "pos": [
+      -0.29,
+      4.46,
+      0.0
+     ],
+     "face": [
+      -0.05,
+      3.342
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_021",
+   "shot": "MS",
+   "subject": "rider",
+   "purpose": "process: Every time those doors close, you are trusting what he proved that day",
+   "camera": {
+    "loc": [
+     -0.05,
+     1.081,
+     1.001
+    ],
+    "target": [
+     0.049,
+     3.54,
+     1.13
+    ],
+    "lens": 28,
+    "fstop": 4,
+    "focus": 2.477
+   },
+   "faces": [],
+   "also": [],
+   "assets": [
+    {
+     "id": "lift",
+     "kind": "lift_modern",
+     "at": [
+      -0.05,
+      2.42
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {
+      "open": 0.42
+     }
+    }
+   ],
+   "narration": "Every time those doors close, you are trusting what he proved that day.",
+   "chars": [
+    {
+     "id": "rider",
+     "act": "idle",
+     "expr": "happy",
+     "t": 0.58,
+     "pos": [
+      -0.05,
+      3.54,
+      0.03
+     ],
+     "face": [
+      1.15,
+      0.94
+     ]
+    }
+   ]
+  }
+ ],
+ "cast_dir": "/home/user/2dstick3d/film/otis_auto/cast",
+ "zfight_fix": false,
+ "zfight": false,
+ "scene_gate": false,
+ "bounds": null,
+ "env": {
+  "kind": "office_modern",
+  "opts": {}
+ },
+ "clear_view": false
+}

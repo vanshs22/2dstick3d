@@ -1,0 +1,82 @@
+{
+ "id": "city",
+ "template": "env",
+ "theme": "bright_day",
+ "seed": 7,
+ "res": [
+  360,
+  640
+ ],
+ "samples": 24,
+ "subjects": {
+  "rider": [
+   [
+    6.7,
+    8.79,
+    0.08
+   ],
+   [
+    7.7,
+    9.29,
+    1.94
+   ]
+  ]
+ },
+ "assets": [],
+ "shots": [
+  {
+   "id": "shot_019",
+   "shot": "LOW",
+   "subject": "rider",
+   "purpose": "process: Now people could trust a lift, and buildings began to climb.",
+   "camera": {
+    "loc": [
+     6.137,
+     6.652,
+     0.596
+    ],
+    "target": [
+     7.187,
+     9.012,
+     1.205
+    ],
+    "lens": 20,
+    "fstop": 7,
+    "focus": 2.72
+   },
+   "faces": [],
+   "also": [],
+   "assets": [],
+   "narration": "Now people could trust a lift, and buildings began to climb.",
+   "chars": [
+    {
+     "id": "rider",
+     "act": "walk",
+     "expr": "happy",
+     "t": 0.25,
+     "action": "walk",
+     "phase": "main",
+     "pos": [
+      7.2,
+      9.04,
+      0.08
+     ],
+     "face": [
+      4.2,
+      7.84
+     ]
+    }
+   ]
+  }
+ ],
+ "cast_dir": "/home/user/2dstick3d/film/otis_auto/cast",
+ "zfight_fix": false,
+ "zfight": false,
+ "scene_gate": false,
+ "bounds": null,
+ "env": {
+  "kind": "street_modern",
+  "opts": {}
+ },
+ "clear_view": false
+}

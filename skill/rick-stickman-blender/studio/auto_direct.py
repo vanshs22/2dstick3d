@@ -163,6 +163,9 @@ def person(P, cid, d, pos, look, tall):
             if a.get('both'): r = np.array([-(p[1] - pos[1]), p[0] - pos[0]]); r = r / (np.hypot(*r) + 1e-6) * .16; tg['target2'] = [round(float(p[0] + r[0]), 3), round(float(p[1] + r[1]), 3), round(float(p[2]) - .06, 3)]
         q = actions.pose(do, ph, prop=d.get('hold'), expr=d.get('expr'), **tg); base['expr'] = q.pop('expr', base['expr'])
     else: q = dict(act=do, t=.4)
+    n = d.get('at') or d.get('look')
+    if do == 'point' and ph in ('main', 'contact') and (str(n).split('.')[0] in P.things):   # the arm goes toward the thing, not to the drawn default side
+        np = P.np; b = P.box(n); sh = np.array([pos[0], pos[1], pos[2] + .82 * K * tall]); v = (b[0] + b[1]) / 2 - sh; v = v / (np.linalg.norm(v) + 1e-6) * .5 * K * tall; q.update(act='idle', hands={'R' if v[0] > 0 else 'L': [round(float(x), 3) for x in sh + v]}, grip='point')
     if d.get('hold') and 'held' not in q: q.update(hands=dict(R=dict(local=[.2, .62])), grip='fist', held=dict(kind=d['hold'], hand='R', deg=0))
     return dict(base, **q, pos=[round(x, 3) for x in pos], face=[round(f[0], 3), round(f[1], 3)])
 
@@ -386,6 +389,7 @@ def offer():
     J = subprocess.run([os.environ['BPY'], '-c', 'import sys, json; sys.path.insert(0, sys.argv[1]); import scene_templates as st, env_assets, assets_lib as al; env_assets.register(); print("LIST" + json.dumps({k: v[2] for k, v in al.CATALOGUE.items()}))', os.path.join(ROOT, 'tools')], capture_output=True, text=True).stdout
     [C.setdefault(t.split()[0], []).append(k) for k, t in json.loads(J[J.index('LIST') + 4:].splitlines()[0]).items()]
     print('PLACES (kind)  ', ', '.join(k for k in eb.ENVS)); print('THINGS (kind)'); [print(f'  {t}: ' + ', '.join(sorted(v))) for t, v in sorted(C.items())]; print('  real models: ' + ', '.join('cc0:' + m for m in json.loads(T('assets', 'cc0_manifest.json'))['models']))
+    print('LIGHT of a place', ', '.join(re.findall(r"^    '(\w+)': *dict\(kind='", T('tools', 'lighting_rigs.py'), re.M)))
     print('SIZES          ', ', '.join(BODY)); print('SPOTS          ', ', '.join(SPOTS)); print('DO             ', ', '.join(k + ('*' if v.get('target') else '') for k, v in actions.ACTIONS.items()), '  (* touches: give at=) idle, proud, think, talk, present, lean, crouch, shrug')
     print('HOLD           ', re.search(r'for f in \((axe[^)]*)\)', T('tools', 'props_held.py')).group(1)); print('EXPR           ', ', '.join(re.findall(r'(\w+): \{e:', kit[kit.index('export const EXPR:'):]))); print('OUTFITS by year'); [print(f"  {d['from']}-{d['to']}: " + ', '.join(d['outfits'])) for d in sorted(costume.eras().values(), key=lambda d: d['from'])]
     from shot_director import INTENTS; print('INTENTS        ', ', '.join(INTENTS))
