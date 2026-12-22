@@ -7,7 +7,9 @@
    "body": {
     "hairCol": "#3a2a22",
     "seed": "otis",
-    "height": 1.04
+    "height": 1.04,
+    "hair": "part",
+    "skin": 0.64
    }
   }
  },
@@ -19,7 +21,9 @@
    "body": {
     "hairCol": "#3a2a22",
     "seed": "otis_cutter",
-    "height": 1.0
+    "height": 1.0,
+    "hair": "curly",
+    "skin": 0.56
    }
   }
  },
@@ -31,7 +35,9 @@
    "body": {
     "hairCol": "#3a2a22",
     "seed": "otis_lady",
-    "height": 0.96
+    "height": 0.96,
+    "hair": "wave",
+    "skin": 0.46
    }
   }
  },
@@ -43,7 +49,9 @@
    "body": {
     "hairCol": "#3a2a22",
     "seed": "otis_gent",
-    "height": 1.05
+    "height": 1.05,
+    "hair": "curly",
+    "skin": 0.66
    }
   }
  },
@@ -55,7 +63,9 @@
    "body": {
     "hairCol": "#3a2a22",
     "seed": "otis_rose",
-    "height": 0.94
+    "height": 0.94,
+    "hair": "bun",
+    "skin": 0.49
    }
   }
  },
@@ -67,7 +77,9 @@
    "body": {
     "hairCol": "#3a2a22",
     "seed": "otis_dandy",
-    "height": 1.02
+    "height": 1.02,
+    "hair": "part",
+    "skin": 0.38
    }
   }
  },
@@ -79,7 +91,9 @@
    "body": {
     "hairCol": "#3a2a22",
     "seed": "otis_kid",
-    "height": 1.0
+    "height": 1.0,
+    "hair": "kid",
+    "skin": 0.33
    }
   }
  },
@@ -91,7 +105,9 @@
    "body": {
     "hairCol": "#3a2a22",
     "seed": "otis_porter",
-    "height": 1.03
+    "height": 1.03,
+    "hair": "part",
+    "skin": 0.8
    }
   }
  },
@@ -103,7 +119,9 @@
    "body": {
     "hairCol": "#3a2a22",
     "seed": "otis_showman",
-    "height": 1.06
+    "height": 1.06,
+    "hair": "slick",
+    "skin": 0.71
    }
   }
  },
@@ -115,7 +133,9 @@
    "body": {
     "hairCol": "#3a2a22",
     "seed": "otis_clerk",
-    "height": 0.99
+    "height": 0.99,
+    "hair": "part",
+    "skin": 0.62
    }
   }
  },
@@ -127,7 +147,9 @@
    "body": {
     "hairCol": "#3a2a22",
     "seed": "otis_hand",
-    "height": 1.0
+    "height": 1.0,
+    "hair": "part",
+    "skin": 0.43
    }
   }
  },
