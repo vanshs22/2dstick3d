@@ -39,6 +39,12 @@ class T(unittest.TestCase):
         sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'rick-stickman-3d', 'film3d')); import bake, numpy as np
         q = dict(P=np.array([[0, 0, 0], [9., 0, 0], [0, 9., 0]]), N=np.array([[0, 0, 1.], [0, 0, -1.], [0, 0, 1.]]), U=np.zeros((3, 2)), F=np.array([[0, 1, 2]])); bake.refine(q, [np.zeros(3)])
         self.assertGreater(len(q['P']), 3); self.assertTrue(np.allclose(np.linalg.norm(q['N'], axis=1), 1))
+    def test_rope_inside_head_box(self):
+        import types, numpy as np
+        from embreex import rtcore_scene; bar = np.array([[[-.02, -.1, 0], [.02, -.1, 0], [0, -.1, 9]]], 'f4'); box = np.array([[[-2, -.2, -2], [2, -.2, -2], [0, -.2, 9]]], 'f4')
+        P = types.SimpleNamespace(np=np); P.scene = lambda T: ad.Place.scene(P, T); P.hit = lambda sc, o, d: ad.Place.hit(P, sc, o, d)
+        E = ad.Eye.__new__(ad.Eye); E.np, E.P, E.T, E.I, E.L = np, P, np.concatenate([bar, box]), np.array([0, 1]), np.zeros(2, bool)
+        self.assertEqual(E.seen(np.array([0, -5., 1.]), np.array([[0, 0, 1.]]), [1]), 0.0); self.assertEqual(E.seen(np.array([1., -5., 1.]), np.array([[1., 0, 1.]]), [1]), 1.0)
     def test_sit(self):
         p = run(B(who=dict(fleming=dict(do='sit', at='WoodenChair', expr='happy')), size='MWS', event='he sits on the chair'))['shots'][0]['people']['fleming']; self.assertEqual(p['act'], 'sit_chair')
 

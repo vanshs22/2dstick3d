@@ -1,7 +1,7 @@
 {
 "girl|idle|worried|front|1|0.1": 0,
 "girl|idle|shock|front|1|0.1": 1,
-"mum|idle|neutral|front|1|0.3|L-0.31,0.83point": 2,
+"mum|idle|neutral|front|1|0.3|R0.34,0.83point": 2,
 "girl|point|worried|front|1|0.3": 3,
 "dad|idle|neutral|back|1|0.89": 4,
 "dad|shrug|shock|front|1|0.0": 5,

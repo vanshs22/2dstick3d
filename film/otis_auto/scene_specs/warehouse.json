@@ -43,19 +43,19 @@
    "purpose": "process: In 1854, everyone knew what happened when a hoist rope broke.",
    "camera": {
     "loc": [
-     5.435,
-     1.261,
-     1.314
+     -0.023,
+     1.839,
+     1.687
     ],
     "target": [
-     0.058,
-     8.661,
-     3.652
+     -0.023,
+     8.67,
+     3.432
     ],
     "lens": 16,
     "fstop": 7,
     "roll": 11,
-    "focus": 9.4
+    "focus": 7.019
    },
    "faces": [],
    "also": [],
@@ -112,18 +112,18 @@
    "purpose": "process: The platform fell, and everything on it.",
    "camera": {
     "loc": [
-     -4.789,
-     1.304,
-     4.956
+     -1.006,
+     1.848,
+     4.437
     ],
     "target": [
-     0.556,
-     8.66,
-     3.855
+     0.438,
+     8.643,
+     3.596
     ],
     "lens": 16,
     "fstop": 8,
-    "focus": 9.089
+    "focus": 6.944
    },
    "faces": [],
    "also": [],

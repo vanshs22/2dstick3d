@@ -23,24 +23,24 @@
   ],
   "frank": [
    [
-    0.58,
+    1.3,
     8.07,
-    0.301
+    0.229
    ],
    [
-    1.58,
+    2.3,
     8.57,
-    1.307
+    1.235
    ]
   ],
   "frank#2": [
    [
-    0.1,
+    -0.06,
     8.79,
     0.29
    ],
    [
-    1.1,
+    1.26,
     9.29,
     1.296
    ]
@@ -122,18 +122,18 @@
    "purpose": "process: In the morning, the drink was solid ice.",
    "camera": {
     "loc": [
-     1.08,
-     11.186,
-     0.849
+     -2.017,
+     8.982,
+     0.799
     ],
     "target": [
-     1.08,
-     8.581,
-     0.804
+     1.806,
+     8.58,
+     1.059
     ],
-    "lens": 28,
+    "lens": 38,
     "fstop": 4,
-    "focus": 2.867
+    "focus": 3.874
    },
    "faces": [],
    "also": [],
@@ -148,9 +148,9 @@
      "action": "look",
      "phase": "main",
      "pos": [
-      1.08,
+      1.8,
       8.32,
-      0.056
+      -0.016
      ],
      "face": [
       1.384,
@@ -166,9 +166,9 @@
    "purpose": "process: In the morning, the drink was solid ice.",
    "camera": {
     "loc": [
-     1.95,
-     8.232,
-     1.027
+     1.384,
+     8.105,
+     1.185
     ],
     "target": [
      1.384,
@@ -177,7 +177,7 @@
     ],
     "lens": 50,
     "fstop": 4,
-    "focus": 0.965
+    "focus": 0.933
    },
    "faces": [],
    "also": [],
@@ -192,18 +192,18 @@
    "purpose": "process: He pulled the stick, and the whole thing came with it.",
    "camera": {
     "loc": [
-     -0.149,
-     5.514,
-     0.856
+     -0.118,
+     5.663,
+     0.853
     ],
     "target": [
      0.6,
      9.04,
      0.793
     ],
-    "lens": 38,
+    "lens": 28,
     "fstop": 4,
-    "focus": 3.605
+    "focus": 3.453
    },
    "faces": [],
    "also": [
@@ -219,7 +219,7 @@
      "hands": {
       "R": {
        "local": [
-        0.26,
+        0.34,
         1.05
        ]
       }
@@ -278,7 +278,7 @@
      "hands": {
       "R": {
        "local": [
-        0.26,
+        0.34,
         1.05
        ]
       }

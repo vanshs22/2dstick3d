@@ -1,5 +1,5 @@
 {
- "source": "dddaf913a0307b2d586ab8276b6738de7065a1f4",
+ "source": "7bdfe2317479eb2c5abca0c70fa40e9014eed56c",
  "shots": [
   {
    "beat": 0,
@@ -19,7 +19,21 @@
     ]
    ],
    "people": {},
-   "assets": [],
+   "assets": [
+    {
+     "id": "drink",
+     "kind": "soda_glass",
+     "at": [
+      1.384,
+      9.01
+     ],
+     "z": 0.773,
+     "yaw": 0,
+     "opts": {
+      "frozen": true
+     }
+    }
+   ],
    "cam": {
     "loc": [
      1.384,
@@ -42,7 +56,7 @@
    "to": null,
    "move": "none",
    "score": 1.27,
-   "note": "rich 0.88 layers 0.75 biggest 0.33 near 0.00 sky 0.01 az 0",
+   "note": "rich 0.87 layers 0.75 biggest 0.33 near 0.00 sky 0.01 az 0",
    "spec": {
     "size": "CU",
     "focus": "drink",
@@ -96,27 +110,27 @@
    "assets": [],
    "cam": {
     "loc": [
-     2.173,
-     6.188,
-     0.717
+     2.166,
+     6.203,
+     0.989
     ],
     "target": [
-     0.901,
-     9.044,
-     0.902
+     0.893,
+     9.063,
+     0.9
     ],
     "lens": 26,
     "fstop": 8,
     "focus_on": [
-     0.84,
+     0.93,
      9.04,
      0.894
     ]
    },
    "to": null,
    "move": "none",
-   "score": 0.95,
-   "note": "rich 0.96 layers 1.00 biggest 0.32 near 0.00 sky 0.32 az 24",
+   "score": 0.88,
+   "note": "rich 1.08 layers 1.00 biggest 0.23 near 0.00 sky 0.23 az 24",
    "spec": {
     "size": "WS",
     "who": {
@@ -176,27 +190,27 @@
    "assets": [],
    "cam": {
     "loc": [
-     2.631,
-     5.017,
-     0.622
+     2.143,
+     6.113,
+     0.909
     ],
     "target": [
-     0.94,
-     9.085,
+     0.943,
+     9.086,
      0.853
     ],
-    "lens": 45,
+    "lens": 32,
     "fstop": 3.2,
     "focus_on": [
-     0.84,
+     0.93,
      9.04,
      0.894
     ]
    },
    "to": null,
    "move": "none",
-   "score": 0.82,
-   "note": "rich 1.16 layers 1.00 biggest 0.17 near 0.00 sky 0.17 az 24",
+   "score": 0.78,
+   "note": "rich 1.13 layers 0.75 biggest 0.17 near 0.00 sky 0.17 az 24",
    "spec": {
     "at": "stirring",
     "size": "MCU",
@@ -241,22 +255,22 @@
       0.055
      ],
      "face": [
-      2.52,
-      7.84
+      -3.48,
+      9.64
      ]
     }
    },
    "assets": [],
    "cam": {
     "loc": [
-     3.039,
-     2.761,
-     0.807
+     -1.193,
+     2.286,
+     0.808
     ],
     "target": [
-     0.238,
-     9.051,
-     1.383
+     0.245,
+     9.052,
+     1.386
     ],
     "lens": 32,
     "fstop": 5.6,
@@ -268,8 +282,8 @@
    },
    "to": null,
    "move": "none",
-   "score": 1.05,
-   "note": "rich 1.06 layers 1.00 biggest 0.32 near 0.01 sky 0.32 az 24",
+   "score": 0.27,
+   "note": "rich 0.92 layers 1.00 biggest 0.32 near 0.03 sky 0.32 az 348",
    "spec": {
     "size": "MWS",
     "who": {
@@ -327,8 +341,8 @@
    },
    "to": null,
    "move": "none",
-   "score": 1.76,
-   "note": "rich 0.87 layers 1.00 biggest 0.32 near 0.00 sky 0.32 az 0",
+   "score": 1.77,
+   "note": "rich 0.89 layers 1.00 biggest 0.32 near 0.00 sky 0.32 az 0",
    "spec": {
     "size": "WS",
     "focus": "crate",
@@ -371,7 +385,21 @@
      ]
     }
    },
-   "assets": [],
+   "assets": [
+    {
+     "id": "drink",
+     "kind": "soda_glass",
+     "at": [
+      1.384,
+      9.01
+     ],
+     "z": 0.773,
+     "yaw": 0,
+     "opts": {
+      "frozen": true
+     }
+    }
+   ],
    "cam": {
     "loc": [
      -2.017,
@@ -393,8 +421,8 @@
    },
    "to": null,
    "move": "none",
-   "score": 0.77,
-   "note": "rich 0.91 layers 0.75 biggest 0.33 near 0.00 sky 0.33 az 264",
+   "score": 0.76,
+   "note": "rich 0.90 layers 0.75 biggest 0.34 near 0.00 sky 0.34 az 264",
    "spec": {
     "size": "MS",
     "who": {
@@ -426,7 +454,21 @@
     ]
    ],
    "people": {},
-   "assets": [],
+   "assets": [
+    {
+     "id": "drink",
+     "kind": "soda_glass",
+     "at": [
+      1.384,
+      9.01
+     ],
+     "z": 0.773,
+     "yaw": 0,
+     "opts": {
+      "frozen": true
+     }
+    }
+   ],
    "cam": {
     "loc": [
      1.384,
@@ -465,12 +507,12 @@
    "focus": "frank",
    "box": [
     [
-     0.02,
+     -0.06,
      8.79,
      0.29
     ],
     [
-     1.18,
+     1.26,
      9.29,
      1.296
     ]
@@ -482,7 +524,7 @@
      "hands": {
       "R": {
        "local": [
-        0.26,
+        0.34,
         1.05
        ]
       }
@@ -506,12 +548,27 @@
      ]
     }
    },
-   "assets": [],
+   "assets": [
+    {
+     "id": "drink",
+     "kind": "soda_glass",
+     "at": [
+      1.384,
+      9.01
+     ],
+     "z": 0.773,
+     "yaw": 0,
+     "opts": {
+      "frozen": true,
+      "empty": true
+     }
+    }
+   ],
    "cam": {
     "loc": [
-     -0.04,
-     6.028,
-     0.847
+     -0.118,
+     5.663,
+     0.853
     ],
     "target": [
      0.6,
@@ -528,10 +585,15 @@
    },
    "to": null,
    "move": "none",
-   "score": 0.89,
-   "note": "rich 0.98 layers 1.00 biggest 0.28 near 0.00 sky 0.19 az 348",
+   "score": 0.88,
+   "note": "rich 0.96 layers 1.00 biggest 0.30 near 0.00 sky 0.19 az 348",
    "spec": {
     "size": "MS",
+    "state": {
+     "drink": {
+      "empty": true
+     }
+    },
     "who": {
      "frank": {
       "do": "hold_up",
@@ -569,7 +631,7 @@
      "hands": {
       "R": {
        "local": [
-        0.26,
+        0.34,
         1.05
        ]
       }
@@ -593,12 +655,27 @@
      ]
     }
    },
-   "assets": [],
+   "assets": [
+    {
+     "id": "drink",
+     "kind": "soda_glass",
+     "at": [
+      1.384,
+      9.01
+     ],
+     "z": 0.773,
+     "yaw": 0,
+     "opts": {
+      "frozen": true,
+      "empty": true
+     }
+    }
+   ],
    "cam": {
     "loc": [
-     1.386,
-     5.343,
-     0.731
+     1.387,
+     5.338,
+     0.995
     ],
     "target": [
      0.496,
@@ -616,7 +693,7 @@
    "to": null,
    "move": "none",
    "score": 1.17,
-   "note": "rich 1.02 layers 0.75 biggest 0.20 near 0.00 sky 0.20 az 12",
+   "note": "rich 1.02 layers 0.75 biggest 0.23 near 0.00 sky 0.11 az 12",
    "spec": {
     "size": "CU",
     "who": {
@@ -637,12 +714,12 @@
    "focus": "pop",
    "box": [
     [
-     -0.53,
+     -0.61,
      1.96,
      0.024
     ],
     [
-     0.63,
+     0.71,
      2.46,
      1.884
     ]
@@ -654,7 +731,7 @@
      "hands": {
       "R": {
        "local": [
-        0.26,
+        0.34,
         1.05
        ]
       }
@@ -681,14 +758,14 @@
    "assets": [],
    "cam": {
     "loc": [
-     0.05,
-     -0.347,
-     0.82
+     0.671,
+     -0.71,
+     0.798
     ],
     "target": [
-     -0.07,
-     2.207,
-     1.007
+     -0.086,
+     2.178,
+     1.016
     ],
     "lens": 24,
     "fstop": 5.6,
@@ -700,8 +777,8 @@
    },
    "to": null,
    "move": "none",
-   "score": 1.07,
-   "note": "rich 0.99 layers 0.50 biggest 0.17 near 0.00 sky 0.00 az 0",
+   "score": 1.15,
+   "note": "rich 0.97 layers 0.75 biggest 0.18 near 0.00 sky 0.00 az 12",
    "spec": {
     "size": "MWS",
     "who": {
@@ -739,7 +816,7 @@
      "hands": {
       "R": {
        "local": [
-        0.26,
+        0.34,
         1.05
        ]
       }
@@ -802,7 +879,7 @@
    "to": null,
    "move": "none",
    "score": 0.48,
-   "note": "rich 0.93 layers 0.75 biggest 0.26 near 0.00 sky 0.00 az 24",
+   "note": "rich 0.92 layers 0.75 biggest 0.26 near 0.00 sky 0.00 az 24",
    "spec": {
     "size": "TWO",
     "focus": "son",
@@ -836,19 +913,6 @@
     "z": -0.007,
     "yaw": 0,
     "opts": {}
-   },
-   {
-    "id": "drink",
-    "kind": "soda_glass",
-    "at": [
-     1.384,
-     9.01
-    ],
-    "z": 0.773,
-    "yaw": 0,
-    "opts": {
-     "frozen": true
-    }
    }
   ],
   "yard": [

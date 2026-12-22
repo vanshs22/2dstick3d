@@ -199,14 +199,16 @@ class Eye:
     def __init__(s, P, people, talls):
         np = P.np; P.full(); s.P = P; s.np = np; s.people = people; T, I, N = [P.mem['T']], [P.mem['I']], list(P.mem['N']); s.pid = {}
         for c, q in people.items():
-            h = K * talls[c] / 1.2; x, y, z = q['pos']; lo = 0 if q['act'] not in ('sit_chair', 'sit_ground') else -.35; B = [([x - .24, y - .14, z + .02], [x + .24, y + .14, z + 1.0 * h + lo]), ([x - .30, y - .2, z + .92 * h + lo], [x + .30, y + .2, z + 1.62 * h + lo])]; s.pid[c] = len(N)
+            h = K * talls[c] / 1.2; x, y, z = q['pos']; tip = 1.27 * h * math.sin(math.radians(q.get('roll') or 0)); lo = 0 if q['act'] not in ('sit_chair', 'sit_ground') else -.35; B = [([x - .24, y - .14, z + .02], [x + .24, y + .14, z + 1.0 * h + lo]), ([x + tip - .36, y - .2, z + .92 * h + lo], [x + tip + .36, y + .2, z + 1.62 * h + lo])]; s.pid[c] = len(N)
             for k, (a, b) in enumerate(B):
                 v = np.array([[b[0] if i & 1 else a[0], b[1] if i & 2 else a[1], b[2] if i & 4 else a[2]] for i in range(8)], 'f4'); F = np.array([(0, 1, 5), (0, 5, 4), (1, 3, 7), (1, 7, 5), (3, 2, 6), (3, 6, 7), (2, 0, 4), (2, 4, 6), (4, 5, 7), (4, 7, 6), (0, 3, 1), (0, 2, 3)]); T.append(v[F]); I.append(np.full(12, len(N))); N.append(f'person|{c}|{("body", "head")[k]}')
         s.T, s.I, s.N = np.concatenate(T), np.concatenate(I), N; s.L = np.concatenate([P.mem['L'], np.zeros(len(s.T) - len(P.mem['L']), bool)]); k = ~s.L; s.idx = np.nonzero(k)[0]; s.sc = P.scene(s.T[k]); u = {}; s.grp = np.array([u.setdefault(re.sub(r'\.\d+', '', n.split('|')[0]) + '|' + n.split('|')[2], len(u)) for n in N]); s.isp = np.array([n.startswith('person|') for n in N])
-    def head(s, c, talls): x, y, z = s.people[c]['pos']; h = K * talls[c] / 1.2; return s.np.array([x, y, z + 1.27 * h])
+    def head(s, c, talls): x, y, z = s.people[c]['pos']; h = K * talls[c] / 1.2; return s.np.array([x + 1.27 * h * math.sin(math.radians(s.people[c].get('roll') or 0)), y, z + 1.27 * h])
     def seen(s, eye, pts, own=()):
-        """share of points that nothing covers"""
-        np = s.np; v = pts - eye; r = np.linalg.norm(v, axis=1); p, t = s.P.hit(s.sc, eye, v / r[:, None]); ok = (p < 0) | (t > r - .06); w = np.where(p >= 0, s.I[s.idx[np.maximum(p, 0)]], -1); return float((ok | np.isin(w, list(own))).mean())
+        """share of points that nothing covers. What belongs to `own` is taken away first: a rope that hangs inside the box of somebody's head still crosses his face"""
+        np = s.np; own = tuple(sorted(own)); s.bare = getattr(s, 'bare', {})
+        if own not in s.bare: s.bare[own] = s.P.scene(s.T[~s.L & ~np.isin(s.I, own)]) if own else s.sc
+        v = pts - eye; r = np.linalg.norm(v, axis=1); p, t = s.P.hit(s.bare[own], eye, v / r[:, None]); return float(((p < 0) | (t > r - .06)).mean())
     def grid(s, cam, w=27, h=48):
         np = s.np; e = np.array(cam['loc']); f = np.array(cam['target']) - e; f /= np.linalg.norm(f); r = np.cross(f, (0, 0, 1)); r /= np.linalg.norm(r); u = np.cross(r, f); H = 12.45 / cam['lens']; x, y = np.meshgrid(2 * (np.arange(w) + .5) / w - 1, 1 - 2 * (np.arange(h) + .5) / h); d = f + r * (x.ravel() * H * 9 / 16)[:, None] + u * (y.ravel() * H)[:, None]; d /= np.linalg.norm(d, axis=1, keepdims=True); p, t = s.P.hit(s.sc, e, d); return np.where(p >= 0, s.I[s.idx[np.maximum(p, 0)]], -1), np.where(p >= 0, t, 1e6), e + d * np.minimum(t, 1e4)[:, None]
 
@@ -251,7 +253,7 @@ def solve(E, sh, focus, boxes, talls, lookdir, prev, axis):
         if man:   # the drawn head is a card that faces the lens
             r = np.cross(f, (0, 0, 1)); r /= np.linalg.norm(r); ring = np.array([hd + r * .24 * w_ * math.cos(q) + np.array([0, 0, .27]) * w_ * math.sin(q) for w_ in (.25, .5, .75, 1) for q in np.linspace(0, 6.28, 17)[:-1]] + [hd]); q = E.seen(e, ring, own); chest = E.seen(e, np.array([hd + r * x - [0, 0, z] for x in (-.18, 0, .18) for z in (.4, .55, .7, .85)]), own)
             if q < (.93 if size != 'EWS' else .7): no('the face is covered'); continue   # a rope down the middle of a face hides a tenth of it
-            s -= 4 * (1 - q)
+            s -= 12 * (1 - q)
             s -= .9 * (1 - chest)
         else:
             q = E.seen(e, pts[0], own)
@@ -274,7 +276,7 @@ def solve(E, sh, focus, boxes, talls, lookdir, prev, axis):
             q, zz = cg.project(dict(loc=e, target=c['target'], lens=c['lens'], aspect=9 / 16), E.head(o, talls))
             if q and zz > .2: rr = .3 / (zz * 24.9 / c['lens']); edge = min(abs(q[0]), abs(1 - q[0])) * 9 / 16; s -= (.15 if key_crowd else .9) if edge < rr and -.02 < q[1] < 1.02 else 0
             if o in (sh.get('who') or {}) or key_crowd and o in sh['crowd']['ids']:   # everybody the story names in this shot is in it, with his head free
-                out_ = not (q and zz > .2 and 0 < q[0] < 1 and 0 < q[1] < 1); h_ = np.array(E.head(o, talls)); s -= (.5 if size in WIDE or size in ('TWO', 'MWS') else 0) if out_ else (1.2 if not key_crowd else .15) * (1 - E.seen(e, np.array([h_ + np.cross(f, (0, 0, 1)) * x_ + [0, 0, z_] for x_ in (-.2, -.1, 0, .1, .2) for z_ in (-.18, 0, .2)]), [E.pid[o], E.pid[o] + 1]))
+                out_ = not (q and zz > .2 and 0 < q[0] < 1 and 0 < q[1] < 1); h_ = np.array(E.head(o, talls)); s -= (.5 if size in WIDE or size in ('TWO', 'MWS') else 0) if out_ else (3.0 if size == 'TWO' else 1.2 if not key_crowd else .15) * (1 - E.seen(e, np.array([h_ + np.cross(f, (0, 0, 1)) * x_ + [0, 0, z_] for x_ in (-.2, -.1, 0, .1, .2) for z_ in (-.18, 0, .2)]), [E.pid[o], E.pid[o] + 1]))
         if s > best[1]: best = (dict(c, dir=f, az=az), s, f'rich {rich:.2f} layers {lay:.2f} biggest {big:.2f} near {near:.2f} sky {sky:.2f} az {az}')
     if best[0] is None: return None, -9, max(tried, key=tried.get) if tried else 'no camera'
     return best
@@ -354,7 +356,7 @@ def direct(path):
                 if sh.get('crowd'):
                     q = sh['crowd']; cp, ca = crowd(P, q, list(pos.values())); faces = q.get('expr', 'neutral'); faces = [faces] if isinstance(faces, str) else faces
                     for i, (c, p) in enumerate(cp.items()): d = who_of(q.get('do', 'idle')); d['expr'] = faces[i % len(faces)]; people[c] = person(P, c, d, p, ca, talls[c]); people[c]['t'] = round((i * .37) % 1, 2)
-                reach = lambda c: max([.38 if size == 'TWO' else .5] + [abs(q['local'][0]) + .32 for q in (people[c].get('hands') or {}).values() if 'local' in q and people[c].get('held') and size in ('MS', 'MWS', 'WS', 'LOW')])   # what he swings is in the picture with him
+                reach = lambda c: max([.38 if size == 'TWO' else .5] + [abs(q['local'][0]) + .32 for q in (people[c].get('hands') or {}).values() if 'local' in q and people[c].get('held') and (size in ('MS', 'MWS', 'WS', 'LOW') or size == 'MCU' and 'shaft' in people[c]['held'])])   # what he swings is in the picture with him
                 box = lambda c: (lambda x, y, z, h, B: (np.array([x - reach(c), y - .25, z + B[0] * h]), np.array([x + reach(c), y + .25, z + B[1] * h])))(*people[c]['pos'], talls[c], BODY[size])
                 focus = sh.get('focus') or (next(iter(W)) if W else 'crowd' if sh.get('crowd') else 'place'); also = list(sh.get('also', [])) + [d['at'] for c, d in W.items() if d.get('at') and d['at'] not in W and c == focus and size in ('WS', 'MWS', 'MS', 'TWO', 'EWS')] + ([c for c in W if c != focus] if size in ('TWO', 'OTS', 'WS', 'MWS', 'EWS') and focus in W else []); key = focus
                 if focus == 'crowd': ids = sh['crowd']['ids']; bb = [box(c) for c in ids]; first = (np.min([q[0] for q in bb], 0), np.max([q[1] for q in bb], 0)); w_ = np.array([1.0, 9, 9]) if size not in WIDE else 9; m_ = (first[0] + first[1]) / 2; first = (np.maximum(first[0], m_ - w_), np.minimum(first[1], m_ + w_)); key = ids[min(len(ids), max(3, math.ceil(math.sqrt(len(ids) * 2.0)))) // 2]   # faces near enough to read: the ends of the rows may leave the frame

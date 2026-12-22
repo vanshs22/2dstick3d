@@ -16,7 +16,7 @@
    "environment": "beach",
    "character_action": "girl: idle (worried)",
    "object_action": "a small girl stands still on a wide beach and watches the sea",
-   "camera_framing": "WS 32mm",
+   "camera_framing": "WS 26mm",
    "camera_movement": "none",
    "duration_s": 2.33,
    "sound_event": "room tone",
