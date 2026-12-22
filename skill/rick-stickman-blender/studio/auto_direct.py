@@ -112,12 +112,12 @@ class Place:
         if not ok.any(): raise SystemExit(f"place '{s.id}': no free floor near the stage")
         P, g = P[ok], g[ok]; free = s.headroom(P, g) > .3; return (P[free], g[free]) if free.any() else (P, g)
     def way(s, p, side, far=3.0):
-        """where somebody who walks off goes: the direction with free floor before AND behind him (the film shows both halves of the walk). motion.py stops half a metre short of the point returned"""
+        """where somebody who walks off goes: the longest free stretch through where he stands. Returns its middle (the film shows as much of the walk before that moment as after it) and its end; motion.py stops half a metre short of the end"""
         np = s.np; sc = s.full(); best = None
         def free(v): n = np.array([-v[1], v[0]]) * .28; o = np.array([[*(np.array(p[:2]) + n * k), s.z + h] for k in (-1, 0, 1) for h in (.35, .9, 1.4)]); q, t = s.hit(sc, o, np.tile([*v, 0.0], (len(o), 1))); return float(min(far, np.where(q >= 0, t, 99).min()))
         for x in (side, -side):
-            for y in (.2, 0, -.2, .45, -.45): v = np.array([x, y]) / math.hypot(x, y); a, b = free(v), free(-v); k = min(a, b) + .3 * a + (.25 if x == side else 0) - .2 * abs(y); best = max(best or (-9,), (k, a, *v))
-        return np.array(p[:2]) + best[1] * np.array(best[2:])
+            for y in (.2, 0, -.2, .45, -.45): v = np.array([x, y]) / math.hypot(x, y); a, b = free(v), free(-v); k = a + b + (.4 if x == side else 0) - .2 * abs(y); best = max(best or (-9,), (k, a, b, *v))
+        _, a, b, *v = best; v = np.array(v); m = np.array(p[:2]) + (a - b) / 2 * v; return m.tolist(), m + (a + b) / 2 * v
     def clear(s, p, r):
         """the thing a story turns on stands free: loose pieces of the dressing within r of it leave the table, each with whatever it touches (a rack goes with its tubes)"""
         np = s.np; B = {}
@@ -388,7 +388,7 @@ def direct(path):
                     if l in pos and l != c: return np.array(pos[l][:2])
                     if l in M.ROLES:   # someone who is not in this shot: where he was last
                         return np.array(P.at[l][:2]) if l in P.at else None
-                    if l == 'away' and W.get(c, {}).get('do') in ('walk', 'run'): return P.way(pos[c], -1 if pos[c][0] < P.m['stage'][0] else 1)   # he leaves: out of the nearer side, where the floor is free
+                    if l == 'away' and W.get(c, {}).get('do') in ('walk', 'run'): pos[c][:2], l = P.way(pos[c], -1 if pos[c][0] < P.m['stage'][0] else 1); return l   # he leaves: out of the nearer side, where the floor is free
                     if l == 'away': return np.array(pos[c][:2]) + [3.0 if pos[c][0] < P.m['stage'][0] else -3.0, -1.2]
                     if l:
                         x = P.box(l); m = (x[0] + x[1])[:2] / 2; w = (x[1] - x[0])[:2]
