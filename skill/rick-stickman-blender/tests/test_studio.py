@@ -33,6 +33,22 @@ def test_a_year_gets_the_time_it_takes_to_say():
     w = lambda t: (lambda q: q['t1'] - q['t0'])(si.timing([t])[0][0]['words'][1])
     assert si.spoken('In 1854, 1900 and 1905') == 'In eighteen fifty four, nineteen hundred and nineteen oh five'; assert w('In 1854') > 2 * w('In rope')
 
+def test_a_picture_may_run_on_and_the_film_keeps_a_calm_rhythm():
+    import story_intel as si, shot_director as sd
+    L = ['He stood on the roof.', 'Then the rope broke.', 'Nobody moved.']; st = dict(narration=si.timing(L, wpm=150)[0], duration_s=si.timing(L, wpm=150)[1])
+    for n in st['narration']: n['delivery'] = ''
+    sh = lambda **k: dict(dict(shot='WS', event='a man stands on a roof', people={'a': {}}), **k); B = [dict(s=0, intent='human', shots=[sh()]), dict(s=1, intent='human', loc='yard', shots=[sh(at='broke')]), dict(s=2, hold=True)]
+    q = sd.plan(st, B, loc_default='roof'); assert len(q) == 2 and q[0]['spoken'].endswith('Then the rope') and abs(q[0]['duration'] - q[1]['start']) < .01 and abs(q[1]['start'] + q[1]['duration'] - st['duration_s']) < .01 and q[1]['holds'] == [2] and q[1]['transition'] == 'dissolve', q
+    many = [dict(id=f's{i}', start=i, duration=1, people={}) for i in range(10)]; r = ' '.join(sd.rhythm(many, dict(narration=[dict(t0=0, text='But why?')]))); assert 'at most 4' in r and 'without a person' in r and 'nothing turns' in r, r
+
+def test_nobody_is_filmed_from_above():
+    import film_spec as fs
+    s = lambda z, **k: dict(id='x', characters={'a': dict(pos=[0, 0, 0])}, camera=dict(loc=[0, -5, z]), **k); assert not fs.from_above([s(2.5)]) and fs.from_above([s(6)]) and fs.from_above([s(1.5, camera_end=dict(loc=[0, -3, 5]))])
+
+def test_the_take_sets_the_time():
+    import story_intel as si
+    q, T = si.timing(['He cut it.', 'It held.'], pause_stop=.2, lead=.1, tail=.5, takes={'He cut it.': dict(sec=2.0, words=[[0, .4], [.5, 1], [1.2, 2]])}); assert q[0]['words'][1]['t0'] == .6 and abs(q[1]['t0'] - 2.3) < 1e-6, q
+
 if __name__ == '__main__':
     n = 0
     for k, f in list(globals().items()):

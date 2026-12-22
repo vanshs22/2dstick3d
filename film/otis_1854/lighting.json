@@ -25,7 +25,7 @@
    ]
   },
   "shot_005": {
-   "rig": "factory_daylight",
+   "rig": "hall_daylight",
    "sources": [
     "daylight"
    ]
@@ -73,55 +73,12 @@
    ]
   },
   "shot_013": {
-   "rig": "hall_daylight",
-   "sources": [
-    "daylight"
-   ]
-  },
-  "shot_014": {
-   "rig": "hall_daylight",
-   "sources": [
-    "daylight"
-   ]
-  },
-  "shot_015": {
-   "rig": "hall_daylight",
-   "sources": [
-    "daylight"
-   ]
-  },
-  "shot_016": {
-   "rig": "hall_daylight",
-   "sources": [
-    "daylight"
-   ]
-  },
-  "shot_017": {
-   "rig": "hall_daylight",
-   "sources": [
-    "daylight"
-   ]
-  },
-  "shot_018": {
-   "rig": "hall_daylight",
-   "sources": [
-    "daylight"
-   ]
-  },
-  "shot_019": {
    "rig": "bright_day",
    "sources": [
     "sun"
    ]
   },
-  "shot_020": {
-   "rig": "cool_interior",
-   "sources": [
-    "daylight",
-    "led"
-   ]
-  },
-  "shot_021": {
+  "shot_014": {
    "rig": "cool_interior",
    "sources": [
     "daylight",

@@ -37,8 +37,17 @@ def compile_shots(world, shots, aspect=9 / 16):
         must = [subj] + ([s['agent']] if s.get('agent') and s['agent'] != subj and s['agent'] in ch and s['shot'] not in ('ECU', 'POV') else [])
         out.append(dict(id=s['id'], start=s['start'], duration=s['duration'], scene=s['scene'], location=loc, purpose=s['purpose'], visual_objective=s['purpose'], subject=subj, size=s['shot'] if s['shot'] in ('EWS', 'WS', 'MS', 'MCU', 'CU', 'ECU') else {'MWS': 'MS', 'HIGH': 'WS', 'LOW': 'WS', 'POV': 'MS', 'TWO': 'MS', 'OTS': 'MS'}[s['shot']],
             shot=s['shot'], angle=ANGLE.get(s['shot'], 'eye'), movement=mv, camera=a, camera_notes=notes, characters=ch, state=s.get('state', {}), must_see=must, keys=[], craft=s.get('craft', []), light_mod=s.get('light_mod'), sfx_fx=s.get('sfx_fx'), time_curve=s.get('time_curve'), still=s.get('still'), audio_lead=s.get('audio_lead', 0.0), camera_end=dict(loc=[round(v, 3) for v in end['loc']], tgt=[round(v, 3) for v in end['target']], lens=round(end['lens'], 1)) if end else None, assets=s.get('state_assets', []), spoken=s.get('spoken', s['narration']), notice=s.get('notice', ''), understand=s.get('understand', ''), change=s.get('change', ''), char_scale=locd.get('char_scale', 1.2 if locd.get('template') == 'env' else 1.0), composition=f"{s['shot']} subject at {tuple(s.get('screen', (0.5, 0.5)))}", transition=s['transition'], lighting=s.get('light') or world['locations'][loc].get('light', 'bright_day'),
-            narration=s['narration'], overlay=s.get('overlay'), narration_i=s['narration_i'], narration_relation=s['narration_relation'], visual_event=s['visual_event'], sfx=s['sfx'], emotion=s['emotion'], role=s['role'], action=dict(agent=s.get('agent'), act=s['act'], object=s.get('object'), event=s['visual_event'])))
+            narration=s['narration'], overlay=s.get('overlay'), narration_i=s['narration_i'], holds=s.get('holds', []), narration_relation=s['narration_relation'], visual_event=s['visual_event'], sfx=s['sfx'], emotion=s['emotion'], role=s['role'], action=dict(agent=s.get('agent'), act=s['act'], object=s.get('object'), event=s['visual_event'])))
     return out
+TOP = 17   # degrees
+def from_above(shots):
+    """people are drawn cards that turn to the camera: from steeper than TOP degrees over a head they look like paper dolls lying down. Checked for every person, at both ends of the move"""
+    bad = []
+    for s in shots:
+        for cid, c in s['characters'].items():
+            p = list(c['pos']) + [0, 0]; hz = p[2] + 1.3 * s.get('char_scale', 1.2); e = max(math.degrees(math.atan2(q['loc'][2] - hz, math.hypot(q['loc'][0] - p[0], q['loc'][1] - p[1]))) for q in (s['camera'], s.get('camera_end')) if q)
+            if e > TOP: bad.append((e, s['id'], cid))
+    return [f'{i} looks down on {c} by {e:.0f} degrees (at most {TOP}): lower the camera, step back, or show the place without people' for i in dict.fromkeys(b[1] for b in bad) for e, _, c in [max(b for b in bad if b[1] == i)]]
 def _cam(c, s, aspect):
     """a director's explicit camera: {crane: (near, far, {opts})} or loc / target / lens / fstop / focus_on"""
     if c.get('crane'): n, f, o = c['crane']; return cg.crane(n, f, aspect=aspect, purpose=s['purpose'], **o)
@@ -108,7 +117,7 @@ def validate(d):
         if s['duration'] <= 0: err.append(f'{s["id"]}: duration')
     nar_end = J['story']['narration'][-1]['t1']
     if T + 0.6 < nar_end: err.append(f'shots end {T}s before the narration ends {nar_end}s')
-    cover = {s['narration_i'] for s in shots}
+    cover = {i for s in shots for i in [s['narration_i'], *s.get('holds', [])]}
     for n in J['story']['narration']:
         if n['i'] not in cover: err.append(f'narration line {n["i"]} has no shot')
     if not J['subtitles'].get('lines'): err.append('subtitles empty')

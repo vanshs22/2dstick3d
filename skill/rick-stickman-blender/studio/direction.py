@@ -12,7 +12,7 @@ WORK = re.compile(r'\b(worker|workers|assembler|foreman|man|woman|he|she|they)\b
 def build(canon, beats):
     story = canon['story']; shots = canon['shots']; rows = []
     for i, text in enumerate([n['text'] for n in story['narration']]):
-        bs = [s for s in shots if s['narration_i'] == i]; b = beats[i] if i < len(beats) else {}
+        bs = [s for s in shots if s['narration_i'] == i or i in s.get('holds', [])]; b = beats[i] if i < len(beats) else {}
         if not bs: rows.append(dict(i=i, text=text, shots=[])); continue
         first = bs[0]; chars = sorted({c for s in bs for c in s['characters']}); objs = sorted({s['action'].get('object') for s in bs if s['action'].get('object')})
         rows.append(dict(i=i, text=text, shots=[s['id'] for s in bs], narrative_purpose=PURPOSE.get(b.get('intent'), first['purpose']), main_subject=first['subject'], visual_event=' / then '.join(s['visual_event'] for s in bs),

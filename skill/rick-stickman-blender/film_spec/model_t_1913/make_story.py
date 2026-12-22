@@ -4,7 +4,7 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, '..', '..', '..', '..', 'film', 'model_t_1913')
 SRC = dict(thf_static='https://www.thehenryford.org/collections/explore/artifact/10220', thf_methods='https://www.thehenryford.org/explore/blog/ford-methods-and-the-ford-shops', thf_set='https://www.thehenryford.org/collections/explore/sets/detail/the-model-t-the-assembly-line',
            hist='https://www.history.com/this-day-in-history/moving-assembly-line-at-ford', cars='https://www.cars.com/articles/2013/09/fords-moving-assembly-line-turns-100', gac='https://artsandculture.google.com/story/putting-the-world-on-wheels-the-ford-model-t-the-henry-ford/zAUhixLJtc1HLw')
-BRIEF = dict(title='Twelve and a half hours', topic='How the moving assembly line changed Model T production', kind='invention', year=1913, region='Highland Park, Michigan, USA', audience='general', duration_s=65,
+BRIEF = dict(rules=1, title='Twelve and a half hours', topic='How the moving assembly line changed Model T production', kind='invention', year=1913, region='Highland Park, Michigan, USA', audience='general', duration_s=65,
     logline='A car that took twelve and a half hours to build was rebuilt around a moving line.', tone='curious', period_notes='Edwardian / early motor age, US industrial Midwest', prefer_hooks=['before_after'],
     hook_material=dict(before_after='A Model T chassis once took twelve and a half hours to build.', surprising_fact='By 1914 the quoted time was ninety-three minutes.', unanswered_question='How do you build the same car in a fraction of the time?'),
     visual_hooks=dict(before_after=True, surprising_fact=True),

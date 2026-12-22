@@ -25,6 +25,7 @@ def plan(p, st, strike, before):
     if strike:
         if p == 0: r = [(0, -.8, ''), (.8 * st, 0, 'both'), (1, 0, 'line')]
         elif p == 1: r = [(0, -.15, ''), (.66 * st, 0, 'both'), (st, 1, 'in'), (1, 1.8, 'line')]
+        elif p == 2 and st >= .45: r = [(0, -.15, ''), (.55 * st, 0, 'both'), (.72 * st, .15, 'line'), (st, 2, 'in'), (min(.97, st + .15), 2, 'line'), (1, 2.5, 'both')]   # a late still on the hit: the whole stroke is in this shot
         elif p == 2: r = [(0, 1.5, ''), (.12, 2, 'line'), (max(st, .4), 2, 'line'), (1, 2.7, 'both')]
         else: r = [(0, 2.6, ''), (.3, 3, 'both')]
     else: r = [(0, p - .85, ''), (.72 * st, p, 'both'), (min(.95, st + .12), p, 'line'), (1, min(3, p + .25), 'both')]

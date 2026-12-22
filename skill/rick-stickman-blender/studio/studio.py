@@ -6,18 +6,19 @@
  A film module (make_story.py) exports BRIEF, SCRIPT, BEATS, WORLD, REFS, NEEDS and calls studio.produce(...)."""
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..'); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(ROOT, 'tools'))
-import direction, story_intel as si, period_db as pdb, shot_director as sd, visual_bible as vb, film_spec as fs, asset_plan as ap, costume, research, audio_plan, router, qa_visual, catalogue
+import direction, story_intel as si, period_db as pdb, shot_director as sd, visual_bible as vb, film_spec as fs, asset_plan as ap, costume, research, audio_plan, router, qa_visual, catalogue, voice
 def produce(M, out):
     """M = module/namespace with BRIEF SCRIPT BEATS WORLD REFS NEEDS ROLES. Returns the canonical dict (and writes it)."""
     if hasattr(M, 'PLACES'): import auto_direct; M = auto_direct.apply(M, M.__file__); out = M.OUT
     B = M.BRIEF; year = B['year']
-    story = si.develop(B, M.SCRIPT, M.BEATS)
+    takes = {t['text']: t for t in voice.load(out).values()}; story = si.develop(B, M.SCRIPT, M.BEATS, takes)
     period = pdb.spec(year, B['region'], B.get('period_notes', '')); period['verification'] = 'studio/period_db.py tables + film research/period_reference.json'
     cast, cinfo = costume.cast_for(year, M.ROLES)
-    shots = sd.plan(story, M.BEATS); issues = sd.critique(shots)
+    shots = sd.plan(story, M.BEATS); issues = sd.critique(shots) + (sd.rhythm(shots, story) if B.get('rules', 2) > 1 else [])
     if issues: raise ValueError('shot director critique: ' + '; '.join(issues))
     world = dict(locations=M.WORLD['locations'], characters={c: dict(at=M.WORLD.get('stage', {}).get(c, {})) for c in M.ROLES})
-    comp = fs.compile_shots(world, shots)
+    comp = fs.compile_shots(world, shots); high = fs.from_above(comp)
+    if high and B.get('rules', 2) > 1: raise ValueError('camera: ' + '; '.join(high))
     lights = {s['id']: dict(rig=s['lighting'], sources=M.WORLD['locations'][s['location']].get('sources', [])) for s in comp}
     locs = {k: dict(id=k, **{a: b for a, b in v.items() if a != 'subjects'}, subjects=v['subjects']) for k, v in M.WORLD['locations'].items()}
     chars = {c: dict(id=c, **({'year': M.ROLES[c]['year']} if M.ROLES[c].get('year') else {}), role=M.ROLES[c].get('role', ''), costume=M.ROLES[c].get('costume', ''), cast=cast[c]['cast'], who=cast[c]['who'], age_range=M.ROLES[c].get('age', 'adult'), height_m=M.ROLES[c].get('height_m', 1.75), personality=M.ROLES[c].get('personality', ''), emotional_range=M.ROLES[c].get('range', ''),

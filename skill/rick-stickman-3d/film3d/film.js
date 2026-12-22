@@ -9,7 +9,7 @@ const Q = new URLSearchParams(location.search), W = +(Q.get('w') || 540), H = +(
 const R = new THREE.WebGLRenderer({preserveDrawingBuffer: true, antialias: false, stencil: true}); R.setSize(W, H); R.toneMapping = THREE.NoToneMapping; R.outputColorSpace = THREE.LinearSRGBColorSpace; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.shadowMap.autoUpdate = false; document.body.append(R.domElement);
 const gl = R.getContext(), dbg = gl.getExtension('WEBGL_debug_renderer_info'); window.GPU = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : '?';
 const target = (w, h, depth, type = THREE.HalfFloatType) => new THREE.WebGLRenderTarget(w, h, {type, depthBuffer: depth, stencilBuffer: depth, generateMipmaps: false}), one = target(W, H, true), sum = target(W, H, false, THREE.FloatType), g1 = target(W >> 2, H >> 2, false), g2 = target(W >> 2, H >> 2, false), g3 = target(W >> 4, H >> 4, false), g4 = target(W >> 4, H >> 4, false);
-const halton = (i, b) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; }, ease = (x, curve) => curve === 'ramp' ? x ** 3 : x * x * (3 - 2 * x);   // ramp: slow into the hit
+const halton = (i, b) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; }, ease = (x, curve) => curve === 'ramp' ? x ** 3 : .7 * x + .3 * x * x * (3 - 2 * x);   // the camera is already moving when the shot opens and still moving when it ends: a stop at every cut reads as stutter. ramp: slow into the hit
 
 // ---- surfaces
 const air = {uAir: {value: 0}, uAirCol: {value: new THREE.Color()}, uBeam: {value: new THREE.Color()}, uSunM: {value: new THREE.Matrix4()}, uK: {value: 0}, uProbe: {value: 1}, uSunK: {value: 1}};

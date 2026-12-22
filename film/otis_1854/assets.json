@@ -11,7 +11,7 @@
    ],
    "yaw": 0,
    "opts": {
-    "p": 4.9
+    "p": 5.0
    },
    "decision": "MODEL",
    "source": "tools/period_assets.py / assets_lib.py"

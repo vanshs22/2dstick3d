@@ -25,12 +25,12 @@
    [
     -1.5,
     13.8,
-    4.9
+    5.0
    ],
    [
     -0.6,
     14.2,
-    6.9
+    7.0
    ]
   ],
   "crowd": [
@@ -98,23 +98,23 @@
  "shots": [
   {
    "id": "shot_001",
-   "shot": "EWS",
+   "shot": "LOW",
    "subject": "hoist",
    "purpose": "hook: This man stood above a crowd, and ordered his own rope cut.",
    "camera": {
     "loc": [
-     2.6,
-     -2.6,
-     8.3
+     1.1,
+     4.4,
+     1.25
     ],
     "target": [
-     -0.3,
+     0.1,
      14,
-     3.1
+     4.35
     ],
-    "lens": 20,
-    "fstop": 11,
-    "focus": 17.635
+    "lens": 22,
+    "fstop": 9,
+    "focus": 10.138
    },
    "faces": [],
    "also": [
@@ -129,7 +129,7 @@
       14.0
      ],
      "opts": {
-      "p": 4.9,
+      "p": 5.0,
       "rope": "taut"
      }
     }
@@ -263,7 +263,7 @@
      "pos": [
       -1.12,
       14.0,
-      4.9
+      5.0
      ],
      "face": [
       -1.0,
@@ -328,18 +328,18 @@
    "purpose": "order: This man stood above a crowd, and ordered his own rope cut.",
    "camera": {
     "loc": [
-     0.4,
-     6.0,
-     4.6
+     -0.5,
+     6.7,
+     5.0
     ],
     "target": [
-     0.42,
+     0.36,
      14,
-     5.95
+     6.05
     ],
-    "lens": 22,
+    "lens": 23,
     "fstop": 5.6,
-    "focus": 8.113
+    "focus": 7.425
    },
    "faces": [],
    "also": [
@@ -354,7 +354,7 @@
       14.0
      ],
      "opts": {
-      "p": 4.9,
+      "p": 5.0,
       "rope": "taut"
      }
     }
@@ -369,7 +369,7 @@
      "pos": [
       -1.12,
       14.0,
-      4.9
+      5.0
      ],
      "face": [
       4.0,
@@ -434,9 +434,9 @@
    "purpose": "fear: In 1854, everyone knew what happened when a hoist rope broke.",
    "camera": {
     "loc": [
-     -0.75,
-     12.2,
-     1.95
+     -0.6,
+     13.0,
+     1.9
     ],
     "target": [
      -0.72,
@@ -445,7 +445,7 @@
     ],
     "lens": 24,
     "fstop": 4,
-    "focus": 4.243
+    "focus": 5.032
    },
    "faces": [],
    "also": [],
@@ -593,24 +593,24 @@
    ]
   },
   {
-   "id": "shot_006",
+   "id": "shot_005",
    "shot": "MCU",
    "subject": "otis",
    "purpose": "hero: But Elisha Otis had built something they could not see.",
    "camera": {
     "loc": [
-     -0.15,
-     10.7,
-     6.45
+     0.1,
+     10.2,
+     6.5
     ],
     "target": [
      -1.08,
      14,
-     6.12
+     6.22
     ],
-    "lens": 50,
+    "lens": 46,
     "fstop": 2.8,
-    "focus": 3.444
+    "focus": 3.989
    },
    "faces": [],
    "also": [],
@@ -623,7 +623,7 @@
       14.0
      ],
      "opts": {
-      "p": 4.9,
+      "p": 5.0,
       "rope": "taut"
      }
     }
@@ -637,7 +637,63 @@
      "pos": [
       -1.12,
       14.0,
-      4.9
+      5.0
+     ],
+     "face": [
+      -0.4,
+      9.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_006",
+   "shot": "CU",
+   "subject": "spring",
+   "purpose": "device: On top of the platform sat an old wagon spring.",
+   "camera": {
+    "loc": [
+     0.35,
+     10.7,
+     6.75
+    ],
+    "target": [
+     -0.95,
+     14,
+     6.5
+    ],
+    "lens": 34,
+    "fstop": 5.6,
+    "focus": 3.556
+   },
+   "faces": [],
+   "also": [
+    "otis"
+   ],
+   "assets": [
+    {
+     "id": "hoist",
+     "kind": "hoist",
+     "at": [
+      -1.0,
+      14.0
+     ],
+     "opts": {
+      "p": 5.0,
+      "rope": "taut"
+     }
+    }
+   ],
+   "narration": "On top of the platform sat an old wagon spring.",
+   "chars": [
+    {
+     "id": "otis",
+     "act": "idle",
+     "expr": "smirk",
+     "pos": [
+      -1.12,
+      14.0,
+      5.0
      ],
      "face": [
       -0.4,
@@ -648,264 +704,6 @@
   },
   {
    "id": "shot_007",
-   "shot": "OTS",
-   "subject": "crowd",
-   "purpose": "secret: But Elisha Otis had built something they could not see.",
-   "camera": {
-    "loc": [
-     -1.55,
-     15.6,
-     7.45
-    ],
-    "target": [
-     -0.85,
-     9.2,
-     1.6
-    ],
-    "lens": 20,
-    "fstop": 9,
-    "focus": 8.699
-   },
-   "faces": [],
-   "also": [
-    "otis"
-   ],
-   "assets": [
-    {
-     "id": "hoist",
-     "kind": "hoist",
-     "at": [
-      -1.0,
-      14.0
-     ],
-     "opts": {
-      "p": 4.9,
-      "rope": "taut"
-     }
-    }
-   ],
-   "narration": "But Elisha Otis had built something they could not see.",
-   "chars": [
-    {
-     "id": "lady",
-     "act": "idle",
-     "expr": "worried",
-     "t": 0.0,
-     "pos": [
-      -2.35,
-      8.3,
-      0
-     ],
-     "face": [
-      -1.0,
-      14.0
-     ]
-    },
-    {
-     "id": "gent",
-     "act": "idle",
-     "expr": "worried",
-     "t": 0.37,
-     "pos": [
-      -1.45,
-      7.5,
-      0
-     ],
-     "face": [
-      -1.0,
-      14.0
-     ]
-    },
-    {
-     "id": "rose",
-     "act": "idle",
-     "expr": "worried",
-     "t": 0.74,
-     "pos": [
-      0.35,
-      7.3,
-      0
-     ],
-     "face": [
-      -1.0,
-      14.0
-     ]
-    },
-    {
-     "id": "dandy",
-     "act": "idle",
-     "expr": "worried",
-     "t": 0.10999999999999988,
-     "pos": [
-      1.35,
-      8.2,
-      0
-     ],
-     "face": [
-      -1.0,
-      14.0
-     ]
-    },
-    {
-     "id": "kid",
-     "act": "idle",
-     "expr": "worried",
-     "t": 0.48,
-     "pos": [
-      -0.5,
-      8.6,
-      0
-     ],
-     "face": [
-      -1.0,
-      14.0
-     ]
-    },
-    {
-     "id": "porter",
-     "act": "idle",
-     "expr": "worried",
-     "t": 0.8500000000000001,
-     "pos": [
-      2.35,
-      7.4,
-      0
-     ],
-     "face": [
-      -1.0,
-      14.0
-     ]
-    },
-    {
-     "id": "showman",
-     "act": "idle",
-     "expr": "worried",
-     "t": 0.21999999999999975,
-     "pos": [
-      -3.2,
-      9.3,
-      0
-     ],
-     "face": [
-      -1.0,
-      14.0
-     ]
-    },
-    {
-     "id": "clerk",
-     "act": "idle",
-     "expr": "worried",
-     "t": 0.5899999999999999,
-     "pos": [
-      3.0,
-      9.0,
-      0
-     ],
-     "face": [
-      -1.0,
-      14.0
-     ]
-    },
-    {
-     "id": "otis",
-     "act": "idle",
-     "expr": "neutral",
-     "pos": [
-      -0.8,
-      14.0,
-      4.9
-     ],
-     "face": [
-      -1.0,
-      8.0
-     ]
-    }
-   ]
-  },
-  {
-   "id": "shot_008",
-   "shot": "CU",
-   "subject": "spring",
-   "purpose": "device: On top of the platform sat an old wagon spring.",
-   "camera": {
-    "loc": [
-     0.55,
-     11.9,
-     7.75
-    ],
-    "target": [
-     -1.0,
-     14,
-     7.5
-    ],
-    "lens": 30,
-    "fstop": 5.6,
-    "focus": 2.622
-   },
-   "faces": [],
-   "also": [
-    "otis"
-   ],
-   "assets": [
-    {
-     "id": "hoist",
-     "kind": "hoist",
-     "at": [
-      -1.0,
-      14.0
-     ],
-     "opts": {
-      "p": 4.9,
-      "rope": "taut"
-     }
-    }
-   ],
-   "narration": "On top of the platform sat an old wagon spring.",
-   "chars": []
-  },
-  {
-   "id": "shot_009",
-   "shot": "ECU",
-   "subject": "spring",
-   "purpose": "force: The pull of the rope kept it bent. And the rails had teeth.",
-   "camera": {
-    "loc": [
-     -1.75,
-     12.6,
-     7.95
-    ],
-    "target": [
-     -1.0,
-     14,
-     7.82
-    ],
-    "lens": 46,
-    "fstop": 4,
-    "focus": 1.594
-   },
-   "faces": [],
-   "also": [
-    "otis"
-   ],
-   "assets": [
-    {
-     "id": "hoist",
-     "kind": "hoist",
-     "at": [
-      -1.0,
-      14.0
-     ],
-     "opts": {
-      "p": 4.9,
-      "rope": "taut"
-     }
-    }
-   ],
-   "narration": "The pull of the rope kept it bent. And the rails had teeth.",
-   "chars": []
-  },
-  {
-   "id": "shot_010",
    "shot": "ECU",
    "subject": "teeth",
    "purpose": "teeth: The pull of the rope kept it bent. And the rails had teeth.",
@@ -913,14 +711,14 @@
     "loc": [
      -0.62,
      12.5,
-     7.78
+     7.8
     ],
     "target": [
      0.05,
      14,
-     7.36
+     7.38
     ],
-    "lens": 52,
+    "lens": 50,
     "fstop": 4,
     "focus": 1.696
    },
@@ -937,7 +735,7 @@
       14.0
      ],
      "opts": {
-      "p": 4.9,
+      "p": 5.0,
       "rope": "taut"
      }
     }
@@ -946,24 +744,24 @@
    "chars": []
   },
   {
-   "id": "shot_011",
+   "id": "shot_008",
    "shot": "MS",
    "subject": "cutter",
-   "purpose": "swing: Then the blade came down.",
+   "purpose": "cut: Then the blade came down.",
    "camera": {
     "loc": [
-     1.1,
-     10.2,
-     6.4
+     0.75,
+     9.7,
+     6.3
     ],
     "target": [
-     1.6,
+     1.55,
      14,
-     6.6
+     6.55
     ],
-    "lens": 33,
+    "lens": 30,
     "fstop": 4,
-    "focus": 3.838
+    "focus": 4.381
    },
    "faces": [],
    "also": [],
@@ -976,98 +774,7 @@
       14.0
      ],
      "opts": {
-      "p": 4.9,
-      "rope": "taut"
-     }
-    }
-   ],
-   "narration": "Then the blade came down.",
-   "chars": [
-    {
-     "id": "cutter",
-     "act": "idle",
-     "expr": "angry",
-     "roll": 6,
-     "hands": {
-      "R": {
-       "local": [
-        0.3,
-        1.0
-       ]
-      },
-      "L": {
-       "local": [
-        0.161,
-        0.902
-       ]
-      }
-     },
-     "grip": "fist",
-     "held": {
-      "kind": "axe",
-      "hand": "R",
-      "deg": -35,
-      "shaft": {
-       "R": [
-        0.3,
-        1.0
-       ],
-       "L": [
-        0.161,
-        0.902
-       ]
-      }
-     },
-     "action": "chop",
-     "phase": "main",
-     "pos": [
-      2.12,
-      14.0,
-      5.3
-     ],
-     "face": [
-      -1.88,
-      14.0
-     ],
-     "view": "side",
-     "dir": -1
-    }
-   ]
-  },
-  {
-   "id": "shot_012",
-   "shot": "ECU",
-   "subject": "rope",
-   "purpose": "cut: The rope snapped in two. The platform dropped a few inches, and stoppe",
-   "camera": {
-    "loc": [
-     1.05,
-     11.9,
-     6.5
-    ],
-    "target": [
-     1.25,
-     14,
-     6.42
-    ],
-    "lens": 40,
-    "fstop": 5.6,
-    "focus": 2.111
-   },
-   "faces": [],
-   "also": [
-    "cutter"
-   ],
-   "assets": [
-    {
-     "id": "hoist",
-     "kind": "hoist",
-     "at": [
-      -1.0,
-      14.0
-     ],
-     "opts": {
-      "p": 4.9,
+      "p": 5.0,
       "rope": "cut"
      },
      "moves": [
@@ -1078,13 +785,13 @@
        }
       ],
       [
-       0.1,
+       0.6,
        {}
       ]
      ]
     }
    ],
-   "narration": "The rope snapped in two. The platform dropped a few inches, and stopped.",
+   "narration": "Then the blade came down.",
    "chars": [
     {
      "id": "cutter",
@@ -1138,309 +845,28 @@
    ]
   },
   {
-   "id": "shot_013",
-   "shot": "WS",
+   "id": "shot_009",
+   "shot": "MWS",
    "subject": "hoist",
    "purpose": "drop: The rope snapped in two. The platform dropped a few inches, and stoppe",
    "camera": {
     "loc": [
-     0.2,
-     3.4,
-     2.5
+     0.05,
+     9.9,
+     5.25
     ],
     "target": [
-     0.1,
+     -0.8,
      14,
-     4.0
+     5.95
     ],
-    "lens": 23,
-    "fstop": 8,
-    "focus": 10.706
+    "lens": 25,
+    "fstop": 5.6,
+    "focus": 4.245
    },
    "faces": [],
    "also": [
-    "cutter"
-   ],
-   "assets": [
-    {
-     "id": "hoist",
-     "kind": "hoist",
-     "at": [
-      -1.0,
-      14.0
-     ],
-     "opts": {
-      "p": 4.87,
-      "rope": "cut"
-     },
-     "moves": [
-      [
-       0,
-       {
-        "p": 4.9
-       }
-      ],
-      [
-       0.15,
-       {
-        "p": 4.845
-       },
-       0.85,
-       "in"
-      ]
-     ]
-    }
-   ],
-   "narration": "The rope snapped in two. The platform dropped a few inches, and stopped.",
-   "chars": [
-    {
-     "id": "lady",
-     "act": "idle",
-     "expr": "shock",
-     "t": 0.0,
-     "hands": {
-      "R": {
-       "local": [
-        0.1,
-        0.92
-       ]
-      },
-      "L": {
-       "local": [
-        -0.1,
-        0.92
-       ]
-      }
-     },
-     "grip": "open",
-     "roll": -5,
-     "action": "gasp",
-     "phase": "main",
-     "pos": [
-      -1.85,
-      8.700000000000001,
-      0
-     ],
-     "face": [
-      -1.0,
-      14.0
-     ]
-    },
-    {
-     "id": "rose",
-     "act": "idle",
-     "expr": "shock",
-     "t": 0.37,
-     "hands": {
-      "R": {
-       "local": [
-        0.1,
-        0.92
-       ]
-      },
-      "L": {
-       "local": [
-        -0.1,
-        0.92
-       ]
-      }
-     },
-     "grip": "open",
-     "roll": -5,
-     "action": "gasp",
-     "phase": "main",
-     "pos": [
-      0.85,
-      7.7,
-      0
-     ],
-     "face": [
-      -1.0,
-      14.0
-     ]
-    },
-    {
-     "id": "dandy",
-     "act": "idle",
-     "expr": "shock",
-     "t": 0.74,
-     "pos": [
-      1.85,
-      8.6,
-      0
-     ],
-     "face": [
-      -1.0,
-      14.0
-     ]
-    },
-    {
-     "id": "gent",
-     "act": "shrug",
-     "expr": "shock",
-     "t": 0.10999999999999988,
-     "roll": -9,
-     "action": "react",
-     "phase": "main",
-     "pos": [
-      -0.95,
-      7.9,
-      0
-     ],
-     "face": [
-      -1.0,
-      14.0
-     ]
-    },
-    {
-     "id": "kid",
-     "act": "idle",
-     "expr": "shock",
-     "t": 0.48,
-     "hands": {
-      "R": {
-       "local": [
-        0.1,
-        0.92
-       ]
-      },
-      "L": {
-       "local": [
-        -0.1,
-        0.92
-       ]
-      }
-     },
-     "grip": "open",
-     "roll": -5,
-     "action": "gasp",
-     "phase": "main",
-     "pos": [
-      0.0,
-      9.0,
-      0
-     ],
-     "face": [
-      -1.0,
-      14.0
-     ]
-    },
-    {
-     "id": "otis",
-     "act": "cheer",
-     "expr": "shock",
-     "dz": 0.14,
-     "t": 0.3,
-     "action": "drop",
-     "phase": "main",
-     "moves": [
-      [
-       0,
-       {
-        "pos": [
-         -1.12,
-         14.0,
-         4.9
-        ]
-       }
-      ],
-      [
-       0.15,
-       {
-        "pos": [
-         -1.12,
-         14.0,
-         4.845
-        ]
-       },
-       0.85,
-       "in"
-      ]
-     ],
-     "pos": [
-      -1.12,
-      14.0,
-      4.87
-     ],
-     "face": [
-      -1.0,
-      8.0
-     ]
-    },
-    {
-     "id": "cutter",
-     "act": "idle",
-     "expr": "shock",
-     "roll": 2,
-     "hands": {
-      "R": {
-       "local": [
-        0.3,
-        0.5
-       ]
-      },
-      "L": {
-       "local": [
-        0.161,
-        0.598
-       ]
-      }
-     },
-     "grip": "fist",
-     "held": {
-      "kind": "axe",
-      "hand": "R",
-      "deg": 35,
-      "shaft": {
-       "R": [
-        0.3,
-        0.5
-       ],
-       "L": [
-        0.161,
-        0.598
-       ]
-      }
-     },
-     "action": "chop",
-     "phase": "follow",
-     "pos": [
-      2.12,
-      14.0,
-      5.3
-     ],
-     "face": [
-      -1.88,
-      14.0
-     ],
-     "view": "side",
-     "dir": -1
-    }
-   ]
-  },
-  {
-   "id": "shot_014",
-   "shot": "MS",
-   "subject": "otis",
-   "purpose": "stop: The rope snapped in two. The platform dropped a few inches, and stoppe",
-   "camera": {
-    "loc": [
-     -0.1,
-     10.5,
-     5.75
-    ],
-    "target": [
-     -1.0,
-     14,
-     5.75
-    ],
-    "lens": 35,
-    "fstop": 4,
-    "focus": 3.614
-   },
-   "faces": [],
-   "also": [
-    "cutter"
+    "otis"
    ],
    "assets": [
     {
@@ -1458,22 +884,14 @@
       [
        0,
        {
-        "p": 4.845
+        "p": 5.0
        }
       ],
       [
-       0,
-       {
-        "p": 4.8180000000000005
-       },
-       0.07,
-       "in"
-      ],
-      [
-       0.07,
+       0.15,
        {},
-       0.12,
-       "out"
+       0.08,
+       "in"
       ]
      ]
     }
@@ -1501,6 +919,30 @@
      "grip": "open",
      "action": "drop",
      "phase": "contact",
+     "moves": [
+      [
+       0,
+       {
+        "pos": [
+         -1.12,
+         14.0,
+         5.0
+        ]
+       }
+      ],
+      [
+       0.17,
+       {
+        "pos": [
+         -1.12,
+         14.0,
+         4.83
+        ]
+       },
+       0.09,
+       "in"
+      ]
+     ],
      "pos": [
       -1.12,
       14.0,
@@ -1514,7 +956,7 @@
    ]
   },
   {
-   "id": "shot_015",
+   "id": "shot_010",
    "shot": "ECU",
    "subject": "teeth",
    "purpose": "bite: The spring had snapped flat, straight into the teeth.",
@@ -1522,14 +964,14 @@
     "loc": [
      -0.62,
      12.5,
-     7.78
+     7.8
     ],
     "target": [
      0.05,
      14,
-     7.36
+     7.38
     ],
-    "lens": 52,
+    "lens": 50,
     "fstop": 4,
     "focus": 1.696
    },
@@ -1553,14 +995,14 @@
       [
        0,
        {
-        "p": 4.9,
+        "p": 5.0,
         "rope": "taut"
        }
       ],
       [
        0.2,
        {},
-       0.08,
+       0.05,
        "in"
       ]
      ]
@@ -1570,56 +1012,15 @@
    "chars": []
   },
   {
-   "id": "shot_016",
-   "shot": "CU",
-   "subject": "spring",
-   "purpose": "flat: The spring had snapped flat, straight into the teeth.",
-   "camera": {
-    "loc": [
-     0.55,
-     11.9,
-     7.65
-    ],
-    "target": [
-     -1.0,
-     14,
-     7.4
-    ],
-    "lens": 30,
-    "fstop": 5.6,
-    "focus": 2.622
-   },
-   "faces": [],
-   "also": [
-    "otis"
-   ],
-   "assets": [
-    {
-     "id": "hoist",
-     "kind": "hoist",
-     "at": [
-      -1.0,
-      14.0
-     ],
-     "opts": {
-      "p": 4.83,
-      "rope": "cut"
-     }
-    }
-   ],
-   "narration": "The spring had snapped flat, straight into the teeth.",
-   "chars": []
-  },
-  {
-   "id": "shot_017",
+   "id": "shot_011",
    "shot": "MWS",
    "subject": "otis",
    "purpose": "safe: He called down that all was safe.",
    "camera": {
     "loc": [
-     -1.7,
-     9.9,
-     5.2
+     -1.9,
+     9.3,
+     5.3
     ],
     "target": [
      -1.08,
@@ -1628,7 +1029,7 @@
     ],
     "lens": 31,
     "fstop": 4,
-    "focus": 4.214
+    "focus": 4.815
    },
    "faces": [],
    "also": [],
@@ -1666,15 +1067,15 @@
    ]
   },
   {
-   "id": "shot_018",
+   "id": "shot_012",
    "shot": "MS",
    "subject": "crowd",
    "purpose": "relief: Now people could trust a lift, and buildings began to climb.",
    "camera": {
     "loc": [
-     -0.75,
-     12.2,
-     1.75
+     -0.6,
+     13.0,
+     1.8
     ],
     "target": [
      -0.72,
@@ -1683,7 +1084,7 @@
     ],
     "lens": 24,
     "fstop": 4,
-    "focus": 4.208
+    "focus": 5.01
    },
    "faces": [],
    "also": [],

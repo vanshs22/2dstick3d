@@ -32,7 +32,12 @@ def plan(story, beats, min_dur=1.2, loc_default='main'):
     for k, sent in enumerate(nar):
         b = by.get(sent['i'])
         if not b: raise ValueError(f'sentence {sent["i"]} has no beat: every line needs a visual direction')
+        if b.get('hold'):   # the last picture runs on under this line
+            if not shots: raise ValueError('the first line has nothing to hold')
+            e = nar[k + 1]['t0'] if k + 1 < len(nar) else story['duration_s']; shots[-1].setdefault('holds', []).append(sent['i']); shots[-1].update(duration=round(e - shots[-1]['start'], 3), spoken=(shots[-1].get('spoken') or shots[-1]['narration']) + ' ' + sent['text']); continue
         if b.get('shots'):
+            if b['shots'][0].get('at') and shots:   # it starts inside the line: until that word the last picture runs on
+                a = anchor(sent, b['shots'][0]['at'], 0)[1]; shots[-1].update(duration=round(a - shots[-1]['start'], 3), spoken=(shots[-1].get('spoken') or shots[-1]['narration']) + ' ' + ' '.join(w['w'] for w in sent['words'] if w['t0'] + .06 < a)); sent = dict(sent, t0=a)
             for x in directed(sent, b, 0.0 if k == 0 else sent['t0'], nar[k + 1]['t0'] if k + 1 < len(nar) else story['duration_s'], loc_default): n += 1; x['id'] = f'shot_{n:03d}'; shots.append(x)
             continue
         tmpl = INTENTS[b['intent']]; t = 0.0 if k == 0 else sent['t0']; span = (nar[k + 1]['t0'] if k + 1 < len(nar) else sent['t1'] + 0.6) - t   # shots tile the timeline: each runs until the next line starts
@@ -46,23 +51,42 @@ def plan(story, beats, min_dur=1.2, loc_default='main'):
                 act=b.get('act', 'stand'), expr=b.get('expr', 'neutral'), visual_event=b.get('event_' + role) or b.get('event') or fill(ev, b), narration=sent['text'], overlay=b.get('overlay'), narration_relation='illustrates',
                 narration_i=sent['i'], sfx=sfx_for(sent['text'] + ' ' + b.get('event', ''), b.get('sfx')), light=b.get('light'), emotion=sent.get('delivery', ''), transition='cut', az=b.get('az', 0)))
             t += d
-    for a, b2 in zip(shots, shots[1:]): b2['transition'] = b2['transition'] if b2.get('cam') else 'dissolve' if a['location'] != b2['location'] else 'cut'
+    for a, b2 in zip(shots, shots[1:]): b2['transition'] = b2['transition'] or ('dissolve' if a['location'] != b2['location'] else 'cut')   # another place melts in unless the director said how
+    if shots: shots[0]['transition'] = shots[0]['transition'] or 'cut'
     return shots
+def anchor(sent, word, j):
+    """(index, time) of the first such word from j on; two frames early: a cut on the word reads as late"""
+    c = lambda w: re.sub(r'\W', '', w).lower(); hit = [q for q in range(j, len(sent['words'])) if c(sent['words'][q]['w']) == c(word)]
+    if not hit: raise ValueError(f"line {sent['i']}: anchor word '{word}' not found after the previous one")
+    return hit[0], round(sent['words'][hit[0]]['t0'] - 0.07, 3)
+def rhythm(shots, story):
+    """what makes a short feel nervous or slow. Limits from ten Rick's Clips Shorts and from our own first film, which cut twice as often as they do"""
+    p = []; T = shots[-1]['start'] + shots[-1]['duration']; bare = lambda s: s.get('people') is not None and not s['people']; run = 0
+    if len(shots) * 60 / T > 26: p.append(f'{len(shots)} shots in {T:.0f} s: at most {int(T * 26 / 60)}. Let one picture run on: hold=True on a beat, or at=<word> on its first shot')
+    for s in shots:
+        run = run + 1 if bare(s) else 0
+        if run == 3: p.append(f'{s["id"]}: three pictures in a row without a person')
+        if s['duration'] > 5.6: p.append(f'{s["id"]} stands {s["duration"]:.1f} s: cut to something new inside it')
+    if shots[0]['duration'] > 3.6: p.append(f'the first picture stands {shots[0]["duration"]:.1f} s: change it by 3.6 s')
+    turn = [n['t0'] for n in story['narration'] if TURN.search(n['text'])] + [T]; a = 0
+    for t in turn:
+        if t - a > 9: p.append(f'nothing turns between {a:.0f} s and {t:.0f} s: put a but, then, until, a question or a stake there')
+        a = t
+    return p
+TURN = re.compile(r"\?|\b(but|then|until|instead|suddenly|yet|still|only|never|nobody|no one|except|however|till|snapped|broke|died|secret|wrong|why|how|almost|now|that night|by morning|in the morning|years later)\b", re.I)
 def directed(sent, b, t0, t1, loc_default):
     """a beat whose shots the director wrote out: b['shots'] = [dict(at=<word of the line this shot starts on>, shot, subject, event, cam | az/el/lens, to, people, assets, ...)]. The cut lands on the start of that spoken word, so picture and
     word stay locked when real voice timings replace the estimated ones. The first shot starts with the line."""
-    clean_ = lambda w: re.sub(r'\W', '', w).lower(); out = []; ts = []; j = 0
+    out = []; ts = []; j = 0
     for i, x in enumerate(b['shots']):
         if i == 0: ts.append(t0); continue
-        hit = [q for q in range(j, len(sent['words'])) if clean_(sent['words'][q]['w']) == clean_(x['at'])]
-        if not hit: raise ValueError(f"line {sent['i']}: anchor word '{x['at']}' not found after the previous one")
-        j = hit[0] + 1; ts.append(max(t0, sent['words'][hit[0]]['t0'] - 0.07))   # two frames early: a cut on the word reads as late
+        j, t = anchor(sent, x['at'], j); j += 1; ts.append(max(t0, t))
     import craft
     for i, x in enumerate(b['shots']):
         x = craft.apply(x); a, e = ts[i], (ts[i + 1] if i + 1 < len(ts) else t1); g = lambda k, d=None: x.get(k, b.get(k, d)); lo = g('loc', loc_default)
         out.append(dict(start=round(a, 3), duration=round(e - a, 3), scene=lo, location=lo, purpose=g('purpose') or f"{g('role', b['intent'])}: {sent['text'][:70]}", subject=g('subject'), agent=g('agent'), object=g('object'), shot=x['shot'], el=x.get('el', 2), lens=x.get('lens'), az=x.get('az', 0), az_abs=True, screen=x.get('screen', (.5, .5)),
             move=x.get('move', 'none'), role=x.get('role', b['intent']), act=g('act', 'stand'), expr=g('expr', 'neutral'), visual_event=x['event'], narration=sent['text'], spoken=' '.join(w['w'] for w in sent['words'] if a - .001 <= w['t0'] + .07 < e), overlay=x.get('overlay'), narration_relation=x.get('relation', 'illustrates'), narration_i=sent['i'],
-            sfx=x.get('sfx') or sfx_for(x['event']), light=g('light'), emotion=sent.get('delivery', ''), transition=x.get('transition', 'cut'), craft=x.get('craft', []), light_mod=x.get('light_mod'), audio_lead=x.get('audio_lead', 0.0), still=x.get('still'), cam=x.get('cam'), to=x.get('to'), people=x.get('people'), state_assets=x.get('assets', []), notice=x.get('notice', ''), understand=x.get('understand', ''), change=x.get('change', '')))
+            sfx=x.get('sfx') or sfx_for(x['event']), light=g('light'), emotion=sent.get('delivery', ''), transition=x.get('transition'), craft=x.get('craft', []), light_mod=x.get('light_mod'), audio_lead=x.get('audio_lead', 0.0), still=x.get('still'), cam=x.get('cam'), to=x.get('to'), people=x.get('people'), state_assets=x.get('assets', []), notice=x.get('notice', ''), understand=x.get('understand', ''), change=x.get('change', '')))
     return out
 def critique(shots):
     import craft; return _critique(shots) + craft.lint([dict(s, movement=s['move']) for s in shots])

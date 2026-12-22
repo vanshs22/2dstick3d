@@ -15,10 +15,16 @@ def ff(*a): r = sh('ffmpeg', '-y', '-loglevel', 'error', *a); assert r.returncod
 
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from story_intel import spoken
-def voice(N, model, out, total):
+import voice as takes
+def voice(N, model, out, total, film):
     bus = np.zeros(int((total + .6) * SR)); faults = []
+    T = {t['text']: (k, t) for k, t in takes.load(film).items()}
     for n in N:
         p = f"{out}/v{n['i']}.wav"; cut = f"{out}/c{n['i']}.wav"; best = None
+        if n['text'] in T:   # the take the film was timed to: used as it is
+            k, t = T[n['text']]; ff('-i', os.path.join(film, 'voice', k + '.flac'), '-af', 'highpass=f=75,acompressor=threshold=-20dB:ratio=3:attack=8:release=120', '-ar', SR, '-ac', 1, p)
+            with wave.open(p) as w: a = np.frombuffer(w.readframes(w.getnframes()), '<i2') / 32768
+            i = int(n['t0'] * SR); a = a[:len(bus) - i]; bus[i:i + len(a)] += a; os.remove(p); continue
         for _ in range(6):   # no two takes are equally long: keep the one that needs least stretching
             r = sh('piper', '-m', model, '-f', p, '--sentence-silence', '0', input=spoken(n['text'])); assert r.returncode == 0, r.stderr[-400:]
             ff('-i', p, '-af', 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse', '-ar', SR, '-ac', 1, cut)
@@ -66,7 +72,7 @@ def panel(N, S, out, total):
     if first > .6: w.append(f'the voice starts at {first:.2f} s: start by 0.6 s')
     if not TENSE.search(say(0, 4)): w.append('the first line holds no question, turn or stake')
     if n3 < 2: w.append('one picture for the first 3 s: change it')
-    [w.append(f"{s['id']} stands {s['duration']:.1f} s: over 3.2 s a short loses viewers") for s in S if s['duration'] > 3.2]
+    [w.append(f"{s['id']} stands {s['duration']:.1f} s: over 5 s a short loses viewers") for s in S if s['duration'] > 5]
     if total - W[-1]['t1'] > 1.6: w.append(f"{total - W[-1]['t1']:.1f} s after the last word: end on the payoff")
     return w
 
@@ -75,7 +81,7 @@ def main(film, stills, out, o):
     os.makedirs(out, exist_ok=True); out = os.path.abspath(out); J = lambda n: json.load(open(f'{film}/{n}.json')); N, S = J('narration'), J('shots')['shots']; total = S[-1]['start'] + S[-1]['duration']; R = dict(faults=[], warnings=[])
     drawn = o('film') if '--film' in sys.argv else None; miss = [s['id'] for s in S if not drawn and not os.path.exists(f"{stills}/{s['id']}.png")]
     if miss: sys.exit(f'no still for {miss}')
-    R['faults'] += voice(N, o('voice-model'), out, total); r = sh(o('earshot'), os.path.join(HERE, 'sound_mix.py'), film, out, '--voice', f'{out}/voice.wav'); print(r.stdout[-600:], r.stderr[-300:] if r.returncode else ''); R['faults'] += [f"{e['shot']} {e['sound']}: {e['fault']}" for e in json.load(open(f'{out}/sound_report.json'))['events'] if 'fault' in e]
+    R['faults'] += voice(N, o('voice-model'), out, total, film); r = sh(o('earshot'), os.path.join(HERE, 'sound_mix.py'), film, out, '--voice', f'{out}/voice.wav'); print(r.stdout[-600:], r.stderr[-300:] if r.returncode else ''); R['faults'] += [f"{e['shot']} {e['sound']}: {e['fault']}" for e in json.load(open(f'{out}/sound_report.json'))['events'] if 'fault' in e]
     words(N, out); video = animatic(S, stills, out, total, drawn); R['warnings'] += panel(N, S, out, total)
     if '--no-measure' not in sys.argv:
         K = f'{ROOT}/.claude/skills/ricks-clips-check/scripts'; open(f'{out}/cuts.txt', 'w').write(','.join(f"{s['start']:.3f}" for s in S)); r = sh('python3', f'{K}/measure.py', video, '--out', f'{out}/gauge', '--shots', f'{out}/cuts.txt'); r2 = sh('python3', f'{K}/compare.py', f'{out}/gauge'); R['measure'] = f'{out}/gauge/report.md' if not r.returncode + r2.returncode else (r.stderr + r2.stderr)[-500:]

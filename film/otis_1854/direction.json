@@ -9,7 +9,7 @@
    ],
    "narrative_purpose": "tension / risk",
    "main_subject": "hoist",
-   "visual_event": "a man stands on a raised platform in a great glass hall while a second man lifts an axe beside his rope / then Otis points at the rope and the cutter holds his axe ready beside it",
+   "visual_event": "over the heads of a crowd a man stands on a raised platform while a second man lifts an axe beside his rope / then Otis points at the rope and the cutter holds his axe ready beside it",
    "required_characters": [
     "clerk",
     "cutter",
@@ -27,10 +27,10 @@
    ],
    "environment": "hall",
    "character_action": "lady: idle (worried); gent: idle (worried); rose: idle (worried); dandy: idle (worried); kid: idle (worried); porter: idle (worried); showman: idle (worried); clerk: idle (worried); otis: proud (neutral); cutter: idle (neutral)",
-   "object_action": "a man stands on a raised platform in a great glass hall while a second man lifts an axe beside his rope",
-   "camera_framing": "EWS 20mm -> TWO 22mm",
-   "camera_movement": "push -> none",
-   "duration_s": 2.95,
+   "object_action": "over the heads of a crowd a man stands on a raised platform while a second man lifts an axe beside his rope",
+   "camera_framing": "LOW 22mm -> TWO 23mm",
+   "camera_movement": "push -> track",
+   "duration_s": 3.26,
    "sound_event": "crowd hush; large hall murmur; rope creak",
    "transition": "cut",
    "comparison": false
@@ -44,7 +44,7 @@
    ],
    "narrative_purpose": "human response to the fact",
    "main_subject": "crowd",
-   "visual_event": "faces in the crowd look up and nobody moves / then in a warehouse the rope parts and the loaded platform falls past a worker who throws himself back",
+   "visual_event": "faces in the crowd look up and nobody moves / then in a warehouse the rope parts, the loaded platform falls and smashes beside a worker who throws himself back",
    "required_characters": [
     "clerk",
     "dandy",
@@ -63,57 +63,28 @@
    "character_action": "lady: idle (worried); gent: idle (shock); rose: idle (worried); dandy: idle (worried); kid: idle (shock); porter: idle (surprised); showman: idle (worried); clerk: idle (worried)",
    "object_action": "faces in the crowd look up and nobody moves",
    "camera_framing": "MS 24mm -> LOW 20mm",
-   "camera_movement": "push -> none",
-   "duration_s": 3.31,
-   "sound_event": "crowd hush; rope snap; wood creak",
-   "transition": "cut",
+   "camera_movement": "push -> push",
+   "duration_s": 5.72,
+   "sound_event": "crowd hush; heavy crash@1.42; rope snap@.67; wood splinters@1.5",
+   "transition": "dissolve",
    "comparison": true
   },
   {
    "i": 2,
    "text": "The platform fell, and everything on it.",
-   "shots": [
-    "shot_005"
-   ],
-   "narrative_purpose": "what the change led to",
-   "main_subject": "bad_hoist",
-   "visual_event": "the platform lies smashed on the floor under burst crates and the worker stares at it",
-   "required_characters": [
-    "hand"
-   ],
-   "required_objects": [
-    "hoist"
-   ],
-   "environment": "warehouse",
-   "character_action": "hand: idle (shock)",
-   "object_action": "the platform lies smashed on the floor under burst crates and the worker stares at it",
-   "camera_framing": "WS 21mm",
-   "camera_movement": "push",
-   "duration_s": 1.92,
-   "sound_event": "dust settling; heavy crash; wood splinters",
-   "transition": "cut",
-   "comparison": false
+   "shots": []
   },
   {
    "i": 3,
    "text": "But Elisha Otis had built something they could not see.",
    "shots": [
-    "shot_006",
-    "shot_007"
+    "shot_005"
    ],
    "narrative_purpose": "put a person to the idea",
    "main_subject": "otis",
-   "visual_event": "Otis looks out over the hall, calm, with a small smile / then from behind his shoulder the whole crowd looks up at him and at nothing above him",
+   "visual_event": "Otis looks out over the hall, calm, with a small smile",
    "required_characters": [
-    "clerk",
-    "dandy",
-    "gent",
-    "kid",
-    "lady",
-    "otis",
-    "porter",
-    "rose",
-    "showman"
+    "otis"
    ],
    "required_objects": [
     "hoist"
@@ -121,33 +92,35 @@
    "environment": "hall",
    "character_action": "otis: idle (smirk)",
    "object_action": "Otis looks out over the hall, calm, with a small smile",
-   "camera_framing": "MCU 50mm -> OTS 20mm",
-   "camera_movement": "push -> none",
-   "duration_s": 2.45,
-   "sound_event": "crowd hush; hall murmur, distant",
-   "transition": "cut",
+   "camera_framing": "MCU 46mm",
+   "camera_movement": "push",
+   "duration_s": 2.68,
+   "sound_event": "hall murmur, distant",
+   "transition": "dissolve",
    "comparison": false
   },
   {
    "i": 4,
    "text": "On top of the platform sat an old wagon spring.",
    "shots": [
-    "shot_008"
+    "shot_006"
    ],
    "narrative_purpose": "show how the machine or method works",
    "main_subject": "spring",
-   "visual_event": "the bowed spring sits on the crossbeam over the platform with the rope pulling at its middle",
-   "required_characters": [],
+   "visual_event": "the camera climbs from his hat to a bowed spring on the crossbeam, held bent by the rope",
+   "required_characters": [
+    "otis"
+   ],
    "required_objects": [
     "hoist"
    ],
    "environment": "hall",
-   "character_action": "none (insert / environment shot)",
-   "object_action": "the bowed spring sits on the crossbeam over the platform with the rope pulling at its middle",
-   "camera_framing": "CU 30mm",
-   "camera_movement": "push",
-   "duration_s": 2.28,
-   "sound_event": "spring creak",
+   "character_action": "otis: idle (smirk)",
+   "object_action": "the camera climbs from his hat to a bowed spring on the crossbeam, held bent by the rope",
+   "camera_framing": "CU 34mm",
+   "camera_movement": "tilt",
+   "duration_s": 4.05,
+   "sound_event": "rope strain@2.9; spring creak@1.5",
    "transition": "cut",
    "comparison": false
   },
@@ -155,23 +128,22 @@
    "i": 5,
    "text": "The pull of the rope kept it bent. And the rails had teeth.",
    "shots": [
-    "shot_009",
-    "shot_010"
+    "shot_007"
    ],
    "narrative_purpose": "show how the machine or method works",
-   "main_subject": "spring",
-   "visual_event": "the tight rope pulls the middle of the spring up and holds it bent / then iron teeth run up the rail and the red catch waits a finger from them",
+   "main_subject": "teeth",
+   "visual_event": "iron teeth run up the rail and the red catch waits a finger from them",
    "required_characters": [],
    "required_objects": [
     "hoist"
    ],
    "environment": "hall",
    "character_action": "none (insert / environment shot)",
-   "object_action": "the tight rope pulls the middle of the spring up and holds it bent",
-   "camera_framing": "ECU 46mm -> ECU 52mm",
-   "camera_movement": "tilt -> none",
-   "duration_s": 2.83,
-   "sound_event": "metal tick; rope strain",
+   "object_action": "iron teeth run up the rail and the red catch waits a finger from them",
+   "camera_framing": "ECU 50mm",
+   "camera_movement": "push",
+   "duration_s": 1.77,
+   "sound_event": "metal tick",
    "transition": "cut",
    "comparison": false
   },
@@ -179,11 +151,11 @@
    "i": 6,
    "text": "Then the blade came down.",
    "shots": [
-    "shot_011"
+    "shot_008"
    ],
    "narrative_purpose": "tension / risk",
    "main_subject": "cutter",
-   "visual_event": "the cutter swings the axe down toward the rope",
+   "visual_event": "the cutter swings the axe through the rope and its two ends spring apart",
    "required_characters": [
     "cutter"
    ],
@@ -191,12 +163,12 @@
     "rope"
    ],
    "environment": "hall",
-   "character_action": "cutter: idle (angry)",
-   "object_action": "the cutter swings the axe down toward the rope",
-   "camera_framing": "MS 33mm",
-   "camera_movement": "none",
-   "duration_s": 1.3,
-   "sound_event": "axe whoosh@.7",
+   "character_action": "cutter: lean (angry)",
+   "object_action": "the cutter swings the axe through the rope and its two ends spring apart",
+   "camera_framing": "MS 30mm",
+   "camera_movement": "push",
+   "duration_s": 2.75,
+   "sound_event": "axe thud@1.62; axe whoosh@1.35; rope snap@1.68",
    "transition": "cut",
    "comparison": false
   },
@@ -204,64 +176,55 @@
    "i": 7,
    "text": "The rope snapped in two. The platform dropped a few inches, and stopped.",
    "shots": [
-    "shot_012",
-    "shot_013",
-    "shot_014"
+    "shot_009"
    ],
    "narrative_purpose": "tension / risk",
-   "main_subject": "rope",
-   "visual_event": "the axe goes through and the two rope ends spring apart in loose strands / then the platform drops and Otis lifts off the boards while the crowd throws up its hands / then the platform stops dead and he lands with bent knees",
+   "main_subject": "hoist",
+   "visual_event": "the platform drops along the toothed rail, stops dead, and he lands with bent knees",
    "required_characters": [
-    "cutter",
-    "dandy",
-    "gent",
-    "kid",
-    "lady",
-    "otis",
-    "rose"
+    "otis"
    ],
    "required_objects": [
-    "rope"
+    "hoist"
    ],
    "environment": "hall",
-   "character_action": "cutter: lean (angry)",
-   "object_action": "the axe goes through and the two rope ends spring apart in loose strands",
-   "camera_framing": "ECU 40mm -> WS 23mm -> MS 35mm",
-   "camera_movement": "none -> none -> none",
-   "duration_s": 3.21,
-   "sound_event": "axe thud@.05; crowd gasp; metal clang@.06; rope snap@.11; silence; timber rattle",
+   "character_action": "otis: idle (shock)",
+   "object_action": "the platform drops along the toothed rail, stops dead, and he lands with bent knees",
+   "camera_framing": "MWS 25mm",
+   "camera_movement": "push",
+   "duration_s": 2.38,
+   "sound_event": "crowd gasp@.6; metal clang@.55; timber rattle@.33",
    "transition": "cut",
-   "comparison": true
+   "comparison": false
   },
   {
    "i": 8,
    "text": "The spring had snapped flat, straight into the teeth.",
    "shots": [
-    "shot_015",
-    "shot_016"
+    "shot_010"
    ],
    "narrative_purpose": "show how the machine or method works",
    "main_subject": "teeth",
-   "visual_event": "the same view as before: the spring lies flat and the red catch is jammed in the teeth / then the whole spring lies straight from rail to rail with the dead rope hanging loose above it",
+   "visual_event": "the same view as before: the spring snaps flat and the red catch jams in the teeth",
    "required_characters": [],
    "required_objects": [
     "hoist"
    ],
    "environment": "hall",
    "character_action": "none (insert / environment shot)",
-   "object_action": "the same view as before: the spring lies flat and the red catch is jammed in the teeth",
-   "camera_framing": "ECU 52mm -> CU 30mm",
-   "camera_movement": "none -> none",
-   "duration_s": 2.4,
-   "sound_event": "metal ring@.3; spring hum",
-   "transition": "match",
+   "object_action": "the same view as before: the spring snaps flat and the red catch jams in the teeth",
+   "camera_framing": "ECU 50mm",
+   "camera_movement": "push",
+   "duration_s": 2.75,
+   "sound_event": "metal ring@.6; spring hum@.75",
+   "transition": "cut",
    "comparison": false
   },
   {
    "i": 9,
    "text": "He called down that all was safe.",
    "shots": [
-    "shot_017"
+    "shot_011"
    ],
    "narrative_purpose": "put a person to the idea",
    "main_subject": "otis",
@@ -277,7 +240,7 @@
    "object_action": "Otis stands up and opens his arms to the people below",
    "camera_framing": "MWS 31mm",
    "camera_movement": "push",
-   "duration_s": 1.68,
+   "duration_s": 1.77,
    "sound_event": "one voice in a big hall",
    "transition": "cut",
    "comparison": false
@@ -286,8 +249,8 @@
    "i": 10,
    "text": "Now people could trust a lift, and buildings began to climb.",
    "shots": [
-    "shot_018",
-    "shot_019"
+    "shot_012",
+    "shot_013"
    ],
    "narrative_purpose": "what the change led to",
    "main_subject": "crowd",
@@ -310,22 +273,21 @@
    "character_action": "lady: cheer (happy); gent: proud (grin); rose: cheer (happy); dandy: cheer (happy); kid: cheer (happy); porter: cheer (happy); showman: cheer (happy); clerk: cheer (happy)",
    "object_action": "the same row of people now throws up its arms and cheers",
    "camera_framing": "MS 24mm -> LOW 19mm",
-   "camera_movement": "none -> tilt",
-   "duration_s": 2.77,
+   "camera_movement": "push -> tilt",
+   "duration_s": 3.13,
    "sound_event": "applause; city hum; crowd cheer; low swell",
-   "transition": "cut",
+   "transition": "dissolve",
    "comparison": false
   },
   {
    "i": 11,
    "text": "Every time those doors close, you are trusting what he proved that day.",
    "shots": [
-    "shot_020",
-    "shot_021"
+    "shot_014"
    ],
    "narrative_purpose": "state the conclusion visually",
    "main_subject": "lift",
-   "visual_event": "she walks into a waiting lift without a thought / then the doors slide shut on her easy smile",
+   "visual_event": "the doors slide shut on her easy smile",
    "required_characters": [
     "rider"
    ],
@@ -333,13 +295,13 @@
     "lift"
    ],
    "environment": "lobby",
-   "character_action": "rider: walk (neutral)",
-   "object_action": "she walks into a waiting lift without a thought",
-   "camera_framing": "WS 27mm -> MS 38mm",
-   "camera_movement": "push -> none",
-   "duration_s": 3.69,
-   "sound_event": "doors slide@.15; footsteps; lift chime; room tone; soft thud@1.93",
-   "transition": "cut",
+   "character_action": "rider: idle (happy)",
+   "object_action": "the doors slide shut on her easy smile",
+   "camera_framing": "MS 34mm",
+   "camera_movement": "push",
+   "duration_s": 4.31,
+   "sound_event": "doors slide@1.25; lift chime; room tone; soft thud@3.75",
+   "transition": "dissolve",
    "comparison": true
   }
  ]

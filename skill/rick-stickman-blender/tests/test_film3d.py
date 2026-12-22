@@ -24,4 +24,9 @@ class T(unittest.TestCase):
         self.assertTrue(r.search('pane')); self.assertFalse(r.search('panel'))
 
 
+    def test_shaking_is_seen_and_breathing_is_not(self):
+        import importlib.util, numpy as np; q = importlib.util.spec_from_file_location('shake', os.path.join(F, 'shake.py')); m = importlib.util.module_from_spec(q); q.loader.exec_module(m); t = np.arange(60); r = np.random.default_rng(1); at = lambda y: np.stack([np.zeros(60), y], 1)
+        self.assertGreaterEqual(m.turns(at(r.uniform(-4, 4, 60))), m.TURNS); self.assertLess(m.turns(at(9 * np.sin(t * 2 * np.pi / 99))), 2); self.assertLess(m.turns(at(60 * np.sin(t * .4))), m.TURNS)   # a tremble, a breath, a cheer
+
+
 unittest.main()

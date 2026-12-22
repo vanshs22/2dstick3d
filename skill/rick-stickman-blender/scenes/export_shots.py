@@ -160,9 +160,10 @@ def states(sc, ctx, sh, s, out, tmp, eyes):
 
 
 def drift(s, a, b):
-    """a camera nobody moves still lives: 5 % closer over the shot, half before the still and half after. Not for a shot that asks to be locked off"""
+    """a camera nobody moves still lives: 6 % closer each second and a slow arc of 2.5 % to one side, half before the still and half after, at most 16 %. Not for a shot that asks to be locked off"""
     if a != b or 'locked_off' in (s.get('craft') or []): return a, b
-    go = lambda k: {**a, 'eye': [round(e + (t - e) * k, 4) for e, t in zip(a['eye'], a['aim'])]}; return go(-.025), go(.025)
+    K = min(.16, .06 * s['duration']) / 2; side = 1 if int(s['id'][-3:]) % 2 else -1; f = [t - e for e, t in zip(a['eye'], a['aim'])]
+    go = lambda k: {**a, 'eye': [round(e + v * k + w * k * .42 * side, 4) for e, v, w in zip(a['eye'], f, (-f[2], 0, f[0]))]}; return go(-K), go(K)
 
 
 if __name__ == '__main__':

@@ -107,17 +107,12 @@ function idle(c: Ctx): Pose {
   const br = Math.sin((TAU * t) / 3.3 + s), ws = Math.sin((TAU * t) / 6.4 + s * 2.3);
   p.tsy = 1 + 0.014 * br; p.sh = 0.005 * br; p.hy = 0.004 * br;
   p.x = 0.01 * ws; p.tilt = -0.02 * ws; p.hd = 0.03 * Math.sin((TAU * t) / 4.7 + s * 1.7) + 0.02 * ws;
-  // restless idle (Master animated shorts section 7, "animate on 1s"): hips, rock and head move on mismatched periods (0.9 to 2.1 s) so the weight never settles
-  // and every frame is a new drawing; the breath above is too slow to change a frame. The references run 18.7-25.5 new pictures per second; ours measured 13.9 with this off.
-  const r1 = Math.sin((TAU * t) / 1.3 + s * 3.1), r2 = Math.sin((TAU * t) / 1.9 + s * 1.3), r3 = Math.sin((TAU * t) / 0.9 + s * 5.7), r4 = Math.sin((TAU * t) / 2.1 + s * 0.7);
-  p.x += 0.008 * r1 + 0.004 * r3; p.lean += 0.014 * r2 + 0.006 * r3; p.tilt += 0.014 * r4; p.hd += 0.018 * r3 + 0.012 * r1; p.sh += 0.004 * r3; p.hy += 0.003 * r1;
-  // line boil: a new drawing every frame (the references redraw the character on 1s, so no two frames match even when he stands still). A stepped +-0.5 degree / +-0.4 % jitter, never smoothed.
-  const jb = (k: number) => 2 * hash(c.f * k + s * 13.7) - 1; p.tilt += 0.009 * jb(1.31); p.hd += 0.012 * jb(2.17); p.x += 0.0035 * jb(3.43); p.lean += 0.006 * jb(4.71); p.sh += 0.0012 * jb(5.9);
+  // Calm on purpose: a standing person breathes (3.3 s), shifts weight (6.4 s) and glances. No per-frame jitter and no sway faster than that: on a smooth 30 fps film it reads as shaking (tools/shake.py fails it).
   const la = Math.sin((TAU * t) / 3.3 + s - 0.7);           // arms follow the breath with a lag
   p.aL = [0.09 + 0.02 * la, 0.08 + 0.02 * la, 0]; p.aR = [0.09 + 0.02 * la, 0.08 + 0.02 * la, 0];
   p.lL = [0.035, 0, 0, 0.035 * pos(ws)]; p.lR = [0.035, 0, 0, 0.035 * pos(-ws)];
   if (c.view === 'side') { p.lL = [0.06, -0.06, 0, 0]; p.lR = [-0.05 + 0.02 * ws, -0.04, 0, 0]; p.aL = [-0.08, 0.15, 0]; p.aR = [0.06 + 0.02 * la, 0.18, 0]; }
-  const g = Math.floor((c.f + s * 40) / 70); p.look = (hash(g + s) - 0.5) * 0.8 * (hash(g * 3 + s) > 0.5 ? 1 : 0);   // occasional glances
+  const gf = c.f + s * 40, g = Math.floor(gf / 70), glance = (g: number) => (hash(g + s) - 0.5) * 0.8 * (hash(g * 3 + s) > 0.5 ? 1 : 0); p.look = lerp(glance(g - 1), glance(g), sm((gf - g * 70) / 8));   // occasional glances, the eyes take 8 frames
   p.blink = blinkAt(c.f, s);
   return p;
 }

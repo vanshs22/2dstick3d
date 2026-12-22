@@ -71,11 +71,12 @@ def two(n): return ONES[n] if n < 20 else TENS[n // 10] + (' ' + ONES[n % 10] if
 def spoken(t): return re.sub(r'\b(1[1-9])(\d\d)\b', lambda m: two(int(m[1])) + (' hundred' if m[2] == '00' else ' oh ' + ONES[int(m[2])] if m[2][0] == '0' else ' ' + two(int(m[2]))), t)   # 1854 is said eighteen fifty four
 
 
-def timing(sents, wpm=150, pause_comma=0.18, pause_stop=0.45, lead=0.4, tail=0.6):
+def timing(sents, wpm=150, pause_comma=0.18, pause_stop=0.45, lead=0.4, tail=0.6, speed=1.0, takes=None):
     """sentence + word timestamps from a speaking rate. Real TTS/forced alignment replaces these numbers via set_words(); the structure is identical."""
     t = lead; out = []
     for i, raw in enumerate(sents):
-        s = clean(raw); ws = s.split(); a = t; words = []
+        s = clean(raw); ws = s.split(); a = t; words = []; take = takes and takes.get(s)
+        if take: words = [dict(w=w, t0=round(t + p, 3), t1=round(t + q, 3)) for w, (p, q) in zip(ws, take['words'])]; t += take['sec']; ws = []   # spoken already (studio/voice.py): the real voice sets the time
         for w in ws:
             d = sum(max(0.16, 60.0 / wpm * (0.55 + 0.09 * len(re.sub(r'\W', '', x)))) for x in spoken(w).split()); words.append(dict(w=w, t0=round(t, 3), t1=round(t + d, 3))); t += d
             if w.endswith(','): t += pause_comma
@@ -88,12 +89,12 @@ def delivery(sent, tension):
 def arc(n):
     """tension curve over n sentences: rises to ~75%, brief drop for the reveal, resolves"""
     return [round(min(1, math.sin(min(i / max(n - 1, 1) / 0.78, 1) * math.pi / 2) * (1 if i / max(n - 1, 1) < 0.9 else 0.55)), 2) for i in range(n)]
-def develop(brief, script_lines, beats):
+def develop(brief, script_lines, beats, takes=None):
     """-> story.json: facts, hook, structure, beats->sentences, tension, narration timing. Raises on lint/claims errors."""
     hook = pick_hook(brief); struct = choose_structure(brief); sents = script_lines
     e, w = lint_script([clean(s) for s in sents]); c = check_claims(sents, brief.get('facts', []))
     if e or c: raise ValueError('script rejected: ' + '; '.join(e + c))
-    tm, dur = timing(sents, **brief.get('voice', {})); tens = arc(len(sents))
+    tm, dur = timing(sents, **brief.get('voice', {}), takes=takes); tens = arc(len(sents))
     for t, k in zip(tm, tens): t['tension'] = k; t['delivery'] = delivery(t['text'], k)
     return dict(title=brief['title'], topic=brief['topic'], year=brief['year'], region=brief['region'], kind=classify(brief), structure=dict(name=struct, stages=STRUCTURES[struct]), hook=hook,
         facts=brief.get('facts', []), beats=beats, narration=tm, duration_s=dur, warnings=w, audience=brief.get('audience', 'general'), creative_reconstructions=brief.get('reconstructions', []))

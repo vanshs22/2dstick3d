@@ -36,6 +36,7 @@ def who_of(v): d = dict(do=v) if isinstance(v, str) else dict(v); a, _, ph = d.g
 
 def written(beat, text):
     """the shots of a beat; a beat with only an intent gets them from the director's table, each with its own pose and face"""
+    if beat.get('hold'): return []   # the last picture runs on under this line
     if beat.get('shots'): return [dict(s) for s in beat['shots']]
     from shot_director import INTENTS, fill
     out = []; words = [w for w in re.sub(r'[^\w\s\'-]', '', text).split()]; tmpl = INTENTS[beat['intent']]; acc = 0.0
@@ -53,7 +54,7 @@ def walk(M):
     """(beat, shot, place) in story order: a place lasts until another one is named"""
     pl = next(iter(M.PLACES))
     for b in M.BEATS:
-        for sh in b.get('shots') or [b]: pl = sh.get('place') or b.get('place') or pl; yield b, sh, pl
+        for sh in b.get('shots') or ([] if b.get('hold') else [b]): pl = sh.get('place') or b.get('place') or pl; yield b, sh, pl
 
 
 # ------------------------------------------------------------------------------------------------------------ geometry
@@ -228,7 +229,7 @@ def solve(E, sh, focus, boxes, talls, lookdir, prev, axis):
     """the best camera for one shot. boxes: [(lo, hi)] that must be in the frame, the first is the subject. Returns (camera, score, notes)"""
     np = E.np; P = E.P; size = sh['size']; man = focus in E.people; lo = np.min([b[0] for b in boxes], 0); hi = np.max([b[1] for b in boxes], 0); C = (lo + hi) / 2; span = hi - lo; fill = BODY[size][2] if man else THING[size]; mid = MID.get(size, .5); want = sh.get('angle') or ('walk' if man and E.people[focus].get('act') in ('walk', 'run') and size not in ('ECU', 'CU', 'OTS') else ''); cand = []; b = P.b; why = {}; key_crowd = bool(sh.get('crowd')) and sh.get('focus', 'crowd' if not sh.get('who') else '') == 'crowd'
     H0 = max((boxes[0][1][2] - boxes[0][0][2]) / fill if man else 0, span[2] / (fill if len(boxes) == 1 else .84)); face = math.degrees(math.atan2(lookdir[0], -lookdir[1])) if lookdir is not None else None   # azimuth of a camera that looks him in the eyes
-    el = ((26, 38, 50) if not man and size not in WIDE and want != 'low' and span[2] < .22 * max(span[:2]) else (-9, -5) if size == 'LOW' or want == 'low' else (24, 34) if size == 'HIGH' or want == 'high' else (3, 10, 20) if size == 'EWS' else (-3, 1, 6) if man else (4, 14, 26)); scr = (.5,) if size in WIDE or not man or len(boxes) > 1 else (.5, .42, .58)
+    el = ((26, 38, 50) if not man and size not in WIDE and want != 'low' and span[2] < .22 * max(span[:2]) else (-9, -5) if size == 'LOW' or want == 'low' else ((11, 15) if E.people else (24, 34)) if size == 'HIGH' or want == 'high' else (3, 8, 14) if size == 'EWS' else (-3, 1, 6) if man else (4, 14, 26)); scr = (.5,) if size in WIDE or not man or len(boxes) > 1 else (.5, .42, .58)
     for az in range(0, 360, 12):
         a = math.radians(az); width = abs(span[0] * math.cos(a)) + abs(span[1] * math.sin(a)); deep = abs(span[0] * math.sin(a)) + abs(span[1] * math.cos(a)); H = max(H0, width / (9 / 16 * (.86 if man or len(boxes) > 1 else 1.1 if size == 'ECU' else min(.92, fill + .2))))
         mid = min(MID.get(size, .5), .37) if man and H > 1.45 * H0 and len(boxes) + key_crowd > 1 else MID.get(size, .5)   # a wide group in a tall frame stands low in it: the place over their heads is worth more than bare floor
@@ -238,6 +239,7 @@ def solve(E, sh, focus, boxes, talls, lookdir, prev, axis):
                     D = H * k * lens / 24.9 + deep / 2 * (.55 if man else 1.0); er = math.radians(e); L = np.array([C[0] + D * math.cos(er) * math.sin(a), C[1] - D * math.cos(er) * math.cos(a), C[2] + D * math.sin(er)]); fl = P.z + .22
                     if L[2] < fl: L[2] = fl
                     if not (b[0] <= L[0] <= b[1] and b[2] <= L[1] <= b[3] and L[2] <= max(b[5], C[2] + 2.5)): why['outside the place'] = why.get('outside the place', 0) + 1; continue
+                    if any(math.atan2(L[2] - q['pos'][2] - 1.27 * K * talls[c] / 1.2, math.hypot(L[0] - q['pos'][0], L[1] - q['pos'][1])) > .26 for c, q in E.people.items()): why['looks down on people'] = why.get('looks down on people', 0) + 1; continue   # film_spec.from_above, with room for the move
                     for sx in scr:
                         f = C - L; dist = np.linalg.norm(f); f /= dist; r = np.cross(f, (0, 0, 1)); r /= np.linalg.norm(r); u = np.cross(r, f); vis = dist * 24.9 / lens; tgt = C + r * (.5 - sx) * vis * 9 / 16 + u * (.5 - mid) * vis; s = 0.0
                         if face is not None and man:
