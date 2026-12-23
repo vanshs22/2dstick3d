@@ -79,8 +79,9 @@ def hoist(name='hoist', p=3.2, rope='taut', safety=True, staging=True, load=None
     if load:
         rnd = random.Random(seed); wr = rope != 'taut' and not safety and p < 1   # a wreck only once it has hit the floor
         for i in range(load): q = [(-.45, -.3, 0), (.42, -.25, 0), (-.05, .35, 0), (-.35, .0, .62), (.4, .05, .6)][i % 5]; c = al.build('crate', s=.58); R._add(c, (q[0] + (rnd.uniform(-.7, .7) if wr else 0), q[1] - (rnd.uniform(0, 1.1) if wr else 0), p + (q[2] if not wr else .06)), (rnd.uniform(-.6, .6) if wr else 0, rnd.uniform(-.7, .7) if wr else 0, rnd.uniform(-.4, .4)))
-        if wr:
-            for i in range(26): R.box((rnd.uniform(.2, .8), rnd.uniform(.05, .12), .025), (rnd.gauss(0, .9), rnd.gauss(-.5, .7), rnd.uniform(.03, .3) + p), _m('planks', '#b98650', 'shard'), rot=(rnd.uniform(-.7, .7), rnd.uniform(-.6, .6), rnd.uniform(0, 3.1)))
+        if not safety:   # loose boards: a flat pile on the deck, thrown about by the crash. The same boards in both states, so they fly instead of appearing
+            q = random.Random(seed + 1)
+            for i in range(26): size = (q.uniform(.2, .8), q.uniform(.05, .12), .025); far = (q.gauss(0, .9), q.gauss(-.5, .7), q.uniform(.03, .3) + p); turn = (q.uniform(-.7, .7), q.uniform(-.6, .6), q.uniform(0, 3.1)); R.box(size, far if wr else (0, -.5 + i % 6 * .13, p + .02 + i // 6 * .027), _m('planks', '#b98650', 'shard'), rot=turn if wr else (0, 0, 0))
     R.root['p'] = p; return R.root
 
 

@@ -58,7 +58,21 @@
      "yaw": 0,
      "opts": {
       "open": 0.42
-     }
+     },
+     "moves": [
+      [
+       0,
+       {
+        "open": 0.9
+       }
+      ],
+      [
+       0.111,
+       {},
+       0.332,
+       "both"
+      ]
+     ]
     }
    ],
    "narration": "So every time those doors close, you trust a man who had his own rope cut.",

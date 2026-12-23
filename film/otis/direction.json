@@ -103,7 +103,7 @@
    "environment": "warehouse",
    "character_action": "hand: shrug (shock)",
    "object_action": "a loaded platform falls beside a worker",
-   "camera_framing": "MS 20mm -> MCU 32mm",
+   "camera_framing": "MS 20mm -> MCU 24mm",
    "camera_movement": "none -> none",
    "duration_s": 4.97,
    "sound_event": "heavy crash@0.522; one voice@0.1",

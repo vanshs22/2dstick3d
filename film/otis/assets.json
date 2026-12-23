@@ -30,10 +30,10 @@
    "opts": {
     "p": 2.3,
     "h": 5.3,
-    "rope": "broken",
+    "rope": "taut",
     "safety": false,
     "staging": false,
-    "load": 4
+    "load": 5
    },
    "decision": "MODEL",
    "source": "tools/period_assets.py / assets_lib.py"

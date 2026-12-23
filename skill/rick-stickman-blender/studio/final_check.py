@@ -22,7 +22,7 @@ def voice(N, model, out, total, film):
     for n in N:
         p = f"{out}/v{n['i']}.wav"; cut = f"{out}/c{n['i']}.wav"; best = None
         if n['text'] in T:   # the take the film was timed to: used as it is
-            k, t = T[n['text']]; ff('-i', os.path.join(film, 'voice', k + '.flac'), '-af', 'highpass=f=75,acompressor=threshold=-20dB:ratio=3:attack=8:release=120', '-ar', SR, '-ac', 1, p)
+            k, t = T[n['text']]; ff('-i', os.path.join(film, 'voice', k + '.flac'), '-af', 'highpass=f=75,acompressor=threshold=-20dB:ratio=2:attack=8:release=120', '-ar', SR, '-ac', 1, p)
             with wave.open(p) as w: a = np.frombuffer(w.readframes(w.getnframes()), '<i2') / 32768
             i = int(n['t0'] * SR); a = a[:len(bus) - i]; bus[i:i + len(a)] += a; os.remove(p); continue
         for _ in range(6):   # no two takes are equally long: keep the one that needs least stretching
@@ -34,7 +34,7 @@ def voice(N, model, out, total, film):
         os.replace(cut + '.best', cut); L = best
         k = L / (n['t1'] - n['t0'])
         if not .74 < k < 1.28: faults.append(f"line {n['i'] + 1} ({' '.join(n['text'].split()[:4])} ...): spoken in {L:.1f} s, has {n['t1'] - n['t0']:.1f} s: {'cut words' if k > 1 else 'let it breathe or add a beat'}")
-        ff('-i', cut, '-af', f"atempo={min(2, max(.5, k)):.4f},highpass=f=75,acompressor=threshold=-20dB:ratio=3:attack=8:release=120", p)
+        ff('-i', cut, '-af', f"atempo={min(2, max(.5, k)):.4f},highpass=f=75,acompressor=threshold=-20dB:ratio=2:attack=8:release=120", p)
         with wave.open(p) as w: a = np.frombuffer(w.readframes(w.getnframes()), '<i2') / 32768
         i = int(n['t0'] * SR); a = a[:len(bus) - i]; bus[i:i + len(a)] += a; [os.remove(q) for q in (cut, p) if os.path.exists(q)]
     with wave.open(f'{out}/voice.wav', 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(bus, -1, 1) * 32767).astype('<i2').tobytes())

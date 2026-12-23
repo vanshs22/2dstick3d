@@ -23,13 +23,13 @@
   ],
   "hand": [
    [
-    -1.46,
-    6.51,
+    -1.22,
+    6.87,
     0.6
    ],
    [
-    -0.46,
-    7.01,
+    -0.22,
+    7.37,
     1.82
    ]
   ]
@@ -43,9 +43,9 @@
    "purpose": "worse: Because back then, when a hoist rope broke, everything on it came down",
    "camera": {
     "loc": [
-     5.026,
-     7.407,
-     2.712
+     -4.547,
+     9.518,
+     2.365
     ],
     "target": [
      0.0,
@@ -54,7 +54,7 @@
     ],
     "lens": 20,
     "fstop": 4,
-    "focus": 5.879
+    "focus": 5.087
    },
    "faces": [],
    "also": [
@@ -77,14 +77,29 @@
       "safety": false,
       "staging": false,
       "load": 5
-     }
+     },
+     "moves": [
+      [
+       0,
+       {
+        "p": 2.3,
+        "rope": "taut"
+       }
+      ],
+      [
+       0.014,
+       {},
+       0.414,
+       "in"
+      ]
+     ]
     },
     {
      "id": "near",
      "kind": "cc0:old_military_crate",
      "at": [
-      3.12,
-      7.12
+      -2.76,
+      8.2
      ],
      "z": 0.0,
      "yaw": 0,
@@ -101,13 +116,13 @@
      "action": "react",
      "phase": "main",
      "pos": [
-      -0.96,
-      6.76,
+      -0.72,
+      7.12,
       0.0
      ],
      "face": [
-      0.395,
-      8.438
+      0.202,
+      8.872
      ]
     }
    ]
@@ -119,18 +134,18 @@
    "purpose": "worse: Because back then, when a hoist rope broke, everything on it came down",
    "camera": {
     "loc": [
-     1.449,
-     8.151,
-     1.064
+     1.155,
+     8.203,
+     1.248
     ],
     "target": [
-     -1.009,
-     6.844,
+     -0.771,
+     7.208,
      1.21
     ],
-    "lens": 32,
+    "lens": 24,
     "fstop": 3.2,
-    "focus": 2.963
+    "focus": 2.34
    },
    "faces": [],
    "also": [],
@@ -164,13 +179,13 @@
      "action": "react",
      "phase": "main",
      "pos": [
-      -0.96,
-      6.76,
+      -0.72,
+      7.12,
       0.0
      ],
      "face": [
-      0.395,
-      8.438
+      0.202,
+      8.872
      ]
     }
    ]
@@ -182,18 +197,18 @@
    "purpose": "worse: And nobody walked away from that.",
    "camera": {
     "loc": [
-     1.325,
-     7.0,
-     1.25
+     1.562,
+     7.36,
+     1.09
     ],
     "target": [
-     -0.968,
-     6.84,
+     -0.728,
+     7.2,
      1.21
     ],
     "lens": 32,
     "fstop": 3.2,
-    "focus": 2.298
+    "focus": 2.302
    },
    "faces": [],
    "also": [],
@@ -225,13 +240,13 @@
      "expr": "sad",
      "t": 0.07,
      "pos": [
-      -0.96,
-      6.76,
+      -0.72,
+      7.12,
       0.0
      ],
      "face": [
-      0.395,
-      8.438
+      0.202,
+      8.872
      ]
     }
    ]
