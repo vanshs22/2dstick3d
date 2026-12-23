@@ -1,0 +1,32 @@
+"""film3d/logic.py: each rule is broken on purpose (needs GEO: numpy + scipy)"""
+import os, sys, unittest
+import numpy as np
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'rick-stickman-3d', 'film3d'))
+import logic
+
+
+def box(x, y, z, w=.2, h=.1, d=.2):
+    """a box standing with its bottom at y: surface points"""
+    c = np.array([(x + i * w / 2, y + j * h, z + k * d / 2) for i in (-1, 1) for j in (0, 1) for k in (-1, 1)])
+    F = [(0, 1, 3), (0, 3, 2), (4, 6, 7), (4, 7, 5), (0, 4, 5), (0, 5, 1), (2, 3, 7), (2, 7, 6), (0, 2, 6), (0, 6, 4), (1, 5, 7), (1, 7, 3)]
+    return logic.thin(logic.sample(c[np.array(F)]))
+
+
+TABLE = {'table': box(0, 0, 0, 2, .9, 1)}
+
+
+class Rest(unittest.TestCase):
+    def test_on_the_table_and_stacked(self): self.assertEqual(logic.supported({'a': box(0, .9, 0), 'b': box(0, 1.0, 0)}, TABLE), [])
+    def test_hovering_dish(self): self.assertEqual(logic.supported({'a': box(0, .9, 0), 'b': box(0, 1.07, 0)}, TABLE), ['b'])
+    def test_two_things_holding_each_other_up_in_the_air(self): self.assertEqual(logic.supported({'a': box(0, 1.5, 0), 'b': box(0, 1.6, 0)}, TABLE), ['a', 'b'])
+    def test_held_or_falling_may_be_in_the_air(self): self.assertEqual(logic.supported({'a': box(0, 1.5, 0), 'b': box(.8, 1.5, 0)}, TABLE, held={'a'}, falling={'b'}), [])
+
+
+class Clash(unittest.TestCase):
+    def test_walking_through_a_door(self):
+        door = {'leaf': box(0, 0, 0, .05, 2.1, 1)}
+        self.assertEqual([c[:2] for c in logic.clashes({'man': (0, 0, 0, 1.2)}, door)], [('man', 'leaf')])
+        self.assertEqual(logic.clashes({'man': (.4, 0, 0, 1.2)}, door), [])
+
+
+if __name__ == '__main__': unittest.main()

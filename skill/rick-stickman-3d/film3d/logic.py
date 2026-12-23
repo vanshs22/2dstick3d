@@ -1,0 +1,200 @@
+"""logic: could this happen in a real room? Runs on the exported files, on every frame, before light or pictures.
+    python logic.py <export dir> [--shots a,b]        writes logic.json, prints one line per fault, exit 1 when something fails
+    rest     every loose thing stands on something, is in a hand, or is on its way down
+    clash    nobody walks through a solid thing (dish through dish is the physics settler's job: it cannot happen there)
+    jump     a thing stays where it was left: from one frame to the next and across a cut
+    inside   a thing is where the story says (shots.json "inside": {name: [[x,y,z lo],[x,y,z hi]]}, file axes, y up)
+    touch    a hand or foot the exporter measured off its target (manifest "contacts")
+A thing is every node x_<name>_<nnn> of a shot file together. There is no list of exceptions."""
+import json, os, re, sys
+import numpy as np
+from scipy.spatial import cKDTree
+import bake
+
+FPS = 30
+GAP = .009        # 5 mm, plus what surface points 6 mm apart can miss
+STEP = .004       # moving less than this is standing still
+LEAP = .30        # no hand or fall here moves a thing this far in 1/30 s
+CUT = .03         # across a cut a thing is where it was
+BODY = .12        # half the depth a drawn person takes up at size 1.2: less than his width, so he can stand at a sink
+REACH = .06       # a held thing and its hand
+SPACE = .006
+
+
+def sample(T, space=SPACE, seed=1):
+    """points on triangles [n,3,3], about one per space^2, corners included"""
+    if not len(T): return np.zeros((0, 3))
+    area = np.linalg.norm(np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]), axis=1) / 2
+    n = np.minimum((area / space ** 2).astype(int) + 1, 40000); i = np.repeat(np.arange(len(T)), n)
+    r = np.random.default_rng(seed).random((len(i), 2)); s = np.sqrt(r[:, 0]); u, v = 1 - s, s * (1 - r[:, 1])
+    P = T[i, 0] * u[:, None] + T[i, 1] * v[:, None] + T[i, 2] * (1 - u - v)[:, None]
+    return np.vstack([P, T.reshape(-1, 3)])
+
+
+def body_of(name): return re.sub(r'(_s?\d+|\.\d+)+$', '', name[2:] if name.startswith('x_') else name)
+
+
+def thin(P, cell=.005):
+    """one point per small cube: a fine model gives no more points than a coarse one"""
+    return P[np.unique(np.floor(P / cell).astype('i8') @ np.array([1, 1000003, 1000003 ** 2]), return_index=True)[1]] if len(P) else P
+
+
+class Memo(dict):
+    """answers about point sets that have not moved: a set keeps its identity as long as it stands still"""
+    def tree(s, P): return s.get(('t', id(P))) or s.setdefault(('t', id(P)), (cKDTree(P), P))
+    def box(s, P): return s.get(('b', id(P))) or s.setdefault(('b', id(P)), (P.min(0), P.max(0), P))
+
+
+def near(a, b, limit, memo=None):
+    if not len(a) or not len(b): return False
+    memo = Memo() if memo is None else memo; (la, ha, _), (lb, hb, _) = memo.box(a), memo.box(b)
+    if (la - limit > hb).any() or (lb - limit > ha).any(): return False
+    k = ('n', id(a), id(b), limit)
+    if k not in memo:
+        big, small = (a, b) if len(a) >= len(b) else (b, a); lo, hi = memo.box(big)[0] - limit, memo.box(big)[1] + limit; q = small[((small >= lo) & (small <= hi)).all(1)]
+        memo[k] = (bool(len(q)) and bool(np.isfinite(memo.tree(big)[0].query(q, distance_upper_bound=limit)[0]).any()), a, b)
+    return memo[k][0]
+
+
+def supported(things, fixed, held=(), falling=(), memo=None):
+    """names of the things that rest on nothing. things/fixed: {name: points}. Support is a chain of touches down to the set"""
+    memo = Memo() if memo is None else memo
+    ok = {k for k, p in things.items() if k in held or k in falling or any(near(q, p, GAP, memo) for q in fixed.values())}
+    todo = list(ok)
+    while todo:
+        a = todo.pop()
+        for k in things:
+            if k not in ok and near(things[a], things[k], GAP, memo): ok.add(k); todo.append(k)
+    return sorted(set(things) - ok)
+
+
+def clashes(people, solids, body=BODY):
+    """(person, thing, depth): a person is an upright pillar over the feet, from knee to shoulder. people: {name: (x, floor y, z, size)}"""
+    out = []
+    for who, (x, y, z, size) in people.items():
+        r = body * size / 1.2
+        for k, P in solids.items():
+            if not len(P): continue
+            q = P[(P[:, 1] > y + .25 * size) & (P[:, 1] < y + 1.2 * size)]
+            if not len(q): continue
+            d = r - np.hypot(q[:, 0] - x, q[:, 2] - z).min()
+            if d > .01: out.append((who, k, float(d)))
+    return out
+
+
+# ---- reading the files
+def nodes(path):
+    """[(name, material name, triangles in world space)]"""
+    g, B = bake.load(path); out = []
+    for n in g['nodes']:
+        if 'mesh' not in n: continue
+        M = bake.mat4(n)
+        for p in g['meshes'][n['mesh']]['primitives']:
+            P = bake.acc(g, B, p['attributes']['POSITION']) @ M[:3, :3].T + M[:3, 3]; F = bake.acc(g, B, p['indices']).reshape(-1, 3).astype('i8')
+            out.append((n.get('name', ''), g['materials'][p['material']]['name'] if 'material' in p else '', P[F]))
+    return out
+
+
+def weights(rows, x):
+    """how much of each state shows at fraction x of the shot: film.js pose()"""
+    w = [1.0] + [0.0] * (len(rows) - 1)
+    for j in range(1, len(rows)):
+        at, dur, e = rows[j]; q = min(1, max(0, (x - at) / dur)) if dur else float(x >= at)
+        k = dict(out=lambda q: 1 - (1 - q) ** 3, line=lambda q: q, **{'in': lambda q: q * q}).get(e, lambda q: q * q * (3 - 2 * q))(q)
+        w = [v * (1 - k) if i < j else v for i, v in enumerate(w)]; w[j] = k
+    return w
+
+
+class Shot:
+    def __init__(s, x, m, fixed_names):
+        s.m = m; s.n = max(1, round(m['duration'] * FPS)); base = nodes(os.path.join(x, m['id'] + '.glb'))
+        s.states = (m.get('states') or {}).get('rows'); alt = []
+        if s.states: alt = [{(a, b): T for a, b, T in nodes(os.path.join(x, f"{m['id']}.s{k}.glb"))} for k in range(1, len(s.states) + 1)]   # one file a row, the first row too: film.js morph targets
+        mv = m.get('move'); s.track = {}
+        if mv and mv['names']:
+            A = np.fromfile(os.path.join(x, m['id'] + '.move.bin'), 'f4').reshape(len(mv['names']), mv['frames'], 4, 3)
+            s.track = {'x_' + n: A[i] for i, n in enumerate(mv['names'])}
+        s.parts = []   # (thing, kind, points, track, state offsets)
+        for name, mat, T in base:
+            kind = 'hand' if mat.startswith('card_hand') else 'card' if mat.startswith('card_') else 'held' if name.startswith('x_KCP_') else 'thing'
+            P = sample(T); thick = thin(P); track = s.track.get(name, s.track.get(re.sub(r'_\d+$', '', name)))
+            off = None
+            if alt and all((name, mat) in a and a[name, mat].shape == T.shape for a in alt):
+                off = [sample(a[name, mat]) - P for a in alt]
+                if max(np.abs(o).max() for o in off) < 1e-4: off = None
+            if off is None: P = thick
+            s.parts.append((body_of(name), kind, P, track, off))
+        s.cache = {}
+
+    def at(s, f):
+        """{thing: points}, hands [points], on frame f"""
+        W = weights(s.states, f / s.n) if s.states else None; things, hands, keys = {}, [], {}
+        for i, (name, kind, P, track, off) in enumerate(s.parts):
+            if kind == 'card': continue
+            M = None if track is None else track[min(f, len(track) - 1)]
+            if M is not None and np.isnan(M).any(): continue
+            key = (i, None if off is None else tuple(np.round(W, 4)), None if M is None else M.tobytes())
+            if key not in s.cache:
+                Q = P if off is None else thin(P + sum(w * o for w, o in zip(W, off)))
+                s.cache[key] = Q if M is None else Q @ M[:3].astype(float) + M[3]
+            Q = s.cache[key]
+            if kind == 'hand': hands.append(Q)
+            else: things.setdefault(name, []).append(Q); keys.setdefault(name, []).append(key)
+        out = {}
+        for k, v in things.items():
+            key = ('whole', *keys[k]); out[k] = s.cache.get(key) if key in s.cache else s.cache.setdefault(key, np.vstack(v))
+        return out, hands
+
+
+def mid(P): return (P.min(0) + P.max(0)) / 2
+
+
+def check(x, only=None):
+    M = json.load(open(os.path.join(x, 'manifest.json'))); faults = {}; sets = {}; last = {}
+    def say(shot, kind, what, frame):
+        faults.setdefault((shot, kind, what), [frame, 0]); faults[shot, kind, what][1] += 1
+    for m in M['shots']:
+        if m['place'] not in sets:
+            fx = {}
+            for name, _, T in nodes(os.path.join(x, f"set_{m['place']}.glb")): fx.setdefault(body_of(name), []).append(T)
+            sets[m['place']] = {k: np.vstack(v) for k, v in fx.items()}
+        if only and m['id'] not in only: continue
+        sh = Shot(x, m, sets[m['place']]); prev = None; fixed = None; memo = Memo()
+        for c in m.get('contacts') or []: say(m['id'], 'touch', f"{c['char']}: {c['what']}, {c['gap']} m off", 0)
+        for f in range(sh.n):
+            things, hands = sh.at(f)
+            if fixed is None:   # the set near this shot's things; the floor counts everywhere
+                P = np.vstack(list(things.values()) or [np.zeros((1, 3))]); lo, hi = P.min(0) - .5, P.max(0) + .5; fixed = {}
+                for k, T in sets[m['place']].items():
+                    T = T[((T.max(1) >= lo) & (T.min(1) <= hi)).all(1)]
+                    if len(T): q = thin(sample(T)); fixed[k] = q[((q >= lo) & (q <= hi)).all(1)]
+            move = {k: np.linalg.norm(mid(P) - mid(prev[k])) for k, P in things.items() if prev and k in prev}
+            held = {k for k, P in things.items() if k.startswith('KCP_') or any(near(P, h, REACH, memo) for h in hands)}
+            falling = {k for k in move if move[k] > STEP and mid(things[k])[1] < mid(prev[k])[1]}
+            if prev is None or any(v > STEP for v in move.values()) or len(things) != len(prev):
+                loose = supported(things, fixed, held, falling, memo)
+            for k in loose: say(m['id'], 'rest', f'{k} rests on nothing', f)
+            for k, v in move.items():
+                if v > LEAP: say(m['id'], 'jump', f'{k} jumps {v:.2f} m in one frame', f)
+            if f == 0:
+                for k, P in things.items():
+                    if k in last and not k.startswith('KCP_') and np.linalg.norm(mid(P) - last[k]) > CUT: say(m['id'], 'jump', f'{k} is {np.linalg.norm(mid(P) - last[k]):.2f} m from where the last shot left it', 0)
+            feet = (m.get('move') or {}).get('feet') or {}
+            people = {who: (*F[min(f, len(F) - 1)][:3], 1.2) for who, F in feet.items()}
+            solids = {k: P for k, P in {**fixed, **things}.items() if k not in held and not k.startswith('KCP_') and k != 'floor'}
+            for who, k, d in clashes(people, solids): say(m['id'], 'clash', f'{who} is inside {k}', f)
+            for k, (lo, hi) in (m.get('inside') or {}).items():
+                if k in things and not ((mid(things[k]) >= lo) & (mid(things[k]) <= hi)).all(): say(m['id'], 'inside', f'{k} is not where the story puts it', f)
+            prev = things
+        last = {k: mid(P) for k, P in (prev or {}).items()}
+    return [dict(shot=s, kind=k, what=w, first_frame=v[0], frames=v[1]) for (s, k, w), v in faults.items()]
+
+
+def main():
+    A = sys.argv; F = check(A[1], A[A.index('--shots') + 1].split(',') if '--shots' in A else None)
+    json.dump(F, open(os.path.join(A[1], 'logic.json'), 'w'), indent=1)
+    for q in F: print('FAULT', q['shot'], q['kind'], q['what'], f"(from frame {q['first_frame']}, {q['frames']} frames)")
+    print('logic:', len(F), 'faults'); sys.exit(bool(F))
+
+
+if __name__ == '__main__': main()

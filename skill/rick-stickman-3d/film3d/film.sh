@@ -18,6 +18,7 @@ STAGE="drawing the cast"; say $STAGE; python3 studio/studio.py cast "$FILM" "$(p
 STAGE="models"; say $STAGE; (cd scenes && "$BPY" export_shots.py "$FILM" all "$W/x" > "$W/export.log" 2>&1) || [ -f "$W/x/manifest.json" ]
 cd "$F3D"
 STAGE="realism gate"; say $STAGE; "$GEO" gate.py "$W/x"
+STAGE="could this happen"; say $STAGE; "$GEO" logic.py "$W/x"
 STAGE="does anybody shake"; say $STAGE; "$GEO" shake.py "$W/x"
 STAGE="light"; say $STAGE; "$GEO" bake.py "$W/x" $(python3 -c "import json,sys;print(*json.load(open(sys.argv[1]))['places'])" "$W/x/manifest.json") --rays "${RAYS:-48}"
 STAGE="pictures"; say $STAGE; node render.mjs "$W/x" --stills all --n "${N:-24}" $SIZE --out "$W/x/st"
