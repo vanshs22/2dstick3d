@@ -310,7 +310,7 @@ def organic(name, blobs, mat, res=.045):
     bpy.context.view_layer.update(); me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); bpy.data.objects.remove(o, do_unlink=True); me.materials.clear(); me.materials.append(mat); [setattr(p, 'use_smooth', True) for p in me.polygons]; q = bpy.data.objects.new(name, me); sbl.link(q); return q
 
 
-def _dish(R, at, seed, r=.15, mouldy='#7f9e3a', tilt=(0, 0, 0), jig=0.0):
+def _dish(R, at, seed, r=.19, mouldy='#7f9e3a', tilt=(0, 0, 0), jig=0.0):
     """one used culture dish at `at`: glass wall, agar, germ colonies, slime run down the side. jig shifts the colonies (they crawl)"""
     rnd = random.Random(seed); S = Rig(f'd{seed}'); g = _m('glass', '#dff0f2', 'glassware'); n = 40
     S.cyl(r * .95, .022, (0, 0, .018), _m('plaster', ('#d9a24e', '#cf9440', '#c9a85a')[seed % 3], 'agar', tsize=.35), 'z', seg=n); S.cyl(r, .008, (0, 0, .004), g, 'z', seg=n)
@@ -328,7 +328,7 @@ def washup(name='washup', top=(0, 0, 0), lean=0.0, loose=(.45, -.05, -.4), loose
     """the unwashed pile and what is handled with it, origin on the counter under the pile. top = how far the top dish is from its place; lean = sway of the pile; loose = one more dish on its way (hidden below the counter when not used)"""
     R = Rig(name); rnd = random.Random(5); z = 0.0
     for i in range(n):
-        off = Vector((math.sin(i * 1.7) * .025 + (i / n) ** 2 * .07 + lean * (i / n) ** 2, math.cos(i * 2.3) * .02, i * .052))
+        off = Vector((math.sin(i * 1.7) * .025 + (i / n) ** 2 * .07 + lean * (i / n) ** 2, math.cos(i * 2.3) * .02, i * .066))
         if i == n - 1: off += Vector(top)
         _dish(R, off, i + 1, tilt=(math.sin(i * 2) * .05, math.cos(i * 3) * .05 + lean * .4 * i / n, i), jig=jig if i == n - 1 else 0.0)
     _dish(R, Vector(loose), 40, tilt=(0, loose_r, 0))
