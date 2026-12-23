@@ -310,8 +310,66 @@ def organic(name, blobs, mat, res=.045):
     bpy.context.view_layer.update(); me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); bpy.data.objects.remove(o, do_unlink=True); me.materials.clear(); me.materials.append(mat); [setattr(p, 'use_smooth', True) for p in me.polygons]; q = bpy.data.objects.new(name, me); sbl.link(q); return q
 
 
+def _dish(R, at, seed, r=.15, mouldy='#7f9e3a', tilt=(0, 0, 0), jig=0.0):
+    """one used culture dish at `at`: glass wall, agar, germ colonies, slime run down the side. jig shifts the colonies (they crawl)"""
+    rnd = random.Random(seed); S = Rig(f'd{seed}'); g = _m('glass', '#dff0f2', 'glassware'); n = 40
+    S.cyl(r * .95, .022, (0, 0, .018), _m('plaster', ('#d9a24e', '#cf9440', '#c9a85a')[seed % 3], 'agar', tsize=.35), 'z', seg=n); S.cyl(r, .008, (0, 0, .004), g, 'z', seg=n)
+    V = [(k * math.cos(i * math.tau / n), k * math.sin(i * math.tau / n), z) for k, z in ((r, 0), (r, .05), (r * .955, .05), (r * .955, .008)) for i in range(n)]; mesh(S, V, [(k * n + i, k * n + (i + 1) % n, (k + 1) * n + (i + 1) % n, (k + 1) * n + i) for k in range(3) for i in range(n)], g, True)
+    S.cyl(r * 1.012, .007, (0, 0, .05), _m('ceramic', '#eef6f7', 'rim', rough=.1), 'z', seg=n) if False else None
+    col = _m('plaster', '#f7ecc4', 'colony', tsize=.2); dk = _m('grass', mouldy, 'slime', tsize=.1)
+    for k in range(34):
+        a, d = rnd.uniform(0, 6.28), r * .84 * math.sqrt(rnd.random()); q = r * rnd.uniform(.035, .1); a += jig * math.sin(k)
+        S.sph((q, q, q * .7), (d * math.cos(a) + jig * .02 * math.sin(k * 3), d * math.sin(a), .032), col if k % 5 else dk)
+    for k in range(4): a = rnd.uniform(0, 6.28); S.sph((.014, .014, .03 + .02 * rnd.random()), (r * 1.0 * math.cos(a), r * 1.0 * math.sin(a), .012), dk)
+    S.root.parent = R.root; S.root.location = at; S.root.rotation_euler = tilt; R.parts += S.parts
+
+
+def washup(name='washup', top=(0, 0, 0), lean=0.0, loose=(.45, -.05, -.4), loose_r=0.0, sponge=(.42, -.12, .03), jig=0.0, n=13):
+    """the unwashed pile and what is handled with it, origin on the counter under the pile. top = how far the top dish is from its place; lean = sway of the pile; loose = one more dish on its way (hidden below the counter when not used)"""
+    R = Rig(name); rnd = random.Random(5); z = 0.0
+    for i in range(n):
+        off = Vector((math.sin(i * 1.7) * .025 + (i / n) ** 2 * .07 + lean * (i / n) ** 2, math.cos(i * 2.3) * .02, i * .052))
+        if i == n - 1: off += Vector(top)
+        _dish(R, off, i + 1, tilt=(math.sin(i * 2) * .05, math.cos(i * 3) * .05 + lean * .4 * i / n, i), jig=jig if i == n - 1 else 0.0)
+    _dish(R, Vector(loose), 40, tilt=(0, loose_r, 0))
+    sp = Rig('sponge'); sp.box((.17, .11, .06), (0, 0, 0), _m('fabric', '#f0c63a', 'sponge'), bevel=.018); sp.box((.17, .11, .022), (0, 0, .04), _m('fabric', '#3f7a52', 'scour'), bevel=.008); sp.root.parent = R.root; sp.root.location = sponge; R.parts += sp.parts
+    return R.root
+
+
+def sink_counter(name='sink_counter', L=3.0):
+    """a lab washing counter along X: cupboards, stone top with a sunk white basin, a brass swan-neck tap, tiled splashback, shelf of bottles"""
+    R = Rig(name); w = _m('wood', '#8a5c36', 'carcass'); top = _m('stone', '#4a5258', 'top', rough=.3); br = _m('metal', '#c79a3e', 'brass', rough=.3); wh = _m('ceramic', '#eef1ee', 'basin', rough=.15); rnd = random.Random(9)
+    R.box((L - .08, .62, .8), (0, .03, .44), w); R.box((L - .2, .5, .08), (0, .06, .04), _m('wood', '#3a2618', 'plinth'))
+    bx = .85   # basin centre
+    for x0, x1 in ((-L / 2, bx - .34), (bx + .34, L / 2)): R.box((x1 - x0, .72, .06), ((x0 + x1) / 2, 0, .89), top, bevel=.012)
+    for y in (-.31, .31): R.box((.68, .1, .06), (bx, y, .89), top, bevel=.01)
+    R.box((.68, .52, .03), (bx, 0, .72), wh); [R.box((.03, .52, .17), (bx + s * .34, 0, .81), wh, bevel=.008) for s in (-1, 1)]; [R.box((.68, .03, .17), (bx, s * .26, .81), wh, bevel=.008) for s in (-1, 1)]
+    _bar(R, (bx, .3, .92), (bx, .3, 1.24), .022, br); _bar(R, (bx, .3, 1.24), (bx, .12, 1.3), .018, br); _bar(R, (bx, .12, 1.3), (bx, .03, 1.2), .016, br); R.cyl(.026, .05, (bx, .03, 1.18), br, 'z', seg=16)
+    for s in (-1, 1): R.cyl(.02, .07, (bx + s * .12, .3, .96), br, 'z', seg=12); R.box((.09, .022, .022), (bx + s * .12, .3, 1.01), br, bevel=.006)
+    for i in range(int(L / .6)):
+        x = -L / 2 + .04 + (i + .5) * (L - .08) / int(L / .6); W = (L - .08) / int(L / .6) - .04; R.box((W, .03, .16), (x, -.3, .74), w, bevel=.006); R.box((W, .03, .5), (x, -.3, .38), w, bevel=.006); R.box((W - .14, .016, .36), (x, -.32, .38), _m('wood', '#a5713f', 'panel'), bevel=.006); [R.sph(.018, (x, -.34, q), br) for q in (.74, .58)]
+    R.box((L, .02, .6), (0, .35, 1.22), _m('ceramic', '#dfe9e6', 'tiles', bricks=True, scale=.15, bump=.3))
+    tr = _m('wood', '#e8dcc0', 'trim'); sky = sbl.principled('sinksky', '#a9d4ee', rough=.8, emit='#bfe0f5', emit_strength=.9)   # a window over the sink: depth, and a reason for the light
+    R.box((1.05, .04, .92), (.2, .5, 2.2), sky); [R.box((.07, .09, 1.02), (.2 + s * .56, .47, 2.2), tr, bevel=.01) for s in (-1, 1)]; [R.box((1.2, .09, .07), (.2, .47, 2.2 + s * .49), tr, bevel=.01) for s in (-1, 1)]; R.box((.04, .06, .92), (.2, .47, 2.2), tr); R.box((1.05, .06, .04), (.2, .47, 2.24), tr); R.box((1.3, .2, .05), (.2, .4, 1.68), tr, bevel=.012)
+    R.cyl(.07, .12, (-.22, .36, 1.77), _m('ceramic', '#b4603c', 'pot'), 'z', r2=.09, seg=20); [R.sph((.05, .03, .09), (-.22 + .05 * math.cos(k * 1.3), .36 + .03 * math.sin(k * 2), 1.9 + .02 * (k % 3)), _m('grass', '#4f8a44', 'leaf', tsize=.2)) for k in range(7)]
+    for s in (-1, 1): R.box((.2, .05, .86), (.2 + s * .72, .44, 2.22), _m('fabric', '#d9c79a', 'curtain'), bevel=.02)
+    R.box((1.1, .22, .035), (-1.0, .27, 1.86), w, bevel=.008)
+    for i in range(5): x = -1.45 + i * .22; c = ('#3f7a6a', '#8a4a2a', '#2f5a8a', '#b08a2e', '#6a3a5a')[i]; R.cyl(.06, .17, (x, .27, 1.96), _m('ceramic', c, 'bottle' + str(i), rough=.12), 'z', seg=20); R.cyl(.025, .06, (x, .27, 2.07), _m('wood', '#c08a4e', 'cork'), 'z', seg=12)
+    return R.root
+
+
+def lab_door(name='lab_door', open=0.0):
+    """a panelled door in its frame; open = radians it has swung into the room about its left edge"""
+    R = Rig(name); w = _m('wood', '#7a4a2a', 'door'); tr = _m('wood', '#e8dcc0', 'trim')
+    for x in (-.53, .53): R.box((.09, .09, 2.16), (x, 0, 1.08), tr, bevel=.01)
+    R.box((1.15, .09, .09), (0, 0, 2.18), tr, bevel=.01); R.box((.97, .02, 2.12), (0, .05, 1.06), _m('plaster', '#2a2430', 'dark'))
+    D = Rig('leaf'); D.box((.96, .05, 2.12), (.48, 0, 1.06), w, bevel=.01); [D.box((.7, .02, h), (.48, -.03, z), _m('wood', '#8f5a34', 'panel'), bevel=.012) for z, h in ((1.62, .66), (.62, .9))]; D.sph(.04, (.86, -.07, 1.04), _m('metal', '#c79a3e', 'knob'))
+    D.root.parent = R.root; D.root.location = (-.48, 0, 0); D.root.rotation_euler = (0, 0, -open); R.parts += D.parts
+    return R.root
+
+
 FAMILIES = {k: (globals()[k], dim, tags) for k, dim, tags in (('church', (10, 22, 26), 'building background era:any'), ('shop_modern', (7.9, 8, 13), 'building street era:modern'), ('cabin', (6.6, 7, 5), 'building mountain'), ('barn', (10, 13, 9.5), 'building farm'), ('windpump', (2.6, 4, 10.6), 'farm'), ('lighthouse', (10, 5, 19), 'building coast'), ('palm', (6, 6, 7), 'vegetation beach'), ('parasol', (2.9, 2.9, 2.3), 'prop beach'), ('towel', (.9, 1.8, .04), 'prop beach'),
-    ('rowboat', (3.6, 1.4, .8), 'vehicle coast'), ('hay_bale', (1.25, 1.25, 1.25), 'prop farm'), ('luggage', (1, .6, 1), 'prop railway'), ('bench_lab', (3, .75, .92), 'interior laboratory'), ('flasks', (1.3, .3, .3), 'prop laboratory'), ('petri_dish', (.26, .26, .05), 'prop laboratory'), ('soda_glass', (.16, .16, .37), 'prop kitchen'), ('germ_wall', (.36, .36, .27), 'prop laboratory'), ('bed', (1.85, 1, 1.05), 'interior bedroom'), ('blackboard', (2.1, .1, 1.1), 'interior laboratory'), ('shavings', (2, 2, .06), 'prop workshop'), ('bookcase', (1, .32, 2.1), 'interior'), ('letters', (.4, .4, .2), 'prop office'))}
+    ('rowboat', (3.6, 1.4, .8), 'vehicle coast'), ('hay_bale', (1.25, 1.25, 1.25), 'prop farm'), ('luggage', (1, .6, 1), 'prop railway'), ('bench_lab', (3, .75, .92), 'interior laboratory'), ('flasks', (1.3, .3, .3), 'prop laboratory'), ('petri_dish', (.26, .26, .05), 'prop laboratory'), ('washup', (1, .4, .8), 'prop laboratory'), ('sink_counter', (3, .72, 2.1), 'interior laboratory'), ('lab_door', (1.15, .1, 2.2), 'interior'), ('soda_glass', (.16, .16, .37), 'prop kitchen'), ('germ_wall', (.36, .36, .27), 'prop laboratory'), ('bed', (1.85, 1, 1.05), 'interior bedroom'), ('blackboard', (2.1, .1, 1.1), 'interior laboratory'), ('shavings', (2, 2, .06), 'prop workshop'), ('bookcase', (1, .32, 2.1), 'interior'), ('letters', (.4, .4, .2), 'prop office'))}
 def register():
     for k, v in FAMILIES.items(): al.CATALOGUE[k] = v
     return list(FAMILIES)
