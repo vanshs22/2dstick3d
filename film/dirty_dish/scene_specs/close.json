@@ -1,0 +1,131 @@
+{
+ "id": "close",
+ "template": "env",
+ "theme": "dramatic_interior",
+ "seed": 7,
+ "res": [
+  360,
+  640
+ ],
+ "samples": 24,
+ "subjects": {
+  "wall": [
+   [
+    -1.827,
+    2.152,
+    0.933
+   ],
+   [
+    -1.481,
+    2.579,
+    1.06
+   ]
+  ]
+ },
+ "assets": [],
+ "shots": [
+  {
+   "id": "shot_009",
+   "shot": "MS",
+   "subject": "wall",
+   "purpose": "you_see: You see, a germ lives inside a wall. The mould leaks a juice that stop",
+   "camera": {
+    "loc": [
+     -0.255,
+     0.439,
+     1.59
+    ],
+    "target": [
+     -1.654,
+     2.365,
+     0.996
+    ],
+    "lens": 38,
+    "fstop": 4,
+    "focus": 2.453
+   },
+   "faces": [],
+   "also": [],
+   "assets": [
+    {
+     "id": "wall",
+     "kind": "germ_wall",
+     "at": [
+      -1.654,
+      2.406
+     ],
+     "z": 0.933,
+     "yaw": 0,
+     "opts": {
+      "broken": true
+     },
+     "moves": [
+      [
+       0,
+       {
+        "broken": false
+       }
+      ],
+      [
+       0.665,
+       {},
+       0.064,
+       "in"
+      ]
+     ]
+    },
+    {
+     "id": "near",
+     "kind": "chair",
+     "at": [
+      -0.85,
+      1.7
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {}
+    }
+   ],
+   "narration": "You see, a germ lives inside a wall. The mould leaks a juice that stops it building one.",
+   "chars": []
+  }
+ ],
+ "cast_dir": "/home/user/2dstick3d/film/dirty_dish/cast",
+ "zfight_fix": false,
+ "zfight": false,
+ "scene_gate": false,
+ "bounds": null,
+ "env": {
+  "kind": "laboratory",
+  "opts": {},
+  "clear": [
+   "chemistry_set_part",
+   "chemistry_set_part.001",
+   "chemistry_set_part.002",
+   "chemistry_set_part.025",
+   "chemistry_set_part.026",
+   "chemistry_set_part.027",
+   "chemistry_set_part.028",
+   "chemistry_set_part.037",
+   "chemistry_set_part.038",
+   "chemistry_set_part.039",
+   "chemistry_set_part.040",
+   "chemistry_set_part.041",
+   "chemistry_set_part.043",
+   "chemistry_set_part.044",
+   "chemistry_set_part.046",
+   "chemistry_set_part.047",
+   "chemistry_set_part.049",
+   "flasks_013.001",
+   "flasks_014.001",
+   "flasks_015.001",
+   "flasks_016.001",
+   "flasks_017.001",
+   "flasks_018.001",
+   "flasks_019.001",
+   "flasks_020.001",
+   "flasks_021.001"
+  ]
+ },
+ "clear_view": false
+}

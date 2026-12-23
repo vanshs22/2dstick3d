@@ -1,5 +1,5 @@
 """camera_path: one camera that travels through several framings, written out frame by frame. Everything that needs to know where the camera is (checks, light baking, the renderer) reads this one table.
-    rows = table(keys, duration, settle=False, energy=3)        keys = [dict(t, loc, tgt, lens, focus)], t = second at which that framing has arrived, the first at 0; row = [eye x y z, aim x y z, lens, focus distance]
+    rows = table(keys, duration, settle=False, energy=3)        keys = [dict(t, loc, tgt, lens, focus)], t = second at which that framing has arrived, the first at 0; row = [eye x y z, aim x y z, lens, focus distance, how much the camera walks along with the walker: 1, or 0 for a framing with go=False, which looks at something that stays]
 Between two framings the camera makes one eased move of about a second (a widening move is quicker, as in the reference films). It never stops in between: it keeps coming closer and round the subject, so near things pass far things. The framing asked for is the middle of its stretch: a little wider before, a little closer after. settle: it comes to rest at the end."""
 import math
 FPS = 30
@@ -14,7 +14,7 @@ def table(keys, duration, settle=False, energy=3, side=1, creep=None, fps=FPS):
     ends = [k['t'] for k in keys[1:]] + [duration]; mid = {id(k): min((k['t'] + e) / 2, k['t'] + 1.6) for k, e in zip(keys, ends)}
     def at(k, t):
         d = clock(t) - mid[id(k)]; z = c * (-1 if k.get('pull') else 1) * d; v = [b - a for a, b in zip(k['loc'], k['tgt'])]; w = side * c * .9 * d; loc = [k['loc'][0] + v[0] * z + v[1] * w, k['loc'][1] + v[1] * z - v[0] * w, k['loc'][2] + v[2] * z]
-        return loc + list(k['tgt']) + [math.log(k['lens']), k['focus'] * (1 - z)]
+        return loc + list(k['tgt']) + [math.log(k['lens']), k['focus'] * (1 - z), float(k.get('go', True))]
     for i in range(n):
         t = i / fps; r = at(keys[0], t)
         for a, b in zip(keys, keys[1:]): m = min((b['t'] - a['t']) * .9, (1.1 if size(b) > size(a) else 1.5) * (1.25 - .08 * energy)); w = S((t - b['t'] + m) / max(.01, m)); r = [x + (y - x) * w for x, y in zip(r, at(b, t))]

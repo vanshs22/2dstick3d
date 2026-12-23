@@ -39,11 +39,6 @@
        -1.415,
        2.39,
        0.936
-      ],
-      "L": [
-       -1.285,
-       2.298,
-       0.876
       ]
      },
      "grip": "open",
@@ -114,9 +109,9 @@
      "on": "dish",
      "power": 1.18,
      "pos": [
-      -1.545,
+      -1.426,
       2.26,
-      0.951
+      0.962
      ]
     }
    ],
@@ -672,19 +667,6 @@
    "camera_end": null,
    "assets": [
     {
-     "id": "wall",
-     "kind": "germ_wall",
-     "at": [
-      -1.518,
-      1.677
-     ],
-     "z": 0.92,
-     "yaw": 0,
-     "opts": {
-      "broken": false
-     }
-    },
-    {
      "id": "near",
      "kind": "chair",
      "at": [
@@ -703,7 +685,7 @@
    "char_scale": 1.2,
    "composition": "MCU subject at (0.5, 0.5)",
    "transition": "dissolve",
-   "lighting": "dawn",
+   "lighting": "cool_interior",
    "narration": "Then he came home, and stared. All round the mould, the germs were gone.",
    "overlay": null,
    "narration_i": 4,
@@ -737,18 +719,18 @@
    "movement": "none",
    "camera": {
     "loc": [
-     -1.761,
-     1.245,
-     1.447
+     -2.011,
+     1.618,
+     1.561
     ],
     "tgt": [
      -1.545,
      2.26,
      0.941
     ],
-    "lens": 50,
+    "lens": 35,
     "fstop": 4,
-    "focus": 1.155
+    "focus": 1.007
    },
    "camera_notes": [],
    "characters": {
@@ -783,25 +765,25 @@
     {
      "t": 0.0,
      "loc": [
-      -1.761,
-      1.245,
-      1.447
+      -2.011,
+      1.618,
+      1.561
      ],
      "tgt": [
       -1.545,
       2.26,
       0.941
      ],
-     "lens": 50.0,
-     "focus": 1.155,
+     "lens": 35.0,
+     "focus": 1.007,
      "pull": false
     },
     {
      "t": 1.126,
      "loc": [
-      -1.749,
-      1.303,
-      1.418
+      -1.916,
+      1.387,
+      1.682
      ],
      "tgt": [
       -1.545,
@@ -809,7 +791,7 @@
       0.941
      ],
      "lens": 28.0,
-     "focus": 1.089,
+     "focus": 1.204,
      "pull": true
     }
    ],
@@ -822,30 +804,16 @@
      "t": 0.25,
      "on": "dish",
      "pos": [
-      -1.545,
+      -1.426,
       2.26,
-      0.951
+      0.962
      ]
     }
    ],
    "talk": [],
    "audio_lead": 0.0,
    "camera_end": null,
-   "assets": [
-    {
-     "id": "wall",
-     "kind": "germ_wall",
-     "at": [
-      -1.518,
-      1.677
-     ],
-     "z": 0.92,
-     "yaw": 0,
-     "opts": {
-      "broken": false
-     }
-    }
-   ],
+   "assets": [],
    "spoken": "mould, the germs were gone.",
    "notice": "",
    "understand": "the doctor jumps back from the dish",
@@ -853,7 +821,7 @@
    "char_scale": 1.2,
    "composition": "ECU subject at (0.5, 0.5)",
    "transition": "cut",
-   "lighting": "dawn",
+   "lighting": "cool_interior",
    "narration": "Then he came home, and stared. All round the mould, the germs were gone.",
    "overlay": null,
    "narration_i": 4,
@@ -932,9 +900,9 @@
       2.3
      ]
     },
-    "nurse": {
+    "visitor": {
      "act": "talk",
-     "expr": "neutral",
+     "expr": "happy",
      "t": 0.4,
      "pos": [
       -0.37,
@@ -967,19 +935,6 @@
    "camera_end": null,
    "assets": [
     {
-     "id": "wall",
-     "kind": "germ_wall",
-     "at": [
-      -1.518,
-      1.677
-     ],
-     "z": 0.92,
-     "yaw": 0,
-     "opts": {
-      "broken": false
-     }
-    },
-    {
      "id": "near",
      "kind": "chair",
      "at": [
@@ -998,7 +953,7 @@
    "char_scale": 1.2,
    "composition": "TWO subject at (0.5, 0.5)",
    "transition": "dissolve",
-   "lighting": "dawn",
+   "lighting": "cool_interior",
    "narration": "He showed it to everyone. \"How nice,\" they said, and went to lunch.",
    "overlay": null,
    "narration_i": 5,
@@ -1092,19 +1047,6 @@
    "camera_end": null,
    "assets": [
     {
-     "id": "wall",
-     "kind": "germ_wall",
-     "at": [
-      -1.518,
-      1.677
-     ],
-     "z": 0.92,
-     "yaw": 0,
-     "opts": {
-      "broken": false
-     }
-    },
-    {
      "id": "near",
      "kind": "chair",
      "at": [
@@ -1123,7 +1065,7 @@
    "char_scale": 1.2,
    "composition": "MCU subject at (0.5, 0.5)",
    "transition": "cut",
-   "lighting": "dawn",
+   "lighting": "cool_interior",
    "narration": "He showed it to everyone. \"How nice,\" they said, and went to lunch.",
    "overlay": null,
    "narration_i": 5,
@@ -1144,8 +1086,8 @@
    "id": "shot_009",
    "start": 22.026,
    "duration": 4.659,
-   "scene": "back",
-   "location": "back",
+   "scene": "close",
+   "location": "close",
    "purpose": "you_see: You see, a germ lives inside a wall. The mould leaks a juice that stop",
    "visual_objective": "you_see: You see, a germ lives inside a wall. The mould leaks a juice that stop",
    "subject": "wall",
@@ -1155,18 +1097,18 @@
    "movement": "none",
    "camera": {
     "loc": [
-     -0.996,
-     0.463,
-     1.303
+     -0.255,
+     0.439,
+     1.59
     ],
     "tgt": [
-     -1.518,
-     1.636,
-     0.983
+     -1.654,
+     2.365,
+     0.996
     ],
-    "lens": 20,
+    "lens": 38,
     "fstop": 4,
-    "focus": 1.323
+    "focus": 2.453
    },
    "camera_notes": [],
    "characters": {},
@@ -1184,33 +1126,33 @@
     {
      "t": 0.0,
      "loc": [
-      -0.996,
-      0.463,
-      1.303
+      -0.255,
+      0.439,
+      1.59
      ],
      "tgt": [
-      -1.518,
-      1.636,
-      0.983
+      -1.654,
+      2.365,
+      0.996
      ],
-     "lens": 20.0,
-     "focus": 1.323,
+     "lens": 38.0,
+     "focus": 2.453,
      "pull": false
     },
     {
      "t": 4.09,
      "loc": [
-      -0.757,
-      -0.073,
-      1.45
+      -0.47,
+      0.735,
+      1.499
      ],
      "tgt": [
-      -1.518,
-      1.636,
-      0.983
+      -1.654,
+      2.365,
+      0.996
      ],
      "lens": 40.0,
-     "focus": 1.928,
+     "focus": 2.076,
      "pull": false
     }
    ],
@@ -1224,9 +1166,9 @@
      "on": "wall",
      "power": 1.06,
      "pos": [
-      -1.518,
-      1.636,
-      1.046
+      -1.654,
+      2.365,
+      1.06
      ]
     }
    ],
@@ -1238,10 +1180,10 @@
      "id": "wall",
      "kind": "germ_wall",
      "at": [
-      -1.518,
-      1.677
+      -1.654,
+      2.406
      ],
-     "z": 0.92,
+     "z": 0.933,
      "yaw": 0,
      "opts": {
       "broken": true
@@ -1265,8 +1207,8 @@
      "id": "near",
      "kind": "chair",
      "at": [
-      -0.97,
-      1.34
+      -0.85,
+      1.7
      ],
      "z": 0.0,
      "yaw": 0,
@@ -1280,7 +1222,7 @@
    "char_scale": 1.2,
    "composition": "MS subject at (0.5, 0.5)",
    "transition": "dissolve",
-   "lighting": "dawn",
+   "lighting": "dramatic_interior",
    "narration": "You see, a germ lives inside a wall. The mould leaks a juice that stops it building one.",
    "overlay": null,
    "narration_i": 6,
@@ -1414,30 +1356,16 @@
      "on": "hit",
      "power": 1.2999999999999998,
      "pos": [
-      -0.01,
+      0.45,
       2.3,
-      1.515
+      1.82
      ]
     }
    ],
    "talk": [],
    "audio_lead": 0.0,
    "camera_end": null,
-   "assets": [
-    {
-     "id": "wall",
-     "kind": "germ_wall",
-     "at": [
-      -1.518,
-      1.677
-     ],
-     "z": 0.92,
-     "yaw": 0,
-     "opts": {
-      "broken": true
-     }
-    }
-   ],
+   "assets": [],
    "spoken": "So he grew more of it, and named the juice penicillin.",
    "notice": "",
    "understand": "the doctor holds up a flask of the juice",
@@ -1445,7 +1373,7 @@
    "char_scale": 1.2,
    "composition": "MCU subject at (0.5, 0.5)",
    "transition": "cut",
-   "lighting": "dawn",
+   "lighting": "cool_interior",
    "narration": "So he grew more of it, and named the juice penicillin.",
    "overlay": null,
    "narration_i": 7,
@@ -1509,8 +1437,8 @@
       0.64
      ],
      "face": [
-      -0.43,
-      3.05
+      -0.175,
+      0.05
      ]
     },
     "nurse": {
@@ -1539,7 +1467,40 @@
    "sfx_fx": null,
    "time_curve": null,
    "still": null,
-   "camera_path": null,
+   "camera_path": [
+    {
+     "t": 0.0,
+     "loc": [
+      1.629,
+      -2.063,
+      1.302
+     ],
+     "tgt": [
+      -0.52,
+      2.765,
+      0.932
+     ],
+     "lens": 20.0,
+     "focus": 5.298,
+     "pull": false
+    },
+    {
+     "t": 1.03,
+     "loc": [
+      0.878,
+      -0.568,
+      1.147
+     ],
+     "tgt": [
+      -0.67,
+      2.907,
+      0.881
+     ],
+     "lens": 20.0,
+     "focus": 4.099,
+     "pull": false
+    }
+   ],
    "settle": false,
    "energy": 3,
    "speaker": null,
@@ -1563,10 +1524,10 @@
     },
     {
      "id": "near",
-     "kind": "cc0:potted_plant_01",
+     "kind": "chair",
      "at": [
-      1.61,
-      0.05
+      0.89,
+      -1.27
      ],
      "z": 0.0,
      "yaw": 0,
@@ -1639,8 +1600,8 @@
       0.024
      ],
      "face": [
-      -1.03,
-      2.21
+      -1.15,
+      -0.39
      ]
     },
     "nurse": {
@@ -1789,11 +1750,6 @@
        -1.415,
        2.39,
        0.936
-      ],
-      "L": [
-       -1.285,
-       2.298,
-       0.876
       ]
      },
      "grip": "open",
@@ -1863,9 +1819,9 @@
      "t": 3.24,
      "on": "dish",
      "pos": [
-      -1.545,
+      -1.426,
       2.26,
-      0.951
+      0.962
      ]
     }
    ],

@@ -1,6 +1,6 @@
 {
- "key": "3d7d7bc054aaa9366a73637fa053956d1c65c435",
- "source": "0fc94462ceed0b2c26993a26a8f0117ad42a5c16",
+ "key": "5945d78cdc78af9070a2a4a55ed175aa3aa05955",
+ "source": "ff99e48a175f67c6f31f19d3a480d82b4f98194e",
  "shots": [
   {
    "beat": 0,
@@ -29,11 +29,6 @@
        -1.415,
        2.39,
        0.936
-      ],
-      "L": [
-       -1.285,
-       2.298,
-       0.876
       ]
      },
      "grip": "open",
@@ -137,9 +132,9 @@
      "on": "dish",
      "power": 1.18,
      "pos": [
-      -1.545,
+      -1.426,
       2.26,
-      0.951
+      0.962
      ]
     }
    ],
@@ -683,19 +678,6 @@
    },
    "assets": [
     {
-     "id": "wall",
-     "kind": "germ_wall",
-     "at": [
-      -1.518,
-      1.677
-     ],
-     "z": 0.92,
-     "yaw": 0,
-     "opts": {
-      "broken": false
-     }
-    },
-    {
      "id": "near",
      "kind": "chair",
      "at": [
@@ -804,33 +786,19 @@
      ]
     }
    },
-   "assets": [
-    {
-     "id": "wall",
-     "kind": "germ_wall",
-     "at": [
-      -1.518,
-      1.677
-     ],
-     "z": 0.92,
-     "yaw": 0,
-     "opts": {
-      "broken": false
-     }
-    }
-   ],
+   "assets": [],
    "cam": {
     "loc": [
-     -1.761,
-     1.245,
-     1.447
+     -2.011,
+     1.618,
+     1.561
     ],
     "target": [
      -1.545,
      2.26,
      0.941
     ],
-    "lens": 50,
+    "lens": 35,
     "fstop": 4,
     "focus_on": [
      -1.545,
@@ -844,16 +812,16 @@
      "focus": "dish",
      "cam": {
       "loc": [
-       -1.761,
-       1.245,
-       1.447
+       -2.011,
+       1.618,
+       1.561
       ],
       "target": [
        -1.545,
        2.26,
        0.941
       ],
-      "lens": 50.0,
+      "lens": 35.0,
       "focus_on": [
        -1.545,
        2.26,
@@ -868,9 +836,9 @@
      "pull": true,
      "cam": {
       "loc": [
-       -1.749,
-       1.303,
-       1.418
+       -1.916,
+       1.387,
+       1.682
       ],
       "target": [
        -1.545,
@@ -892,16 +860,16 @@
      "t": 0.25,
      "on": "dish",
      "pos": [
-      -1.545,
+      -1.426,
       2.26,
-      0.951
+      0.962
      ]
     }
    ],
    "to": null,
    "move": "none",
-   "score": 0.56,
-   "note": "rich 0.63 layers 1.00 biggest 0.60 near 0.00 sky 0.00 az 348",
+   "score": 0.72,
+   "note": "rich 0.65 layers 1.00 biggest 0.52 near 0.00 sky 0.00 az 324",
    "spec": {
     "size": "ECU",
     "focus": "dish",
@@ -983,8 +951,8 @@
       2.3
      ]
     },
-    "nurse": {
-     "expr": "neutral",
+    "visitor": {
+     "expr": "happy",
      "act": "talk",
      "t": 0.4,
      "pos": [
@@ -999,19 +967,6 @@
     }
    },
    "assets": [
-    {
-     "id": "wall",
-     "kind": "germ_wall",
-     "at": [
-      -1.518,
-      1.677
-     ],
-     "z": 0.92,
-     "yaw": 0,
-     "opts": {
-      "broken": false
-     }
-    },
     {
      "id": "near",
      "kind": "chair",
@@ -1063,11 +1018,11 @@
       "expr": "worried",
       "look": "helper"
      },
-     "nurse": {
+     "visitor": {
       "do": "talk",
       "look": null,
       "spot": "far_left",
-      "expr": "neutral",
+      "expr": "happy",
       "extra": true
      }
     },
@@ -1114,19 +1069,6 @@
     }
    },
    "assets": [
-    {
-     "id": "wall",
-     "kind": "germ_wall",
-     "at": [
-      -1.518,
-      1.677
-     ],
-     "z": 0.92,
-     "yaw": 0,
-     "opts": {
-      "broken": false
-     }
-    },
     {
      "id": "near",
      "kind": "chair",
@@ -1186,18 +1128,18 @@
   {
    "beat": 6,
    "shot": 0,
-   "place": "back",
+   "place": "close",
    "focus": "wall",
    "box": [
     [
-     -1.691,
-     1.423,
-     0.92
+     -1.827,
+     2.152,
+     0.933
     ],
     [
-     -1.345,
-     1.849,
-     1.046
+     -1.481,
+     2.579,
+     1.06
     ]
    ],
    "people": {},
@@ -1206,10 +1148,10 @@
      "id": "wall",
      "kind": "germ_wall",
      "at": [
-      -1.518,
-      1.677
+      -1.654,
+      2.406
      ],
-     "z": 0.92,
+     "z": 0.933,
      "yaw": 0,
      "opts": {
       "broken": true
@@ -1234,8 +1176,8 @@
      "id": "near",
      "kind": "chair",
      "at": [
-      -0.97,
-      1.34
+      -0.85,
+      1.7
      ],
      "z": 0.0,
      "yaw": 0,
@@ -1244,21 +1186,21 @@
    ],
    "cam": {
     "loc": [
-     -0.996,
-     0.463,
-     1.303
+     -0.255,
+     0.439,
+     1.59
     ],
     "target": [
-     -1.518,
-     1.636,
-     0.983
+     -1.654,
+     2.365,
+     0.996
     ],
-    "lens": 20,
+    "lens": 38,
     "fstop": 4,
     "focus_on": [
-     -1.518,
-     1.636,
-     0.983
+     -1.654,
+     2.365,
+     0.996
     ]
    },
    "path": [
@@ -1267,20 +1209,20 @@
      "focus": "wall",
      "cam": {
       "loc": [
-       -0.996,
-       0.463,
-       1.303
+       -0.255,
+       0.439,
+       1.59
       ],
       "target": [
-       -1.518,
-       1.636,
-       0.983
+       -1.654,
+       2.365,
+       0.996
       ],
-      "lens": 20.0,
+      "lens": 38.0,
       "focus_on": [
-       -1.518,
-       1.636,
-       0.983
+       -1.654,
+       2.365,
+       0.996
       ]
      }
     },
@@ -1291,20 +1233,20 @@
      "pull": false,
      "cam": {
       "loc": [
-       -0.757,
-       -0.073,
-       1.45
+       -0.47,
+       0.735,
+       1.499
       ],
       "target": [
-       -1.518,
-       1.636,
-       0.983
+       -1.654,
+       2.365,
+       0.996
       ],
       "lens": 40.0,
       "focus_on": [
-       -1.518,
-       1.636,
-       0.983
+       -1.654,
+       2.365,
+       0.996
       ]
      }
     }
@@ -1316,16 +1258,16 @@
      "on": "wall",
      "power": 1.06,
      "pos": [
-      -1.518,
-      1.636,
-      1.046
+      -1.654,
+      2.365,
+      1.06
      ]
     }
    ],
    "to": null,
    "move": "none",
-   "score": 1.13,
-   "note": "rich 0.88 layers 1.00 biggest 0.24 near 0.00 sky 0.00 az 24",
+   "score": 1.07,
+   "note": "rich 0.79 layers 0.75 biggest 0.24 near 0.00 sky 0.00 az 36",
    "spec": {
     "size": "MS",
     "focus": "wall",
@@ -1411,21 +1353,7 @@
      ]
     }
    },
-   "assets": [
-    {
-     "id": "wall",
-     "kind": "germ_wall",
-     "at": [
-      -1.518,
-      1.677
-     ],
-     "z": 0.92,
-     "yaw": 0,
-     "opts": {
-      "broken": true
-     }
-    }
-   ],
+   "assets": [],
    "cam": {
     "loc": [
      0.627,
@@ -1500,9 +1428,9 @@
      "on": "hit",
      "power": 1.2999999999999998,
      "pos": [
-      -0.01,
+      0.45,
       2.3,
-      1.515
+      1.82
      ]
     }
    ],
@@ -1580,8 +1508,8 @@
       0.64
      ],
      "face": [
-      -0.43,
-      3.05
+      -0.175,
+      0.05
      ]
     },
     "nurse": {
@@ -1615,10 +1543,10 @@
     },
     {
      "id": "near",
-     "kind": "cc0:potted_plant_01",
+     "kind": "chair",
      "at": [
-      1.61,
-      0.05
+      0.89,
+      -1.27
      ],
      "z": 0.0,
      "yaw": 0,
@@ -1644,11 +1572,58 @@
      0.522
     ]
    },
-   "path": null,
+   "path": [
+    {
+     "size": "MS",
+     "focus": "bed",
+     "cam": {
+      "loc": [
+       1.629,
+       -2.063,
+       1.302
+      ],
+      "target": [
+       -0.52,
+       2.765,
+       0.932
+      ],
+      "lens": 20.0,
+      "focus_on": [
+       -0.52,
+       2.765,
+       0.932
+      ]
+     }
+    },
+    {
+     "size": "CU",
+     "focus": "child",
+     "at": 4,
+     "pull": false,
+     "cam": {
+      "loc": [
+       0.878,
+       -0.568,
+       1.147
+      ],
+      "target": [
+       -0.67,
+       2.907,
+       0.881
+      ],
+      "lens": 20.0,
+      "focus_on": [
+       -1.02,
+       3.05,
+       0.82
+      ]
+     }
+    }
+   ],
    "fx": [],
    "to": null,
    "move": "none",
-   "score": -0.3,
+   "score": -0.17,
    "note": "rich 0.89 layers 0.50 biggest 0.29 near 0.00 sky 0.00 az 24",
    "spec": {
     "size": "MS",
@@ -1675,6 +1650,13 @@
      }
     },
     "turns": false,
+    "path": [
+     {
+      "at": 4,
+      "size": "CU",
+      "focus": "child"
+     }
+    ],
     "transition": "dissolve",
     "understand": "a girl lies ill in bed and her mother waits",
     "role": "after"
@@ -1710,8 +1692,8 @@
       0.024
      ],
      "face": [
-      -1.03,
-      2.21
+      -1.15,
+      -0.39
      ]
     },
     "nurse": {
@@ -1814,7 +1796,7 @@
    "fx": [],
    "to": null,
    "move": "none",
-   "score": 0.11,
+   "score": 0.88,
    "note": "rich 0.93 layers 0.75 biggest 0.37 near 0.00 sky 0.00 az 348",
    "spec": {
     "size": "TWO",
@@ -1825,7 +1807,7 @@
      "child": {
       "do": "cheer",
       "expr": "happy",
-      "look": "nurse"
+      "look": "camera"
      },
      "nurse": {
       "do": "idle",
@@ -1882,11 +1864,6 @@
        -1.415,
        2.39,
        0.936
-      ],
-      "L": [
-       -1.285,
-       2.298,
-       0.876
       ]
      },
      "grip": "open",
@@ -1989,9 +1966,9 @@
      "t": "#10",
      "on": "dish",
      "pos": [
-      -1.545,
+      -1.426,
       2.26,
-      0.951
+      0.962
      ]
     }
    ],
@@ -2067,6 +2044,7 @@
     }
    }
   ],
+  "close": [],
   "ward": []
  },
  "clear": {
@@ -2142,34 +2120,14 @@
    "chemistry_set_part",
    "chemistry_set_part.001",
    "chemistry_set_part.002",
-   "chemistry_set_part.004",
-   "chemistry_set_part.005",
-   "chemistry_set_part.008",
-   "chemistry_set_part.009",
-   "chemistry_set_part.010",
-   "chemistry_set_part.011",
-   "chemistry_set_part.013",
-   "chemistry_set_part.014",
-   "chemistry_set_part.015",
-   "chemistry_set_part.018",
-   "chemistry_set_part.019",
-   "chemistry_set_part.020",
-   "chemistry_set_part.021",
-   "chemistry_set_part.022",
-   "chemistry_set_part.023",
-   "chemistry_set_part.024",
    "chemistry_set_part.025",
    "chemistry_set_part.026",
    "chemistry_set_part.027",
    "chemistry_set_part.028",
-   "chemistry_set_part.029",
-   "chemistry_set_part.030",
-   "chemistry_set_part.031",
    "chemistry_set_part.032",
    "chemistry_set_part.033",
    "chemistry_set_part.034",
    "chemistry_set_part.035",
-   "chemistry_set_part.036",
    "chemistry_set_part.037",
    "chemistry_set_part.038",
    "chemistry_set_part.039",
@@ -2181,14 +2139,35 @@
    "chemistry_set_part.045",
    "chemistry_set_part.046",
    "chemistry_set_part.047",
-   "chemistry_set_part.048",
    "chemistry_set_part.049",
-   "flasks_007.001",
-   "flasks_008.001",
-   "flasks_009.001",
-   "flasks_010.001",
-   "flasks_011.001",
-   "flasks_012.001",
+   "flasks_013.001",
+   "flasks_014.001",
+   "flasks_015.001",
+   "flasks_016.001",
+   "flasks_017.001",
+   "flasks_018.001",
+   "flasks_019.001",
+   "flasks_020.001",
+   "flasks_021.001"
+  ],
+  "close": [
+   "chemistry_set_part",
+   "chemistry_set_part.001",
+   "chemistry_set_part.002",
+   "chemistry_set_part.025",
+   "chemistry_set_part.026",
+   "chemistry_set_part.027",
+   "chemistry_set_part.028",
+   "chemistry_set_part.037",
+   "chemistry_set_part.038",
+   "chemistry_set_part.039",
+   "chemistry_set_part.040",
+   "chemistry_set_part.041",
+   "chemistry_set_part.043",
+   "chemistry_set_part.044",
+   "chemistry_set_part.046",
+   "chemistry_set_part.047",
+   "chemistry_set_part.049",
    "flasks_013.001",
    "flasks_014.001",
    "flasks_015.001",

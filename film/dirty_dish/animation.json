@@ -391,15 +391,6 @@
    },
    "objects": [
     {
-     "id": "wall",
-     "kind": "germ_wall",
-     "state": {
-      "broken": false
-     },
-     "t0": 0.0,
-     "t1": 2.144
-    },
-    {
      "id": "near",
      "kind": "chair",
      "state": {},
@@ -453,28 +444,19 @@
     "move": "none",
     "ease": "smooth",
     "start": [
-     -1.761,
-     1.245,
-     1.447
+     -2.011,
+     1.618,
+     1.561
     ],
     "end": [
-     -1.761,
-     1.245,
-     1.447
+     -2.011,
+     1.618,
+     1.561
     ],
     "end_target": null,
     "end_lens": null
    },
    "objects": [
-    {
-     "id": "wall",
-     "kind": "germ_wall",
-     "state": {
-      "broken": false
-     },
-     "t0": 0.0,
-     "t1": 1.703
-    },
     {
      "id": "dish",
      "event": "a clear ring shows round the mould in the dish",
@@ -536,9 +518,9 @@
       }
      ]
     },
-    "nurse": {
+    "visitor": {
      "act": "talk",
-     "expr": "neutral",
+     "expr": "happy",
      "t0": 0.0,
      "t1": 0.95,
      "anticipation": 0.12
@@ -561,15 +543,6 @@
     "end_lens": null
    },
    "objects": [
-    {
-     "id": "wall",
-     "kind": "germ_wall",
-     "state": {
-      "broken": false
-     },
-     "t0": 0.0,
-     "t1": 0.95
-    },
     {
      "id": "near",
      "kind": "chair",
@@ -635,15 +608,6 @@
    },
    "objects": [
     {
-     "id": "wall",
-     "kind": "germ_wall",
-     "state": {
-      "broken": false
-     },
-     "t0": 0.0,
-     "t1": 2.569
-    },
-    {
      "id": "near",
      "kind": "chair",
      "state": {},
@@ -659,14 +623,14 @@
     "move": "none",
     "ease": "smooth",
     "start": [
-     -0.996,
-     0.463,
-     1.303
+     -0.255,
+     0.439,
+     1.59
     ],
     "end": [
-     -0.996,
-     0.463,
-     1.303
+     -0.255,
+     0.439,
+     1.59
     ],
     "end_target": null,
     "end_lens": null
@@ -784,17 +748,7 @@
     "end_target": null,
     "end_lens": null
    },
-   "objects": [
-    {
-     "id": "wall",
-     "kind": "germ_wall",
-     "state": {
-      "broken": true
-     },
-     "t0": 0.0,
-     "t1": 2.87
-    }
-   ],
+   "objects": [],
    "environment": []
   },
   "shot_011": {
@@ -882,7 +836,7 @@
     },
     {
      "id": "near",
-     "kind": "cc0:potted_plant_01",
+     "kind": "chair",
      "state": {},
      "t0": 0.0,
      "t1": 3.53

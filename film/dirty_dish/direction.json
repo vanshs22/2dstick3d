@@ -115,7 +115,7 @@
    "environment": "back",
    "character_action": "doctor: shrug (shock)",
    "object_action": "the doctor jumps back from the dish",
-   "camera_framing": "MCU 24mm -> ECU 50mm",
+   "camera_framing": "MCU 24mm -> ECU 35mm",
    "camera_movement": "none -> none",
    "duration_s": 3.85,
    "sound_event": "jump back@0.3; one voice@0.15",
@@ -135,11 +135,11 @@
    "required_characters": [
     "doctor",
     "helper",
-    "nurse"
+    "visitor"
    ],
    "required_objects": [],
    "environment": "back",
-   "character_action": "helper: shrug (smirk); doctor: point (worried); nurse: talk (neutral)",
+   "character_action": "helper: shrug (smirk); doctor: point (worried); visitor: talk (happy)",
    "object_action": "the doctor points at his find and the helper shrugs",
    "camera_framing": "TWO 26mm -> MCU 32mm",
    "camera_movement": "none -> none",
@@ -161,10 +161,10 @@
    "required_objects": [
     "wall"
    ],
-   "environment": "back",
+   "environment": "close",
    "character_action": "none (insert / environment shot)",
    "object_action": "a fat germ sits safe inside a round brick wall, then the wall has a gap and the germ goes flat",
-   "camera_framing": "MS 20mm",
+   "camera_framing": "MS 38mm",
    "camera_movement": "none",
    "duration_s": 4.66,
    "sound_event": "heavy crash@3.4",

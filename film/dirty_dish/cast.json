@@ -38,6 +38,19 @@
    }
   }
  },
+ "visitor": {
+  "who": "youngwoman",
+  "cast": {
+   "era": "1920s",
+   "outfit": "lady",
+   "body": {
+    "hairCol": "#2f2622",
+    "seed": "visitor",
+    "hair": "long",
+    "skin": 0.51
+   }
+  }
+ },
  "child": {
   "who": "kid",
   "cast": {

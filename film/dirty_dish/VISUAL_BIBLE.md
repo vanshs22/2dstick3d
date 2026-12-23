@@ -20,6 +20,7 @@ Checked by: film3d/gate.py and a look at every frame
 - doctor: white coat (grey hair)
 - helper: waistcoat (dark hair)
 - nurse: day dress (red hair)
+- visitor: day dress (dark hair)
 - child: dress (fair hair)
 - hat or hair plus one colour tells each person apart at thumbnail size
 
@@ -29,6 +30,7 @@ Checked by: cast sheet, tools/contacts.py
 - lab: a hospital laboratory before the holiday
 - dark: the same laboratory, empty at night
 - back: the same laboratory, the morning he comes back
+- close: a germ, larger than life
 - ward: a sickroom, years later
 
 Checked by: tools/qa_gates.py, film3d/gate.py
@@ -46,7 +48,7 @@ Checked by: tools/asset_review.py
 Checked by: film3d/gate.py: plain, soft, tiled, glass
 
 ## 6. Lighting
-- light per place: cool_interior, dawn, night, warm_interior
+- light per place: cool_interior, dramatic_interior, night, warm_interior
 - sources that exist here: sun, electric bulb, neon (late)
 - places of another year (1943) use their own sources
 

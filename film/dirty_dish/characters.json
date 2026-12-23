@@ -65,6 +65,28 @@
   "distinctive": "red hair",
   "period_context": "1928, London; wardrobe era 1920s"
  },
+ "visitor": {
+  "id": "visitor",
+  "role": "",
+  "costume": "day dress",
+  "cast": {
+   "era": "1920s",
+   "outfit": "lady",
+   "body": {
+    "hairCol": "#2f2622",
+    "seed": "visitor",
+    "hair": "long",
+    "skin": 0.51
+   }
+  },
+  "who": "youngwoman",
+  "age_range": "adult",
+  "height_m": 1.75,
+  "personality": "",
+  "emotional_range": "",
+  "distinctive": "dark hair",
+  "period_context": "1928, London; wardrobe era 1920s"
+ },
  "child": {
   "id": "child",
   "role": "",

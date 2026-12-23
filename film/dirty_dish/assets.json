@@ -52,7 +52,7 @@
    "year": 1928,
    "id": "wall",
    "kind": "germ_wall",
-   "location": "back",
+   "location": "close",
    "at": [
     0,
     0

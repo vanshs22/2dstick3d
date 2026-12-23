@@ -8,12 +8,12 @@ Checklist per shot: [ ] vehicles  [ ] clothing  [ ] architecture  [ ] signage/ty
 - shot_002 (lab, WS): visible kinds -> petri_dish; review: ____
 - shot_003 (lab, MWS): visible kinds -> petri_dish; review: ____
 - shot_004 (dark, MS): visible kinds -> petri_dish; review: ____
-- shot_005 (back, MCU): visible kinds -> germ_wall, petri_dish; review: ____
-- shot_006 (back, ECU): visible kinds -> germ_wall, petri_dish; review: ____
-- shot_007 (back, TWO): visible kinds -> germ_wall, petri_dish; review: ____
-- shot_008 (back, MCU): visible kinds -> germ_wall, petri_dish; review: ____
-- shot_009 (back, MS): visible kinds -> germ_wall, petri_dish; review: ____
-- shot_010 (back, MCU): visible kinds -> germ_wall, petri_dish; review: ____
+- shot_005 (back, MCU): visible kinds -> petri_dish; review: ____
+- shot_006 (back, ECU): visible kinds -> petri_dish; review: ____
+- shot_007 (back, TWO): visible kinds -> petri_dish; review: ____
+- shot_008 (back, MCU): visible kinds -> petri_dish; review: ____
+- shot_009 (close, MS): visible kinds -> germ_wall; review: ____
+- shot_010 (back, MCU): visible kinds -> petri_dish; review: ____
 - shot_011 (ward, MS): visible kinds -> bed; review: ____
 - shot_012 (ward, TWO): visible kinds -> bed; review: ____
 - shot_013 (lab, MWS): visible kinds -> petri_dish; review: ____

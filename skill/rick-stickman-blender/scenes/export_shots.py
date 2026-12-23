@@ -179,9 +179,10 @@ def travel(sc, s, a):
     if not K: return {}
     import motion; who = str(s.get('subject')).split('#')[0]; d = s['characters'].get(who); off = None
     if d and d.get('act') in motion.WALK and not d.get('seat'): off = [[a - b for a, b in zip(q['pos'][:2], d['pos'])] for q in motion.track(s, who, d, d.get('scale', s.get('char_scale', 1.0)))[0]]   # the camera walks with somebody who walks, a little behind
+    K = [dict(k, go=k.get('on') in (None, who)) for k in K]   # a framing of a thing stays with the thing when the walker leaves
     for c, go in ((None, .85), (.06, .8), (.04, .75), (.015, .6), (.006, .35), (0, .15)):
         R = cp.table(K, s['duration'], s.get('settle'), s.get('energy', 3), 1 if int(s['id'][-3:]) % 2 else -1, c)
-        if off: R = [[r[0] + go * o[0], r[1] + go * o[1], r[2], r[3] + .94 * o[0], r[4] + .94 * o[1], *r[5:]] for r, o in zip(R, off + off[-1:] * len(R))]
+        if off: R = [[r[0] + go * r[8] * o[0], r[1] + go * r[8] * o[1], r[2], r[3] + .94 * r[8] * o[0], r[4] + .94 * r[8] * o[1], *r[5:]] for r, o in zip(R, off + off[-1:] * len(R))]
         rows = [[*kit(r[:3]), *kit(r[3:6]), r[6], r[7]] for r in R]; cam = lambda r: dict(eye=r[:3], aim=r[3:6], lens=r[6], roll=0)
         bad = [i for i in range(0, len(rows), 6) if not free(sc, cam(rows[max(0, i - 6)]), cam(rows[i]))]
         if not bad: break

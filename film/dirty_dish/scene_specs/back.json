@@ -1,7 +1,7 @@
 {
  "id": "back",
  "template": "env",
- "theme": "dawn",
+ "theme": "cool_interior",
  "seed": 7,
  "res": [
   360,
@@ -55,18 +55,6 @@
     0.49,
     2.55,
     1.82
-   ]
-  ],
-  "wall": [
-   [
-    -1.691,
-    1.423,
-    0.92
-   ],
-   [
-    -1.345,
-    1.849,
-    1.046
    ]
   ],
   "doctor#2": [
@@ -124,19 +112,6 @@
    "also": [],
    "assets": [
     {
-     "id": "wall",
-     "kind": "germ_wall",
-     "at": [
-      -1.518,
-      1.677
-     ],
-     "z": 0.92,
-     "yaw": 0,
-     "opts": {
-      "broken": false
-     }
-    },
-    {
      "id": "near",
      "kind": "chair",
      "at": [
@@ -176,38 +151,24 @@
    "purpose": "worse: Then he came home, and stared. All round the mould, the germs were gon",
    "camera": {
     "loc": [
-     -1.761,
-     1.245,
-     1.447
+     -2.011,
+     1.618,
+     1.561
     ],
     "target": [
      -1.545,
      2.26,
      0.941
     ],
-    "lens": 50,
+    "lens": 35,
     "fstop": 4,
-    "focus": 1.155
+    "focus": 1.007
    },
    "faces": [],
    "also": [
     "doctor"
    ],
-   "assets": [
-    {
-     "id": "wall",
-     "kind": "germ_wall",
-     "at": [
-      -1.518,
-      1.677
-     ],
-     "z": 0.92,
-     "yaw": 0,
-     "opts": {
-      "broken": false
-     }
-    }
-   ],
+   "assets": [],
    "narration": "Then he came home, and stared. All round the mould, the germs were gone.",
    "chars": [
     {
@@ -252,19 +213,6 @@
    "faces": [],
    "also": [],
    "assets": [
-    {
-     "id": "wall",
-     "kind": "germ_wall",
-     "at": [
-      -1.518,
-      1.677
-     ],
-     "z": 0.92,
-     "yaw": 0,
-     "opts": {
-      "broken": false
-     }
-    },
     {
      "id": "near",
      "kind": "chair",
@@ -312,9 +260,9 @@
      ]
     },
     {
-     "id": "nurse",
+     "id": "visitor",
      "act": "talk",
-     "expr": "neutral",
+     "expr": "happy",
      "t": 0.4,
      "pos": [
       -0.37,
@@ -354,19 +302,6 @@
    ],
    "assets": [
     {
-     "id": "wall",
-     "kind": "germ_wall",
-     "at": [
-      -1.518,
-      1.677
-     ],
-     "z": 0.92,
-     "yaw": 0,
-     "opts": {
-      "broken": false
-     }
-    },
-    {
      "id": "near",
      "kind": "chair",
      "at": [
@@ -400,71 +335,6 @@
    ]
   },
   {
-   "id": "shot_009",
-   "shot": "MS",
-   "subject": "wall",
-   "purpose": "you_see: You see, a germ lives inside a wall. The mould leaks a juice that stop",
-   "camera": {
-    "loc": [
-     -0.996,
-     0.463,
-     1.303
-    ],
-    "target": [
-     -1.518,
-     1.636,
-     0.983
-    ],
-    "lens": 20,
-    "fstop": 4,
-    "focus": 1.323
-   },
-   "faces": [],
-   "also": [],
-   "assets": [
-    {
-     "id": "wall",
-     "kind": "germ_wall",
-     "at": [
-      -1.518,
-      1.677
-     ],
-     "z": 0.92,
-     "yaw": 0,
-     "opts": {
-      "broken": true
-     },
-     "moves": [
-      [
-       0,
-       {
-        "broken": false
-       }
-      ],
-      [
-       0.665,
-       {},
-       0.064,
-       "in"
-      ]
-     ]
-    },
-    {
-     "id": "near",
-     "kind": "chair",
-     "at": [
-      -0.97,
-      1.34
-     ],
-     "z": 0.0,
-     "yaw": 0,
-     "opts": {}
-    }
-   ],
-   "narration": "You see, a germ lives inside a wall. The mould leaks a juice that stops it building one.",
-   "chars": []
-  },
-  {
    "id": "shot_010",
    "shot": "MCU",
    "subject": "doctor#2",
@@ -488,21 +358,7 @@
    "also": [
     "doctor"
    ],
-   "assets": [
-    {
-     "id": "wall",
-     "kind": "germ_wall",
-     "at": [
-      -1.518,
-      1.677
-     ],
-     "z": 0.92,
-     "yaw": 0,
-     "opts": {
-      "broken": true
-     }
-    }
-   ],
+   "assets": [],
    "narration": "So he grew more of it, and named the juice penicillin.",
    "chars": [
     {
@@ -550,34 +406,14 @@
    "chemistry_set_part",
    "chemistry_set_part.001",
    "chemistry_set_part.002",
-   "chemistry_set_part.004",
-   "chemistry_set_part.005",
-   "chemistry_set_part.008",
-   "chemistry_set_part.009",
-   "chemistry_set_part.010",
-   "chemistry_set_part.011",
-   "chemistry_set_part.013",
-   "chemistry_set_part.014",
-   "chemistry_set_part.015",
-   "chemistry_set_part.018",
-   "chemistry_set_part.019",
-   "chemistry_set_part.020",
-   "chemistry_set_part.021",
-   "chemistry_set_part.022",
-   "chemistry_set_part.023",
-   "chemistry_set_part.024",
    "chemistry_set_part.025",
    "chemistry_set_part.026",
    "chemistry_set_part.027",
    "chemistry_set_part.028",
-   "chemistry_set_part.029",
-   "chemistry_set_part.030",
-   "chemistry_set_part.031",
    "chemistry_set_part.032",
    "chemistry_set_part.033",
    "chemistry_set_part.034",
    "chemistry_set_part.035",
-   "chemistry_set_part.036",
    "chemistry_set_part.037",
    "chemistry_set_part.038",
    "chemistry_set_part.039",
@@ -589,14 +425,7 @@
    "chemistry_set_part.045",
    "chemistry_set_part.046",
    "chemistry_set_part.047",
-   "chemistry_set_part.048",
    "chemistry_set_part.049",
-   "flasks_007.001",
-   "flasks_008.001",
-   "flasks_009.001",
-   "flasks_010.001",
-   "flasks_011.001",
-   "flasks_012.001",
    "flasks_013.001",
    "flasks_014.001",
    "flasks_015.001",

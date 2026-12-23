@@ -177,6 +177,7 @@
   "lab": "laboratory",
   "dark": "laboratory at night",
   "back": "laboratory",
+  "close": "laboratory",
   "ward": "parlour"
  },
  "events": [

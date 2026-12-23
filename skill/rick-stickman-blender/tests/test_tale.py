@@ -42,6 +42,10 @@ def test_a_change_happens_in_the_picture():
     ill, well = sq.SEQ['turned'][2](b); assert ill['who']['x']['do'] == 'lie_down' and ill['state'] == dict(y=dict(lies=True)) and well['who']['x']['do'] == 'cheer' and well['state'] == dict(y=dict(lies=False)) and 'at' not in well['who']['x']
 
 
+def test_the_camera_stays_with_what_is_left_behind():
+    K = [dict(t=0, loc=[0, -4, 1.5], tgt=[0, 0, 1.2], lens=28, focus=4), dict(t=2, loc=[.5, -1.5, 1.4], tgt=[.3, 0, 1], lens=40, focus=1.5, go=False)]; R = cp.table(K, 4); assert R[0][8] == 1 and R[60][8] == 0 == R[-1][8] and all(a[8] >= b[8] for a, b in zip(R, R[1:]))
+
+
 def test_a_lick_brings_the_thing_to_the_mouth():
     import actions; P = [actions.pose('lick', p, prop='ice_pop') for p in actions.PH]; up = [p['hands']['R']['local'][1] for p in P]
     assert up[0] < up[1] < up[2] and P[2]['held']['deg'] < P[0]['held']['deg'] and P[2]['held']['kind'] == 'ice_pop'
