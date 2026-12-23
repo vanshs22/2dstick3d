@@ -90,7 +90,7 @@ def main(d, only):
             run = most = 0
             for i in range(0, min(len(F), len(s['cam'])), 5):
                 e = np.array(s['cam'][i][:3]); v = H[0] + F[i] - F[mid] + np.array([[0, 0, 0], [0, .12, 0], [0, -.12, 0]]) - e; r = np.linalg.norm(v, axis=1); pp, dd = w.look(e, v / r[:, None]); run = run + 1 if all(z >= 0 and x < q - .25 and not w.m[w.M[z]]['card'] and not w.m[w.M[z]]['clear'] for z, x, q in zip(pp, dd, r)) else 0; most = max(most, run)
-            most >= 4 and say('hidden', 'FAIL', f'{who} walks behind something', most / 6)
+            most >= 4 and say('hidden', 'FAIL' if who in s.get('main', [who]) else 'WARN', f'{who} walks behind something', most / 6)
     json.dump(dict(faults=faults, limits=LIMIT), open(f'{d}/realism.json', 'w'), indent=1); bad = sum(x['level'] == 'FAIL' for x in faults); [print(x['level'], x['shot'], x['kind'], x['what'], x['value']) for x in faults]; print(f'realism gate: {bad} fail, {len(faults) - bad} warn'); return bad
 
 

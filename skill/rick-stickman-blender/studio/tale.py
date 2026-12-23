@@ -36,6 +36,9 @@ def check(T, places=None):
             if r.get(k) and r[k] not in T['roles']: E.append(f"{row(i)}: {k}='{r[k]}' is not in roles ({', '.join(T['roles'])})")
         if r.get('place') and r['place'] not in T['places']: E.append(f"{row(i)}: place '{r['place']}' is not in places ({', '.join(T['places'])})")
         if r.get('hit') and r['hit'].replace('break', 'break_') not in sq.HIT: E.append(f"{row(i)}: hit '{r['hit']}' is not one of {', '.join(h.rstrip('_') for h in sq.HIT)}")
+        for c in r.get('behind') or []:
+            if c not in T['roles']: E.append(f"{row(i)}: behind='{c}' is not in roles ({', '.join(T['roles'])})")
+        if r.get('behind') and r.get('on_thing'): E.append(f"{row(i)}: nobody on the floor is seen behind somebody who stands on a thing: move behind=... to a row on the ground, or use crowd=...")
         lo, hi = PARTS[parts[i]][1]
         if not isinstance(r['energy'], int) or not lo <= r['energy'] <= hi: E.append(f"{row(i)}: energy {r['energy']} does not suit this part: {lo} to {hi}")
         if r.get('fact') is None and not r.get('invented'): E.append(f"{row(i)}: say where the line comes from: fact='<id>' or invented=True for things nobody recorded")

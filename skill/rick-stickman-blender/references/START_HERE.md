@@ -56,7 +56,7 @@ Energy is how loud the row feels, 1 to 5. Go up and down. One row is 5. The row 
 
 Something that changes in the picture: `things` holds how it is before, the row says how it ends, `state={'hoist': {'p': .16, 'rope': 'broken'}}`. With a `hit` it falls and lands on that word; without one it moves slowly, like a door that closes. Do not write the wreck in `things`: then nothing falls.
 
-Other slots for a row: `place` (stays until you name another), `do` (action), `face`, `spot` (centre, left, right, back...), `look` (a person, a thing, 'away', 'camera'), `hit` with `on='<word>'` (what bangs, and on which word), `then` (what the second picture shows), `behind=['a','b']` (people living their lives in the background), `state` (a thing changes).
+Other slots for a row: `place` (stays until you name another), `do` (action), `face`, `spot` (centre, left, right, back...), `look` (a person, a thing, 'away', 'camera'), `hit` with `on='<word>'` (what bangs, and on which word), `then` (what the second picture shows), `behind=['a','b']` (roles living their lives in the background; only in rows where everybody stands on the ground), `state` (a thing changes).
 
 `shows` is one sentence with a verb: what a deaf viewer sees. If it says someone points, `do` must be point.
 

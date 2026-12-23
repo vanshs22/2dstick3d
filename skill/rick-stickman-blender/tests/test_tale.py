@@ -18,6 +18,8 @@ def test_a_missing_part_is_named():
 def test_flat_energy_and_unknown_names_are_refused():
     T = form(); [r.update(energy=3) for r in T['rows']]; assert faults(T)
     T = form(); T['rows'][1]['scene'] = 'explosion'; assert 'explosion' in faults(T)
+    T = form(); T['rows'][1]['behind'] = ['ghost']; assert 'ghost' in faults(T)
+    T = form('otis'); T['rows'][1]['behind'] = ['porter']; assert 'behind' in faults(T)   # he stands on a deck, they on the floor
 
 
 def test_every_scene_makes_pictures():
