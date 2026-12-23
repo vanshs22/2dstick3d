@@ -136,6 +136,10 @@ def moving(ctx, sh, s, out):
         if prop:
             for i, f in enumerate(F):
                 hk = [k for k in f if k[0].startswith('hand')]; ix, M, front = props_held.grip([f[k].translation for k in hk], root[i].inverted(), b, {**held, 'deg': t['deg'][i]}, sc, t['dr'], t['H'][i] or None); G.append(M); f.update({('=' + hk[j][0], hk[j][1]): front @ f[hk[j]] for j in ix})
+        if prop and (held.get('pick') or held.get('drop')):   # not in the hand all shot: the fist closes only while it is
+            G = props_held.handover(G, held); away = lambda i: i < round((held.get('pick') or {}).get('t', 0) * (n - 1)) or bool(held.get('drop')) and i > round(held['drop']['t'] * (n - 1))
+            F = [{k: m for k, m in f.items() if not (k[0].startswith('=') and away(i))} for i, f in enumerate(F)]; prop.matrix_world = G[mid]
+        elif prop:
             off = max(abs(x - y) for a, z in zip(G[mid], prop.matrix_world) for x, y in zip(a, z)); off < .02 or print('WARN', s['id'], cid, f'the still holds its {held["kind"]} {off:.2f} away from where the track does')
         for o in [o for o in live[1:] if o.get('pk')]: live.remove(o); bpy.data.objects.remove(o, do_unlink=True)
         for j, k in enumerate(dict.fromkeys(k for f in F for k in f)):

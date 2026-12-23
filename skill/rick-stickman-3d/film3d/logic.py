@@ -146,6 +146,11 @@ class Shot:
         return out, hands
 
 
+def airborne(a, b):
+    """on its way down, or flying across (the top of a throw); a thing that only rises or stands is neither"""
+    return bool(np.hypot(b[0] - a[0], b[2] - a[2]) > STEP or a[1] - b[1] > STEP)
+
+
 def mid(P): return (P.min(0) + P.max(0)) / 2
 
 
@@ -169,8 +174,8 @@ def check(x, only=None):
                     T = T[((T.max(1) >= lo) & (T.min(1) <= hi)).all(1)]
                     if len(T): q = thin(sample(T)); fixed[k] = q[((q >= lo) & (q <= hi)).all(1)]
             move = {k: np.linalg.norm(mid(P) - mid(prev[k])) for k, P in things.items() if prev and k in prev}
-            held = {k for k, P in things.items() if k.startswith('KCP_') or any(near(P, h, REACH, memo) for h in hands)}
-            falling = {k for k in move if move[k] > STEP and mid(things[k])[1] < mid(prev[k])[1]}
+            held = {k for k, P in things.items() if any(near(P, h, REACH, memo) for h in hands)}
+            falling = {k for k in move if airborne(mid(prev[k]), mid(things[k]))}
             if prev is None or any(v > STEP for v in move.values()) or len(things) != len(prev):
                 loose = supported(things, fixed, held, falling, memo)
             for k in loose: say(m['id'], 'rest', f'{k} rests on nothing', f)
@@ -181,7 +186,7 @@ def check(x, only=None):
                     if k in last and not k.startswith('KCP_') and np.linalg.norm(mid(P) - last[k]) > CUT: say(m['id'], 'jump', f'{k} is {np.linalg.norm(mid(P) - last[k]):.2f} m from where the last shot left it', 0)
             feet = (m.get('move') or {}).get('feet') or {}
             people = {who: (*F[min(f, len(F) - 1)][:3], 1.2) for who, F in feet.items()}
-            solids = {k: P for k, P in {**fixed, **things}.items() if k not in held and not k.startswith('KCP_') and k != 'floor'}
+            solids = {k: P for k, P in {**fixed, **things}.items() if k not in held and k != 'floor'}
             for who, k, d in clashes(people, solids): say(m['id'], 'clash', f'{who} is inside {k}', f)
             for k, (lo, hi) in (m.get('inside') or {}).items():
                 if k in things and not ((mid(things[k]) >= lo) & (mid(things[k]) <= hi)).all(): say(m['id'], 'inside', f'{k} is not where the story puts it', f)

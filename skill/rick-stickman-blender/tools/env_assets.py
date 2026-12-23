@@ -310,8 +310,11 @@ def organic(name, blobs, mat, res=.045):
     bpy.context.view_layer.update(); me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); bpy.data.objects.remove(o, do_unlink=True); me.materials.clear(); me.materials.append(mat); [setattr(p, 'use_smooth', True) for p in me.polygons]; q = bpy.data.objects.new(name, me); sbl.link(q); return q
 
 
+def sponge_parts(R, z=0.0): R.box((.17, .11, .05), (0, 0, z + .025), _m('fabric', '#f0c63a', 'sponge'), bevel=.018); R.box((.17, .11, .02), (0, 0, z + .058), _m('fabric', '#3f7a52', 'scour'), bevel=.008)
+
+
 def sponge(name='sponge'):
-    R = Rig(name); R.box((.17, .11, .05), (0, 0, .025), _m('fabric', '#f0c63a', 'sponge'), bevel=.018); R.box((.17, .11, .02), (0, 0, .058), _m('fabric', '#3f7a52', 'scour'), bevel=.008); return R.root
+    R = Rig(name); sponge_parts(R); return R.root
 
 
 def sink_counter(name='sink_counter', L=3.0):
@@ -323,7 +326,7 @@ def sink_counter(name='sink_counter', L=3.0):
     R.box((L - .2, .5, .08), (0, .06, .04), _m('wood', '#3a2618', 'plinth'))
     for x0, x1 in ((-L / 2, bx - bw / 2), (bx + bw / 2, L / 2)): R.box((x1 - x0, .72, .06), ((x0 + x1) / 2, 0, .89), top, bevel=.012)
     for y in (-1, 1): R.box((bw, .36 - bd / 2, .06), (bx, y * (.36 + bd / 2) / 2, .89), top, bevel=.01)
-    R.box((bw + .06, bd + .06, .03), (bx, 0, fz - .015), wh); [R.box((.03, bd + .06, deep), (bx + s * (bw / 2 + .015), 0, fz + deep / 2), wh, bevel=.008) for s in (-1, 1)]; [R.box((bw, .03, deep), (bx, s * (bd / 2 + .015), fz + deep / 2), wh, bevel=.008) for s in (-1, 1)]
+    R.box((bw + .06, bd + .06, .03), (bx, 0, fz - .015), wh); [R.box((.03, bd + .06, deep), (bx + s * (bw / 2 + .015), 0, fz + deep / 2 - .003), wh, bevel=.008) for s in (-1, 1)]; [R.box((bw, .03, deep), (bx, s * (bd / 2 + .015), fz + deep / 2 - .003), wh, bevel=.008) for s in (-1, 1)]
     R.box((bw - .005, bd - .005, .004), (bx, 0, fz + .085), sbl.principled('dishwater', '#8d9c86', rough=.05, spec=.8, alpha=.42))
     foam = _m('ceramic', '#f6f7f2', 'foam', rough=.6)
     for i in range(90): x, y = rnd.choice(((-1, 0), (1, 0), (0, -1), (0, 1))); x = x * (bw / 2 - .03) + (rnd.uniform(-bw / 2, bw / 2) * .9 if not x else rnd.uniform(-.02, .02)); y = y * (bd / 2 - .03) + (rnd.uniform(-bd / 2, bd / 2) * .9 if not y else rnd.uniform(-.02, .02)); R.sph(rnd.uniform(.005, .014), (bx + x, y, fz + .085), foam)
@@ -346,7 +349,7 @@ def lab_door(name='lab_door', open=0.0):
     R = Rig(name); w = _m('wood', '#7a4a2a', 'door'); tr = _m('wood', '#e8dcc0', 'trim')
     for x in (-.53, .53): R.box((.09, .09, 2.16), (x, 0, 1.08), tr, bevel=.01)
     R.box((1.15, .09, .09), (0, 0, 2.18), tr, bevel=.01); R.box((.97, .02, 2.12), (0, .05, 1.06), sbl.principled('corridor', '#c9a070', rough=.9, emit='#e8bd85', emit_strength=.5))
-    D = Rig('leaf'); D.box((.96, .05, 2.12), (-.48, 0, 1.06), w, bevel=.01); [D.box((.7, .02, h), (-.48, -.03, z), _m('wood', '#8f5a34', 'panel'), bevel=.012) for z, h in ((1.62, .66), (.62, .9))]; D.sph(.04, (-.86, -.07, 1.04), _m('metal', '#c79a3e', 'knob'))
+    D = Rig('leaf'); [D.box((.13, .05, 2.12), (x, 0, 1.06), w) for x in (-.065, -.895)]; [D.box((.7, .05, h), (-.48, 0, z), w) for z, h in ((.085, .17), (1.18, .22), (2.035, .17))]; [D.box((.7, .03, h), (-.48, 0, z), _m('wood', '#8f5a34', 'panel')) for z, h in ((.62, .9), (1.62, .66))]; D.sph(.04, (-.86, -.07, 1.04), _m('metal', '#c79a3e', 'knob'))
     D.root.parent = R.root; D.root.location = (.48, 0, 0); D.root.rotation_euler = (0, 0, open); R.parts += D.parts
     return R.root
 

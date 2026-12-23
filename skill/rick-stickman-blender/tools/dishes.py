@@ -155,6 +155,7 @@ def sink_things(seed=4):
     for x, y, t in ((-.10, .05, .25), (.12, .06, .15), (-.04, -.06, .1), (.02, .08, .2), (-.14, .00, .2), (.08, -.02, .1)): add('plate', x, y, low + .5, t)
     add('bowl', -.06, .03, low + .6, .15); add('mug', .10, .07, low + .65, .4); add('plate', -.01, .03, low + .7, .08); add('culture', -.03, .02, low + .75, .04); add('culture', -.025, .025, low + .8, .04); add('spoon', .04, -.02, low + .85, .2)
     for k, (x, y) in enumerate(((.20, -.10), (.205, -.095), (.195, -.10), (-.10, -.12), (-.095, -.115))): add('culture', x, y, low + .9, .03)   # the worst, on top where they are seen
+    L.append(('added', 'culture', 41, (.06, -.06, low + 1), (0, 0, 0))); L.append(('tossed', 'culture', 41, (.0, .04, low + 1), (0, 0, 1.0)))
     add('plate', .66, .02, .08); add('plate', .66, .03, .12, .04); add('bowl', .66, .0, .18, .04)
     return L
 
@@ -168,11 +169,11 @@ def sink_walls():
 SETTLED = os.path.join(HERE, 'settled', 'sink.json')
 
 
-def heap(name='dish_heap', drop=()):
-    """the settled heap; each dish is its own thing, so it can be moved and checked alone. drop: names left out (the one in his hand)"""
+def heap(name='dish_heap', having=()):
+    """the settled heap; each dish is its own thing, so it can be moved and checked alone. having: which of the two that arrive during the film already lie there"""
     R = bpy.data.objects.new(name, None); sbl.link(R)
     for k, (kind, seed, loc, rot) in json.load(open(SETTLED)).items():
-        if k in drop: continue
+        if k in ('added', 'tossed') and k not in having: continue
         d = build(kind, k, seed); d.root.parent = R; d.root.location = loc; d.root.rotation_euler = rot
     return R
 

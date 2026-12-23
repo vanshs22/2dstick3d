@@ -60,6 +60,11 @@ def track(s, cid, d, scale=1.0, before=None):
                     val = M[0][1]
                     for at, to, dur, e in M[1:]: k = ease((x - at) / dur, e) if dur else float(x >= at); val = [a + (b - a) * k for a, b in zip(val, to)] if isinstance(to, (list, tuple)) else val + (to - val) * k
                     q[key] = val
+            M = [(m[0], m[1]['hands'], m[2] if len(m) > 2 else 0, m[3] if len(m) > 3 else 'both') for m in d['moves'] if 'hands' in m[1]]
+            if M:
+                val = M[0][1]
+                for at, to, dur, e in M[1:]: k = ease((x - at) / dur, e) if dur else float(x >= at); val = {h: [a + (b - a) * k for a, b in zip(val[h], to[h])] for h in to}
+                q['hands'], q['mix'] = val, None
         q['talk'] = cid == s.get('speaker') and any(a <= i / FPS < b for a, b in s.get('talk') or []); q['f'] = round((d.get('t', 0.0) * .8 + 3) * FPS) + i; q['lf'] = 20 + i; out.append(q)
     T = [float(q['talk']) for q in out]
     for i, q in enumerate(out): J = range(i - 8, i + 9); w = [1 + math.cos(math.pi * (j - i) / 9) for j in J]; q['talkW'] = round(sum(a * T[max(0, min(n - 1, j))] for a, j in zip(w, J)) / sum(w), 3)   # how much the head goes with the words
@@ -82,4 +87,5 @@ if __name__ == '__main__':
     w, _ = track(S('d', 0, 1), 'w', dict(act='walk', pos=[0, 0, 0], face=[9, 0])); assert abs(w[15]['pos'][0]) < .02 and abs(w[30]['pos'][0] - w[0]['pos'][0] - STEP) < .02
     p, _ = track(S('e', 0, 1), 'p', dict(act='push', pos=[0, 0, 0], face=[1, 0])); assert p[5]['pace'] < .5 < w[5]['pace'], 'nobody bounces at a table'
     track(S('f', 0, 1), 'l', dict(act='idle', action='point', phase='main', hands=dict(L=[-.4, 0, .9]), pos=[0, 0, 0], face=[-1, 0]))   # pointing with the left hand
+    r, _ = track(S('g', 0, 1), 'h', dict(act='idle', pos=[0, 0, 0], hands=dict(R=[0, 0, 1]), moves=[[0, dict(hands=dict(R=[0, 0, 1]))], [.5, dict(hands=dict(R=[1, 0, 1])), .5, 'line']])); assert r[0]['hands']['R'][0] == 0 and abs(r[30]['hands']['R'][0] - 1) < 1e-9 and r[15]['hands']['R'][0] == 0, 'a hand travels'
     g, on = weights([[0, 'a'], [.5, 'b', .2, 'line']], .6); assert abs(g[1] - .5) < 1e-6 and abs(sum(g) - 1) < 1e-6 and on == 1 and weights([[0, 'a'], [.1, 'b']], .05)[1] == 0; print('motion ok')

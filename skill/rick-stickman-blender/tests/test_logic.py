@@ -22,6 +22,11 @@ class Rest(unittest.TestCase):
     def test_held_or_falling_may_be_in_the_air(self): self.assertEqual(logic.supported({'a': box(0, 1.5, 0), 'b': box(.8, 1.5, 0)}, TABLE, held={'a'}, falling={'b'}), [])
 
 
+    def test_top_of_a_throw_is_flight_hovering_is_not(self):
+        self.assertTrue(logic.airborne((0, 1.5, 0), (.05, 1.5, 0)))
+        self.assertFalse(logic.airborne((0, 1.5, 0), (0, 1.52, 0)))
+
+
 class Clash(unittest.TestCase):
     def test_walking_through_a_door(self):
         door = {'leaf': box(0, 0, 0, .05, 2.1, 1)}

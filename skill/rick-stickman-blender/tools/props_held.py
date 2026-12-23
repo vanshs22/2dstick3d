@@ -2,7 +2,8 @@
     props_held.attach(cast, 'otis', dict(kind='axe', hand='R', deg=-120), cam)  -> root empty, or raises if the hand card is missing
 Sizes are for a 1.7 m character. contacts.check() measures grip -> hand distance after placing."""
 import math, bpy
-from mathutils import Matrix, Vector
+from mathutils import Euler, Matrix, Vector
+import dishes, env_assets
 import materials_lib as ml, sbl
 from rail_assets import Rig
 from env_assets import _bar, mesh, tube
@@ -31,7 +32,30 @@ def ice_pop(R): R.box((.03, .012, .16), (0, 0, .02), m('wood', '#d9b27a', 'stick
 def phone(R): R.box((.075, .012, .15), (0, 0, .03), m('plastic', '#16181c', 'phone', rough=.15), bevel=.008); R.box((.066, .004, .135), (0, -.007, .03), sbl.principled('screen', '#9fd0ff', emit='#7fb8ff', emit_strength=1.4))
 
 
-KINDS = {f.__name__: f for f in (axe, lantern, newspaper, top_hat, cane, hammer, wrench, letter, rope_end, suitcase, bucket, flask, ice_pop, phone)}
+def lab_dish(R): dishes.culture(R, 41)
+def sponge(R): env_assets.sponge_parts(R, -.03)
+
+
+def handover(G, held):
+    """where a thing is on every frame. G: where the hand would have it. held may say
+    pick=dict(t, pos, rot): it lies there until fraction t of the shot, then it is in the hand
+    drop=dict(t, pos, rot, lasts, arc, spin): let go at t, flies to pos (arc metres high, spin whole turns) and stays"""
+    n = len(G); out = list(G); rest = lambda q, M: Matrix.LocRotScale(Vector(q['pos']), Euler(q.get('rot', (0, 0, 0))), M.to_scale() if M.to_scale().x > 0 else Vector((1, 1, 1)))
+    p, d = held.get('pick'), held.get('drop')
+    if p:
+        k = round(p['t'] * (n - 1))
+        for i in range(k): out[i] = rest(p, G[k])
+        m = max(1, round(p.get('lasts', .12) * (n - 1))); A = rest(p, G[k])   # up into the fist, not all at once
+        for i in range(k, min(n, k + m)): u = (i - k) / m; out[i] = Matrix.LocRotScale(A.translation.lerp(G[i].translation, u), A.to_quaternion().slerp(G[i].to_quaternion(), u), G[i].to_scale())
+    if d:
+        k = round(d['t'] * (n - 1)); m = max(1, round(d.get('lasts', .25) * (n - 1))); A = out[k]; B = rest(d, A); a, b = A.translation.copy(), B.translation.copy(); qa, qb = A.to_quaternion(), B.to_quaternion()
+        for i in range(k + 1, n):
+            u = min(1.0, (i - k) / m); pos = a.lerp(b, u) + Vector((0, 0, d.get('arc', 0) * 4 * u * (1 - u) - (0 if d.get('arc') else (a.z - b.z) * (u * u - u))))
+            out[i] = Matrix.LocRotScale(pos, qa.slerp(qb, u) @ Euler((0, 0, math.tau * d.get('spin', 0) * u)).to_quaternion() if u < 1 else qb, B.to_scale())
+    return out
+
+
+KINDS = {f.__name__: f for f in (lab_dish, sponge, axe, lantern, newspaper, top_hat, cane, hammer, wrench, letter, rope_end, suitcase, bucket, flask, ice_pop, phone)}
 UPRIGHT = {'lantern', 'cane', 'suitcase', 'bucket', 'flask', 'ice_pop', 'phone', 'top_hat', 'newspaper', 'letter', 'rope_end'}   # hang or stand by gravity: `deg` is measured from vertical
 
 
