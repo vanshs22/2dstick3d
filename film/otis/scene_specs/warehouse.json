@@ -43,9 +43,9 @@
    "purpose": "worse: Because back then, when a hoist rope broke, everything on it came down",
    "camera": {
     "loc": [
-     -4.547,
-     9.518,
-     2.365
+     2.307,
+     3.859,
+     2.901
     ],
     "target": [
      0.0,
@@ -54,12 +54,10 @@
     ],
     "lens": 20,
     "fstop": 4,
-    "focus": 5.087
+    "focus": 6.31
    },
    "faces": [],
-   "also": [
-    "hand"
-   ],
+   "also": [],
    "assets": [
     {
      "id": "bad",
@@ -98,8 +96,8 @@
      "id": "near",
      "kind": "cc0:old_military_crate",
      "at": [
-      -2.76,
-      8.2
+      1.08,
+      4.84
      ],
      "z": 0.0,
      "yaw": 0,
@@ -107,25 +105,7 @@
     }
    ],
    "narration": "Because back then, when a hoist rope broke, everything on it came down like a piano out of a window.",
-   "chars": [
-    {
-     "id": "hand",
-     "act": "shrug",
-     "expr": "shock",
-     "roll": -9,
-     "action": "react",
-     "phase": "main",
-     "pos": [
-      -0.72,
-      7.12,
-      0.0
-     ],
-     "face": [
-      0.202,
-      8.872
-     ]
-    }
-   ]
+   "chars": []
   },
   {
    "id": "shot_005",

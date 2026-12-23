@@ -1,6 +1,6 @@
 {
- "key": "6c564fddb3e6f0049fbe262066a635a281e99157",
- "source": "778424fbaa4c9e10350cc187e1b5a83d3881c026",
+ "key": "725320330cf348682e7f2dedb18f9d88913e2f14",
+ "source": "15e6cf51c2e941f76a952f6f06ff062bace77558",
  "shots": [
   {
    "beat": 0,
@@ -856,24 +856,7 @@
      0.16
     ]
    ],
-   "people": {
-    "hand": {
-     "expr": "shock",
-     "act": "shrug",
-     "roll": -9,
-     "action": "react",
-     "phase": "main",
-     "pos": [
-      -0.72,
-      7.12,
-      0.0
-     ],
-     "face": [
-      0.202,
-      8.872
-     ]
-    }
-   },
+   "people": {},
    "assets": [
     {
      "id": "bad",
@@ -913,8 +896,8 @@
      "id": "near",
      "kind": "cc0:old_military_crate",
      "at": [
-      -2.76,
-      8.2
+      1.08,
+      4.84
      ],
      "z": 0.0,
      "yaw": 0,
@@ -923,9 +906,9 @@
    ],
    "cam": {
     "loc": [
-     -4.547,
-     9.518,
-     2.365
+     2.307,
+     3.859,
+     2.901
     ],
     "target": [
      0.0,
@@ -956,20 +939,12 @@
    ],
    "to": null,
    "move": "none",
-   "score": 0.0,
-   "note": "rich 0.79 layers 0.75 biggest 0.48 near 0.01 sky 0.00 az 264",
+   "score": 1.11,
+   "note": "rich 0.84 layers 1.00 biggest 0.49 near 0.00 sky 0.00 az 24",
    "spec": {
     "size": "MS",
     "focus": "bad.deck",
-    "event": "a loaded platform falls beside a worker",
-    "who": {
-     "hand": {
-      "do": "react",
-      "expr": "shock",
-      "look": "bad",
-      "spot": "front_left"
-     }
-    },
+    "event": "a loaded platform falls and smashes on the floor",
     "state": {
      "bad": {
       "p": 0.16,
@@ -988,7 +963,7 @@
      "heavy crash@hit"
     ],
     "transition": "dissolve",
-    "understand": "a loaded platform falls beside a worker",
+    "understand": "a loaded platform falls and smashes on the floor",
     "role": "worse"
    }
   },
@@ -1139,7 +1114,8 @@
      "hand": {
       "do": "react",
       "expr": "shock",
-      "look": "bad"
+      "look": "bad",
+      "spot": "front_left"
      }
     },
     "fx": [
@@ -1159,7 +1135,7 @@
       "focus": "hand"
      }
     ],
-    "understand": "a loaded platform falls beside a worker",
+    "understand": "a loaded platform falls and smashes on the floor",
     "role": "worse"
    }
   },

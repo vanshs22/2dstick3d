@@ -93,7 +93,7 @@
    ],
    "narrative_purpose": "show the task being done by a person",
    "main_subject": "bad.deck",
-   "visual_event": "a loaded platform falls beside a worker / then the worker jumps back from the crash",
+   "visual_event": "a loaded platform falls and smashes on the floor / then the worker jumps back from the crash",
    "required_characters": [
     "hand"
    ],
@@ -101,8 +101,8 @@
     "bad.deck"
    ],
    "environment": "warehouse",
-   "character_action": "hand: shrug (shock)",
-   "object_action": "a loaded platform falls beside a worker",
+   "character_action": "none (insert / environment shot)",
+   "object_action": "a loaded platform falls and smashes on the floor",
    "camera_framing": "MS 20mm -> MCU 24mm",
    "camera_movement": "none -> none",
    "duration_s": 4.97,

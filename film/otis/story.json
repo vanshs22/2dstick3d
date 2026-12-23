@@ -796,23 +796,23 @@
    "energy": 4,
    "shots": [
     {
-     "event": "a loaded platform falls beside a worker",
+     "event": "a loaded platform falls and smashes on the floor",
      "sfx": [
       "heavy crash@hit"
      ],
      "transition": "dissolve",
-     "understand": "a loaded platform falls beside a worker",
+     "understand": "a loaded platform falls and smashes on the floor",
      "role": "worse",
      "shot": "MS",
      "loc": "warehouse",
      "subject": "bad.deck",
-     "agent": "hand",
+     "agent": null,
      "object": "bad.deck",
      "cam": {
       "loc": [
-       -4.547,
-       9.518,
-       2.365
+       2.307,
+       3.859,
+       2.901
       ],
       "target": [
        0.0,
@@ -843,24 +843,7 @@
      ],
      "to": null,
      "move": "none",
-     "people": {
-      "hand": {
-       "expr": "shock",
-       "act": "shrug",
-       "roll": -9,
-       "action": "react",
-       "phase": "main",
-       "pos": [
-        -0.72,
-        7.12,
-        0.0
-       ],
-       "face": [
-        0.202,
-        8.872
-       ]
-      }
-     },
+     "people": {},
      "assets": [
       {
        "id": "bad",
@@ -900,16 +883,16 @@
        "id": "near",
        "kind": "cc0:old_military_crate",
        "at": [
-        -2.76,
-        8.2
+        1.08,
+        4.84
        ],
        "z": 0.0,
        "yaw": 0,
        "opts": {}
       }
      ],
-     "act": "shrug",
-     "expr": "shock"
+     "act": "stand",
+     "expr": "neutral"
     },
     {
      "event": "the worker jumps back from the crash",
@@ -917,7 +900,7 @@
      "sfx": [
       "one voice@0.1"
      ],
-     "understand": "a loaded platform falls beside a worker",
+     "understand": "a loaded platform falls and smashes on the floor",
      "role": "worse",
      "shot": "MCU",
      "loc": "warehouse",

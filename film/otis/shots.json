@@ -805,9 +805,9 @@
    "movement": "none",
    "camera": {
     "loc": [
-     -4.547,
-     9.518,
-     2.365
+     2.307,
+     3.859,
+     2.901
     ],
     "tgt": [
      0.0,
@@ -816,31 +816,13 @@
     ],
     "lens": 20,
     "fstop": 4,
-    "focus": 5.087
+    "focus": 6.31
    },
    "camera_notes": [],
-   "characters": {
-    "hand": {
-     "act": "shrug",
-     "expr": "shock",
-     "roll": -9,
-     "action": "react",
-     "phase": "main",
-     "pos": [
-      -0.72,
-      7.12,
-      0.0
-     ],
-     "face": [
-      0.202,
-      8.872
-     ]
-    }
-   },
+   "characters": {},
    "state": {},
    "must_see": [
-    "bad.deck",
-    "hand"
+    "bad.deck"
    ],
    "keys": [],
    "craft": [],
@@ -906,8 +888,8 @@
      "id": "near",
      "kind": "cc0:old_military_crate",
      "at": [
-      -2.76,
-      8.2
+      1.08,
+      4.84
      ],
      "z": 0.0,
      "yaw": 0,
@@ -916,7 +898,7 @@
    ],
    "spoken": "Because back then, when a hoist",
    "notice": "",
-   "understand": "a loaded platform falls beside a worker",
+   "understand": "a loaded platform falls and smashes on the floor",
    "change": "",
    "char_scale": 1.2,
    "composition": "MS subject at (0.5, 0.5)",
@@ -927,17 +909,17 @@
    "narration_i": 3,
    "holds": [],
    "narration_relation": "illustrates",
-   "visual_event": "a loaded platform falls beside a worker",
+   "visual_event": "a loaded platform falls and smashes on the floor",
    "sfx": [
     "heavy crash@0.522"
    ],
    "emotion": "driving, faster",
    "role": "worse",
    "action": {
-    "agent": "hand",
-    "act": "shrug",
+    "agent": null,
+    "act": "stand",
     "object": "bad.deck",
-    "event": "a loaded platform falls beside a worker"
+    "event": "a loaded platform falls and smashes on the floor"
    }
   },
   {
@@ -1071,7 +1053,7 @@
    ],
    "spoken": "rope broke, everything on it came down like a piano out of a window.",
    "notice": "",
-   "understand": "a loaded platform falls beside a worker",
+   "understand": "a loaded platform falls and smashes on the floor",
    "change": "",
    "char_scale": 1.2,
    "composition": "MCU subject at (0.5, 0.5)",

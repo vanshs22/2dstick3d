@@ -742,57 +742,19 @@
    "environment": []
   },
   "shot_004": {
-   "characters": {
-    "hand": {
-     "act": "shrug",
-     "expr": "shock",
-     "t0": 0.0,
-     "t1": 1.45,
-     "anticipation": 0.12,
-     "action": "react",
-     "storyboard_phase": "main",
-     "keys": [
-      {
-       "frame": 0,
-       "act": "idle",
-       "expr": "surprised",
-       "phase": "anticipation"
-      },
-      {
-       "frame": 11,
-       "act": "shrug",
-       "expr": "shock",
-       "roll": -9,
-       "phase": "main"
-      },
-      {
-       "frame": 26,
-       "act": "bounce",
-       "expr": "shock",
-       "roll": -6,
-       "phase": "contact"
-      },
-      {
-       "frame": 33,
-       "act": "idle",
-       "expr": "worried",
-       "phase": "follow"
-      }
-     ]
-    }
-   },
+   "characters": {},
    "camera": {
     "move": "none",
     "ease": "smooth",
     "start": [
-     -4.547,
-     9.518,
-     2.365
+     2.307,
+     3.859,
+     2.901
     ],
     "end": [
-     -4.547,
-     9.518,
-     2.365
+     2.307,
+     3.859,
+     2.901
     ],
     "end_target": null,
     "end_lens": null
@@ -821,7 +783,7 @@
     },
     {
      "id": "bad.deck",
-     "event": "a loaded platform falls beside a worker",
+     "event": "a loaded platform falls and smashes on the floor",
      "t0": 0.0,
      "t1": 1.45,
      "ease": "smooth"

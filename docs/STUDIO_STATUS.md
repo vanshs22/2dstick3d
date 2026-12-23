@@ -1,6 +1,6 @@
 # Film studio: status
 
-One command turns a story file without coordinates into checked pictures: `skill/rick-stickman-3d/film3d/film.sh`. Guide: `skill/rick-stickman-blender/references/WRITE_A_FILM.md`.
+One command turns a filled-in form into checked pictures: `skill/rick-stickman-3d/film3d/film.sh`. The one page to read: `skill/rick-stickman-blender/references/START_HERE.md`. For films written by hand: `references/WRITE_A_FILM.md`.
 
 ## Implemented
 
@@ -19,9 +19,17 @@ One command turns a story file without coordinates into checked pictures: `skill
 - Drawing on a rented card (`film3d/gpu.py`): sends the scenes, draws, brings the video back, destroys the machine.
 - Voice, sound and words on the drawn film (`final_check.py --film`). The voice keeps the best of up to six takes. A sound can be pinned to the moment of a hit.
 
+- Story form (`studio/tale.py`): six parts in order, one joke, one spoken line, energy 1 to 5 per row. A script with a missing part is refused with an example of what to write.
+- Named sequences (`studio/sequences.py`): the writer picks a name, the skill places cameras, people, effects and sounds.
+- Travelling cameras through several framings, things that pass close to the lens, a dark scene, light beams and dust, darker shadows under feet.
+- Things change in front of the camera: what falls lands on the word it is tied to, doors close slowly. A big crash fills the frame alone, the face comes next.
+- Mouths move only on the quoted words. Hands and heads no longer tremble.
+- Critic (`studio/critic.py`): marks for story, pace, frames and depth, and the three weakest shots with a fix.
+- Score and effects from Earshot; the mix is .8 dB louder or quieter per step of energy. One tone curve per film, set from its own shadows and highlights.
+
 ## Tested
 
-- `test_auto_direct` 8, `test_cards` 6, `test_craft_env` 5, `test_studio` 6: pass.
+- `test_tale` 8, `test_studio` 10, `test_auto_direct` 10, `test_film3d` 8, `test_craft_env` 5, `test_cards`: pass.
 - `test_render_bpy` 6: pass on bpy 4.2, 5.0 and 5.3.
 - Four stories ran through the whole of `film.sh` at preview quality: `icepop_1905`, `otis_auto`, `mould_1928`, `beach_2004`.
 
