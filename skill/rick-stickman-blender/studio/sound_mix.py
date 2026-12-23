@@ -64,6 +64,11 @@ def pick(T, text): return next(x for x in T if re.search(x[0], text, re.I))
 def lufs_ish(x): e = high(x, 80); b = SR * 2 // 5; q = np.array([(e[i:i + b] ** 2).mean() for i in range(0, max(1, len(e) - b), b)]); q = q[q > 1e-7]; return -.7 + 10 * np.log10(2 * q[q > q.mean() * .1].mean()) if len(q) else -99
 
 
+
+def swell(shots, n):
+    """the whole mix breathes with the story: .8 dB per step of energy, over about half a second. A calm row is quieter, so the hit after it is felt"""
+    k = 480; g = np.zeros(n // k + 1); [g.__setitem__(slice(int(s['start'] * SR / k), None), .8 * (s.get('energy', 3) - 3)) for s in shots]; return DB(np.interp(np.arange(n), np.arange(len(g)) * k, np.convolve(np.pad(g, 25, 'edge'), np.ones(51) / 51, 'valid')))
+
 def main(film, out, voice=None):
     from earshot import sounds as C; from earshot.make import make
     A = json.load(open(f'{film}/audio.json')); shots = {s['id']: s for s in json.load(open(f'{film}/shots.json'))['shots']}; os.makedirs(out, exist_ok=True); T = A['total_s'] + .6; n = int(T * SR); fx, am = np.zeros((n, 2)), np.zeros((n, 2)); rep, seen = [], {}
@@ -92,7 +97,7 @@ def main(film, out, voice=None):
     mu = np.zeros((n, 2)); tune = None; Q = A.get('music') or {}
     if Q.get('rows'):   # the bed lies 15 dB under the voice in the pauses, 18 under the words, and never stops
         import score; mu, tune = score.bed(T, Q['rows'], Q.get('answer'), Q.get('mood') or 'playful'); mu = high(mu, 45) * DB(-17 - 13.5 - lufs_ish(mu)); mu *= (1 - .3 * np.clip(q / .08, 0, 1))[:, None] if voice else 1
-    fx, am, mu = narrow(fx), narrow(am), narrow(mu); m = vo + fx + am + mu; m *= DB(-15.6 - lufs_ish(m)); pk = np.abs(m).max(1); lim = np.minimum(1, .8 / np.maximum(pk, 1e-6)); w = 480; g = np.array([lim[max(0, i - w):i + 2 * w].min() for i in range(0, n, w)]); m *= np.interp(np.arange(n), np.arange(0, n, w), np.convolve(np.pad(g, 2, 'edge'), np.ones(5) / 5, 'valid'))[:, None]   # look-ahead limiter
+    fx, am, mu = narrow(fx), narrow(am), narrow(mu); m = (vo + fx + am + mu) * swell(shots.values(), n)[:, None]; m *= DB(-15.6 - lufs_ish(m)); pk = np.abs(m).max(1); lim = np.minimum(1, .8 / np.maximum(pk, 1e-6)); w = 480; g = np.array([lim[max(0, i - w):i + 2 * w].min() for i in range(0, n, w)]); m *= np.interp(np.arange(n), np.arange(0, n, w), np.convolve(np.pad(g, 2, 'edge'), np.ones(5) / 5, 'valid'))[:, None]   # look-ahead limiter
     m *= min(1, .83 / max(1e-6, peak(m)))   # -1.6 dB true peak: coding to AAC adds some
     for k, x in dict(mix=m, voice=vo, fx=fx, ambience=am, music=mu).items(): save(f'{out}/{k}.wav', x)
     os.path.exists(f'{out}/tmp.wav') and os.remove(f'{out}/tmp.wav'); bad = [r for r in rep if 'fault' in r]; json.dump(dict(music=tune, true_peak_db=round(20 * np.log10(max(1e-6, peak(m))), 2), events=rep, faults=len(bad), loudness_estimate=round(float(lufs_ish(m)), 1)), open(f'{out}/sound_report.json', 'w'), indent=1); [print('FAULT', r['shot'], r['sound'], r['fault']) for r in bad]; print(f'{len(rep)} events, {len(bad)} faults, about {lufs_ish(m):.1f} LUFS'); return len(bad)

@@ -16,6 +16,10 @@ class T(unittest.TestCase):
         m = timed(dict(clock='s', moves=[[0, {'p': 3}], [1.2, {}, .5, 'in']]), {}, {}, 10, 12)['moves']; self.assertAlmostEqual((m[1][0] + m[1][2]) * 2, 1.2, 2)
         m = timed(dict(clock='s', moves=[[0, {}], [1.2, {}, .5, 'both']]), {}, {}, 10, 12)['moves']; self.assertAlmostEqual(m[1][0] * 2, 1.2, 2)
 
+    def test_calm_rows_are_quieter(self):
+        import numpy as np; from sound_mix import swell, SR
+        g = 20 * np.log10(swell([dict(start=0, energy=1), dict(start=3, energy=5)], 6 * SR)); self.assertAlmostEqual(g[SR] - g[5 * SR], -3.2, 1); self.assertLess(np.abs(np.diff(g)).max(), .01)
+
     def test_tone_curve(self):
         """flat and bright films both get the shadows and highlights of the reference films, and tones never cross"""
         import re; from final_check import curve
