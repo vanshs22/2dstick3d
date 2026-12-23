@@ -210,6 +210,7 @@ def person(P, cid, d, pos, look, tall):
             if g and np.linalg.norm((p := np.array([*(g[0] + g[1])[:2] / 2, g[1][2] - .4 * (g[1][2] - g[0][2])])) - [pos[0], pos[1], h + .77 * K * tall]) < .56 * K * tall:   # what has a handle is held by it, one hand under the other
                 tg['target'] = [round(float(x), 3) for x in p]
                 if a.get('both'): tg['target2'] = [*tg['target'][:2], round(float(p[2]) - .07, 3)]
+                if do == 'pull': v = p[:2] - np.array(pos[:2]); L = float(np.hypot(*v)); v = v / L * min(.12, max(0, L + .1 * K * tall - .41 * K * tall)); pos = [pos[0] + float(v[0]), pos[1] + float(v[1]), pos[2]]   # who pulls leans back with straight arms, so his feet stand closer
             elif g: base['misses'] = True
         q = actions.pose(do, ph, prop=d.get('hold'), expr=d.get('expr'), **tg); base['expr'] = q.pop('expr', base['expr'])
     else: q = dict(act=do, t=.4)

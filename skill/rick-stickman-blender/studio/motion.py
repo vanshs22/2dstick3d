@@ -32,18 +32,19 @@ def plan(p, st, strike, before):
     return r if before is None else [(x, max(u, min(before, p)), e) for x, u, e in r]
 
 
-def phases(d):
+def phases(d, scale=1.0):
     """the four poses of this person's action, with what the story changed about the staged one kept in all of them"""
     h = d.get('hands') or {}; T = [q for q in (h.get('R'), h.get('L')) if q is not None and not isinstance(q, dict)]; tg = T[0] if T else None; kind = (d.get('held') or {}).get('kind'); at = lambda ph: actions.pose(d['action'], ph, target=tg or [d['pos'][0], d['pos'][1], 1], target2=T[1] if len(T) > 1 else None, prop=kind)
     own = at(d['phase']); fix = {k: d[k] for k in ('expr', 'view', 'dir', 'grip') if k in d and d[k] != own.get(k)}; out = [{**at(p), **fix} for p in actions.PH]; out[actions.PH.index(d['phase'])] = d
     for q in out:   # a hand that must touch something keeps nothing in the air when nobody said where the thing is
         if len(T) == 1 and not isinstance((q.get('hands') or {}).get('L', {}), dict): q['hands'] = {'R': q['hands']['R']}   # staged with one hand on it
+        if len(T) == 1 and q is not d and isinstance((q.get('hands') or {}).get('R'), dict): x, y = q['hands']['R']['local'][:2]; q['hands'] = {**q['hands'], 'R': {**q['hands']['R'], 'local': [x, min(y, .8 * (tg[2] - (list(d['pos']) + [0])[2]) / scale)]}}   # it comes up from below: on its way down past a child's shoulder the arm would swing right round
         if tg is None and any(not isinstance(v, dict) for v in (q.get('hands') or {}).values()): q.pop('hands')
     return out
 
 
 def track(s, cid, d, scale=1.0, before=None):
-    n = frames(s); N = s['duration'] * FPS; st = still(s); P = phases(d) if d.get('action') and d.get('phase') else None; w = WALK.get(d.get('act')); out = []; u = None
+    n = frames(s); N = s['duration'] * FPS; st = still(s); P = phases(d, scale) if d.get('action') and d.get('phase') else None; w = WALK.get(d.get('act')); out = []; u = None
     if P: rows = plan(actions.PH.index(d['phase']), st, d['action'] in STRIKE, before)
     pos = list(d['pos']) + [0.0] * (3 - len(d['pos'])); f = d.get('face') or [pos[0], pos[1] - 1]; L = math.hypot(f[0] - pos[0], f[1] - pos[1]) or 1; go = [(f[0] - pos[0]) / L, (f[1] - pos[1]) / L]; pace = .3 if d.get('act') in ('push', 'pull') and not d.get('moves') else 1.45; v = 0   # the kit's push and pull are a walk with a cart: who stands and works at something small leans into it slowly
     if w and not d.get('seat'): v = STEP * w * scale; need = v * (1 - st) * s['duration']; k = min(1, max(.35, (L - .5) / need)) if need > L - .5 else 1; v *= k; pace *= k   # nobody walks through what they walk to

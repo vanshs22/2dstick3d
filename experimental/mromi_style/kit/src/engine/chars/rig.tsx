@@ -29,7 +29,7 @@ export type PersonP = {
   sit?: boolean | {y: number; k?: number; id?: string};
   /** REACH / HOLD: the right hand goes to world point p (2-bone IK, same plane projection as the cart grip). k = weight 0..1.
    *  Use it to touch, pick up and hold props; the prop itself is placed at charPts().handR by the set (it follows the hand exactly). */
-  reach?: {p: V3; k?: number; hand?: 'R' | 'L'; grip?: HandK};
+  reach?: {p: V3; k?: number; hand?: 'R' | 'L'; grip?: HandK; ref?: V3};   // ref: as in reach2
   /** REACH2: both hands on two grip points of one object (world points pA, pB; which hand takes which is assignGrips: the point further
    *  right on screen goes to the right hand). Same solver as `reach` per hand, elbows kept open (interior angle >= ELBOW_MIN). */
   reach2?: {pA: V3; pB: V3; k?: number; grip?: HandK; ref?: {pA: V3; pB: V3}};   // ref: the grips in the shot's staged pose. Which hand takes which, and which way each elbow bends, are decided there once: decided again on every frame, an elbow flips over in the middle of a swing
@@ -549,7 +549,7 @@ export function computePose(c: PersonP, f: number, view: View, dir: number, cam?
   if (SIT_ACTS.includes(c.act!) && !c.sit) c = {...c, sit: {y: c.p[1] + 0.45 * 0.6, k: cl(entry(c.lf ?? f, 12).e)}};   // a real 0.45 m chair (x RS)
   else if (SIT_ACTS.includes(c.act!) && typeof c.sit === 'object' && c.sit.k === undefined) c = {...c, sit: {...c.sit, k: cl(entry(c.lf ?? f, 12).e)}};   // a planned seat: same entry curve
   if (c.sit) applySit(p, c, view, L.scale ?? 1);
-  if (c.reach && cam) applyReach(p, c, view, dir, cam, L.scale ?? 1);
+  if (c.reach && cam) applyReach(p, c, view, dir, cam, L.scale ?? 1, c.reach, 0, c.reach.ref);
   if (c.reach2 && cam) applyReach2(p, c, view, dir, cam, L.scale ?? 1);
   // FACES: gaze -> pupils + 3/4 turn + head roll (RC: 7/10 faces look off-lens toward the partner/object, heads tilt 5-15 deg)
   if (view !== 'side') {

@@ -85,6 +85,12 @@ def test_one_arm_per_shot():   # the thing is on his other side in the picture: 
         assert len(arms) == 1 and len(next(iter(arms))) == 1, arms
 
 
+def test_a_leaning_body_keeps_its_hand_on_the_thing():
+    import math, kit_cast as kc
+    for roll in (-12, 0, 12):
+        for x in (-.4, .4): dr = 1 if x > 0 else -1; d = dict(hands={'R': [x, 0, .7]}, roll=roll); (px, pz, _), = kc.hand_points(d, [0, 0, 0], [0, -3, 1], 1.0, dr).values(); t = math.radians(roll) * dr; got = (px * math.cos(t) + pz * math.sin(t), -px * math.sin(t) + pz * math.cos(t)); assert math.dist(got, (x, .7)) < .001, (roll, x, got)   # tipped as Cast.place and export_shots tip it
+
+
 if __name__ == '__main__':
     F = [v for k, v in list(globals().items()) if k.startswith('test_')]
     for f in F: f(); print('ok', f.__name__)
