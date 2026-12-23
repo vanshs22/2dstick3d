@@ -1107,7 +1107,7 @@
        ]
       },
       "mum": {
-       "expr": "neutral",
+       "expr": "happy",
        "act": "talk",
        "t": 0.4,
        "pos": [

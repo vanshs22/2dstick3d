@@ -1,6 +1,6 @@
 {
- "key": "6d69b8c61a794956fa751a4af9c9e982677aced5",
- "source": "c709bef27b71c0f24362ce991be5bfcdc2d17a80",
+ "key": "edcb57a80f72962f49b360bd6074156c6f1c4024",
+ "source": "81d302abbab77aa3e51ea06f719e818a4d09254a",
  "shots": [
   {
    "beat": 0,
@@ -1256,7 +1256,7 @@
      ]
     },
     "mum": {
-     "expr": "neutral",
+     "expr": "happy",
      "act": "talk",
      "t": 0.4,
      "pos": [
@@ -1326,7 +1326,7 @@
       "do": "talk",
       "look": null,
       "spot": "far_left",
-      "expr": "neutral",
+      "expr": "happy",
       "extra": true
      }
     },

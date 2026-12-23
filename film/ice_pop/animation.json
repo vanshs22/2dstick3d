@@ -610,7 +610,7 @@
     },
     "mum": {
      "act": "talk",
-     "expr": "neutral",
+     "expr": "happy",
      "t0": 0.0,
      "t1": 3.65,
      "anticipation": 0.12

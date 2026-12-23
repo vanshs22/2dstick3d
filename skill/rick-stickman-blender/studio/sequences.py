@@ -29,7 +29,7 @@ def cast(b, **k):
     W = {b['who']: man(b, **k)}
     if b.get('other'): W[b['other']] = {q: v for q, v in dict(do=b.get('other_do', 'idle'), expr=b.get('other_face', 'neutral'), look=b['who'], spot=b.get('other_spot'), on=b.get('other_on')).items() if v}
     return {**W, **life(b)}
-def life(b): return {c: dict(do=('talk', 'walk', 'idle')[i % 3], look='away' if i % 3 == 1 else None, spot=('far_left', 'far_right', 'back_left')[i % 3], expr='neutral', extra=True) for i, c in enumerate(b.get('behind', []))}
+def life(b): return {c: dict(do=('talk', 'walk', 'idle')[i % 3], look='away' if i % 3 == 1 else None, spot=('far_left', 'far_right', 'back_left')[i % 3], expr='happy' if b.get('face') in ('happy', 'grin', 'proud') else 'neutral', extra=True) for i, c in enumerate(b.get('behind', []))}
 def fx(b, t='hit', on=None):
     h = b.get('hit'); return [dict(kind=HIT[h][0], t=t, on=on or b.get('thing') or 'hit', power=.7 + .12 * b['energy'])] if h else []
 def feel(b, who, face, t=.15): return [dict(kind=FEEL[face], t=t, on=who)] if face in FEEL and b['energy'] > 2 else []

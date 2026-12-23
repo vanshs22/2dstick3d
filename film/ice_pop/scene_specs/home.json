@@ -130,7 +130,7 @@
     {
      "id": "mum",
      "act": "talk",
-     "expr": "neutral",
+     "expr": "happy",
      "t": 0.4,
      "pos": [
       0.17,

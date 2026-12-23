@@ -187,7 +187,7 @@
    ],
    "required_objects": [],
    "environment": "home",
-   "character_action": "son: present (grin); girl: idle (happy); mum: talk (neutral)",
+   "character_action": "son: present (grin); girl: idle (happy); mum: talk (happy)",
    "object_action": "his son speaks up beside his sister",
    "camera_framing": "TWO 35mm -> MCU 24mm",
    "camera_movement": "none -> none",
