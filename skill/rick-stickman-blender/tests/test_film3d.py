@@ -20,6 +20,10 @@ class T(unittest.TestCase):
         import numpy as np; from sound_mix import swell, SR
         g = 20 * np.log10(swell([dict(start=0, energy=1), dict(start=3, energy=5)], 6 * SR)); self.assertAlmostEqual(g[SR] - g[5 * SR], -3.2, 1); self.assertLess(np.abs(np.diff(g)).max(), .01)
 
+    def test_the_critic_names_its_variables_before_use(self):
+        """a strong row without an effect once stopped the critic of a whole film"""
+        s = open(os.path.join(SB, 'studio', 'critic.py')).read(); self.assertLess(s.index('acts = '), s.index('search(acts)'))
+
     def test_tone_curve(self):
         """flat and bright films both get the shadows and highlights of the reference films, and tones never cross"""
         import re; from final_check import curve

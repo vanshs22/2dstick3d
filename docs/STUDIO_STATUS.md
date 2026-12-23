@@ -29,14 +29,26 @@ One command turns a filled-in form into checked pictures: `skill/rick-stickman-3
 
 ## Tested
 
-- `test_tale` 8, `test_studio` 10, `test_auto_direct` 10, `test_film3d` 8, `test_craft_env` 5, `test_cards`: pass.
-- `test_render_bpy` 6: pass on bpy 4.2, 5.0 and 5.3.
+- `test_tale` 8, `test_studio` 10, `test_auto_direct` 10, `test_film3d` 9, `test_craft_env` 5, `test_cards`: pass.
+- `test_render_bpy` 7: pass on bpy 4.2 (an earlier version also on 5.0 and 5.3).
 - Four stories ran through the whole of `film.sh` at preview quality: `icepop_1905`, `otis_auto`, `mould_1928`, `beach_2004`.
 
 - `setup.sh` from nothing, and the skill unpacked from its zip.
 - `otis_1854` (30.3 s, 21 shots) drawn whole on an RTX 3060: 5 minutes, about 0.09 USD.
 
-## Visually inspected
+## The three proof stories
+
+Each was written as a form (`film_spec/<id>/form.py`) and built by the skill. They were written by the maker of the skill, not by a cheap model, and the skill was repaired between runs. All three have moving previews at 270 x 480, 2 passes, with voice, words and sound. No rented card was used.
+
+| Film | Rick's Clips checks | Critic: story, pace, frames, depth | Gate and shake faults |
+|---|---|---|---|
+| `otis` 35.8 s | 23 of 24 | 8.8, 8.5, 9.8, 9.0 | 0, 0 |
+| `ice_pop` 36.9 s | 21 of 24 | 9.5, 8.6, 7.1, 8.9 | 0, 0 |
+| `dirty_dish` 38.4 s | 20 of 24 | 9.8, 7.9, 9.8, 8.1 | 0, 0 |
+
+Of the 30 measured patterns 23, 23 and 19 hold. Every shot was looked at as a strip of frames. Still seen: the picture is softer than the reference (preview quality), `otis` spends 6 seconds on the spring without a person, the night shot of `ice_pop` has no person for 4 seconds, two shots of `dirty_dish` have little depth. Its low "new pictures per second" was checked frame by frame: no frame is held. Background people do little.
+
+## Visually inspected earlier
 
 Unedited sheets: `output/skill_proof/`. The mould and beach sheets were made before the last camera changes; only their direction was run again.
 Faults still seen:
@@ -46,7 +58,9 @@ Faults still seen:
 
 ## Not tested
 
-- Motion in stories other than `otis_1854`.
+- Whether a cheap model can fill in the form from `START_HERE.md` alone.
+- The sound by ear: it is measured, not heard.
+- The three proof stories at final quality.
 - Drawing at 1080 x 1920: the film was drawn at 540 x 960 and enlarged.
 - What real viewers think of a film.
 
