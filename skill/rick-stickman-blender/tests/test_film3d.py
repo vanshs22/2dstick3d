@@ -35,6 +35,7 @@ class T(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             run = lambda *a: subprocess.run(['ffmpeg', '-y', '-v', 'error', *a], check=True); run('-f', 'lavfi', '-i', 'testsrc2=s=270x480:r=30:d=2', '-pix_fmt', 'yuv420p', d + '/in.mp4'); run('-f', 'lavfi', '-i', 'anullsrc=r=48000', '-t', '2', d + '/mix.wav'); fc.words([dict(t0=0, t1=1, text='a', words=[dict(w='a', t0=0, t1=1)])], d)
             v = fc.animatic([dict(id='a', start=0, duration=1, transition='cut'), dict(id='b', start=1, duration=1, transition='dissolve')], d, d, 2, d + '/in.mp4'); self.assertEqual(fc.standing(v), [])
+            v3 = fc.animatic([dict(id='a', start=0, duration=.7, transition='cut'), dict(id='b', start=.7, duration=20 / 30, transition='dissolve'), dict(id='c', start=.7 + 20 / 30, duration=19 / 30, transition='cut')], d, d, 2, d + '/in.mp4'); self.assertEqual(fc.standing(v3), [])   # a cut whose length in seconds rounds up
             self.assertEqual(int(subprocess.run(['ffprobe', '-v', 'error', '-count_frames', '-show_entries', 'stream=nb_read_frames', '-select_streams', 'v', '-of', 'csv=p=0', v], capture_output=True, text=True).stdout), 60)
 
     def test_no_film_grain(self):

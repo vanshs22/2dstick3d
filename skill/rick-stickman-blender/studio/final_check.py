@@ -6,7 +6,7 @@
 4 panel      PANEL_TIMELINE.md for ten viewers who know nothing (rick-stickman-3d/references/VIEWER_PANEL.md), and the hook checks that need no viewer
 5 measure    ricks-clips-check: light, colour, timing and sound against ten originals. Numbers about MOTION mean nothing on stills and are listed apart
 Writes final_check.json; exit 1 on a fault. It cannot say that the film is good: look at the frames, listen to the sound, read the panel."""
-import json, os, re, subprocess, sys, wave
+import math, json, os, re, subprocess, sys, wave
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '../../..')); FPS = 30; SR = 48000
 TENSE = re.compile(r"[?!]|\b(never|only|why|how|first|last|secret|truth|nobody|every|accident|mistake|insult|lie|cut|killed|died|ordered|own|against)\b", re.I)
@@ -73,7 +73,7 @@ def grade(film):
 def animatic(S, stills, out, total, film=None):
     """film: the drawn video in place of the stills; a shot that dissolves away holds its last picture for that long. A blend begins with nothing of the new picture in it, so it begins on the last moving frame: begun one later, that frame would stand twice"""
     a, f, D = [], [], .28; cur = None; name = 'film' if film else 'animatic'
-    for i, s in enumerate(S): d = round((s['start'] + s['duration']) * FPS) / FPS - round(s['start'] * FPS) / FPS + (D if i + 1 < len(S) and S[i + 1]['transition'] in XF else 0); k0 = round(s['start'] * FPS); k1 = round((s['start'] + s['duration']) * FPS); cut = f"setpts=PTS-STARTPTS,trim=end_frame={k1 - k0},tpad=stop_mode=clone:stop_duration={D},trim=duration={d:.4f}," if film else ''; a += ['-ss', f'{max(0, k0 - .5) / FPS:.4f}', '-t', f'{(k1 - k0 + 1) / FPS:.4f}', '-i', film] if film else ['-loop', 1, '-framerate', FPS, '-t', f'{d:.4f}', '-i', f"{stills}/{s['id']}.png"]; f.append(f'[{i}:v]{cut}scale=1080:1920:flags=lanczos,setsar=1,format=yuv420p{f",tpad=start=1:start_mode=clone" if i and s["transition"] in XF else ""},settb=1/{FPS}[p{i}]')
+    for i, s in enumerate(S): d = round((s['start'] + s['duration']) * FPS) / FPS - round(s['start'] * FPS) / FPS + (D if i + 1 < len(S) and S[i + 1]['transition'] in XF else 0); k0 = round(s['start'] * FPS); k1 = round((s['start'] + s['duration']) * FPS); cut = f"setpts=PTS-STARTPTS,trim=end_frame={k1 - k0},tpad=stop_mode=clone:stop_duration={D},trim=end_frame={math.ceil(d * FPS - .001)}," if film else ''; a += ['-ss', f'{max(0, k0 - .5) / FPS:.4f}', '-t', f'{(k1 - k0 + 1) / FPS:.4f}', '-i', film] if film else ['-loop', 1, '-framerate', FPS, '-t', f'{d:.4f}', '-i', f"{stills}/{s['id']}.png"]; f.append(f'[{i}:v]{cut}scale=1080:1920:flags=lanczos,setsar=1,format=yuv420p{f",tpad=start=1:start_mode=clone" if i and s["transition"] in XF else ""},settb=1/{FPS}[p{i}]')
     cur = 'p0'
     for i, s in enumerate(S[1:], 1): t = round(s['start'] * FPS) / FPS; f.append(f'[{cur}][p{i}]xfade=transition={XF[s["transition"]]}:duration={D + 1 / FPS:.4f}:offset={t - 1 / FPS:.4f}[q{i}]' if s['transition'] in XF else f'[{cur}][p{i}]concat=n=2:v=1:a=0,settb=1/{FPS}[q{i}]'); cur = f'q{i}'
     f.append(f"[{cur}]{grade(film) + ',' if film else ''}ass={out}/words.ass[v]"); ff(*a, '-i', f'{out}/mix.wav', '-filter_complex', ';'.join(f), '-map', '[v]', '-map', f'{len(S)}:a', '-c:v', 'libx264', '-preset', 'medium' if film else 'veryfast', '-crf', 18 if film else 19, '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-t', f'{total:.3f}', f'{out}/{name}.mp4'); return f'{out}/{name}.mp4'
