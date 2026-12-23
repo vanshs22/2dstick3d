@@ -37,7 +37,7 @@ def phases(d, scale=1.0):
     h = d.get('hands') or {}; T = [q for q in (h.get('R'), h.get('L')) if q is not None and not isinstance(q, dict)]; tg = T[0] if T else None; kind = (d.get('held') or {}).get('kind'); at = lambda ph: actions.pose(d['action'], ph, target=tg or [d['pos'][0], d['pos'][1], 1], target2=T[1] if len(T) > 1 else None, prop=kind)
     own = at(d['phase']); fix = {k: d[k] for k in ('expr', 'view', 'dir', 'grip') if k in d and d[k] != own.get(k)}; out = [{**at(p), **fix} for p in actions.PH]; out[actions.PH.index(d['phase'])] = d
     for q in out:   # a hand that must touch something keeps nothing in the air when nobody said where the thing is
-        if len(T) == 1 and not isinstance((q.get('hands') or {}).get('L', {}), dict): q['hands'] = {'R': q['hands']['R']}   # staged with one hand on it
+        if len(T) == 1 and 'R' in (q.get('hands') or {}) and not isinstance(q['hands'].get('L', {}), dict): q['hands'] = {'R': q['hands']['R']}   # staged with one hand on it
         if len(T) == 1 and q is not d and isinstance((q.get('hands') or {}).get('R'), dict): x, y = q['hands']['R']['local'][:2]; q['hands'] = {**q['hands'], 'R': {**q['hands']['R'], 'local': [x, min(y, .8 * (tg[2] - (list(d['pos']) + [0])[2]) / scale)]}}   # it comes up from below: on its way down past a child's shoulder the arm would swing right round
         if tg is None and any(not isinstance(v, dict) for v in (q.get('hands') or {}).values()): q.pop('hands')
     return out
@@ -81,4 +81,5 @@ if __name__ == '__main__':
     m, _ = track(S('c', 3, 1, still=.85), 'm', man('main')); assert abs(m[26]['mix'][0]['R']['local'][1] * (1 - m[26]['mix'][2]) + m[26]['mix'][1]['R']['local'][1] * m[26]['mix'][2] - 1.0) < .06, 'the still is the staged pose'
     w, _ = track(S('d', 0, 1), 'w', dict(act='walk', pos=[0, 0, 0], face=[9, 0])); assert abs(w[15]['pos'][0]) < .02 and abs(w[30]['pos'][0] - w[0]['pos'][0] - STEP) < .02
     p, _ = track(S('e', 0, 1), 'p', dict(act='push', pos=[0, 0, 0], face=[1, 0])); assert p[5]['pace'] < .5 < w[5]['pace'], 'nobody bounces at a table'
+    track(S('f', 0, 1), 'l', dict(act='idle', action='point', phase='main', hands=dict(L=[-.4, 0, .9]), pos=[0, 0, 0], face=[-1, 0]))   # pointing with the left hand
     g, on = weights([[0, 'a'], [.5, 'b', .2, 'line']], .6); assert abs(g[1] - .5) < 1e-6 and abs(sum(g) - 1) < 1e-6 and on == 1 and weights([[0, 'a'], [.1, 'b']], .05)[1] == 0; print('motion ok')
