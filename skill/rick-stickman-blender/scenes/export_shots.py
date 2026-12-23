@@ -175,11 +175,11 @@ def free(sc, a, q):
 
 def travel(sc, s, a):
     """a camera with several framings (studio/camera_path.py), creeping less where something is in the way. Returns the manifest fields"""
-    sys.path.insert(0, os.path.join(H, '..', 'studio')); import camera_path as cp; K = s.get('camera_path')
+    sys.path.insert(0, os.path.join(H, '..', 'studio')); import camera_path as cp; q = s['camera']; K = s.get('camera_path') or ([dict(t=0, **{k: q[k] for k in ('loc', 'tgt', 'lens', 'focus')})] if s.get('movement') == 'none' and not s.get('camera_end') and not s.get('still') else None)   # one framing creeps like the others
     if not K: return {}
     import motion; who = str(s.get('subject')).split('#')[0]; d = s['characters'].get(who); off = None
     if d and d.get('act') in motion.WALK and not d.get('seat'): off = [[a - b for a, b in zip(q['pos'][:2], d['pos'])] for q in motion.track(s, who, d, d.get('scale', s.get('char_scale', 1.0)))[0]]   # the camera walks with somebody who walks, a little behind
-    for c, go in ((None, .85), (.04, .75), (.015, .6), (.006, .35), (0, .15)):
+    for c, go in ((None, .85), (.06, .8), (.04, .75), (.015, .6), (.006, .35), (0, .15)):
         R = cp.table(K, s['duration'], s.get('settle'), s.get('energy', 3), 1 if int(s['id'][-3:]) % 2 else -1, c)
         if off: R = [[r[0] + go * o[0], r[1] + go * o[1], r[2], r[3] + .94 * o[0], r[4] + .94 * o[1], *r[5:]] for r, o in zip(R, off + off[-1:] * len(R))]
         rows = [[*kit(r[:3]), *kit(r[3:6]), r[6], r[7]] for r in R]; cam = lambda r: dict(eye=r[:3], aim=r[3:6], lens=r[6], roll=0)

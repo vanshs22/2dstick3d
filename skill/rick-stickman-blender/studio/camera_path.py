@@ -7,7 +7,7 @@ S = lambda k: (lambda k: k * k * (3 - 2 * k))(min(1.0, max(0.0, k)))
 
 
 def table(keys, duration, settle=False, energy=3, side=1, creep=None, fps=FPS):
-    c = (.045 + .009 * energy) if creep is None else creep; n = round(duration * fps) + 1; out = []; end = 1.3
+    c = (.08 + .008 * energy) if creep is None else creep; n = round(duration * fps) + 1; out = []; end = 1.3
     size = lambda k: math.dist(k['loc'], k['tgt']) / k['lens']   # how much of the place the frame takes in
     def clock(t):   # creeping time: runs out before the end when the shot must settle
         a = duration - end; return t if not settle or t < a else a + (lambda u: u - u * u / (2 * end))(min(end, t - a))

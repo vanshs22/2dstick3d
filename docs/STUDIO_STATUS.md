@@ -46,7 +46,7 @@ Each was written as a form (`film_spec/<id>/form.py`) and built by the skill. Th
 | `ice_pop` 36.9 s | 21 of 24 | 9.5, 8.6, 7.1, 8.9 | 0, 0 |
 | `dirty_dish` 38.4 s | 20 of 24 | 9.8, 7.9, 9.8, 8.1 | 0, 0 |
 
-Of the 30 measured patterns 23, 23 and 19 hold. Every shot was looked at as a strip of frames. Still seen: the picture is softer than the reference (preview quality), `otis` spends 6 seconds on the spring without a person, the night shot of `ice_pop` has no person for 4 seconds, two shots of `dirty_dish` have little depth. Its low "new pictures per second" was checked frame by frame: no frame is held. Background people do little.
+Of the 30 measured patterns 23, 23 and 19 hold. Every shot was looked at as a strip of frames. Still seen: the picture is softer than the reference (preview quality), `otis` spends 6 seconds on the spring without a person, the night shot of `ice_pop` has no person for 4 seconds, two shots of `dirty_dish` have little depth. The low "new pictures per second" of `dirty_dish` was real: nothing stutters, but the camera crept so slowly in calm shots that the picture looked still. The camera now closes in by at least 7 % a second in every shot (`studio/camera_path.py`), and shots with one framing use the same path as the others. Background people do little.
 
 ## Visually inspected earlier
 

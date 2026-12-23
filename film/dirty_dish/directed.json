@@ -1,6 +1,6 @@
 {
- "key": "6b96fa11443fa761fb229a39e3b16b87c16ca8a7",
- "source": "3902e98daae5fbd31b534d2940ae249b6b6991d4",
+ "key": "34b43e1151ad2b5f9600b6afde4f4750636a2700",
+ "source": "6760940559f7be579dfa8fa79f2a3d025b5af90b",
  "shots": [
   {
    "beat": 0,
@@ -921,6 +921,20 @@
       -0.01,
       2.3
      ]
+    },
+    "nurse": {
+     "expr": "neutral",
+     "act": "talk",
+     "t": 0.4,
+     "pos": [
+      -0.37,
+      5.9,
+      0.0
+     ],
+     "face": [
+      -0.01,
+      2.3
+     ]
     }
    },
    "assets": [
@@ -928,8 +942,8 @@
      "id": "near",
      "kind": "chair",
      "at": [
-      -1.09,
-      -0.94
+      -0.37,
+      -0.58
      ],
      "z": 0.0,
      "yaw": 0,
@@ -938,14 +952,14 @@
    ],
    "cam": {
     "loc": [
-     -1.447,
-     -1.844,
-     1.15
+     -0.49,
+     -1.388,
+     1.141
     ],
     "target": [
-     -0.488,
-     2.67,
-     1.643
+     -0.49,
+     2.669,
+     1.574
     ],
     "lens": 26,
     "fstop": 5.6,
@@ -959,8 +973,8 @@
    "fx": [],
    "to": null,
    "move": "none",
-   "score": -0.82,
-   "note": "rich 0.91 layers 0.75 biggest 0.31 near 0.00 sky 0.00 az 348",
+   "score": -1.85,
+   "note": "rich 0.86 layers 0.50 biggest 0.29 near 0.00 sky 0.00 az 0",
    "spec": {
     "size": "TWO",
     "focus": "helper",
@@ -974,6 +988,13 @@
       "do": "point",
       "expr": "worried",
       "look": "helper"
+     },
+     "nurse": {
+      "do": "talk",
+      "look": null,
+      "spot": "far_left",
+      "expr": "neutral",
+      "extra": true
      }
     },
     "talk": true,
@@ -1023,8 +1044,8 @@
      "id": "near",
      "kind": "chair",
      "at": [
-      -0.85,
-      2.66
+      -0.61,
+      2.9
      ],
      "z": 0.0,
      "yaw": 0,
@@ -1033,12 +1054,12 @@
    ],
    "cam": {
     "loc": [
-     -1.795,
-     2.488,
-     1.241
+     -1.783,
+     2.876,
+     1.112
     ],
     "target": [
-     -0.001,
+     0.017,
      2.383,
      1.21
     ],
@@ -1054,8 +1075,8 @@
    "fx": [],
    "to": null,
    "move": "none",
-   "score": 1.04,
-   "note": "rich 0.89 layers 0.75 biggest 0.23 near 0.00 sky 0.02 az 264",
+   "score": 1.07,
+   "note": "rich 0.93 layers 0.75 biggest 0.24 near 0.03 sky 0.02 az 252",
    "spec": {
     "size": "MCU",
     "focus": "helper",

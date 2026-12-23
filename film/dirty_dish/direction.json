@@ -134,11 +134,12 @@
    "visual_event": "the doctor points at his find and the helper shrugs / then his helper speaks",
    "required_characters": [
     "doctor",
-    "helper"
+    "helper",
+    "nurse"
    ],
    "required_objects": [],
    "environment": "lab",
-   "character_action": "helper: shrug (smirk); doctor: point (worried)",
+   "character_action": "helper: shrug (smirk); doctor: point (worried); nurse: talk (neutral)",
    "object_action": "the doctor points at his find and the helper shrugs",
    "camera_framing": "TWO 26mm -> MCU 24mm",
    "camera_movement": "none -> none",
