@@ -350,9 +350,9 @@ def sink_counter(name='sink_counter', L=3.0):
         x = -L / 2 + .04 + (i + .5) * (L - .08) / int(L / .6); W = (L - .08) / int(L / .6) - .04; R.box((W, .03, .16), (x, -.3, .74), w, bevel=.006); R.box((W, .03, .5), (x, -.3, .38), w, bevel=.006); R.box((W - .14, .016, .36), (x, -.32, .38), _m('wood', '#a5713f', 'panel'), bevel=.006); [R.sph(.018, (x, -.34, q), br) for q in (.74, .58)]
     R.box((L, .02, .6), (0, .35, 1.22), _m('ceramic', '#dfe9e6', 'tiles', bricks=True, scale=.15, bump=.3))
     tr = _m('wood', '#e8dcc0', 'trim'); sky = sbl.principled('sinksky', '#a9d4ee', rough=.8, emit='#bfe0f5', emit_strength=.9)   # a window over the sink: depth, and a reason for the light
-    R.box((1.05, .04, .92), (.2, .5, 2.2), sky); [R.box((.07, .09, 1.02), (.2 + s * .56, .47, 2.2), tr, bevel=.01) for s in (-1, 1)]; [R.box((1.2, .09, .07), (.2, .47, 2.2 + s * .49), tr, bevel=.01) for s in (-1, 1)]; R.box((.04, .06, .92), (.2, .47, 2.2), tr); R.box((1.05, .06, .04), (.2, .47, 2.24), tr); R.box((1.3, .2, .05), (.2, .4, 1.68), tr, bevel=.012)
-    R.cyl(.07, .12, (-.22, .36, 1.77), _m('ceramic', '#b4603c', 'pot'), 'z', r2=.09, seg=20); [R.sph((.05, .03, .09), (-.22 + .05 * math.cos(k * 1.3), .36 + .03 * math.sin(k * 2), 1.9 + .02 * (k % 3)), _m('grass', '#4f8a44', 'leaf', tsize=.2)) for k in range(7)]
-    for s in (-1, 1): R.box((.2, .05, .86), (.2 + s * .72, .44, 2.22), _m('fabric', '#d9c79a', 'curtain'), bevel=.02)
+    R.box((1.05, .03, .92), (.2, .36, 2.2), sky); [R.box((.07, .09, 1.02), (.2 + s * .56, .33, 2.2), tr, bevel=.01) for s in (-1, 1)]; [R.box((1.2, .09, .07), (.2, .33, 2.2 + s * .49), tr, bevel=.01) for s in (-1, 1)]; R.box((.04, .05, .92), (.2, .33, 2.2), tr); R.box((1.05, .05, .04), (.2, .33, 2.24), tr); R.box((1.3, .2, .05), (.2, .28, 1.68), tr, bevel=.012)
+    R.cyl(.07, .12, (-.22, .26, 1.77), _m('ceramic', '#b4603c', 'pot'), 'z', r2=.09, seg=20); [R.sph((.05, .03, .09), (-.22 + .05 * math.cos(k * 1.3), .26 + .03 * math.sin(k * 2), 1.9 + .02 * (k % 3)), _m('grass', '#4f8a44', 'leaf', tsize=.2)) for k in range(7)]
+    for s in (-1, 1): R.box((.2, .05, .86), (.2 + s * .72, .31, 2.22), _m('fabric', '#d9c79a', 'curtain'), bevel=.02)
     R.box((1.1, .22, .035), (-1.0, .27, 1.86), w, bevel=.008)
     for i in range(5): x = -1.45 + i * .22; c = ('#3f7a6a', '#8a4a2a', '#2f5a8a', '#b08a2e', '#6a3a5a')[i]; R.cyl(.06, .17, (x, .27, 1.96), _m('ceramic', c, 'bottle' + str(i), rough=.12), 'z', seg=20); R.cyl(.025, .06, (x, .27, 2.07), _m('wood', '#c08a4e', 'cork'), 'z', seg=12)
     return R.root

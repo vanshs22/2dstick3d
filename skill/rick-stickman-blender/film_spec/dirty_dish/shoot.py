@@ -47,7 +47,7 @@ V = lambda x, y, z: (x, y, z)
 up = (.2, -.08, .16)
 shot(1.15, cam((0, V(-1.35, 1.75, 2.35), V(-.34, 4.6, 1.27), 32), (1.15, V(-1.3, 1.9, 2.3), V(-.36, 4.62, 1.27), 33)),
      [wash([[0, dict(top=list(up))], [.12, dict(top=[0, 0, 0], lean=0), .4, 'in'], [.55, dict(lean=.1), .16, 'out'], [.73, dict(lean=-.055), .15, 'both'], [.9, dict(lean=.02), .1, 'both']], top=list(up))],
-     doctor=man(-.04, 4.36, expr='worried', R=(TOP[0] + .2, TOP[1] - .08, TOP[2] + .12), look=(-.7, 4.7)))
+     doctor=man(-.04, 4.36, expr='worried', R=(TOP[0] + .2, TOP[1] - .08, TOP[2] + .12), L=(TOP[0] + .2, TOP[1] - .08, TOP[2] + .12), look=(-.7, 4.7)))
 # 1b: pull back: the whole mess; he holds the sponge as if he meant it
 sp = (.55, -.38, .3)
 shot(1.15, cam((0, V(.15, 1.45, 1.95), V(-.22, 4.55, 1.22), 33), (1.15, V(.15, 1.25, 1.92), V(-.2, 4.55, 1.2), 31)),
@@ -64,7 +64,7 @@ shot(1.55, cam((0, V(-.55, 3.95, 2.12), V(TOP[0], TOP[1], TOP[2] - .02), 52), (1
 start = (1.0, -.5, .1); arc = (.55, -.3, .75)
 shot(1.55, cam((0, V(.3, 1.2, 1.75), V(-.22, 4.55, 1.3), 30), (1.55, V(.25, 1.3, 1.75), V(-.26, 4.58, 1.3), 31)),
      [wash([[0, dict(loose=list(start), loose_r=0)], [.18, dict(loose=list(arc), loose_r=3.2), .2, 'out'], [.38, dict(loose=[.07, 0, .52], loose_r=6.283), .2, 'in'], [.58, dict(lean=.13), .12, 'out'], [.71, dict(lean=-.07), .13, 'both'], [.85, dict(lean=.02), .12, 'both']], loose=list(start))],
-     doctor=man(.2, 4.2, expr='happy', R=(PX + .52, PY - .45, COUNTER + .66), look=(-1, 3.4)))
+     doctor=man(.2, 4.2, expr='happy', R=(PX + .52, PY - .45, COUNTER + .66), L=(PX + .52, PY - .45, COUNTER + .66), look=(-1, 3.4)))
 # 2c: coat on, case in hand, off to the door
 shot(1.55, cam((0, V(-.2, 1.5, 1.45), V(.7, 4.6, 1.05), 28), (1.55, V(0, 1.55, 1.45), V(.95, 4.7, 1.05), 30)),
      [wash(loose=[.07, 0, .52], loose_r=6.283), door(0, [[0, dict(open=0)], [.25, dict(open=1.5), .35, 'out']])],
