@@ -10,7 +10,9 @@
     2.26
    ],
    "yaw": 0,
-   "opts": {},
+   "opts": {
+    "mould": false
+   },
    "decision": "REUSE",
    "source": "tools/period_assets.py / assets_lib.py"
   },
@@ -20,12 +22,62 @@
    "kind": "petri_dish",
    "location": "dark",
    "at": [
+    0,
+    0
+   ],
+   "yaw": 0,
+   "opts": {
+    "mould": false
+   },
+   "decision": "MODEL",
+   "source": "tools/period_assets.py / assets_lib.py"
+  },
+  {
+   "year": 1928,
+   "id": "dish",
+   "kind": "petri_dish",
+   "location": "back",
+   "at": [
     -1.545,
     2.26
    ],
    "yaw": 0,
-   "opts": {},
+   "opts": {
+    "mould": true
+   },
    "decision": "REUSE",
+   "source": "tools/period_assets.py / assets_lib.py"
+  },
+  {
+   "year": 1928,
+   "id": "wall",
+   "kind": "germ_wall",
+   "location": "back",
+   "at": [
+    0,
+    0
+   ],
+   "yaw": 0,
+   "opts": {
+    "broken": false
+   },
+   "decision": "MODEL",
+   "source": "tools/period_assets.py / assets_lib.py"
+  },
+  {
+   "year": 1943,
+   "id": "bed",
+   "kind": "bed",
+   "location": "ward",
+   "at": [
+    0,
+    0
+   ],
+   "yaw": 0,
+   "opts": {
+    "lies": true
+   },
+   "decision": "MODEL",
    "source": "tools/period_assets.py / assets_lib.py"
   }
  ],
@@ -77,6 +129,81 @@
    "references_needed": true,
    "id": "dish",
    "what": "dish",
+   "importance": "hero",
+   "licence": "project-original"
+  },
+  {
+   "decision": "MODEL",
+   "kind": "petri_dish",
+   "why": "no catalogue asset for a hero object: model it",
+   "steps": [
+    "reference collection (period_reference.json)",
+    "object analysis (parts + how it is constructed)",
+    "silhouette design",
+    "proportion spec (dimensions_m)",
+    "primary geometry",
+    "secondary geometry",
+    "tertiary detail",
+    "material assignment (materials_lib kinds)",
+    "texture work (bump/variation/wear)",
+    "lighting test (asset_sheet.py)",
+    "close-up validation (hero_preview.py)",
+    "multi-angle validation",
+    "export validation (export_assets.py + qa_gates.fix_zfight)"
+   ],
+   "references_needed": true,
+   "id": "dish",
+   "what": "dish",
+   "importance": "hero",
+   "licence": "project-original"
+  },
+  {
+   "decision": "MODEL",
+   "kind": "germ_wall",
+   "why": "no catalogue asset for a hero object: model it",
+   "steps": [
+    "reference collection (period_reference.json)",
+    "object analysis (parts + how it is constructed)",
+    "silhouette design",
+    "proportion spec (dimensions_m)",
+    "primary geometry",
+    "secondary geometry",
+    "tertiary detail",
+    "material assignment (materials_lib kinds)",
+    "texture work (bump/variation/wear)",
+    "lighting test (asset_sheet.py)",
+    "close-up validation (hero_preview.py)",
+    "multi-angle validation",
+    "export validation (export_assets.py + qa_gates.fix_zfight)"
+   ],
+   "references_needed": true,
+   "id": "wall",
+   "what": "wall",
+   "importance": "hero",
+   "licence": "project-original"
+  },
+  {
+   "decision": "MODEL",
+   "kind": "bed",
+   "why": "no catalogue asset for a hero object: model it",
+   "steps": [
+    "reference collection (period_reference.json)",
+    "object analysis (parts + how it is constructed)",
+    "silhouette design",
+    "proportion spec (dimensions_m)",
+    "primary geometry",
+    "secondary geometry",
+    "tertiary detail",
+    "material assignment (materials_lib kinds)",
+    "texture work (bump/variation/wear)",
+    "lighting test (asset_sheet.py)",
+    "close-up validation (hero_preview.py)",
+    "multi-angle validation",
+    "export validation (export_assets.py + qa_gates.fix_zfight)"
+   ],
+   "references_needed": true,
+   "id": "bed",
+   "what": "bed",
    "importance": "hero",
    "licence": "project-original"
   }

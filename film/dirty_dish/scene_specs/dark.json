@@ -22,46 +22,60 @@
    ]
   ]
  },
- "assets": [
-  {
-   "kind": "petri_dish",
-   "at": [
-    -1.545,
-    2.26
-   ],
-   "yaw": 0,
-   "z": 0.92,
-   "opts": {},
-   "subject": false,
-   "clear": 0,
-   "layer": "main_structures"
-  }
- ],
+ "assets": [],
  "shots": [
   {
    "id": "shot_004",
-   "shot": "WS",
+   "shot": "MS",
    "subject": "dish",
-   "purpose": "worse: While he was away, something crept into that dish. A speck of mould.",
+   "purpose": "worse: While he was away, a speck of mould drifted in. And it grew.",
    "camera": {
     "loc": [
-     -1.165,
-     1.407,
-     1.174
+     -0.868,
+     1.328,
+     1.503
     ],
     "target": [
-     -1.555,
-     2.281,
-     1.034
+     -1.545,
+     2.26,
+     0.941
     ],
-    "lens": 20,
-    "fstop": 8,
-    "focus": 0.962
+    "lens": 28,
+    "fstop": 4,
+    "focus": 1.282
    },
    "faces": [],
    "also": [],
-   "assets": [],
-   "narration": "While he was away, something crept into that dish. A speck of mould.",
+   "assets": [
+    {
+     "id": "dish",
+     "kind": "petri_dish",
+     "at": [
+      -1.545,
+      2.26
+     ],
+     "z": 0.92,
+     "yaw": 0,
+     "opts": {
+      "mould": true
+     },
+     "moves": [
+      [
+       0,
+       {
+        "mould": false
+       }
+      ],
+      [
+       0.417,
+       {},
+       0.622,
+       "both"
+      ]
+     ]
+    }
+   ],
+   "narration": "While he was away, a speck of mould drifted in. And it grew.",
    "chars": []
   }
  ],

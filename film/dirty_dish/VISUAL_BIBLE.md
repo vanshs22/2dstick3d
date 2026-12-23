@@ -26,9 +26,10 @@ Checked by: film3d/gate.py and a look at every frame
 Checked by: cast sheet, tools/contacts.py
 
 ## 3. World
-- lab: a hospital laboratory
+- lab: a hospital laboratory before the holiday
 - dark: the same laboratory, empty at night
-- home: a parlour, years later
+- back: the same laboratory, the morning he comes back
+- ward: a sickroom, years later
 
 Checked by: tools/qa_gates.py, film3d/gate.py
 
@@ -45,8 +46,9 @@ Checked by: tools/asset_review.py
 Checked by: film3d/gate.py: plain, soft, tiled, glass
 
 ## 6. Lighting
-- light per place: cool_interior, night, warm_interior
+- light per place: cool_interior, dawn, night, warm_interior
 - sources that exist here: sun, electric bulb, neon (late)
+- places of another year (1943) use their own sources
 
 Checked by: lighting.json
 
@@ -75,7 +77,7 @@ Checked by: tools/contacts.py, studio/craft.py MOTION
 Checked by: studio/period_db.py
 
 ## 10. Story
-- the film is about: One dirty dish has saved more lives than any doctor.
+- the film is about: One man never washed his dish, and it saved millions of lives.
 - feeling at the end: earned
 
 Checked by: studio/direction.py lint

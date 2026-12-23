@@ -90,9 +90,34 @@ def check(T, places=None):
     if not any(p.get('light') in DARK for p in T['places'].values()): E.append(f"no dark place: give one place light='night' or 'dramatic_interior' and play a quiet row there")
     if not any(r.get('hit') for r in R): E.append(f"nothing hits: give one row hit=... ({', '.join(h.rstrip('_') for h in sq.HIT)}) with on='<the word it happens on>'")
     k = sum(sq.CUTS[r['scene']] for r in R); sec = tot / 215 * 60 + .25 * len(R)
-    if k * 60 / sec > 22: E.append(f"{k} pictures in about {sec:.0f} s: at most {int(sec * 22 / 60)}. danger, before_after, discover and hurry have two each: swap one for at_work or one_take")
+    if k * 60 / sec > 22: E.append(f"{k} pictures in about {sec:.0f} s: at most {int(sec * 22 / 60)}. danger, discover, turned and hurry have two each: swap one for at_work or one_take")
     if k * 60 / sec < 10: E.append(f'{k} pictures in about {sec:.0f} s: too few')
+    if T.get('direct'): E += direct(T)
     W.append(f'{tot} words, about {sec:.0f} s, {k} pictures, question at {at("question"):.0%}, answer at {at("answer"):.0%}, {join:.0%} joined sentences'); return E, W
+
+
+MOVES = {'walk', 'run', 'grab', 'carry', 'push', 'pull', 'open', 'close', 'fall', 'drop', 'react', 'gasp', 'cheer', 'operate', 'chop', 'tip_hat', 'point', 'lick'}
+
+
+def direct(T):
+    """directing faults (TALE['direct'] = True): every row shows a change, no picture gives the change away early, the end is not the answer again"""
+    E = []; R = T['rows']; place = None; seen = []
+    for i, r in enumerate(R):
+        n = f"row {i + 1} ({r['part']})"; place = r.get('place') or place or next(iter(T['places'])); here = T['places'][place].get('things', {})
+        if not r.get('was') or not r.get('now') or r['was'] == r['now']: E.append(f"{n}: say what the picture looks like before and after the line: was='...', now='...'")
+        do = {str(r.get(k) or '').partition(':')[0] for k in ('do', 'other_do')}
+        if not (r.get('state') or r.get('hold') or do & MOVES or r['scene'] in ('says', 'pull_out', 'strike', 'turned')): E.append(f"{n}: nothing in it changes: give it state={{...}}, an action that moves something ({', '.join(sorted(MOVES))}) or something to hold")
+        for thing, new in (r.get('state') or {}).items():
+            for j, h in seen + [(i, here)]:
+                for q in h.values():
+                    if thing not in here or q['kind'] != here[thing]['kind']: continue
+                    for k, v in new.items():
+                        if k not in q.get('opts', {}): E.append(f"{n}: '{thing}' becomes {k}={v}, but row {j + 1} does not say how it is before: put opts={{'{k}': ...}} in its place")
+                        elif q['opts'][k] == v: E.append(f"{n}: '{thing}' becomes {k}={v}, but row {j + 1} already shows it so: the change is given away")
+        seen.append((i, here))
+    a, e = (next(r for r in R if r['part'] == p) for p in ('answer', 'echo'))
+    if (a.get('do'), a.get('hold')) == (e.get('do'), e.get('hold')) and a['scene'] != 'pull_out': E.append('the echo row repeats the pose of the answer: end on the thing the film began with, scene=\'loop_end\'')
+    return list(dict.fromkeys(E))
 
 
 def movie(T):

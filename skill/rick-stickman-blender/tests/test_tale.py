@@ -22,8 +22,36 @@ def test_flat_energy_and_unknown_names_are_refused():
     T = form('otis'); T['rows'][1]['behind'] = ['porter']; assert 'behind' in faults(T)   # he stands on a deck, they on the floor
 
 
+def test_a_picture_without_a_change_is_refused():
+    for n in ('ice_pop', 'dirty_dish'): assert form(n)['direct'] is True
+    T = form('dirty_dish'); T['places']['lab']['things']['dish']['opts']['mould'] = True; assert 'given away' in faults(T)
+    T = form('dirty_dish'); T['places']['lab']['things']['dish']['opts'] = {}; assert 'does not say how it is before' in faults(T)
+    T = form('dirty_dish'); T['rows'][3].update(scene='alone', state=None); assert 'nothing in it changes' in faults(T)
+    T = form('dirty_dish'); T['rows'][-1].update(do='hold_up', hold='flask', scene='last_look'); assert 'repeats the pose' in faults(T)
+    T = form('ice_pop'); T['rows'][0].pop('now'); assert "now='...'" in faults(T)
+
+
 def test_every_scene_makes_pictures():
-    for n in sq.SEQ: b = dict(say='a b c d e f g h', who='x', thing='y', other='z', crowd=dict(ids=['x']), energy=4, shows='x turns', i=0, hit='smash', on='c'); S = sq.SEQ[n][2](b); assert S and all(s['size'] and s['event'] for s in S), n
+    for n in sq.SEQ: b = dict(say='a b c d e f g h', who='x', thing='y', other='z', crowd=dict(ids=['x']), energy=4, shows='x turns', i=0, hit='smash', on='c', hold='flask', then_do='cheer'); S = sq.SEQ[n][2](b); assert S and all(s['size'] and s['event'] for s in S), n
+
+
+def test_a_change_happens_in_the_picture():
+    b = dict(say='a b c d e f g h', who='x', thing='y', energy=4, shows='x turns', i=0, on='c', hold='flask', state=dict(y=dict(q=1)), then_do='cheer', do='lie_down')
+    S = sq.SEQ['before_after'][2](b); assert len(S) == 1 and S[0]['turns'] == ('#2', 2.2) and S[0]['state']; assert sq.SEQ['before_after'][2](dict(b, hit='smash'))[0]['turns'][1] < 1   # slow by itself, at once with a hit
+    assert sq.SEQ['pull_out'][2](b)[1]['turns'] is False   # what he holds has already left the glass
+    ill, well = sq.SEQ['turned'][2](b); assert ill['who']['x']['do'] == 'lie_down' and ill['state'] == dict(y=dict(lies=True)) and well['who']['x']['do'] == 'cheer' and well['state'] == dict(y=dict(lies=False)) and 'at' not in well['who']['x']
+
+
+def test_a_lick_brings_the_thing_to_the_mouth():
+    import actions; P = [actions.pose('lick', p, prop='ice_pop') for p in actions.PH]; up = [p['hands']['R']['local'][1] for p in P]
+    assert up[0] < up[1] < up[2] and P[2]['held']['deg'] < P[0]['held']['deg'] and P[2]['held']['kind'] == 'ice_pop'
+
+
+def test_who_lies_down_lies_on_the_bed():
+    import types, numpy as np, auto_direct as ad, actions; box = np.array([[1., 2., 0.], [2.75, 3., 1.]]); P = types.SimpleNamespace(np=np, z=0., at={}, m=dict(stage=(0, 0)), cells=lambda: (np.zeros((1, 2)), np.zeros(1)), box=lambda n: box)
+    for tall in (.68, 1.0):
+        x, y, z = ad.stand(P, 'kid', dict(do='lie_down', at='bed', tall=tall), [], {}); roll = np.radians(actions.pose('lie_down', 'contact', target=[0, 0, 0])['roll']); h = ad.K * tall / 1.2; head = x + 1.27 * h * np.sin(roll)
+        assert abs(head - 1.33) < .02 and x < 2.6 and y == 2.5 and .56 < z < .9   # head on the pillow, feet before the end
 
 
 def test_the_camera_never_jumps():

@@ -1,163 +1,9 @@
 {
- "key": "edcb57a80f72962f49b360bd6074156c6f1c4024",
- "source": "81d302abbab77aa3e51ea06f719e818a4d09254a",
+ "key": "612a883fb6904ea93922bf5ac0e049b3be32c210",
+ "source": "1e940ea733fd5fc6f1c13ea70a38d9e445d75121",
  "shots": [
   {
    "beat": 0,
-   "shot": 0,
-   "place": "morning",
-   "focus": "drink",
-   "box": [
-    [
-     1.303,
-     8.929,
-     0.773
-    ],
-    [
-     1.466,
-     9.092,
-     1.146
-    ]
-   ],
-   "people": {
-    "boy": {
-     "expr": "surprised",
-     "act": "lookSide",
-     "t": 0.3,
-     "action": "look",
-     "phase": "main",
-     "pos": [
-      0.72,
-      8.68,
-      0.031
-     ],
-     "face": [
-      1.384,
-      9.01
-     ]
-    }
-   },
-   "assets": [],
-   "cam": {
-    "loc": [
-     1.384,
-     7.995,
-     1.03
-    ],
-    "target": [
-     1.384,
-     9.01,
-     0.959
-    ],
-    "lens": 40,
-    "fstop": 2.8,
-    "focus_on": [
-     1.384,
-     9.01,
-     0.959
-    ]
-   },
-   "path": [
-    {
-     "size": "CU",
-     "focus": "drink",
-     "cam": {
-      "loc": [
-       1.384,
-       7.995,
-       1.03
-      ],
-      "target": [
-       1.384,
-       9.01,
-       0.959
-      ],
-      "lens": 40.0,
-      "focus_on": [
-       1.384,
-       9.01,
-       0.959
-      ]
-     }
-    },
-    {
-     "size": "MWS",
-     "focus": "boy",
-     "at": 7,
-     "pull": true,
-     "cam": {
-      "loc": [
-       2.622,
-       5.114,
-       0.734
-      ],
-      "target": [
-       0.84,
-       8.767,
-       1.074
-      ],
-      "lens": 32.0,
-      "focus_on": [
-       0.72,
-       8.68,
-       0.895
-      ]
-     }
-    }
-   ],
-   "fx": [
-    {
-     "kind": "glint",
-     "t": 0.25,
-     "on": "drink",
-     "pos": [
-      1.384,
-      9.01,
-      1.052
-     ]
-    }
-   ],
-   "to": null,
-   "move": "none",
-   "score": 1.26,
-   "note": "rich 0.87 layers 0.75 biggest 0.33 near 0.00 sky 0.01 az 0",
-   "spec": {
-    "size": "CU",
-    "focus": "drink",
-    "event": "a glass of red ice stands with a stick in it",
-    "who": {
-     "boy": {
-      "do": "look",
-      "expr": "surprised",
-      "look": "drink"
-     }
-    },
-    "fx": [
-     {
-      "kind": "glint",
-      "t": 0.25,
-      "on": "drink"
-     }
-    ],
-    "sfx": [
-     "bright sting@0.2"
-    ],
-    "path": [
-     {
-      "at": 7,
-      "size": "MWS",
-      "focus": "boy",
-      "also": [
-       "drink"
-      ]
-     }
-    ],
-    "understand": "a glass of red ice stands with a stick in it",
-    "role": "oddity"
-   }
-  },
-  {
-   "beat": 1,
    "shot": 0,
    "place": "yard",
    "focus": "boy",
@@ -199,19 +45,7 @@
      ]
     }
    },
-   "assets": [
-    {
-     "id": "near",
-     "kind": "milk_churn",
-     "at": [
-      0.72,
-      7.6
-     ],
-     "z": 0.028,
-     "yaw": 0,
-     "opts": {}
-    }
-   ],
+   "assets": [],
    "cam": {
     "loc": [
      1.603,
@@ -257,7 +91,7 @@
     {
      "size": "CU",
      "focus": "drink",
-     "at": 6,
+     "at": 7,
      "pull": false,
      "cam": {
       "loc": [
@@ -279,15 +113,27 @@
      }
     }
    ],
-   "fx": [],
+   "fx": [
+    {
+     "kind": "glint",
+     "t": "hit",
+     "on": "drink",
+     "power": 1.18,
+     "pos": [
+      1.384,
+      9.01,
+      1.052
+     ]
+    }
+   ],
    "to": null,
    "move": "none",
    "score": 0.28,
-   "note": "rich 1.02 layers 0.75 biggest 0.21 near 0.00 sky 0.17 az 12",
+   "note": "rich 1.04 layers 0.75 biggest 0.21 near 0.00 sky 0.16 az 12",
    "spec": {
     "size": "MWS",
     "focus": "boy",
-    "event": "the boy stirs a drink on a crate",
+    "event": "the boy stirs a red drink with a stick",
     "who": {
      "boy": {
       "do": "operate",
@@ -295,25 +141,30 @@
       "at": "drink"
      }
     },
-    "fx": [],
+    "fx": [
+     {
+      "kind": "glint",
+      "t": "hit",
+      "on": "drink",
+      "power": 1.18
+     }
+    ],
     "sfx": [
-     "stir spoon@0.2",
-     "stir spoon@1.1"
+     "bright sting@hit"
     ],
     "path": [
      {
-      "at": 6,
+      "at": 7,
       "size": "CU",
       "focus": "drink"
      }
     ],
-    "transition": "dissolve",
-    "understand": "the boy stirs a drink on a crate",
-    "role": "setup"
+    "understand": "the boy stirs a red drink with a stick",
+    "role": "oddity"
    }
   },
   {
-   "beat": 2,
+   "beat": 1,
    "shot": 0,
    "place": "yard",
    "focus": "boy",
@@ -347,20 +198,32 @@
      ]
     }
    },
-   "assets": [],
+   "assets": [
+    {
+     "id": "near",
+     "kind": "milk_churn",
+     "at": [
+      -0.36,
+      5.92
+     ],
+     "z": 0.056,
+     "yaw": 0,
+     "opts": {}
+    }
+   ],
    "cam": {
     "loc": [
-     -1.95,
-     5.625,
-     0.753
+     0.774,
+     3.471,
+     1.492
     ],
     "target": [
-     -0.414,
-     9.073,
-     0.922
+     -0.446,
+     9.211,
+     1.724
     ],
-    "lens": 32,
-    "fstop": 8,
+    "lens": 22,
+    "fstop": 11,
     "focus_on": [
      -0.416,
      9.069,
@@ -369,20 +232,20 @@
    },
    "path": [
     {
-     "size": "WS",
+     "size": "EWS",
      "focus": "boy",
      "cam": {
       "loc": [
-       -1.95,
-       5.625,
-       0.753
+       0.774,
+       3.471,
+       1.492
       ],
       "target": [
-       -0.414,
-       9.073,
-       0.922
+       -0.446,
+       9.211,
+       1.724
       ],
-      "lens": 32.0,
+      "lens": 22.0,
       "focus_on": [
        -0.416,
        9.069,
@@ -393,17 +256,17 @@
     {
      "size": "MS",
      "focus": "boy",
-     "at": 8,
+     "at": 5,
      "pull": false,
      "cam": {
       "loc": [
-       -2.12,
-       6.808,
+       1.323,
+       6.843,
        0.852
       ],
       "target": [
-       -0.326,
-       9.001,
+       -0.416,
+       9.069,
        0.803
       ],
       "lens": 28.0,
@@ -416,25 +279,25 @@
     },
     {
      "size": "CU",
-     "focus": "boy",
-     "at": 15,
+     "focus": "drink",
+     "at": 9,
      "pull": false,
      "cam": {
       "loc": [
-       -2.019,
-       5.469,
-       0.732
+       1.134,
+       8.008,
+       1.031
       ],
       "target": [
-       -0.416,
-       9.069,
-       0.939
+       1.384,
+       9.01,
+       0.959
       ],
       "lens": 40.0,
       "focus_on": [
-       -0.416,
-       9.069,
-       0.919
+       1.384,
+       9.01,
+       0.959
       ]
      }
     }
@@ -443,9 +306,9 @@
    "to": null,
    "move": "none",
    "score": 0.77,
-   "note": "rich 1.01 layers 1.00 biggest 0.23 near 0.00 sky 0.20 az 336",
+   "note": "rich 0.91 layers 1.00 biggest 0.34 near 0.00 sky 0.34 az 12",
    "spec": {
-    "size": "WS",
+    "size": "EWS",
     "focus": "boy",
     "event": "the boy walks off and leaves the glass behind",
     "who": {
@@ -462,18 +325,236 @@
     ],
     "path": [
      {
-      "at": 8,
+      "at": 5,
       "size": "MS",
       "focus": "boy"
      },
      {
-      "at": 15,
+      "at": 9,
       "size": "CU",
-      "focus": "boy"
+      "focus": "drink"
      }
     ],
     "transition": "dissolve",
     "understand": "the boy walks off and leaves the glass behind",
+    "role": "setup"
+   }
+  },
+  {
+   "beat": 2,
+   "shot": 0,
+   "place": "yard",
+   "focus": "boy",
+   "box": [
+    [
+     -0.916,
+     8.819,
+     0.055
+    ],
+    [
+     0.084,
+     9.319,
+     1.32
+    ]
+   ],
+   "people": {
+    "boy": {
+     "expr": "happy",
+     "act": "run",
+     "t": 0.2,
+     "action": "run",
+     "phase": "main",
+     "pos": [
+      -0.416,
+      9.069,
+      0.055
+     ],
+     "face": [
+      0.784,
+      6.469
+     ]
+    }
+   },
+   "assets": [
+    {
+     "id": "near",
+     "kind": "milk_churn",
+     "at": [
+      -0.72,
+      7.72
+     ],
+     "z": 0.029,
+     "yaw": 0,
+     "opts": {}
+    }
+   ],
+   "cam": {
+    "loc": [
+     -1.868,
+     7.071,
+     0.731
+    ],
+    "target": [
+     -0.322,
+     9.002,
+     0.739
+    ],
+    "lens": 24,
+    "fstop": 5.6,
+    "focus_on": [
+     -0.416,
+     9.069,
+     0.919
+    ]
+   },
+   "path": null,
+   "fx": [
+    {
+     "kind": "dust",
+     "t": 0.15,
+     "on": "boy",
+     "power": 0.6,
+     "pos": [
+      -0.416,
+      9.069,
+      0.919
+     ]
+    }
+   ],
+   "to": null,
+   "move": "none",
+   "score": 1.26,
+   "note": "rich 1.00 layers 1.00 biggest 0.25 near 0.00 sky 0.18 az 324",
+   "spec": {
+    "size": "MWS",
+    "focus": "boy",
+    "event": "the boy runs off to play",
+    "who": {
+     "boy": {
+      "do": "run",
+      "expr": "happy"
+     }
+    },
+    "move": "track",
+    "fx": [
+     {
+      "kind": "dust",
+      "t": 0.15,
+      "on": "boy",
+      "power": 0.6
+     }
+    ],
+    "sfx": [
+     "running on grass@0.1"
+    ],
+    "transition": "dissolve",
+    "understand": "the boy runs off to play",
+    "role": "question"
+   }
+  },
+  {
+   "beat": 2,
+   "shot": 1,
+   "place": "yard",
+   "focus": "boy",
+   "box": [
+    [
+     -0.916,
+     8.819,
+     0.463
+    ],
+    [
+     0.084,
+     9.319,
+     1.293
+    ]
+   ],
+   "people": {
+    "boy": {
+     "expr": "happy",
+     "act": "idle",
+     "t": 0.1,
+     "pos": [
+      -0.416,
+      9.069,
+      0.055
+     ],
+     "face": [
+      0.784,
+      6.469
+     ]
+    }
+   },
+   "assets": [
+    {
+     "id": "near",
+     "kind": "milk_churn",
+     "at": [
+      -0.36,
+      7.6
+     ],
+     "z": 0.056,
+     "yaw": 0,
+     "opts": {}
+    }
+   ],
+   "cam": {
+    "loc": [
+     -1.718,
+     6.145,
+     0.71
+    ],
+    "target": [
+     -0.313,
+     9.023,
+     0.878
+    ],
+    "lens": 32,
+    "fstop": 3.2,
+    "focus_on": [
+     -0.416,
+     9.069,
+     0.919
+    ]
+   },
+   "path": null,
+   "fx": [
+    {
+     "kind": "sweat",
+     "t": 0.1,
+     "on": "boy",
+     "pos": [
+      -0.416,
+      9.069,
+      0.919
+     ]
+    }
+   ],
+   "to": null,
+   "move": "none",
+   "score": 1.22,
+   "note": "rich 0.97 layers 1.00 biggest 0.20 near 0.00 sky 0.20 az 336",
+   "spec": {
+    "size": "MCU",
+    "focus": "boy",
+    "event": "the boy has forgotten the glass and laughs",
+    "at": 7,
+    "who": {
+     "boy": {
+      "do": "idle",
+      "expr": "happy"
+     }
+    },
+    "fx": [
+     {
+      "kind": "sweat",
+      "t": 0.1,
+      "on": "boy"
+     }
+    ],
+    "sfx": [],
+    "move": "push",
+    "understand": "the boy runs off to play",
     "role": "question"
    }
   },
@@ -495,226 +576,62 @@
     ]
    ],
    "people": {},
-   "assets": [],
+   "assets": [
+    {
+     "id": "drink",
+     "kind": "soda_glass",
+     "at": [
+      1.384,
+      9.01
+     ],
+     "z": 0.773,
+     "yaw": 0,
+     "opts": {
+      "frozen": false,
+      "empty": false
+     }
+    }
+   ],
    "cam": {
     "loc": [
      1.384,
-     8.217,
-     1.015
+     8.019,
+     1.029
     ],
     "target": [
      1.384,
-     9.016,
-     1.038
+     9.01,
+     0.959
     ],
-    "lens": 20,
-    "fstop": 8,
+    "lens": 28,
+    "fstop": 4,
     "focus_on": [
      1.384,
      9.01,
      0.959
     ]
    },
-   "path": [
-    {
-     "size": "WS",
-     "focus": "drink",
-     "cam": {
-      "loc": [
-       1.384,
-       8.217,
-       1.015
-      ],
-      "target": [
-       1.384,
-       9.016,
-       1.038
-      ],
-      "lens": 20.0,
-      "focus_on": [
-       1.384,
-       9.012,
-       1.038
-      ]
-     }
-    },
-    {
-     "size": "MS",
-     "focus": "drink",
-     "at": 8,
-     "pull": false,
-     "cam": {
-      "loc": [
-       0.938,
-       8.095,
-       1.03
-      ],
-      "target": [
-       1.384,
-       9.01,
-       0.959
-      ],
-      "lens": 28.0,
-      "focus_on": [
-       1.384,
-       9.01,
-       0.959
-      ]
-     }
-    }
-   ],
-   "fx": [
-    {
-     "kind": "snow",
-     "t": 0,
-     "pos": [
-      1.384,
-      8.657,
-      1.5
-     ]
-    }
-   ],
-   "to": null,
-   "move": "none",
-   "score": 1.61,
-   "note": "rich 0.95 layers 0.75 biggest 0.33 near 0.00 sky 0.33 az 0",
-   "spec": {
-    "size": "WS",
-    "focus": "drink",
-    "event": "the glass stands alone in the dark yard",
-    "fx": [
-     {
-      "kind": "snow",
-      "t": 0
-     }
-    ],
-    "sfx": [],
-    "path": [
-     {
-      "at": 8,
-      "size": "MS",
-      "focus": "drink"
-     }
-    ],
-    "transition": "dissolve",
-    "understand": "the glass stands alone in the dark yard",
-    "role": "worse"
-   }
-  },
-  {
-   "beat": 4,
-   "shot": 0,
-   "place": "morning",
-   "focus": "boy",
-   "box": [
-    [
-     0.22,
-     8.43,
-     0.439
-    ],
-    [
-     1.22,
-     8.93,
-     1.269
-    ]
-   ],
-   "people": {
-    "boy": {
-     "expr": "surprised",
-     "act": "lookSide",
-     "t": 0.3,
-     "action": "look",
-     "phase": "main",
-     "pos": [
-      0.72,
-      8.68,
-      0.031
-     ],
-     "face": [
-      1.384,
-      9.01
-     ]
-    }
-   },
-   "assets": [
-    {
-     "id": "near",
-     "kind": "milk_churn",
-     "at": [
-      1.32,
-      8.08
-     ],
-     "z": 0.05,
-     "yaw": 0,
-     "opts": {}
-    }
-   ],
-   "cam": {
-    "loc": [
-     2.496,
-     8.103,
-     0.886
-    ],
-    "target": [
-     0.747,
-     8.763,
-     0.854
-    ],
-    "lens": 24,
-    "fstop": 3.2,
-    "focus_on": [
-     0.72,
-     8.68,
-     0.895
-    ]
-   },
    "path": null,
-   "fx": [
-    {
-     "kind": "shock",
-     "t": 0.15,
-     "on": "boy",
-     "pos": [
-      0.72,
-      8.68,
-      0.995
-     ]
-    }
-   ],
+   "fx": [],
    "to": null,
    "move": "none",
-   "score": 0.98,
-   "note": "rich 1.01 layers 1.00 biggest 0.24 near 0.00 sky 0.24 az 72",
+   "score": 1.28,
+   "note": "rich 0.99 layers 1.00 biggest 0.21 near 0.00 sky 0.14 az 0",
    "spec": {
-    "size": "MCU",
-    "focus": "boy",
-    "event": "the boy finds the glass and his eyes widen",
-    "who": {
-     "boy": {
-      "do": "look",
-      "expr": "surprised",
-      "look": "drink"
-     }
-    },
-    "fx": [
-     {
-      "kind": "shock",
-      "t": 0.15,
-      "on": "boy"
-     }
-    ],
-    "sfx": [
-     "one voice@0.15"
-    ],
+    "size": "MS",
+    "focus": "drink",
+    "event": "the soda stands liquid in the dark yard",
+    "name": "ba3",
+    "move": "none",
     "transition": "dissolve",
-    "understand": "the boy finds the glass and his eyes widen",
+    "understand": "the soda stands liquid in the dark yard",
     "role": "worse"
    }
   },
   {
-   "beat": 4,
+   "beat": 3,
    "shot": 1,
-   "place": "morning",
+   "place": "night",
    "focus": "drink",
    "box": [
     [
@@ -728,37 +645,35 @@
      1.146
     ]
    ],
-   "people": {
-    "boy": {
-     "expr": "surprised",
-     "act": "lookSide",
-     "t": 0.3,
-     "action": "look",
-     "phase": "main",
-     "pos": [
-      0.72,
-      8.68,
-      0.031
-     ],
-     "face": [
+   "people": {},
+   "assets": [
+    {
+     "id": "drink",
+     "kind": "soda_glass",
+     "at": [
       1.384,
       9.01
-     ]
+     ],
+     "z": 0.773,
+     "yaw": 0,
+     "opts": {
+      "frozen": true,
+      "empty": false
+     }
     }
-   },
-   "assets": [],
+   ],
    "cam": {
     "loc": [
      1.384,
-     8.105,
-     1.185
+     8.019,
+     1.029
     ],
     "target": [
      1.384,
      9.01,
      0.959
     ],
-    "lens": 50,
+    "lens": 28,
     "fstop": 4,
     "focus_on": [
      1.384,
@@ -766,46 +681,186 @@
      0.959
     ]
    },
+   "path": null,
+   "fx": [
+    {
+     "kind": "steam",
+     "t": 0.3,
+     "on": "drink",
+     "power": 0.82,
+     "pos": [
+      1.384,
+      9.01,
+      1.146
+     ]
+    }
+   ],
+   "to": null,
+   "move": "none",
+   "score": 0.0,
+   "note": "camera of ba3",
+   "spec": {
+    "size": "MS",
+    "focus": "drink",
+    "event": "ice bulges over the rim and frost covers the glass",
+    "at": 8,
+    "same": "ba3",
+    "state": {
+     "drink": {
+      "frozen": true
+     }
+    },
+    "transition": "dissolve",
+    "fx": [
+     {
+      "kind": "steam",
+      "t": 0.3,
+      "on": "drink",
+      "power": 0.82
+     }
+    ],
+    "sfx": [
+     "steam hiss@0.25"
+    ],
+    "understand": "the soda stands liquid in the dark yard",
+    "role": "worse"
+   }
+  },
+  {
+   "beat": 4,
+   "shot": 0,
+   "place": "morning",
+   "focus": "boy",
+   "box": [
+    [
+     0.46,
+     8.79,
+     0.047
+    ],
+    [
+     1.46,
+     9.29,
+     1.312
+    ]
+   ],
+   "people": {
+    "boy": {
+     "expr": "worried",
+     "act": "pull",
+     "t": 0.6,
+     "roll": -12,
+     "hands": {
+      "R": [
+       1.303,
+       9.04,
+       0.773
+      ],
+      "L": [
+       1.303,
+       9.2,
+       0.713
+      ]
+     },
+     "grip": "fist",
+     "action": "pull",
+     "phase": "contact",
+     "pos": [
+      0.96,
+      9.04,
+      0.047
+     ],
+     "face": [
+      1.384,
+      9.01
+     ]
+    }
+   },
+   "assets": [
+    {
+     "id": "drink",
+     "kind": "soda_glass",
+     "at": [
+      1.384,
+      9.01
+     ],
+     "z": 0.773,
+     "yaw": 0,
+     "opts": {
+      "frozen": true,
+      "empty": false
+     }
+    },
+    {
+     "id": "near",
+     "kind": "milk_churn",
+     "at": [
+      1.08,
+      7.96
+     ],
+     "z": 0.056,
+     "yaw": 0,
+     "opts": {}
+    }
+   ],
+   "cam": {
+    "loc": [
+     2.09,
+     7.488,
+     0.881
+    ],
+    "target": [
+     0.96,
+     9.045,
+     0.732
+    ],
+    "lens": 18,
+    "fstop": 5.6,
+    "focus_on": [
+     0.78,
+     9.04,
+     0.911
+    ]
+   },
    "path": [
     {
-     "size": "ECU",
-     "focus": "drink",
+     "size": "MWS",
+     "focus": "boy",
      "cam": {
       "loc": [
-       1.384,
-       8.105,
-       1.185
+       2.09,
+       7.488,
+       0.881
       ],
       "target": [
-       1.384,
-       9.01,
-       0.959
+       0.96,
+       9.045,
+       0.732
       ],
-      "lens": 50.0,
+      "lens": 18.0,
       "focus_on": [
-       1.384,
-       9.01,
-       0.959
+       0.78,
+       9.04,
+       0.911
       ]
      }
     },
     {
-     "size": "MS",
+     "size": "CU",
      "focus": "drink",
-     "at": 9,
-     "pull": true,
+     "at": 7,
+     "pull": false,
      "cam": {
       "loc": [
-       1.158,
-       8.029,
-       1.03
+       1.774,
+       8.046,
+       1.032
       ],
       "target": [
        1.384,
        9.01,
        0.959
       ],
-      "lens": 28.0,
+      "lens": 40.0,
       "focus_on": [
        1.384,
        9.01,
@@ -816,50 +871,52 @@
    ],
    "fx": [
     {
-     "kind": "glint",
-     "t": 0.25,
+     "kind": "debris",
+     "t": "hit",
      "on": "drink",
+     "power": 1.18,
      "pos": [
       1.384,
       9.01,
-      1.052
+      1.146
      ]
     }
    ],
    "to": null,
    "move": "none",
-   "score": 1.3,
-   "note": "rich 0.86 layers 0.75 biggest 0.21 near 0.00 sky 0.00 az 0",
+   "score": 0.72,
+   "note": "rich 0.99 layers 1.00 biggest 0.25 near 0.00 sky 0.25 az 36",
    "spec": {
-    "size": "ECU",
-    "focus": "drink",
-    "event": "ice stands over the rim round the stick",
-    "at": 5,
+    "size": "MWS",
+    "focus": "boy",
+    "event": "the boy tugs at the frozen stick",
     "who": {
      "boy": {
-      "do": "look",
-      "expr": "surprised",
-      "look": "drink"
+      "do": "pull",
+      "expr": "worried",
+      "at": "drink"
      }
     },
     "fx": [
      {
-      "kind": "glint",
-      "t": 0.25,
-      "on": "drink"
+      "kind": "debris",
+      "t": "hit",
+      "on": "drink",
+      "power": 1.18
      }
     ],
     "sfx": [
-     "bright sting@0.2"
+     "rope snap@hit"
     ],
     "path": [
      {
-      "at": 9,
-      "size": "MS",
+      "at": 7,
+      "size": "CU",
       "focus": "drink"
      }
     ],
-    "understand": "the boy finds the glass and his eyes widen",
+    "transition": "dissolve",
+    "understand": "the boy tugs at the frozen stick",
     "role": "worse"
    }
   },
@@ -883,12 +940,22 @@
    "people": {
     "boy": {
      "expr": "surprised",
-     "act": "think",
-     "t": 0.4,
+     "act": "idle",
+     "t": 0.3,
+     "action": "point",
+     "phase": "main",
+     "hands": {
+      "R": [
+       1.313,
+       9.015,
+       0.919
+      ]
+     },
+     "grip": "point",
      "pos": [
-      0.72,
-      8.68,
-      0.031
+      0.96,
+      9.04,
+      0.047
      ],
      "face": [
       1.384,
@@ -896,12 +963,27 @@
      ]
     }
    },
-   "assets": [],
+   "assets": [
+    {
+     "id": "drink",
+     "kind": "soda_glass",
+     "at": [
+      1.384,
+      9.01
+     ],
+     "z": 0.773,
+     "yaw": 0,
+     "opts": {
+      "frozen": true,
+      "empty": false
+     }
+    }
+   ],
    "cam": {
     "loc": [
-     1.384,
-     8.019,
-     1.029
+     1.787,
+     8.107,
+     1.206
     ],
     "target": [
      1.384,
@@ -922,9 +1004,9 @@
      "focus": "drink",
      "cam": {
       "loc": [
-       1.384,
-       8.019,
-       1.029
+       1.787,
+       8.107,
+       1.206
       ],
       "target": [
        1.384,
@@ -946,9 +1028,9 @@
      "pull": false,
      "cam": {
       "loc": [
-       1.152,
-       8.005,
-       1.031
+       1.687,
+       8.02,
+       1.032
       ],
       "target": [
        1.384,
@@ -970,20 +1052,20 @@
      "pull": true,
      "cam": {
       "loc": [
-       2.622,
-       5.114,
-       0.734
+       1.666,
+       6.739,
+       0.932
       ],
       "target": [
-       0.84,
-       8.767,
-       1.074
+       0.961,
+       9.045,
+       0.729
       ],
-      "lens": 32.0,
+      "lens": 24.0,
       "focus_on": [
-       0.72,
-       8.68,
-       0.895
+       0.96,
+       9.04,
+       0.911
       ]
      }
     }
@@ -991,21 +1073,23 @@
    "fx": [],
    "to": null,
    "move": "none",
-   "score": 1.28,
-   "note": "rich 0.99 layers 1.00 biggest 0.21 near 0.00 sky 0.15 az 0",
+   "score": 0.4,
+   "note": "rich 1.03 layers 0.75 biggest 0.31 near 0.00 sky 0.00 az 24",
    "spec": {
     "size": "MS",
     "focus": "drink",
-    "event": "the ice holds the stick tight",
+    "event": "the ice holds the stick tight and the boy points at it",
     "who": {
      "boy": {
-      "do": "think",
+      "do": "point",
       "expr": "surprised",
       "look": "drink"
      }
     },
     "fx": [],
-    "sfx": [],
+    "sfx": [
+     "sleeve whoosh@0.3"
+    ],
     "path": [
      {
       "at": 3,
@@ -1022,13 +1106,126 @@
      }
     ],
     "transition": "dissolve",
-    "understand": "the ice holds the stick tight",
+    "understand": "the ice holds the stick tight and the boy points at it",
     "role": "you_see"
    }
   },
   {
    "beat": 6,
    "shot": 0,
+   "place": "morning",
+   "focus": "boy",
+   "box": [
+    [
+     0.46,
+     8.79,
+     0.047
+    ],
+    [
+     1.46,
+     9.29,
+     1.312
+    ]
+   ],
+   "people": {
+    "boy": {
+     "expr": "worried",
+     "act": "pull",
+     "t": 0.6,
+     "roll": -12,
+     "hands": {
+      "R": [
+       1.303,
+       9.04,
+       0.773
+      ],
+      "L": [
+       1.303,
+       9.2,
+       0.713
+      ]
+     },
+     "grip": "fist",
+     "action": "pull",
+     "phase": "contact",
+     "pos": [
+      0.96,
+      9.04,
+      0.047
+     ],
+     "face": [
+      1.384,
+      9.01
+     ]
+    }
+   },
+   "assets": [
+    {
+     "id": "drink",
+     "kind": "soda_glass",
+     "at": [
+      1.384,
+      9.01
+     ],
+     "z": 0.773,
+     "yaw": 0,
+     "opts": {
+      "frozen": true,
+      "empty": false
+     }
+    }
+   ],
+   "cam": {
+    "loc": [
+     2.041,
+     6.619,
+     0.448
+    ],
+    "target": [
+     0.968,
+     9.028,
+     0.832
+    ],
+    "lens": 26,
+    "fstop": 7,
+    "focus_on": [
+     0.78,
+     9.04,
+     0.911
+    ]
+   },
+   "path": null,
+   "fx": [],
+   "to": null,
+   "move": "none",
+   "score": 0.67,
+   "note": "rich 0.78 layers 0.75 biggest 0.38 near 0.00 sky 0.38 az 24",
+   "spec": {
+    "size": "LOW",
+    "focus": "boy",
+    "event": "the boy pulls at the stick with both hands",
+    "also": [
+     "drink"
+    ],
+    "who": {
+     "boy": {
+      "do": "pull",
+      "expr": "worried",
+      "at": "drink",
+      "spot": "centre"
+     }
+    },
+    "sfx": [
+     "wood creak@0.1"
+    ],
+    "transition": "cut",
+    "understand": "the boy pulls at the stick with both hands",
+    "role": "answer"
+   }
+  },
+  {
+   "beat": 6,
+   "shot": 1,
    "place": "morning",
    "focus": "boy",
    "box": [
@@ -1045,7 +1242,7 @@
    ],
    "people": {
     "boy": {
-     "expr": "shock",
+     "expr": "grin",
      "act": "idle",
      "hands": {
       "R": {
@@ -1074,19 +1271,60 @@
      ]
     }
    },
-   "assets": [],
+   "assets": [
+    {
+     "id": "drink",
+     "kind": "soda_glass",
+     "at": [
+      1.384,
+      9.01
+     ],
+     "z": 0.773,
+     "yaw": 0,
+     "opts": {
+      "frozen": true,
+      "empty": true
+     },
+     "clock": "s",
+     "moves": [
+      [
+       0,
+       {
+        "empty": false
+       }
+      ],
+      [
+       0.5,
+       {},
+       1.5,
+       "both"
+      ]
+     ]
+    },
+    {
+     "id": "near",
+     "kind": "milk_churn",
+     "at": [
+      -0.24,
+      7.48
+     ],
+     "z": 0.06,
+     "yaw": 0,
+     "opts": {}
+    }
+   ],
    "cam": {
     "loc": [
-     -1.28,
-     6.452,
-     0.7
+     -2.505,
+     6.244,
+     0.649
     ],
     "target": [
-     0.6,
-     9.04,
+     0.67,
+     8.963,
      0.868
     ],
-    "lens": 32,
+    "lens": 45,
     "fstop": 3.2,
     "focus_on": [
      0.6,
@@ -1100,16 +1338,16 @@
      "focus": "boy",
      "cam": {
       "loc": [
-       -1.28,
-       6.452,
-       0.7
+       -2.505,
+       6.244,
+       0.649
       ],
       "target": [
-       0.6,
-       9.04,
+       0.67,
+       8.963,
        0.868
       ],
-      "lens": 32.0,
+      "lens": 45.0,
       "focus_on": [
        0.6,
        9.04,
@@ -1120,18 +1358,18 @@
     {
      "size": "MWS",
      "focus": "boy",
-     "at": 8,
+     "at": 9,
      "pull": true,
      "cam": {
       "loc": [
-       -0.852,
-       7.042,
-       0.721
+       -1.275,
+       8.0,
+       0.715
       ],
       "target": [
-       0.507,
-       9.109,
-       0.729
+       0.649,
+       8.953,
+       0.722
       ],
       "lens": 24.0,
       "focus_on": [
@@ -1145,55 +1383,58 @@
    "fx": [
     {
      "kind": "glint",
-     "t": "#5",
-     "on": "hit",
+     "t": 0.15,
+     "on": "drink",
      "power": 1.2999999999999998,
      "pos": [
-      0.6,
-      9.04,
-      1.075
+      1.384,
+      9.01,
+      0.953
      ]
     }
    ],
    "to": null,
    "move": "none",
-   "score": 0.94,
-   "note": "rich 0.95 layers 1.00 biggest 0.19 near 0.00 sky 0.14 az 324",
+   "score": 1.21,
+   "note": "rich 1.11 layers 1.00 biggest 0.16 near 0.00 sky 0.05 az 312",
    "spec": {
     "size": "MCU",
     "focus": "boy",
     "event": "the boy holds the ice up by its stick",
-    "angle": "front",
+    "at": 5,
     "who": {
      "boy": {
       "do": "hold_up",
-      "expr": "shock",
+      "expr": "grin",
       "hold": "ice_pop",
       "spot": "centre"
+     }
+    },
+    "state": {
+     "drink": {
+      "empty": true
      }
     },
     "fx": [
      {
       "kind": "glint",
-      "t": "#5",
-      "on": "hit",
+      "t": 0.15,
+      "on": "drink",
       "power": 1.2999999999999998
      }
     ],
     "sfx": [
      "big reveal@0",
-     "bright sting@#5"
+     "bright sting@0.15"
     ],
     "path": [
      {
-      "at": 8,
+      "at": 9,
       "size": "MWS",
-      "focus": "boy",
-      "also": []
+      "focus": "boy"
      }
     ],
-    "transition": "cut",
-    "understand": "the boy holds the ice up by its stick",
+    "understand": "the boy pulls at the stick with both hands",
     "role": "answer"
    }
   },
@@ -1409,7 +1650,7 @@
    "to": null,
    "move": "none",
    "score": 1.12,
-   "note": "rich 1.02 layers 0.75 biggest 0.17 near 0.00 sky 0.01 az 288",
+   "note": "rich 1.01 layers 0.75 biggest 0.17 near 0.00 sky 0.01 az 288",
    "spec": {
     "size": "MCU",
     "focus": "son",
@@ -1432,115 +1673,110 @@
   {
    "beat": 8,
    "shot": 0,
-   "place": "home",
-   "focus": "pop",
+   "place": "yard",
+   "focus": "boy",
    "box": [
     [
-     -0.45,
-     1.96,
-     0.624
+     0.46,
+     8.79,
+     0.047
     ],
     [
-     0.55,
-     2.46,
-     1.844
+     1.46,
+     9.29,
+     1.312
     ]
    ],
    "people": {
-    "pop": {
-     "expr": "proud",
-     "act": "idle",
+    "boy": {
+     "expr": "happy",
+     "act": "lean",
+     "roll": 6,
      "hands": {
-      "R": {
-       "local": [
-        0.34,
-        1.05
-       ]
-      }
+      "R": [
+       1.303,
+       9.04,
+       0.773
+      ]
      },
      "grip": "fist",
-     "held": {
-      "kind": "ice_pop",
-      "hand": "R",
-      "deg": 0
-     },
-     "action": "hold_up",
-     "phase": "main",
+     "action": "operate",
+     "phase": "contact",
      "pos": [
-      0.05,
-      2.21,
-      0.024
+      0.96,
+      9.04,
+      0.047
      ],
      "face": [
-      -1.15,
-      -0.39
+      1.384,
+      9.01
      ]
     }
    },
    "assets": [],
    "cam": {
     "loc": [
-     0.05,
-     -0.58,
-     1.088
+     1.603,
+     6.027,
+     0.733
     ],
     "target": [
-     -0.048,
-     2.21,
-     1.234
+     0.963,
+     9.041,
+     0.727
     ],
     "lens": 32,
-    "fstop": 3.2,
+    "fstop": 5.6,
     "focus_on": [
-     0.05,
-     2.21,
-     1.294
+     1.05,
+     9.04,
+     0.911
     ]
    },
    "path": [
     {
-     "size": "MCU",
-     "focus": "pop",
+     "size": "MWS",
+     "focus": "boy",
      "cam": {
       "loc": [
-       0.05,
-       -0.58,
-       1.088
+       1.603,
+       6.027,
+       0.733
       ],
       "target": [
-       -0.048,
-       2.21,
-       1.234
+       0.963,
+       9.041,
+       0.727
       ],
       "lens": 32.0,
       "focus_on": [
-       0.05,
-       2.21,
-       1.294
+       1.05,
+       9.04,
+       0.911
       ]
      }
     },
     {
-     "size": "WS",
-     "focus": "pop",
-     "at": 9,
-     "pull": true,
+     "size": "CU",
+     "focus": "drink",
+     "at": 8,
+     "pull": false,
      "cam": {
       "loc": [
-       -0.725,
-       -1.145,
-       1.014
+       1.841,
+       8.073,
+       1.032
       ],
       "target": [
-       0.051,
-       2.216,
-       1.297
+       1.384,
+       9.01,
+       0.959
       ],
-      "lens": 20.0,
+      "lens": 40.0,
       "focus_on": [
-       0.05,
-       2.21,
-       1.294
+       1.384,
+       9.01,
+       0.959
       ]
      }
     }
@@ -1548,82 +1784,57 @@
    "fx": [
     {
      "kind": "glint",
-     "t": "#17",
-     "on": "hit",
+     "t": "#12",
+     "on": "drink",
      "pos": [
-      0.05,
-      2.21,
-      1.539
+      1.384,
+      9.01,
+      1.052
      ]
     }
    ],
    "to": null,
    "move": "none",
-   "score": 1.05,
-   "note": "rich 0.95 layers 0.50 biggest 0.22 near 0.00 sky 0.00 az 0",
+   "score": 0.28,
+   "note": "rich 1.04 layers 0.75 biggest 0.21 near 0.00 sky 0.16 az 12",
    "spec": {
-    "size": "MCU",
-    "focus": "pop",
-    "event": "the grown inventor holds up an ice pop",
+    "size": "MWS",
+    "focus": "boy",
+    "event": "the boy stirs a red drink with a stick",
     "who": {
-     "pop": {
-      "do": "hold_up",
-      "expr": "proud",
-      "hold": "ice_pop"
+     "boy": {
+      "do": "operate",
+      "expr": "happy",
+      "at": "drink"
      }
     },
     "settle": true,
     "fx": [
      {
       "kind": "glint",
-      "t": "#17",
-      "on": "hit"
+      "t": "#12",
+      "on": "drink"
      }
     ],
     "sfx": [
-     "sleeve whoosh@0.3"
+     "stir spoon@0.2",
+     "stir spoon@1.1",
+     "bright sting@#12"
     ],
     "path": [
      {
-      "at": 9,
-      "size": "WS",
-      "focus": "pop",
-      "also": []
+      "at": 8,
+      "size": "CU",
+      "focus": "drink"
      }
     ],
     "transition": "dissolve",
-    "understand": "the grown inventor holds up an ice pop",
+    "understand": "the boy stirs a red drink with a stick",
     "role": "echo"
    }
   }
  ],
  "things": {
-  "morning": [
-   {
-    "id": "crate",
-    "kind": "crate",
-    "at": [
-     1.68,
-     9.04
-    ],
-    "z": -0.007,
-    "yaw": 0,
-    "opts": {}
-   },
-   {
-    "id": "drink",
-    "kind": "soda_glass",
-    "at": [
-     1.384,
-     9.01
-    ],
-    "z": 0.773,
-    "yaw": 0,
-    "opts": {
-     "frozen": true
-    }
-   }
-  ],
   "yard": [
    {
     "id": "crate",
@@ -1645,7 +1856,10 @@
     ],
     "z": 0.773,
     "yaw": 0,
-    "opts": {}
+    "opts": {
+     "frozen": false,
+     "empty": false
+    }
    }
   ],
   "night": [
@@ -1659,15 +1873,17 @@
     "z": -0.007,
     "yaw": 0,
     "opts": {}
-   },
+   }
+  ],
+  "morning": [
    {
-    "id": "drink",
-    "kind": "soda_glass",
+    "id": "crate",
+    "kind": "crate",
     "at": [
-     1.384,
-     9.01
+     1.68,
+     9.04
     ],
-    "z": 0.773,
+    "z": -0.007,
     "yaw": 0,
     "opts": {}
    }

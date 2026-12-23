@@ -9,32 +9,32 @@
  ],
  "samples": 24,
  "subjects": {
-  "dish": [
-   [
-    -1.675,
-    2.13,
-    0.92
-   ],
-   [
-    -1.415,
-    2.39,
-    0.962
-   ]
-  ],
   "doctor": [
    [
-    -0.094,
-    1.821,
+    -1.47,
+    2.77,
     0.0
    ],
    [
-    0.906,
-    2.321,
+    -0.47,
+    3.27,
     1.86
    ]
   ],
   "doctor#2": [
    [
+    -0.173,
+    2.77,
+    0.0
+   ],
+   [
+    0.867,
+    3.27,
+    1.86
+   ]
+  ],
+  "helper": [
+   [
     -1.47,
     2.77,
     0.0
@@ -43,54 +43,6 @@
     -0.47,
     3.27,
     1.86
-   ]
-  ],
-  "doctor#3": [
-   [
-    -1.47,
-    2.77,
-    0.6
-   ],
-   [
-    -0.47,
-    3.27,
-    1.82
-   ]
-  ],
-  "helper": [
-   [
-    -0.39,
-    2.05,
-    0.3
-   ],
-   [
-    0.37,
-    2.55,
-    1.84
-   ]
-  ],
-  "helper#2": [
-   [
-    -0.51,
-    2.05,
-    0.6
-   ],
-   [
-    0.49,
-    2.55,
-    1.82
-   ]
-  ],
-  "doctor#4": [
-   [
-    -0.51,
-    2.05,
-    0.6
-   ],
-   [
-    0.49,
-    2.55,
-    1.82
    ]
   ]
  },
@@ -103,7 +55,9 @@
    ],
    "yaw": 0,
    "z": 0.92,
-   "opts": {},
+   "opts": {
+    "mould": false
+   },
    "subject": false,
    "clear": 0,
    "layer": "main_structures"
@@ -112,111 +66,9 @@
  "shots": [
   {
    "id": "shot_001",
-   "shot": "CU",
-   "subject": "dish",
-   "purpose": "oddity: One dirty dish has saved more lives than any doctor.",
-   "camera": {
-    "loc": [
-     -2.03,
-     1.593,
-     1.585
-    ],
-    "target": [
-     -1.545,
-     2.26,
-     0.941
-    ],
-    "lens": 28,
-    "fstop": 2.8,
-    "focus": 1.046
-   },
-   "faces": [],
-   "also": [
-    "doctor"
-   ],
-   "assets": [],
-   "narration": "One dirty dish has saved more lives than any doctor.",
-   "chars": [
-    {
-     "id": "doctor",
-     "act": "lookSide",
-     "expr": "surprised",
-     "t": 0.3,
-     "action": "look",
-     "phase": "main",
-     "pos": [
-      -0.85,
-      1.82,
-      0.0
-     ],
-     "face": [
-      -1.545,
-      2.26
-     ]
-    }
-   ]
-  },
-  {
-   "id": "shot_002",
-   "shot": "WS",
-   "subject": "doctor",
-   "purpose": "setup: It belonged to a scientist who left his lab like a teenager leaves his",
-   "camera": {
-    "loc": [
-     -0.309,
-     -1.293,
-     0.99
-    ],
-    "target": [
-     0.407,
-     2.077,
-     1.273
-    ],
-    "lens": 20,
-    "fstop": 8,
-    "focus": 3.451
-   },
-   "faces": [],
-   "also": [],
-   "assets": [
-    {
-     "id": "near",
-     "kind": "chair",
-     "at": [
-      0.71,
-      0.5
-     ],
-     "z": 0.0,
-     "yaw": 0,
-     "opts": {}
-    }
-   ],
-   "narration": "It belonged to a scientist who left his lab like a teenager leaves his bedroom, and went on holiday.",
-   "chars": [
-    {
-     "id": "doctor",
-     "act": "walk",
-     "expr": "happy",
-     "t": 0.25,
-     "action": "walk",
-     "phase": "main",
-     "pos": [
-      0.406,
-      2.071,
-      0.0
-     ],
-     "face": [
-      -1.28,
-      1.734
-     ]
-    }
-   ]
-  },
-  {
-   "id": "shot_003",
    "shot": "MWS",
-   "subject": "doctor#2",
-   "purpose": "question: So how did the washing up become a miracle?",
+   "subject": "doctor",
+   "purpose": "oddity: One man never washed his dish, and it saved millions of lives.",
    "camera": {
     "loc": [
      -0.408,
@@ -233,9 +85,7 @@
     "focus": 3.503
    },
    "faces": [],
-   "also": [
-    "doctor"
-   ],
+   "also": [],
    "assets": [
     {
      "id": "near",
@@ -249,21 +99,27 @@
      "opts": {}
     }
    ],
-   "narration": "So how did the washing up become a miracle?",
+   "narration": "One man never washed his dish, and it saved millions of lives.",
    "chars": [
     {
      "id": "doctor",
-     "act": "idle",
-     "expr": "worried",
+     "act": "push",
+     "expr": "smirk",
+     "t": 0.6,
      "hands": {
       "R": [
        -1.415,
        2.39,
        0.936
+      ],
+      "L": [
+       -1.285,
+       2.298,
+       0.876
       ]
      },
-     "grip": "fist",
-     "action": "grab",
+     "grip": "open",
+     "action": "push",
      "phase": "contact",
      "pos": [
       -0.97,
@@ -278,24 +134,24 @@
    ]
   },
   {
-   "id": "shot_005",
-   "shot": "MCU",
-   "subject": "doctor#3",
-   "purpose": "worse: Then he came home, and stared. Around the mould, every single germ was",
+   "id": "shot_002",
+   "shot": "WS",
+   "subject": "doctor#2",
+   "purpose": "setup: He was a scientist who left his lab like a teenager leaves his bedroom",
    "camera": {
     "loc": [
-     -0.97,
-     0.23,
-     1.064
+     -0.368,
+     -0.346,
+     0.99
     ],
     "target": [
-     -1.068,
-     3.02,
-     1.21
+     0.348,
+     3.026,
+     1.273
     ],
-    "lens": 32,
-    "fstop": 3.2,
-    "focus": 2.798
+    "lens": 20,
+    "fstop": 8,
+    "focus": 3.452
    },
    "faces": [],
    "also": [
@@ -306,100 +162,68 @@
      "id": "near",
      "kind": "chair",
      "at": [
-      -0.85,
-      0.98
+      0.59,
+      1.34
      ],
      "z": 0.0,
      "yaw": 0,
      "opts": {}
     }
    ],
-   "narration": "Then he came home, and stared. Around the mould, every single germ was dead.",
+   "narration": "He was a scientist who left his lab like a teenager leaves his bedroom, and went on holiday.",
    "chars": [
     {
      "id": "doctor",
-     "act": "lookSide",
-     "expr": "shock",
-     "t": 0.3,
-     "action": "look",
+     "act": "walk",
+     "expr": "happy",
+     "t": 0.25,
+     "action": "walk",
      "phase": "main",
+     "hands": {
+      "R": {
+       "local": [
+        0.2,
+        0.62
+       ]
+      }
+     },
+     "grip": "fist",
+     "held": {
+      "kind": "suitcase",
+      "hand": "R",
+      "deg": 0
+     },
      "pos": [
-      -0.97,
+      0.347,
       3.02,
       0.0
      ],
      "face": [
-      -1.545,
-      2.26
+      -1.335,
+      3.02
      ]
     }
    ]
   },
   {
-   "id": "shot_006",
-   "shot": "ECU",
-   "subject": "dish",
-   "purpose": "worse: Then he came home, and stared. Around the mould, every single germ was",
-   "camera": {
-    "loc": [
-     -2.011,
-     1.618,
-     1.561
-    ],
-    "target": [
-     -1.545,
-     2.26,
-     0.941
-    ],
-    "lens": 35,
-    "fstop": 4,
-    "focus": 1.007
-   },
-   "faces": [],
-   "also": [
-    "doctor"
-   ],
-   "assets": [],
-   "narration": "Then he came home, and stared. Around the mould, every single germ was dead.",
-   "chars": [
-    {
-     "id": "doctor",
-     "act": "lookSide",
-     "expr": "shock",
-     "t": 0.3,
-     "action": "look",
-     "phase": "main",
-     "pos": [
-      -0.97,
-      3.02,
-      0.0
-     ],
-     "face": [
-      -1.545,
-      2.26
-     ]
-    }
-   ]
-  },
-  {
-   "id": "shot_007",
-   "shot": "TWO",
+   "id": "shot_003",
+   "shot": "MWS",
    "subject": "helper",
-   "purpose": "worse: He showed it to everyone. \"How nice,\" they said, and went to lunch.",
+   "purpose": "question: So how does a dirty dish save anybody?",
    "camera": {
     "loc": [
-     -0.49,
-     -1.388,
-     1.141
+     -0.408,
+     -0.426,
+     0.986
     ],
     "target": [
-     -0.49,
-     2.669,
-     1.574
+     -1.073,
+     2.701,
+     0.996
     ],
-    "lens": 26,
+    "lens": 24,
     "fstop": 5.6,
-    "focus": 3.721
+    "focus": 3.484
    },
    "faces": [],
    "also": [],
@@ -408,155 +232,31 @@
      "id": "near",
      "kind": "chair",
      "at": [
-      -0.37,
-      -0.58
+      -0.97,
+      0.26
      ],
      "z": 0.0,
      "yaw": 0,
      "opts": {}
     }
    ],
-   "narration": "He showed it to everyone. \"How nice,\" they said, and went to lunch.",
+   "narration": "So how does a dirty dish save anybody?",
    "chars": [
     {
      "id": "helper",
-     "act": "shrug",
-     "expr": "smirk",
-     "t": 0.4,
-     "pos": [
-      -0.01,
-      2.3,
-      0.0
-     ],
-     "face": [
-      -0.97,
-      3.02
-     ]
-    },
-    {
-     "id": "doctor",
-     "act": "point",
+     "act": "lean",
      "expr": "worried",
-     "t": 0.3,
-     "action": "point",
-     "phase": "main",
-     "pos": [
-      -0.97,
-      3.02,
-      0.0
-     ],
-     "face": [
-      -0.01,
-      2.3
-     ]
-    },
-    {
-     "id": "nurse",
-     "act": "talk",
-     "expr": "neutral",
-     "t": 0.4,
-     "pos": [
-      -0.37,
-      5.9,
-      0.0
-     ],
-     "face": [
-      -0.01,
-      2.3
-     ]
-    }
-   ]
-  },
-  {
-   "id": "shot_008",
-   "shot": "MCU",
-   "subject": "helper#2",
-   "purpose": "worse: He showed it to everyone. \"How nice,\" they said, and went to lunch.",
-   "camera": {
-    "loc": [
-     -1.783,
-     2.876,
-     1.112
-    ],
-    "target": [
-     0.017,
-     2.383,
-     1.21
-    ],
-    "lens": 24,
-    "fstop": 3.2,
-    "focus": 1.871
-   },
-   "faces": [],
-   "also": [
-    "helper"
-   ],
-   "assets": [
-    {
-     "id": "near",
-     "kind": "chair",
-     "at": [
-      -0.61,
-      2.9
-     ],
-     "z": 0.0,
-     "yaw": 0,
-     "opts": {}
-    }
-   ],
-   "narration": "He showed it to everyone. \"How nice,\" they said, and went to lunch.",
-   "chars": [
-    {
-     "id": "helper",
-     "act": "talk",
-     "expr": "smirk",
-     "t": 0.3,
-     "action": "speak",
-     "phase": "main",
-     "pos": [
-      -0.01,
-      2.3,
-      0.0
-     ],
-     "face": [
-      -0.97,
-      3.02
-     ]
-    }
-   ]
-  },
-  {
-   "id": "shot_009",
-   "shot": "MS",
-   "subject": "dish",
-   "purpose": "you_see: You see, a germ lives inside a wall. The mould leaks a juice that stop",
-   "camera": {
-    "loc": [
-     -0.868,
-     1.328,
-     1.503
-    ],
-    "target": [
-     -1.545,
-     2.26,
-     0.941
-    ],
-    "lens": 28,
-    "fstop": 4,
-    "focus": 1.282
-   },
-   "faces": [],
-   "also": [
-    "doctor"
-   ],
-   "assets": [],
-   "narration": "You see, a germ lives inside a wall. The mould leaks a juice that stops it building one.",
-   "chars": [
-    {
-     "id": "doctor",
-     "act": "idle",
-     "expr": "neutral",
-     "t": 0.87,
+     "roll": 6,
+     "hands": {
+      "R": [
+       -1.415,
+       2.39,
+       0.936
+      ]
+     },
+     "grip": "fist",
+     "action": "operate",
+     "phase": "contact",
      "pos": [
       -0.97,
       3.02,
@@ -570,119 +270,70 @@
    ]
   },
   {
-   "id": "shot_010",
-   "shot": "MCU",
-   "subject": "doctor#4",
-   "purpose": "answer: So he grew more of it, squeezed out the juice, and named it penicillin",
-   "camera": {
-    "loc": [
-     1.872,
-     -0.291,
-     1.266
-    ],
-    "target": [
-     -0.01,
-     2.3,
-     1.21
-    ],
-    "lens": 32,
-    "fstop": 3.2,
-    "focus": 3.202
-   },
-   "faces": [],
-   "also": [
-    "doctor"
-   ],
-   "assets": [],
-   "narration": "So he grew more of it, squeezed out the juice, and named it penicillin.",
-   "chars": [
-    {
-     "id": "doctor",
-     "act": "idle",
-     "expr": "grin",
-     "hands": {
-      "R": {
-       "local": [
-        0.34,
-        1.05
-       ]
-      }
-     },
-     "grip": "fist",
-     "held": {
-      "kind": "flask",
-      "hand": "R",
-      "deg": 0
-     },
-     "action": "hold_up",
-     "phase": "main",
-     "pos": [
-      -0.01,
-      2.3,
-      0.0
-     ],
-     "face": [
-      1.19,
-      -0.3
-     ]
-    }
-   ]
-  },
-  {
    "id": "shot_013",
-   "shot": "MCU",
-   "subject": "doctor#4",
-   "purpose": "echo: More lives than any doctor: all because one man never washed his dish.",
+   "shot": "MWS",
+   "subject": "doctor",
+   "purpose": "echo: Millions of lives: all because one man never washed his dish.",
    "camera": {
     "loc": [
-     1.751,
-     0.714,
-     1.251
+     -0.408,
+     -0.426,
+     0.986
     ],
     "target": [
-     -0.084,
-     2.218,
-     1.21
+     -1.073,
+     2.701,
+     0.996
     ],
     "lens": 24,
-    "fstop": 3.2,
-    "focus": 2.37
+    "fstop": 5.6,
+    "focus": 3.503
    },
    "faces": [],
-   "also": [
-    "doctor"
+   "also": [],
+   "assets": [
+    {
+     "id": "near",
+     "kind": "chair",
+     "at": [
+      -0.97,
+      0.26
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {}
+    }
    ],
-   "assets": [],
-   "narration": "More lives than any doctor: all because one man never washed his dish.",
+   "narration": "Millions of lives: all because one man never washed his dish.",
    "chars": [
     {
      "id": "doctor",
-     "act": "idle",
-     "expr": "proud",
+     "act": "push",
+     "expr": "smirk",
+     "t": 0.6,
      "hands": {
-      "R": {
-       "local": [
-        0.34,
-        1.05
-       ]
-      }
+      "R": [
+       -1.415,
+       2.39,
+       0.936
+      ],
+      "L": [
+       -1.285,
+       2.298,
+       0.876
+      ]
      },
-     "grip": "fist",
-     "held": {
-      "kind": "flask",
-      "hand": "R",
-      "deg": 0
-     },
-     "action": "hold_up",
-     "phase": "main",
+     "grip": "open",
+     "action": "push",
+     "phase": "contact",
      "pos": [
-      -0.01,
-      2.3,
+      -0.97,
+      3.02,
       0.0
      ],
      "face": [
-      1.19,
-      -0.3
+      -1.545,
+      2.26
      ]
     }
    ]

@@ -1,0 +1,612 @@
+{
+ "id": "back",
+ "template": "env",
+ "theme": "dawn",
+ "seed": 7,
+ "res": [
+  360,
+  640
+ ],
+ "samples": 24,
+ "subjects": {
+  "doctor": [
+   [
+    -1.35,
+    1.57,
+    0.6
+   ],
+   [
+    -0.35,
+    2.07,
+    1.82
+   ]
+  ],
+  "dish": [
+   [
+    -1.675,
+    2.13,
+    0.92
+   ],
+   [
+    -1.415,
+    2.39,
+    0.962
+   ]
+  ],
+  "helper": [
+   [
+    -0.39,
+    2.05,
+    0.3
+   ],
+   [
+    0.37,
+    2.55,
+    1.84
+   ]
+  ],
+  "helper#2": [
+   [
+    -0.51,
+    2.05,
+    0.6
+   ],
+   [
+    0.49,
+    2.55,
+    1.82
+   ]
+  ],
+  "wall": [
+   [
+    -1.691,
+    1.423,
+    0.92
+   ],
+   [
+    -1.345,
+    1.849,
+    1.046
+   ]
+  ],
+  "doctor#2": [
+   [
+    -0.51,
+    2.05,
+    0.6
+   ],
+   [
+    0.49,
+    2.55,
+    1.82
+   ]
+  ]
+ },
+ "assets": [
+  {
+   "kind": "petri_dish",
+   "at": [
+    -1.545,
+    2.26
+   ],
+   "yaw": 0,
+   "z": 0.92,
+   "opts": {
+    "mould": true
+   },
+   "subject": false,
+   "clear": 0,
+   "layer": "main_structures"
+  }
+ ],
+ "shots": [
+  {
+   "id": "shot_005",
+   "shot": "MCU",
+   "subject": "doctor",
+   "purpose": "worse: Then he came home, and stared. All round the mould, the germs were gon",
+   "camera": {
+    "loc": [
+     0.6,
+     3.816,
+     1.081
+    ],
+    "target": [
+     -0.943,
+     1.888,
+     1.21
+    ],
+    "lens": 24,
+    "fstop": 3.2,
+    "focus": 2.596
+   },
+   "faces": [],
+   "also": [],
+   "assets": [
+    {
+     "id": "wall",
+     "kind": "germ_wall",
+     "at": [
+      -1.518,
+      1.677
+     ],
+     "z": 0.92,
+     "yaw": 0,
+     "opts": {
+      "broken": false
+     }
+    },
+    {
+     "id": "near",
+     "kind": "chair",
+     "at": [
+      -0.37,
+      3.26
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {}
+    }
+   ],
+   "narration": "Then he came home, and stared. All round the mould, the germs were gone.",
+   "chars": [
+    {
+     "id": "doctor",
+     "act": "shrug",
+     "expr": "shock",
+     "roll": -9,
+     "action": "react",
+     "phase": "main",
+     "pos": [
+      -0.85,
+      1.82,
+      0.0
+     ],
+     "face": [
+      -1.545,
+      2.26
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_006",
+   "shot": "ECU",
+   "subject": "dish",
+   "purpose": "worse: Then he came home, and stared. All round the mould, the germs were gon",
+   "camera": {
+    "loc": [
+     -1.761,
+     1.245,
+     1.447
+    ],
+    "target": [
+     -1.545,
+     2.26,
+     0.941
+    ],
+    "lens": 50,
+    "fstop": 4,
+    "focus": 1.155
+   },
+   "faces": [],
+   "also": [
+    "doctor"
+   ],
+   "assets": [
+    {
+     "id": "wall",
+     "kind": "germ_wall",
+     "at": [
+      -1.518,
+      1.677
+     ],
+     "z": 0.92,
+     "yaw": 0,
+     "opts": {
+      "broken": false
+     }
+    }
+   ],
+   "narration": "Then he came home, and stared. All round the mould, the germs were gone.",
+   "chars": [
+    {
+     "id": "doctor",
+     "act": "shrug",
+     "expr": "shock",
+     "roll": -9,
+     "action": "react",
+     "phase": "main",
+     "pos": [
+      -0.85,
+      1.82,
+      0.0
+     ],
+     "face": [
+      -1.545,
+      2.26
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_007",
+   "shot": "TWO",
+   "subject": "helper",
+   "purpose": "worse: He showed it to everyone. \"How nice,\" they said, and went to lunch.",
+   "camera": {
+    "loc": [
+     1.735,
+     -2.803,
+     1.163
+    ],
+    "target": [
+     -0.435,
+     2.071,
+     1.733
+    ],
+    "lens": 26,
+    "fstop": 5.6,
+    "focus": 5.394
+   },
+   "faces": [],
+   "also": [],
+   "assets": [
+    {
+     "id": "wall",
+     "kind": "germ_wall",
+     "at": [
+      -1.518,
+      1.677
+     ],
+     "z": 0.92,
+     "yaw": 0,
+     "opts": {
+      "broken": false
+     }
+    },
+    {
+     "id": "near",
+     "kind": "chair",
+     "at": [
+      1.07,
+      -1.78
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {}
+    }
+   ],
+   "narration": "He showed it to everyone. \"How nice,\" they said, and went to lunch.",
+   "chars": [
+    {
+     "id": "helper",
+     "act": "shrug",
+     "expr": "smirk",
+     "t": 0.4,
+     "pos": [
+      -0.01,
+      2.3,
+      0.0
+     ],
+     "face": [
+      -0.85,
+      1.82
+     ]
+    },
+    {
+     "id": "doctor",
+     "act": "point",
+     "expr": "worried",
+     "t": 0.3,
+     "action": "point",
+     "phase": "main",
+     "pos": [
+      -0.85,
+      1.82,
+      0.0
+     ],
+     "face": [
+      -0.01,
+      2.3
+     ]
+    },
+    {
+     "id": "nurse",
+     "act": "talk",
+     "expr": "neutral",
+     "t": 0.4,
+     "pos": [
+      -0.37,
+      5.9,
+      0.0
+     ],
+     "face": [
+      -0.01,
+      2.3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_008",
+   "shot": "MCU",
+   "subject": "helper#2",
+   "purpose": "worse: He showed it to everyone. \"How nice,\" they said, and went to lunch.",
+   "camera": {
+    "loc": [
+     -1.313,
+     -0.627,
+     1.266
+    ],
+    "target": [
+     -0.113,
+     2.346,
+     1.21
+    ],
+    "lens": 32,
+    "fstop": 3.2,
+    "focus": 3.204
+   },
+   "faces": [],
+   "also": [
+    "helper"
+   ],
+   "assets": [
+    {
+     "id": "wall",
+     "kind": "germ_wall",
+     "at": [
+      -1.518,
+      1.677
+     ],
+     "z": 0.92,
+     "yaw": 0,
+     "opts": {
+      "broken": false
+     }
+    },
+    {
+     "id": "near",
+     "kind": "chair",
+     "at": [
+      -1.09,
+      0.26
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {}
+    }
+   ],
+   "narration": "He showed it to everyone. \"How nice,\" they said, and went to lunch.",
+   "chars": [
+    {
+     "id": "helper",
+     "act": "talk",
+     "expr": "smirk",
+     "t": 0.3,
+     "action": "speak",
+     "phase": "main",
+     "pos": [
+      -0.01,
+      2.3,
+      0.0
+     ],
+     "face": [
+      -0.85,
+      1.82
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_009",
+   "shot": "MS",
+   "subject": "wall",
+   "purpose": "you_see: You see, a germ lives inside a wall. The mould leaks a juice that stop",
+   "camera": {
+    "loc": [
+     -0.996,
+     0.463,
+     1.303
+    ],
+    "target": [
+     -1.518,
+     1.636,
+     0.983
+    ],
+    "lens": 20,
+    "fstop": 4,
+    "focus": 1.323
+   },
+   "faces": [],
+   "also": [],
+   "assets": [
+    {
+     "id": "wall",
+     "kind": "germ_wall",
+     "at": [
+      -1.518,
+      1.677
+     ],
+     "z": 0.92,
+     "yaw": 0,
+     "opts": {
+      "broken": true
+     },
+     "moves": [
+      [
+       0,
+       {
+        "broken": false
+       }
+      ],
+      [
+       0.665,
+       {},
+       0.064,
+       "in"
+      ]
+     ]
+    },
+    {
+     "id": "near",
+     "kind": "chair",
+     "at": [
+      -0.97,
+      1.34
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {}
+    }
+   ],
+   "narration": "You see, a germ lives inside a wall. The mould leaks a juice that stops it building one.",
+   "chars": []
+  },
+  {
+   "id": "shot_010",
+   "shot": "MCU",
+   "subject": "doctor#2",
+   "purpose": "answer: So he grew more of it, and named the juice penicillin.",
+   "camera": {
+    "loc": [
+     0.627,
+     -0.695,
+     1.05
+    ],
+    "target": [
+     -0.01,
+     2.3,
+     1.21
+    ],
+    "lens": 32,
+    "fstop": 3.2,
+    "focus": 3.07
+   },
+   "faces": [],
+   "also": [
+    "doctor"
+   ],
+   "assets": [
+    {
+     "id": "wall",
+     "kind": "germ_wall",
+     "at": [
+      -1.518,
+      1.677
+     ],
+     "z": 0.92,
+     "yaw": 0,
+     "opts": {
+      "broken": true
+     }
+    }
+   ],
+   "narration": "So he grew more of it, and named the juice penicillin.",
+   "chars": [
+    {
+     "id": "doctor",
+     "act": "idle",
+     "expr": "grin",
+     "hands": {
+      "R": {
+       "local": [
+        0.34,
+        1.05
+       ]
+      }
+     },
+     "grip": "fist",
+     "held": {
+      "kind": "flask",
+      "hand": "R",
+      "deg": 0
+     },
+     "action": "hold_up",
+     "phase": "main",
+     "pos": [
+      -0.01,
+      2.3,
+      0.0
+     ],
+     "face": [
+      1.19,
+      -0.3
+     ]
+    }
+   ]
+  }
+ ],
+ "cast_dir": "/home/user/2dstick3d/film/dirty_dish/cast",
+ "zfight_fix": false,
+ "zfight": false,
+ "scene_gate": false,
+ "bounds": null,
+ "env": {
+  "kind": "laboratory",
+  "opts": {},
+  "clear": [
+   "chemistry_set_part",
+   "chemistry_set_part.001",
+   "chemistry_set_part.002",
+   "chemistry_set_part.004",
+   "chemistry_set_part.005",
+   "chemistry_set_part.008",
+   "chemistry_set_part.009",
+   "chemistry_set_part.010",
+   "chemistry_set_part.011",
+   "chemistry_set_part.013",
+   "chemistry_set_part.014",
+   "chemistry_set_part.015",
+   "chemistry_set_part.018",
+   "chemistry_set_part.019",
+   "chemistry_set_part.020",
+   "chemistry_set_part.021",
+   "chemistry_set_part.022",
+   "chemistry_set_part.023",
+   "chemistry_set_part.024",
+   "chemistry_set_part.025",
+   "chemistry_set_part.026",
+   "chemistry_set_part.027",
+   "chemistry_set_part.028",
+   "chemistry_set_part.029",
+   "chemistry_set_part.030",
+   "chemistry_set_part.031",
+   "chemistry_set_part.032",
+   "chemistry_set_part.033",
+   "chemistry_set_part.034",
+   "chemistry_set_part.035",
+   "chemistry_set_part.036",
+   "chemistry_set_part.037",
+   "chemistry_set_part.038",
+   "chemistry_set_part.039",
+   "chemistry_set_part.040",
+   "chemistry_set_part.041",
+   "chemistry_set_part.042",
+   "chemistry_set_part.043",
+   "chemistry_set_part.044",
+   "chemistry_set_part.045",
+   "chemistry_set_part.046",
+   "chemistry_set_part.047",
+   "chemistry_set_part.048",
+   "chemistry_set_part.049",
+   "flasks_007.001",
+   "flasks_008.001",
+   "flasks_009.001",
+   "flasks_010.001",
+   "flasks_011.001",
+   "flasks_012.001",
+   "flasks_013.001",
+   "flasks_014.001",
+   "flasks_015.001",
+   "flasks_016.001",
+   "flasks_017.001",
+   "flasks_018.001",
+   "flasks_019.001",
+   "flasks_020.001",
+   "flasks_021.001"
+  ]
+ },
+ "clear_view": false
+}

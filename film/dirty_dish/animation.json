@@ -5,34 +5,64 @@
   "shot_001": {
    "characters": {
     "doctor": {
-     "act": "lookSide",
-     "expr": "surprised",
+     "act": "push",
+     "expr": "smirk",
      "t0": 0.0,
-     "t1": 2.914,
+     "t1": 3.897,
      "anticipation": 0.12,
-     "action": "look",
-     "storyboard_phase": "main",
+     "action": "push",
+     "storyboard_phase": "contact",
      "keys": [
       {
        "frame": 0,
        "act": "idle",
+       "roll": -4,
+       "hands": {
+        "R": {
+         "local": [
+          0.15,
+          0.65
+         ]
+        },
+        "L": {
+         "local": [
+          0.1,
+          0.6
+         ]
+        }
+       },
+       "grip": "open",
        "phase": "anticipation"
       },
       {
-       "frame": 22,
-       "act": "lookSide",
+       "frame": 29,
+       "act": "push",
        "t": 0.3,
        "phase": "main"
       },
       {
-       "frame": 52,
-       "act": "lookSide",
+       "frame": 70,
+       "act": "push",
        "t": 0.6,
+       "hands": {
+        "R": [
+         -1.415,
+         2.39,
+         0.936
+        ],
+        "L": [
+         -1.415,
+         2.39,
+         0.7160000000000001
+        ]
+       },
+       "grip": "open",
        "phase": "contact"
       },
       {
-       "frame": 66,
-       "act": "think",
+       "frame": 88,
+       "act": "push",
+       "t": 0.9,
        "phase": "follow"
       }
      ]
@@ -42,24 +72,31 @@
     "move": "none",
     "ease": "smooth",
     "start": [
-     -2.03,
-     1.593,
-     1.585
+     -0.408,
+     -0.426,
+     0.986
     ],
     "end": [
-     -2.03,
-     1.593,
-     1.585
+     -0.408,
+     -0.426,
+     0.986
     ],
     "end_target": null,
     "end_lens": null
    },
    "objects": [
     {
-     "id": "dish",
-     "event": "a glass dish lies on a crowded bench",
+     "id": "near",
+     "kind": "chair",
+     "state": {},
      "t0": 0.0,
-     "t1": 2.914,
+     "t1": 3.897
+    },
+    {
+     "id": "dish",
+     "event": "the doctor shoves a used dish across the bench and leaves it",
+     "t0": 0.0,
+     "t1": 3.897,
      "ease": "smooth"
     }
    ],
@@ -71,7 +108,7 @@
      "act": "walk",
      "expr": "happy",
      "t0": 0.0,
-     "t1": 5.274,
+     "t1": 5.021,
      "anticipation": 0.12,
      "action": "walk",
      "storyboard_phase": "main",
@@ -83,19 +120,19 @@
        "phase": "anticipation"
       },
       {
-       "frame": 40,
+       "frame": 38,
        "act": "walk",
        "t": 0.25,
        "phase": "main"
       },
       {
-       "frame": 95,
+       "frame": 90,
        "act": "walk",
        "t": 0.5,
        "phase": "contact"
       },
       {
-       "frame": 119,
+       "frame": 113,
        "act": "walk",
        "t": 0.75,
        "phase": "follow"
@@ -107,13 +144,13 @@
     "move": "none",
     "ease": "smooth",
     "start": [
-     -0.309,
-     -1.293,
+     -0.368,
+     -0.346,
      0.99
     ],
     "end": [
-     -0.309,
-     -1.293,
+     -0.368,
+     -0.346,
      0.99
     ],
     "end_target": null,
@@ -125,20 +162,20 @@
      "kind": "chair",
      "state": {},
      "t0": 0.0,
-     "t1": 5.274
+     "t1": 5.021
     }
    ],
    "environment": []
   },
   "shot_003": {
    "characters": {
-    "doctor": {
-     "act": "idle",
+    "helper": {
+     "act": "lean",
      "expr": "worried",
      "t0": 0.0,
-     "t1": 2.268,
+     "t1": 2.203,
      "anticipation": 0.12,
-     "action": "grab",
+     "action": "operate",
      "storyboard_phase": "contact",
      "keys": [
       {
@@ -147,8 +184,8 @@
        "hands": {
         "R": {
          "local": [
-          0.05,
-          0.58
+          0.2,
+          0.6
          ]
         }
        },
@@ -157,21 +194,21 @@
       },
       {
        "frame": 17,
-       "act": "idle",
+       "act": "lean",
        "hands": {
-        "R": {
-         "local": [
-          0.28,
-          0.7
-         ]
-        }
+        "R": [
+         -1.415,
+         2.39,
+         0.936
+        ]
        },
        "grip": "fist",
        "phase": "main"
       },
       {
-       "frame": 41,
-       "act": "idle",
+       "frame": 40,
+       "act": "lean",
+       "roll": 6,
        "hands": {
         "R": [
          -1.415,
@@ -183,15 +220,14 @@
        "phase": "contact"
       },
       {
-       "frame": 51,
+       "frame": 50,
        "act": "idle",
        "hands": {
-        "R": {
-         "local": [
-          0.18,
-          0.72
-         ]
-        }
+        "R": [
+         -1.415,
+         2.39,
+         0.936
+        ]
        },
        "grip": "fist",
        "phase": "follow"
@@ -221,13 +257,13 @@
      "kind": "chair",
      "state": {},
      "t0": 0.0,
-     "t1": 2.268
+     "t1": 2.203
     },
     {
      "id": "dish",
-     "event": "the doctor takes up a forgotten dish",
+     "event": "the helper pokes the dirty dish",
      "t0": 0.0,
-     "t1": 2.268,
+     "t1": 2.203,
      "ease": "smooth"
     }
    ],
@@ -239,14 +275,14 @@
     "move": "none",
     "ease": "smooth",
     "start": [
-     -1.165,
-     1.407,
-     1.174
+     -0.868,
+     1.328,
+     1.503
     ],
     "end": [
-     -1.165,
-     1.407,
-     1.174
+     -0.868,
+     1.328,
+     1.503
     ],
     "end_target": null,
     "end_lens": null
@@ -254,9 +290,18 @@
    "objects": [
     {
      "id": "dish",
-     "event": "the dish lies alone in the dark laboratory",
+     "kind": "petri_dish",
+     "state": {
+      "mould": true
+     },
      "t0": 0.0,
-     "t1": 3.564,
+     "t1": 3.539
+    },
+    {
+     "id": "dish",
+     "event": "the dish lies clean of mould in the moonlight, then green mould has spread in the dish",
+     "t0": 0.0,
+     "t1": 3.539,
      "ease": "smooth"
     }
    ],
@@ -265,34 +310,38 @@
   "shot_005": {
    "characters": {
     "doctor": {
-     "act": "lookSide",
+     "act": "shrug",
      "expr": "shock",
      "t0": 0.0,
-     "t1": 3.05,
+     "t1": 2.144,
      "anticipation": 0.12,
-     "action": "look",
+     "action": "react",
      "storyboard_phase": "main",
      "keys": [
       {
        "frame": 0,
        "act": "idle",
+       "expr": "surprised",
        "phase": "anticipation"
       },
       {
-       "frame": 23,
-       "act": "lookSide",
-       "t": 0.3,
+       "frame": 16,
+       "act": "shrug",
+       "expr": "shock",
+       "roll": -9,
        "phase": "main"
       },
       {
-       "frame": 55,
-       "act": "lookSide",
-       "t": 0.6,
+       "frame": 39,
+       "act": "bounce",
+       "expr": "shock",
+       "roll": -6,
        "phase": "contact"
       },
       {
-       "frame": 69,
-       "act": "think",
+       "frame": 48,
+       "act": "idle",
+       "expr": "worried",
        "phase": "follow"
       }
      ]
@@ -302,25 +351,34 @@
     "move": "none",
     "ease": "smooth",
     "start": [
-     -0.97,
-     0.23,
-     1.064
+     0.6,
+     3.816,
+     1.081
     ],
     "end": [
-     -0.97,
-     0.23,
-     1.064
+     0.6,
+     3.816,
+     1.081
     ],
     "end_target": null,
     "end_lens": null
    },
    "objects": [
     {
+     "id": "wall",
+     "kind": "germ_wall",
+     "state": {
+      "broken": false
+     },
+     "t0": 0.0,
+     "t1": 2.144
+    },
+    {
      "id": "near",
      "kind": "chair",
      "state": {},
      "t0": 0.0,
-     "t1": 3.05
+     "t1": 2.144
     }
    ],
    "environment": []
@@ -328,34 +386,38 @@
   "shot_006": {
    "characters": {
     "doctor": {
-     "act": "lookSide",
+     "act": "shrug",
      "expr": "shock",
      "t0": 0.0,
-     "t1": 1.155,
+     "t1": 1.703,
      "anticipation": 0.12,
-     "action": "look",
+     "action": "react",
      "storyboard_phase": "main",
      "keys": [
       {
        "frame": 0,
        "act": "idle",
+       "expr": "surprised",
        "phase": "anticipation"
       },
       {
-       "frame": 9,
-       "act": "lookSide",
-       "t": 0.3,
+       "frame": 13,
+       "act": "shrug",
+       "expr": "shock",
+       "roll": -9,
        "phase": "main"
       },
       {
-       "frame": 21,
-       "act": "lookSide",
-       "t": 0.6,
+       "frame": 31,
+       "act": "bounce",
+       "expr": "shock",
+       "roll": -6,
        "phase": "contact"
       },
       {
-       "frame": 26,
-       "act": "think",
+       "frame": 38,
+       "act": "idle",
+       "expr": "worried",
        "phase": "follow"
       }
      ]
@@ -365,24 +427,33 @@
     "move": "none",
     "ease": "smooth",
     "start": [
-     -2.011,
-     1.618,
-     1.561
+     -1.761,
+     1.245,
+     1.447
     ],
     "end": [
-     -2.011,
-     1.618,
-     1.561
+     -1.761,
+     1.245,
+     1.447
     ],
     "end_target": null,
     "end_lens": null
    },
    "objects": [
     {
+     "id": "wall",
+     "kind": "germ_wall",
+     "state": {
+      "broken": false
+     },
+     "t0": 0.0,
+     "t1": 1.703
+    },
+    {
      "id": "dish",
      "event": "a clear ring shows round the mould in the dish",
      "t0": 0.0,
-     "t1": 1.155,
+     "t1": 1.703,
      "ease": "smooth"
     }
    ],
@@ -451,19 +522,28 @@
     "move": "none",
     "ease": "smooth",
     "start": [
-     -0.49,
-     -1.388,
-     1.141
+     1.735,
+     -2.803,
+     1.163
     ],
     "end": [
-     -0.49,
-     -1.388,
-     1.141
+     1.735,
+     -2.803,
+     1.163
     ],
     "end_target": null,
     "end_lens": null
    },
    "objects": [
+    {
+     "id": "wall",
+     "kind": "germ_wall",
+     "state": {
+      "broken": false
+     },
+     "t0": 0.0,
+     "t1": 0.95
+    },
     {
      "id": "near",
      "kind": "chair",
@@ -515,19 +595,28 @@
     "move": "none",
     "ease": "smooth",
     "start": [
-     -1.783,
-     2.876,
-     1.112
+     -1.313,
+     -0.627,
+     1.266
     ],
     "end": [
-     -1.783,
-     2.876,
-     1.112
+     -1.313,
+     -0.627,
+     1.266
     ],
     "end_target": null,
     "end_lens": null
    },
    "objects": [
+    {
+     "id": "wall",
+     "kind": "germ_wall",
+     "state": {
+      "broken": false
+     },
+     "t0": 0.0,
+     "t1": 2.569
+    },
     {
      "id": "near",
      "kind": "chair",
@@ -539,35 +628,43 @@
    "environment": []
   },
   "shot_009": {
-   "characters": {
-    "doctor": {
-     "act": "idle",
-     "expr": "neutral",
-     "t0": 0.0,
-     "t1": 4.659,
-     "anticipation": 0.12
-    }
-   },
+   "characters": {},
    "camera": {
     "move": "none",
     "ease": "smooth",
     "start": [
-     -0.868,
-     1.328,
-     1.503
+     -0.996,
+     0.463,
+     1.303
     ],
     "end": [
-     -0.868,
-     1.328,
-     1.503
+     -0.996,
+     0.463,
+     1.303
     ],
     "end_target": null,
     "end_lens": null
    },
    "objects": [
     {
-     "id": "dish",
-     "event": "the camera moves over the dish and shows the clear ring",
+     "id": "wall",
+     "kind": "germ_wall",
+     "state": {
+      "broken": true
+     },
+     "t0": 0.0,
+     "t1": 4.659
+    },
+    {
+     "id": "near",
+     "kind": "chair",
+     "state": {},
+     "t0": 0.0,
+     "t1": 4.659
+    },
+    {
+     "id": "wall",
+     "event": "a fat germ sits safe inside a round brick wall, then the wall has a gap and the germ goes flat",
      "t0": 0.0,
      "t1": 4.659,
      "ease": "smooth"
@@ -581,7 +678,7 @@
      "act": "idle",
      "expr": "grin",
      "t0": 0.0,
-     "t1": 3.532,
+     "t1": 2.87,
      "anticipation": 0.12,
      "action": "hold_up",
      "storyboard_phase": "main",
@@ -601,7 +698,7 @@
        "phase": "anticipation"
       },
       {
-       "frame": 26,
+       "frame": 22,
        "act": "idle",
        "hands": {
         "R": {
@@ -615,7 +712,7 @@
        "phase": "main"
       },
       {
-       "frame": 64,
+       "frame": 52,
        "act": "idle",
        "hands": {
         "R": {
@@ -629,7 +726,7 @@
        "phase": "contact"
       },
       {
-       "frame": 79,
+       "frame": 65,
        "act": "proud",
        "hands": {
         "R": {
@@ -649,81 +746,127 @@
     "move": "none",
     "ease": "smooth",
     "start": [
-     1.872,
-     -0.291,
-     1.266
+     0.627,
+     -0.695,
+     1.05
     ],
     "end": [
-     1.872,
-     -0.291,
-     1.266
-    ],
-    "end_target": null,
-    "end_lens": null
-   },
-   "objects": [],
-   "environment": []
-  },
-  "shot_011": {
-   "characters": {
-    "child": {
-     "act": "talk",
-     "expr": "happy",
-     "t0": 0.0,
-     "t1": 1.53,
-     "anticipation": 0.12,
-     "action": "speak",
-     "storyboard_phase": "main",
-     "keys": [
-      {
-       "frame": 0,
-       "act": "idle",
-       "phase": "anticipation"
-      },
-      {
-       "frame": 11,
-       "act": "talk",
-       "t": 0.3,
-       "phase": "main"
-      },
-      {
-       "frame": 28,
-       "act": "present",
-       "t": 0.4,
-       "phase": "contact"
-      },
-      {
-       "frame": 34,
-       "act": "talk",
-       "t": 0.8,
-       "phase": "follow"
-      }
-     ]
-    }
-   },
-   "camera": {
-    "move": "none",
-    "ease": "smooth",
-    "start": [
-     1.352,
-     -0.714,
-     0.679
-    ],
-    "end": [
-     1.352,
-     -0.714,
-     0.679
+     0.627,
+     -0.695,
+     1.05
     ],
     "end_target": null,
     "end_lens": null
    },
    "objects": [
     {
+     "id": "wall",
+     "kind": "germ_wall",
+     "state": {
+      "broken": true
+     },
+     "t0": 0.0,
+     "t1": 2.87
+    }
+   ],
+   "environment": []
+  },
+  "shot_011": {
+   "characters": {
+    "child": {
+     "act": "idle",
+     "expr": "sad",
+     "t0": 0.0,
+     "t1": 3.53,
+     "anticipation": 0.12,
+     "action": "lie_down",
+     "storyboard_phase": "contact",
+     "keys": [
+      {
+       "frame": 0,
+       "act": "idle",
+       "roll": -78,
+       "view": "front",
+       "dir": 1,
+       "expr": "tired",
+       "phase": "anticipation"
+      },
+      {
+       "frame": 26,
+       "act": "idle",
+       "roll": -78,
+       "view": "front",
+       "dir": 1,
+       "expr": "tired",
+       "phase": "main"
+      },
+      {
+       "frame": 64,
+       "act": "idle",
+       "roll": -78,
+       "view": "front",
+       "dir": 1,
+       "expr": "tired",
+       "phase": "contact"
+      },
+      {
+       "frame": 79,
+       "act": "idle",
+       "roll": -78,
+       "view": "front",
+       "dir": 1,
+       "expr": "tired",
+       "phase": "follow"
+      }
+     ]
+    },
+    "nurse": {
+     "act": "idle",
+     "expr": "worried",
+     "t0": 0.0,
+     "t1": 3.53,
+     "anticipation": 0.12
+    }
+   },
+   "camera": {
+    "move": "none",
+    "ease": "smooth",
+    "start": [
+     1.629,
+     -2.063,
+     1.302
+    ],
+    "end": [
+     1.629,
+     -2.063,
+     1.302
+    ],
+    "end_target": null,
+    "end_lens": null
+   },
+   "objects": [
+    {
+     "id": "bed",
+     "kind": "bed",
+     "state": {
+      "lies": true
+     },
+     "t0": 0.0,
+     "t1": 3.53
+    },
+    {
      "id": "near",
      "kind": "cc0:potted_plant_01",
      "state": {},
      "t0": 0.0,
-     "t1": 1.53
+     "t1": 3.53
+    },
+    {
+     "id": "bed",
+     "event": "a girl lies ill in bed and her mother waits",
+     "t0": 0.0,
+     "t1": 3.53,
+     "ease": "smooth"
     }
    ],
    "environment": []
@@ -734,7 +877,7 @@
      "act": "cheer",
      "expr": "happy",
      "t0": 0.0,
-     "t1": 2.105,
+     "t1": 0.935,
      "anticipation": 0.12,
      "action": "cheer",
      "storyboard_phase": "main",
@@ -747,21 +890,21 @@
        "phase": "anticipation"
       },
       {
-       "frame": 16,
+       "frame": 7,
        "act": "cheer",
        "expr": "happy",
        "t": 0.3,
        "phase": "main"
       },
       {
-       "frame": 38,
+       "frame": 17,
        "act": "cheer",
        "expr": "happy",
        "t": 0.5,
        "phase": "contact"
       },
       {
-       "frame": 47,
+       "frame": 21,
        "act": "bounce",
        "expr": "happy",
        "phase": "follow"
@@ -772,7 +915,7 @@
      "act": "idle",
      "expr": "happy",
      "t0": 0.0,
-     "t1": 2.105,
+     "t1": 0.935,
      "anticipation": 0.12
     }
    },
@@ -780,86 +923,92 @@
     "move": "none",
     "ease": "smooth",
     "start": [
-     -1.524,
-     -0.456,
-     1.098
+     -1.393,
+     -2.038,
+     0.818
     ],
     "end": [
-     -1.524,
-     -0.456,
-     1.098
+     -1.393,
+     -2.038,
+     0.818
     ],
     "end_target": null,
     "end_lens": null
    },
-   "objects": [],
+   "objects": [
+    {
+     "id": "bed",
+     "kind": "bed",
+     "state": {
+      "lies": false
+     },
+     "t0": 0.0,
+     "t1": 0.935
+    }
+   ],
    "environment": []
   },
   "shot_013": {
    "characters": {
     "doctor": {
-     "act": "idle",
-     "expr": "proud",
+     "act": "push",
+     "expr": "smirk",
      "t0": 0.0,
-     "t1": 4.84,
+     "t1": 4.42,
      "anticipation": 0.12,
-     "action": "hold_up",
-     "storyboard_phase": "main",
+     "action": "push",
+     "storyboard_phase": "contact",
      "keys": [
       {
        "frame": 0,
        "act": "idle",
+       "roll": -4,
        "hands": {
         "R": {
          "local": [
-          0.2,
-          0.7
+          0.15,
+          0.65
+         ]
+        },
+        "L": {
+         "local": [
+          0.1,
+          0.6
          ]
         }
        },
-       "grip": "fist",
+       "grip": "open",
        "phase": "anticipation"
       },
       {
-       "frame": 36,
-       "act": "idle",
-       "hands": {
-        "R": {
-         "local": [
-          0.34,
-          1.05
-         ]
-        }
-       },
-       "grip": "fist",
+       "frame": 33,
+       "act": "push",
+       "t": 0.3,
        "phase": "main"
       },
       {
-       "frame": 87,
-       "act": "idle",
+       "frame": 80,
+       "act": "push",
+       "t": 0.6,
        "hands": {
-        "R": {
-         "local": [
-          0.33,
-          1.12
-         ]
-        }
+        "R": [
+         -1.415,
+         2.39,
+         0.936
+        ],
+        "L": [
+         -1.415,
+         2.39,
+         0.7160000000000001
+        ]
        },
-       "grip": "fist",
+       "grip": "open",
        "phase": "contact"
       },
       {
-       "frame": 109,
-       "act": "proud",
-       "hands": {
-        "R": {
-         "local": [
-          0.33,
-          1.08
-         ]
-        }
-       },
-       "grip": "fist",
+       "frame": 99,
+       "act": "push",
+       "t": 0.9,
        "phase": "follow"
       }
      ]
@@ -869,19 +1018,34 @@
     "move": "none",
     "ease": "smooth",
     "start": [
-     1.751,
-     0.714,
-     1.251
+     -0.408,
+     -0.426,
+     0.986
     ],
     "end": [
-     1.751,
-     0.714,
-     1.251
+     -0.408,
+     -0.426,
+     0.986
     ],
     "end_target": null,
     "end_lens": null
    },
-   "objects": [],
+   "objects": [
+    {
+     "id": "near",
+     "kind": "chair",
+     "state": {},
+     "t0": 0.0,
+     "t1": 4.42
+    },
+    {
+     "id": "dish",
+     "event": "the doctor shoves a used dish across the bench and leaves it",
+     "t0": 0.0,
+     "t1": 4.42,
+     "ease": "smooth"
+    }
+   ],
    "environment": []
   }
  }

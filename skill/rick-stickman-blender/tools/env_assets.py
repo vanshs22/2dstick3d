@@ -1,5 +1,5 @@
 """env_assets: structures and props the environment builders need, each built from its real parts (frame, cover, fixings), registered in assets_lib.CATALOGUE.
-   church shop_modern cabin barn windpump lighthouse palm parasol towel rowboat hay_bale luggage bench_lab flasks petri_dish soda_glass blackboard shavings
+   church shop_modern cabin barn windpump lighthouse palm parasol towel rowboat hay_bale luggage bench_lab flasks petri_dish soda_glass germ_wall bed blackboard shavings
    Fronts face -Y, origin on the ground at the centre."""
 import bpy, bmesh, math, random
 from mathutils import Vector
@@ -210,31 +210,58 @@ def flasks(name='flasks', seed=1):
 
 
 def petri_dish(name='petri_dish', r=.13, seed=1, mould=True):
-    """a glass culture dish, larger than life so that it reads: jelly, rows of pale colonies, a furry green mould and the clear ring round it; the lid leans on the rim"""
-    rnd = random.Random(seed); R = Rig(name); g = _m('glass', '#dff0f2', 'glassware'); jelly = _m('plaster', '#d9a24e', 'agar', tsize=.35); col = _m('plaster', '#f3e6c0', 'colony', tsize=.2); fur = _m('grass', '#6f9a7c', 'mould', tsize=.12); m = Vector((r * .38, -r * .3))
+    """a glass culture dish, larger than life so that it reads: jelly, rows of pale colonies, a furry green mould and the clear ring round it; the lid leans on the rim. mould = how far it has grown, 0 (none yet) to 1: every state has the same parts, so between two of them it spreads"""
+    rnd = random.Random(seed); R = Rig(name); g = _m('glass', '#dff0f2', 'glassware'); jelly = _m('plaster', '#d9a24e', 'agar', tsize=.35); col = _m('plaster', '#f3e6c0', 'colony', tsize=.2); fur = _m('grass', '#5f9a6c', 'mould', tsize=.12); m = Vector((r * .3, -r * .22)); q = max(float(mould), .004); up = .0225 if mould else .008   # not grown yet: a speck under the jelly
     R.cyl(r * .95, .016, (0, 0, .014), jelly, 'z', seg=48); R.cyl(r, .008, (0, 0, .004), g, 'z', seg=48); n = 48
-    V = [(q * math.cos(i * math.tau / n), q * math.sin(i * math.tau / n), z) for q, z in ((r, 0), (r, .042), (r * .965, .042), (r * .965, .008)) for i in range(n)]; mesh(R, V, [(k * n + i, k * n + (i + 1) % n, (k + 1) * n + (i + 1) % n, (k + 1) * n + i) for k in range(3) for i in range(n)], g, True)
-    if mould:
-        R.cyl(r * .36, .002, (m.x, m.y, .0225), _m('plaster', '#e9c27c', 'clear', tsize=.35), 'z', seg=40)
-        for k in range(26): a, d = rnd.uniform(0, 6.28), r * .2 * math.sqrt(rnd.random()); R.sph(r * rnd.uniform(.045, .085), (m.x + d * math.cos(a), m.y + d * math.sin(a), .023), fur if k % 5 else col)
-    for k in range(70):
-        a, d = rnd.uniform(0, 6.28), r * .88 * math.sqrt(rnd.random()); x, y = d * math.cos(a), d * math.sin(a)
-        if not mould or math.hypot(x - m.x, y - m.y) > r * .42: R.sph(r * rnd.uniform(.018, .04), (x, y, .021), col)
+    V = [(k * math.cos(i * math.tau / n), k * math.sin(i * math.tau / n), z) for k, z in ((r, 0), (r, .042), (r * .965, .042), (r * .965, .008)) for i in range(n)]; mesh(R, V, [(k * n + i, k * n + (i + 1) % n, (k + 1) * n + (i + 1) % n, (k + 1) * n + i) for k in range(3) for i in range(n)], g, True)
+    R.cyl(r * .56 * q, .002, (m.x, m.y, up), _m('plaster', '#e9c27c', 'clear', tsize=.35), 'z', seg=40)
+    for k in range(34): a, d = rnd.uniform(0, 6.28), r * .26 * math.sqrt(rnd.random()); R.sph(r * rnd.uniform(.05, .095) * q, (m.x + d * q * math.cos(a), m.y + d * q * math.sin(a), up + .0005), fur if k % 6 else col)
+    for k in range(110):
+        a, d = rnd.uniform(0, 6.28), r * .88 * math.sqrt(rnd.random()); x, y = d * math.cos(a), d * math.sin(a); dead = math.hypot(x - m.x, y - m.y) < r * .6 * q
+        R.sph(r * rnd.uniform(.02, .042) * (.02 if dead else 1), (x, y, .008 if dead else .021), col)   # the mould's juice kills what lies near it
+    return R.root
+
+
+def germ_wall(name='germ_wall', r=.16, broken=False, seed=4):
+    """how penicillin works, as a thing to look at: a germ inside its round brick wall; broken=True: the wall has a gap, the bricks lie outside and the germ has gone flat"""
+    rnd = random.Random(seed); R = Rig(name); br = _m('ceramic', '#c8583a', 'brick', rough=.8); g = _m('ceramic', '#8ccf4d', 'germ', rough=.35); w = _m('ceramic', '#ffffff', 'eye', rough=.3); k = _m('plastic', '#17141c', 'pupil'); n = 18; h = r * .24
+    for row in range(3):
+        for i in range(n):
+            a = (i + .5 * (row % 2)) * math.tau / n; gap = broken and -2.35 < math.atan2(math.sin(a), math.cos(a)) < -.8
+            q = r * rnd.uniform(1.2, 1.55) if gap else r; z = h * .5 if gap else h * (row + .5)
+            R.box((r * .32, r * .15, h * .9), (q * math.cos(a), q * math.sin(a), z), br, rot=(0, 0, a + math.pi / 2 + (rnd.uniform(-.9, .9) if gap else 0)), bevel=.006)
+    s = .42 if broken else 1; R.sph((r * (.78 if broken else .66), r * (.78 if broken else .66), r * .8 * s), (0, 0, r * .8 * s), g)
+    for x in (-1, 1): R.sph(r * .17, (x * r * .24, -r * .42, r * (.62 if broken else 1.12)), w); R.sph(r * .075, (x * r * .24, -r * .57, r * (.6 if broken else 1.12)), k)
     return R.root
 
 
 def soda_glass(name='soda_glass', h=.24, col='#e2503a', frozen=False, stick=True, empty=False):
-    """a tumbler of coloured soda with a stirring stick, larger than life; frozen=True: a dome of ice stands over the rim, frost on the glass; empty=True: only the glass, once somebody took out what was in it"""
+    """a tumbler of coloured soda with a stirring stick, larger than life; frozen = 0 (liquid) to 1: a dome of ice stands over the rim, frost on the glass; empty=True: only the glass, once somebody took out what was in it"""
     if empty: stick = False
-    rnd = random.Random(3); R = Rig(name); r = h * .32; g = _m('glass', '#dff0f2', 'glassware'); dr = _m('ceramic', col, 'ice' if frozen else 'soda', rough=.2 if frozen else .12)
+    rnd = random.Random(3); R = Rig(name); r = h * .32; g = _m('glass', '#dff0f2', 'glassware'); dr = _m('ceramic', col, 'soda', rough=.16); q = max(float(frozen), .02)
     if not empty: R.cyl(r * .84, h * .72, (0, 0, h * .4), dr, 'z', r2=r * .95, seg=40)
     R.cyl(r * .9, h * .05, (0, 0, h * .025), g, 'z', seg=40); n = 40
     V = [(q * math.cos(i * math.tau / n), q * math.sin(i * math.tau / n), z) for q, z in ((r * .9, 0), (r * 1.06, h), (r * 1.0, h), (r * .86, h * .05)) for i in range(n)]; mesh(R, V, [(k * n + i, k * n + (i + 1) % n, (k + 1) * n + (i + 1) % n, (k + 1) * n + i) for k in range(3) for i in range(n)], g, True)
-    if frozen and not empty:
-        R.sph((r * .97, r * .97, h * .16), (0, 0, h * .79), dr); fr = _m('ceramic', '#fbe3dc', 'frost', rough=.75); N = 150   # a ragged collar of frost where the ice left the glass, and rime at the foot
-        for z0, z1, q0 in ((.8, .9, .955), (.02, .12, .93)): V = [(r * (q0 + .012 + .08 * (z0 + (z1 - z0) * u)) * math.cos(t), r * (q0 + .012 + .08 * (z0 + (z1 - z0) * u)) * math.sin(t), h * (z0 + (z1 - z0) * u * (.5 + .5 * rnd.random()))) for u in (0, 1) for t in [i * math.tau / N for i in range(N)]]; mesh(R, V, [(i, (i + 1) % N, N + (i + 1) % N, N + i) for i in range(N)], fr, True)
+    if not empty:   # frozen = 0 to 1: the ice swells out of the glass and frost creeps up from the foot and down from the rim. The parts are always there, so it grows
+        R.sph((r * .97 * min(1, .9 + q / 10), r * .97 * min(1, .9 + q / 10), h * .3 * q), (0, 0, h * (.735 + .065 * q)), dr); fr = _m('ceramic', '#fbe3dc', 'frost', rough=.75); N = 150
+        for z0, z1, q0 in ((.9, .72, .955), (.02, .3, .93)): V = [(r * (q0 - .2 * (q <= .02) + .012 + .08 * z) * math.cos(t), r * (q0 - .2 * (q <= .02) + .012 + .08 * z) * math.sin(t), h * z) for u in (0, 1) for t in [i * math.tau / N for i in range(N)] for z in [z0 + (z1 - z0) * q * u * (.35 + .65 * rnd.random())]]; mesh(R, V, [(i, (i + 1) % N, N + (i + 1) % N, N + i) for i in range(N)], fr, True)
     if stick: R.box((h * .075, h * .03, h * 1.15), (r * .12, 0, h * .98), _m('wood', '#d9b27a', 'stick', tsize=.4), rot=(0, .1, 0), bevel=.003)
     return R.root
+
+
+def bed(name='bed', L=1.75, w=.95, lies=False, seed=2):
+    """a sickbed along X, pillow at -X: iron ends, mattress, pillow. lies=True: the blanket is drawn over somebody (auto_direct sets it), else it lies flat"""
+    R = Rig(name); fe = _m('metal', '#e8e2d4', 'bedframe', rough=.4); ma = _m('plaster', '#f1ead9', 'linen', tsize=.6); bl = _m('fabric', '#7f9fb8', 'blanket', tsize=.5); top = .56
+    for s in (-1, 1):
+        H = 1.0 if s < 0 else .82
+        for y in (-1, 1): R.cyl(.028, H, (s * L / 2, y * w / 2, H / 2), fe, 'z', seg=14); R.sph(.045, (s * L / 2, y * w / 2, H), fe)
+        for z in (.42, H - .04): R.cyl(.02, w, (s * L / 2, 0, z), fe, 'y', seg=12)
+        for k in range(5): y = (k - 2) * w / 6; R.cyl(.012, H - .46, (s * L / 2, y, (H - .04 + .42) / 2), fe, 'z', seg=10)
+    for y in (-1, 1): R.box((L, .05, .1), (0, y * w / 2, .38), fe, bevel=.01)
+    R.box((L - .06, w - .04, .2), (0, 0, top - .1), ma, bevel=.05); R.box((.4, w - .2, .13), (-L / 2 + .26, 0, top + .06), ma, bevel=.06)
+    rise = .25 if lies else .035; n, k = 26, 14; x0, x1 = -L / 2 + .58, L / 2 - .05
+    V = [(x0 + (x1 - x0) * i / (n - 1), (j / (k - 1) - .5) * (w + .05), z) for i in range(n) for j in range(k) for e in [abs(2 * j / (k - 1) - 1)] for z in [top - .2 if e == 1 else top + .015 + rise * max(0, 1 - e ** 3) * (1 - .45 * i / (n - 1)) + .008 * math.sin(i * 1.7 + j * 2.3)]]
+    mesh(R, V, [(i * k + j, (i + 1) * k + j, (i + 1) * k + j + 1, i * k + j + 1) for i in range(n - 1) for j in range(k - 1)], bl, True); return R.root
 
 
 def blackboard(name='blackboard', w=2.0, h=1.1, legs=.85):
@@ -284,7 +311,7 @@ def organic(name, blobs, mat, res=.045):
 
 
 FAMILIES = {k: (globals()[k], dim, tags) for k, dim, tags in (('church', (10, 22, 26), 'building background era:any'), ('shop_modern', (7.9, 8, 13), 'building street era:modern'), ('cabin', (6.6, 7, 5), 'building mountain'), ('barn', (10, 13, 9.5), 'building farm'), ('windpump', (2.6, 4, 10.6), 'farm'), ('lighthouse', (10, 5, 19), 'building coast'), ('palm', (6, 6, 7), 'vegetation beach'), ('parasol', (2.9, 2.9, 2.3), 'prop beach'), ('towel', (.9, 1.8, .04), 'prop beach'),
-    ('rowboat', (3.6, 1.4, .8), 'vehicle coast'), ('hay_bale', (1.25, 1.25, 1.25), 'prop farm'), ('luggage', (1, .6, 1), 'prop railway'), ('bench_lab', (3, .75, .92), 'interior laboratory'), ('flasks', (1.3, .3, .3), 'prop laboratory'), ('petri_dish', (.26, .26, .05), 'prop laboratory'), ('soda_glass', (.16, .16, .37), 'prop kitchen'), ('blackboard', (2.1, .1, 1.1), 'interior laboratory'), ('shavings', (2, 2, .06), 'prop workshop'), ('bookcase', (1, .32, 2.1), 'interior'), ('letters', (.4, .4, .2), 'prop office'))}
+    ('rowboat', (3.6, 1.4, .8), 'vehicle coast'), ('hay_bale', (1.25, 1.25, 1.25), 'prop farm'), ('luggage', (1, .6, 1), 'prop railway'), ('bench_lab', (3, .75, .92), 'interior laboratory'), ('flasks', (1.3, .3, .3), 'prop laboratory'), ('petri_dish', (.26, .26, .05), 'prop laboratory'), ('soda_glass', (.16, .16, .37), 'prop kitchen'), ('germ_wall', (.36, .36, .27), 'prop laboratory'), ('bed', (1.85, 1, 1.05), 'interior bedroom'), ('blackboard', (2.1, .1, 1.1), 'interior laboratory'), ('shavings', (2, 2, .06), 'prop workshop'), ('bookcase', (1, .32, 2.1), 'interior'), ('letters', (.4, .4, .2), 'prop office'))}
 def register():
     for k, v in FAMILIES.items(): al.CATALOGUE[k] = v
     return list(FAMILIES)

@@ -3,59 +3,59 @@
   {
    "i": 0,
    "t0": 0.08,
-   "t1": 2.864,
+   "t1": 3.847,
    "delivery": "calm, warm",
    "emphasis": [],
    "pause_after": 0.2
   },
   {
    "i": 1,
-   "t0": 2.914,
-   "t1": 8.138,
+   "t0": 3.897,
+   "t1": 8.868,
    "delivery": "calm, warm",
    "emphasis": [],
    "pause_after": 0.2
   },
   {
    "i": 2,
-   "t0": 8.188,
-   "t1": 10.406,
+   "t0": 8.918,
+   "t1": 11.071,
    "delivery": "curious, even",
    "emphasis": [],
    "pause_after": 0.2
   },
   {
    "i": 3,
-   "t0": 10.456,
-   "t1": 13.97,
+   "t0": 11.121,
+   "t1": 14.61,
    "delivery": "driving, faster",
    "emphasis": [
-    "A"
+    "And"
    ],
    "pause_after": 0.2
   },
   {
    "i": 4,
-   "t0": 14.02,
-   "t1": 18.175,
+   "t0": 14.66,
+   "t1": 18.457,
    "delivery": "driving, faster",
    "emphasis": [
-    "Around"
+    "All"
    ],
    "pause_after": 0.2
   },
   {
    "i": 5,
-   "t0": 18.225,
-   "t1": 21.694,
+   "t0": 18.507,
+   "t1": 21.976,
    "delivery": "hushed, slow",
    "emphasis": [],
    "pause_after": 0.2
   },
   {
    "i": 6,
-   "t0": 21.744,
-   "t1": 26.353,
+   "t0": 22.026,
+   "t1": 26.635,
    "delivery": "hushed, slow",
    "emphasis": [
     "The"
@@ -64,24 +64,26 @@
   },
   {
    "i": 7,
-   "t0": 26.403,
-   "t1": 29.885,
+   "t0": 26.685,
+   "t1": 29.505,
    "delivery": "hushed, slow",
    "emphasis": [],
    "pause_after": 0.2
   },
   {
    "i": 8,
-   "t0": 29.935,
-   "t1": 33.52,
+   "t0": 29.555,
+   "t1": 33.97,
    "delivery": "hushed, slow",
-   "emphasis": [],
+   "emphasis": [
+    "Oxford"
+   ],
    "pause_after": 0.2
   },
   {
    "i": 9,
-   "t0": 33.57,
-   "t1": 37.907,
+   "t0": 34.02,
+   "t1": 37.94,
    "delivery": "curious, even",
    "emphasis": [],
    "pause_after": 0.2
@@ -91,71 +93,71 @@
   "rows": [
    [
     0.0,
-    2.914,
+    3.897,
     4
    ],
    [
-    2.914,
-    8.188,
+    3.897,
+    8.918,
     2
    ],
    [
-    8.188,
-    10.456,
+    8.918,
+    11.121,
     3
    ],
    [
-    10.456,
-    14.02,
+    11.121,
+    14.66,
     1
    ],
    [
-    14.02,
-    17.07,
+    14.66,
+    16.804,
     4
    ],
    [
-    17.07,
-    18.225,
+    16.804,
+    18.507,
     4
    ],
    [
-    18.225,
-    19.175,
+    18.507,
+    19.457,
     2
    ],
    [
-    19.175,
-    21.744,
+    19.457,
+    22.026,
     2
    ],
    [
-    21.744,
-    26.403,
+    22.026,
+    26.685,
     3
    ],
    [
-    26.403,
-    29.935,
+    26.685,
+    29.555,
     5
    ],
    [
-    29.935,
-    31.465,
+    29.555,
+    33.085,
     3
    ],
    [
-    31.465,
-    33.57,
+    33.085,
+    34.02,
     3
    ],
    [
-    33.57,
-    38.41,
+    34.02,
+    38.44,
     3
    ]
   ],
-  "answer": 26.403,
+  "answer": 26.685,
   "mood": "playful",
   "direction": "sparse strings under narration, tempo follows tension; drop out for the reveal line",
   "tension_curve": [
@@ -174,125 +176,146 @@
  "ambience": {
   "lab": "laboratory",
   "dark": "laboratory at night",
-  "home": "parlour"
+  "back": "laboratory",
+  "ward": "parlour"
  },
  "events": [
   {
    "shot": "shot_001",
-   "t": 0.2,
+   "t": 1.4,
    "sound": "bright sting",
-   "why": "a glass dish lies on a crowded bench",
+   "why": "the doctor shoves a used dish across the bench and leaves it",
    "level_db": -12
   },
   {
-   "shot": "shot_001",
-   "t": 0.86,
-   "sound": "bright sting",
-   "why": "a glass dish lies on a crowded bench",
-   "level_db": -18
-  },
-  {
    "shot": "shot_002",
-   "t": 3.01,
+   "t": 4.0,
    "sound": "footsteps on tile",
-   "why": "the doctor walks away from his crowded bench",
+   "why": "the doctor walks away from the bench with a suitcase",
    "level_db": -12
   },
   {
    "shot": "shot_003",
-   "t": 8.49,
-   "sound": "hand takes it",
-   "why": "the doctor takes up a forgotten dish",
+   "t": 9.12,
+   "sound": "hands at work",
+   "why": "the helper pokes the dirty dish",
    "level_db": -12
   },
   {
+   "shot": "shot_003",
+   "t": 10.02,
+   "sound": "hands at work",
+   "why": "the helper pokes the dirty dish",
+   "level_db": -18
+  },
+  {
    "shot": "shot_005",
-   "t": 14.17,
+   "t": 14.81,
    "sound": "one voice",
-   "why": "the doctor leans over the dish and his eyes widen",
+   "why": "the doctor jumps back from the dish",
    "level_db": -12
   },
   {
    "shot": "shot_006",
-   "t": 17.27,
-   "sound": "bright sting",
+   "t": 17.1,
+   "sound": "jump back",
    "why": "a clear ring shows round the mould in the dish",
    "level_db": -12
   },
   {
+   "shot": "shot_009",
+   "t": 25.43,
+   "sound": "heavy crash",
+   "why": "a fat germ sits safe inside a round brick wall, then the wall has a gap and the ",
+   "level_db": -12
+  },
+  {
    "shot": "shot_010",
-   "t": 26.4,
+   "t": 26.68,
    "sound": "big reveal",
    "why": "the doctor holds up a flask of the juice",
    "level_db": -12
   },
   {
    "shot": "shot_010",
-   "t": 29.04,
+   "t": 28.6,
    "sound": "bright sting",
    "why": "the doctor holds up a flask of the juice",
    "level_db": -18
   },
   {
    "shot": "shot_012",
-   "t": 31.77,
-   "sound": "crowd cheer",
-   "why": "a girl cheers beside her mother",
+   "t": 33.38,
+   "sound": "cloth rustle",
+   "why": "the girl is up and cheers",
    "level_db": -12
   },
   {
    "shot": "shot_013",
-   "t": 33.87,
-   "sound": "sleeve whoosh",
-   "why": "the doctor holds up his flask in the crowded laboratory",
+   "t": 34.32,
+   "sound": "wood creak",
+   "why": "the doctor shoves a used dish across the bench and leaves it",
    "level_db": -12
+  },
+  {
+   "shot": "shot_013",
+   "t": 37.26,
+   "sound": "bright sting",
+   "why": "the doctor shoves a used dish across the bench and leaves it",
+   "level_db": -18
   }
  ],
  "transitions": [
   {
-   "at": 2.914,
+   "at": 3.897,
    "kind": "dissolve",
    "sound": "soft low swell",
    "shot": "shot_002"
   },
   {
-   "at": 8.188,
+   "at": 8.918,
    "kind": "dissolve",
    "sound": "soft low swell",
    "shot": "shot_003"
   },
   {
-   "at": 10.456,
+   "at": 11.121,
    "kind": "dissolve",
    "sound": "soft low swell",
    "shot": "shot_004"
   },
   {
-   "at": 14.02,
+   "at": 14.66,
    "kind": "dissolve",
    "sound": "soft low swell",
    "shot": "shot_005"
   },
   {
-   "at": 18.225,
+   "at": 18.507,
    "kind": "dissolve",
    "sound": "soft low swell",
    "shot": "shot_007"
   },
   {
-   "at": 21.744,
+   "at": 22.026,
    "kind": "dissolve",
    "sound": "soft low swell",
    "shot": "shot_009"
   },
   {
-   "at": 29.935,
+   "at": 29.555,
    "kind": "dissolve",
    "sound": "soft low swell",
    "shot": "shot_011"
   },
   {
-   "at": 33.57,
+   "at": 33.085,
+   "kind": "dissolve",
+   "sound": "soft low swell",
+   "shot": "shot_012"
+  },
+  {
+   "at": 34.02,
    "kind": "dissolve",
    "sound": "soft low swell",
    "shot": "shot_013"
@@ -300,5 +323,5 @@
  ],
  "ducking": "music and ambience duck 9 dB while narration plays; sfx peaks kept under narration level",
  "subtitle_sync": "subtitles.json words are narration word timestamps",
- "total_s": 38.41
+ "total_s": 38.44
 }

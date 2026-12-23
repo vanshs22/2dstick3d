@@ -1,328 +1,9 @@
 {
- "key": "34b43e1151ad2b5f9600b6afde4f4750636a2700",
- "source": "6760940559f7be579dfa8fa79f2a3d025b5af90b",
+ "key": "3d7d7bc054aaa9366a73637fa053956d1c65c435",
+ "source": "0fc94462ceed0b2c26993a26a8f0117ad42a5c16",
  "shots": [
   {
    "beat": 0,
-   "shot": 0,
-   "place": "lab",
-   "focus": "dish",
-   "box": [
-    [
-     -1.675,
-     2.13,
-     0.92
-    ],
-    [
-     -1.415,
-     2.39,
-     0.962
-    ]
-   ],
-   "people": {
-    "doctor": {
-     "expr": "surprised",
-     "act": "lookSide",
-     "t": 0.3,
-     "action": "look",
-     "phase": "main",
-     "pos": [
-      -0.85,
-      1.82,
-      0.0
-     ],
-     "face": [
-      -1.545,
-      2.26
-     ]
-    }
-   },
-   "assets": [],
-   "cam": {
-    "loc": [
-     -2.03,
-     1.593,
-     1.585
-    ],
-    "target": [
-     -1.545,
-     2.26,
-     0.941
-    ],
-    "lens": 28,
-    "fstop": 2.8,
-    "focus_on": [
-     -1.545,
-     2.26,
-     0.941
-    ]
-   },
-   "path": [
-    {
-     "size": "CU",
-     "focus": "dish",
-     "cam": {
-      "loc": [
-       -2.03,
-       1.593,
-       1.585
-      ],
-      "target": [
-       -1.545,
-       2.26,
-       0.941
-      ],
-      "lens": 28.0,
-      "focus_on": [
-       -1.545,
-       2.26,
-       0.941
-      ]
-     }
-    },
-    {
-     "size": "MWS",
-     "focus": "doctor",
-     "at": 4,
-     "pull": true,
-     "cam": {
-      "loc": [
-       -1.73,
-       -2.087,
-       1.002
-      ],
-      "target": [
-       -1.012,
-       1.981,
-       0.994
-      ],
-      "lens": 32.0,
-      "focus_on": [
-       -0.85,
-       1.82,
-       1.27
-      ]
-     }
-    }
-   ],
-   "fx": [
-    {
-     "kind": "glint",
-     "t": 0.25,
-     "on": "dish",
-     "pos": [
-      -1.545,
-      2.26,
-      0.951
-     ]
-    },
-    {
-     "kind": "glint",
-     "t": "#4",
-     "on": "dish",
-     "power": 1.18,
-     "pos": [
-      -1.545,
-      2.26,
-      0.951
-     ]
-    }
-   ],
-   "to": null,
-   "move": "none",
-   "score": 0.62,
-   "note": "rich 0.65 layers 1.00 biggest 0.52 near 0.00 sky 0.00 az 324",
-   "spec": {
-    "size": "CU",
-    "focus": "dish",
-    "event": "a glass dish lies on a crowded bench",
-    "who": {
-     "doctor": {
-      "do": "look",
-      "expr": "surprised",
-      "look": "dish"
-     }
-    },
-    "fx": [
-     {
-      "kind": "glint",
-      "t": 0.25,
-      "on": "dish"
-     },
-     {
-      "kind": "glint",
-      "t": "#4",
-      "on": "dish",
-      "power": 1.18
-     }
-    ],
-    "sfx": [
-     "bright sting@0.2",
-     "bright sting@#4"
-    ],
-    "path": [
-     {
-      "at": 4,
-      "size": "MWS",
-      "focus": "doctor",
-      "also": [
-       "dish"
-      ]
-     }
-    ],
-    "understand": "a glass dish lies on a crowded bench",
-    "role": "oddity"
-   }
-  },
-  {
-   "beat": 1,
-   "shot": 0,
-   "place": "lab",
-   "focus": "doctor",
-   "box": [
-    [
-     -0.094,
-     1.821,
-     0.0
-    ],
-    [
-     0.906,
-     2.321,
-     1.86
-    ]
-   ],
-   "people": {
-    "doctor": {
-     "expr": "happy",
-     "act": "walk",
-     "t": 0.25,
-     "action": "walk",
-     "phase": "main",
-     "pos": [
-      0.406,
-      2.071,
-      0.0
-     ],
-     "face": [
-      -1.28,
-      1.734
-     ]
-    }
-   },
-   "assets": [
-    {
-     "id": "near",
-     "kind": "chair",
-     "at": [
-      0.71,
-      0.5
-     ],
-     "z": 0.0,
-     "yaw": 0,
-     "opts": {}
-    }
-   ],
-   "cam": {
-    "loc": [
-     -0.309,
-     -1.293,
-     0.99
-    ],
-    "target": [
-     0.407,
-     2.077,
-     1.273
-    ],
-    "lens": 20,
-    "fstop": 8,
-    "focus_on": [
-     0.406,
-     2.071,
-     1.27
-    ]
-   },
-   "path": [
-    {
-     "size": "WS",
-     "focus": "doctor",
-     "cam": {
-      "loc": [
-       -0.309,
-       -1.293,
-       0.99
-      ],
-      "target": [
-       0.407,
-       2.077,
-       1.273
-      ],
-      "lens": 20.0,
-      "focus_on": [
-       0.406,
-       2.071,
-       1.27
-      ]
-     }
-    },
-    {
-     "size": "MS",
-     "focus": "doctor",
-     "at": 10,
-     "pull": false,
-     "cam": {
-      "loc": [
-       -0.156,
-       -0.573,
-       0.958
-      ],
-      "target": [
-       0.512,
-       2.048,
-       1.1
-      ],
-      "lens": 28.0,
-      "focus_on": [
-       0.406,
-       2.071,
-       1.27
-      ]
-     }
-    }
-   ],
-   "fx": [],
-   "to": null,
-   "move": "none",
-   "score": 1.28,
-   "note": "rich 0.91 layers 0.75 biggest 0.27 near 0.00 sky 0.01 az 348",
-   "spec": {
-    "size": "WS",
-    "focus": "doctor",
-    "event": "the doctor walks away from his crowded bench",
-    "who": {
-     "doctor": {
-      "do": "walk",
-      "expr": "happy",
-      "look": "away"
-     }
-    },
-    "sfx": [
-     "footsteps on tile@0.1"
-    ],
-    "fx": [],
-    "path": [
-     {
-      "at": 10,
-      "size": "MS",
-      "focus": "doctor"
-     }
-    ],
-    "transition": "dissolve",
-    "understand": "the doctor walks away from his crowded bench",
-    "role": "setup"
-   }
-  },
-  {
-   "beat": 2,
    "shot": 0,
    "place": "lab",
    "focus": "doctor",
@@ -340,17 +21,23 @@
    ],
    "people": {
     "doctor": {
-     "expr": "worried",
-     "act": "idle",
+     "expr": "smirk",
+     "act": "push",
+     "t": 0.6,
      "hands": {
       "R": [
        -1.415,
        2.39,
        0.936
+      ],
+      "L": [
+       -1.285,
+       2.298,
+       0.876
       ]
      },
-     "grip": "fist",
-     "action": "grab",
+     "grip": "open",
+     "action": "push",
      "phase": "contact",
      "pos": [
       -0.97,
@@ -421,6 +108,341 @@
     {
      "size": "CU",
      "focus": "dish",
+     "at": 5,
+     "pull": false,
+     "cam": {
+      "loc": [
+       -0.909,
+       0.955,
+       1.649
+      ],
+      "target": [
+       -1.545,
+       2.26,
+       0.941
+      ],
+      "lens": 40.0,
+      "focus_on": [
+       -1.545,
+       2.26,
+       0.941
+      ]
+     }
+    }
+   ],
+   "fx": [
+    {
+     "kind": "glint",
+     "t": "hit",
+     "on": "dish",
+     "power": 1.18,
+     "pos": [
+      -1.545,
+      2.26,
+      0.951
+     ]
+    }
+   ],
+   "to": null,
+   "move": "none",
+   "score": 0.95,
+   "note": "rich 0.97 layers 0.75 biggest 0.23 near 0.00 sky 0.00 az 12",
+   "spec": {
+    "size": "MWS",
+    "focus": "doctor",
+    "event": "the doctor shoves a used dish across the bench and leaves it",
+    "who": {
+     "doctor": {
+      "do": "push",
+      "expr": "smirk",
+      "at": "dish"
+     }
+    },
+    "fx": [
+     {
+      "kind": "glint",
+      "t": "hit",
+      "on": "dish",
+      "power": 1.18
+     }
+    ],
+    "sfx": [
+     "bright sting@hit"
+    ],
+    "path": [
+     {
+      "at": 5,
+      "size": "CU",
+      "focus": "dish"
+     }
+    ],
+    "understand": "the doctor shoves a used dish across the bench and leaves it",
+    "role": "oddity"
+   }
+  },
+  {
+   "beat": 1,
+   "shot": 0,
+   "place": "lab",
+   "focus": "doctor",
+   "box": [
+    [
+     -0.173,
+     2.77,
+     0.0
+    ],
+    [
+     0.867,
+     3.27,
+     1.86
+    ]
+   ],
+   "people": {
+    "doctor": {
+     "expr": "happy",
+     "act": "walk",
+     "t": 0.25,
+     "action": "walk",
+     "phase": "main",
+     "hands": {
+      "R": {
+       "local": [
+        0.2,
+        0.62
+       ]
+      }
+     },
+     "grip": "fist",
+     "held": {
+      "kind": "suitcase",
+      "hand": "R",
+      "deg": 0
+     },
+     "pos": [
+      0.347,
+      3.02,
+      0.0
+     ],
+     "face": [
+      -1.335,
+      3.02
+     ]
+    }
+   },
+   "assets": [
+    {
+     "id": "near",
+     "kind": "chair",
+     "at": [
+      0.59,
+      1.34
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {}
+    }
+   ],
+   "cam": {
+    "loc": [
+     -0.368,
+     -0.346,
+     0.99
+    ],
+    "target": [
+     0.348,
+     3.026,
+     1.273
+    ],
+    "lens": 20,
+    "fstop": 8,
+    "focus_on": [
+     0.347,
+     3.02,
+     1.27
+    ]
+   },
+   "path": [
+    {
+     "size": "WS",
+     "focus": "doctor",
+     "cam": {
+      "loc": [
+       -0.368,
+       -0.346,
+       0.99
+      ],
+      "target": [
+       0.348,
+       3.026,
+       1.273
+      ],
+      "lens": 20.0,
+      "focus_on": [
+       0.347,
+       3.02,
+       1.27
+      ]
+     }
+    },
+    {
+     "size": "MS",
+     "focus": "doctor",
+     "at": 10,
+     "pull": false,
+     "cam": {
+      "loc": [
+       -0.942,
+       1.37,
+       0.99
+      ],
+      "target": [
+       0.347,
+       3.02,
+       1.1
+      ],
+      "lens": 20.0,
+      "focus_on": [
+       0.347,
+       3.02,
+       1.27
+      ]
+     }
+    }
+   ],
+   "fx": [],
+   "to": null,
+   "move": "none",
+   "score": 1.31,
+   "note": "rich 0.94 layers 0.75 biggest 0.26 near 0.00 sky 0.01 az 348",
+   "spec": {
+    "size": "WS",
+    "focus": "doctor",
+    "event": "the doctor walks away from the bench with a suitcase",
+    "who": {
+     "doctor": {
+      "do": "walk",
+      "expr": "happy",
+      "hold": "suitcase",
+      "look": "away"
+     }
+    },
+    "sfx": [
+     "footsteps on tile@0.1"
+    ],
+    "fx": [],
+    "path": [
+     {
+      "at": 10,
+      "size": "MS",
+      "focus": "doctor"
+     }
+    ],
+    "transition": "dissolve",
+    "understand": "the doctor walks away from the bench with a suitcase",
+    "role": "setup"
+   }
+  },
+  {
+   "beat": 2,
+   "shot": 0,
+   "place": "lab",
+   "focus": "helper",
+   "box": [
+    [
+     -1.47,
+     2.77,
+     0.0
+    ],
+    [
+     -0.47,
+     3.27,
+     1.86
+    ]
+   ],
+   "people": {
+    "helper": {
+     "expr": "worried",
+     "act": "lean",
+     "roll": 6,
+     "hands": {
+      "R": [
+       -1.415,
+       2.39,
+       0.936
+      ]
+     },
+     "grip": "fist",
+     "action": "operate",
+     "phase": "contact",
+     "pos": [
+      -0.97,
+      3.02,
+      0.0
+     ],
+     "face": [
+      -1.545,
+      2.26
+     ]
+    }
+   },
+   "assets": [
+    {
+     "id": "near",
+     "kind": "chair",
+     "at": [
+      -0.97,
+      0.26
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {}
+    }
+   ],
+   "cam": {
+    "loc": [
+     -0.408,
+     -0.426,
+     0.986
+    ],
+    "target": [
+     -1.073,
+     2.701,
+     0.996
+    ],
+    "lens": 24,
+    "fstop": 5.6,
+    "focus_on": [
+     -0.837,
+     3.02,
+     1.27
+    ]
+   },
+   "path": [
+    {
+     "size": "MWS",
+     "focus": "helper",
+     "cam": {
+      "loc": [
+       -0.408,
+       -0.426,
+       0.986
+      ],
+      "target": [
+       -1.073,
+       2.701,
+       0.996
+      ],
+      "lens": 24.0,
+      "focus_on": [
+       -0.837,
+       3.02,
+       1.27
+      ]
+     }
+    },
+    {
+     "size": "CU",
+     "focus": "dish",
      "at": 4,
      "pull": false,
      "cam": {
@@ -446,22 +468,23 @@
    "fx": [],
    "to": null,
    "move": "none",
-   "score": 0.95,
+   "score": 0.94,
    "note": "rich 0.97 layers 0.75 biggest 0.23 near 0.00 sky 0.00 az 12",
    "spec": {
     "size": "MWS",
-    "focus": "doctor",
-    "event": "the doctor takes up a forgotten dish",
+    "focus": "helper",
+    "event": "the helper pokes the dirty dish",
     "who": {
-     "doctor": {
-      "do": "grab",
+     "helper": {
+      "do": "operate",
       "expr": "worried",
       "at": "dish"
      }
     },
     "fx": [],
     "sfx": [
-     "hand takes it@0.3"
+     "hands at work@0.2",
+     "hands at work@1.1"
     ],
     "path": [
      {
@@ -471,7 +494,7 @@
      }
     ],
     "transition": "dissolve",
-    "understand": "the doctor takes up a forgotten dish",
+    "understand": "the helper pokes the dirty dish",
     "role": "question"
    }
   },
@@ -493,643 +516,36 @@
     ]
    ],
    "people": {},
-   "assets": [],
-   "cam": {
-    "loc": [
-     -1.165,
-     1.407,
-     1.174
-    ],
-    "target": [
-     -1.555,
-     2.281,
-     1.034
-    ],
-    "lens": 20,
-    "fstop": 8,
-    "focus_on": [
-     -1.545,
-     2.26,
-     0.941
-    ]
-   },
-   "path": [
-    {
-     "size": "WS",
-     "focus": "dish",
-     "cam": {
-      "loc": [
-       -1.165,
-       1.407,
-       1.174
-      ],
-      "target": [
-       -1.555,
-       2.281,
-       1.034
-      ],
-      "lens": 20.0,
-      "focus_on": [
-       -1.553,
-       2.277,
-       1.035
-      ]
-     }
-    },
-    {
-     "size": "MS",
-     "focus": "dish",
-     "at": 6,
-     "pull": false,
-     "cam": {
-      "loc": [
-       -0.85,
-       1.338,
-       1.504
-      ],
-      "target": [
-       -1.545,
-       2.26,
-       0.941
-      ],
-      "lens": 28.0,
-      "focus_on": [
-       -1.545,
-       2.26,
-       0.941
-      ]
-     }
-    }
-   ],
-   "fx": [
-    {
-     "kind": "motes",
-     "t": 0,
-     "pos": [
-      -1.38,
-      1.888,
-      1.5
-     ]
-    },
-    {
-     "kind": "beam",
-     "t": 0,
-     "pos": [
-      -1.38,
-      1.888,
-      1.5
-     ]
-    }
-   ],
-   "to": null,
-   "move": "none",
-   "score": 1.35,
-   "note": "rich 0.81 layers 1.00 biggest 0.34 near 0.00 sky 0.00 az 24",
-   "spec": {
-    "size": "WS",
-    "focus": "dish",
-    "event": "the dish lies alone in the dark laboratory",
-    "fx": [
-     {
-      "kind": "motes",
-      "t": 0
-     },
-     {
-      "kind": "beam",
-      "t": 0
-     }
-    ],
-    "sfx": [],
-    "path": [
-     {
-      "at": 6,
-      "size": "MS",
-      "focus": "dish"
-     }
-    ],
-    "transition": "dissolve",
-    "understand": "the dish lies alone in the dark laboratory",
-    "role": "worse"
-   }
-  },
-  {
-   "beat": 4,
-   "shot": 0,
-   "place": "lab",
-   "focus": "doctor",
-   "box": [
-    [
-     -1.47,
-     2.77,
-     0.6
-    ],
-    [
-     -0.47,
-     3.27,
-     1.82
-    ]
-   ],
-   "people": {
-    "doctor": {
-     "expr": "shock",
-     "act": "lookSide",
-     "t": 0.3,
-     "action": "look",
-     "phase": "main",
-     "pos": [
-      -0.97,
-      3.02,
-      0.0
-     ],
-     "face": [
-      -1.545,
-      2.26
-     ]
-    }
-   },
    "assets": [
     {
-     "id": "near",
-     "kind": "chair",
+     "id": "dish",
+     "kind": "petri_dish",
      "at": [
-      -0.85,
-      0.98
-     ],
-     "z": 0.0,
-     "yaw": 0,
-     "opts": {}
-    }
-   ],
-   "cam": {
-    "loc": [
-     -0.97,
-     0.23,
-     1.064
-    ],
-    "target": [
-     -1.068,
-     3.02,
-     1.21
-    ],
-    "lens": 32,
-    "fstop": 3.2,
-    "focus_on": [
-     -0.97,
-     3.02,
-     1.27
-    ]
-   },
-   "path": null,
-   "fx": [
-    {
-     "kind": "shock",
-     "t": 0.15,
-     "on": "doctor",
-     "pos": [
-      -0.97,
-      3.02,
-      1.37
-     ]
-    }
-   ],
-   "to": null,
-   "move": "none",
-   "score": 1.06,
-   "note": "rich 0.98 layers 0.50 biggest 0.22 near 0.00 sky 0.00 az 0",
-   "spec": {
-    "size": "MCU",
-    "focus": "doctor",
-    "event": "the doctor leans over the dish and his eyes widen",
-    "who": {
-     "doctor": {
-      "do": "look",
-      "expr": "shock",
-      "look": "dish"
-     }
-    },
-    "fx": [
-     {
-      "kind": "shock",
-      "t": 0.15,
-      "on": "doctor"
-     }
-    ],
-    "sfx": [
-     "one voice@0.15"
-    ],
-    "transition": "dissolve",
-    "understand": "the doctor leans over the dish and his eyes widen",
-    "role": "worse"
-   }
-  },
-  {
-   "beat": 4,
-   "shot": 1,
-   "place": "lab",
-   "focus": "dish",
-   "box": [
-    [
-     -1.675,
-     2.13,
-     0.92
-    ],
-    [
-     -1.415,
-     2.39,
-     0.962
-    ]
-   ],
-   "people": {
-    "doctor": {
-     "expr": "shock",
-     "act": "lookSide",
-     "t": 0.3,
-     "action": "look",
-     "phase": "main",
-     "pos": [
-      -0.97,
-      3.02,
-      0.0
-     ],
-     "face": [
       -1.545,
       2.26
-     ]
-    }
-   },
-   "assets": [],
-   "cam": {
-    "loc": [
-     -2.011,
-     1.618,
-     1.561
-    ],
-    "target": [
-     -1.545,
-     2.26,
-     0.941
-    ],
-    "lens": 35,
-    "fstop": 4,
-    "focus_on": [
-     -1.545,
-     2.26,
-     0.941
-    ]
-   },
-   "path": [
-    {
-     "size": "ECU",
-     "focus": "dish",
-     "cam": {
-      "loc": [
-       -2.011,
-       1.618,
-       1.561
-      ],
-      "target": [
-       -1.545,
-       2.26,
-       0.941
-      ],
-      "lens": 35.0,
-      "focus_on": [
-       -1.545,
-       2.26,
-       0.941
-      ]
-     }
-    },
-    {
-     "size": "MS",
-     "focus": "dish",
-     "at": 13,
-     "pull": true,
-     "cam": {
-      "loc": [
-       -1.993,
-       1.643,
-       1.537
-      ],
-      "target": [
-       -1.545,
-       2.26,
-       0.941
-      ],
-      "lens": 20.0,
-      "focus_on": [
-       -1.545,
-       2.26,
-       0.941
-      ]
-     }
-    }
-   ],
-   "fx": [
-    {
-     "kind": "glint",
-     "t": 0.25,
-     "on": "dish",
-     "pos": [
-      -1.545,
-      2.26,
-      0.951
-     ]
-    }
-   ],
-   "to": null,
-   "move": "none",
-   "score": 0.61,
-   "note": "rich 0.62 layers 0.75 biggest 0.52 near 0.00 sky 0.00 az 324",
-   "spec": {
-    "size": "ECU",
-    "focus": "dish",
-    "event": "a clear ring shows round the mould in the dish",
-    "at": 11,
-    "who": {
-     "doctor": {
-      "do": "look",
-      "expr": "shock",
-      "look": "dish"
-     }
-    },
-    "fx": [
-     {
-      "kind": "glint",
-      "t": 0.25,
-      "on": "dish"
-     }
-    ],
-    "sfx": [
-     "bright sting@0.2"
-    ],
-    "path": [
-     {
-      "at": 13,
-      "size": "MS",
-      "focus": "dish"
-     }
-    ],
-    "understand": "the doctor leans over the dish and his eyes widen",
-    "role": "worse"
-   }
-  },
-  {
-   "beat": 5,
-   "shot": 0,
-   "place": "lab",
-   "focus": "helper",
-   "box": [
-    [
-     -0.39,
-     2.05,
-     0.3
-    ],
-    [
-     0.37,
-     2.55,
-     1.84
-    ]
-   ],
-   "people": {
-    "helper": {
-     "expr": "smirk",
-     "act": "shrug",
-     "t": 0.4,
-     "pos": [
-      -0.01,
-      2.3,
-      0.0
      ],
-     "face": [
-      -0.97,
-      3.02
-     ]
-    },
-    "doctor": {
-     "expr": "worried",
-     "act": "point",
-     "t": 0.3,
-     "action": "point",
-     "phase": "main",
-     "pos": [
-      -0.97,
-      3.02,
-      0.0
-     ],
-     "face": [
-      -0.01,
-      2.3
-     ]
-    },
-    "nurse": {
-     "expr": "neutral",
-     "act": "talk",
-     "t": 0.4,
-     "pos": [
-      -0.37,
-      5.9,
-      0.0
-     ],
-     "face": [
-      -0.01,
-      2.3
-     ]
-    }
-   },
-   "assets": [
-    {
-     "id": "near",
-     "kind": "chair",
-     "at": [
-      -0.37,
-      -0.58
-     ],
-     "z": 0.0,
+     "z": 0.92,
      "yaw": 0,
-     "opts": {}
-    }
-   ],
-   "cam": {
-    "loc": [
-     -0.49,
-     -1.388,
-     1.141
-    ],
-    "target": [
-     -0.49,
-     2.669,
-     1.574
-    ],
-    "lens": 26,
-    "fstop": 5.6,
-    "focus_on": [
-     -0.01,
-     2.3,
-     1.27
-    ]
-   },
-   "path": null,
-   "fx": [],
-   "to": null,
-   "move": "none",
-   "score": -1.85,
-   "note": "rich 0.86 layers 0.50 biggest 0.29 near 0.00 sky 0.00 az 0",
-   "spec": {
-    "size": "TWO",
-    "focus": "helper",
-    "event": "the doctor points at his find and the helper shrugs",
-    "who": {
-     "helper": {
-      "do": "shrug",
-      "expr": "smirk"
+     "opts": {
+      "mould": true
      },
-     "doctor": {
-      "do": "point",
-      "expr": "worried",
-      "look": "helper"
-     },
-     "nurse": {
-      "do": "talk",
-      "look": null,
-      "spot": "far_left",
-      "expr": "neutral",
-      "extra": true
-     }
-    },
-    "talk": true,
-    "sfx": [],
-    "transition": "dissolve",
-    "understand": "the doctor points at his find and the helper shrugs",
-    "role": "worse"
-   }
-  },
-  {
-   "beat": 5,
-   "shot": 1,
-   "place": "lab",
-   "focus": "helper",
-   "box": [
-    [
-     -0.51,
-     2.05,
-     0.6
-    ],
-    [
-     0.49,
-     2.55,
-     1.82
-    ]
-   ],
-   "people": {
-    "helper": {
-     "expr": "smirk",
-     "act": "talk",
-     "t": 0.3,
-     "action": "speak",
-     "phase": "main",
-     "pos": [
-      -0.01,
-      2.3,
-      0.0
-     ],
-     "face": [
-      -0.97,
-      3.02
+     "clock": "s",
+     "moves": [
+      [
+       0,
+       {
+        "mould": false
+       }
+      ],
+      [
+       "#7",
+       {},
+       2.2,
+       "both"
+      ]
      ]
     }
-   },
-   "assets": [
-    {
-     "id": "near",
-     "kind": "chair",
-     "at": [
-      -0.61,
-      2.9
-     ],
-     "z": 0.0,
-     "yaw": 0,
-     "opts": {}
-    }
    ],
-   "cam": {
-    "loc": [
-     -1.783,
-     2.876,
-     1.112
-    ],
-    "target": [
-     0.017,
-     2.383,
-     1.21
-    ],
-    "lens": 24,
-    "fstop": 3.2,
-    "focus_on": [
-     -0.01,
-     2.3,
-     1.27
-    ]
-   },
-   "path": null,
-   "fx": [],
-   "to": null,
-   "move": "none",
-   "score": 1.07,
-   "note": "rich 0.93 layers 0.75 biggest 0.24 near 0.03 sky 0.02 az 252",
-   "spec": {
-    "size": "MCU",
-    "focus": "helper",
-    "event": "his helper speaks",
-    "who": {
-     "helper": {
-      "do": "speak:main",
-      "expr": "smirk",
-      "look": "doctor"
-     }
-    },
-    "talk": true,
-    "fx": [],
-    "sfx": [],
-    "at": 5,
-    "understand": "the doctor points at his find and the helper shrugs",
-    "role": "worse"
-   }
-  },
-  {
-   "beat": 6,
-   "shot": 0,
-   "place": "lab",
-   "focus": "dish",
-   "box": [
-    [
-     -1.675,
-     2.13,
-     0.92
-    ],
-    [
-     -1.415,
-     2.39,
-     0.962
-    ]
-   ],
-   "people": {
-    "doctor": {
-     "expr": "neutral",
-     "act": "idle",
-     "t": 0.87,
-     "pos": [
-      -0.97,
-      3.02,
-      0.0
-     ],
-     "face": [
-      -1.545,
-      2.26
-     ]
-    }
-   },
-   "assets": [],
    "cam": {
     "loc": [
      -0.868,
@@ -1175,7 +591,7 @@
     {
      "size": "CU",
      "focus": "dish",
-     "at": 4,
+     "at": 10,
      "pull": false,
      "cam": {
       "loc": [
@@ -1195,30 +611,6 @@
        0.941
       ]
      }
-    },
-    {
-     "size": "MWS",
-     "focus": "doctor",
-     "at": 13,
-     "pull": true,
-     "cam": {
-      "loc": [
-       0.299,
-       -0.532,
-       0.746
-      ],
-      "target": [
-       -1.071,
-       2.696,
-       1.003
-      ],
-      "lens": 24.0,
-      "focus_on": [
-       -0.97,
-       3.02,
-       1.27
-      ]
-     }
     }
    ],
    "fx": [],
@@ -1229,40 +621,752 @@
    "spec": {
     "size": "MS",
     "focus": "dish",
-    "event": "the camera moves over the dish and shows the clear ring",
-    "who": {
-     "doctor": {
-      "do": "idle",
-      "expr": "neutral",
-      "look": "dish"
+    "event": "the dish lies clean of mould in the moonlight, then green mould has spread in the dish",
+    "move": "none",
+    "state": {
+     "dish": {
+      "mould": true
      }
     },
+    "turns": [
+     "#7",
+     2.2
+    ],
     "fx": [],
     "sfx": [],
     "path": [
      {
-      "at": 4,
+      "at": 10,
       "size": "CU",
       "focus": "dish"
-     },
-     {
-      "at": 13,
-      "size": "MWS",
-      "focus": "doctor",
-      "also": [
-       "dish"
-      ]
      }
     ],
     "transition": "dissolve",
-    "understand": "the camera moves over the dish and shows the clear ring",
+    "understand": "the dish lies clean of mould in the moonlight",
+    "role": "worse"
+   }
+  },
+  {
+   "beat": 4,
+   "shot": 0,
+   "place": "back",
+   "focus": "doctor",
+   "box": [
+    [
+     -1.35,
+     1.57,
+     0.6
+    ],
+    [
+     -0.35,
+     2.07,
+     1.82
+    ]
+   ],
+   "people": {
+    "doctor": {
+     "expr": "shock",
+     "act": "shrug",
+     "roll": -9,
+     "action": "react",
+     "phase": "main",
+     "pos": [
+      -0.85,
+      1.82,
+      0.0
+     ],
+     "face": [
+      -1.545,
+      2.26
+     ]
+    }
+   },
+   "assets": [
+    {
+     "id": "wall",
+     "kind": "germ_wall",
+     "at": [
+      -1.518,
+      1.677
+     ],
+     "z": 0.92,
+     "yaw": 0,
+     "opts": {
+      "broken": false
+     }
+    },
+    {
+     "id": "near",
+     "kind": "chair",
+     "at": [
+      -0.37,
+      3.26
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {}
+    }
+   ],
+   "cam": {
+    "loc": [
+     0.6,
+     3.816,
+     1.081
+    ],
+    "target": [
+     -0.943,
+     1.888,
+     1.21
+    ],
+    "lens": 24,
+    "fstop": 3.2,
+    "focus_on": [
+     -1.049,
+     1.82,
+     1.27
+    ]
+   },
+   "path": null,
+   "fx": [
+    {
+     "kind": "shock",
+     "t": 0.15,
+     "on": "doctor",
+     "pos": [
+      -1.049,
+      1.82,
+      1.37
+     ]
+    }
+   ],
+   "to": null,
+   "move": "none",
+   "score": -0.31,
+   "note": "rich 0.81 layers 0.50 biggest 0.33 near 0.00 sky 0.00 az 144",
+   "spec": {
+    "size": "MCU",
+    "focus": "doctor",
+    "event": "the doctor jumps back from the dish",
+    "who": {
+     "doctor": {
+      "do": "react",
+      "expr": "shock",
+      "look": "dish"
+     }
+    },
+    "fx": [
+     {
+      "kind": "shock",
+      "t": 0.15,
+      "on": "doctor"
+     }
+    ],
+    "sfx": [
+     "one voice@0.15"
+    ],
+    "transition": "dissolve",
+    "understand": "the doctor jumps back from the dish",
+    "role": "worse"
+   }
+  },
+  {
+   "beat": 4,
+   "shot": 1,
+   "place": "back",
+   "focus": "dish",
+   "box": [
+    [
+     -1.675,
+     2.13,
+     0.92
+    ],
+    [
+     -1.415,
+     2.39,
+     0.962
+    ]
+   ],
+   "people": {
+    "doctor": {
+     "expr": "shock",
+     "act": "shrug",
+     "roll": -9,
+     "action": "react",
+     "phase": "main",
+     "pos": [
+      -0.85,
+      1.82,
+      0.0
+     ],
+     "face": [
+      -1.545,
+      2.26
+     ]
+    }
+   },
+   "assets": [
+    {
+     "id": "wall",
+     "kind": "germ_wall",
+     "at": [
+      -1.518,
+      1.677
+     ],
+     "z": 0.92,
+     "yaw": 0,
+     "opts": {
+      "broken": false
+     }
+    }
+   ],
+   "cam": {
+    "loc": [
+     -1.761,
+     1.245,
+     1.447
+    ],
+    "target": [
+     -1.545,
+     2.26,
+     0.941
+    ],
+    "lens": 50,
+    "fstop": 4,
+    "focus_on": [
+     -1.545,
+     2.26,
+     0.941
+    ]
+   },
+   "path": [
+    {
+     "size": "ECU",
+     "focus": "dish",
+     "cam": {
+      "loc": [
+       -1.761,
+       1.245,
+       1.447
+      ],
+      "target": [
+       -1.545,
+       2.26,
+       0.941
+      ],
+      "lens": 50.0,
+      "focus_on": [
+       -1.545,
+       2.26,
+       0.941
+      ]
+     }
+    },
+    {
+     "size": "MS",
+     "focus": "dish",
+     "at": 13,
+     "pull": true,
+     "cam": {
+      "loc": [
+       -1.749,
+       1.303,
+       1.418
+      ],
+      "target": [
+       -1.545,
+       2.26,
+       0.941
+      ],
+      "lens": 28.0,
+      "focus_on": [
+       -1.545,
+       2.26,
+       0.941
+      ]
+     }
+    }
+   ],
+   "fx": [
+    {
+     "kind": "glint",
+     "t": 0.25,
+     "on": "dish",
+     "pos": [
+      -1.545,
+      2.26,
+      0.951
+     ]
+    }
+   ],
+   "to": null,
+   "move": "none",
+   "score": 0.56,
+   "note": "rich 0.63 layers 1.00 biggest 0.60 near 0.00 sky 0.00 az 348",
+   "spec": {
+    "size": "ECU",
+    "focus": "dish",
+    "event": "a clear ring shows round the mould in the dish",
+    "at": 9,
+    "who": {
+     "doctor": {
+      "do": "react",
+      "expr": "shock",
+      "look": "dish"
+     }
+    },
+    "fx": [
+     {
+      "kind": "glint",
+      "t": 0.25,
+      "on": "dish"
+     }
+    ],
+    "sfx": [
+     "jump back@0.3"
+    ],
+    "path": [
+     {
+      "at": 13,
+      "size": "MS",
+      "focus": "dish"
+     }
+    ],
+    "understand": "the doctor jumps back from the dish",
+    "role": "worse"
+   }
+  },
+  {
+   "beat": 5,
+   "shot": 0,
+   "place": "back",
+   "focus": "helper",
+   "box": [
+    [
+     -0.39,
+     2.05,
+     0.3
+    ],
+    [
+     0.37,
+     2.55,
+     1.84
+    ]
+   ],
+   "people": {
+    "helper": {
+     "expr": "smirk",
+     "act": "shrug",
+     "t": 0.4,
+     "pos": [
+      -0.01,
+      2.3,
+      0.0
+     ],
+     "face": [
+      -0.85,
+      1.82
+     ]
+    },
+    "doctor": {
+     "expr": "worried",
+     "act": "point",
+     "t": 0.3,
+     "action": "point",
+     "phase": "main",
+     "pos": [
+      -0.85,
+      1.82,
+      0.0
+     ],
+     "face": [
+      -0.01,
+      2.3
+     ]
+    },
+    "nurse": {
+     "expr": "neutral",
+     "act": "talk",
+     "t": 0.4,
+     "pos": [
+      -0.37,
+      5.9,
+      0.0
+     ],
+     "face": [
+      -0.01,
+      2.3
+     ]
+    }
+   },
+   "assets": [
+    {
+     "id": "wall",
+     "kind": "germ_wall",
+     "at": [
+      -1.518,
+      1.677
+     ],
+     "z": 0.92,
+     "yaw": 0,
+     "opts": {
+      "broken": false
+     }
+    },
+    {
+     "id": "near",
+     "kind": "chair",
+     "at": [
+      1.07,
+      -1.78
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {}
+    }
+   ],
+   "cam": {
+    "loc": [
+     1.735,
+     -2.803,
+     1.163
+    ],
+    "target": [
+     -0.435,
+     2.071,
+     1.733
+    ],
+    "lens": 26,
+    "fstop": 5.6,
+    "focus_on": [
+     -0.01,
+     2.3,
+     1.27
+    ]
+   },
+   "path": null,
+   "fx": [],
+   "to": null,
+   "move": "none",
+   "score": -0.76,
+   "note": "rich 0.87 layers 0.75 biggest 0.31 near 0.00 sky 0.00 az 24",
+   "spec": {
+    "size": "TWO",
+    "focus": "helper",
+    "event": "the doctor points at his find and the helper shrugs",
+    "who": {
+     "helper": {
+      "do": "shrug",
+      "expr": "smirk"
+     },
+     "doctor": {
+      "do": "point",
+      "expr": "worried",
+      "look": "helper"
+     },
+     "nurse": {
+      "do": "talk",
+      "look": null,
+      "spot": "far_left",
+      "expr": "neutral",
+      "extra": true
+     }
+    },
+    "talk": true,
+    "sfx": [],
+    "transition": "dissolve",
+    "understand": "the doctor points at his find and the helper shrugs",
+    "role": "worse"
+   }
+  },
+  {
+   "beat": 5,
+   "shot": 1,
+   "place": "back",
+   "focus": "helper",
+   "box": [
+    [
+     -0.51,
+     2.05,
+     0.6
+    ],
+    [
+     0.49,
+     2.55,
+     1.82
+    ]
+   ],
+   "people": {
+    "helper": {
+     "expr": "smirk",
+     "act": "talk",
+     "t": 0.3,
+     "action": "speak",
+     "phase": "main",
+     "pos": [
+      -0.01,
+      2.3,
+      0.0
+     ],
+     "face": [
+      -0.85,
+      1.82
+     ]
+    }
+   },
+   "assets": [
+    {
+     "id": "wall",
+     "kind": "germ_wall",
+     "at": [
+      -1.518,
+      1.677
+     ],
+     "z": 0.92,
+     "yaw": 0,
+     "opts": {
+      "broken": false
+     }
+    },
+    {
+     "id": "near",
+     "kind": "chair",
+     "at": [
+      -1.09,
+      0.26
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {}
+    }
+   ],
+   "cam": {
+    "loc": [
+     -1.313,
+     -0.627,
+     1.266
+    ],
+    "target": [
+     -0.113,
+     2.346,
+     1.21
+    ],
+    "lens": 32,
+    "fstop": 3.2,
+    "focus_on": [
+     -0.01,
+     2.3,
+     1.27
+    ]
+   },
+   "path": null,
+   "fx": [],
+   "to": null,
+   "move": "none",
+   "score": 1.07,
+   "note": "rich 0.98 layers 0.50 biggest 0.18 near 0.00 sky 0.00 az 336",
+   "spec": {
+    "size": "MCU",
+    "focus": "helper",
+    "event": "his helper speaks",
+    "who": {
+     "helper": {
+      "do": "speak:main",
+      "expr": "smirk",
+      "look": "doctor"
+     }
+    },
+    "talk": true,
+    "fx": [],
+    "sfx": [],
+    "at": 5,
+    "understand": "the doctor points at his find and the helper shrugs",
+    "role": "worse"
+   }
+  },
+  {
+   "beat": 6,
+   "shot": 0,
+   "place": "back",
+   "focus": "wall",
+   "box": [
+    [
+     -1.691,
+     1.423,
+     0.92
+    ],
+    [
+     -1.345,
+     1.849,
+     1.046
+    ]
+   ],
+   "people": {},
+   "assets": [
+    {
+     "id": "wall",
+     "kind": "germ_wall",
+     "at": [
+      -1.518,
+      1.677
+     ],
+     "z": 0.92,
+     "yaw": 0,
+     "opts": {
+      "broken": true
+     },
+     "clock": "s",
+     "moves": [
+      [
+       0,
+       {
+        "broken": false
+       }
+      ],
+      [
+       "#14",
+       {},
+       0.3,
+       "in"
+      ]
+     ]
+    },
+    {
+     "id": "near",
+     "kind": "chair",
+     "at": [
+      -0.97,
+      1.34
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {}
+    }
+   ],
+   "cam": {
+    "loc": [
+     -0.996,
+     0.463,
+     1.303
+    ],
+    "target": [
+     -1.518,
+     1.636,
+     0.983
+    ],
+    "lens": 20,
+    "fstop": 4,
+    "focus_on": [
+     -1.518,
+     1.636,
+     0.983
+    ]
+   },
+   "path": [
+    {
+     "size": "MS",
+     "focus": "wall",
+     "cam": {
+      "loc": [
+       -0.996,
+       0.463,
+       1.303
+      ],
+      "target": [
+       -1.518,
+       1.636,
+       0.983
+      ],
+      "lens": 20.0,
+      "focus_on": [
+       -1.518,
+       1.636,
+       0.983
+      ]
+     }
+    },
+    {
+     "size": "CU",
+     "focus": "wall",
+     "at": 17,
+     "pull": false,
+     "cam": {
+      "loc": [
+       -0.757,
+       -0.073,
+       1.45
+      ],
+      "target": [
+       -1.518,
+       1.636,
+       0.983
+      ],
+      "lens": 40.0,
+      "focus_on": [
+       -1.518,
+       1.636,
+       0.983
+      ]
+     }
+    }
+   ],
+   "fx": [
+    {
+     "kind": "debris",
+     "t": "#14",
+     "on": "wall",
+     "power": 1.06,
+     "pos": [
+      -1.518,
+      1.636,
+      1.046
+     ]
+    }
+   ],
+   "to": null,
+   "move": "none",
+   "score": 1.13,
+   "note": "rich 0.88 layers 1.00 biggest 0.24 near 0.00 sky 0.00 az 24",
+   "spec": {
+    "size": "MS",
+    "focus": "wall",
+    "event": "a fat germ sits safe inside a round brick wall, then the wall has a gap and the germ goes flat",
+    "move": "none",
+    "state": {
+     "wall": {
+      "broken": true
+     }
+    },
+    "turns": [
+     "#14",
+     0.3
+    ],
+    "fx": [
+     {
+      "kind": "debris",
+      "t": "#14",
+      "on": "wall",
+      "power": 1.06
+     }
+    ],
+    "sfx": [
+     "heavy crash@#14"
+    ],
+    "path": [
+     {
+      "at": 17,
+      "size": "CU",
+      "focus": "wall"
+     }
+    ],
+    "transition": "dissolve",
+    "understand": "a fat germ sits safe inside a round brick wall",
     "role": "you_see"
    }
   },
   {
    "beat": 7,
    "shot": 0,
-   "place": "lab",
+   "place": "back",
    "focus": "doctor",
    "box": [
     [
@@ -1307,12 +1411,26 @@
      ]
     }
    },
-   "assets": [],
+   "assets": [
+    {
+     "id": "wall",
+     "kind": "germ_wall",
+     "at": [
+      -1.518,
+      1.677
+     ],
+     "z": 0.92,
+     "yaw": 0,
+     "opts": {
+      "broken": true
+     }
+    }
+   ],
    "cam": {
     "loc": [
-     1.872,
-     -0.291,
-     1.266
+     0.627,
+     -0.695,
+     1.05
     ],
     "target": [
      -0.01,
@@ -1333,9 +1451,9 @@
      "focus": "doctor",
      "cam": {
       "loc": [
-       1.872,
-       -0.291,
-       1.266
+       0.627,
+       -0.695,
+       1.05
       ],
       "target": [
        -0.01,
@@ -1353,17 +1471,17 @@
     {
      "size": "MWS",
      "focus": "doctor",
-     "at": 7,
+     "at": 6,
      "pull": true,
      "cam": {
       "loc": [
-       0.442,
-       -0.263,
-       0.794
+       0.533,
+       -0.254,
+       0.793
       ],
       "target": [
-       -0.129,
-       2.276,
+       -0.009,
+       2.297,
        0.984
       ],
       "lens": 24.0,
@@ -1378,7 +1496,7 @@
    "fx": [
     {
      "kind": "glint",
-     "t": "#13",
+     "t": "#10",
      "on": "hit",
      "power": 1.2999999999999998,
      "pos": [
@@ -1390,8 +1508,8 @@
    ],
    "to": null,
    "move": "none",
-   "score": 0.76,
-   "note": "rich 0.95 layers 0.50 biggest 0.22 near 0.00 sky 0.00 az 36",
+   "score": 0.72,
+   "note": "rich 0.97 layers 0.50 biggest 0.19 near 0.00 sky 0.00 az 12",
    "spec": {
     "size": "MCU",
     "focus": "doctor",
@@ -1408,18 +1526,18 @@
     "fx": [
      {
       "kind": "glint",
-      "t": "#13",
+      "t": "#10",
       "on": "hit",
       "power": 1.2999999999999998
      }
     ],
     "sfx": [
      "big reveal@0",
-     "bright sting@#13"
+     "bright sting@#10"
     ],
     "path": [
      {
-      "at": 7,
+      "at": 6,
       "size": "MWS",
       "focus": "doctor",
       "also": []
@@ -1433,45 +1551,74 @@
   {
    "beat": 8,
    "shot": 0,
-   "place": "home",
-   "focus": "child",
+   "place": "ward",
+   "focus": "bed",
    "box": [
     [
-     -0.45,
-     1.96,
-     0.432
+     -1.35,
+     2.53,
+     0.0
     ],
     [
-     0.55,
-     2.46,
-     1.262
+     0.49,
+     3.57,
+     1.045
     ]
    ],
    "people": {
     "child": {
-     "expr": "happy",
-     "act": "talk",
-     "t": 0.3,
-     "action": "speak",
-     "phase": "main",
+     "expr": "sad",
+     "act": "idle",
+     "roll": -78,
+     "view": "front",
+     "dir": 1,
+     "action": "lie_down",
+     "phase": "contact",
      "pos": [
-      0.05,
+      -0.175,
+      3.05,
+      0.64
+     ],
+     "face": [
+      -0.43,
+      3.05
+     ]
+    },
+    "nurse": {
+     "expr": "worried",
+     "act": "idle",
+     "t": 0.09,
+     "pos": [
+      -1.03,
       2.21,
       0.024
      ],
      "face": [
-      -1.15,
-      -0.39
+      -0.175,
+      3.05
      ]
     }
    },
    "assets": [
     {
+     "id": "bed",
+     "kind": "bed",
+     "at": [
+      -0.43,
+      3.05
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {
+      "lies": true
+     }
+    },
+    {
      "id": "near",
      "kind": "cc0:potted_plant_01",
      "at": [
-      -0.07,
-      0.65
+      1.61,
+      0.05
      ],
      "z": 0.0,
      "yaw": 0,
@@ -1480,52 +1627,63 @@
    ],
    "cam": {
     "loc": [
-     1.352,
-     -0.714,
-     0.679
+     1.629,
+     -2.063,
+     1.302
     ],
     "target": [
-     -0.053,
-     2.164,
-     0.847
+     -0.52,
+     2.765,
+     0.932
     ],
-    "lens": 32,
-    "fstop": 3.2,
+    "lens": 20,
+    "fstop": 4,
     "focus_on": [
-     0.05,
-     2.21,
-     0.888
+     -0.43,
+     3.05,
+     0.522
     ]
    },
    "path": null,
    "fx": [],
    "to": null,
    "move": "none",
-   "score": 1.14,
-   "note": "rich 0.98 layers 0.75 biggest 0.21 near 0.00 sky 0.00 az 24",
+   "score": -0.3,
+   "note": "rich 0.89 layers 0.50 biggest 0.29 near 0.00 sky 0.00 az 24",
    "spec": {
-    "size": "MCU",
-    "focus": "child",
-    "event": "the girl speaks",
+    "size": "MS",
+    "focus": "bed",
+    "event": "a girl lies ill in bed and her mother waits",
     "who": {
      "child": {
-      "do": "speak:main",
-      "expr": "happy",
-      "look": "nurse"
+      "do": "lie_down",
+      "expr": "sad",
+      "at": "bed"
+     },
+     "nurse": {
+      "do": "idle",
+      "expr": "worried",
+      "look": "child"
      }
     },
-    "talk": true,
-    "fx": [],
-    "sfx": [],
+    "also": [
+     "nurse"
+    ],
+    "state": {
+     "bed": {
+      "lies": true
+     }
+    },
+    "turns": false,
     "transition": "dissolve",
-    "understand": "a girl cheers beside her mother",
+    "understand": "a girl lies ill in bed and her mother waits",
     "role": "after"
    }
   },
   {
    "beat": 8,
    "shot": 1,
-   "place": "home",
+   "place": "ward",
    "focus": "child",
    "box": [
     [
@@ -1552,8 +1710,8 @@
       0.024
      ],
      "face": [
-      -0.67,
-      2.33
+      -1.03,
+      2.21
      ]
     },
     "nurse": {
@@ -1561,8 +1719,8 @@
      "act": "idle",
      "t": 0.09,
      "pos": [
-      -0.67,
-      2.33,
+      -1.03,
+      2.21,
       0.024
      ],
      "face": [
@@ -1571,19 +1729,33 @@
      ]
     }
    },
-   "assets": [],
+   "assets": [
+    {
+     "id": "bed",
+     "kind": "bed",
+     "at": [
+      -0.43,
+      3.05
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {
+      "lies": false
+     }
+    }
+   ],
    "cam": {
     "loc": [
-     -1.524,
-     -0.456,
-     1.098
+     -1.393,
+     -2.038,
+     0.818
     ],
     "target": [
-     -0.307,
-     2.278,
-     1.529
+     -0.496,
+     2.182,
+     1.587
     ],
-    "lens": 20,
+    "lens": 26,
     "fstop": 5.6,
     "focus_on": [
      0.05,
@@ -1591,20 +1763,69 @@
      0.888
     ]
    },
-   "path": null,
+   "path": [
+    {
+     "size": "TWO",
+     "focus": "child",
+     "cam": {
+      "loc": [
+       -1.393,
+       -2.038,
+       0.818
+      ],
+      "target": [
+       -0.496,
+       2.182,
+       1.587
+      ],
+      "lens": 26.0,
+      "focus_on": [
+       0.05,
+       2.21,
+       0.888
+      ]
+     }
+    },
+    {
+     "size": "MCU",
+     "focus": "child",
+     "at": 17,
+     "pull": false,
+     "cam": {
+      "loc": [
+       -1.305,
+       -0.695,
+       0.679
+      ],
+      "target": [
+       0.05,
+       2.21,
+       0.847
+      ],
+      "lens": 32.0,
+      "focus_on": [
+       0.05,
+       2.21,
+       0.888
+      ]
+     }
+    }
+   ],
    "fx": [],
    "to": null,
    "move": "none",
-   "score": 0.08,
-   "note": "rich 0.91 layers 0.50 biggest 0.34 near 0.05 sky 0.00 az 336",
+   "score": 0.11,
+   "note": "rich 0.93 layers 0.75 biggest 0.37 near 0.00 sky 0.00 az 348",
    "spec": {
     "size": "TWO",
     "focus": "child",
-    "event": "a girl cheers beside her mother",
+    "event": "the girl is up and cheers",
+    "at": 16,
     "who": {
      "child": {
       "do": "cheer",
-      "expr": "happy"
+      "expr": "happy",
+      "look": "nurse"
      },
      "nurse": {
       "do": "idle",
@@ -1612,12 +1833,25 @@
       "look": "child"
      }
     },
-    "talk": true,
+    "state": {
+     "bed": {
+      "lies": false
+     }
+    },
+    "turns": false,
+    "transition": "dissolve",
+    "fx": [],
     "sfx": [
-     "crowd cheer@0.3"
+     "cloth rustle@0.3"
     ],
-    "at": 7,
-    "understand": "a girl cheers beside her mother",
+    "path": [
+     {
+      "at": 17,
+      "size": "MCU",
+      "focus": "child"
+     }
+    ],
+    "understand": "a girl lies ill in bed and her mother waits",
     "role": "after"
    }
   },
@@ -1628,111 +1862,123 @@
    "focus": "doctor",
    "box": [
     [
-     -0.51,
-     2.05,
-     0.6
+     -1.47,
+     2.77,
+     0.0
     ],
     [
-     0.49,
-     2.55,
-     1.82
+     -0.47,
+     3.27,
+     1.86
     ]
    ],
    "people": {
     "doctor": {
-     "expr": "proud",
-     "act": "idle",
+     "expr": "smirk",
+     "act": "push",
+     "t": 0.6,
      "hands": {
-      "R": {
-       "local": [
-        0.34,
-        1.05
-       ]
-      }
+      "R": [
+       -1.415,
+       2.39,
+       0.936
+      ],
+      "L": [
+       -1.285,
+       2.298,
+       0.876
+      ]
      },
-     "grip": "fist",
-     "held": {
-      "kind": "flask",
-      "hand": "R",
-      "deg": 0
-     },
-     "action": "hold_up",
-     "phase": "main",
+     "grip": "open",
+     "action": "push",
+     "phase": "contact",
      "pos": [
-      -0.01,
-      2.3,
+      -0.97,
+      3.02,
       0.0
      ],
      "face": [
-      1.19,
-      -0.3
+      -1.545,
+      2.26
      ]
     }
    },
-   "assets": [],
+   "assets": [
+    {
+     "id": "near",
+     "kind": "chair",
+     "at": [
+      -0.97,
+      0.26
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {}
+    }
+   ],
    "cam": {
     "loc": [
-     1.751,
-     0.714,
-     1.251
+     -0.408,
+     -0.426,
+     0.986
     ],
     "target": [
-     -0.084,
-     2.218,
-     1.21
+     -1.073,
+     2.701,
+     0.996
     ],
     "lens": 24,
-    "fstop": 3.2,
+    "fstop": 5.6,
     "focus_on": [
-     -0.01,
-     2.3,
+     -0.97,
+     3.02,
      1.27
     ]
    },
    "path": [
     {
-     "size": "MCU",
+     "size": "MWS",
      "focus": "doctor",
      "cam": {
       "loc": [
-       1.751,
-       0.714,
-       1.251
+       -0.408,
+       -0.426,
+       0.986
       ],
       "target": [
-       -0.084,
-       2.218,
-       1.21
+       -1.073,
+       2.701,
+       0.996
       ],
       "lens": 24.0,
       "focus_on": [
-       -0.01,
-       2.3,
+       -0.97,
+       3.02,
        1.27
       ]
      }
     },
     {
-     "size": "MWS",
-     "focus": "doctor",
-     "at": 6,
-     "pull": true,
+     "size": "CU",
+     "focus": "dish",
+     "at": 7,
+     "pull": false,
      "cam": {
       "loc": [
-       0.983,
-       -0.157,
-       0.791
+       -0.909,
+       0.955,
+       1.649
       ],
       "target": [
-       -0.009,
-       2.297,
-       0.985
+       -1.545,
+       2.26,
+       0.941
       ],
-      "lens": 24.0,
+      "lens": 40.0,
       "focus_on": [
-       -0.01,
-       2.3,
-       1.27
+       -1.545,
+       2.26,
+       0.941
       ]
      }
     }
@@ -1740,51 +1986,51 @@
    "fx": [
     {
      "kind": "glint",
-     "t": "#12",
-     "on": "hit",
+     "t": "#10",
+     "on": "dish",
      "pos": [
-      -0.01,
-      2.3,
-      1.515
+      -1.545,
+      2.26,
+      0.951
      ]
     }
    ],
    "to": null,
    "move": "none",
-   "score": 0.9,
-   "note": "rich 0.82 layers 0.50 biggest 0.30 near 0.00 sky 0.00 az 48",
+   "score": 0.95,
+   "note": "rich 0.97 layers 0.75 biggest 0.23 near 0.00 sky 0.00 az 12",
    "spec": {
-    "size": "MCU",
+    "size": "MWS",
     "focus": "doctor",
-    "event": "the doctor holds up his flask in the crowded laboratory",
+    "event": "the doctor shoves a used dish across the bench and leaves it",
     "who": {
      "doctor": {
-      "do": "hold_up",
-      "expr": "proud",
-      "hold": "flask"
+      "do": "push",
+      "expr": "smirk",
+      "at": "dish"
      }
     },
     "settle": true,
     "fx": [
      {
       "kind": "glint",
-      "t": "#12",
-      "on": "hit"
+      "t": "#10",
+      "on": "dish"
      }
     ],
     "sfx": [
-     "sleeve whoosh@0.3"
+     "wood creak@0.3",
+     "bright sting@#10"
     ],
     "path": [
      {
-      "at": 6,
-      "size": "MWS",
-      "focus": "doctor",
-      "also": []
+      "at": 7,
+      "size": "CU",
+      "focus": "dish"
      }
     ],
     "transition": "dissolve",
-    "understand": "the doctor holds up his flask in the crowded laboratory",
+    "understand": "the doctor shoves a used dish across the bench and leaves it",
     "role": "echo"
    }
   }
@@ -1800,10 +2046,13 @@
     ],
     "z": 0.92,
     "yaw": 0,
-    "opts": {}
+    "opts": {
+     "mould": false
+    }
    }
   ],
-  "dark": [
+  "dark": [],
+  "back": [
    {
     "id": "dish",
     "kind": "petri_dish",
@@ -1813,10 +2062,12 @@
     ],
     "z": 0.92,
     "yaw": 0,
-    "opts": {}
+    "opts": {
+     "mould": true
+    }
    }
   ],
-  "home": []
+  "ward": []
  },
  "clear": {
   "lab": [
@@ -1877,6 +2128,67 @@
    "chemistry_set_part.046",
    "chemistry_set_part.047",
    "chemistry_set_part.049",
+   "flasks_013.001",
+   "flasks_014.001",
+   "flasks_015.001",
+   "flasks_016.001",
+   "flasks_017.001",
+   "flasks_018.001",
+   "flasks_019.001",
+   "flasks_020.001",
+   "flasks_021.001"
+  ],
+  "back": [
+   "chemistry_set_part",
+   "chemistry_set_part.001",
+   "chemistry_set_part.002",
+   "chemistry_set_part.004",
+   "chemistry_set_part.005",
+   "chemistry_set_part.008",
+   "chemistry_set_part.009",
+   "chemistry_set_part.010",
+   "chemistry_set_part.011",
+   "chemistry_set_part.013",
+   "chemistry_set_part.014",
+   "chemistry_set_part.015",
+   "chemistry_set_part.018",
+   "chemistry_set_part.019",
+   "chemistry_set_part.020",
+   "chemistry_set_part.021",
+   "chemistry_set_part.022",
+   "chemistry_set_part.023",
+   "chemistry_set_part.024",
+   "chemistry_set_part.025",
+   "chemistry_set_part.026",
+   "chemistry_set_part.027",
+   "chemistry_set_part.028",
+   "chemistry_set_part.029",
+   "chemistry_set_part.030",
+   "chemistry_set_part.031",
+   "chemistry_set_part.032",
+   "chemistry_set_part.033",
+   "chemistry_set_part.034",
+   "chemistry_set_part.035",
+   "chemistry_set_part.036",
+   "chemistry_set_part.037",
+   "chemistry_set_part.038",
+   "chemistry_set_part.039",
+   "chemistry_set_part.040",
+   "chemistry_set_part.041",
+   "chemistry_set_part.042",
+   "chemistry_set_part.043",
+   "chemistry_set_part.044",
+   "chemistry_set_part.045",
+   "chemistry_set_part.046",
+   "chemistry_set_part.047",
+   "chemistry_set_part.048",
+   "chemistry_set_part.049",
+   "flasks_007.001",
+   "flasks_008.001",
+   "flasks_009.001",
+   "flasks_010.001",
+   "flasks_011.001",
+   "flasks_012.001",
    "flasks_013.001",
    "flasks_014.001",
    "flasks_015.001",

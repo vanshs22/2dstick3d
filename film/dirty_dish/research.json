@@ -43,6 +43,17 @@
    "confidence": "medium",
    "uncertainty": "none known",
    "kind": "secondary"
+  },
+  {
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4520913/",
+   "title": "pmc.ncbi.nlm.nih.gov",
+   "date": "1928",
+   "context": "London",
+   "object": "Penicillin has saved millions of lives.",
+   "relevance": "facts of the narration",
+   "confidence": "medium",
+   "uncertainty": "none known",
+   "kind": "secondary"
   }
  ],
  "claims": [
@@ -71,6 +82,13 @@
    "id": "use",
    "text": "Florey and Chain at Oxford later made it into a drug.",
    "source": "https://en.wikipedia.org/wiki/Discovery_of_penicillin",
+   "status": "verified",
+   "confidence": "medium"
+  },
+  {
+   "id": "lives",
+   "text": "Penicillin has saved millions of lives.",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4520913/",
    "status": "verified",
    "confidence": "medium"
   }

@@ -83,7 +83,7 @@ const pa = new THREE.Vector3(), pb = new THREE.Vector3(), ma = new THREE.Matrix4
 // people are drawn cards: while the camera travels each keeps his front to it, turning about his own feet. A hand on a thing stays on it, so who touches turns a third as far
 function face(s, t, eye) {
   const n = s.move?.frames; if (!n) return null; const i = Math.min(n - 1, Math.max(0, Math.round(t * 30))), m = Math.min(n - 1, Math.round(s.still * s.duration * 30)), T = {};
-  for (const [id, F] of Object.entries(s.move.feet)) { const [x, , z] = F[i], [x0, , z0] = F[m], d = Math.atan2(Math.sin(Math.atan2(eye.x - x, eye.z - z) - Math.atan2(s.ref[0] - x0, s.ref[2] - z0)), Math.cos(Math.atan2(eye.x - x, eye.z - z) - Math.atan2(s.ref[0] - x0, s.ref[2] - z0))), a = THREE.MathUtils.clamp(d, -.7, .7) * (s.move.touch?.includes(id) ? .35 : 1); T[id] = new THREE.Matrix4().makeTranslation(x, 0, z).multiply(new THREE.Matrix4().makeRotationY(a)).multiply(new THREE.Matrix4().makeTranslation(-x, 0, -z)); }
+  for (const [id, F] of Object.entries(s.move.feet)) { const [x, , z] = F[i], [x0, , z0] = F[m], d = Math.atan2(Math.sin(Math.atan2(eye.x - x, eye.z - z) - Math.atan2(s.ref[0] - x0, s.ref[2] - z0)), Math.cos(Math.atan2(eye.x - x, eye.z - z) - Math.atan2(s.ref[0] - x0, s.ref[2] - z0))), a = THREE.MathUtils.clamp(d, -.7, .7) * (s.move.flat?.includes(id) ? 0 : s.move.touch?.includes(id) ? .35 : 1); T[id] = new THREE.Matrix4().makeTranslation(x, 0, z).multiply(new THREE.Matrix4().makeRotationY(a)).multiply(new THREE.Matrix4().makeTranslation(-x, 0, -z)); }
   return (s.move.who ?? []).map((id) => T[id]);
 }
 const easy = {in: (k) => k * k, out: (k) => 1 - (1 - k) ** 3, line: (k) => k};

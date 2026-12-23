@@ -87,6 +87,17 @@ class Shaft(unittest.TestCase):
             self.assertGreater(v.x * c['dir'] * math.cos(a) - v.z * math.sin(a), .7, (s['id'], c['phase'], tuple(v)))
         self.assertLessEqual({'anticipation', 'contact'}, seen)   # raised and landed
 
+    def test_what_grows_keeps_its_parts(self):
+        """a change is drawn by moving the points of one state to the next, so every state has the same parts of the same size and material; and more of it shows more"""
+        import assets_lib as al, materials_lib as ml, env_assets as ea; ea.register()
+        def parts(kind, **o):
+            bpy.ops.wm.read_factory_settings(use_empty=True); ml.reset(); al.build(kind, **o); bpy.context.view_layer.update(); return [(len(q.data.vertices), q.data.materials[0].name.split('.')[0], [q.matrix_world @ v.co for v in q.data.vertices]) for q in bpy.data.objects if q.type == 'MESH']
+        for kind, key, S in (('petri_dish', 'mould', (0, .5, 1)), ('soda_glass', 'frozen', (0, .5, 1)), ('germ_wall', 'broken', (False, True)), ('bed', 'lies', (False, True))):
+            Q = [parts(kind, **{key: v}) for v in S]
+            for q in Q[1:]: self.assertEqual([p[:2] for p in q], [p[:2] for p in Q[0]], kind)
+            if kind == 'petri_dish': w = [max(v.x for n, m, V in q if 'mould' in m for v in V) - min(v.x for n, m, V in q if 'mould' in m for v in V) for q in Q]; self.assertLess(w[0], .002); self.assertLess(w[0], w[1]); self.assertLess(w[1], w[2])
+            if kind == 'soda_glass': top = [max(v.z for n, m, V in q if 'soda' in m for v in V) for q in Q]; self.assertLess(top[0], .23); self.assertLess(top[1], top[2]); self.assertGreater(top[2], .24)   # over the rim
+
     def test_camera_drift_stops_at_a_fence(self):
         sys.path.insert(0, os.path.join(HERE, '..', 'scenes')); import export_shots as ex
         bpy.ops.wm.read_factory_settings(use_empty=True); s = dict(id='shot_001', duration=3); a = dict(eye=[0, 1, 5], aim=[0, 1, 0], lens=35); sc = bpy.context.scene

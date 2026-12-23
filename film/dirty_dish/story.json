@@ -18,7 +18,7 @@
  },
  "hook": {
   "type": "contradiction",
-  "line": "One dirty dish has saved more lives than any doctor.",
+  "line": "One man never washed his dish, and it saved millions of lives.",
   "score": 2.5,
   "alternatives": []
  },
@@ -50,6 +50,13 @@
    "source": "https://en.wikipedia.org/wiki/Discovery_of_penicillin",
    "status": "verified",
    "confidence": "medium"
+  },
+  {
+   "id": "lives",
+   "text": "Penicillin has saved millions of lives.",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4520913/",
+   "status": "verified",
+   "confidence": "medium"
   }
  ],
  "beats": [
@@ -59,277 +66,15 @@
    "energy": 4,
    "shots": [
     {
-     "event": "a glass dish lies on a crowded bench",
+     "event": "the doctor shoves a used dish across the bench and leaves it",
      "sfx": [
-      "bright sting@0.2",
-      "bright sting@#4"
+      "bright sting@hit"
      ],
-     "understand": "a glass dish lies on a crowded bench",
+     "understand": "the doctor shoves a used dish across the bench and leaves it",
      "role": "oddity",
-     "shot": "CU",
-     "loc": "lab",
-     "subject": "dish",
-     "agent": "doctor",
-     "object": "dish",
-     "cam": {
-      "loc": [
-       -2.03,
-       1.593,
-       1.585
-      ],
-      "target": [
-       -1.545,
-       2.26,
-       0.941
-      ],
-      "lens": 28,
-      "fstop": 2.8,
-      "focus_on": [
-       -1.545,
-       2.26,
-       0.941
-      ]
-     },
-     "path": [
-      {
-       "size": "CU",
-       "focus": "dish",
-       "cam": {
-        "loc": [
-         -2.03,
-         1.593,
-         1.585
-        ],
-        "target": [
-         -1.545,
-         2.26,
-         0.941
-        ],
-        "lens": 28.0,
-        "focus_on": [
-         -1.545,
-         2.26,
-         0.941
-        ]
-       }
-      },
-      {
-       "size": "MWS",
-       "focus": "doctor",
-       "at": 4,
-       "pull": true,
-       "cam": {
-        "loc": [
-         -1.73,
-         -2.087,
-         1.002
-        ],
-        "target": [
-         -1.012,
-         1.981,
-         0.994
-        ],
-        "lens": 32.0,
-        "focus_on": [
-         -0.85,
-         1.82,
-         1.27
-        ]
-       }
-      }
-     ],
-     "fx": [
-      {
-       "kind": "glint",
-       "t": 0.25,
-       "on": "dish",
-       "pos": [
-        -1.545,
-        2.26,
-        0.951
-       ]
-      },
-      {
-       "kind": "glint",
-       "t": "#4",
-       "on": "dish",
-       "power": 1.18,
-       "pos": [
-        -1.545,
-        2.26,
-        0.951
-       ]
-      }
-     ],
-     "to": null,
-     "move": "none",
-     "people": {
-      "doctor": {
-       "expr": "surprised",
-       "act": "lookSide",
-       "t": 0.3,
-       "action": "look",
-       "phase": "main",
-       "pos": [
-        -0.85,
-        1.82,
-        0.0
-       ],
-       "face": [
-        -1.545,
-        2.26
-       ]
-      }
-     },
-     "assets": [],
-     "act": "lookSide",
-     "expr": "surprised"
-    }
-   ],
-   "place": "lab",
-   "loc": "lab"
-  },
-  {
-   "s": 1,
-   "intent": "process",
-   "energy": 2,
-   "shots": [
-    {
-     "event": "the doctor walks away from his crowded bench",
-     "sfx": [
-      "footsteps on tile@0.1"
-     ],
-     "transition": "dissolve",
-     "understand": "the doctor walks away from his crowded bench",
-     "role": "setup",
-     "shot": "WS",
-     "loc": "lab",
-     "subject": "doctor",
-     "agent": "doctor",
-     "object": null,
-     "cam": {
-      "loc": [
-       -0.309,
-       -1.293,
-       0.99
-      ],
-      "target": [
-       0.407,
-       2.077,
-       1.273
-      ],
-      "lens": 20,
-      "fstop": 8,
-      "focus_on": [
-       0.406,
-       2.071,
-       1.27
-      ]
-     },
-     "path": [
-      {
-       "size": "WS",
-       "focus": "doctor",
-       "cam": {
-        "loc": [
-         -0.309,
-         -1.293,
-         0.99
-        ],
-        "target": [
-         0.407,
-         2.077,
-         1.273
-        ],
-        "lens": 20.0,
-        "focus_on": [
-         0.406,
-         2.071,
-         1.27
-        ]
-       }
-      },
-      {
-       "size": "MS",
-       "focus": "doctor",
-       "at": 10,
-       "pull": false,
-       "cam": {
-        "loc": [
-         -0.156,
-         -0.573,
-         0.958
-        ],
-        "target": [
-         0.512,
-         2.048,
-         1.1
-        ],
-        "lens": 28.0,
-        "focus_on": [
-         0.406,
-         2.071,
-         1.27
-        ]
-       }
-      }
-     ],
-     "fx": [],
-     "to": null,
-     "move": "none",
-     "people": {
-      "doctor": {
-       "expr": "happy",
-       "act": "walk",
-       "t": 0.25,
-       "action": "walk",
-       "phase": "main",
-       "pos": [
-        0.406,
-        2.071,
-        0.0
-       ],
-       "face": [
-        -1.28,
-        1.734
-       ]
-      }
-     },
-     "assets": [
-      {
-       "id": "near",
-       "kind": "chair",
-       "at": [
-        0.71,
-        0.5
-       ],
-       "z": 0.0,
-       "yaw": 0,
-       "opts": {}
-      }
-     ],
-     "act": "walk",
-     "expr": "happy"
-    }
-   ],
-   "loc": null
-  },
-  {
-   "s": 2,
-   "intent": "process",
-   "energy": 3,
-   "shots": [
-    {
-     "event": "the doctor takes up a forgotten dish",
-     "sfx": [
-      "hand takes it@0.3"
-     ],
-     "transition": "dissolve",
-     "understand": "the doctor takes up a forgotten dish",
-     "role": "question",
      "shot": "MWS",
      "loc": "lab",
-     "subject": "doctor#2",
+     "subject": "doctor",
      "agent": "doctor",
      "object": "dish",
      "cam": {
@@ -377,6 +122,297 @@
       {
        "size": "CU",
        "focus": "dish",
+       "at": 5,
+       "pull": false,
+       "cam": {
+        "loc": [
+         -0.909,
+         0.955,
+         1.649
+        ],
+        "target": [
+         -1.545,
+         2.26,
+         0.941
+        ],
+        "lens": 40.0,
+        "focus_on": [
+         -1.545,
+         2.26,
+         0.941
+        ]
+       }
+      }
+     ],
+     "fx": [
+      {
+       "kind": "glint",
+       "t": "hit",
+       "on": "dish",
+       "power": 1.18,
+       "pos": [
+        -1.545,
+        2.26,
+        0.951
+       ]
+      }
+     ],
+     "to": null,
+     "move": "none",
+     "people": {
+      "doctor": {
+       "expr": "smirk",
+       "act": "push",
+       "t": 0.6,
+       "hands": {
+        "R": [
+         -1.415,
+         2.39,
+         0.936
+        ],
+        "L": [
+         -1.285,
+         2.298,
+         0.876
+        ]
+       },
+       "grip": "open",
+       "action": "push",
+       "phase": "contact",
+       "pos": [
+        -0.97,
+        3.02,
+        0.0
+       ],
+       "face": [
+        -1.545,
+        2.26
+       ]
+      }
+     },
+     "assets": [
+      {
+       "id": "near",
+       "kind": "chair",
+       "at": [
+        -0.97,
+        0.26
+       ],
+       "z": 0.0,
+       "yaw": 0,
+       "opts": {}
+      }
+     ],
+     "act": "push",
+     "expr": "smirk"
+    }
+   ],
+   "place": "lab",
+   "loc": "lab"
+  },
+  {
+   "s": 1,
+   "intent": "process",
+   "energy": 2,
+   "shots": [
+    {
+     "event": "the doctor walks away from the bench with a suitcase",
+     "sfx": [
+      "footsteps on tile@0.1"
+     ],
+     "transition": "dissolve",
+     "understand": "the doctor walks away from the bench with a suitcase",
+     "role": "setup",
+     "shot": "WS",
+     "loc": "lab",
+     "subject": "doctor#2",
+     "agent": "doctor",
+     "object": null,
+     "cam": {
+      "loc": [
+       -0.368,
+       -0.346,
+       0.99
+      ],
+      "target": [
+       0.348,
+       3.026,
+       1.273
+      ],
+      "lens": 20,
+      "fstop": 8,
+      "focus_on": [
+       0.347,
+       3.02,
+       1.27
+      ]
+     },
+     "path": [
+      {
+       "size": "WS",
+       "focus": "doctor",
+       "cam": {
+        "loc": [
+         -0.368,
+         -0.346,
+         0.99
+        ],
+        "target": [
+         0.348,
+         3.026,
+         1.273
+        ],
+        "lens": 20.0,
+        "focus_on": [
+         0.347,
+         3.02,
+         1.27
+        ]
+       }
+      },
+      {
+       "size": "MS",
+       "focus": "doctor",
+       "at": 10,
+       "pull": false,
+       "cam": {
+        "loc": [
+         -0.942,
+         1.37,
+         0.99
+        ],
+        "target": [
+         0.347,
+         3.02,
+         1.1
+        ],
+        "lens": 20.0,
+        "focus_on": [
+         0.347,
+         3.02,
+         1.27
+        ]
+       }
+      }
+     ],
+     "fx": [],
+     "to": null,
+     "move": "none",
+     "people": {
+      "doctor": {
+       "expr": "happy",
+       "act": "walk",
+       "t": 0.25,
+       "action": "walk",
+       "phase": "main",
+       "hands": {
+        "R": {
+         "local": [
+          0.2,
+          0.62
+         ]
+        }
+       },
+       "grip": "fist",
+       "held": {
+        "kind": "suitcase",
+        "hand": "R",
+        "deg": 0
+       },
+       "pos": [
+        0.347,
+        3.02,
+        0.0
+       ],
+       "face": [
+        -1.335,
+        3.02
+       ]
+      }
+     },
+     "assets": [
+      {
+       "id": "near",
+       "kind": "chair",
+       "at": [
+        0.59,
+        1.34
+       ],
+       "z": 0.0,
+       "yaw": 0,
+       "opts": {}
+      }
+     ],
+     "act": "walk",
+     "expr": "happy"
+    }
+   ],
+   "loc": null
+  },
+  {
+   "s": 2,
+   "intent": "process",
+   "energy": 3,
+   "shots": [
+    {
+     "event": "the helper pokes the dirty dish",
+     "sfx": [
+      "hands at work@0.2",
+      "hands at work@1.1"
+     ],
+     "transition": "dissolve",
+     "understand": "the helper pokes the dirty dish",
+     "role": "question",
+     "shot": "MWS",
+     "loc": "lab",
+     "subject": "helper",
+     "agent": "helper",
+     "object": "dish",
+     "cam": {
+      "loc": [
+       -0.408,
+       -0.426,
+       0.986
+      ],
+      "target": [
+       -1.073,
+       2.701,
+       0.996
+      ],
+      "lens": 24,
+      "fstop": 5.6,
+      "focus_on": [
+       -0.837,
+       3.02,
+       1.27
+      ]
+     },
+     "path": [
+      {
+       "size": "MWS",
+       "focus": "helper",
+       "cam": {
+        "loc": [
+         -0.408,
+         -0.426,
+         0.986
+        ],
+        "target": [
+         -1.073,
+         2.701,
+         0.996
+        ],
+        "lens": 24.0,
+        "focus_on": [
+         -0.837,
+         3.02,
+         1.27
+        ]
+       }
+      },
+      {
+       "size": "CU",
+       "focus": "dish",
        "at": 4,
        "pull": false,
        "cam": {
@@ -403,9 +439,10 @@
      "to": null,
      "move": "none",
      "people": {
-      "doctor": {
+      "helper": {
        "expr": "worried",
-       "act": "idle",
+       "act": "lean",
+       "roll": 6,
        "hands": {
         "R": [
          -1.415,
@@ -414,7 +451,7 @@
         ]
        },
        "grip": "fist",
-       "action": "grab",
+       "action": "operate",
        "phase": "contact",
        "pos": [
         -0.97,
@@ -440,7 +477,7 @@
        "opts": {}
       }
      ],
-     "act": "idle",
+     "act": "lean",
      "expr": "worried"
     }
    ],
@@ -452,509 +489,15 @@
    "energy": 1,
    "shots": [
     {
-     "event": "the dish lies alone in the dark laboratory",
+     "event": "the dish lies clean of mould in the moonlight, then green mould has spread in the dish",
      "sfx": [],
      "transition": "dissolve",
-     "understand": "the dish lies alone in the dark laboratory",
+     "understand": "the dish lies clean of mould in the moonlight",
      "role": "worse",
-     "shot": "WS",
+     "shot": "MS",
      "loc": "dark",
      "subject": "dish",
      "agent": null,
-     "object": "dish",
-     "cam": {
-      "loc": [
-       -1.165,
-       1.407,
-       1.174
-      ],
-      "target": [
-       -1.555,
-       2.281,
-       1.034
-      ],
-      "lens": 20,
-      "fstop": 8,
-      "focus_on": [
-       -1.545,
-       2.26,
-       0.941
-      ]
-     },
-     "path": [
-      {
-       "size": "WS",
-       "focus": "dish",
-       "cam": {
-        "loc": [
-         -1.165,
-         1.407,
-         1.174
-        ],
-        "target": [
-         -1.555,
-         2.281,
-         1.034
-        ],
-        "lens": 20.0,
-        "focus_on": [
-         -1.553,
-         2.277,
-         1.035
-        ]
-       }
-      },
-      {
-       "size": "MS",
-       "focus": "dish",
-       "at": 6,
-       "pull": false,
-       "cam": {
-        "loc": [
-         -0.85,
-         1.338,
-         1.504
-        ],
-        "target": [
-         -1.545,
-         2.26,
-         0.941
-        ],
-        "lens": 28.0,
-        "focus_on": [
-         -1.545,
-         2.26,
-         0.941
-        ]
-       }
-      }
-     ],
-     "fx": [
-      {
-       "kind": "motes",
-       "t": 0,
-       "pos": [
-        -1.38,
-        1.888,
-        1.5
-       ]
-      },
-      {
-       "kind": "beam",
-       "t": 0,
-       "pos": [
-        -1.38,
-        1.888,
-        1.5
-       ]
-      }
-     ],
-     "to": null,
-     "move": "none",
-     "people": {},
-     "assets": [],
-     "act": "stand",
-     "expr": "neutral"
-    }
-   ],
-   "place": "dark",
-   "loc": "dark"
-  },
-  {
-   "s": 4,
-   "intent": "process",
-   "energy": 4,
-   "shots": [
-    {
-     "event": "the doctor leans over the dish and his eyes widen",
-     "sfx": [
-      "one voice@0.15"
-     ],
-     "transition": "dissolve",
-     "understand": "the doctor leans over the dish and his eyes widen",
-     "role": "worse",
-     "shot": "MCU",
-     "loc": "lab",
-     "subject": "doctor#3",
-     "agent": "doctor",
-     "object": null,
-     "cam": {
-      "loc": [
-       -0.97,
-       0.23,
-       1.064
-      ],
-      "target": [
-       -1.068,
-       3.02,
-       1.21
-      ],
-      "lens": 32,
-      "fstop": 3.2,
-      "focus_on": [
-       -0.97,
-       3.02,
-       1.27
-      ]
-     },
-     "path": null,
-     "fx": [
-      {
-       "kind": "shock",
-       "t": 0.15,
-       "on": "doctor",
-       "pos": [
-        -0.97,
-        3.02,
-        1.37
-       ]
-      }
-     ],
-     "to": null,
-     "move": "none",
-     "people": {
-      "doctor": {
-       "expr": "shock",
-       "act": "lookSide",
-       "t": 0.3,
-       "action": "look",
-       "phase": "main",
-       "pos": [
-        -0.97,
-        3.02,
-        0.0
-       ],
-       "face": [
-        -1.545,
-        2.26
-       ]
-      }
-     },
-     "assets": [
-      {
-       "id": "near",
-       "kind": "chair",
-       "at": [
-        -0.85,
-        0.98
-       ],
-       "z": 0.0,
-       "yaw": 0,
-       "opts": {}
-      }
-     ],
-     "act": "lookSide",
-     "expr": "shock"
-    },
-    {
-     "event": "a clear ring shows round the mould in the dish",
-     "at": 11,
-     "sfx": [
-      "bright sting@0.2"
-     ],
-     "understand": "the doctor leans over the dish and his eyes widen",
-     "role": "worse",
-     "shot": "ECU",
-     "loc": "lab",
-     "subject": "dish",
-     "agent": "doctor",
-     "object": "dish",
-     "cam": {
-      "loc": [
-       -2.011,
-       1.618,
-       1.561
-      ],
-      "target": [
-       -1.545,
-       2.26,
-       0.941
-      ],
-      "lens": 35,
-      "fstop": 4,
-      "focus_on": [
-       -1.545,
-       2.26,
-       0.941
-      ]
-     },
-     "path": [
-      {
-       "size": "ECU",
-       "focus": "dish",
-       "cam": {
-        "loc": [
-         -2.011,
-         1.618,
-         1.561
-        ],
-        "target": [
-         -1.545,
-         2.26,
-         0.941
-        ],
-        "lens": 35.0,
-        "focus_on": [
-         -1.545,
-         2.26,
-         0.941
-        ]
-       }
-      },
-      {
-       "size": "MS",
-       "focus": "dish",
-       "at": 13,
-       "pull": true,
-       "cam": {
-        "loc": [
-         -1.993,
-         1.643,
-         1.537
-        ],
-        "target": [
-         -1.545,
-         2.26,
-         0.941
-        ],
-        "lens": 20.0,
-        "focus_on": [
-         -1.545,
-         2.26,
-         0.941
-        ]
-       }
-      }
-     ],
-     "fx": [
-      {
-       "kind": "glint",
-       "t": 0.25,
-       "on": "dish",
-       "pos": [
-        -1.545,
-        2.26,
-        0.951
-       ]
-      }
-     ],
-     "to": null,
-     "move": "none",
-     "people": {
-      "doctor": {
-       "expr": "shock",
-       "act": "lookSide",
-       "t": 0.3,
-       "action": "look",
-       "phase": "main",
-       "pos": [
-        -0.97,
-        3.02,
-        0.0
-       ],
-       "face": [
-        -1.545,
-        2.26
-       ]
-      }
-     },
-     "assets": [],
-     "act": "lookSide",
-     "expr": "shock"
-    }
-   ],
-   "place": "lab",
-   "loc": "lab"
-  },
-  {
-   "s": 5,
-   "intent": "process",
-   "energy": 2,
-   "shots": [
-    {
-     "event": "the doctor points at his find and the helper shrugs",
-     "talk": true,
-     "sfx": [],
-     "transition": "dissolve",
-     "understand": "the doctor points at his find and the helper shrugs",
-     "role": "worse",
-     "shot": "TWO",
-     "loc": "lab",
-     "subject": "helper",
-     "agent": "helper",
-     "object": null,
-     "cam": {
-      "loc": [
-       -0.49,
-       -1.388,
-       1.141
-      ],
-      "target": [
-       -0.49,
-       2.669,
-       1.574
-      ],
-      "lens": 26,
-      "fstop": 5.6,
-      "focus_on": [
-       -0.01,
-       2.3,
-       1.27
-      ]
-     },
-     "path": null,
-     "fx": [],
-     "to": null,
-     "move": "none",
-     "people": {
-      "helper": {
-       "expr": "smirk",
-       "act": "shrug",
-       "t": 0.4,
-       "pos": [
-        -0.01,
-        2.3,
-        0.0
-       ],
-       "face": [
-        -0.97,
-        3.02
-       ]
-      },
-      "doctor": {
-       "expr": "worried",
-       "act": "point",
-       "t": 0.3,
-       "action": "point",
-       "phase": "main",
-       "pos": [
-        -0.97,
-        3.02,
-        0.0
-       ],
-       "face": [
-        -0.01,
-        2.3
-       ]
-      },
-      "nurse": {
-       "expr": "neutral",
-       "act": "talk",
-       "t": 0.4,
-       "pos": [
-        -0.37,
-        5.9,
-        0.0
-       ],
-       "face": [
-        -0.01,
-        2.3
-       ]
-      }
-     },
-     "assets": [
-      {
-       "id": "near",
-       "kind": "chair",
-       "at": [
-        -0.37,
-        -0.58
-       ],
-       "z": 0.0,
-       "yaw": 0,
-       "opts": {}
-      }
-     ],
-     "act": "shrug",
-     "expr": "smirk"
-    },
-    {
-     "event": "his helper speaks",
-     "talk": true,
-     "sfx": [],
-     "at": 5,
-     "understand": "the doctor points at his find and the helper shrugs",
-     "role": "worse",
-     "shot": "MCU",
-     "loc": "lab",
-     "subject": "helper#2",
-     "agent": "helper",
-     "object": null,
-     "cam": {
-      "loc": [
-       -1.783,
-       2.876,
-       1.112
-      ],
-      "target": [
-       0.017,
-       2.383,
-       1.21
-      ],
-      "lens": 24,
-      "fstop": 3.2,
-      "focus_on": [
-       -0.01,
-       2.3,
-       1.27
-      ]
-     },
-     "path": null,
-     "fx": [],
-     "to": null,
-     "move": "none",
-     "people": {
-      "helper": {
-       "expr": "smirk",
-       "act": "talk",
-       "t": 0.3,
-       "action": "speak",
-       "phase": "main",
-       "pos": [
-        -0.01,
-        2.3,
-        0.0
-       ],
-       "face": [
-        -0.97,
-        3.02
-       ]
-      }
-     },
-     "assets": [
-      {
-       "id": "near",
-       "kind": "chair",
-       "at": [
-        -0.61,
-        2.9
-       ],
-       "z": 0.0,
-       "yaw": 0,
-       "opts": {}
-      }
-     ],
-     "act": "talk",
-     "expr": "smirk"
-    }
-   ],
-   "loc": null
-  },
-  {
-   "s": 6,
-   "intent": "process",
-   "energy": 3,
-   "shots": [
-    {
-     "event": "the camera moves over the dish and shows the clear ring",
-     "sfx": [],
-     "transition": "dissolve",
-     "understand": "the camera moves over the dish and shows the clear ring",
-     "role": "you_see",
-     "shot": "MS",
-     "loc": "lab",
-     "subject": "dish",
-     "agent": "doctor",
      "object": "dish",
      "cam": {
       "loc": [
@@ -1001,7 +544,7 @@
       {
        "size": "CU",
        "focus": "dish",
-       "at": 4,
+       "at": 10,
        "pull": false,
        "cam": {
         "loc": [
@@ -1021,43 +564,111 @@
          0.941
         ]
        }
-      },
-      {
-       "size": "MWS",
-       "focus": "doctor",
-       "at": 13,
-       "pull": true,
-       "cam": {
-        "loc": [
-         0.299,
-         -0.532,
-         0.746
-        ],
-        "target": [
-         -1.071,
-         2.696,
-         1.003
-        ],
-        "lens": 24.0,
-        "focus_on": [
-         -0.97,
-         3.02,
-         1.27
-        ]
-       }
       }
      ],
      "fx": [],
      "to": null,
      "move": "none",
+     "people": {},
+     "assets": [
+      {
+       "id": "dish",
+       "kind": "petri_dish",
+       "at": [
+        -1.545,
+        2.26
+       ],
+       "z": 0.92,
+       "yaw": 0,
+       "opts": {
+        "mould": true
+       },
+       "clock": "s",
+       "moves": [
+        [
+         0,
+         {
+          "mould": false
+         }
+        ],
+        [
+         "#7",
+         {},
+         2.2,
+         "both"
+        ]
+       ]
+      }
+     ],
+     "act": "stand",
+     "expr": "neutral"
+    }
+   ],
+   "place": "dark",
+   "loc": "dark"
+  },
+  {
+   "s": 4,
+   "intent": "process",
+   "energy": 4,
+   "shots": [
+    {
+     "event": "the doctor jumps back from the dish",
+     "sfx": [
+      "one voice@0.15"
+     ],
+     "transition": "dissolve",
+     "understand": "the doctor jumps back from the dish",
+     "role": "worse",
+     "shot": "MCU",
+     "loc": "back",
+     "subject": "doctor",
+     "agent": "doctor",
+     "object": null,
+     "cam": {
+      "loc": [
+       0.6,
+       3.816,
+       1.081
+      ],
+      "target": [
+       -0.943,
+       1.888,
+       1.21
+      ],
+      "lens": 24,
+      "fstop": 3.2,
+      "focus_on": [
+       -1.049,
+       1.82,
+       1.27
+      ]
+     },
+     "path": null,
+     "fx": [
+      {
+       "kind": "shock",
+       "t": 0.15,
+       "on": "doctor",
+       "pos": [
+        -1.049,
+        1.82,
+        1.37
+       ]
+      }
+     ],
+     "to": null,
+     "move": "none",
      "people": {
       "doctor": {
-       "expr": "neutral",
-       "act": "idle",
-       "t": 0.87,
+       "expr": "shock",
+       "act": "shrug",
+       "roll": -9,
+       "action": "react",
+       "phase": "main",
        "pos": [
-        -0.97,
-        3.02,
+        -0.85,
+        1.82,
         0.0
        ],
        "face": [
@@ -1066,8 +677,512 @@
        ]
       }
      },
-     "assets": [],
-     "act": "idle",
+     "assets": [
+      {
+       "id": "wall",
+       "kind": "germ_wall",
+       "at": [
+        -1.518,
+        1.677
+       ],
+       "z": 0.92,
+       "yaw": 0,
+       "opts": {
+        "broken": false
+       }
+      },
+      {
+       "id": "near",
+       "kind": "chair",
+       "at": [
+        -0.37,
+        3.26
+       ],
+       "z": 0.0,
+       "yaw": 0,
+       "opts": {}
+      }
+     ],
+     "act": "shrug",
+     "expr": "shock"
+    },
+    {
+     "event": "a clear ring shows round the mould in the dish",
+     "at": 9,
+     "sfx": [
+      "jump back@0.3"
+     ],
+     "understand": "the doctor jumps back from the dish",
+     "role": "worse",
+     "shot": "ECU",
+     "loc": "back",
+     "subject": "dish",
+     "agent": "doctor",
+     "object": "dish",
+     "cam": {
+      "loc": [
+       -1.761,
+       1.245,
+       1.447
+      ],
+      "target": [
+       -1.545,
+       2.26,
+       0.941
+      ],
+      "lens": 50,
+      "fstop": 4,
+      "focus_on": [
+       -1.545,
+       2.26,
+       0.941
+      ]
+     },
+     "path": [
+      {
+       "size": "ECU",
+       "focus": "dish",
+       "cam": {
+        "loc": [
+         -1.761,
+         1.245,
+         1.447
+        ],
+        "target": [
+         -1.545,
+         2.26,
+         0.941
+        ],
+        "lens": 50.0,
+        "focus_on": [
+         -1.545,
+         2.26,
+         0.941
+        ]
+       }
+      },
+      {
+       "size": "MS",
+       "focus": "dish",
+       "at": 13,
+       "pull": true,
+       "cam": {
+        "loc": [
+         -1.749,
+         1.303,
+         1.418
+        ],
+        "target": [
+         -1.545,
+         2.26,
+         0.941
+        ],
+        "lens": 28.0,
+        "focus_on": [
+         -1.545,
+         2.26,
+         0.941
+        ]
+       }
+      }
+     ],
+     "fx": [
+      {
+       "kind": "glint",
+       "t": 0.25,
+       "on": "dish",
+       "pos": [
+        -1.545,
+        2.26,
+        0.951
+       ]
+      }
+     ],
+     "to": null,
+     "move": "none",
+     "people": {
+      "doctor": {
+       "expr": "shock",
+       "act": "shrug",
+       "roll": -9,
+       "action": "react",
+       "phase": "main",
+       "pos": [
+        -0.85,
+        1.82,
+        0.0
+       ],
+       "face": [
+        -1.545,
+        2.26
+       ]
+      }
+     },
+     "assets": [
+      {
+       "id": "wall",
+       "kind": "germ_wall",
+       "at": [
+        -1.518,
+        1.677
+       ],
+       "z": 0.92,
+       "yaw": 0,
+       "opts": {
+        "broken": false
+       }
+      }
+     ],
+     "act": "shrug",
+     "expr": "shock"
+    }
+   ],
+   "place": "back",
+   "loc": "back"
+  },
+  {
+   "s": 5,
+   "intent": "process",
+   "energy": 2,
+   "shots": [
+    {
+     "event": "the doctor points at his find and the helper shrugs",
+     "talk": true,
+     "sfx": [],
+     "transition": "dissolve",
+     "understand": "the doctor points at his find and the helper shrugs",
+     "role": "worse",
+     "shot": "TWO",
+     "loc": "back",
+     "subject": "helper",
+     "agent": "helper",
+     "object": null,
+     "cam": {
+      "loc": [
+       1.735,
+       -2.803,
+       1.163
+      ],
+      "target": [
+       -0.435,
+       2.071,
+       1.733
+      ],
+      "lens": 26,
+      "fstop": 5.6,
+      "focus_on": [
+       -0.01,
+       2.3,
+       1.27
+      ]
+     },
+     "path": null,
+     "fx": [],
+     "to": null,
+     "move": "none",
+     "people": {
+      "helper": {
+       "expr": "smirk",
+       "act": "shrug",
+       "t": 0.4,
+       "pos": [
+        -0.01,
+        2.3,
+        0.0
+       ],
+       "face": [
+        -0.85,
+        1.82
+       ]
+      },
+      "doctor": {
+       "expr": "worried",
+       "act": "point",
+       "t": 0.3,
+       "action": "point",
+       "phase": "main",
+       "pos": [
+        -0.85,
+        1.82,
+        0.0
+       ],
+       "face": [
+        -0.01,
+        2.3
+       ]
+      },
+      "nurse": {
+       "expr": "neutral",
+       "act": "talk",
+       "t": 0.4,
+       "pos": [
+        -0.37,
+        5.9,
+        0.0
+       ],
+       "face": [
+        -0.01,
+        2.3
+       ]
+      }
+     },
+     "assets": [
+      {
+       "id": "wall",
+       "kind": "germ_wall",
+       "at": [
+        -1.518,
+        1.677
+       ],
+       "z": 0.92,
+       "yaw": 0,
+       "opts": {
+        "broken": false
+       }
+      },
+      {
+       "id": "near",
+       "kind": "chair",
+       "at": [
+        1.07,
+        -1.78
+       ],
+       "z": 0.0,
+       "yaw": 0,
+       "opts": {}
+      }
+     ],
+     "act": "shrug",
+     "expr": "smirk"
+    },
+    {
+     "event": "his helper speaks",
+     "talk": true,
+     "sfx": [],
+     "at": 5,
+     "understand": "the doctor points at his find and the helper shrugs",
+     "role": "worse",
+     "shot": "MCU",
+     "loc": "back",
+     "subject": "helper#2",
+     "agent": "helper",
+     "object": null,
+     "cam": {
+      "loc": [
+       -1.313,
+       -0.627,
+       1.266
+      ],
+      "target": [
+       -0.113,
+       2.346,
+       1.21
+      ],
+      "lens": 32,
+      "fstop": 3.2,
+      "focus_on": [
+       -0.01,
+       2.3,
+       1.27
+      ]
+     },
+     "path": null,
+     "fx": [],
+     "to": null,
+     "move": "none",
+     "people": {
+      "helper": {
+       "expr": "smirk",
+       "act": "talk",
+       "t": 0.3,
+       "action": "speak",
+       "phase": "main",
+       "pos": [
+        -0.01,
+        2.3,
+        0.0
+       ],
+       "face": [
+        -0.85,
+        1.82
+       ]
+      }
+     },
+     "assets": [
+      {
+       "id": "wall",
+       "kind": "germ_wall",
+       "at": [
+        -1.518,
+        1.677
+       ],
+       "z": 0.92,
+       "yaw": 0,
+       "opts": {
+        "broken": false
+       }
+      },
+      {
+       "id": "near",
+       "kind": "chair",
+       "at": [
+        -1.09,
+        0.26
+       ],
+       "z": 0.0,
+       "yaw": 0,
+       "opts": {}
+      }
+     ],
+     "act": "talk",
+     "expr": "smirk"
+    }
+   ],
+   "loc": null
+  },
+  {
+   "s": 6,
+   "intent": "process",
+   "energy": 3,
+   "shots": [
+    {
+     "event": "a fat germ sits safe inside a round brick wall, then the wall has a gap and the germ goes flat",
+     "sfx": [
+      "heavy crash@#14"
+     ],
+     "transition": "dissolve",
+     "understand": "a fat germ sits safe inside a round brick wall",
+     "role": "you_see",
+     "shot": "MS",
+     "loc": "back",
+     "subject": "wall",
+     "agent": null,
+     "object": "wall",
+     "cam": {
+      "loc": [
+       -0.996,
+       0.463,
+       1.303
+      ],
+      "target": [
+       -1.518,
+       1.636,
+       0.983
+      ],
+      "lens": 20,
+      "fstop": 4,
+      "focus_on": [
+       -1.518,
+       1.636,
+       0.983
+      ]
+     },
+     "path": [
+      {
+       "size": "MS",
+       "focus": "wall",
+       "cam": {
+        "loc": [
+         -0.996,
+         0.463,
+         1.303
+        ],
+        "target": [
+         -1.518,
+         1.636,
+         0.983
+        ],
+        "lens": 20.0,
+        "focus_on": [
+         -1.518,
+         1.636,
+         0.983
+        ]
+       }
+      },
+      {
+       "size": "CU",
+       "focus": "wall",
+       "at": 17,
+       "pull": false,
+       "cam": {
+        "loc": [
+         -0.757,
+         -0.073,
+         1.45
+        ],
+        "target": [
+         -1.518,
+         1.636,
+         0.983
+        ],
+        "lens": 40.0,
+        "focus_on": [
+         -1.518,
+         1.636,
+         0.983
+        ]
+       }
+      }
+     ],
+     "fx": [
+      {
+       "kind": "debris",
+       "t": "#14",
+       "on": "wall",
+       "power": 1.06,
+       "pos": [
+        -1.518,
+        1.636,
+        1.046
+       ]
+      }
+     ],
+     "to": null,
+     "move": "none",
+     "people": {},
+     "assets": [
+      {
+       "id": "wall",
+       "kind": "germ_wall",
+       "at": [
+        -1.518,
+        1.677
+       ],
+       "z": 0.92,
+       "yaw": 0,
+       "opts": {
+        "broken": true
+       },
+       "clock": "s",
+       "moves": [
+        [
+         0,
+         {
+          "broken": false
+         }
+        ],
+        [
+         "#14",
+         {},
+         0.3,
+         "in"
+        ]
+       ]
+      },
+      {
+       "id": "near",
+       "kind": "chair",
+       "at": [
+        -0.97,
+        1.34
+       ],
+       "z": 0.0,
+       "yaw": 0,
+       "opts": {}
+      }
+     ],
+     "act": "stand",
      "expr": "neutral"
     }
    ],
@@ -1082,21 +1197,21 @@
      "event": "the doctor holds up a flask of the juice",
      "sfx": [
       "big reveal@0",
-      "bright sting@#13"
+      "bright sting@#10"
      ],
      "transition": "cut",
      "understand": "the doctor holds up a flask of the juice",
      "role": "answer",
      "shot": "MCU",
-     "loc": "lab",
-     "subject": "doctor#4",
+     "loc": "back",
+     "subject": "doctor#2",
      "agent": "doctor",
      "object": null,
      "cam": {
       "loc": [
-       1.872,
-       -0.291,
-       1.266
+       0.627,
+       -0.695,
+       1.05
       ],
       "target": [
        -0.01,
@@ -1117,9 +1232,9 @@
        "focus": "doctor",
        "cam": {
         "loc": [
-         1.872,
-         -0.291,
-         1.266
+         0.627,
+         -0.695,
+         1.05
         ],
         "target": [
          -0.01,
@@ -1137,17 +1252,17 @@
       {
        "size": "MWS",
        "focus": "doctor",
-       "at": 7,
+       "at": 6,
        "pull": true,
        "cam": {
         "loc": [
-         0.442,
-         -0.263,
-         0.794
+         0.533,
+         -0.254,
+         0.793
         ],
         "target": [
-         -0.129,
-         2.276,
+         -0.009,
+         2.297,
          0.984
         ],
         "lens": 24.0,
@@ -1162,7 +1277,7 @@
      "fx": [
       {
        "kind": "glint",
-       "t": "#13",
+       "t": "#10",
        "on": "hit",
        "power": 1.2999999999999998,
        "pos": [
@@ -1205,7 +1320,21 @@
        ]
       }
      },
-     "assets": [],
+     "assets": [
+      {
+       "id": "wall",
+       "kind": "germ_wall",
+       "at": [
+        -1.518,
+        1.677
+       ],
+       "z": 0.92,
+       "yaw": 0,
+       "opts": {
+        "broken": true
+       }
+      }
+     ],
      "act": "idle",
      "expr": "grin"
     }
@@ -1218,34 +1347,32 @@
    "energy": 3,
    "shots": [
     {
-     "event": "the girl speaks",
-     "talk": true,
-     "sfx": [],
+     "event": "a girl lies ill in bed and her mother waits",
      "transition": "dissolve",
-     "understand": "a girl cheers beside her mother",
+     "understand": "a girl lies ill in bed and her mother waits",
      "role": "after",
-     "shot": "MCU",
-     "loc": "home",
-     "subject": "child",
+     "shot": "MS",
+     "loc": "ward",
+     "subject": "bed",
      "agent": "child",
-     "object": null,
+     "object": "bed",
      "cam": {
       "loc": [
-       1.352,
-       -0.714,
-       0.679
+       1.629,
+       -2.063,
+       1.302
       ],
       "target": [
-       -0.053,
-       2.164,
-       0.847
+       -0.52,
+       2.765,
+       0.932
       ],
-      "lens": 32,
-      "fstop": 3.2,
+      "lens": 20,
+      "fstop": 4,
       "focus_on": [
-       0.05,
-       2.21,
-       0.888
+       -0.43,
+       3.05,
+       0.522
       ]
      },
      "path": null,
@@ -1254,64 +1381,93 @@
      "move": "none",
      "people": {
       "child": {
-       "expr": "happy",
-       "act": "talk",
-       "t": 0.3,
-       "action": "speak",
-       "phase": "main",
+       "expr": "sad",
+       "act": "idle",
+       "roll": -78,
+       "view": "front",
+       "dir": 1,
+       "action": "lie_down",
+       "phase": "contact",
        "pos": [
-        0.05,
+        -0.175,
+        3.05,
+        0.64
+       ],
+       "face": [
+        -0.43,
+        3.05
+       ]
+      },
+      "nurse": {
+       "expr": "worried",
+       "act": "idle",
+       "t": 0.09,
+       "pos": [
+        -1.03,
         2.21,
         0.024
        ],
        "face": [
-        -1.15,
-        -0.39
+        -0.175,
+        3.05
        ]
       }
      },
      "assets": [
       {
+       "id": "bed",
+       "kind": "bed",
+       "at": [
+        -0.43,
+        3.05
+       ],
+       "z": 0.0,
+       "yaw": 0,
+       "opts": {
+        "lies": true
+       }
+      },
+      {
        "id": "near",
        "kind": "cc0:potted_plant_01",
        "at": [
-        -0.07,
-        0.65
+        1.61,
+        0.05
        ],
        "z": 0.0,
        "yaw": 0,
        "opts": {}
       }
      ],
-     "act": "talk",
-     "expr": "happy"
+     "act": "idle",
+     "expr": "sad"
     },
     {
-     "event": "a girl cheers beside her mother",
-     "talk": true,
+     "event": "the girl is up and cheers",
+     "at": 16,
+     "transition": "dissolve",
      "sfx": [
-      "crowd cheer@0.3"
+      "cloth rustle@0.3"
      ],
-     "at": 7,
-     "understand": "a girl cheers beside her mother",
+     "understand": "a girl lies ill in bed and her mother waits",
      "role": "after",
      "shot": "TWO",
-     "loc": "home",
-     "subject": "child#2",
+     "loc": "ward",
+     "subject": "child",
      "agent": "child",
      "object": null,
      "cam": {
       "loc": [
-       -1.524,
-       -0.456,
-       1.098
+       -1.393,
+       -2.038,
+       0.818
       ],
       "target": [
-       -0.307,
-       2.278,
-       1.529
+       -0.496,
+       2.182,
+       1.587
       ],
-      "lens": 20,
+      "lens": 26,
       "fstop": 5.6,
       "focus_on": [
        0.05,
@@ -1319,7 +1475,54 @@
        0.888
       ]
      },
-     "path": null,
+     "path": [
+      {
+       "size": "TWO",
+       "focus": "child",
+       "cam": {
+        "loc": [
+         -1.393,
+         -2.038,
+         0.818
+        ],
+        "target": [
+         -0.496,
+         2.182,
+         1.587
+        ],
+        "lens": 26.0,
+        "focus_on": [
+         0.05,
+         2.21,
+         0.888
+        ]
+       }
+      },
+      {
+       "size": "MCU",
+       "focus": "child",
+       "at": 17,
+       "pull": false,
+       "cam": {
+        "loc": [
+         -1.305,
+         -0.695,
+         0.679
+        ],
+        "target": [
+         0.05,
+         2.21,
+         0.847
+        ],
+        "lens": 32.0,
+        "focus_on": [
+         0.05,
+         2.21,
+         0.888
+        ]
+       }
+      }
+     ],
      "fx": [],
      "to": null,
      "move": "none",
@@ -1336,8 +1539,8 @@
         0.024
        ],
        "face": [
-        -0.67,
-        2.33
+        -1.03,
+        2.21
        ]
       },
       "nurse": {
@@ -1345,8 +1548,8 @@
        "act": "idle",
        "t": 0.09,
        "pos": [
-        -0.67,
-        2.33,
+        -1.03,
+        2.21,
         0.024
        ],
        "face": [
@@ -1355,13 +1558,27 @@
        ]
       }
      },
-     "assets": [],
+     "assets": [
+      {
+       "id": "bed",
+       "kind": "bed",
+       "at": [
+        -0.43,
+        3.05
+       ],
+       "z": 0.0,
+       "yaw": 0,
+       "opts": {
+        "lies": false
+       }
+      }
+     ],
      "act": "cheer",
      "expr": "happy"
     }
    ],
-   "place": "home",
-   "loc": "home"
+   "place": "ward",
+   "loc": "ward"
   },
   {
    "s": 9,
@@ -1369,82 +1586,83 @@
    "energy": 3,
    "shots": [
     {
-     "event": "the doctor holds up his flask in the crowded laboratory",
+     "event": "the doctor shoves a used dish across the bench and leaves it",
      "settle": true,
      "sfx": [
-      "sleeve whoosh@0.3"
+      "wood creak@0.3",
+      "bright sting@#10"
      ],
      "transition": "dissolve",
-     "understand": "the doctor holds up his flask in the crowded laboratory",
+     "understand": "the doctor shoves a used dish across the bench and leaves it",
      "role": "echo",
-     "shot": "MCU",
+     "shot": "MWS",
      "loc": "lab",
-     "subject": "doctor#4",
+     "subject": "doctor",
      "agent": "doctor",
-     "object": null,
+     "object": "dish",
      "cam": {
       "loc": [
-       1.751,
-       0.714,
-       1.251
+       -0.408,
+       -0.426,
+       0.986
       ],
       "target": [
-       -0.084,
-       2.218,
-       1.21
+       -1.073,
+       2.701,
+       0.996
       ],
       "lens": 24,
-      "fstop": 3.2,
+      "fstop": 5.6,
       "focus_on": [
-       -0.01,
-       2.3,
+       -0.97,
+       3.02,
        1.27
       ]
      },
      "path": [
       {
-       "size": "MCU",
+       "size": "MWS",
        "focus": "doctor",
        "cam": {
         "loc": [
-         1.751,
-         0.714,
-         1.251
+         -0.408,
+         -0.426,
+         0.986
         ],
         "target": [
-         -0.084,
-         2.218,
-         1.21
+         -1.073,
+         2.701,
+         0.996
         ],
         "lens": 24.0,
         "focus_on": [
-         -0.01,
-         2.3,
+         -0.97,
+         3.02,
          1.27
         ]
        }
       },
       {
-       "size": "MWS",
-       "focus": "doctor",
-       "at": 6,
-       "pull": true,
+       "size": "CU",
+       "focus": "dish",
+       "at": 7,
+       "pull": false,
        "cam": {
         "loc": [
-         0.983,
-         -0.157,
-         0.791
+         -0.909,
+         0.955,
+         1.649
         ],
         "target": [
-         -0.009,
-         2.297,
-         0.985
+         -1.545,
+         2.26,
+         0.941
         ],
-        "lens": 24.0,
+        "lens": 40.0,
         "focus_on": [
-         -0.01,
-         2.3,
-         1.27
+         -1.545,
+         2.26,
+         0.941
         ]
        }
       }
@@ -1452,12 +1670,12 @@
      "fx": [
       {
        "kind": "glint",
-       "t": "#12",
-       "on": "hit",
+       "t": "#10",
+       "on": "dish",
        "pos": [
-        -0.01,
-        2.3,
-        1.515
+        -1.545,
+        2.26,
+        0.951
        ]
       }
      ],
@@ -1465,38 +1683,50 @@
      "move": "none",
      "people": {
       "doctor": {
-       "expr": "proud",
-       "act": "idle",
+       "expr": "smirk",
+       "act": "push",
+       "t": 0.6,
        "hands": {
-        "R": {
-         "local": [
-          0.34,
-          1.05
-         ]
-        }
+        "R": [
+         -1.415,
+         2.39,
+         0.936
+        ],
+        "L": [
+         -1.285,
+         2.298,
+         0.876
+        ]
        },
-       "grip": "fist",
-       "held": {
-        "kind": "flask",
-        "hand": "R",
-        "deg": 0
-       },
-       "action": "hold_up",
-       "phase": "main",
+       "grip": "open",
+       "action": "push",
+       "phase": "contact",
        "pos": [
-        -0.01,
-        2.3,
+        -0.97,
+        3.02,
         0.0
        ],
        "face": [
-        1.19,
-        -0.3
+        -1.545,
+        2.26
        ]
       }
      },
-     "assets": [],
-     "act": "idle",
-     "expr": "proud"
+     "assets": [
+      {
+       "id": "near",
+       "kind": "chair",
+       "at": [
+        -0.97,
+        0.26
+       ],
+       "z": 0.0,
+       "yaw": 0,
+       "opts": {}
+      }
+     ],
+     "act": "push",
+     "expr": "smirk"
     }
    ],
    "place": "lab",
@@ -1506,9 +1736,9 @@
  "narration": [
   {
    "i": 0,
-   "text": "One dirty dish has saved more lives than any doctor.",
+   "text": "One man never washed his dish, and it saved millions of lives.",
    "t0": 0.08,
-   "t1": 2.864,
+   "t1": 3.847,
    "words": [
     {
      "w": "One",
@@ -1516,49 +1746,59 @@
      "t1": 0.2
     },
     {
-     "w": "dirty",
+     "w": "man",
      "t0": 0.2,
-     "t1": 0.38
+     "t1": 0.42
     },
     {
-     "w": "dish",
-     "t0": 0.38,
-     "t1": 0.68
+     "w": "never",
+     "t0": 0.42,
+     "t1": 0.78
     },
     {
-     "w": "has",
-     "t0": 0.68,
-     "t1": 0.86
+     "w": "washed",
+     "t0": 0.78,
+     "t1": 1.14
     },
     {
-     "w": "saved",
-     "t0": 0.86,
-     "t1": 1.1
+     "w": "his",
+     "t0": 1.14,
+     "t1": 1.44
     },
     {
-     "w": "more",
-     "t0": 1.1,
-     "t1": 1.38
+     "w": "dish,",
+     "t0": 1.44,
+     "t1": 1.84
     },
     {
-     "w": "lives",
-     "t0": 1.38,
-     "t1": 1.66
-    },
-    {
-     "w": "than",
-     "t0": 1.66,
-     "t1": 1.98
-    },
-    {
-     "w": "any",
-     "t0": 1.98,
+     "w": "and",
+     "t0": 2.06,
      "t1": 2.14
     },
     {
-     "w": "doctor.",
+     "w": "it",
      "t0": 2.14,
+     "t1": 2.22
+    },
+    {
+     "w": "saved",
+     "t0": 2.22,
      "t1": 2.44
+    },
+    {
+     "w": "millions",
+     "t0": 2.44,
+     "t1": 2.8
+    },
+    {
+     "w": "of",
+     "t0": 2.8,
+     "t1": 3.14
+    },
+    {
+     "w": "lives.",
+     "t0": 3.14,
+     "t1": 3.34
     }
    ],
    "pause_after": 0.2,
@@ -1568,104 +1808,99 @@
   },
   {
    "i": 1,
-   "text": "It belonged to a scientist who left his lab like a teenager leaves his bedroom, and went on holiday.",
-   "t0": 2.914,
-   "t1": 8.138,
+   "text": "He was a scientist who left his lab like a teenager leaves his bedroom, and went on holiday.",
+   "t0": 3.897,
+   "t1": 8.868,
    "words": [
     {
-     "w": "It",
-     "t0": 2.914,
-     "t1": 2.974
+     "w": "He",
+     "t0": 3.897,
+     "t1": 3.957
     },
     {
-     "w": "belonged",
-     "t0": 2.974,
-     "t1": 3.214
-    },
-    {
-     "w": "to",
-     "t0": 3.214,
-     "t1": 3.514
+     "w": "was",
+     "t0": 3.957,
+     "t1": 4.057
     },
     {
      "w": "a",
-     "t0": 3.514,
-     "t1": 3.614
+     "t0": 4.057,
+     "t1": 4.177
     },
     {
      "w": "scientist",
-     "t0": 3.614,
-     "t1": 3.974
+     "t0": 4.177,
+     "t1": 4.577
     },
     {
      "w": "who",
-     "t0": 3.974,
-     "t1": 4.314
+     "t0": 4.577,
+     "t1": 4.877
     },
     {
      "w": "left",
-     "t0": 4.314,
-     "t1": 4.514
+     "t0": 4.877,
+     "t1": 5.057
     },
     {
      "w": "his",
-     "t0": 4.514,
-     "t1": 4.754
+     "t0": 5.057,
+     "t1": 5.317
     },
     {
      "w": "lab",
-     "t0": 4.754,
-     "t1": 5.014
+     "t0": 5.317,
+     "t1": 5.577
     },
     {
      "w": "like",
-     "t0": 5.014,
-     "t1": 5.274
+     "t0": 5.577,
+     "t1": 5.797
     },
     {
      "w": "a",
-     "t0": 5.274,
-     "t1": 5.394
+     "t0": 5.797,
+     "t1": 5.937
     },
     {
      "w": "teenager",
-     "t0": 5.394,
-     "t1": 5.634
+     "t0": 5.937,
+     "t1": 6.157
     },
     {
      "w": "leaves",
-     "t0": 5.634,
-     "t1": 6.054
+     "t0": 6.157,
+     "t1": 6.577
     },
     {
      "w": "his",
-     "t0": 6.054,
-     "t1": 6.294
+     "t0": 6.577,
+     "t1": 6.797
     },
     {
      "w": "bedroom,",
-     "t0": 6.294,
-     "t1": 6.574
+     "t0": 6.797,
+     "t1": 7.097
     },
     {
      "w": "and",
-     "t0": 6.574,
-     "t1": 6.994
+     "t0": 7.097,
+     "t1": 7.577
     },
     {
      "w": "went",
-     "t0": 6.994,
-     "t1": 7.154
+     "t0": 7.577,
+     "t1": 7.757
     },
     {
      "w": "on",
-     "t0": 7.154,
-     "t1": 7.414
+     "t0": 7.757,
+     "t1": 8.037
     },
     {
      "w": "holiday.",
-     "t0": 7.414,
-     "t1": 7.694
+     "t0": 8.037,
+     "t1": 8.357
     }
    ],
    "pause_after": 0.2,
@@ -1675,54 +1910,49 @@
   },
   {
    "i": 2,
-   "text": "So how did the washing up become a miracle?",
-   "t0": 8.188,
-   "t1": 10.406,
+   "text": "So how does a dirty dish save anybody?",
+   "t0": 8.918,
+   "t1": 11.071,
    "words": [
     {
      "w": "So",
-     "t0": 8.188,
-     "t1": 8.328
+     "t0": 8.918,
+     "t1": 9.018
     },
     {
      "w": "how",
-     "t0": 8.328,
-     "t1": 8.528
+     "t0": 9.018,
+     "t1": 9.198
     },
     {
-     "w": "did",
-     "t0": 8.528,
-     "t1": 8.668
-    },
-    {
-     "w": "the",
-     "t0": 8.668,
-     "t1": 8.768
-    },
-    {
-     "w": "washing",
-     "t0": 8.768,
-     "t1": 8.988
-    },
-    {
-     "w": "up",
-     "t0": 8.988,
-     "t1": 9.288
-    },
-    {
-     "w": "become",
-     "t0": 9.288,
-     "t1": 9.548
+     "w": "does",
+     "t0": 9.198,
+     "t1": 9.338
     },
     {
      "w": "a",
-     "t0": 9.548,
-     "t1": 9.728
+     "t0": 9.338,
+     "t1": 9.458
     },
     {
-     "w": "miracle?",
-     "t0": 9.728,
-     "t1": 9.928
+     "w": "dirty",
+     "t0": 9.458,
+     "t1": 9.638
+    },
+    {
+     "w": "dish",
+     "t0": 9.638,
+     "t1": 9.938
+    },
+    {
+     "w": "save",
+     "t0": 9.938,
+     "t1": 10.178
+    },
+    {
+     "w": "anybody?",
+     "t0": 10.178,
+     "t1": 10.558
     }
    ],
    "pause_after": 0.2,
@@ -1732,163 +1962,163 @@
   },
   {
    "i": 3,
-   "text": "While he was away, something crept into that dish. A speck of mould.",
-   "t0": 10.456,
-   "t1": 13.97,
+   "text": "While he was away, a speck of mould drifted in. And it grew.",
+   "t0": 11.121,
+   "t1": 14.61,
    "words": [
     {
      "w": "While",
-     "t0": 10.456,
-     "t1": 10.576
+     "t0": 11.121,
+     "t1": 11.301
     },
     {
      "w": "he",
-     "t0": 10.576,
-     "t1": 10.696
+     "t0": 11.301,
+     "t1": 11.441
     },
     {
      "w": "was",
-     "t0": 10.696,
-     "t1": 10.816
+     "t0": 11.441,
+     "t1": 11.561
     },
     {
      "w": "away,",
-     "t0": 10.816,
-     "t1": 11.076
+     "t0": 11.561,
+     "t1": 11.841
     },
     {
-     "w": "something",
-     "t0": 11.396,
-     "t1": 11.596
-    },
-    {
-     "w": "crept",
-     "t0": 11.596,
-     "t1": 11.856
-    },
-    {
-     "w": "into",
-     "t0": 11.856,
-     "t1": 12.116
-    },
-    {
-     "w": "that",
-     "t0": 12.116,
-     "t1": 12.336
-    },
-    {
-     "w": "dish.",
-     "t0": 12.336,
-     "t1": 12.556
-    },
-    {
-     "w": "A",
-     "t0": 12.876,
-     "t1": 12.956
+     "w": "a",
+     "t0": 12.101,
+     "t1": 12.141
     },
     {
      "w": "speck",
-     "t0": 12.956,
-     "t1": 13.316
+     "t0": 12.141,
+     "t1": 12.461
     },
     {
      "w": "of",
-     "t0": 13.316,
-     "t1": 13.416
+     "t0": 12.461,
+     "t1": 12.561
     },
     {
-     "w": "mould.",
-     "t0": 13.529,
-     "t1": 13.82
+     "w": "mould",
+     "t0": 12.596,
+     "t1": 12.781
+    },
+    {
+     "w": "drifted",
+     "t0": 12.781,
+     "t1": 13.161
+    },
+    {
+     "w": "in.",
+     "t0": 13.161,
+     "t1": 13.481
+    },
+    {
+     "w": "And",
+     "t0": 13.641,
+     "t1": 13.741
+    },
+    {
+     "w": "it",
+     "t0": 13.741,
+     "t1": 13.921
+    },
+    {
+     "w": "grew.",
+     "t0": 13.921,
+     "t1": 14.181
     }
    ],
    "pause_after": 0.2,
    "emphasis": [
-    "A"
+    "And"
    ],
    "tension": 0.62,
    "delivery": "driving, faster"
   },
   {
    "i": 4,
-   "text": "Then he came home, and stared. Around the mould, every single germ was dead.",
-   "t0": 14.02,
-   "t1": 18.175,
+   "text": "Then he came home, and stared. All round the mould, the germs were gone.",
+   "t0": 14.66,
+   "t1": 18.457,
    "words": [
     {
      "w": "Then",
-     "t0": 14.02,
-     "t1": 14.12
-    },
-    {
-     "w": "he",
-     "t0": 14.12,
-     "t1": 14.2
-    },
-    {
-     "w": "came",
-     "t0": 14.2,
-     "t1": 14.42
-    },
-    {
-     "w": "home,",
-     "t0": 14.42,
+     "t0": 14.66,
      "t1": 14.76
     },
     {
-     "w": "and",
+     "w": "he",
      "t0": 14.76,
-     "t1": 15.1
+     "t1": 14.84
+    },
+    {
+     "w": "came",
+     "t0": 14.84,
+     "t1": 15.02
+    },
+    {
+     "w": "home,",
+     "t0": 15.02,
+     "t1": 15.34
+    },
+    {
+     "w": "and",
+     "t0": 15.34,
+     "t1": 15.66
     },
     {
      "w": "stared.",
-     "t0": 15.1,
-     "t1": 15.42
-    },
-    {
-     "w": "Around",
-     "t0": 15.8,
+     "t0": 15.66,
      "t1": 15.96
     },
     {
+     "w": "All",
+     "t0": 16.34,
+     "t1": 16.44
+    },
+    {
+     "w": "round",
+     "t0": 16.44,
+     "t1": 16.62
+    },
+    {
      "w": "the",
-     "t0": 15.96,
-     "t1": 16.12
+     "t0": 16.62,
+     "t1": 16.8
     },
     {
      "w": "mould,",
-     "t0": 16.214,
-     "t1": 16.68
+     "t0": 16.874,
+     "t1": 17.34
     },
     {
-     "w": "every",
-     "t0": 16.68,
-     "t1": 16.82
-    },
-    {
-     "w": "single",
-     "t0": 16.82,
-     "t1": 17.14
-    },
-    {
-     "w": "germ",
-     "t0": 17.14,
+     "w": "the",
+     "t0": 17.34,
      "t1": 17.38
     },
     {
-     "w": "was",
+     "w": "germs",
      "t0": 17.38,
-     "t1": 17.62
+     "t1": 17.72
     },
     {
-     "w": "dead.",
-     "t0": 17.62,
-     "t1": 17.84
+     "w": "were",
+     "t0": 17.72,
+     "t1": 17.88
+    },
+    {
+     "w": "gone.",
+     "t0": 17.88,
+     "t1": 18.06
     }
    ],
    "pause_after": 0.2,
    "emphasis": [
-    "Around"
+    "All"
    ],
    "tension": 0.78,
    "delivery": "driving, faster"
@@ -1896,73 +2126,73 @@
   {
    "i": 5,
    "text": "He showed it to everyone. \"How nice,\" they said, and went to lunch.",
-   "t0": 18.225,
-   "t1": 21.694,
+   "t0": 18.507,
+   "t1": 21.976,
    "words": [
     {
      "w": "He",
-     "t0": 18.225,
-     "t1": 18.285
+     "t0": 18.507,
+     "t1": 18.567
     },
     {
      "w": "showed",
-     "t0": 18.285,
-     "t1": 18.505
+     "t0": 18.567,
+     "t1": 18.787
     },
     {
      "w": "it",
-     "t0": 18.505,
-     "t1": 18.645
+     "t0": 18.787,
+     "t1": 18.927
     },
     {
      "w": "to",
-     "t0": 18.645,
-     "t1": 18.765
+     "t0": 18.927,
+     "t1": 19.047
     },
     {
      "w": "everyone.",
-     "t0": 18.765,
-     "t1": 19.245
+     "t0": 19.047,
+     "t1": 19.527
     },
     {
      "w": "\"How",
-     "t0": 19.245,
-     "t1": 19.545
+     "t0": 19.527,
+     "t1": 19.827
     },
     {
      "w": "nice,\"",
-     "t0": 19.545,
-     "t1": 19.785
+     "t0": 19.827,
+     "t1": 20.067
     },
     {
      "w": "they",
-     "t0": 19.785,
-     "t1": 20.005
+     "t0": 20.067,
+     "t1": 20.287
     },
     {
      "w": "said,",
-     "t0": 20.005,
-     "t1": 20.325
+     "t0": 20.287,
+     "t1": 20.607
     },
     {
      "w": "and",
-     "t0": 20.325,
-     "t1": 20.685
+     "t0": 20.607,
+     "t1": 20.967
     },
     {
      "w": "went",
-     "t0": 20.685,
-     "t1": 20.825
+     "t0": 20.967,
+     "t1": 21.107
     },
     {
      "w": "to",
-     "t0": 20.825,
-     "t1": 21.025
+     "t0": 21.107,
+     "t1": 21.307
     },
     {
      "w": "lunch.",
-     "t0": 21.025,
-     "t1": 21.245
+     "t0": 21.307,
+     "t1": 21.527
     }
    ],
    "pause_after": 0.2,
@@ -1973,98 +2203,98 @@
   {
    "i": 6,
    "text": "You see, a germ lives inside a wall. The mould leaks a juice that stops it building one.",
-   "t0": 21.744,
-   "t1": 26.353,
+   "t0": 22.026,
+   "t1": 26.635,
    "words": [
     {
      "w": "You",
-     "t0": 21.744,
-     "t1": 21.844
+     "t0": 22.026,
+     "t1": 22.126
     },
     {
      "w": "see,",
-     "t0": 21.844,
-     "t1": 22.044
+     "t0": 22.126,
+     "t1": 22.326
     },
     {
      "w": "a",
-     "t0": 22.284,
-     "t1": 22.384
+     "t0": 22.566,
+     "t1": 22.666
     },
     {
      "w": "germ",
-     "t0": 22.384,
-     "t1": 22.564
+     "t0": 22.666,
+     "t1": 22.846
     },
     {
      "w": "lives",
-     "t0": 22.564,
-     "t1": 22.844
+     "t0": 22.846,
+     "t1": 23.126
     },
     {
      "w": "inside",
-     "t0": 22.844,
-     "t1": 23.264
+     "t0": 23.126,
+     "t1": 23.546
     },
     {
      "w": "a",
-     "t0": 23.264,
-     "t1": 23.524
+     "t0": 23.546,
+     "t1": 23.806
     },
     {
      "w": "wall.",
-     "t0": 23.524,
-     "t1": 23.744
+     "t0": 23.806,
+     "t1": 24.026
     },
     {
      "w": "The",
-     "t0": 24.084,
-     "t1": 24.164
+     "t0": 24.366,
+     "t1": 24.446
     },
     {
      "w": "mould",
-     "t0": 24.183,
-     "t1": 24.304
+     "t0": 24.465,
+     "t1": 24.586
     },
     {
      "w": "leaks",
-     "t0": 24.304,
-     "t1": 24.516
+     "t0": 24.586,
+     "t1": 24.798
     },
     {
      "w": "a",
-     "t0": 24.516,
-     "t1": 24.652
+     "t0": 24.798,
+     "t1": 24.934
     },
     {
      "w": "juice",
-     "t0": 24.652,
-     "t1": 24.864
+     "t0": 24.934,
+     "t1": 25.146
     },
     {
      "w": "that",
-     "t0": 24.864,
-     "t1": 25.144
+     "t0": 25.146,
+     "t1": 25.426
     },
     {
      "w": "stops",
-     "t0": 25.144,
-     "t1": 25.344
+     "t0": 25.426,
+     "t1": 25.626
     },
     {
      "w": "it",
-     "t0": 25.409,
-     "t1": 25.604
+     "t0": 25.691,
+     "t1": 25.886
     },
     {
      "w": "building",
-     "t0": 25.604,
-     "t1": 25.784
+     "t0": 25.886,
+     "t1": 26.066
     },
     {
      "w": "one.",
-     "t0": 25.784,
-     "t1": 26.104
+     "t0": 26.066,
+     "t1": 26.386
     }
    ],
    "pause_after": 0.2,
@@ -2076,79 +2306,64 @@
   },
   {
    "i": 7,
-   "text": "So he grew more of it, squeezed out the juice, and named it penicillin.",
-   "t0": 26.403,
-   "t1": 29.885,
+   "text": "So he grew more of it, and named the juice penicillin.",
+   "t0": 26.685,
+   "t1": 29.505,
    "words": [
     {
      "w": "So",
-     "t0": 26.403,
-     "t1": 26.503
+     "t0": 26.685,
+     "t1": 26.805
     },
     {
      "w": "he",
-     "t0": 26.503,
-     "t1": 26.623
+     "t0": 26.805,
+     "t1": 26.925
     },
     {
      "w": "grew",
-     "t0": 26.623,
-     "t1": 26.763
+     "t0": 26.925,
+     "t1": 27.105
     },
     {
      "w": "more",
-     "t0": 26.763,
-     "t1": 26.983
+     "t0": 27.105,
+     "t1": 27.325
     },
     {
      "w": "of",
-     "t0": 26.983,
-     "t1": 27.203
+     "t0": 27.325,
+     "t1": 27.505
     },
     {
      "w": "it,",
-     "t0": 27.203,
-     "t1": 27.323
-    },
-    {
-     "w": "squeezed",
-     "t0": 27.503,
-     "t1": 27.683
-    },
-    {
-     "w": "out",
-     "t0": 27.683,
-     "t1": 27.983
-    },
-    {
-     "w": "the",
-     "t0": 27.983,
-     "t1": 28.123
-    },
-    {
-     "w": "juice,",
-     "t0": 28.123,
-     "t1": 28.323
+     "t0": 27.505,
+     "t1": 27.645
     },
     {
      "w": "and",
-     "t0": 28.643,
-     "t1": 28.683
+     "t0": 27.645,
+     "t1": 27.945
     },
     {
      "w": "named",
-     "t0": 28.683,
-     "t1": 28.923
+     "t0": 27.945,
+     "t1": 28.185
     },
     {
-     "w": "it",
-     "t0": 28.923,
-     "t1": 29.043
+     "w": "the",
+     "t0": 28.185,
+     "t1": 28.374
+    },
+    {
+     "w": "juice",
+     "t0": 28.374,
+     "t1": 28.605
     },
     {
      "w": "penicillin.",
-     "t0": 29.043,
-     "t1": 29.563
+     "t0": 28.605,
+     "t1": 29.185
     }
    ],
    "pause_after": 0.2,
@@ -2158,156 +2373,168 @@
   },
   {
    "i": 8,
-   "text": "Years later it was a medicine, and children who should have died went home.",
-   "t0": 29.935,
-   "t1": 33.52,
+   "text": "Years later, a team in Oxford made it a medicine, and children who should have died went home.",
+   "t0": 29.555,
+   "t1": 33.97,
    "words": [
     {
      "w": "Years",
-     "t0": 29.935,
-     "t1": 30.075
+     "t0": 29.555,
+     "t1": 29.695
     },
     {
-     "w": "later",
-     "t0": 30.075,
-     "t1": 30.315
-    },
-    {
-     "w": "it",
-     "t0": 30.315,
-     "t1": 30.515
-    },
-    {
-     "w": "was",
-     "t0": 30.515,
-     "t1": 30.635
+     "w": "later,",
+     "t0": 29.695,
+     "t1": 30.055
     },
     {
      "w": "a",
+     "t0": 30.315,
+     "t1": 30.355
+    },
+    {
+     "w": "team",
+     "t0": 30.355,
+     "t1": 30.535
+    },
+    {
+     "w": "in",
+     "t0": 30.535,
+     "t1": 30.635
+    },
+    {
+     "w": "Oxford",
      "t0": 30.635,
-     "t1": 30.735
+     "t1": 30.835
+    },
+    {
+     "w": "made",
+     "t0": 30.835,
+     "t1": 31.215
+    },
+    {
+     "w": "it",
+     "t0": 31.215,
+     "t1": 31.355
+    },
+    {
+     "w": "a",
+     "t0": 31.355,
+     "t1": 31.455
     },
     {
      "w": "medicine,",
-     "t0": 30.735,
-     "t1": 31.015
+     "t0": 31.455,
+     "t1": 31.695
     },
     {
      "w": "and",
-     "t0": 31.015,
-     "t1": 31.535
-    },
-    {
-     "w": "children",
-     "t0": 31.535,
-     "t1": 31.875
-    },
-    {
-     "w": "who",
-     "t0": 31.875,
+     "t0": 31.695,
      "t1": 32.115
     },
     {
-     "w": "should",
+     "w": "children",
      "t0": 32.115,
-     "t1": 32.295
+     "t1": 32.415
+    },
+    {
+     "w": "who",
+     "t0": 32.415,
+     "t1": 32.695
+    },
+    {
+     "w": "should",
+     "t0": 32.695,
+     "t1": 32.855
     },
     {
      "w": "have",
-     "t0": 32.295,
-     "t1": 32.395
+     "t0": 32.855,
+     "t1": 32.955
     },
     {
      "w": "died",
-     "t0": 32.395,
-     "t1": 32.575
+     "t0": 32.955,
+     "t1": 33.155
     },
     {
      "w": "went",
-     "t0": 32.575,
-     "t1": 32.815
+     "t0": 33.155,
+     "t1": 33.395
     },
     {
      "w": "home.",
-     "t0": 32.815,
-     "t1": 33.135
+     "t0": 33.395,
+     "t1": 33.655
     }
    ],
    "pause_after": 0.2,
-   "emphasis": [],
+   "emphasis": [
+    "Oxford"
+   ],
    "tension": 1,
    "delivery": "hushed, slow"
   },
   {
    "i": 9,
-   "text": "More lives than any doctor: all because one man never washed his dish.",
-   "t0": 33.57,
-   "t1": 37.907,
+   "text": "Millions of lives: all because one man never washed his dish.",
+   "t0": 34.02,
+   "t1": 37.94,
    "words": [
     {
-     "w": "More",
-     "t0": 33.57,
-     "t1": 33.71
+     "w": "Millions",
+     "t0": 34.02,
+     "t1": 34.28
     },
     {
-     "w": "lives",
-     "t0": 33.71,
-     "t1": 33.95
+     "w": "of",
+     "t0": 34.28,
+     "t1": 34.5
     },
     {
-     "w": "than",
-     "t0": 33.95,
-     "t1": 34.25
-    },
-    {
-     "w": "any",
-     "t0": 34.25,
-     "t1": 34.45
-    },
-    {
-     "w": "doctor:",
-     "t0": 34.45,
-     "t1": 34.85
+     "w": "lives:",
+     "t0": 34.5,
+     "t1": 34.72
     },
     {
      "w": "all",
-     "t0": 35.21,
-     "t1": 35.33
+     "t0": 35.2,
+     "t1": 35.46
     },
     {
      "w": "because",
-     "t0": 35.33,
-     "t1": 35.59
+     "t0": 35.46,
+     "t1": 35.74
     },
     {
      "w": "one",
-     "t0": 35.59,
-     "t1": 35.91
+     "t0": 35.74,
+     "t1": 35.98
     },
     {
      "w": "man",
-     "t0": 35.91,
-     "t1": 36.29
+     "t0": 35.98,
+     "t1": 36.38
     },
     {
      "w": "never",
-     "t0": 36.29,
-     "t1": 36.73
+     "t0": 36.38,
+     "t1": 36.7
     },
     {
      "w": "washed",
-     "t0": 36.73,
-     "t1": 37.01
+     "t0": 36.7,
+     "t1": 37.0
     },
     {
      "w": "his",
-     "t0": 37.01,
-     "t1": 37.29
+     "t0": 37.0,
+     "t1": 37.26
     },
     {
      "w": "dish.",
-     "t0": 37.29,
-     "t1": 37.49
+     "t0": 37.26,
+     "t1": 37.68
     }
    ],
    "pause_after": 0.2,
@@ -2316,7 +2543,7 @@
    "delivery": "curious, even"
   }
  ],
- "duration_s": 38.41,
+ "duration_s": 38.44,
  "warnings": [
   "no specific detail (number or name) in body"
  ],
@@ -2324,5 +2551,5 @@
  "creative_reconstructions": [
   "Places, clothes and small gestures are invented."
  ],
- "logline": "One dirty dish has saved more lives than any doctor."
+ "logline": "One man never washed his dish, and it saved millions of lives."
 }

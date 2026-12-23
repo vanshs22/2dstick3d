@@ -41,9 +41,10 @@
   "child: dress"
  ],
  "locations": [
-  "lab: a hospital laboratory",
+  "lab: a hospital laboratory before the holiday",
   "dark: the same laboratory, empty at night",
-  "home: a parlour, years later"
+  "back: the same laboratory, the morning he comes back",
+  "ward: a sickroom, years later"
  ],
  "layers": [
   {
@@ -72,9 +73,10 @@
   {
    "layer": "world",
    "rules": [
-    "lab: a hospital laboratory",
+    "lab: a hospital laboratory before the holiday",
     "dark: the same laboratory, empty at night",
-    "home: a parlour, years later"
+    "back: the same laboratory, the morning he comes back",
+    "ward: a sickroom, years later"
    ],
    "checked_by": "tools/qa_gates.py, film3d/gate.py"
   },
@@ -97,8 +99,9 @@
   {
    "layer": "lighting",
    "rules": [
-    "light per place: cool_interior, night, warm_interior",
-    "sources that exist here: sun, electric bulb, neon (late)"
+    "light per place: cool_interior, dawn, night, warm_interior",
+    "sources that exist here: sun, electric bulb, neon (late)",
+    "places of another year (1943) use their own sources"
    ],
    "checked_by": "lighting.json"
   },
@@ -135,7 +138,7 @@
   {
    "layer": "story",
    "rules": [
-    "the film is about: One dirty dish has saved more lives than any doctor.",
+    "the film is about: One man never washed his dish, and it saved millions of lives.",
     "feeling at the end: earned"
    ],
    "checked_by": "studio/direction.py lint"

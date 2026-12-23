@@ -4,7 +4,7 @@ each other, puts a hand on the thing, and tries every camera round them against 
     PLACES = {'shop': dict(kind='workshop', summary='...', things={'clock': dict(kind='cc0:mantel_clock_01', opts=dict(height=.3), on='workbench')})}
     shot   = dict(size='MS', who={'anna': dict(do='grab', at='clock', expr='happy')}, focus='anna', move='push', event='...', understand='...')
     who    : 'action[:phase]' or dict(do, at=thing, look=person|thing|'camera'|'away', on=thing[.part], spot=SPOTS, expr, hold=prop, side='left|right|far')      a person stays where he was until told otherwise
-    crowd  : dict(ids=[...], look=..., do=..., expr=..., spot=...)       state: {'hoist': dict(rope='cut')} = builder options of a thing from this shot on
+    crowd  : dict(ids=[...], look=..., do=..., expr=..., spot=...)       state: {'hoist': dict(rope='cut')} = builder options of a thing from this shot on     turns: ('#5', 2.2) = it changes in the picture, from word 5 on, in 2.2 s; False = it is already changed when the shot begins
     focus  : person | thing | thing.part | 'crowd' | 'place'             also: more things that must be in the frame     same: 'name of an earlier shot' = its camera again     angle: 'front|side|behind|low|high'
 A shot that cannot be shot is an error that says why. Units metres, +Y into the picture, as everywhere in the kit."""
 import hashlib, importlib.util, json, math, os, re, subprocess, sys
@@ -20,7 +20,7 @@ LENS = dict(ECU=(35, 50, 70), CU=(28, 40, 55), MCU=(24, 32, 45), MS=(20, 28, 38)
 SOUND = dict(exhibition_hall='hall', factory='factory', workshop='factory', street_modern='modern', office_modern='modern', living_room='modern')
 # words of an event that the drawing must carry: (word, actions that show it, faces that show it)
 CARRY = [(r'\bpoint(s|ing)?\b(?! of)', {'point'}, None), (r'\bgasp', {'gasp', 'react'}, None), (r'\bcheer', {'cheer'}, None), (r'\bwalk(s|ing)\b', {'walk', 'carry'}, None), (r'\brun(s|ning)\b(?! (along|up|down|through))', {'run'}, None), (r'\bsmil|\bgrin|\blaugh', None, {'happy', 'smirk', 'grin'}),
-         (r'\bfear|\bfrighten|\bafraid|\bterrif', None, {'fearful', 'worried', 'shock'}), (r'\bshock|\bwiden', None, {'shock', 'surprised'}), (r'\bsit(s|ting)\b', {'sit'}, None), (r'\bread(s|ing)\b', {'read'}, None), (r'\bcarr(y|ies|ying)\b', {'carry'}, None)]
+         (r'\bfear|\bfrighten|\bafraid|\bterrif', None, {'fearful', 'worried', 'shock'}), (r'\bshock|\bwiden', None, {'shock', 'surprised'}), (r'\bsit(s|ting)\b', {'sit'}, None), (r'\blick', {'lick'}, None), (r'\b(lies|lying) (ill|sick|in bed)', {'lie_down'}, None), (r'\bread(s|ing)\b', {'read'}, None), (r'\bcarr(y|ies|ying)\b', {'carry'}, None)]
 # what a beat without written shots draws: role -> (phase, action when the beat gives none, face when it gives none)
 ROLE = dict(geography=('main', 'idle', 'neutral'), action=('main', 'operate', 'neutral'), context=('anticipation', 'look', 'neutral'), detail=('contact', None, None), setup=(None, 'idle', 'neutral'), reaction=('main', 'react', 'surprised'), discovery=(None, None, None), overview=('main', 'idle', 'neutral'), human=('main', 'speak', 'neutral'), before=('anticipation', 'idle', 'neutral'), after=('follow', 'idle', 'happy'), threat=('anticipation', 'react', 'worried'))
 
@@ -162,6 +162,7 @@ def stand(P, cid, d, taken, lead):
         cost = (.4 * np.hypot(*(q - m).T) if far_old is None or far_old.min() > .3 else far_old) + 5 * np.maximum(0, .76 - apart) + 4 * np.maximum(0, .44 - P.headroom(q, b[1][2])); k = int(np.argmin(cost))
         for _ in range(d.get('alt', 0)): cost = cost + 4 * (np.hypot(*(q - q[k]).T) < .4); k = int(np.argmin(cost))
         return [*map(float, q[k]), float(b[1][2])]
+    if d['do'] == 'lie_down': b = P.box(d['at']); h = K * d.get('tall', 1) / 1.2; r = math.radians(78); return [float(b[0][0] + .33 + 1.27 * h * math.sin(r)), float((b[0][1] + b[1][1]) / 2), P.z + .64]   # head on the pillow at the -X end, the feet lie where the length of the body puts them
     if d['do'] == 'sit' and d.get('at'): p, _ = P.seat(d['at']); return [float(p[0]), float(p[1]), float(P.z)]
     if d.get('at') and d['at'] not in lead:
         b = P.box(d['at']); c = (b[0] + b[1])[:2] / 2; near = np.maximum(np.maximum(b[0][:2] - cells, cells - b[1][:2]), 0); gap = np.hypot(*near.T); rel = cells - c; sideways = np.abs(rel[:, 0]) / (np.hypot(*rel.T) + 1e-6); cost = np.abs(gap - (.42 if d.get('tall', 1) > .9 else .2)) * (2.2 if d.get('tall', 1) > .9 else 5) + (gap > 1.0) * 6 + (1 - sideways) * .5 + (rel[:, 1] > .5) * .7 + np.maximum(0, .72 - far) * 9 + .06 * np.hypot(*(cells - (old[:2] if old else stage)).T)
@@ -215,11 +216,12 @@ class Eye:
     def __init__(s, P, people, talls):
         np = P.np; P.full(); s.P = P; s.np = np; s.people = people; T, I, N = [P.mem['T']], [P.mem['I']], list(P.mem['N']); s.pid = {}
         for c, q in people.items():
-            h = K * talls[c] / 1.2; x, y, z = q['pos']; tip = 1.27 * h * math.sin(math.radians(q.get('roll') or 0)); lo = 0 if q['act'] not in ('sit_chair', 'sit_ground') else -.35; B = [([x - .24, y - .14, z + .02], [x + .24, y + .14, z + 1.0 * h + lo]), ([x + tip - .36, y - .2, z + .92 * h + lo], [x + tip + .36, y + .2, z + 1.62 * h + lo])]; s.pid[c] = len(N)
+            h = K * talls[c] / 1.2; x, y, z = q['pos']; flat = abs(q.get('roll') or 0) > 45; tip = 1.27 * h * math.sin(math.radians(q.get('roll') or 0)); lo = 0 if q['act'] not in ('sit_chair', 'sit_ground') else -.35; B = [([x - .24, y - .14, z + .02], [x + .24, y + .14, z + 1.0 * h + lo]), ([x + tip - .36, y - .2, z + .92 * h + lo], [x + tip + .36, y + .2, z + 1.62 * h + lo])]; s.pid[c] = len(N)
+            if flat: o = 1.27 * h * math.cos(math.radians(q['roll'])); B = [([x + tip, y - .14, z], [x, y + .14, z + .2]), ([x + tip - .3 * h, y - .2, z + o - .3 * h], [x + tip + .3 * h, y + .2, z + o + .3 * h])]
             for k, (a, b) in enumerate(B):
                 v = np.array([[b[0] if i & 1 else a[0], b[1] if i & 2 else a[1], b[2] if i & 4 else a[2]] for i in range(8)], 'f4'); F = np.array([(0, 1, 5), (0, 5, 4), (1, 3, 7), (1, 7, 5), (3, 2, 6), (3, 6, 7), (2, 0, 4), (2, 4, 6), (4, 5, 7), (4, 7, 6), (0, 3, 1), (0, 2, 3)]); T.append(v[F]); I.append(np.full(12, len(N))); N.append(f'person|{c}|{("body", "head")[k]}')
         s.T, s.I, s.N = np.concatenate(T), np.concatenate(I), N; s.L = np.concatenate([P.mem['L'], np.zeros(len(s.T) - len(P.mem['L']), bool)]); k = ~s.L; s.idx = np.nonzero(k)[0]; s.sc = P.scene(s.T[k]); u = {}; s.grp = np.array([u.setdefault(re.sub(r'\.\d+', '', n.split('|')[0]) + '|' + n.split('|')[2], len(u)) for n in N]); s.isp = np.array([n.startswith('person|') for n in N])
-    def head(s, c, talls): x, y, z = s.people[c]['pos']; h = K * talls[c] / 1.2; return s.np.array([x + 1.27 * h * math.sin(math.radians(s.people[c].get('roll') or 0)), y, z + 1.27 * h])
+    def head(s, c, talls): x, y, z = s.people[c]['pos']; h = K * talls[c] / 1.2; r = math.radians(s.people[c].get('roll') or 0); return s.np.array([x + 1.27 * h * math.sin(r), y, z + 1.27 * h * (math.cos(r) if abs(r) > .8 else 1)])
     def seen(s, eye, pts, own=()):
         """share of points that nothing covers. What belongs to `own` is taken away first: a rope that hangs inside the box of somebody's head still crosses his face"""
         np = s.np; own = tuple(sorted(own)); s.bare = getattr(s, 'bare', {})
@@ -369,7 +371,7 @@ def direct(path):
             for n, q in (sh.get('state') or {}).items():
                 if n not in P.things: raise SystemExit(f"{tag}: state for '{n}', which is not one of the things of '{pid}'")
                 now = {**P.things[n].get('opts', {}), **(P.state.get(n) or {})}; old = {k: now[k] for k in q if k in now and now[k] != q[k]}
-                if old and M.BRIEF.get('rules', 2) > 2 and not was and (new_here or sh.get('transition') != 'dissolve'): was[n] = old   # it changes in front of our eyes, at the hit. A dissolve back to a place we know means time has passed: there it has already changed
+                if old and M.BRIEF.get('rules', 2) > 2 and not was and sh.get('turns') is not False and (sh.get('turns') or new_here or sh.get('transition') != 'dissolve'): was[n] = old   # it changes in front of our eyes, at the hit. A dissolve back to a place we know means time has passed: there it has already changed
                 P.state[n] = {**(P.state.get(n) or {}), **q}; P.mem = {}
             if not sh.get('event') or not has_action(sh['event']): raise SystemExit(f"{tag}: event {sh.get('event')!r} has no verb: say what happens in the picture, as in 'he lifts the lid'")
             W = {c: who_of(v) for c, v in (sh.get('who') or {}).items()}; bad = [c for c in list(W) + list((sh.get('crowd') or {}).get('ids', [])) if c not in M.ROLES]
@@ -423,7 +425,7 @@ def direct(path):
                 else: c, score, note = solve(E, sh, focus if focus != 'crowd' else key, boxes, talls, ld, prev, axis)
                 if best is None or score > best[0]: best = (score, c, note, pos, people, talk, looks, boxes, first, E, axis)
                 if score > .75: break
-            score, c, note, pos, people, talk, looks, boxes, first, E, axis = best; P.at.update(pos)
+            score, c, note, pos, people, talk, looks, boxes, first, E, axis = best; P.at.update({c: p for c, p in pos.items() if W.get(c, {}).get('do') != 'lie_down'})
             if c is None: errs.append(f"{tag} ({size} of {focus} in {pid}): {note}. Use another size, another spot, or another place"); res.append(None); continue
             if sh.get('name'): names[sh['name']] = c
             if lead and not P.side.get(ak): P.side[ak] = float(np.sign(ld[0] * (c['loc'][1] - people[lead]['pos'][1]) - ld[1] * (c['loc'][0] - people[lead]['pos'][0])))
@@ -447,7 +449,7 @@ def direct(path):
             fs = {**dict(EWS=11, WS=8, HIGH=8, LOW=7, MWS=5.6, TWO=5.6, OTS=4.5, POV=5.6, MS=4, MCU=3.2, CU=2.8, ECU=4)}[size]; focus_on = mid
             moving = {n: dict(id=n, kind=t['kind'], at=[round(x, 3) for x in t['pos'][:2]], z=round(t['pos'][2], 3), yaw=t.get('yaw', 0), opts={**t.get('opts', {}), **(P.state.get(n) or {})}) for n, t in P.things.items() if n in changing(M, pid)}
             for n, old in was.items():
-                F = [f for f in sh.get('fx') or [] if f['kind'] in ('debris', 'dust', 'shock', 'sparks')]; at = next((f['t'] for f in F if 't' in f), 'hit') if F else .5; dur, ez = (.24, 'in') if F else (1.5, 'both'); dur = max(dur, min(.6, (abs(old['p'] - P.state[n]['p']) / 4.9) ** .5)) if ez == 'in' and 'p' in old else dur; moving[n].update(clock='s', moves=[[0, old], [at, {}, dur, ez]])
+                F = [f for f in sh.get('fx') or [] if f['kind'] in ('debris', 'dust', 'shock', 'sparks')]; at = next((f['t'] for f in F if 't' in f), 'hit') if F else .5; dur, ez = (.24, 'in') if F else (1.5, 'both'); dur = max(dur, min(.6, (abs(old['p'] - P.state[n]['p']) / 4.9) ** .5)) if ez == 'in' and 'p' in old else dur; at, dur, ez = (*sh['turns'], 'in' if sh['turns'][1] < 1 else 'both') if sh.get('turns') else (at, dur, ez); moving[n].update(clock='s', moves=[[0, old], [at, {}, dur, ez]])
                 for m_, d in W.items():   # who stands on it goes with it
                     if 'p' in old and str(d.get('on', '')).startswith(n + '.') and isinstance(d.get('on'), str) and d['on'].endswith('deck'): x, y, z = people[m_]['pos']; people[m_].update(clock='s', moves=[[0, dict(pos=[x, y, z + old['p'] - P.state[n]['p']])], [at, dict(pos=[x, y, z]), dur, ez]])
             if M.BRIEF.get('rules', 2) > 2 and size not in ('ECU', 'CU', 'POV') and not sh.get('same') and (q := near_thing(E, [c] + [dict(k['cam'], focus=1) for k in (route or [])[1:]] + ([dict(to and {**c, **to})] if to else []), [first] + boxes[1:] + [frame(k['focus'], k['size']) for k in (route or [])[1:]], len(res))): moving['near'] = q

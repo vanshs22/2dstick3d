@@ -34,6 +34,8 @@ ACTIONS = {
  'operate': A(ph=(A(act='idle', hands=_h([.2, .6])), A(act='lean', hands='R'), A(act='lean', roll=6, hands='R'), A(act='idle', hands='R')), target=True),   # lever, valve, switch, crank
  'chop': A(ph=(A(act='idle', roll=-8, hands=_h([.02, 1.12], [-.1, 1.02]), prop_deg=-125), A(act='idle', roll=6, hands=_h([.3, 1.0], [.17, .93]), prop_deg=-35), A(act='lean', roll=12, hands=_h([.38, .82], [.26, .74]), prop_deg=8), A(act='idle', roll=2, hands=_h([.3, .5], [.17, .5]), prop_deg=35)), both=True, prop='axe'),
  'hold_up': A(ph=(A(act='idle', hands=_h([.2, .7])), A(act='idle', hands=_h([.34, 1.05])), A(act='idle', hands=_h([.33, 1.12])), A(act='proud', hands=_h([.33, 1.08])))),
+ 'lick': A(ph=(A(act='idle', hands=_h([.24, .62])), A(act='idle', hands=_h([.22, .74]), expr='happy', prop_deg=-14), A(act='idle', hands=_h([.2, .84]), expr='happy', prop_deg=-22, roll=4), A(act='idle', hands=_h([.24, .76]), expr='happy', prop_deg=-14))),   # what the hand holds goes up along the mouth
+ 'lie_down': A(ph=(A(act='idle', roll=-78, view='front', dir=1, expr='tired'), ) * 4, target=True),   # flat on a bed, head on its pillow: studio/auto_direct.stand() puts them there
  'read': A(ph=(A(act='idle', hands=_h([.2, .6], [-.04, .6])), ) * 4, both=True, prop='newspaper'),
  'tip_hat': A(ph=(A(act='idle', hands=_h([.1, .8])), A(act='idle', hands=_h([.16, 1.16]), expr='happy'), A(act='idle', hands=_h([.34, 1.0]), expr='happy'), A(act='idle', expr='happy')), prop='top_hat'),
 }

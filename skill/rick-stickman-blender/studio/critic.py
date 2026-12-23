@@ -29,7 +29,7 @@ def judge(film, x, stills=None):
         if near < .02 and size in ('EWS', 'WS'): p.append((1, 'depth', 'nothing passes near the camera'))
         if s['characters'] and ppl < .16: p.append((round(3 * (1 - ppl / .16), 1), 'frame', f'the people fill only {ppl:.0%} of the picture: use a nearer scene (at_work, danger, says) or a spot in front'))
         if not s['characters'] and s['duration'] > 3.5: p.append((min(3, round(s['duration'] - 3, 1)), 'story', f"{s['duration']:.1f} s without a person: shorten the line, or give the row a who and the scene at_work or show_off"))
-        if s['duration'] > 4.6 and len(s.get('camera_path') or []) < 3: p.append((1, 'pace', f"one idea for {s['duration']:.1f} s: shorten the line, or use a scene with two pictures (danger, discover, before_after)"))
+        if s['duration'] > 4.6 and len(s.get('camera_path') or []) < 3: p.append((1, 'pace', f"one idea for {s['duration']:.1f} s: shorten the line, or use a scene with two pictures (danger, discover, turned)"))
         if s['duration'] < 1.2: p.append((1, 'pace', f"only {s['duration']:.1f} s: move on='<word>' so that both pictures get time"))
         acts = ' '.join(str(c.get('action') or c.get('act')) for c in s['characters'].values())
         if E >= 4 and not s.get('fx') and s['duration'] > 2 and STRONG.search(acts): p.append((.8, 'pace', f'energy {E} and nothing in the air: hit=... with on=<word>'))

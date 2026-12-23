@@ -3,298 +3,12 @@
   {
    "id": "shot_001",
    "start": 0.0,
-   "duration": 2.914,
+   "duration": 3.897,
    "scene": "lab",
    "location": "lab",
-   "purpose": "oddity: One dirty dish has saved more lives than any doctor.",
-   "visual_objective": "oddity: One dirty dish has saved more lives than any doctor.",
-   "subject": "dish",
-   "size": "CU",
-   "shot": "CU",
-   "angle": "eye",
-   "movement": "none",
-   "camera": {
-    "loc": [
-     -2.03,
-     1.593,
-     1.585
-    ],
-    "tgt": [
-     -1.545,
-     2.26,
-     0.941
-    ],
-    "lens": 28,
-    "fstop": 2.8,
-    "focus": 1.046
-   },
-   "camera_notes": [],
-   "characters": {
-    "doctor": {
-     "act": "lookSide",
-     "expr": "surprised",
-     "t": 0.3,
-     "action": "look",
-     "phase": "main",
-     "pos": [
-      -0.85,
-      1.82,
-      0.0
-     ],
-     "face": [
-      -1.545,
-      2.26
-     ]
-    }
-   },
-   "state": {},
-   "must_see": [
-    "dish",
-    "doctor"
-   ],
-   "keys": [],
-   "craft": [],
-   "light_mod": null,
-   "sfx_fx": null,
-   "time_curve": null,
-   "still": null,
-   "camera_path": [
-    {
-     "t": 0.0,
-     "loc": [
-      -2.03,
-      1.593,
-      1.585
-     ],
-     "tgt": [
-      -1.545,
-      2.26,
-      0.941
-     ],
-     "lens": 28.0,
-     "focus": 1.046,
-     "pull": false
-    },
-    {
-     "t": 0.91,
-     "loc": [
-      -1.73,
-      -2.087,
-      1.002
-     ],
-     "tgt": [
-      -1.012,
-      1.981,
-      0.994
-     ],
-     "lens": 32.0,
-     "focus": 4.014,
-     "pull": true
-    }
-   ],
-   "settle": false,
-   "energy": 4,
-   "speaker": null,
-   "fx": [
-    {
-     "kind": "glint",
-     "t": 0.25,
-     "on": "dish",
-     "pos": [
-      -1.545,
-      2.26,
-      0.951
-     ]
-    },
-    {
-     "kind": "glint",
-     "t": 0.86,
-     "on": "dish",
-     "power": 1.18,
-     "pos": [
-      -1.545,
-      2.26,
-      0.951
-     ]
-    }
-   ],
-   "talk": [],
-   "audio_lead": 0.0,
-   "camera_end": null,
-   "assets": [],
-   "spoken": "One dirty dish has saved more lives than any doctor.",
-   "notice": "",
-   "understand": "a glass dish lies on a crowded bench",
-   "change": "",
-   "char_scale": 1.2,
-   "composition": "CU subject at (0.5, 0.5)",
-   "transition": "cut",
-   "lighting": "cool_interior",
-   "narration": "One dirty dish has saved more lives than any doctor.",
-   "overlay": null,
-   "narration_i": 0,
-   "holds": [],
-   "narration_relation": "illustrates",
-   "visual_event": "a glass dish lies on a crowded bench",
-   "sfx": [
-    "bright sting@0.2",
-    "bright sting@0.86"
-   ],
-   "emotion": "calm, warm",
-   "role": "oddity",
-   "action": {
-    "agent": "doctor",
-    "act": "lookSide",
-    "object": "dish",
-    "event": "a glass dish lies on a crowded bench"
-   }
-  },
-  {
-   "id": "shot_002",
-   "start": 2.914,
-   "duration": 5.274,
-   "scene": "lab",
-   "location": "lab",
-   "purpose": "setup: It belonged to a scientist who left his lab like a teenager leaves his",
-   "visual_objective": "setup: It belonged to a scientist who left his lab like a teenager leaves his",
+   "purpose": "oddity: One man never washed his dish, and it saved millions of lives.",
+   "visual_objective": "oddity: One man never washed his dish, and it saved millions of lives.",
    "subject": "doctor",
-   "size": "WS",
-   "shot": "WS",
-   "angle": "eye",
-   "movement": "none",
-   "camera": {
-    "loc": [
-     -0.309,
-     -1.293,
-     0.99
-    ],
-    "tgt": [
-     0.407,
-     2.077,
-     1.273
-    ],
-    "lens": 20,
-    "fstop": 8,
-    "focus": 3.451
-   },
-   "camera_notes": [],
-   "characters": {
-    "doctor": {
-     "act": "walk",
-     "expr": "happy",
-     "t": 0.25,
-     "action": "walk",
-     "phase": "main",
-     "pos": [
-      0.406,
-      2.071,
-      0.0
-     ],
-     "face": [
-      -1.28,
-      1.734
-     ]
-    }
-   },
-   "state": {},
-   "must_see": [
-    "doctor"
-   ],
-   "keys": [],
-   "craft": [],
-   "light_mod": null,
-   "sfx_fx": null,
-   "time_curve": null,
-   "still": null,
-   "camera_path": [
-    {
-     "t": 0.0,
-     "loc": [
-      -0.309,
-      -1.293,
-      0.99
-     ],
-     "tgt": [
-      0.407,
-      2.077,
-      1.273
-     ],
-     "lens": 20.0,
-     "focus": 3.451,
-     "pull": false
-    },
-    {
-     "t": 2.41,
-     "loc": [
-      -0.156,
-      -0.573,
-      0.958
-     ],
-     "tgt": [
-      0.512,
-      2.048,
-      1.1
-     ],
-     "lens": 28.0,
-     "focus": 2.721,
-     "pull": false
-    }
-   ],
-   "settle": false,
-   "energy": 2,
-   "speaker": null,
-   "fx": [],
-   "talk": [],
-   "audio_lead": 0.0,
-   "camera_end": null,
-   "assets": [
-    {
-     "id": "near",
-     "kind": "chair",
-     "at": [
-      0.71,
-      0.5
-     ],
-     "z": 0.0,
-     "yaw": 0,
-     "opts": {}
-    }
-   ],
-   "spoken": "It belonged to a scientist who left his lab like a teenager leaves his bedroom, and went on holiday.",
-   "notice": "",
-   "understand": "the doctor walks away from his crowded bench",
-   "change": "",
-   "char_scale": 1.2,
-   "composition": "WS subject at (0.5, 0.5)",
-   "transition": "dissolve",
-   "lighting": "cool_interior",
-   "narration": "It belonged to a scientist who left his lab like a teenager leaves his bedroom, and went on holiday.",
-   "overlay": null,
-   "narration_i": 1,
-   "holds": [],
-   "narration_relation": "illustrates",
-   "visual_event": "the doctor walks away from his crowded bench",
-   "sfx": [
-    "footsteps on tile@0.1"
-   ],
-   "emotion": "calm, warm",
-   "role": "setup",
-   "action": {
-    "agent": "doctor",
-    "act": "walk",
-    "object": null,
-    "event": "the doctor walks away from his crowded bench"
-   }
-  },
-  {
-   "id": "shot_003",
-   "start": 8.188,
-   "duration": 2.268,
-   "scene": "lab",
-   "location": "lab",
-   "purpose": "question: So how did the washing up become a miracle?",
-   "visual_objective": "question: So how did the washing up become a miracle?",
-   "subject": "doctor#2",
    "size": "MS",
    "shot": "MWS",
    "angle": "eye",
@@ -317,17 +31,23 @@
    "camera_notes": [],
    "characters": {
     "doctor": {
-     "act": "idle",
-     "expr": "worried",
+     "act": "push",
+     "expr": "smirk",
+     "t": 0.6,
      "hands": {
       "R": [
        -1.415,
        2.39,
        0.936
+      ],
+      "L": [
+       -1.285,
+       2.298,
+       0.876
       ]
      },
-     "grip": "fist",
-     "action": "grab",
+     "grip": "open",
+     "action": "push",
      "phase": "contact",
      "pos": [
       -0.97,
@@ -342,7 +62,6 @@
    },
    "state": {},
    "must_see": [
-    "doctor#2",
     "doctor"
    ],
    "keys": [],
@@ -369,7 +88,316 @@
      "pull": false
     },
     {
-     "t": 0.63,
+     "t": 1.49,
+     "loc": [
+      -0.909,
+      0.955,
+      1.649
+     ],
+     "tgt": [
+      -1.545,
+      2.26,
+      0.941
+     ],
+     "lens": 40.0,
+     "focus": 1.615,
+     "pull": false
+    }
+   ],
+   "settle": false,
+   "energy": 4,
+   "speaker": null,
+   "fx": [
+    {
+     "kind": "glint",
+     "t": 1.403,
+     "on": "dish",
+     "power": 1.18,
+     "pos": [
+      -1.545,
+      2.26,
+      0.951
+     ]
+    }
+   ],
+   "talk": [],
+   "audio_lead": 0.0,
+   "camera_end": null,
+   "assets": [
+    {
+     "id": "near",
+     "kind": "chair",
+     "at": [
+      -0.97,
+      0.26
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {}
+    }
+   ],
+   "spoken": "One man never washed his dish, and it saved millions of lives.",
+   "notice": "",
+   "understand": "the doctor shoves a used dish across the bench and leaves it",
+   "change": "",
+   "char_scale": 1.2,
+   "composition": "MWS subject at (0.5, 0.5)",
+   "transition": "cut",
+   "lighting": "cool_interior",
+   "narration": "One man never washed his dish, and it saved millions of lives.",
+   "overlay": null,
+   "narration_i": 0,
+   "holds": [],
+   "narration_relation": "illustrates",
+   "visual_event": "the doctor shoves a used dish across the bench and leaves it",
+   "sfx": [
+    "bright sting@1.403"
+   ],
+   "emotion": "calm, warm",
+   "role": "oddity",
+   "action": {
+    "agent": "doctor",
+    "act": "push",
+    "object": "dish",
+    "event": "the doctor shoves a used dish across the bench and leaves it"
+   }
+  },
+  {
+   "id": "shot_002",
+   "start": 3.897,
+   "duration": 5.021,
+   "scene": "lab",
+   "location": "lab",
+   "purpose": "setup: He was a scientist who left his lab like a teenager leaves his bedroom",
+   "visual_objective": "setup: He was a scientist who left his lab like a teenager leaves his bedroom",
+   "subject": "doctor#2",
+   "size": "WS",
+   "shot": "WS",
+   "angle": "eye",
+   "movement": "none",
+   "camera": {
+    "loc": [
+     -0.368,
+     -0.346,
+     0.99
+    ],
+    "tgt": [
+     0.348,
+     3.026,
+     1.273
+    ],
+    "lens": 20,
+    "fstop": 8,
+    "focus": 3.452
+   },
+   "camera_notes": [],
+   "characters": {
+    "doctor": {
+     "act": "walk",
+     "expr": "happy",
+     "t": 0.25,
+     "action": "walk",
+     "phase": "main",
+     "hands": {
+      "R": {
+       "local": [
+        0.2,
+        0.62
+       ]
+      }
+     },
+     "grip": "fist",
+     "held": {
+      "kind": "suitcase",
+      "hand": "R",
+      "deg": 0
+     },
+     "pos": [
+      0.347,
+      3.02,
+      0.0
+     ],
+     "face": [
+      -1.335,
+      3.02
+     ]
+    }
+   },
+   "state": {},
+   "must_see": [
+    "doctor#2",
+    "doctor"
+   ],
+   "keys": [],
+   "craft": [],
+   "light_mod": null,
+   "sfx_fx": null,
+   "time_curve": null,
+   "still": null,
+   "camera_path": [
+    {
+     "t": 0.0,
+     "loc": [
+      -0.368,
+      -0.346,
+      0.99
+     ],
+     "tgt": [
+      0.348,
+      3.026,
+      1.273
+     ],
+     "lens": 20.0,
+     "focus": 3.452,
+     "pull": false
+    },
+    {
+     "t": 2.09,
+     "loc": [
+      -0.942,
+      1.37,
+      0.99
+     ],
+     "tgt": [
+      0.347,
+      3.02,
+      1.1
+     ],
+     "lens": 20.0,
+     "focus": 2.112,
+     "pull": false
+    }
+   ],
+   "settle": false,
+   "energy": 2,
+   "speaker": null,
+   "fx": [],
+   "talk": [],
+   "audio_lead": 0.0,
+   "camera_end": null,
+   "assets": [
+    {
+     "id": "near",
+     "kind": "chair",
+     "at": [
+      0.59,
+      1.34
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {}
+    }
+   ],
+   "spoken": "He was a scientist who left his lab like a teenager leaves his bedroom, and went on holiday.",
+   "notice": "",
+   "understand": "the doctor walks away from the bench with a suitcase",
+   "change": "",
+   "char_scale": 1.2,
+   "composition": "WS subject at (0.5, 0.5)",
+   "transition": "dissolve",
+   "lighting": "cool_interior",
+   "narration": "He was a scientist who left his lab like a teenager leaves his bedroom, and went on holiday.",
+   "overlay": null,
+   "narration_i": 1,
+   "holds": [],
+   "narration_relation": "illustrates",
+   "visual_event": "the doctor walks away from the bench with a suitcase",
+   "sfx": [
+    "footsteps on tile@0.1"
+   ],
+   "emotion": "calm, warm",
+   "role": "setup",
+   "action": {
+    "agent": "doctor",
+    "act": "walk",
+    "object": null,
+    "event": "the doctor walks away from the bench with a suitcase"
+   }
+  },
+  {
+   "id": "shot_003",
+   "start": 8.918,
+   "duration": 2.203,
+   "scene": "lab",
+   "location": "lab",
+   "purpose": "question: So how does a dirty dish save anybody?",
+   "visual_objective": "question: So how does a dirty dish save anybody?",
+   "subject": "helper",
+   "size": "MS",
+   "shot": "MWS",
+   "angle": "eye",
+   "movement": "none",
+   "camera": {
+    "loc": [
+     -0.408,
+     -0.426,
+     0.986
+    ],
+    "tgt": [
+     -1.073,
+     2.701,
+     0.996
+    ],
+    "lens": 24,
+    "fstop": 5.6,
+    "focus": 3.484
+   },
+   "camera_notes": [],
+   "characters": {
+    "helper": {
+     "act": "lean",
+     "expr": "worried",
+     "roll": 6,
+     "hands": {
+      "R": [
+       -1.415,
+       2.39,
+       0.936
+      ]
+     },
+     "grip": "fist",
+     "action": "operate",
+     "phase": "contact",
+     "pos": [
+      -0.97,
+      3.02,
+      0.0
+     ],
+     "face": [
+      -1.545,
+      2.26
+     ]
+    }
+   },
+   "state": {},
+   "must_see": [
+    "helper"
+   ],
+   "keys": [],
+   "craft": [],
+   "light_mod": null,
+   "sfx_fx": null,
+   "time_curve": null,
+   "still": null,
+   "camera_path": [
+    {
+     "t": 0.0,
+     "loc": [
+      -0.408,
+      -0.426,
+      0.986
+     ],
+     "tgt": [
+      -1.073,
+      2.701,
+      0.996
+     ],
+     "lens": 24.0,
+     "focus": 3.484,
+     "pull": false
+    },
+    {
+     "t": 0.59,
      "loc": [
       -0.909,
       0.955,
@@ -405,59 +433,60 @@
      "opts": {}
     }
    ],
-   "spoken": "So how did the washing up become a miracle?",
+   "spoken": "So how does a dirty dish save anybody?",
    "notice": "",
-   "understand": "the doctor takes up a forgotten dish",
+   "understand": "the helper pokes the dirty dish",
    "change": "",
    "char_scale": 1.2,
    "composition": "MWS subject at (0.5, 0.5)",
    "transition": "dissolve",
    "lighting": "cool_interior",
-   "narration": "So how did the washing up become a miracle?",
+   "narration": "So how does a dirty dish save anybody?",
    "overlay": null,
    "narration_i": 2,
    "holds": [],
    "narration_relation": "illustrates",
-   "visual_event": "the doctor takes up a forgotten dish",
+   "visual_event": "the helper pokes the dirty dish",
    "sfx": [
-    "hand takes it@0.3"
+    "hands at work@0.2",
+    "hands at work@1.1"
    ],
    "emotion": "curious, even",
    "role": "question",
    "action": {
-    "agent": "doctor",
-    "act": "idle",
+    "agent": "helper",
+    "act": "lean",
     "object": "dish",
-    "event": "the doctor takes up a forgotten dish"
+    "event": "the helper pokes the dirty dish"
    }
   },
   {
    "id": "shot_004",
-   "start": 10.456,
-   "duration": 3.564,
+   "start": 11.121,
+   "duration": 3.539,
    "scene": "dark",
    "location": "dark",
-   "purpose": "worse: While he was away, something crept into that dish. A speck of mould.",
-   "visual_objective": "worse: While he was away, something crept into that dish. A speck of mould.",
+   "purpose": "worse: While he was away, a speck of mould drifted in. And it grew.",
+   "visual_objective": "worse: While he was away, a speck of mould drifted in. And it grew.",
    "subject": "dish",
-   "size": "WS",
-   "shot": "WS",
+   "size": "MS",
+   "shot": "MS",
    "angle": "eye",
    "movement": "none",
    "camera": {
     "loc": [
-     -1.165,
-     1.407,
-     1.174
+     -0.868,
+     1.328,
+     1.503
     ],
     "tgt": [
-     -1.555,
-     2.281,
-     1.034
+     -1.545,
+     2.26,
+     0.941
     ],
-    "lens": 20,
-    "fstop": 8,
-    "focus": 0.962
+    "lens": 28,
+    "fstop": 4,
+    "focus": 1.282
    },
    "camera_notes": [],
    "characters": {},
@@ -475,25 +504,9 @@
     {
      "t": 0.0,
      "loc": [
-      -1.165,
-      1.407,
-      1.174
-     ],
-     "tgt": [
-      -1.555,
-      2.281,
-      1.034
-     ],
-     "lens": 20.0,
-     "focus": 0.963,
-     "pull": false
-    },
-    {
-     "t": 1.45,
-     "loc": [
-      -0.85,
-      1.338,
-      1.504
+      -0.868,
+      1.328,
+      1.503
      ],
      "tgt": [
       -1.545,
@@ -501,51 +514,76 @@
       0.941
      ],
      "lens": 28.0,
-     "focus": 1.285,
+     "focus": 1.282,
+     "pull": false
+    },
+    {
+     "t": 2.57,
+     "loc": [
+      -0.892,
+      1.361,
+      1.483
+     ],
+     "tgt": [
+      -1.545,
+      2.26,
+      0.941
+     ],
+     "lens": 28.0,
+     "focus": 1.236,
      "pull": false
     }
    ],
    "settle": false,
    "energy": 1,
    "speaker": null,
-   "fx": [
-    {
-     "kind": "motes",
-     "t": 0.0,
-     "pos": [
-      -1.38,
-      1.888,
-      1.5
-     ]
-    },
-    {
-     "kind": "beam",
-     "t": 0.0,
-     "pos": [
-      -1.38,
-      1.888,
-      1.5
-     ]
-    }
-   ],
+   "fx": [],
    "talk": [],
    "audio_lead": 0.0,
    "camera_end": null,
-   "assets": [],
-   "spoken": "While he was away, something crept into that dish. A speck of mould.",
+   "assets": [
+    {
+     "id": "dish",
+     "kind": "petri_dish",
+     "at": [
+      -1.545,
+      2.26
+     ],
+     "z": 0.92,
+     "yaw": 0,
+     "opts": {
+      "mould": true
+     },
+     "moves": [
+      [
+       0,
+       {
+        "mould": false
+       }
+      ],
+      [
+       0.417,
+       {},
+       0.622,
+       "both"
+      ]
+     ]
+    }
+   ],
+   "spoken": "While he was away, a speck of mould drifted in. And it grew.",
    "notice": "",
-   "understand": "the dish lies alone in the dark laboratory",
+   "understand": "the dish lies clean of mould in the moonlight",
    "change": "",
    "char_scale": 1.2,
-   "composition": "WS subject at (0.5, 0.5)",
+   "composition": "MS subject at (0.5, 0.5)",
    "transition": "dissolve",
    "lighting": "night",
-   "narration": "While he was away, something crept into that dish. A speck of mould.",
+   "narration": "While he was away, a speck of mould drifted in. And it grew.",
    "overlay": null,
    "narration_i": 3,
    "holds": [],
    "narration_relation": "illustrates",
-   "visual_event": "the dish lies alone in the dark laboratory",
+   "visual_event": "the dish lies clean of mould in the moonlight, then green mould has spread in the dish",
    "sfx": [],
    "emotion": "driving, faster",
    "role": "worse",
@@ -553,48 +591,48 @@
     "agent": null,
     "act": "stand",
     "object": "dish",
-    "event": "the dish lies alone in the dark laboratory"
+    "event": "the dish lies clean of mould in the moonlight, then green mould has spread in the dish"
    }
   },
   {
    "id": "shot_005",
-   "start": 14.02,
-   "duration": 3.05,
-   "scene": "lab",
-   "location": "lab",
-   "purpose": "worse: Then he came home, and stared. Around the mould, every single germ was",
-   "visual_objective": "worse: Then he came home, and stared. Around the mould, every single germ was",
-   "subject": "doctor#3",
+   "start": 14.66,
+   "duration": 2.144,
+   "scene": "back",
+   "location": "back",
+   "purpose": "worse: Then he came home, and stared. All round the mould, the germs were gon",
+   "visual_objective": "worse: Then he came home, and stared. All round the mould, the germs were gon",
+   "subject": "doctor",
    "size": "MCU",
    "shot": "MCU",
    "angle": "eye",
    "movement": "none",
    "camera": {
     "loc": [
-     -0.97,
-     0.23,
-     1.064
+     0.6,
+     3.816,
+     1.081
     ],
     "tgt": [
-     -1.068,
-     3.02,
+     -0.943,
+     1.888,
      1.21
     ],
-    "lens": 32,
+    "lens": 24,
     "fstop": 3.2,
-    "focus": 2.798
+    "focus": 2.596
    },
    "camera_notes": [],
    "characters": {
     "doctor": {
-     "act": "lookSide",
+     "act": "shrug",
      "expr": "shock",
-     "t": 0.3,
-     "action": "look",
+     "roll": -9,
+     "action": "react",
      "phase": "main",
      "pos": [
-      -0.97,
-      3.02,
+      -0.85,
+      1.82,
       0.0
      ],
      "face": [
@@ -605,7 +643,6 @@
    },
    "state": {},
    "must_see": [
-    "doctor#3",
     "doctor"
    ],
    "keys": [],
@@ -624,8 +661,8 @@
      "t": 0.15,
      "on": "doctor",
      "pos": [
-      -0.97,
-      3.02,
+      -1.049,
+      1.82,
       1.37
      ]
     }
@@ -635,31 +672,44 @@
    "camera_end": null,
    "assets": [
     {
+     "id": "wall",
+     "kind": "germ_wall",
+     "at": [
+      -1.518,
+      1.677
+     ],
+     "z": 0.92,
+     "yaw": 0,
+     "opts": {
+      "broken": false
+     }
+    },
+    {
      "id": "near",
      "kind": "chair",
      "at": [
-      -0.85,
-      0.98
+      -0.37,
+      3.26
      ],
      "z": 0.0,
      "yaw": 0,
      "opts": {}
     }
    ],
-   "spoken": "Then he came home, and stared. Around the mould, every single",
+   "spoken": "Then he came home, and stared. All round the",
    "notice": "",
-   "understand": "the doctor leans over the dish and his eyes widen",
+   "understand": "the doctor jumps back from the dish",
    "change": "",
    "char_scale": 1.2,
    "composition": "MCU subject at (0.5, 0.5)",
    "transition": "dissolve",
-   "lighting": "cool_interior",
-   "narration": "Then he came home, and stared. Around the mould, every single germ was dead.",
+   "lighting": "dawn",
+   "narration": "Then he came home, and stared. All round the mould, the germs were gone.",
    "overlay": null,
    "narration_i": 4,
    "holds": [],
    "narration_relation": "illustrates",
-   "visual_event": "the doctor leans over the dish and his eyes widen",
+   "visual_event": "the doctor jumps back from the dish",
    "sfx": [
     "one voice@0.15"
    ],
@@ -667,19 +717,19 @@
    "role": "worse",
    "action": {
     "agent": "doctor",
-    "act": "lookSide",
+    "act": "shrug",
     "object": null,
-    "event": "the doctor leans over the dish and his eyes widen"
+    "event": "the doctor jumps back from the dish"
    }
   },
   {
    "id": "shot_006",
-   "start": 17.07,
-   "duration": 1.155,
-   "scene": "lab",
-   "location": "lab",
-   "purpose": "worse: Then he came home, and stared. Around the mould, every single germ was",
-   "visual_objective": "worse: Then he came home, and stared. Around the mould, every single germ was",
+   "start": 16.804,
+   "duration": 1.703,
+   "scene": "back",
+   "location": "back",
+   "purpose": "worse: Then he came home, and stared. All round the mould, the germs were gon",
+   "visual_objective": "worse: Then he came home, and stared. All round the mould, the germs were gon",
    "subject": "dish",
    "size": "ECU",
    "shot": "ECU",
@@ -687,30 +737,30 @@
    "movement": "none",
    "camera": {
     "loc": [
-     -2.011,
-     1.618,
-     1.561
+     -1.761,
+     1.245,
+     1.447
     ],
     "tgt": [
      -1.545,
      2.26,
      0.941
     ],
-    "lens": 35,
+    "lens": 50,
     "fstop": 4,
-    "focus": 1.007
+    "focus": 1.155
    },
    "camera_notes": [],
    "characters": {
     "doctor": {
-     "act": "lookSide",
+     "act": "shrug",
      "expr": "shock",
-     "t": 0.3,
-     "action": "look",
+     "roll": -9,
+     "action": "react",
      "phase": "main",
      "pos": [
-      -0.97,
-      3.02,
+      -0.85,
+      1.82,
       0.0
      ],
      "face": [
@@ -733,33 +783,33 @@
     {
      "t": 0.0,
      "loc": [
-      -2.011,
-      1.618,
-      1.561
+      -1.761,
+      1.245,
+      1.447
      ],
      "tgt": [
       -1.545,
       2.26,
       0.941
      ],
-     "lens": 35.0,
-     "focus": 1.007,
+     "lens": 50.0,
+     "focus": 1.155,
      "pull": false
     },
     {
-     "t": 0.6,
+     "t": 1.126,
      "loc": [
-      -1.993,
-      1.643,
-      1.537
+      -1.749,
+      1.303,
+      1.418
      ],
      "tgt": [
       -1.545,
       2.26,
       0.941
      ],
-     "lens": 20.0,
-     "focus": 0.968,
+     "lens": 28.0,
+     "focus": 1.089,
      "pull": true
     }
    ],
@@ -781,39 +831,53 @@
    "talk": [],
    "audio_lead": 0.0,
    "camera_end": null,
-   "assets": [],
-   "spoken": "germ was dead.",
+   "assets": [
+    {
+     "id": "wall",
+     "kind": "germ_wall",
+     "at": [
+      -1.518,
+      1.677
+     ],
+     "z": 0.92,
+     "yaw": 0,
+     "opts": {
+      "broken": false
+     }
+    }
+   ],
+   "spoken": "mould, the germs were gone.",
    "notice": "",
-   "understand": "the doctor leans over the dish and his eyes widen",
+   "understand": "the doctor jumps back from the dish",
    "change": "",
    "char_scale": 1.2,
    "composition": "ECU subject at (0.5, 0.5)",
    "transition": "cut",
-   "lighting": "cool_interior",
-   "narration": "Then he came home, and stared. Around the mould, every single germ was dead.",
+   "lighting": "dawn",
+   "narration": "Then he came home, and stared. All round the mould, the germs were gone.",
    "overlay": null,
    "narration_i": 4,
    "holds": [],
    "narration_relation": "illustrates",
    "visual_event": "a clear ring shows round the mould in the dish",
    "sfx": [
-    "bright sting@0.2"
+    "jump back@0.3"
    ],
    "emotion": "driving, faster",
    "role": "worse",
    "action": {
     "agent": "doctor",
-    "act": "lookSide",
+    "act": "shrug",
     "object": "dish",
     "event": "a clear ring shows round the mould in the dish"
    }
   },
   {
    "id": "shot_007",
-   "start": 18.225,
+   "start": 18.507,
    "duration": 0.95,
-   "scene": "lab",
-   "location": "lab",
+   "scene": "back",
+   "location": "back",
    "purpose": "worse: He showed it to everyone. \"How nice,\" they said, and went to lunch.",
    "visual_objective": "worse: He showed it to everyone. \"How nice,\" they said, and went to lunch.",
    "subject": "helper",
@@ -823,18 +887,18 @@
    "movement": "none",
    "camera": {
     "loc": [
-     -0.49,
-     -1.388,
-     1.141
+     1.735,
+     -2.803,
+     1.163
     ],
     "tgt": [
-     -0.49,
-     2.669,
-     1.574
+     -0.435,
+     2.071,
+     1.733
     ],
     "lens": 26,
     "fstop": 5.6,
-    "focus": 3.721
+    "focus": 5.394
    },
    "camera_notes": [],
    "characters": {
@@ -848,8 +912,8 @@
       0.0
      ],
      "face": [
-      -0.97,
-      3.02
+      -0.85,
+      1.82
      ]
     },
     "doctor": {
@@ -859,8 +923,8 @@
      "action": "point",
      "phase": "main",
      "pos": [
-      -0.97,
-      3.02,
+      -0.85,
+      1.82,
       0.0
      ],
      "face": [
@@ -903,11 +967,24 @@
    "camera_end": null,
    "assets": [
     {
+     "id": "wall",
+     "kind": "germ_wall",
+     "at": [
+      -1.518,
+      1.677
+     ],
+     "z": 0.92,
+     "yaw": 0,
+     "opts": {
+      "broken": false
+     }
+    },
+    {
      "id": "near",
      "kind": "chair",
      "at": [
-      -0.37,
-      -0.58
+      1.07,
+      -1.78
      ],
      "z": 0.0,
      "yaw": 0,
@@ -921,7 +998,7 @@
    "char_scale": 1.2,
    "composition": "TWO subject at (0.5, 0.5)",
    "transition": "dissolve",
-   "lighting": "cool_interior",
+   "lighting": "dawn",
    "narration": "He showed it to everyone. \"How nice,\" they said, and went to lunch.",
    "overlay": null,
    "narration_i": 5,
@@ -940,10 +1017,10 @@
   },
   {
    "id": "shot_008",
-   "start": 19.175,
+   "start": 19.457,
    "duration": 2.569,
-   "scene": "lab",
-   "location": "lab",
+   "scene": "back",
+   "location": "back",
    "purpose": "worse: He showed it to everyone. \"How nice,\" they said, and went to lunch.",
    "visual_objective": "worse: He showed it to everyone. \"How nice,\" they said, and went to lunch.",
    "subject": "helper#2",
@@ -953,18 +1030,18 @@
    "movement": "none",
    "camera": {
     "loc": [
-     -1.783,
-     2.876,
-     1.112
+     -1.313,
+     -0.627,
+     1.266
     ],
     "tgt": [
-     0.017,
-     2.383,
+     -0.113,
+     2.346,
      1.21
     ],
-    "lens": 24,
+    "lens": 32,
     "fstop": 3.2,
-    "focus": 1.871
+    "focus": 3.204
    },
    "camera_notes": [],
    "characters": {
@@ -980,8 +1057,8 @@
       0.0
      ],
      "face": [
-      -0.97,
-      3.02
+      -0.85,
+      1.82
      ]
     }
    },
@@ -1015,11 +1092,24 @@
    "camera_end": null,
    "assets": [
     {
+     "id": "wall",
+     "kind": "germ_wall",
+     "at": [
+      -1.518,
+      1.677
+     ],
+     "z": 0.92,
+     "yaw": 0,
+     "opts": {
+      "broken": false
+     }
+    },
+    {
      "id": "near",
      "kind": "chair",
      "at": [
-      -0.61,
-      2.9
+      -1.09,
+      0.26
      ],
      "z": 0.0,
      "yaw": 0,
@@ -1033,7 +1123,7 @@
    "char_scale": 1.2,
    "composition": "MCU subject at (0.5, 0.5)",
    "transition": "cut",
-   "lighting": "cool_interior",
+   "lighting": "dawn",
    "narration": "He showed it to everyone. \"How nice,\" they said, and went to lunch.",
    "overlay": null,
    "narration_i": 5,
@@ -1052,53 +1142,37 @@
   },
   {
    "id": "shot_009",
-   "start": 21.744,
+   "start": 22.026,
    "duration": 4.659,
-   "scene": "lab",
-   "location": "lab",
+   "scene": "back",
+   "location": "back",
    "purpose": "you_see: You see, a germ lives inside a wall. The mould leaks a juice that stop",
    "visual_objective": "you_see: You see, a germ lives inside a wall. The mould leaks a juice that stop",
-   "subject": "dish",
+   "subject": "wall",
    "size": "MS",
    "shot": "MS",
    "angle": "eye",
    "movement": "none",
    "camera": {
     "loc": [
-     -0.868,
-     1.328,
-     1.503
+     -0.996,
+     0.463,
+     1.303
     ],
     "tgt": [
-     -1.545,
-     2.26,
-     0.941
+     -1.518,
+     1.636,
+     0.983
     ],
-    "lens": 28,
+    "lens": 20,
     "fstop": 4,
-    "focus": 1.282
+    "focus": 1.323
    },
    "camera_notes": [],
-   "characters": {
-    "doctor": {
-     "act": "idle",
-     "expr": "neutral",
-     "t": 0.87,
-     "pos": [
-      -0.97,
-      3.02,
-      0.0
-     ],
-     "face": [
-      -1.545,
-      2.26
-     ]
-    }
-   },
+   "characters": {},
    "state": {},
    "must_see": [
-    "dish",
-    "doctor"
+    "wall"
    ],
    "keys": [],
    "craft": [],
@@ -1110,102 +1184,139 @@
     {
      "t": 0.0,
      "loc": [
-      -0.868,
-      1.328,
-      1.503
+      -0.996,
+      0.463,
+      1.303
      ],
      "tgt": [
-      -1.545,
-      2.26,
-      0.941
+      -1.518,
+      1.636,
+      0.983
      ],
-     "lens": 28.0,
-     "focus": 1.282,
+     "lens": 20.0,
+     "focus": 1.323,
      "pull": false
     },
     {
-     "t": 0.87,
+     "t": 4.09,
      "loc": [
-      -0.892,
-      1.361,
-      1.483
+      -0.757,
+      -0.073,
+      1.45
      ],
      "tgt": [
-      -1.545,
-      2.26,
-      0.941
+      -1.518,
+      1.636,
+      0.983
      ],
-     "lens": 28.0,
-     "focus": 1.236,
+     "lens": 40.0,
+     "focus": 1.928,
      "pull": false
-    },
-    {
-     "t": 3.17,
-     "loc": [
-      0.299,
-      -0.532,
-      0.746
-     ],
-     "tgt": [
-      -1.071,
-      2.696,
-      1.003
-     ],
-     "lens": 24.0,
-     "focus": 3.808,
-     "pull": true
     }
    ],
    "settle": false,
    "energy": 3,
    "speaker": null,
-   "fx": [],
+   "fx": [
+    {
+     "kind": "debris",
+     "t": 3.4,
+     "on": "wall",
+     "power": 1.06,
+     "pos": [
+      -1.518,
+      1.636,
+      1.046
+     ]
+    }
+   ],
    "talk": [],
    "audio_lead": 0.0,
    "camera_end": null,
-   "assets": [],
+   "assets": [
+    {
+     "id": "wall",
+     "kind": "germ_wall",
+     "at": [
+      -1.518,
+      1.677
+     ],
+     "z": 0.92,
+     "yaw": 0,
+     "opts": {
+      "broken": true
+     },
+     "moves": [
+      [
+       0,
+       {
+        "broken": false
+       }
+      ],
+      [
+       0.665,
+       {},
+       0.064,
+       "in"
+      ]
+     ]
+    },
+    {
+     "id": "near",
+     "kind": "chair",
+     "at": [
+      -0.97,
+      1.34
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {}
+    }
+   ],
    "spoken": "You see, a germ lives inside a wall. The mould leaks a juice that stops it building one.",
    "notice": "",
-   "understand": "the camera moves over the dish and shows the clear ring",
+   "understand": "a fat germ sits safe inside a round brick wall",
    "change": "",
    "char_scale": 1.2,
    "composition": "MS subject at (0.5, 0.5)",
    "transition": "dissolve",
-   "lighting": "cool_interior",
+   "lighting": "dawn",
    "narration": "You see, a germ lives inside a wall. The mould leaks a juice that stops it building one.",
    "overlay": null,
    "narration_i": 6,
    "holds": [],
    "narration_relation": "illustrates",
-   "visual_event": "the camera moves over the dish and shows the clear ring",
-   "sfx": [],
+   "visual_event": "a fat germ sits safe inside a round brick wall, then the wall has a gap and the germ goes flat",
+   "sfx": [
+    "heavy crash@3.4"
+   ],
    "emotion": "hushed, slow",
    "role": "you_see",
    "action": {
-    "agent": "doctor",
-    "act": "idle",
-    "object": "dish",
-    "event": "the camera moves over the dish and shows the clear ring"
+    "agent": null,
+    "act": "stand",
+    "object": "wall",
+    "event": "a fat germ sits safe inside a round brick wall, then the wall has a gap and the germ goes flat"
    }
   },
   {
    "id": "shot_010",
-   "start": 26.403,
-   "duration": 3.532,
-   "scene": "lab",
-   "location": "lab",
-   "purpose": "answer: So he grew more of it, squeezed out the juice, and named it penicillin",
-   "visual_objective": "answer: So he grew more of it, squeezed out the juice, and named it penicillin",
-   "subject": "doctor#4",
+   "start": 26.685,
+   "duration": 2.87,
+   "scene": "back",
+   "location": "back",
+   "purpose": "answer: So he grew more of it, and named the juice penicillin.",
+   "visual_objective": "answer: So he grew more of it, and named the juice penicillin.",
+   "subject": "doctor#2",
    "size": "MCU",
    "shot": "MCU",
    "angle": "eye",
    "movement": "none",
    "camera": {
     "loc": [
-     1.872,
-     -0.291,
-     1.266
+     0.627,
+     -0.695,
+     1.05
     ],
     "tgt": [
      -0.01,
@@ -1214,7 +1325,7 @@
     ],
     "lens": 32,
     "fstop": 3.2,
-    "focus": 3.202
+    "focus": 3.07
    },
    "camera_notes": [],
    "characters": {
@@ -1250,7 +1361,7 @@
    },
    "state": {},
    "must_see": [
-    "doctor#4",
+    "doctor#2",
     "doctor"
    ],
    "keys": [],
@@ -1263,9 +1374,9 @@
     {
      "t": 0.0,
      "loc": [
-      1.872,
-      -0.291,
-      1.266
+      0.627,
+      -0.695,
+      1.05
      ],
      "tgt": [
       -0.01,
@@ -1273,23 +1384,23 @@
       1.21
      ],
      "lens": 32.0,
-     "focus": 3.202,
+     "focus": 3.07,
      "pull": false
     },
     {
-     "t": 1.33,
+     "t": 1.01,
      "loc": [
-      0.442,
-      -0.263,
-      0.794
+      0.533,
+      -0.254,
+      0.793
      ],
      "tgt": [
-      -0.129,
-      2.276,
+      -0.009,
+      2.297,
       0.984
      ],
      "lens": 24.0,
-     "focus": 2.646,
+     "focus": 2.654,
      "pull": true
     }
    ],
@@ -1299,7 +1410,7 @@
    "fx": [
     {
      "kind": "glint",
-     "t": 2.64,
+     "t": 1.92,
      "on": "hit",
      "power": 1.2999999999999998,
      "pos": [
@@ -1312,16 +1423,30 @@
    "talk": [],
    "audio_lead": 0.0,
    "camera_end": null,
-   "assets": [],
-   "spoken": "So he grew more of it, squeezed out the juice, and named it penicillin.",
+   "assets": [
+    {
+     "id": "wall",
+     "kind": "germ_wall",
+     "at": [
+      -1.518,
+      1.677
+     ],
+     "z": 0.92,
+     "yaw": 0,
+     "opts": {
+      "broken": true
+     }
+    }
+   ],
+   "spoken": "So he grew more of it, and named the juice penicillin.",
    "notice": "",
    "understand": "the doctor holds up a flask of the juice",
    "change": "",
    "char_scale": 1.2,
    "composition": "MCU subject at (0.5, 0.5)",
    "transition": "cut",
-   "lighting": "cool_interior",
-   "narration": "So he grew more of it, squeezed out the juice, and named it penicillin.",
+   "lighting": "dawn",
+   "narration": "So he grew more of it, and named the juice penicillin.",
    "overlay": null,
    "narration_i": 7,
    "holds": [],
@@ -1329,7 +1454,7 @@
    "visual_event": "the doctor holds up a flask of the juice",
    "sfx": [
     "big reveal@0.0",
-    "bright sting@2.64"
+    "bright sting@1.92"
    ],
    "emotion": "hushed, slow",
    "role": "answer",
@@ -1342,53 +1467,70 @@
   },
   {
    "id": "shot_011",
-   "start": 29.935,
-   "duration": 1.53,
-   "scene": "home",
-   "location": "home",
-   "purpose": "after: Years later it was a medicine, and children who should have died went ",
-   "visual_objective": "after: Years later it was a medicine, and children who should have died went ",
-   "subject": "child",
-   "size": "MCU",
-   "shot": "MCU",
+   "start": 29.555,
+   "duration": 3.53,
+   "scene": "ward",
+   "location": "ward",
+   "purpose": "after: Years later, a team in Oxford made it a medicine, and children who sho",
+   "visual_objective": "after: Years later, a team in Oxford made it a medicine, and children who sho",
+   "subject": "bed",
+   "size": "MS",
+   "shot": "MS",
    "angle": "eye",
    "movement": "none",
    "camera": {
     "loc": [
-     1.352,
-     -0.714,
-     0.679
+     1.629,
+     -2.063,
+     1.302
     ],
     "tgt": [
-     -0.053,
-     2.164,
-     0.847
+     -0.52,
+     2.765,
+     0.932
     ],
-    "lens": 32,
-    "fstop": 3.2,
-    "focus": 3.208
+    "lens": 20,
+    "fstop": 4,
+    "focus": 5.567
    },
    "camera_notes": [],
    "characters": {
     "child": {
-     "act": "talk",
-     "expr": "happy",
-     "t": 0.3,
-     "action": "speak",
-     "phase": "main",
+     "act": "idle",
+     "expr": "sad",
+     "roll": -78,
+     "view": "front",
+     "dir": 1,
+     "action": "lie_down",
+     "phase": "contact",
      "pos": [
-      0.05,
+      -0.175,
+      3.05,
+      0.64
+     ],
+     "face": [
+      -0.43,
+      3.05
+     ]
+    },
+    "nurse": {
+     "act": "idle",
+     "expr": "worried",
+     "t": 0.09,
+     "pos": [
+      -1.03,
       2.21,
       0.024
      ],
      "face": [
-      -1.15,
-      -0.39
+      -0.175,
+      3.05
      ]
     }
    },
    "state": {},
    "must_see": [
+    "bed",
     "child"
    ],
    "keys": [],
@@ -1407,68 +1549,81 @@
    "camera_end": null,
    "assets": [
     {
+     "id": "bed",
+     "kind": "bed",
+     "at": [
+      -0.43,
+      3.05
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {
+      "lies": true
+     }
+    },
+    {
      "id": "near",
      "kind": "cc0:potted_plant_01",
      "at": [
-      -0.07,
-      0.65
+      1.61,
+      0.05
      ],
      "z": 0.0,
      "yaw": 0,
      "opts": {}
     }
    ],
-   "spoken": "Years later it was a medicine, and",
+   "spoken": "Years later, a team in Oxford made it a medicine, and children who should have died",
    "notice": "",
-   "understand": "a girl cheers beside her mother",
+   "understand": "a girl lies ill in bed and her mother waits",
    "change": "",
    "char_scale": 1.2,
-   "composition": "MCU subject at (0.5, 0.5)",
+   "composition": "MS subject at (0.5, 0.5)",
    "transition": "dissolve",
    "lighting": "warm_interior",
-   "narration": "Years later it was a medicine, and children who should have died went home.",
+   "narration": "Years later, a team in Oxford made it a medicine, and children who should have died went home.",
    "overlay": null,
    "narration_i": 8,
    "holds": [],
    "narration_relation": "illustrates",
-   "visual_event": "the girl speaks",
+   "visual_event": "a girl lies ill in bed and her mother waits",
    "sfx": [],
    "emotion": "hushed, slow",
    "role": "after",
    "action": {
     "agent": "child",
-    "act": "talk",
-    "object": null,
-    "event": "the girl speaks"
+    "act": "idle",
+    "object": "bed",
+    "event": "a girl lies ill in bed and her mother waits"
    }
   },
   {
    "id": "shot_012",
-   "start": 31.465,
-   "duration": 2.105,
-   "scene": "home",
-   "location": "home",
-   "purpose": "after: Years later it was a medicine, and children who should have died went ",
-   "visual_objective": "after: Years later it was a medicine, and children who should have died went ",
-   "subject": "child#2",
+   "start": 33.085,
+   "duration": 0.935,
+   "scene": "ward",
+   "location": "ward",
+   "purpose": "after: Years later, a team in Oxford made it a medicine, and children who sho",
+   "visual_objective": "after: Years later, a team in Oxford made it a medicine, and children who sho",
+   "subject": "child",
    "size": "MS",
    "shot": "TWO",
    "angle": "eye",
    "movement": "none",
    "camera": {
     "loc": [
-     -1.524,
-     -0.456,
-     1.098
+     -1.393,
+     -2.038,
+     0.818
     ],
     "tgt": [
-     -0.307,
-     2.278,
-     1.529
+     -0.496,
+     2.182,
+     1.587
     ],
-    "lens": 20,
+    "lens": 26,
     "fstop": 5.6,
-    "focus": 3.103
+    "focus": 4.487
    },
    "camera_notes": [],
    "characters": {
@@ -1484,8 +1639,8 @@
       0.024
      ],
      "face": [
-      -0.67,
-      2.33
+      -1.03,
+      2.21
      ]
     },
     "nurse": {
@@ -1493,8 +1648,8 @@
      "expr": "happy",
      "t": 0.09,
      "pos": [
-      -0.67,
-      2.33,
+      -1.03,
+      2.21,
       0.024
      ],
      "face": [
@@ -1505,7 +1660,6 @@
    },
    "state": {},
    "must_see": [
-    "child#2",
     "child"
    ],
    "keys": [],
@@ -1514,7 +1668,40 @@
    "sfx_fx": null,
    "time_curve": null,
    "still": null,
-   "camera_path": null,
+   "camera_path": [
+    {
+     "t": 0.0,
+     "loc": [
+      -1.393,
+      -2.038,
+      0.818
+     ],
+     "tgt": [
+      -0.496,
+      2.182,
+      1.587
+     ],
+     "lens": 26.0,
+     "focus": 4.487,
+     "pull": false
+    },
+    {
+     "t": 0.5,
+     "loc": [
+      -1.305,
+      -0.695,
+      0.679
+     ],
+     "tgt": [
+      0.05,
+      2.21,
+      0.847
+     ],
+     "lens": 32.0,
+     "focus": 3.212,
+     "pull": false
+    }
+   ],
    "settle": false,
    "energy": 3,
    "speaker": null,
@@ -1522,23 +1709,37 @@
    "talk": [],
    "audio_lead": 0.0,
    "camera_end": null,
-   "assets": [],
-   "spoken": "children who should have died went home.",
+   "assets": [
+    {
+     "id": "bed",
+     "kind": "bed",
+     "at": [
+      -0.43,
+      3.05
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {
+      "lies": false
+     }
+    }
+   ],
+   "spoken": "went home.",
    "notice": "",
-   "understand": "a girl cheers beside her mother",
+   "understand": "a girl lies ill in bed and her mother waits",
    "change": "",
    "char_scale": 1.2,
    "composition": "TWO subject at (0.5, 0.5)",
-   "transition": "cut",
+   "transition": "dissolve",
    "lighting": "warm_interior",
-   "narration": "Years later it was a medicine, and children who should have died went home.",
+   "narration": "Years later, a team in Oxford made it a medicine, and children who should have died went home.",
    "overlay": null,
    "narration_i": 8,
    "holds": [],
    "narration_relation": "illustrates",
-   "visual_event": "a girl cheers beside her mother",
+   "visual_event": "the girl is up and cheers",
    "sfx": [
-    "crowd cheer@0.3"
+    "cloth rustle@0.3"
    ],
    "emotion": "hushed, slow",
    "role": "after",
@@ -1546,72 +1747,71 @@
     "agent": "child",
     "act": "cheer",
     "object": null,
-    "event": "a girl cheers beside her mother"
+    "event": "the girl is up and cheers"
    }
   },
   {
    "id": "shot_013",
-   "start": 33.57,
-   "duration": 4.84,
+   "start": 34.02,
+   "duration": 4.42,
    "scene": "lab",
    "location": "lab",
-   "purpose": "echo: More lives than any doctor: all because one man never washed his dish.",
-   "visual_objective": "echo: More lives than any doctor: all because one man never washed his dish.",
-   "subject": "doctor#4",
-   "size": "MCU",
-   "shot": "MCU",
+   "purpose": "echo: Millions of lives: all because one man never washed his dish.",
+   "visual_objective": "echo: Millions of lives: all because one man never washed his dish.",
+   "subject": "doctor",
+   "size": "MS",
+   "shot": "MWS",
    "angle": "eye",
    "movement": "none",
    "camera": {
     "loc": [
-     1.751,
-     0.714,
-     1.251
+     -0.408,
+     -0.426,
+     0.986
     ],
     "tgt": [
-     -0.084,
-     2.218,
-     1.21
+     -1.073,
+     2.701,
+     0.996
     ],
     "lens": 24,
-    "fstop": 3.2,
-    "focus": 2.37
+    "fstop": 5.6,
+    "focus": 3.503
    },
    "camera_notes": [],
    "characters": {
     "doctor": {
-     "act": "idle",
-     "expr": "proud",
+     "act": "push",
+     "expr": "smirk",
+     "t": 0.6,
      "hands": {
-      "R": {
-       "local": [
-        0.34,
-        1.05
-       ]
-      }
+      "R": [
+       -1.415,
+       2.39,
+       0.936
+      ],
+      "L": [
+       -1.285,
+       2.298,
+       0.876
+      ]
      },
-     "grip": "fist",
-     "held": {
-      "kind": "flask",
-      "hand": "R",
-      "deg": 0
-     },
-     "action": "hold_up",
-     "phase": "main",
+     "grip": "open",
+     "action": "push",
+     "phase": "contact",
      "pos": [
-      -0.01,
-      2.3,
+      -0.97,
+      3.02,
       0.0
      ],
      "face": [
-      1.19,
-      -0.3
+      -1.545,
+      2.26
      ]
     }
    },
    "state": {},
    "must_see": [
-    "doctor#4",
     "doctor"
    ],
    "keys": [],
@@ -1624,34 +1824,34 @@
     {
      "t": 0.0,
      "loc": [
-      1.751,
-      0.714,
-      1.251
+      -0.408,
+      -0.426,
+      0.986
      ],
      "tgt": [
-      -0.084,
-      2.218,
-      1.21
+      -1.073,
+      2.701,
+      0.996
      ],
      "lens": 24.0,
-     "focus": 2.37,
+     "focus": 3.503,
      "pull": false
     },
     {
-     "t": 1.81,
+     "t": 2.41,
      "loc": [
-      0.983,
-      -0.157,
-      0.791
+      -0.909,
+      0.955,
+      1.649
      ],
      "tgt": [
-      -0.009,
-      2.297,
-      0.985
+      -1.545,
+      2.26,
+      0.941
      ],
-     "lens": 24.0,
-     "focus": 2.693,
-     "pull": true
+     "lens": 40.0,
+     "focus": 1.615,
+     "pull": false
     }
    ],
    "settle": true,
@@ -1660,45 +1860,58 @@
    "fx": [
     {
      "kind": "glint",
-     "t": 3.72,
-     "on": "hit",
+     "t": 3.24,
+     "on": "dish",
      "pos": [
-      -0.01,
-      2.3,
-      1.515
+      -1.545,
+      2.26,
+      0.951
      ]
     }
    ],
    "talk": [],
    "audio_lead": 0.0,
    "camera_end": null,
-   "assets": [],
-   "spoken": "More lives than any doctor: all because one man never washed his dish.",
+   "assets": [
+    {
+     "id": "near",
+     "kind": "chair",
+     "at": [
+      -0.97,
+      0.26
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {}
+    }
+   ],
+   "spoken": "Millions of lives: all because one man never washed his dish.",
    "notice": "",
-   "understand": "the doctor holds up his flask in the crowded laboratory",
+   "understand": "the doctor shoves a used dish across the bench and leaves it",
    "change": "",
    "char_scale": 1.2,
-   "composition": "MCU subject at (0.5, 0.5)",
+   "composition": "MWS subject at (0.5, 0.5)",
    "transition": "dissolve",
    "lighting": "cool_interior",
-   "narration": "More lives than any doctor: all because one man never washed his dish.",
+   "narration": "Millions of lives: all because one man never washed his dish.",
    "overlay": null,
    "narration_i": 9,
    "holds": [],
    "narration_relation": "illustrates",
-   "visual_event": "the doctor holds up his flask in the crowded laboratory",
+   "visual_event": "the doctor shoves a used dish across the bench and leaves it",
    "sfx": [
-    "sleeve whoosh@0.3"
+    "wood creak@0.3",
+    "bright sting@3.24"
    ],
    "emotion": "curious, even",
    "role": "echo",
    "action": {
     "agent": "doctor",
-    "act": "idle",
-    "object": null,
-    "event": "the doctor holds up his flask in the crowded laboratory"
+    "act": "push",
+    "object": "dish",
+    "event": "the doctor shoves a used dish across the bench and leaves it"
    }
   }
  ],
- "total_s": 38.41
+ "total_s": 38.44
 }

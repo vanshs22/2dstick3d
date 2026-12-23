@@ -1,0 +1,212 @@
+{
+ "id": "ward",
+ "template": "env",
+ "theme": "warm_interior",
+ "seed": 7,
+ "res": [
+  360,
+  640
+ ],
+ "samples": 24,
+ "subjects": {
+  "bed": [
+   [
+    -1.35,
+    2.53,
+    0.0
+   ],
+   [
+    0.49,
+    3.57,
+    1.045
+   ]
+  ],
+  "child": [
+   [
+    -0.33,
+    1.96,
+    0.228
+   ],
+   [
+    0.43,
+    2.46,
+    1.275
+   ]
+  ]
+ },
+ "assets": [],
+ "shots": [
+  {
+   "id": "shot_011",
+   "shot": "MS",
+   "subject": "bed",
+   "purpose": "after: Years later, a team in Oxford made it a medicine, and children who sho",
+   "camera": {
+    "loc": [
+     1.629,
+     -2.063,
+     1.302
+    ],
+    "target": [
+     -0.52,
+     2.765,
+     0.932
+    ],
+    "lens": 20,
+    "fstop": 4,
+    "focus": 5.567
+   },
+   "faces": [],
+   "also": [
+    "child"
+   ],
+   "assets": [
+    {
+     "id": "bed",
+     "kind": "bed",
+     "at": [
+      -0.43,
+      3.05
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {
+      "lies": true
+     }
+    },
+    {
+     "id": "near",
+     "kind": "cc0:potted_plant_01",
+     "at": [
+      1.61,
+      0.05
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {}
+    }
+   ],
+   "narration": "Years later, a team in Oxford made it a medicine, and children who should have died went home.",
+   "chars": [
+    {
+     "id": "child",
+     "act": "idle",
+     "expr": "sad",
+     "roll": -78,
+     "view": "front",
+     "dir": 1,
+     "action": "lie_down",
+     "phase": "contact",
+     "pos": [
+      -0.175,
+      3.05,
+      0.64
+     ],
+     "face": [
+      -0.43,
+      3.05
+     ]
+    },
+    {
+     "id": "nurse",
+     "act": "idle",
+     "expr": "worried",
+     "t": 0.09,
+     "pos": [
+      -1.03,
+      2.21,
+      0.024
+     ],
+     "face": [
+      -0.175,
+      3.05
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_012",
+   "shot": "TWO",
+   "subject": "child",
+   "purpose": "after: Years later, a team in Oxford made it a medicine, and children who sho",
+   "camera": {
+    "loc": [
+     -1.393,
+     -2.038,
+     0.818
+    ],
+    "target": [
+     -0.496,
+     2.182,
+     1.587
+    ],
+    "lens": 26,
+    "fstop": 5.6,
+    "focus": 4.487
+   },
+   "faces": [],
+   "also": [],
+   "assets": [
+    {
+     "id": "bed",
+     "kind": "bed",
+     "at": [
+      -0.43,
+      3.05
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {
+      "lies": false
+     }
+    }
+   ],
+   "narration": "Years later, a team in Oxford made it a medicine, and children who should have died went home.",
+   "chars": [
+    {
+     "id": "child",
+     "act": "cheer",
+     "expr": "happy",
+     "t": 0.3,
+     "action": "cheer",
+     "phase": "main",
+     "pos": [
+      0.05,
+      2.21,
+      0.024
+     ],
+     "face": [
+      -1.03,
+      2.21
+     ]
+    },
+    {
+     "id": "nurse",
+     "act": "idle",
+     "expr": "happy",
+     "t": 0.09,
+     "pos": [
+      -1.03,
+      2.21,
+      0.024
+     ],
+     "face": [
+      0.05,
+      2.21
+     ]
+    }
+   ]
+  }
+ ],
+ "cast_dir": "/home/user/2dstick3d/film/dirty_dish/cast",
+ "zfight_fix": false,
+ "zfight": false,
+ "scene_gate": false,
+ "bounds": null,
+ "env": {
+  "kind": "parlour",
+  "opts": {},
+  "clear": []
+ },
+ "clear_view": false
+}

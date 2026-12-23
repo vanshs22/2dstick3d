@@ -1,7 +1,7 @@
 {
  "lab": {
   "id": "lab",
-  "summary": "a hospital laboratory",
+  "summary": "a hospital laboratory before the holiday",
   "template": "env",
   "template_opts": {
    "env": {
@@ -60,38 +60,40 @@
     ],
     "z": 0.92,
     "yaw": 0,
-    "opts": {},
+    "opts": {
+     "mould": false
+    },
     "location": "lab"
    }
   ],
   "states": [],
   "subjects": {
-   "dish": [
-    [
-     -1.675,
-     2.13,
-     0.92
-    ],
-    [
-     -1.415,
-     2.39,
-     0.962
-    ]
-   ],
    "doctor": [
     [
-     -0.094,
-     1.821,
+     -1.47,
+     2.77,
      0.0
     ],
     [
-     0.906,
-     2.321,
+     -0.47,
+     3.27,
      1.86
     ]
    ],
    "doctor#2": [
     [
+     -0.173,
+     2.77,
+     0.0
+    ],
+    [
+     0.867,
+     3.27,
+     1.86
+    ]
+   ],
+   "helper": [
+    [
      -1.47,
      2.77,
      0.0
@@ -100,54 +102,6 @@
      -0.47,
      3.27,
      1.86
-    ]
-   ],
-   "doctor#3": [
-    [
-     -1.47,
-     2.77,
-     0.6
-    ],
-    [
-     -0.47,
-     3.27,
-     1.82
-    ]
-   ],
-   "helper": [
-    [
-     -0.39,
-     2.05,
-     0.3
-    ],
-    [
-     0.37,
-     2.55,
-     1.84
-    ]
-   ],
-   "helper#2": [
-    [
-     -0.51,
-     2.05,
-     0.6
-    ],
-    [
-     0.49,
-     2.55,
-     1.82
-    ]
-   ],
-   "doctor#4": [
-    [
-     -0.51,
-     2.05,
-     0.6
-    ],
-    [
-     0.49,
-     2.55,
-     1.82
     ]
    ]
   }
@@ -203,21 +157,22 @@
   ],
   "ambience": "laboratory at night",
   "seed": 7,
-  "assets": [
+  "assets": [],
+  "states": [
    {
     "id": "dish",
     "kind": "petri_dish",
+    "location": "dark",
     "at": [
-     -1.545,
-     2.26
+     0,
+     0
     ],
-    "z": 0.92,
-    "yaw": 0,
-    "opts": {},
-    "location": "dark"
+    "opts": {
+     "mould": false
+    },
+    "need": "dish"
    }
   ],
-  "states": [],
   "subjects": {
    "dish": [
     [
@@ -233,9 +188,193 @@
    ]
   }
  },
- "home": {
-  "id": "home",
-  "summary": "a parlour, years later",
+ "back": {
+  "id": "back",
+  "summary": "the same laboratory, the morning he comes back",
+  "template": "env",
+  "template_opts": {
+   "env": {
+    "kind": "laboratory",
+    "opts": {},
+    "clear": [
+     "chemistry_set_part",
+     "chemistry_set_part.001",
+     "chemistry_set_part.002",
+     "chemistry_set_part.004",
+     "chemistry_set_part.005",
+     "chemistry_set_part.008",
+     "chemistry_set_part.009",
+     "chemistry_set_part.010",
+     "chemistry_set_part.011",
+     "chemistry_set_part.013",
+     "chemistry_set_part.014",
+     "chemistry_set_part.015",
+     "chemistry_set_part.018",
+     "chemistry_set_part.019",
+     "chemistry_set_part.020",
+     "chemistry_set_part.021",
+     "chemistry_set_part.022",
+     "chemistry_set_part.023",
+     "chemistry_set_part.024",
+     "chemistry_set_part.025",
+     "chemistry_set_part.026",
+     "chemistry_set_part.027",
+     "chemistry_set_part.028",
+     "chemistry_set_part.029",
+     "chemistry_set_part.030",
+     "chemistry_set_part.031",
+     "chemistry_set_part.032",
+     "chemistry_set_part.033",
+     "chemistry_set_part.034",
+     "chemistry_set_part.035",
+     "chemistry_set_part.036",
+     "chemistry_set_part.037",
+     "chemistry_set_part.038",
+     "chemistry_set_part.039",
+     "chemistry_set_part.040",
+     "chemistry_set_part.041",
+     "chemistry_set_part.042",
+     "chemistry_set_part.043",
+     "chemistry_set_part.044",
+     "chemistry_set_part.045",
+     "chemistry_set_part.046",
+     "chemistry_set_part.047",
+     "chemistry_set_part.048",
+     "chemistry_set_part.049",
+     "flasks_007.001",
+     "flasks_008.001",
+     "flasks_009.001",
+     "flasks_010.001",
+     "flasks_011.001",
+     "flasks_012.001",
+     "flasks_013.001",
+     "flasks_014.001",
+     "flasks_015.001",
+     "flasks_016.001",
+     "flasks_017.001",
+     "flasks_018.001",
+     "flasks_019.001",
+     "flasks_020.001",
+     "flasks_021.001"
+    ]
+   },
+   "clear_view": false
+  },
+  "light": "dawn",
+  "sources": [
+   "daylight"
+  ],
+  "ambience": "laboratory",
+  "seed": 7,
+  "assets": [
+   {
+    "id": "dish",
+    "kind": "petri_dish",
+    "at": [
+     -1.545,
+     2.26
+    ],
+    "z": 0.92,
+    "yaw": 0,
+    "opts": {
+     "mould": true
+    },
+    "location": "back"
+   }
+  ],
+  "states": [
+   {
+    "id": "wall",
+    "kind": "germ_wall",
+    "location": "back",
+    "at": [
+     0,
+     0
+    ],
+    "opts": {
+     "broken": false
+    },
+    "need": "wall"
+   }
+  ],
+  "subjects": {
+   "doctor": [
+    [
+     -1.35,
+     1.57,
+     0.6
+    ],
+    [
+     -0.35,
+     2.07,
+     1.82
+    ]
+   ],
+   "dish": [
+    [
+     -1.675,
+     2.13,
+     0.92
+    ],
+    [
+     -1.415,
+     2.39,
+     0.962
+    ]
+   ],
+   "helper": [
+    [
+     -0.39,
+     2.05,
+     0.3
+    ],
+    [
+     0.37,
+     2.55,
+     1.84
+    ]
+   ],
+   "helper#2": [
+    [
+     -0.51,
+     2.05,
+     0.6
+    ],
+    [
+     0.49,
+     2.55,
+     1.82
+    ]
+   ],
+   "wall": [
+    [
+     -1.691,
+     1.423,
+     0.92
+    ],
+    [
+     -1.345,
+     1.849,
+     1.046
+    ]
+   ],
+   "doctor#2": [
+    [
+     -0.51,
+     2.05,
+     0.6
+    ],
+    [
+     0.49,
+     2.55,
+     1.82
+    ]
+   ]
+  }
+ },
+ "ward": {
+  "id": "ward",
+  "summary": "a sickroom, years later",
   "template": "env",
   "template_opts": {
    "env": {
@@ -252,21 +391,36 @@
   "ambience": "parlour",
   "seed": 7,
   "assets": [],
-  "states": [],
+  "states": [
+   {
+    "id": "bed",
+    "kind": "bed",
+    "location": "ward",
+    "at": [
+     0,
+     0
+    ],
+    "opts": {
+     "lies": true
+    },
+    "need": "bed"
+   }
+  ],
+  "year": 1943,
   "subjects": {
-   "child": [
+   "bed": [
     [
-     -0.45,
-     1.96,
-     0.432
+     -1.35,
+     2.53,
+     0.0
     ],
     [
-     0.55,
-     2.46,
-     1.262
+     0.49,
+     3.57,
+     1.045
     ]
    ],
-   "child#2": [
+   "child": [
     [
      -0.33,
      1.96,

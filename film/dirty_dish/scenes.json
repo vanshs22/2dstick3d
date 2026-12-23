@@ -7,12 +7,6 @@
     "shot_001",
     "shot_002",
     "shot_003",
-    "shot_005",
-    "shot_006",
-    "shot_007",
-    "shot_008",
-    "shot_009",
-    "shot_010",
     "shot_013"
    ]
   },
@@ -24,8 +18,20 @@
    ]
   },
   {
-   "id": "home",
-   "location": "home",
+   "id": "back",
+   "location": "back",
+   "shots": [
+    "shot_005",
+    "shot_006",
+    "shot_007",
+    "shot_008",
+    "shot_009",
+    "shot_010"
+   ]
+  },
+  {
+   "id": "ward",
+   "location": "ward",
    "shots": [
     "shot_011",
     "shot_012"

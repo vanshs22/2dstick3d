@@ -144,7 +144,7 @@ def moving(ctx, sh, s, out):
         feet[cid] = [[round(x, 4) for x in (*kit(root[i].translation - Vector((0, 0, t['dz'][i]))), t['dz'][i])] for i in range(n)]
     bpy.context.view_layer.update()
     if rows: np.array([[[np.nan] * 12 if M is None else [M[a][c] for c in range(4) for a in range(3)] for M in r] for r in rows], 'f4').tofile(os.path.join(out, s['id'] + '.move.bin'))
-    return dict(names=names, who=[n[3:].rsplit('_s', 1)[0] if n.startswith('KC_') else HELD.get(n) for n in names], touch=[c['id'] for c in sh['chars'] if any(not isinstance(v, dict) for v in (c.get('hands') or {}).values())], frames=len(rows[0]) if rows else 0, feet=feet, hidden=hidden) if rows else None
+    return dict(names=names, who=[n[3:].rsplit('_s', 1)[0] if n.startswith('KC_') else HELD.get(n) for n in names], touch=[c['id'] for c in sh['chars'] if any(not isinstance(v, dict) for v in (c.get('hands') or {}).values())], flat=[c['id'] for c in sh['chars'] if abs(c.get('roll') or 0) > 45], frames=len(rows[0]) if rows else 0, feet=feet, hidden=hidden) if rows else None
 
 
 def states(sc, ctx, sh, s, out, tmp, eyes):
