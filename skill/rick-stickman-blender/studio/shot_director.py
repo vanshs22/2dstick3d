@@ -103,9 +103,9 @@ def when(sent, t, x, a, e):
     try: return round(float(t), 3)
     except ValueError: return round(max(0, anchor(sent, int(t[1:]) if re.match(r'#\d+$', t) else t, 0)[1] + .07 - a), 3)
 def timed(q, sent, x, a, e):
-    """moves written in seconds, words or 'hit' (auto_direct) become fractions of the shot"""
+    """moves written in seconds, words or 'hit' (auto_direct) become fractions of the shot. What falls ('in') lands at its time, so it starts earlier"""
     if q.get('clock') != 's': return q
-    return {**{k: v for k, v in q.items() if k != 'clock'}, 'moves': [[round(min(.9, when(sent, m[0], x, a, e) / (e - a)), 3) if m[0] else 0, *m[1:2], *[round(min(.8, v / (e - a)), 3) for v in m[2:3]], *m[3:]] for m in q['moves']]}
+    return {**{k: v for k, v in q.items() if k != 'clock'}, 'moves': [[round(min(.9, max(.02, when(sent, m[0], x, a, e) - (m[2] if m[3:] == ['in'] else 0)) / (e - a)), 3) if m[0] else 0, *m[1:2], *[round(min(.8, v / (e - a)), 3) for v in m[2:3]], *m[3:]] for m in q['moves']]}
 def said(sent, a, e):
     """the words a person in the picture speaks: those between quotation marks. Seconds of the shot"""
     on = False; out = []

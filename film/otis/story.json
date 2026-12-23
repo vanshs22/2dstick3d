@@ -805,26 +805,26 @@
      "role": "worse",
      "shot": "MS",
      "loc": "warehouse",
-     "subject": "bad",
+     "subject": "bad.deck",
      "agent": "hand",
-     "object": "bad",
+     "object": "bad.deck",
      "cam": {
       "loc": [
-       3.065,
-       20.999,
-       3.655
+       5.026,
+       7.407,
+       2.712
       ],
       "target": [
-       0.395,
-       8.438,
-       2.757
+       0.0,
+       9.04,
+       0.135
       ],
       "lens": 20,
       "fstop": 4,
       "focus_on": [
-       0.395,
-       8.438,
-       2.757
+       0.0,
+       9.04,
+       0.135
       ]
      },
      "path": null,
@@ -841,14 +841,8 @@
        ]
       }
      ],
-     "to": {
-      "loc": [
-       2.718,
-       19.366,
-       3.539
-      ]
-     },
-     "move": "push",
+     "to": null,
+     "move": "none",
      "people": {
       "hand": {
        "expr": "shock",
@@ -890,8 +884,8 @@
        "id": "near",
        "kind": "cc0:old_military_crate",
        "at": [
-        3.0,
-        15.28
+        3.12,
+        7.12
        ],
        "z": 0.0,
        "yaw": 0,

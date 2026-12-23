@@ -363,13 +363,13 @@ def direct(path):
         for si, sh in enumerate(written(b, clean[b['s']])):
             pid = sh.get('place') or b.get('place') or place; tag = f"line {b['s']} shot {si + 1}"
             if pid not in M.PLACES: raise SystemExit(f"{tag}: place '{pid}' is not in PLACES")
-            P = PL.get(pid) or PL.setdefault(pid, Place(pid, M.PLACES[pid], pr)); prev = prev if pid == place else None; place = pid; size = sh['size']
+            new_here = pid not in PL; P = PL.get(pid) or PL.setdefault(pid, Place(pid, M.PLACES[pid], pr)); prev = prev if pid == place else None; place = pid; size = sh['size']
             if size not in BODY: raise SystemExit(f"{tag}: size '{size}' is not one of {', '.join(BODY)}")
             was = {}
             for n, q in (sh.get('state') or {}).items():
                 if n not in P.things: raise SystemExit(f"{tag}: state for '{n}', which is not one of the things of '{pid}'")
                 now = {**P.things[n].get('opts', {}), **(P.state.get(n) or {})}; old = {k: now[k] for k in q if k in now and now[k] != q[k]}
-                if old and M.BRIEF.get('rules', 2) > 2 and not was and sh.get('transition') != 'dissolve': was[n] = old   # it changes in front of our eyes, at the hit
+                if old and M.BRIEF.get('rules', 2) > 2 and not was and (new_here or sh.get('transition') != 'dissolve'): was[n] = old   # it changes in front of our eyes, at the hit. A dissolve back to a place we know means time has passed: there it has already changed
                 P.state[n] = {**(P.state.get(n) or {}), **q}; P.mem = {}
             if not sh.get('event') or not has_action(sh['event']): raise SystemExit(f"{tag}: event {sh.get('event')!r} has no verb: say what happens in the picture, as in 'he lifts the lid'")
             W = {c: who_of(v) for c, v in (sh.get('who') or {}).items()}; bad = [c for c in list(W) + list((sh.get('crowd') or {}).get('ids', [])) if c not in M.ROLES]
@@ -447,7 +447,7 @@ def direct(path):
             fs = {**dict(EWS=11, WS=8, HIGH=8, LOW=7, MWS=5.6, TWO=5.6, OTS=4.5, POV=5.6, MS=4, MCU=3.2, CU=2.8, ECU=4)}[size]; focus_on = mid
             moving = {n: dict(id=n, kind=t['kind'], at=[round(x, 3) for x in t['pos'][:2]], z=round(t['pos'][2], 3), yaw=t.get('yaw', 0), opts={**t.get('opts', {}), **(P.state.get(n) or {})}) for n, t in P.things.items() if n in changing(M, pid)}
             for n, old in was.items():
-                F = sh.get('fx') or []; at = next((f['t'] for f in F if 't' in f), 'hit') if F else .5; dur, ez = (.24, 'in') if any(f['kind'] in ('debris', 'dust', 'shock', 'sparks') for f in F) else (1.5, 'both'); moving[n].update(clock='s', moves=[[0, old], [at, {}, dur, ez]])
+                F = sh.get('fx') or []; at = next((f['t'] for f in F if 't' in f), 'hit') if F else .5; dur, ez = (.24, 'in') if any(f['kind'] in ('debris', 'dust', 'shock', 'sparks') for f in F) else (1.5, 'both'); dur = max(dur, min(.6, (abs(old['p'] - P.state[n]['p']) / 4.9) ** .5)) if ez == 'in' and 'p' in old else dur; moving[n].update(clock='s', moves=[[0, old], [at, {}, dur, ez]])
                 for m_, d in W.items():   # who stands on it goes with it
                     if 'p' in old and str(d.get('on', '')).startswith(n + '.') and isinstance(d.get('on'), str) and d['on'].endswith('deck'): x, y, z = people[m_]['pos']; people[m_].update(clock='s', moves=[[0, dict(pos=[x, y, z + old['p'] - P.state[n]['p']])], [at, dict(pos=[x, y, z]), dur, ez]])
             if M.BRIEF.get('rules', 2) > 2 and size not in ('ECU', 'CU', 'POV') and not sh.get('same') and (q := near_thing(E, [c] + [dict(k['cam'], focus=1) for k in (route or [])[1:]] + ([dict(to and {**c, **to})] if to else []), [first] + boxes[1:] + [frame(k['focus'], k['size']) for k in (route or [])[1:]], len(res))): moving['near'] = q

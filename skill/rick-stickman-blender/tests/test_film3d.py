@@ -11,6 +11,18 @@ class T(unittest.TestCase):
             for w in t.split():
                 if w.endswith('.py'): self.assertTrue(os.path.exists(os.path.join(SB, w)), f'{k} test: {w}')
 
+    def test_what_falls_lands_on_the_hit(self):
+        from shot_director import timed
+        m = timed(dict(clock='s', moves=[[0, {'p': 3}], [1.2, {}, .5, 'in']]), {}, {}, 10, 12)['moves']; self.assertAlmostEqual((m[1][0] + m[1][2]) * 2, 1.2, 2)
+        m = timed(dict(clock='s', moves=[[0, {}], [1.2, {}, .5, 'both']]), {}, {}, 10, 12)['moves']; self.assertAlmostEqual(m[1][0] * 2, 1.2, 2)
+
+    def test_tone_curve(self):
+        """flat and bright films both get the shadows and highlights of the reference films, and tones never cross"""
+        import re; from final_check import curve
+        for p5, mean, p95 in ((34, 100, 166), (48, 142, 216), (15, 60, 120), (20, 105, 203)):
+            P = [tuple(float(v) * 255 for v in p.split('/')) for p in re.search("all='(.*?)'", curve(p5, mean, p95)).group(1).split()]
+            self.assertEqual(P, sorted(P)); self.assertTrue(all(a[1] < b[1] for a, b in zip(P, P[1:]))); self.assertLess(max(abs(x - y) for x, y in P), 36.5)
+
     def test_scripts_parse(self):
         subprocess.check_call(['bash', '-n', os.path.join(F, 'film.sh')])
         for f in ('film.js', 'render.mjs'): subprocess.run(['node', '--input-type=module', '--check'], input=open(os.path.join(F, f)).read(), text=True, check=True)

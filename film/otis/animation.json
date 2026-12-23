@@ -782,24 +782,20 @@
     }
    },
    "camera": {
-    "move": "push",
+    "move": "none",
     "ease": "smooth",
     "start": [
-     3.065,
-     20.999,
-     3.655
+     5.026,
+     7.407,
+     2.712
     ],
     "end": [
-     2.718,
-     19.366,
-     3.539
+     5.026,
+     7.407,
+     2.712
     ],
-    "end_target": [
-     0.395,
-     8.438,
-     2.757
-    ],
-    "end_lens": 20
+    "end_target": null,
+    "end_lens": null
    },
    "objects": [
     {
@@ -824,7 +820,7 @@
      "t1": 1.45
     },
     {
-     "id": "bad",
+     "id": "bad.deck",
      "event": "a loaded platform falls beside a worker",
      "t0": 0.0,
      "t1": 1.45,

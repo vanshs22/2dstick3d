@@ -9,16 +9,16 @@
  ],
  "samples": 24,
  "subjects": {
-  "bad": [
+  "bad.deck": [
    [
-    -1.89,
-    6.987,
-    -0.055
+    -0.926,
+    8.19,
+    0.11
    ],
    [
-    2.68,
+    0.926,
     9.89,
-    5.57
+    0.16
    ]
   ],
   "hand": [
@@ -39,22 +39,22 @@
   {
    "id": "shot_004",
    "shot": "MS",
-   "subject": "bad",
+   "subject": "bad.deck",
    "purpose": "worse: Because back then, when a hoist rope broke, everything on it came down",
    "camera": {
     "loc": [
-     3.065,
-     20.999,
-     3.655
+     5.026,
+     7.407,
+     2.712
     ],
     "target": [
-     0.395,
-     8.438,
-     2.757
+     0.0,
+     9.04,
+     0.135
     ],
     "lens": 20,
     "fstop": 4,
-    "focus": 12.873
+    "focus": 5.879
    },
    "faces": [],
    "also": [
@@ -83,8 +83,8 @@
      "id": "near",
      "kind": "cc0:old_military_crate",
      "at": [
-      3.0,
-      15.28
+      3.12,
+      7.12
      ],
      "z": 0.0,
      "yaw": 0,

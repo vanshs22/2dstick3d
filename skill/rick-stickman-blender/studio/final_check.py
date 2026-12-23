@@ -56,13 +56,27 @@ def words(N, out):
 XF = dict(dissolve='fade', dip_black='fadeblack', dip_white='fadewhite', flash='fadewhite', whip='smoothleft', wipe='wipeleft')   # match, smash, jump and cut are straight cuts: the pictures and the sound carry them
 
 
+DARK, LIGHT, MID, STEP = 24, 203, (92, 118), 36   # where the reference films put their shadows, highlights and middle (0-255); no tone moves further than STEP
+
+
+def curve(p5, mean, p95, warm=0, sat=0):
+    """one tone curve for the whole film: shots keep their differences, night stays night"""
+    to = lambda x, y: x + min(STEP, max(-STEP, y - x)); P = [(0, 0), (p5, to(p5, DARK)), (mean, to(mean, min(MID[1], max(MID[0], mean)))), (p95, to(p95, LIGHT)), (255, 255)]
+    return "curves=all='" + ' '.join(f'{x / 255:.3f}/{y / 255:.3f}' for x, y in P) + f"',eq=saturation={.84 if sat > .47 else .94}" + (f',colorbalance=rm=-{k:.3f}:bm={k:.3f}:rh=-{k:.3f}:bh={k:.3f}' if (k := min(.08, max(0, (warm - 45) / 330))) else '')   # more contrast is also more colour, and an orange film gets more orange: both are held
+
+
+def grade(film):
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-i', film, '-vf', 'fps=2,scale=135:240,format=rgb24', '-f', 'rawvideo', '-'], capture_output=True); assert r.returncode == 0, r.stderr[-300:]
+    a = np.frombuffer(r.stdout, 'u1').reshape(-1, 135 * 240, 3).astype(float); y = a @ np.array([.2126, .7152, .0722]); hi = np.maximum(a.max(2), 1); return curve(*(float(np.median(v)) for v in (np.percentile(y, 5, axis=1), y.mean(1), np.percentile(y, 95, axis=1), (a[..., 0] - a[..., 2]).mean(1), (1 - a.min(2) / hi).mean(1))))
+
+
 def animatic(S, stills, out, total, film=None):
     """film: the drawn video in place of the stills; a shot that dissolves away holds its last picture for that long"""
     a, f, D = [], [], .28; cur = None; name = 'film' if film else 'animatic'
     for i, s in enumerate(S): d = round((s['start'] + s['duration']) * FPS) / FPS - round(s['start'] * FPS) / FPS + (D if i + 1 < len(S) and S[i + 1]['transition'] in XF else 0); k0 = round(s['start'] * FPS); k1 = round((s['start'] + s['duration']) * FPS); cut = f"setpts=PTS-STARTPTS,trim=end_frame={k1 - k0},tpad=stop_mode=clone:stop_duration={D},trim=duration={d:.4f}," if film else ''; a += ['-ss', f'{max(0, k0 - .5) / FPS:.4f}', '-t', f'{(k1 - k0 + 1) / FPS:.4f}', '-i', film] if film else ['-loop', 1, '-framerate', FPS, '-t', f'{d:.4f}', '-i', f"{stills}/{s['id']}.png"]; f.append(f'[{i}:v]{cut}scale=1080:1920:flags=lanczos,setsar=1,format=yuv420p,settb=1/{FPS}[p{i}]')
     cur = 'p0'
     for i, s in enumerate(S[1:], 1): t = round(s['start'] * FPS) / FPS; f.append(f'[{cur}][p{i}]xfade=transition={XF[s["transition"]]}:duration={D}:offset={t:.4f}[q{i}]' if s['transition'] in XF else f'[{cur}][p{i}]concat=n=2:v=1:a=0,settb=1/{FPS}[q{i}]'); cur = f'q{i}'
-    f.append(f'[{cur}]ass={out}/words.ass[v]'); ff(*a, '-i', f'{out}/mix.wav', '-filter_complex', ';'.join(f), '-map', '[v]', '-map', f'{len(S)}:a', '-c:v', 'libx264', '-preset', 'medium' if film else 'veryfast', '-crf', 18 if film else 19, '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-t', f'{total:.3f}', f'{out}/{name}.mp4'); return f'{out}/{name}.mp4'
+    f.append(f"[{cur}]{grade(film) + ',' if film else ''}ass={out}/words.ass[v]"); ff(*a, '-i', f'{out}/mix.wav', '-filter_complex', ';'.join(f), '-map', '[v]', '-map', f'{len(S)}:a', '-c:v', 'libx264', '-preset', 'medium' if film else 'veryfast', '-crf', 18 if film else 19, '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-t', f'{total:.3f}', f'{out}/{name}.mp4'); return f'{out}/{name}.mp4'
 
 
 def panel(N, S, out, total):

@@ -798,25 +798,25 @@
    "location": "warehouse",
    "purpose": "worse: Because back then, when a hoist rope broke, everything on it came down",
    "visual_objective": "worse: Because back then, when a hoist rope broke, everything on it came down",
-   "subject": "bad",
+   "subject": "bad.deck",
    "size": "MS",
    "shot": "MS",
    "angle": "eye",
-   "movement": "push",
+   "movement": "none",
    "camera": {
     "loc": [
-     3.065,
-     20.999,
-     3.655
+     5.026,
+     7.407,
+     2.712
     ],
     "tgt": [
-     0.395,
-     8.438,
-     2.757
+     0.0,
+     9.04,
+     0.135
     ],
     "lens": 20,
     "fstop": 4,
-    "focus": 12.873
+    "focus": 5.879
    },
    "camera_notes": [],
    "characters": {
@@ -839,7 +839,7 @@
    },
    "state": {},
    "must_see": [
-    "bad",
+    "bad.deck",
     "hand"
    ],
    "keys": [],
@@ -867,19 +867,7 @@
    ],
    "talk": [],
    "audio_lead": 0.0,
-   "camera_end": {
-    "loc": [
-     2.718,
-     19.366,
-     3.539
-    ],
-    "tgt": [
-     0.395,
-     8.438,
-     2.757
-    ],
-    "lens": 20
-   },
+   "camera_end": null,
    "assets": [
     {
      "id": "bad",
@@ -903,8 +891,8 @@
      "id": "near",
      "kind": "cc0:old_military_crate",
      "at": [
-      3.0,
-      15.28
+      3.12,
+      7.12
      ],
      "z": 0.0,
      "yaw": 0,
@@ -933,7 +921,7 @@
    "action": {
     "agent": "hand",
     "act": "shrug",
-    "object": "bad",
+    "object": "bad.deck",
     "event": "a loaded platform falls beside a worker"
    }
   },

@@ -1,6 +1,6 @@
 {
- "key": "25d97fe7bf76c0ef34d3764d87e45052a3520e43",
- "source": "3bfaf545129b6bbc9529dc19fd2c8a8880ba2910",
+ "key": "61a4c953017ae63be8f1d9ad7787c6e25d671aff",
+ "source": "f5a00926b2463d1f5951573d97758ffd140f70f0",
  "shots": [
   {
    "beat": 0,
@@ -843,17 +843,17 @@
    "beat": 3,
    "shot": 0,
    "place": "warehouse",
-   "focus": "bad",
+   "focus": "bad.deck",
    "box": [
     [
-     -1.89,
-     6.987,
-     -0.055
+     -0.926,
+     8.19,
+     0.11
     ],
     [
-     2.68,
+     0.926,
      9.89,
-     5.57
+     0.16
     ]
    ],
    "people": {
@@ -897,8 +897,8 @@
      "id": "near",
      "kind": "cc0:old_military_crate",
      "at": [
-      3.0,
-      15.28
+      3.12,
+      7.12
      ],
      "z": 0.0,
      "yaw": 0,
@@ -907,21 +907,21 @@
    ],
    "cam": {
     "loc": [
-     3.065,
-     20.999,
-     3.655
+     5.026,
+     7.407,
+     2.712
     ],
     "target": [
-     0.395,
-     8.438,
-     2.757
+     0.0,
+     9.04,
+     0.135
     ],
     "lens": 20,
     "fstop": 4,
     "focus_on": [
-     0.395,
-     8.438,
-     2.757
+     0.0,
+     9.04,
+     0.135
     ]
    },
    "path": null,
@@ -938,19 +938,13 @@
      ]
     }
    ],
-   "to": {
-    "loc": [
-     2.718,
-     19.366,
-     3.539
-    ]
-   },
-   "move": "push",
-   "score": -1.4,
-   "note": "rich 0.91 layers 0.75 biggest 0.28 near 0.12 sky 0.00 az 168",
+   "to": null,
+   "move": "none",
+   "score": 0.49,
+   "note": "rich 0.89 layers 0.75 biggest 0.38 near 0.09 sky 0.00 az 72",
    "spec": {
     "size": "MS",
-    "focus": "bad",
+    "focus": "bad.deck",
     "event": "a loaded platform falls beside a worker",
     "who": {
      "hand": {
