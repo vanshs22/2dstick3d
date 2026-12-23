@@ -29,7 +29,7 @@ One command turns a filled-in form into checked pictures: `skill/rick-stickman-3
 
 ## Tested
 
-- `test_tale` 8, `test_studio` 10, `test_auto_direct` 10, `test_film3d` 9, `test_craft_env` 5, `test_cards`: pass.
+- `test_tale` 8, `test_studio` 10, `test_auto_direct` 10, `test_film3d` 12, `test_craft_env` 5, `test_cards`: pass.
 - `test_render_bpy` 7: pass on bpy 4.2 (an earlier version also on 5.0 and 5.3).
 - Four stories ran through the whole of `film.sh` at preview quality: `icepop_1905`, `otis_auto`, `mould_1928`, `beach_2004`.
 
@@ -42,11 +42,11 @@ Each was written as a form (`film_spec/<id>/form.py`) and built by the skill. Th
 
 | Film | Rick's Clips checks | Critic: story, pace, frames, depth | Gate and shake faults |
 |---|---|---|---|
-| `otis` 35.8 s | 23 of 24 | 8.8, 8.5, 9.8, 9.0 | 0, 0 |
-| `ice_pop` 36.9 s | 21 of 24 | 9.5, 8.6, 7.1, 8.9 | 0, 0 |
-| `dirty_dish` 38.4 s | 20 of 24 | 9.8, 7.9, 9.8, 8.1 | 0, 0 |
+| `otis` 35.7 s | 23 of 24 | 8.8, 8.5, 9.7, 9.0 | 0, 0 |
+| `ice_pop` 36.9 s | 22 of 24 | 9.5, 8.6, 7.6, 8.9 | 0, 0 |
+| `dirty_dish` 38.4 s | 21 of 24 | 9.8, 7.9, 9.4, 8.1 | 0, 0 |
 
-Of the 30 measured patterns 23, 23 and 19 hold. Every shot was looked at as a strip of frames. Still seen: the picture is softer than the reference (preview quality), `otis` spends 6 seconds on the spring without a person, the night shot of `ice_pop` has no person for 4 seconds, two shots of `dirty_dish` have little depth. Two real faults in smoothness were found late and repaired: the skill put moving grain on every frame, which the reference films do not have (pattern P119), and every dissolve showed one picture twice. `final_check.py` now fails a film in which a picture stands twice. The reference meter for "new pictures per second" sets its limit by the calmest parts of the film; with a camera that always moves that limit is high, so a low number there need not be a frozen frame. The camera now closes in by at least 7 % a second in every shot (`studio/camera_path.py`), and shots with one framing use the same path as the others. Background people do little.
+Of the 30 measured patterns 23, 24 and 19 hold. All three went through `film.sh` in one run up to the critic; one shot of `ice_pop` was built again after a change to the faces of background people. Every shot was looked at as a strip of frames. Still seen: the picture is softer than the reference (the previews are small; whether final quality closes this gap is not measured), `otis` spends 6 seconds on the spring without a person, the night shot of `ice_pop` has no person for 4 seconds, two shots of `dirty_dish` have little depth. Two real faults in smoothness were found late and repaired: the skill put moving grain on every frame, which the reference films do not have (pattern P119), and every dissolve showed one picture twice. `final_check.py` now fails a film in which a picture stands twice. The reference meter for "new pictures per second" sets its limit by the calmest parts of the film; with a camera that always moves that limit is high, so a low number there need not be a frozen frame. The camera now closes in by at least 7 % a second in every shot (`studio/camera_path.py`), and shots with one framing use the same path as the others. The critic warns about pictures with little depth but does not refuse them. Background people talk, walk or stand; they do no work of their own.
 
 ## Visually inspected earlier
 
