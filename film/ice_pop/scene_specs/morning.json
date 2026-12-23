@@ -366,7 +366,7 @@
    "id": "shot_010",
    "shot": "MCU",
    "subject": "boy#2",
-   "purpose": "after: Then, he licked it.",
+   "purpose": "after: Then he did what any boy would do: he licked it.",
    "camera": {
     "loc": [
      -1.28,
@@ -402,7 +402,7 @@
      }
     }
    ],
-   "narration": "Then, he licked it.",
+   "narration": "Then he did what any boy would do: he licked it.",
    "chars": [
     {
      "id": "boy",
@@ -411,8 +411,8 @@
      "hands": {
       "R": {
        "local": [
-        0.22,
-        0.74
+        0.12,
+        0.42
        ]
       }
      },
@@ -420,7 +420,7 @@
      "held": {
       "kind": "ice_pop",
       "hand": "R",
-      "deg": -14
+      "deg": -26
      },
      "action": "lick",
      "phase": "main",

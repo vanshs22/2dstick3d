@@ -80,7 +80,8 @@
      ],
      "lens": 32.0,
      "focus": 3.068,
-     "pull": false
+     "pull": false,
+     "on": "boy"
     },
     {
      "t": 1.47,
@@ -96,7 +97,8 @@
      ],
      "lens": 40.0,
      "focus": 1.045,
-     "pull": false
+     "pull": false,
+     "on": "drink"
     }
    ],
    "settle": false,
@@ -109,9 +111,9 @@
      "on": "drink",
      "power": 1.18,
      "pos": [
-      1.384,
+      1.459,
       9.01,
-      1.052
+      1.146
      ]
     }
    ],
@@ -218,7 +220,8 @@
      ],
      "lens": 22.0,
      "focus": 5.798,
-     "pull": false
+     "pull": false,
+     "on": "boy"
     },
     {
      "t": 1.09,
@@ -234,7 +237,8 @@
      ],
      "lens": 28.0,
      "focus": 2.832,
-     "pull": false
+     "pull": false,
+     "on": "boy"
     },
     {
      "t": 2.25,
@@ -250,7 +254,8 @@
      ],
      "lens": 40.0,
      "focus": 1.02,
-     "pull": false
+     "pull": false,
+     "on": "drink"
     }
    ],
    "settle": false,
@@ -583,7 +588,8 @@
      ],
      "lens": 28.0,
      "focus": 0.993,
-     "pull": false
+     "pull": false,
+     "on": "drink"
     },
     {
      "t": 3.29,
@@ -599,7 +605,8 @@
      ],
      "lens": 40.0,
      "focus": 1.045,
-     "pull": false
+     "pull": false,
+     "on": "drink"
     }
    ],
    "settle": false,
@@ -763,7 +770,8 @@
      ],
      "lens": 18.0,
      "focus": 2.031,
-     "pull": false
+     "pull": false,
+     "on": "boy"
     },
     {
      "t": 2.014,
@@ -779,7 +787,8 @@
      ],
      "lens": 40.0,
      "focus": 1.042,
-     "pull": false
+     "pull": false,
+     "on": "drink"
     }
    ],
    "settle": false,
@@ -924,7 +933,8 @@
      ],
      "lens": 28.0,
      "focus": 1.019,
-     "pull": false
+     "pull": false,
+     "on": "drink"
     },
     {
      "t": 0.91,
@@ -940,7 +950,8 @@
      ],
      "lens": 40.0,
      "focus": 1.038,
-     "pull": false
+     "pull": false,
+     "on": "drink"
     },
     {
      "t": 2.73,
@@ -956,7 +967,8 @@
      ],
      "lens": 24.0,
      "focus": 2.407,
-     "pull": true
+     "pull": true,
+     "on": "boy"
     }
    ],
    "settle": false,
@@ -1215,7 +1227,8 @@
      ],
      "lens": 45.0,
      "focus": 4.186,
-     "pull": false
+     "pull": false,
+     "on": "boy"
     },
     {
      "t": 1.0,
@@ -1231,7 +1244,8 @@
      ],
      "lens": 24.0,
      "focus": 2.153,
-     "pull": true
+     "pull": true,
+     "on": "boy"
     }
    ],
    "settle": false,
@@ -1244,9 +1258,9 @@
      "on": "drink",
      "power": 1.2999999999999998,
      "pos": [
-      1.384,
+      1.459,
       9.01,
-      0.953
+      1.013
      ]
     }
    ],
@@ -1310,11 +1324,11 @@
   {
    "id": "shot_010",
    "start": 24.07,
-   "duration": 1.001,
+   "duration": 2.484,
    "scene": "morning",
    "location": "morning",
-   "purpose": "after: Then, he licked it.",
-   "visual_objective": "after: Then, he licked it.",
+   "purpose": "after: Then he did what any boy would do: he licked it.",
+   "visual_objective": "after: Then he did what any boy would do: he licked it.",
    "subject": "boy#2",
    "size": "MCU",
    "shot": "MCU",
@@ -1343,8 +1357,8 @@
      "hands": {
       "R": {
        "local": [
-        0.22,
-        0.74
+        0.12,
+        0.42
        ]
       }
      },
@@ -1352,7 +1366,7 @@
      "held": {
       "kind": "ice_pop",
       "hand": "R",
-      "deg": -14
+      "deg": -26
      },
      "action": "lick",
      "phase": "main",
@@ -1393,40 +1407,31 @@
      ],
      "lens": 32.0,
      "focus": 3.206,
-     "pull": false
+     "pull": false,
+     "on": "boy"
     },
     {
-     "t": 0.5,
+     "t": 1.01,
      "loc": [
-      -1.178,
-      7.494,
-      0.719
+      -1.479,
+      4.141,
+      0.65
      ],
      "tgt": [
-      0.601,
-      9.041,
-      0.726
+      0.6,
+      9.04,
+      0.929
      ],
-     "lens": 24.0,
-     "focus": 2.364,
-     "pull": true
+     "lens": 55.0,
+     "focus": 5.328,
+     "pull": false,
+     "on": "boy"
     }
    ],
    "settle": false,
    "energy": 3,
    "speaker": null,
-   "fx": [
-    {
-     "kind": "glint",
-     "t": 0.4,
-     "on": "hit",
-     "pos": [
-      0.6,
-      9.04,
-      1.075
-     ]
-    }
-   ],
+   "fx": [],
    "talk": [],
    "audio_lead": 0.0,
    "camera_end": null,
@@ -1446,7 +1451,7 @@
      }
     }
    ],
-   "spoken": "Then, he licked it.",
+   "spoken": "Then he did what any boy would do: he licked it.",
    "notice": "",
    "understand": "the boy licks the ice on the stick",
    "change": "",
@@ -1454,14 +1459,13 @@
    "composition": "MCU subject at (0.5, 0.5)",
    "transition": "dissolve",
    "lighting": "dawn",
-   "narration": "Then, he licked it.",
+   "narration": "Then he did what any boy would do: he licked it.",
    "overlay": null,
    "narration_i": 7,
    "holds": [],
    "narration_relation": "illustrates",
    "visual_event": "the boy licks the ice on the stick",
    "sfx": [
-    "big reveal@0.0",
     "wet lick@0.3"
    ],
    "emotion": "hushed, slow",
@@ -1475,7 +1479,7 @@
   },
   {
    "id": "shot_011",
-   "start": 25.071,
+   "start": 26.554,
    "duration": 3.65,
    "scene": "home",
    "location": "home",
@@ -1615,7 +1619,7 @@
   },
   {
    "id": "shot_012",
-   "start": 28.721,
+   "start": 30.204,
    "duration": 1.134,
    "scene": "home",
    "location": "home",
@@ -1731,8 +1735,8 @@
   },
   {
    "id": "shot_013",
-   "start": 29.855,
-   "duration": 4.175,
+   "start": 31.338,
+   "duration": 4.172,
    "scene": "yard",
    "location": "yard",
    "purpose": "echo: Every freezer in the world: all because one boy forgot to clean up.",
@@ -1809,7 +1813,8 @@
      ],
      "lens": 32.0,
      "focus": 3.068,
-     "pull": false
+     "pull": false,
+     "on": "boy"
     },
     {
      "t": 2.25,
@@ -1825,7 +1830,8 @@
      ],
      "lens": 40.0,
      "focus": 1.045,
-     "pull": false
+     "pull": false,
+     "on": "drink"
     }
    ],
    "settle": true,
@@ -1837,9 +1843,9 @@
      "t": 3.26,
      "on": "drink",
      "pos": [
-      1.384,
+      1.459,
       9.01,
-      1.052
+      1.146
      ]
     }
    ],
@@ -1876,5 +1882,5 @@
    }
   }
  ],
- "total_s": 34.03
+ "total_s": 35.51
 }

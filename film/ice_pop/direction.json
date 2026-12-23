@@ -173,7 +173,7 @@
   },
   {
    "i": 7,
-   "text": "Then, he licked it.",
+   "text": "Then he did what any boy would do: he licked it.",
    "shots": [
     "shot_010"
    ],
@@ -189,8 +189,8 @@
    "object_action": "the boy licks the ice on the stick",
    "camera_framing": "MCU 32mm",
    "camera_movement": "none",
-   "duration_s": 1.0,
-   "sound_event": "big reveal@0.0; wet lick@0.3",
+   "duration_s": 2.48,
+   "sound_event": "wet lick@0.3",
    "transition": "dissolve",
    "comparison": false
   },

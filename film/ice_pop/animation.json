@@ -756,7 +756,7 @@
      "act": "idle",
      "expr": "happy",
      "t0": 0.0,
-     "t1": 1.001,
+     "t1": 2.484,
      "anticipation": 0.12,
      "action": "lick",
      "storyboard_phase": "main",
@@ -767,8 +767,8 @@
        "hands": {
         "R": {
          "local": [
-          0.24,
-          0.62
+          0.2,
+          0.34
          ]
         }
        },
@@ -776,13 +776,13 @@
        "phase": "anticipation"
       },
       {
-       "frame": 8,
+       "frame": 19,
        "act": "idle",
        "hands": {
         "R": {
          "local": [
-          0.22,
-          0.74
+          0.12,
+          0.42
          ]
         }
        },
@@ -791,13 +791,13 @@
        "phase": "main"
       },
       {
-       "frame": 18,
+       "frame": 45,
        "act": "idle",
        "hands": {
         "R": {
          "local": [
-          0.2,
-          0.84
+          0.1,
+          0.48
          ]
         }
        },
@@ -807,13 +807,13 @@
        "phase": "contact"
       },
       {
-       "frame": 23,
+       "frame": 56,
        "act": "idle",
        "hands": {
         "R": {
          "local": [
-          0.24,
-          0.76
+          0.12,
+          0.42
          ]
         }
        },
@@ -849,7 +849,7 @@
       "empty": true
      },
      "t0": 0.0,
-     "t1": 1.001
+     "t1": 2.484
     }
    ],
    "environment": []
@@ -1062,7 +1062,7 @@
      "act": "lean",
      "expr": "happy",
      "t0": 0.0,
-     "t1": 4.175,
+     "t1": 4.172,
      "anticipation": 0.12,
      "action": "operate",
      "storyboard_phase": "contact",
@@ -1145,7 +1145,7 @@
      "id": "drink",
      "event": "the boy stirs a red drink with a stick",
      "t0": 0.0,
-     "t1": 4.175,
+     "t1": 4.172,
      "ease": "smooth"
     }
    ],

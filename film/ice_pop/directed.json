@@ -1,6 +1,6 @@
 {
- "key": "9261086333f8acf2faf787f59c05569ce1bef4ab",
- "source": "b3fa7a77bf07afa27106f795798de23bc2feeaa2",
+ "key": "a73f14e378d771ca5f63065d28111b24f58300a4",
+ "source": "acb045d1f5cd638c6c2e0a07cc8c71f887f3ffd4",
  "shots": [
   {
    "beat": 0,
@@ -120,16 +120,16 @@
      "on": "drink",
      "power": 1.18,
      "pos": [
-      1.384,
+      1.459,
       9.01,
-      1.052
+      1.146
      ]
     }
    ],
    "to": null,
    "move": "none",
    "score": 0.28,
-   "note": "rich 1.03 layers 0.75 biggest 0.21 near 0.00 sky 0.17 az 12",
+   "note": "rich 1.02 layers 0.75 biggest 0.21 near 0.00 sky 0.17 az 12",
    "spec": {
     "size": "MWS",
     "focus": "boy",
@@ -305,7 +305,7 @@
    "fx": [],
    "to": null,
    "move": "none",
-   "score": 0.77,
+   "score": 0.78,
    "note": "rich 0.94 layers 1.00 biggest 0.35 near 0.00 sky 0.35 az 24",
    "spec": {
     "size": "EWS",
@@ -533,7 +533,7 @@
    "to": null,
    "move": "none",
    "score": 1.21,
-   "note": "rich 0.96 layers 1.00 biggest 0.20 near 0.00 sky 0.20 az 336",
+   "note": "rich 0.95 layers 1.00 biggest 0.21 near 0.00 sky 0.21 az 336",
    "spec": {
     "size": "MCU",
     "focus": "boy",
@@ -876,7 +876,7 @@
    "to": null,
    "move": "none",
    "score": 0.72,
-   "note": "rich 1.01 layers 1.00 biggest 0.24 near 0.00 sky 0.24 az 36",
+   "note": "rich 1.02 layers 1.00 biggest 0.23 near 0.00 sky 0.23 az 36",
    "spec": {
     "size": "MWS",
     "focus": "boy",
@@ -1065,7 +1065,7 @@
    "to": null,
    "move": "none",
    "score": 0.4,
-   "note": "rich 1.04 layers 0.75 biggest 0.31 near 0.00 sky 0.01 az 24",
+   "note": "rich 1.04 layers 0.75 biggest 0.31 near 0.00 sky 0.00 az 24",
    "spec": {
     "size": "MS",
     "focus": "drink",
@@ -1189,8 +1189,8 @@
    "fx": [],
    "to": null,
    "move": "none",
-   "score": 0.7,
-   "note": "rich 0.81 layers 0.75 biggest 0.37 near 0.00 sky 0.37 az 24",
+   "score": 0.69,
+   "note": "rich 0.80 layers 0.75 biggest 0.37 near 0.00 sky 0.37 az 24",
    "spec": {
     "size": "LOW",
     "focus": "boy",
@@ -1363,16 +1363,16 @@
      "on": "drink",
      "power": 1.2999999999999998,
      "pos": [
-      1.384,
+      1.459,
       9.01,
-      0.953
+      1.013
      ]
     }
    ],
    "to": null,
    "move": "none",
    "score": 1.21,
-   "note": "rich 1.12 layers 1.00 biggest 0.16 near 0.00 sky 0.05 az 312",
+   "note": "rich 1.13 layers 1.00 biggest 0.16 near 0.00 sky 0.04 az 312",
    "spec": {
     "size": "MCU",
     "focus": "boy",
@@ -1439,8 +1439,8 @@
      "hands": {
       "R": {
        "local": [
-        0.22,
-        0.74
+        0.12,
+        0.42
        ]
       }
      },
@@ -1448,7 +1448,7 @@
      "held": {
       "kind": "ice_pop",
       "hand": "R",
-      "deg": -14
+      "deg": -26
      },
      "action": "lick",
      "phase": "main",
@@ -1522,22 +1522,22 @@
      }
     },
     {
-     "size": "MWS",
+     "size": "CU",
      "focus": "boy",
-     "at": 2,
-     "pull": true,
+     "at": 6,
+     "pull": false,
      "cam": {
       "loc": [
-       -1.178,
-       7.494,
-       0.719
+       -1.479,
+       4.141,
+       0.65
       ],
       "target": [
-       0.601,
-       9.041,
-       0.726
+       0.6,
+       9.04,
+       0.929
       ],
-      "lens": 24.0,
+      "lens": 55.0,
       "focus_on": [
        0.6,
        9.04,
@@ -1546,22 +1546,11 @@
      }
     }
    ],
-   "fx": [
-    {
-     "kind": "glint",
-     "t": 0.4,
-     "on": "hit",
-     "pos": [
-      0.6,
-      9.04,
-      1.075
-     ]
-    }
-   ],
+   "fx": [],
    "to": null,
    "move": "none",
-   "score": 0.33,
-   "note": "rich 0.95 layers 1.00 biggest 0.19 near 0.00 sky 0.13 az 324",
+   "score": 0.31,
+   "note": "rich 0.93 layers 1.00 biggest 0.19 near 0.00 sky 0.15 az 324",
    "spec": {
     "size": "MCU",
     "focus": "boy",
@@ -1574,21 +1563,14 @@
       "hold": "ice_pop"
      }
     },
-    "fx": [
-     {
-      "kind": "glint",
-      "t": 0.4,
-      "on": "hit"
-     }
-    ],
+    "fx": [],
     "sfx": [
-     "big reveal@0",
      "wet lick@0.3"
     ],
     "path": [
      {
-      "at": 2,
-      "size": "MWS",
+      "at": 6,
+      "size": "CU",
       "focus": "boy",
       "also": []
      }
@@ -1810,7 +1792,7 @@
    "to": null,
    "move": "none",
    "score": 1.12,
-   "note": "rich 1.01 layers 0.75 biggest 0.17 near 0.00 sky 0.01 az 288",
+   "note": "rich 1.01 layers 0.75 biggest 0.17 near 0.00 sky 0.02 az 288",
    "spec": {
     "size": "MCU",
     "focus": "son",
@@ -1947,16 +1929,16 @@
      "t": "#12",
      "on": "drink",
      "pos": [
-      1.384,
+      1.459,
       9.01,
-      1.052
+      1.146
      ]
     }
    ],
    "to": null,
    "move": "none",
    "score": 0.28,
-   "note": "rich 1.03 layers 0.75 biggest 0.21 near 0.00 sky 0.17 az 12",
+   "note": "rich 1.02 layers 0.75 biggest 0.21 near 0.00 sky 0.17 az 12",
    "spec": {
     "size": "MWS",
     "focus": "boy",

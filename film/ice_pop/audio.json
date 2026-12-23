@@ -68,15 +68,15 @@
   {
    "i": 7,
    "t0": 24.07,
-   "t1": 25.021,
+   "t1": 26.504,
    "delivery": "hushed, slow",
    "emphasis": [],
    "pause_after": 0.2
   },
   {
    "i": 8,
-   "t0": 25.071,
-   "t1": 29.805,
+   "t0": 26.554,
+   "t1": 31.288,
    "delivery": "hushed, slow",
    "emphasis": [
     "His",
@@ -86,8 +86,8 @@
   },
   {
    "i": 9,
-   "t0": 29.855,
-   "t1": 33.526,
+   "t0": 31.338,
+   "t1": 35.009,
    "delivery": "curious, even",
    "emphasis": [],
    "pause_after": 0.2
@@ -142,22 +142,22 @@
    ],
    [
     24.07,
-    25.071,
+    26.554,
     3
    ],
    [
-    25.071,
-    28.721,
+    26.554,
+    30.204,
     4
    ],
    [
-    28.721,
-    29.855,
+    30.204,
+    31.338,
     4
    ],
    [
-    29.855,
-    34.03,
+    31.338,
+    35.51,
     4
    ]
   ],
@@ -249,35 +249,28 @@
   },
   {
    "shot": "shot_010",
-   "t": 24.07,
-   "sound": "big reveal",
-   "why": "the boy licks the ice on the stick",
-   "level_db": -12
-  },
-  {
-   "shot": "shot_010",
    "t": 24.37,
    "sound": "wet lick",
    "why": "the boy licks the ice on the stick",
-   "level_db": -18
+   "level_db": -12
   },
   {
    "shot": "shot_013",
-   "t": 30.05,
+   "t": 31.54,
    "sound": "stir spoon",
    "why": "the boy stirs a red drink with a stick",
    "level_db": -12
   },
   {
    "shot": "shot_013",
-   "t": 30.96,
+   "t": 32.44,
    "sound": "stir spoon",
    "why": "the boy stirs a red drink with a stick",
    "level_db": -18
   },
   {
    "shot": "shot_013",
-   "t": 33.12,
+   "t": 34.6,
    "sound": "bright sting",
    "why": "the boy stirs a red drink with a stick",
    "level_db": -18
@@ -321,13 +314,13 @@
    "shot": "shot_010"
   },
   {
-   "at": 25.071,
+   "at": 26.554,
    "kind": "dissolve",
    "sound": "soft low swell",
    "shot": "shot_011"
   },
   {
-   "at": 29.855,
+   "at": 31.338,
    "kind": "dissolve",
    "sound": "soft low swell",
    "shot": "shot_013"
@@ -335,5 +328,5 @@
  ],
  "ducking": "music and ambience duck 9 dB while narration plays; sfx peaks kept under narration level",
  "subtitle_sync": "subtitles.json words are narration word timestamps",
- "total_s": 34.03
+ "total_s": 35.51
 }
