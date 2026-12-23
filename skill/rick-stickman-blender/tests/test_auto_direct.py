@@ -1,5 +1,5 @@
 """auto_direct on the laboratory: needs BPY (probes) and a python with embreex; run by run_all.sh when both are there."""
-import copy, json, os, sys, tempfile, unittest
+import copy, json, math, os, sys, tempfile, unittest
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); sys.path[:0] = [os.path.join(R, 'studio'), os.path.join(R, 'tools')]
 import auto_direct as ad
 SRC = open(os.path.join(R, 'film_spec', 'mould_1928', 'story.py')).read()
@@ -55,6 +55,13 @@ class T(unittest.TestCase):
         from embreex import rtcore_scene; wall = lambda x: np.array([[[x, -30, -9], [x, 30, -9], [x, 0, 40]]], 'f4')
         P = types.SimpleNamespace(np=np, z=0.0); sc = ad.Place.scene(P, np.concatenate([wall(-2.2), wall(6.0)])); P.full = lambda: sc; P.hit = lambda sc, o, d: ad.Place.hit(P, sc, o, d)
         for side in (-1, 1): m, e = ad.Place.way(P, [-1, 0, 0], side); w = np.hypot(*(e - m)); s = 2 * np.array(m) - e; self.assertGreater(min(e[0], s[0]), -2.21); self.assertGreater(w, 1.9)
+    def test_hands_reach(self):   # what somebody touches is within his arm, whichever side of it the camera likes best
+        for do in ('push', 'operate'):
+            p = run(B(size='MWS', event='he works at the dish', who=dict(fleming=dict(do=do, at='dish')), path=[dict(at=2, size='CU', focus='dish')]), dict(dish=dict(kind='petri_dish', on='bench_lab')))['shots'][0]['people']['fleming']
+            self.assertLess(math.dist(p['hands']['R'], [p['pos'][0], p['pos'][1], p['pos'][2] + .77 * ad.K]), .56 * ad.K, do)
+    def test_handle(self):   # a thing with a stick is held by the stick, one hand under the other
+        p = run(B(size='MWS', event='he pulls at the stick', who=dict(fleming=dict(do='pull', at='drink'))), dict(drink=dict(kind='soda_glass', on='bench_lab')))['shots'][0]['people']['fleming']; h = p['hands']
+        self.assertEqual(h['R'][:2], h['L'][:2]); self.assertAlmostEqual(h['R'][2] - h['L'][2], .07, 2); self.assertNotIn('misses', p)
     def test_sit(self):
         p = run(B(who=dict(fleming=dict(do='sit', at='WoodenChair', expr='happy')), size='MWS', event='he sits on the chair'))['shots'][0]['people']['fleming']; self.assertEqual(p['act'], 'sit_chair')
 

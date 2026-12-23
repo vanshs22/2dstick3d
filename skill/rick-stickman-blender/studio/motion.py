@@ -45,7 +45,7 @@ def phases(d):
 def track(s, cid, d, scale=1.0, before=None):
     n = frames(s); N = s['duration'] * FPS; st = still(s); P = phases(d) if d.get('action') and d.get('phase') else None; w = WALK.get(d.get('act')); out = []; u = None
     if P: rows = plan(actions.PH.index(d['phase']), st, d['action'] in STRIKE, before)
-    pos = list(d['pos']) + [0.0] * (3 - len(d['pos'])); f = d.get('face') or [pos[0], pos[1] - 1]; L = math.hypot(f[0] - pos[0], f[1] - pos[1]) or 1; go = [(f[0] - pos[0]) / L, (f[1] - pos[1]) / L]; pace = 1.45; v = 0
+    pos = list(d['pos']) + [0.0] * (3 - len(d['pos'])); f = d.get('face') or [pos[0], pos[1] - 1]; L = math.hypot(f[0] - pos[0], f[1] - pos[1]) or 1; go = [(f[0] - pos[0]) / L, (f[1] - pos[1]) / L]; pace = .3 if d.get('act') in ('push', 'pull') and not d.get('moves') else 1.45; v = 0   # the kit's push and pull are a walk with a cart: who stands and works at something small leans into it slowly
     if w and not d.get('seat'): v = STEP * w * scale; need = v * (1 - st) * s['duration']; k = min(1, max(.35, (L - .5) / need)) if need > L - .5 else 1; v *= k; pace *= k   # nobody walks through what they walk to
     for i in range(n):
         x = i / N; q = dict(act=d.get('act', 'stand'), expr=d.get('expr', 'neutral'), pos=[pos[0] + go[0] * v * (x - st) * s['duration'], pos[1] + go[1] * v * (x - st) * s['duration'], pos[2]], dz=d.get('dz', 0.0), roll=d.get('roll', 0.0), hands=d.get('hands'), grip=d.get('grip', 'fist'), deg=(d.get('held') or {}).get('deg', 0), pace=pace)
@@ -79,4 +79,5 @@ if __name__ == '__main__':
     a, u = track(S('a', 0, 2), 'm', man('anticipation')); b, u2 = track(S('b', 2, 1), 'm', man('anticipation'), before=u); assert u == 0 and all(q['mix'][2] in (0, 1) for q in b), 'an axe already up is not lifted again'
     m, _ = track(S('c', 3, 1, still=.85), 'm', man('main')); assert abs(m[26]['mix'][0]['R']['local'][1] * (1 - m[26]['mix'][2]) + m[26]['mix'][1]['R']['local'][1] * m[26]['mix'][2] - 1.0) < .06, 'the still is the staged pose'
     w, _ = track(S('d', 0, 1), 'w', dict(act='walk', pos=[0, 0, 0], face=[9, 0])); assert abs(w[15]['pos'][0]) < .02 and abs(w[30]['pos'][0] - w[0]['pos'][0] - STEP) < .02
+    p, _ = track(S('e', 0, 1), 'p', dict(act='push', pos=[0, 0, 0], face=[1, 0])); assert p[5]['pace'] < .5 < w[5]['pace'], 'nobody bounces at a table'
     g, on = weights([[0, 'a'], [.5, 'b', .2, 'line']], .6); assert abs(g[1] - .5) < 1e-6 and abs(sum(g) - 1) < 1e-6 and on == 1 and weights([[0, 'a'], [.1, 'b']], .05)[1] == 0; print('motion ok')

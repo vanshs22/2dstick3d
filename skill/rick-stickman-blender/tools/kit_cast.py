@@ -53,6 +53,12 @@ def hand_points(d, pos, cam, scale=1.0, dr=1):
     if len(out) == 1 and not d.get('held') and not isinstance(next(iter(d['hands'].values())), dict): h, p = out.popitem(); out['L' if p[0] < -.04 else 'R'] = p   # the arm on that side of the picture: it never crosses the chest
     return out
 
+def one_arm(H, side):
+    """a single hand on the arm the whole shot uses: a hand that changes arms on its way jumps across the body"""
+    if side is None or len(H) != 1 or side in H: return H
+    (x, y, z), = H.values(); return {side: [-abs(x) if side == 'L' else abs(x), y, z]}
+
+
 def reach_of(d, pos, cam, scale=1.0, dr=1):
     H = hand_points(d, pos, cam, scale, dr); g = d.get('grip', 'fist')
     if len(H) == 2: return dict(reach2=dict(pA=H['L'], pB=H['R'], k=1, grip=g))
@@ -87,9 +93,9 @@ def motion_list(shots):
         for cid, d in s['characters'].items():
             if d.get('cab') or d.get('seat') in ('driver', 'passenger'): continue
             sc = d.get('scale', s.get('char_scale', 1.0)); pos, yaw = actor_pose(cid, d); view, dr = view_of(pos, yaw, cam); view, dr = d.get('view', view), d.get('dir', dr); b4 = last.get(cid); b4 = b4[1] if b4 and b4[0] == d.get('action') and n - b4[2] <= 2 else None
-            tr, u = motion.track(s, cid, d, sc, b4); last[cid] = (d.get('action'), u, n); mid = round(motion.still(s) * s['duration'] * motion.FPS); ix, HH = [], []
+            tr, u = motion.track(s, cid, d, sc, b4); last[cid] = (d.get('action'), u, n); mid = round(motion.still(s) * s['duration'] * motion.FPS); ix, HH = [], []; h0 = d.get('hands') or {}; side = next(iter(hand_points(d, pos, cam, sc, dr))) if len(h0) == 1 and not d.get('held') and not isinstance(next(iter(h0.values())), dict) else None
             for q in tr:
-                at = (*q['pos'][:2], q['pos'][2] + q['dz']); pts = lambda h: hand_points({**d, 'hands': h}, at, cam, sc, dr) if h else {}; H, w = pts(q['hands']), 1
+                at = (*q['pos'][:2], q['pos'][2] + q['dz']); pts = lambda h: one_arm(hand_points({**d, 'hands': h}, at, cam, sc, dr), side) if h else {}; H, w = pts(q['hands']), 1
                 if q.get('mix'):
                     A, B, k = pts(q['mix'][0]), pts(q['mix'][1]), q['mix'][2]; w = 1 if A and B else k if B else 1 - k; H = {h: [round(a * (1 - k) + b * k, 5) for a, b in zip(A.get(h) or B[h], B.get(h) or A[h])] for h in {**A, **B}}
                 e = dict(who=CAST[cid]['who'], act=act_of(q['act']), expr=expr_of(q['expr']), view=view, dir=dr, f=q['f'], lf=q['lf'], pace=q['pace'], seed=round(1 + sum(map(ord, cid)) * .37 % 9, 2), cast=CAST[cid]['cast'])

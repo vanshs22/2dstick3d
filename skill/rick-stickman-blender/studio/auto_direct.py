@@ -11,6 +11,7 @@ import hashlib, importlib.util, json, math, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..'); sys.path[:0] = [p for p in (HERE, os.path.join(ROOT, 'tools')) if p not in sys.path]
 import camera_grammar as cg, actions, env_builders as eb
 from shot_director import has_action
+HANDLE = ('stick', 'handle', 'lever', 'crank')   # parts of a thing that are there for the hand
 K = 1.2   # people are drawn 1.2 times their own metres in these places (scene_templates.place_characters)
 SPOTS = dict(centre=(0, 0), left=(-1.05, .1), right=(1.05, .1), back=(-.4, 1.7), front=(.5, -1.6), front_left=(-1.0, -1.4), front_right=(1.1, -1.4), back_left=(-1.4, 1.6), back_right=(1.4, 1.6), far=(0, 6.0), far_left=(-2.6, 6.5), far_right=(2.6, 6.5))
 # part of a standing person that a size shows (metres from the feet), share of the frame height it fills, where its middle sits (0 bottom .. 1 top), lens list
@@ -77,6 +78,10 @@ class Place:
     def geo(s, n):
         t = s.things[n]; d = s.np.load(s.probes[thing_key(t, s.state.get(n))]); a = math.radians(t.get('yaw', 0)); c, q = math.cos(a), math.sin(a); R = s.np.array([[c, q, 0], [-q, c, 0], [0, 0, 1]]); return (d['T'] @ R + s.np.array(t['pos'])).astype('f4'), d['I'], list(d['N']), d['L']
     def known(s): return sorted(set(s.things) | {re.sub(r'(_\d+)?(\.\d+)?$', '', r) for r in s.roots if not re.match(r'(floor|wall|joist|garden|win|land|path|yard|sky|ceil|skirt|Empty|beam)', r)})
+    def handle(s, name):
+        """(lo, hi) of the part a hand belongs on, None when the thing has none"""
+        if name not in s.things: return s.box(name) if name.partition('.')[2] in HANDLE else None
+        n = next((w for w in HANDLE if any(w in q.lower() for q in s.geo(name)[2])), None); return s.box(f'{name}.{n}') if n else None
     def box(s, name):
         """(lo, hi) of a thing, of a part of it ('hoist.spring': the part's object or material carries that word) or of what the place is dressed with ('workbench')"""
         np = s.np; base, _, part = name.partition('.')
@@ -102,13 +107,13 @@ class Place:
         np = s.np; a = np.linspace(0, 2 * np.pi, 65)[:-1]; d = np.c_[np.cos(a), np.sin(a), 0 * a]; n = len(xy); z = np.broadcast_to(z, n); sc = s.full(); out = np.full(n, .5)
         for h in (1.0, 1.25, 1.5): o = np.repeat(np.c_[xy, z + h], 64, 0); p, t = s.hit(sc, o, np.tile(d, (n, 1))); out = np.minimum(out, np.where(p >= 0, t, 9).reshape(n, 64).min(1))
         return out
-    def cells(s):
-        """floor points where a person can stand: level ground for a body's width all round"""
-        np = s.np; key = ('cells', s.mem.get('k')); s.full(); x0, x1, y0, y1 = s.b[:4]; cx, cy = s.m['stage']; X, Y = np.meshgrid(np.arange(max(x0, cx - 6), min(x1, cx + 6), .12), np.arange(max(y0, cy - 5), min(y1, cy + 9), .12)); P = np.c_[X.ravel(), Y.ravel()]; g = s.ground(P); ok = np.abs(g - s.z) < (.14 if not s.m['ext'] else .8)
-        for a in range(8): e = s.ground(P + .27 * np.array([math.cos(a * math.pi / 4), math.sin(a * math.pi / 4)])); ok &= np.abs(e - g) < (.09 if not s.m['ext'] else .16)
+    def cells(s, wide=1.0):
+        """floor points where a person can stand: level ground for a body's width all round; wide = his size, 1 for an adult"""
+        np = s.np; s.full(); x0, x1, y0, y1 = s.b[:4]; cx, cy = s.m['stage']; X, Y = np.meshgrid(np.arange(max(x0, cx - 6), min(x1, cx + 6), .12), np.arange(max(y0, cy - 5), min(y1, cy + 9), .12)); P = np.c_[X.ravel(), Y.ravel()]; g = s.ground(P); ok = np.abs(g - s.z) < (.14 if not s.m['ext'] else .8)
+        for a in range(8): e = s.ground(P + .27 * wide * np.array([math.cos(a * math.pi / 4), math.sin(a * math.pi / 4)])); ok &= np.abs(e - g) < (.09 if not s.m['ext'] else .16)
         for n in s.things:   # nobody stands under a raised platform or inside a cage: only on= puts him there
             b = s.box(n); w = (b[1] - b[0])[:2]
-            if w.max() < 7 and b[1][2] - s.z > .3: ok &= ~((P > b[0][:2] - .2) & (P < b[1][:2] + .2)).all(1)
+            if w.max() < 7 and b[1][2] - s.z > .3: ok &= ~((P > b[0][:2] - .2 * wide) & (P < b[1][:2] + .2 * wide)).all(1)
         if not ok.any(): raise SystemExit(f"place '{s.id}': no free floor near the stage")
         P, g = P[ok], g[ok]; free = s.headroom(P, g) > .3; return (P[free], g[free]) if free.any() else (P, g)
     def way(s, p, side, far=3.0):
@@ -154,7 +159,7 @@ def thing_key(t, state=None): return 'thing:' + json.dumps([t['kind'], {**t.get(
 # ------------------------------------------------------------------------------------------------------------ people
 def stand(P, cid, d, taken, lead):
     """where a person's feet are in this shot"""
-    np = P.np; cells, g = P.cells(); far = np.min([np.hypot(*(cells - q[:2]).T) for q in taken], 0) if taken else np.full(len(cells), 9.0); old = P.at.get(cid); stage = np.array(P.m['stage'])
+    np = P.np; cells, g = P.cells(min(1.0, d.get('tall', 1))); far = np.min([np.hypot(*(cells - q[:2]).T) for q in taken], 0) if taken else np.full(len(cells), 9.0); old = P.at.get(cid); stage = np.array(P.m['stage'])
     if d.get('on'):
         b = P.box(d['on']); X, Y = np.meshgrid(np.linspace(b[0][0] + .25, b[1][0] - .25, 9), np.linspace(b[0][1] + .2, b[1][1] - .2, 7)); q = np.c_[X.ravel(), Y.ravel()]; z = P.ground(q, top=b[1][2] - P.z + .03); ok = np.abs(z - b[1][2]) < .06; m = np.array([(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2]) + (np.array(SPOTS[d['spot']]) * .35 if d.get('spot') else 0)
         if not ok.any(): raise SystemExit(f"{cid} cannot stand on '{d['on']}': its top is not free")
@@ -169,7 +174,7 @@ def stand(P, cid, d, taken, lead):
         if d.get('side'): cost += (np.sign(rel[:, 0]) != dict(left=-1, right=1).get(d['side'], np.sign(rel[:, 0]))) * 3
         k = int(np.argmin(cost)); k0 = k
         for _ in range(d.get('alt', 0)): cost = cost + 4 * (np.hypot(*(cells - cells[k]).T) < .7); k = int(np.argmin(cost))
-        if gap[k] > (1.35 if d.get('tall', 1) > .9 else max(.5, gap[k0] + .05)) and d.get('alt'): k = k0   # another place for the camera's sake must still be within a child's arm
+        if gap[k] > max(.5, gap[k0] + .05) and d.get('alt'): k = k0   # another place for the camera's sake must still be within an arm of the thing
         if gap[k] > 1.35: raise SystemExit(f"{cid} cannot get to '{d['at']}' in '{P.id}': nearest free floor is {gap[k]:.1f} m away")
         return [*map(float, cells[k]), float(g[k])]
     if d.get('at') in lead: base = np.array(lead[d['at']][:2]) + np.array([-.95 if lead[d['at']][0] >= stage[0] else .95, .1])
@@ -201,6 +206,11 @@ def person(P, cid, d, pos, look, tall):
             if not d.get('at'): raise SystemExit(f"{cid}: '{do}' touches something: say at='<thing>'")
             b = P.box(d['at']); np = P.np; h = P.z if not d.get('on') else pos[2]; p = np.clip([pos[0], pos[1], h + .78 * K * tall], b[0], b[1]); p[2] = min(max(p[2], h + .42), h + 1.5); tg = dict(target=[round(float(x), 3) for x in p])
             if a.get('both'): r = np.array([-(p[1] - pos[1]), p[0] - pos[0]]); r = r / (np.hypot(*r) + 1e-6) * .16; tg['target2'] = [round(float(p[0] + r[0]), 3), round(float(p[1] + r[1]), 3), round(float(p[2]) - .06, 3)]
+            g = P.handle(d['at']) if do in ('operate', 'pull') else None
+            if g and np.linalg.norm((p := np.array([*(g[0] + g[1])[:2] / 2, g[1][2] - .4 * (g[1][2] - g[0][2])])) - [pos[0], pos[1], h + .77 * K * tall]) < .56 * K * tall:   # what has a handle is held by it, one hand under the other
+                tg['target'] = [round(float(x), 3) for x in p]
+                if a.get('both'): tg['target2'] = [*tg['target'][:2], round(float(p[2]) - .07, 3)]
+            elif g: base['misses'] = True
         q = actions.pose(do, ph, prop=d.get('hold'), expr=d.get('expr'), **tg); base['expr'] = q.pop('expr', base['expr'])
     else: q = dict(act=do, t=.4)
     n = d.get('at') or d.get('look')
@@ -428,6 +438,7 @@ def direct(path):
                     if sh['same'] not in names: raise SystemExit('\n'.join(errs + [f"{tag}: same='{sh['same']}': no earlier shot has that name, or it found no camera"]))
                     c = names[sh['same']]; note = 'camera of ' + sh['same']; score = 0
                 else: c, score, note = solve(E, sh, focus if focus != 'crowd' else key, boxes, talls, ld, prev, axis)
+                if any(p.pop('misses', None) for p in people.values()): score -= .6   # from here the hand does not get to the handle: only when no other side gives a picture
                 if best is None or score > best[0]: best = (score, c, note, pos, people, talk, looks, boxes, first, E, axis)
                 if score > .75: break
             score, c, note, pos, people, talk, looks, boxes, first, E, axis = best; P.at.update({c: p for c, p in pos.items() if W.get(c, {}).get('do') != 'lie_down'})
@@ -441,7 +452,7 @@ def direct(path):
             if sh.get('path'):   # the camera goes on to other framings in the same take
                 touch = any(not isinstance(h, dict) for p in people.values() for h in (p.get('hands') or {}).values()); route = [dict(cam=c, size=size, focus=focus)]
                 for k in sh['path']:
-                    z_, f_ = k.get('size', size), k.get('focus', focus); last = route[-1]['cam']; b_ = [frame(f_, z_)] + [frame(q, z_) for q in k.get('also', [])]; man_ = f_ in people; v = np.array(people[f_]['face']) - people[f_]['pos'][:2] if man_ else None; got = (None, -9, '')
+                    z_, f_ = k.get('size', size), k.get('focus', focus); last = route[-1]['cam']; b_ = [frame(f_, z_)] + [frame(q, z_) for q in k.get('also', [])]; man_ = f_ in people; b_ += [(np.array(h) - .07, np.array(h) + .07) for q, p in people.items() if (W.get(q, {}).get('at') or '').partition('.')[0] == f_ for h in (p.get('hands') or {}).values() if not isinstance(h, dict)]; v = np.array(people[f_]['face']) - people[f_]['pos'][:2] if man_ else None; got = (None, -9, '')
                     for wide in (14 if touch else 26, 40 if not touch else 22):
                         got = solve(E, dict(sh, size=z_, focus=f_, angle=k.get('angle')), f_ if man_ or f_ != 'crowd' else sh['crowd']['ids'][0], b_, talls, None, None, None, (c['dir'], wide, np.array(last['loc'])))
                         if got[0] is not None: break

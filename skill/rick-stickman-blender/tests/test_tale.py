@@ -52,7 +52,7 @@ def test_a_lick_brings_the_thing_to_the_mouth():
 
 
 def test_who_lies_down_lies_on_the_bed():
-    import types, numpy as np, auto_direct as ad, actions; box = np.array([[1., 2., 0.], [2.75, 3., 1.]]); P = types.SimpleNamespace(np=np, z=0., at={}, m=dict(stage=(0, 0)), cells=lambda: (np.zeros((1, 2)), np.zeros(1)), box=lambda n: box)
+    import types, numpy as np, auto_direct as ad, actions; box = np.array([[1., 2., 0.], [2.75, 3., 1.]]); P = types.SimpleNamespace(np=np, z=0., at={}, m=dict(stage=(0, 0)), cells=lambda wide=1: (np.zeros((1, 2)), np.zeros(1)), box=lambda n: box)
     for tall in (.68, 1.0):
         x, y, z = ad.stand(P, 'kid', dict(do='lie_down', at='bed', tall=tall), [], {}); roll = np.radians(actions.pose('lie_down', 'contact', target=[0, 0, 0])['roll']); h = ad.K * tall / 1.2; head = x + 1.27 * h * np.sin(roll)
         assert abs(head - 1.33) < .02 and x < 2.6 and y == 2.5 and .56 < z < .9   # head on the pillow, feet before the end
@@ -75,6 +75,14 @@ def test_the_head_goes_softly_with_the_words():
 def test_a_reason_ends_on_a_face_and_a_dark_factory_is_dark():
     S = sq.SEQ['how_it_works'][2](dict(say='a b c d e f g h', who='x', thing='y', parts=['p'], energy=3, shows='s', i=0)); assert S[0]['path'][-1]['focus'] == 'x'
     P = tale.movie(form('otis'))['PLACES']; assert P['warehouse']['opts']['night'] and 'night' not in P['hall'].get('opts', {})
+
+
+def test_one_arm_per_shot():   # the thing is on his other side in the picture: the hand must not change arms on its way to it
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools')); import kit_cast as kc
+    for x in (-.4, .4):
+        d = dict(act='idle', expr='happy', action='point', phase='main', hands={'R': [x, -.05, .7]}, grip='point', pos=[0, 0, 0], face=[x * .6, -1]); kc.CAST.setdefault('zz', dict(who='kid', cast='zz'))
+        E, _, T = kc.motion_list([dict(id='shot_001', start=0, duration=2.0, camera=dict(loc=[0, -3, 1]), characters={'zz': d})]); arms = {tuple(sorted(H)) for H in T['shot_001']['zz']['H'] if H}
+        assert len(arms) == 1 and len(next(iter(arms))) == 1, arms
 
 
 if __name__ == '__main__':
