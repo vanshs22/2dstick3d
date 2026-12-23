@@ -38,6 +38,19 @@
    }
   }
  },
+ "mum": {
+  "who": "youngwoman",
+  "cast": {
+   "era": "1920s",
+   "outfit": "lady",
+   "body": {
+    "hairCol": "#5a3a22",
+    "seed": "mum",
+    "hair": "ponytail",
+    "skin": 0.72
+   }
+  }
+ },
  "girl": {
   "who": "kid",
   "cast": {

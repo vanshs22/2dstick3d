@@ -39,6 +39,7 @@
   "boy: cap and braces",
   "pop: suit",
   "son: shorts",
+  "mum: day dress",
   "girl: dress"
  ],
  "locations": [
@@ -66,6 +67,7 @@
     "boy: cap and braces (red hair)",
     "pop: suit (red hair)",
     "son: shorts (dark hair)",
+    "mum: day dress (brown hair)",
     "girl: dress (fair hair)",
     "hat or hair plus one colour tells each person apart at thumbnail size"
    ],

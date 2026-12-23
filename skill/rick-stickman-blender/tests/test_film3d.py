@@ -29,6 +29,10 @@ class T(unittest.TestCase):
         import camera_path as cp, math
         for e in (1, 5): R = cp.table([dict(t=0, loc=[0, -4, 1.5], tgt=[0, 0, 1.2], lens=28, focus=4)], 3, energy=e); d = [math.dist(r[:3], r[3:6]) for r in R]; self.assertGreater((d[0] - d[-1]) / 3 / 4, .07)
 
+    def test_no_film_grain(self):
+        """the reference films have none, and noise that changes every frame hides small movement"""
+        s = open(os.path.join(SB, '..', 'rick-stickman-3d', 'film3d', 'film.js')).read(); self.assertNotIn('FragCoord.xy + seed', s)
+
     def test_tone_curve(self):
         """flat and bright films both get the shadows and highlights of the reference films, and tones never cross"""
         import re; from final_check import curve

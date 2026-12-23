@@ -67,6 +67,29 @@
   "distinctive": "dark hair",
   "period_context": "1905, San Francisco Bay, California; wardrobe era 1920s"
  },
+ "mum": {
+  "id": "mum",
+  "year": 1923,
+  "role": "",
+  "costume": "day dress",
+  "cast": {
+   "era": "1920s",
+   "outfit": "lady",
+   "body": {
+    "hairCol": "#5a3a22",
+    "seed": "mum",
+    "hair": "ponytail",
+    "skin": 0.72
+   }
+  },
+  "who": "youngwoman",
+  "age_range": "adult",
+  "height_m": 1.75,
+  "personality": "",
+  "emotional_range": "",
+  "distinctive": "brown hair",
+  "period_context": "1905, San Francisco Bay, California; wardrobe era 1920s"
+ },
  "girl": {
   "id": "girl",
   "year": 1923,

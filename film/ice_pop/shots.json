@@ -298,18 +298,18 @@
    "movement": "none",
    "camera": {
     "loc": [
-     -1.938,
-     7.033,
-     0.731
+     -1.95,
+     5.625,
+     0.753
     ],
     "tgt": [
-     -0.477,
-     9.043,
-     0.935
+     -0.414,
+     9.073,
+     0.922
     ],
-    "lens": 20,
+    "lens": 32,
     "fstop": 8,
-    "focus": 2.488
+    "focus": 3.774
    },
    "camera_notes": [],
    "characters": {
@@ -320,13 +320,13 @@
      "action": "walk",
      "phase": "main",
      "pos": [
-      -0.48,
-      9.04,
+      -0.416,
+      9.069,
       0.055
      ],
      "face": [
-      -3.48,
-      9.64
+      -3.089,
+      7.866
      ]
     }
    },
@@ -345,49 +345,49 @@
     {
      "t": 0.0,
      "loc": [
-      -1.938,
-      7.033,
-      0.731
+      -1.95,
+      5.625,
+      0.753
      ],
      "tgt": [
-      -0.477,
-      9.043,
-      0.935
+      -0.414,
+      9.073,
+      0.922
      ],
-     "lens": 20.0,
-     "focus": 2.488,
+     "lens": 32.0,
+     "focus": 3.774,
      "pull": false
     },
     {
      "t": 1.85,
      "loc": [
-      -2.147,
-      6.745,
-      0.853
+      -2.12,
+      6.808,
+      0.852
      ],
      "tgt": [
-      -0.388,
-      8.973,
+      -0.326,
+      9.001,
       0.803
      ],
      "lens": 28.0,
-     "focus": 2.837,
+     "focus": 2.832,
      "pull": false
     },
     {
      "t": 3.45,
      "loc": [
-      -2.017,
-      5.419,
-      0.733
+      -2.019,
+      5.469,
+      0.732
      ],
      "tgt": [
-      -0.48,
-      9.04,
+      -0.416,
+      9.069,
       0.939
      ],
      "lens": 40.0,
-     "focus": 3.938,
+     "focus": 3.945,
      "pull": false
     }
    ],
@@ -398,19 +398,7 @@
    "talk": [],
    "audio_lead": 0.0,
    "camera_end": null,
-   "assets": [
-    {
-     "id": "near",
-     "kind": "milk_churn",
-     "at": [
-      -1.68,
-      8.44
-     ],
-     "z": -0.006,
-     "yaw": 0,
-     "opts": {}
-    }
-   ],
+   "assets": [],
    "spoken": "Then he got bored and wandered off. So how does a forgotten drink end up in every freezer in the world?",
    "notice": "",
    "understand": "the boy walks off and leaves the glass behind",
@@ -1109,18 +1097,18 @@
    "movement": "none",
    "camera": {
     "loc": [
-     -1.517,
-     -0.442,
-     1.064
+     -1.309,
+     -2.431,
+     1.257
     ],
     "tgt": [
-     -0.289,
+     -0.3,
      2.316,
-     1.232
+     1.196
     ],
-    "lens": 20,
+    "lens": 35,
     "fstop": 5.6,
-    "focus": 3.085
+    "focus": 4.85
    },
    "camera_notes": [],
    "characters": {
@@ -1163,6 +1151,20 @@
       0.05,
       2.21
      ]
+    },
+    "mum": {
+     "act": "talk",
+     "expr": "neutral",
+     "t": 0.4,
+     "pos": [
+      0.17,
+      4.13,
+      0.0
+     ],
+     "face": [
+      0.05,
+      2.21
+     ]
     }
    },
    "state": {},
@@ -1183,7 +1185,19 @@
    "talk": [],
    "audio_lead": 0.0,
    "camera_end": null,
-   "assets": [],
+   "assets": [
+    {
+     "id": "near",
+     "kind": "chair",
+     "at": [
+      -0.91,
+      -1.27
+     ],
+     "z": 0.0,
+     "yaw": 0,
+     "opts": {}
+    }
+   ],
    "spoken": "Years later, he named it after himself. His children had a better idea:",
    "notice": "",
    "understand": "his son speaks up beside his sister",

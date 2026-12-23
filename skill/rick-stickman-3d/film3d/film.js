@@ -174,7 +174,8 @@ const grade = quad(`#define saturate2(a) clamp(a, 0., 1.)
   void main() { vec2 c = v - .5; vec4 a = texture2D(t, v); vec3 glow = texture2D(b1, v).rgb * .1 + texture2D(b2, v).rgb * .08;
     vec3 x = a.rgb * e + glow, scene = agx(x), y = a.rgb * e; vec3 art = mix(y * 12.92, 1.055 * pow(max(y, 1e-5), vec3(1. / 2.4)) - .055, step(.0031308, y));
     float m = 1. - a.a; vec3 o = m > .999 ? art : agx((a.rgb * e) / max(a.a, .35) * min(1., a.a / .35) + glow) * (1. - m) + art * step(.001, m) * m; if (m > .001 && m <= .999) o = mix(scene, art, m);
-    o = mix(vec3(dot(o, vec3(.2126, .7152, .0722))), o, wash); o *= 1. - .34 * smoothstep(.25, .85, length(c * vec2(.8, 1.))) ; o += (h(gl_FragCoord.xy + seed) - .5) * .022; gl_FragColor = vec4(o, 1.); }`, {t: sum.texture, b1: g1.texture, b2: g3.texture, e: 1, wash: 1, sat: 1.2, con: 1.25, seed: 0, tint: new THREE.Vector3(1, 1, 1)});
+    o = mix(vec3(dot(o, vec3(.2126, .7152, .0722))), o, wash); o *= 1. - .34 * smoothstep(.25, .85, length(c * vec2(.8, 1.))) ; o += (h(gl_FragCoord.xy) - .5) * .004;  // no film grain, the reference has none (P119): half a level that stands still, against bands in the sky
+    gl_FragColor = vec4(o, 1.); }`, {t: sum.texture, b1: g1.texture, b2: g3.texture, e: 1, wash: 1, sat: 1.2, con: 1.25, seed: 0, tint: new THREE.Vector3(1, 1, 1)});
 const run = (q, to) => { R.setRenderTarget(to); q.render(R); };
 
 function lens(s, p, k, n, t = 0) {

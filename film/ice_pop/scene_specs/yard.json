@@ -23,13 +23,13 @@
   ],
   "boy#2": [
    [
-    -0.98,
-    8.79,
+    -0.916,
+    8.819,
     0.055
    ],
    [
-    0.02,
-    9.29,
+    0.084,
+    9.319,
     1.32
    ]
   ]
@@ -134,36 +134,24 @@
    "purpose": "question: Then he got bored and wandered off. So how does a forgotten drink end ",
    "camera": {
     "loc": [
-     -1.938,
-     7.033,
-     0.731
+     -1.95,
+     5.625,
+     0.753
     ],
     "target": [
-     -0.477,
-     9.043,
-     0.935
+     -0.414,
+     9.073,
+     0.922
     ],
-    "lens": 20,
+    "lens": 32,
     "fstop": 8,
-    "focus": 2.488
+    "focus": 3.774
    },
    "faces": [],
    "also": [
     "boy"
    ],
-   "assets": [
-    {
-     "id": "near",
-     "kind": "milk_churn",
-     "at": [
-      -1.68,
-      8.44
-     ],
-     "z": -0.006,
-     "yaw": 0,
-     "opts": {}
-    }
-   ],
+   "assets": [],
    "narration": "Then he got bored and wandered off. So how does a forgotten drink end up in every freezer in the world?",
    "chars": [
     {
@@ -174,13 +162,13 @@
      "action": "walk",
      "phase": "main",
      "pos": [
-      -0.48,
-      9.04,
+      -0.416,
+      9.069,
       0.055
      ],
      "face": [
-      -3.48,
-      9.64
+      -3.089,
+      7.866
      ]
     }
    ]

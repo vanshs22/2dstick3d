@@ -20,6 +20,7 @@ Checked by: film3d/gate.py and a look at every frame
 - boy: cap and braces (red hair)
 - pop: suit (red hair)
 - son: shorts (dark hair)
+- mum: day dress (brown hair)
 - girl: dress (fair hair)
 - hat or hair plus one colour tells each person apart at thumbnail size
 

@@ -209,27 +209,19 @@
     "move": "none",
     "ease": "smooth",
     "start": [
-     -1.938,
-     7.033,
-     0.731
+     -1.95,
+     5.625,
+     0.753
     ],
     "end": [
-     -1.938,
-     7.033,
-     0.731
+     -1.95,
+     5.625,
+     0.753
     ],
     "end_target": null,
     "end_lens": null
    },
-   "objects": [
-    {
-     "id": "near",
-     "kind": "milk_churn",
-     "state": {},
-     "t0": 0.0,
-     "t1": 5.068
-    }
-   ],
+   "objects": [],
    "environment": []
   },
   "shot_004": {
@@ -615,25 +607,40 @@
        "phase": "follow"
       }
      ]
+    },
+    "mum": {
+     "act": "talk",
+     "expr": "neutral",
+     "t0": 0.0,
+     "t1": 3.65,
+     "anticipation": 0.12
     }
    },
    "camera": {
     "move": "none",
     "ease": "smooth",
     "start": [
-     -1.517,
-     -0.442,
-     1.064
+     -1.309,
+     -2.431,
+     1.257
     ],
     "end": [
-     -1.517,
-     -0.442,
-     1.064
+     -1.309,
+     -2.431,
+     1.257
     ],
     "end_target": null,
     "end_lens": null
    },
-   "objects": [],
+   "objects": [
+    {
+     "id": "near",
+     "kind": "chair",
+     "state": {},
+     "t0": 0.0,
+     "t1": 3.65
+    }
+   ],
    "environment": []
   },
   "shot_010": {
