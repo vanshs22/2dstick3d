@@ -41,13 +41,11 @@
    "main_subject": "otis#2",
    "visual_event": "Otis points and gives the order himself",
    "required_characters": [
-    "clerk",
-    "otis",
-    "porter"
+    "otis"
    ],
    "required_objects": [],
    "environment": "hall",
-   "character_action": "otis: point (proud); porter: talk (neutral); clerk: walk (neutral)",
+   "character_action": "otis: point (proud)",
    "object_action": "Otis points and gives the order himself",
    "camera_framing": "MS 28mm",
    "camera_movement": "none",

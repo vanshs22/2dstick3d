@@ -1,6 +1,6 @@
 {
- "key": "1e0676f75853068ea37f0c2a528ea3a1c94cd3cd",
- "source": "7bcf2ddc8a0e96e003a072b06cbaa375ea82363d",
+ "key": "725320330cf348682e7f2dedb18f9d88913e2f14",
+ "source": "15e6cf51c2e941f76a952f6f06ff062bace77558",
  "shots": [
   {
    "beat": 0,
@@ -307,36 +307,6 @@
       -0.787,
       12.407
      ]
-    },
-    "porter": {
-     "expr": "neutral",
-     "act": "talk",
-     "t": 0.4,
-     "pos": [
-      -2.64,
-      20.52,
-      -0.0
-     ],
-     "face": [
-      2.213,
-      13.607
-     ]
-    },
-    "clerk": {
-     "expr": "neutral",
-     "act": "walk",
-     "t": 0.25,
-     "action": "walk",
-     "phase": "main",
-     "pos": [
-      2.64,
-      20.52,
-      -0.0
-     ],
-     "face": [
-      5.64,
-      20.52
-     ]
     }
    },
    "assets": [
@@ -437,20 +407,6 @@
       "expr": "proud",
       "on": "hoist.deck",
       "look": "away"
-     },
-     "porter": {
-      "do": "talk",
-      "look": null,
-      "spot": "far_left",
-      "expr": "neutral",
-      "extra": true
-     },
-     "clerk": {
-      "do": "walk",
-      "look": "away",
-      "spot": "far_right",
-      "expr": "neutral",
-      "extra": true
      }
     },
     "talk": true,

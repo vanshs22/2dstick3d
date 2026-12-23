@@ -141,48 +141,6 @@
        "phase": "follow"
       }
      ]
-    },
-    "porter": {
-     "act": "talk",
-     "expr": "neutral",
-     "t0": 0.0,
-     "t1": 4.12,
-     "anticipation": 0.12
-    },
-    "clerk": {
-     "act": "walk",
-     "expr": "neutral",
-     "t0": 0.0,
-     "t1": 4.12,
-     "anticipation": 0.12,
-     "action": "walk",
-     "storyboard_phase": "main",
-     "keys": [
-      {
-       "frame": 0,
-       "act": "walk",
-       "t": 0.0,
-       "phase": "anticipation"
-      },
-      {
-       "frame": 31,
-       "act": "walk",
-       "t": 0.25,
-       "phase": "main"
-      },
-      {
-       "frame": 74,
-       "act": "walk",
-       "t": 0.5,
-       "phase": "contact"
-      },
-      {
-       "frame": 93,
-       "act": "walk",
-       "t": 0.75,
-       "phase": "follow"
-      }
-     ]
     }
    },
    "camera": {
