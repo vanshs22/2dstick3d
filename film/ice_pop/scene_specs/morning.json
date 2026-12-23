@@ -11,26 +11,26 @@
  "subjects": {
   "boy": [
    [
-    0.46,
-    8.79,
-    0.047
+    0.784,
+    8.781,
+    0.053
    ],
    [
-    1.46,
-    9.29,
-    1.312
+    1.784,
+    9.281,
+    1.318
    ]
   ],
   "drink": [
    [
-    1.303,
-    8.929,
-    0.773
+    1.445,
+    8.924,
+    0.473
    ],
    [
-    1.466,
-    9.092,
-    1.146
+    1.608,
+    9.087,
+    0.846
    ]
   ],
   "boy#2": [
@@ -55,7 +55,9 @@
    ],
    "yaw": 0,
    "z": -0.007,
-   "opts": {},
+   "opts": {
+    "s": 0.5
+   },
    "subject": false,
    "clear": 0,
    "layer": "main_structures"
@@ -69,18 +71,18 @@
    "purpose": "worse: By morning, the stick was stuck. He tugged. Nothing.",
    "camera": {
     "loc": [
-     2.09,
-     7.488,
-     0.881
+     2.734,
+     7.035,
+     0.556
     ],
     "target": [
-     0.96,
-     9.045,
-     0.732
+     1.286,
+     9.029,
+     0.737
     ],
-    "lens": 18,
+    "lens": 24,
     "fstop": 5.6,
-    "focus": 2.031
+    "focus": 2.602
    },
    "faces": [],
    "also": [],
@@ -89,10 +91,10 @@
      "id": "drink",
      "kind": "soda_glass",
      "at": [
-      1.384,
-      9.01
+      1.526,
+      9.006
      ],
-     "z": 0.773,
+     "z": 0.473,
      "yaw": 0,
      "opts": {
       "frozen": true,
@@ -110,27 +112,27 @@
      "roll": -12,
      "hands": {
       "R": [
-       1.303,
-       9.04,
-       0.773
+       1.535,
+       9.006,
+       0.735
       ],
       "L": [
-       1.303,
-       9.2,
-       0.713
+       1.535,
+       9.006,
+       0.665
       ]
      },
      "grip": "fist",
      "action": "pull",
      "phase": "contact",
      "pos": [
-      0.96,
-      9.04,
-      0.047
+      1.284,
+      9.031,
+      0.053
      ],
      "face": [
-      1.384,
-      9.01
+      1.526,
+      9.006
      ]
     }
    ]
@@ -142,18 +144,18 @@
    "purpose": "you_see: You see, freezing water grips wood like glue. The stick had become a h",
    "camera": {
     "loc": [
-     1.787,
-     8.107,
-     1.206
+     2.679,
+     8.631,
+     0.744
     ],
     "target": [
-     1.384,
-     9.01,
-     0.959
+     1.526,
+     9.006,
+     0.659
     ],
     "lens": 28,
     "fstop": 4,
-    "focus": 1.019
+    "focus": 1.215
    },
    "faces": [],
    "also": [
@@ -164,10 +166,10 @@
      "id": "drink",
      "kind": "soda_glass",
      "at": [
-      1.384,
-      9.01
+      1.526,
+      9.006
      ],
-     "z": 0.773,
+     "z": 0.473,
      "yaw": 0,
      "opts": {
       "frozen": true,
@@ -186,20 +188,20 @@
      "phase": "main",
      "hands": {
       "R": [
-       1.313,
-       9.015,
-       0.919
+       1.599,
+       8.998,
+       0.645
       ]
      },
      "grip": "point",
      "pos": [
-      0.96,
+      1.2,
       9.04,
-      0.047
+      0.053
      ],
      "face": [
-      1.384,
-      9.01
+      1.526,
+      9.006
      ]
     }
    ]
@@ -211,18 +213,18 @@
    "purpose": "answer: So he pulled, and the whole drink came out in one piece.",
    "camera": {
     "loc": [
-     2.041,
-     6.619,
-     0.448
+     2.838,
+     6.892,
+     0.454
     ],
     "target": [
-     0.968,
-     9.028,
-     0.832
+     1.292,
+     9.02,
+     0.837
     ],
     "lens": 26,
     "fstop": 7,
-    "focus": 2.769
+    "focus": 2.792
    },
    "faces": [],
    "also": [],
@@ -231,15 +233,26 @@
      "id": "drink",
      "kind": "soda_glass",
      "at": [
-      1.384,
-      9.01
+      1.526,
+      9.006
      ],
-     "z": 0.773,
+     "z": 0.473,
      "yaw": 0,
      "opts": {
       "frozen": true,
       "empty": false
      }
+    },
+    {
+     "id": "near",
+     "kind": "milk_churn",
+     "at": [
+      1.68,
+      7.6
+     ],
+     "z": -0.007,
+     "yaw": 0,
+     "opts": {}
     }
    ],
    "narration": "So he pulled, and the whole drink came out in one piece.",
@@ -252,27 +265,27 @@
      "roll": -12,
      "hands": {
       "R": [
-       1.303,
-       9.04,
-       0.773
+       1.535,
+       9.006,
+       0.735
       ],
       "L": [
-       1.303,
-       9.2,
-       0.713
+       1.535,
+       9.006,
+       0.665
       ]
      },
      "grip": "fist",
      "action": "pull",
      "phase": "contact",
      "pos": [
-      0.96,
-      9.04,
-      0.047
+      1.284,
+      9.031,
+      0.053
      ],
      "face": [
-      1.384,
-      9.01
+      1.526,
+      9.006
      ]
     }
    ]
@@ -306,26 +319,15 @@
      "id": "drink",
      "kind": "soda_glass",
      "at": [
-      1.384,
-      9.01
+      1.526,
+      9.006
      ],
-     "z": 0.773,
+     "z": 0.473,
      "yaw": 0,
      "opts": {
       "frozen": true,
       "empty": true
      }
-    },
-    {
-     "id": "near",
-     "kind": "milk_churn",
-     "at": [
-      -0.24,
-      7.48
-     ],
-     "z": 0.06,
-     "yaw": 0,
-     "opts": {}
     }
    ],
    "narration": "So he pulled, and the whole drink came out in one piece.",
@@ -391,10 +393,10 @@
      "id": "drink",
      "kind": "soda_glass",
      "at": [
-      1.384,
-      9.01
+      1.526,
+      9.006
      ],
-     "z": 0.773,
+     "z": 0.473,
      "yaw": 0,
      "opts": {
       "frozen": true,

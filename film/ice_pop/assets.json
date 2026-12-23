@@ -10,7 +10,9 @@
     9.04
    ],
    "yaw": 0,
-   "opts": {},
+   "opts": {
+    "s": 0.5
+   },
    "decision": "REUSE",
    "source": "tools/period_assets.py / assets_lib.py"
   },
@@ -20,8 +22,8 @@
    "kind": "soda_glass",
    "location": "yard",
    "at": [
-    1.384,
-    9.01
+    1.526,
+    9.006
    ],
    "yaw": 0,
    "opts": {
@@ -41,7 +43,9 @@
     9.04
    ],
    "yaw": 0,
-   "opts": {},
+   "opts": {
+    "s": 0.5
+   },
    "decision": "REUSE",
    "source": "tools/period_assets.py / assets_lib.py"
   },
@@ -72,7 +76,9 @@
     9.04
    ],
    "yaw": 0,
-   "opts": {},
+   "opts": {
+    "s": 0.5
+   },
    "decision": "REUSE",
    "source": "tools/period_assets.py / assets_lib.py"
   },

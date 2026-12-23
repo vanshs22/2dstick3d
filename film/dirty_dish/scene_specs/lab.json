@@ -12,36 +12,36 @@
   "doctor": [
    [
     -1.47,
-    2.77,
+    2.05,
     0.0
    ],
    [
     -0.47,
-    3.27,
+    2.55,
     1.86
    ]
   ],
   "doctor#2": [
    [
     -0.173,
-    2.77,
+    2.05,
     0.0
    ],
    [
     0.867,
-    3.27,
+    2.55,
     1.86
    ]
   ],
   "helper": [
    [
     -1.47,
-    2.77,
+    2.05,
     0.0
    ],
    [
     -0.47,
-    3.27,
+    2.55,
     1.86
    ]
   ]
@@ -71,34 +71,22 @@
    "purpose": "oddity: One man never washed his dish, and it saved millions of lives.",
    "camera": {
     "loc": [
-     -0.408,
-     -0.426,
-     0.986
+     -1.073,
+     -0.26,
+     0.975
     ],
     "target": [
      -1.073,
-     2.701,
-     0.996
+     2.301,
+     0.983
     ],
     "lens": 24,
     "fstop": 5.6,
-    "focus": 3.503
+    "focus": 2.579
    },
    "faces": [],
    "also": [],
-   "assets": [
-    {
-     "id": "near",
-     "kind": "chair",
-     "at": [
-      -0.97,
-      0.26
-     ],
-     "z": 0.0,
-     "yaw": 0,
-     "opts": {}
-    }
-   ],
+   "assets": [],
    "narration": "One man never washed his dish, and it saved millions of lives.",
    "chars": [
     {
@@ -109,8 +97,13 @@
      "hands": {
       "R": [
        -1.415,
-       2.39,
+       2.3,
        0.936
+      ],
+      "L": [
+       -1.415,
+       2.14,
+       0.876
       ]
      },
      "grip": "open",
@@ -118,7 +111,7 @@
      "phase": "contact",
      "pos": [
       -0.97,
-      3.02,
+      2.3,
       0.0
      ],
      "face": [
@@ -136,12 +129,12 @@
    "camera": {
     "loc": [
      -0.368,
-     -0.346,
+     -1.066,
      0.99
     ],
     "target": [
      0.348,
-     3.026,
+     2.306,
      1.273
     ],
     "lens": 20,
@@ -155,10 +148,10 @@
    "assets": [
     {
      "id": "near",
-     "kind": "chair",
+     "kind": "cc0:wooden_crate_01",
      "at": [
-      0.59,
-      1.34
+      -0.37,
+      0.5
      ],
      "z": 0.0,
      "yaw": 0,
@@ -190,12 +183,12 @@
      },
      "pos": [
       0.347,
-      3.02,
+      2.3,
       0.0
      ],
      "face": [
       -1.335,
-      3.02
+      2.3
      ]
     }
    ]
@@ -207,34 +200,22 @@
    "purpose": "question: So how does a dirty dish save anybody?",
    "camera": {
     "loc": [
-     -0.408,
-     -0.426,
-     0.986
+     -1.073,
+     -0.26,
+     0.975
     ],
     "target": [
      -1.073,
-     2.701,
-     0.996
+     2.301,
+     0.983
     ],
     "lens": 24,
     "fstop": 5.6,
-    "focus": 3.484
+    "focus": 2.588
    },
    "faces": [],
    "also": [],
-   "assets": [
-    {
-     "id": "near",
-     "kind": "chair",
-     "at": [
-      -0.97,
-      0.26
-     ],
-     "z": 0.0,
-     "yaw": 0,
-     "opts": {}
-    }
-   ],
+   "assets": [],
    "narration": "So how does a dirty dish save anybody?",
    "chars": [
     {
@@ -245,7 +226,7 @@
      "hands": {
       "R": [
        -1.415,
-       2.39,
+       2.3,
        0.936
       ]
      },
@@ -254,7 +235,7 @@
      "phase": "contact",
      "pos": [
       -0.97,
-      3.02,
+      2.3,
       0.0
      ],
      "face": [
@@ -271,34 +252,22 @@
    "purpose": "echo: Millions of lives: all because one man never washed his dish.",
    "camera": {
     "loc": [
-     -0.408,
-     -0.426,
-     0.986
+     -1.073,
+     -0.26,
+     0.975
     ],
     "target": [
      -1.073,
-     2.701,
-     0.996
+     2.301,
+     0.983
     ],
     "lens": 24,
     "fstop": 5.6,
-    "focus": 3.503
+    "focus": 2.579
    },
    "faces": [],
    "also": [],
-   "assets": [
-    {
-     "id": "near",
-     "kind": "chair",
-     "at": [
-      -0.97,
-      0.26
-     ],
-     "z": 0.0,
-     "yaw": 0,
-     "opts": {}
-    }
-   ],
+   "assets": [],
    "narration": "Millions of lives: all because one man never washed his dish.",
    "chars": [
     {
@@ -309,8 +278,13 @@
      "hands": {
       "R": [
        -1.415,
-       2.39,
+       2.3,
        0.936
+      ],
+      "L": [
+       -1.415,
+       2.14,
+       0.876
       ]
      },
      "grip": "open",
@@ -318,7 +292,7 @@
      "phase": "contact",
      "pos": [
       -0.97,
-      3.02,
+      2.3,
       0.0
      ],
      "face": [

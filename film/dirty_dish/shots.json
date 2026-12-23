@@ -15,18 +15,18 @@
    "movement": "none",
    "camera": {
     "loc": [
-     -0.408,
-     -0.426,
-     0.986
+     -1.073,
+     -0.26,
+     0.975
     ],
     "tgt": [
      -1.073,
-     2.701,
-     0.996
+     2.301,
+     0.983
     ],
     "lens": 24,
     "fstop": 5.6,
-    "focus": 3.503
+    "focus": 2.579
    },
    "camera_notes": [],
    "characters": {
@@ -37,8 +37,13 @@
      "hands": {
       "R": [
        -1.415,
-       2.39,
+       2.3,
        0.936
+      ],
+      "L": [
+       -1.415,
+       2.14,
+       0.876
       ]
      },
      "grip": "open",
@@ -46,7 +51,7 @@
      "phase": "contact",
      "pos": [
       -0.97,
-      3.02,
+      2.3,
       0.0
      ],
      "face": [
@@ -69,34 +74,36 @@
     {
      "t": 0.0,
      "loc": [
-      -0.408,
-      -0.426,
-      0.986
+      -1.073,
+      -0.26,
+      0.975
      ],
      "tgt": [
       -1.073,
-      2.701,
-      0.996
+      2.301,
+      0.983
      ],
      "lens": 24.0,
-     "focus": 3.503,
-     "pull": false
+     "focus": 2.579,
+     "pull": false,
+     "on": "doctor"
     },
     {
      "t": 1.49,
      "loc": [
-      -0.909,
-      0.955,
-      1.649
+      -1.154,
+      0.802,
+      1.273
      ],
      "tgt": [
-      -1.545,
-      2.26,
-      0.941
+      -1.51,
+      2.23,
+      0.906
      ],
      "lens": 40.0,
-     "focus": 1.615,
-     "pull": false
+     "focus": 1.517,
+     "pull": false,
+     "on": "dish"
     }
    ],
    "settle": false,
@@ -118,19 +125,7 @@
    "talk": [],
    "audio_lead": 0.0,
    "camera_end": null,
-   "assets": [
-    {
-     "id": "near",
-     "kind": "chair",
-     "at": [
-      -0.97,
-      0.26
-     ],
-     "z": 0.0,
-     "yaw": 0,
-     "opts": {}
-    }
-   ],
+   "assets": [],
    "spoken": "One man never washed his dish, and it saved millions of lives.",
    "notice": "",
    "understand": "the doctor shoves a used dish across the bench and leaves it",
@@ -173,12 +168,12 @@
    "camera": {
     "loc": [
      -0.368,
-     -0.346,
+     -1.066,
      0.99
     ],
     "tgt": [
      0.348,
-     3.026,
+     2.306,
      1.273
     ],
     "lens": 20,
@@ -209,12 +204,12 @@
      },
      "pos": [
       0.347,
-      3.02,
+      2.3,
       0.0
      ],
      "face": [
       -1.335,
-      3.02
+      2.3
      ]
     }
    },
@@ -234,33 +229,35 @@
      "t": 0.0,
      "loc": [
       -0.368,
-      -0.346,
+      -1.066,
       0.99
      ],
      "tgt": [
       0.348,
-      3.026,
+      2.306,
       1.273
      ],
      "lens": 20.0,
      "focus": 3.452,
-     "pull": false
+     "pull": false,
+     "on": "doctor"
     },
     {
      "t": 2.09,
      "loc": [
-      -0.942,
-      1.37,
-      0.99
+      -1.39,
+      0.077,
+      0.952
      ],
      "tgt": [
-      0.347,
-      3.02,
+      0.258,
+      2.37,
       1.1
      ],
-     "lens": 20.0,
-     "focus": 2.112,
-     "pull": false
+     "lens": 28.0,
+     "focus": 2.839,
+     "pull": false,
+     "on": "doctor"
     }
    ],
    "settle": false,
@@ -273,10 +270,10 @@
    "assets": [
     {
      "id": "near",
-     "kind": "chair",
+     "kind": "cc0:wooden_crate_01",
      "at": [
-      0.59,
-      1.34
+      -0.37,
+      0.5
      ],
      "z": 0.0,
      "yaw": 0,
@@ -324,18 +321,18 @@
    "movement": "none",
    "camera": {
     "loc": [
-     -0.408,
-     -0.426,
-     0.986
+     -1.073,
+     -0.26,
+     0.975
     ],
     "tgt": [
      -1.073,
-     2.701,
-     0.996
+     2.301,
+     0.983
     ],
     "lens": 24,
     "fstop": 5.6,
-    "focus": 3.484
+    "focus": 2.588
    },
    "camera_notes": [],
    "characters": {
@@ -346,7 +343,7 @@
      "hands": {
       "R": [
        -1.415,
-       2.39,
+       2.3,
        0.936
       ]
      },
@@ -355,7 +352,7 @@
      "phase": "contact",
      "pos": [
       -0.97,
-      3.02,
+      2.3,
       0.0
      ],
      "face": [
@@ -378,34 +375,36 @@
     {
      "t": 0.0,
      "loc": [
-      -0.408,
-      -0.426,
-      0.986
+      -1.073,
+      -0.26,
+      0.975
      ],
      "tgt": [
       -1.073,
-      2.701,
-      0.996
+      2.301,
+      0.983
      ],
      "lens": 24.0,
-     "focus": 3.484,
-     "pull": false
+     "focus": 2.588,
+     "pull": false,
+     "on": "helper"
     },
     {
      "t": 0.59,
      "loc": [
-      -0.909,
-      0.955,
-      1.649
+      -1.163,
+      0.867,
+      1.036
      ],
      "tgt": [
-      -1.545,
+      -1.51,
       2.26,
-      0.941
+      0.936
      ],
      "lens": 40.0,
-     "focus": 1.615,
-     "pull": false
+     "focus": 1.439,
+     "pull": false,
+     "on": "dish"
     }
    ],
    "settle": false,
@@ -415,19 +414,7 @@
    "talk": [],
    "audio_lead": 0.0,
    "camera_end": null,
-   "assets": [
-    {
-     "id": "near",
-     "kind": "chair",
-     "at": [
-      -0.97,
-      0.26
-     ],
-     "z": 0.0,
-     "yaw": 0,
-     "opts": {}
-    }
-   ],
+   "assets": [],
    "spoken": "So how does a dirty dish save anybody?",
    "notice": "",
    "understand": "the helper pokes the dirty dish",
@@ -510,7 +497,8 @@
      ],
      "lens": 28.0,
      "focus": 1.282,
-     "pull": false
+     "pull": false,
+     "on": "dish"
     },
     {
      "t": 2.57,
@@ -526,7 +514,8 @@
      ],
      "lens": 28.0,
      "focus": 1.236,
-     "pull": false
+     "pull": false,
+     "on": "dish"
     }
    ],
    "settle": false,
@@ -776,7 +765,8 @@
      ],
      "lens": 35.0,
      "focus": 1.007,
-     "pull": false
+     "pull": false,
+     "on": "dish"
     },
     {
      "t": 1.126,
@@ -792,7 +782,8 @@
      ],
      "lens": 28.0,
      "focus": 1.204,
-     "pull": true
+     "pull": true,
+     "on": "dish"
     }
    ],
    "settle": false,
@@ -1137,7 +1128,8 @@
      ],
      "lens": 38.0,
      "focus": 2.453,
-     "pull": false
+     "pull": false,
+     "on": "wall"
     },
     {
      "t": 4.09,
@@ -1153,7 +1145,8 @@
      ],
      "lens": 40.0,
      "focus": 2.076,
-     "pull": false
+     "pull": false,
+     "on": "wall"
     }
    ],
    "settle": false,
@@ -1327,7 +1320,8 @@
      ],
      "lens": 32.0,
      "focus": 3.07,
-     "pull": false
+     "pull": false,
+     "on": "doctor"
     },
     {
      "t": 1.01,
@@ -1343,7 +1337,8 @@
      ],
      "lens": 24.0,
      "focus": 2.654,
-     "pull": true
+     "pull": true,
+     "on": "doctor"
     }
    ],
    "settle": false,
@@ -1482,7 +1477,8 @@
      ],
      "lens": 20.0,
      "focus": 5.298,
-     "pull": false
+     "pull": false,
+     "on": "bed"
     },
     {
      "t": 1.03,
@@ -1498,7 +1494,8 @@
      ],
      "lens": 20.0,
      "focus": 4.099,
-     "pull": false
+     "pull": false,
+     "on": "child"
     }
    ],
    "settle": false,
@@ -1644,7 +1641,8 @@
      ],
      "lens": 26.0,
      "focus": 4.487,
-     "pull": false
+     "pull": false,
+     "on": "child"
     },
     {
      "t": 0.5,
@@ -1660,7 +1658,8 @@
      ],
      "lens": 32.0,
      "focus": 3.212,
-     "pull": false
+     "pull": false,
+     "on": "child"
     }
    ],
    "settle": false,
@@ -1726,18 +1725,18 @@
    "movement": "none",
    "camera": {
     "loc": [
-     -0.408,
-     -0.426,
-     0.986
+     -1.073,
+     -0.26,
+     0.975
     ],
     "tgt": [
      -1.073,
-     2.701,
-     0.996
+     2.301,
+     0.983
     ],
     "lens": 24,
     "fstop": 5.6,
-    "focus": 3.503
+    "focus": 2.579
    },
    "camera_notes": [],
    "characters": {
@@ -1748,8 +1747,13 @@
      "hands": {
       "R": [
        -1.415,
-       2.39,
+       2.3,
        0.936
+      ],
+      "L": [
+       -1.415,
+       2.14,
+       0.876
       ]
      },
      "grip": "open",
@@ -1757,7 +1761,7 @@
      "phase": "contact",
      "pos": [
       -0.97,
-      3.02,
+      2.3,
       0.0
      ],
      "face": [
@@ -1780,34 +1784,36 @@
     {
      "t": 0.0,
      "loc": [
-      -0.408,
-      -0.426,
-      0.986
+      -1.073,
+      -0.26,
+      0.975
      ],
      "tgt": [
       -1.073,
-      2.701,
-      0.996
+      2.301,
+      0.983
      ],
      "lens": 24.0,
-     "focus": 3.503,
-     "pull": false
+     "focus": 2.579,
+     "pull": false,
+     "on": "doctor"
     },
     {
      "t": 2.41,
      "loc": [
-      -0.909,
-      0.955,
-      1.649
+      -1.154,
+      0.802,
+      1.273
      ],
      "tgt": [
-      -1.545,
-      2.26,
-      0.941
+      -1.51,
+      2.23,
+      0.906
      ],
      "lens": 40.0,
-     "focus": 1.615,
-     "pull": false
+     "focus": 1.517,
+     "pull": false,
+     "on": "dish"
     }
    ],
    "settle": true,
@@ -1828,19 +1834,7 @@
    "talk": [],
    "audio_lead": 0.0,
    "camera_end": null,
-   "assets": [
-    {
-     "id": "near",
-     "kind": "chair",
-     "at": [
-      -0.97,
-      0.26
-     ],
-     "z": 0.0,
-     "yaw": 0,
-     "opts": {}
-    }
-   ],
+   "assets": [],
    "spoken": "Millions of lives: all because one man never washed his dish.",
    "notice": "",
    "understand": "the doctor shoves a used dish across the bench and leaves it",

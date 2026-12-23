@@ -11,14 +11,14 @@
  "subjects": {
   "drink": [
    [
-    1.303,
-    8.929,
-    0.773
+    1.445,
+    8.924,
+    0.473
    ],
    [
-    1.466,
-    9.092,
-    1.146
+    1.608,
+    9.087,
+    0.846
    ]
   ]
  },
@@ -31,7 +31,9 @@
    ],
    "yaw": 0,
    "z": -0.007,
-   "opts": {},
+   "opts": {
+    "s": 0.5
+   },
    "subject": false,
    "clear": 0,
    "layer": "main_structures"
@@ -45,14 +47,14 @@
    "purpose": "worse: That night, the cold came down like a hammer. Nobody came back for the",
    "camera": {
     "loc": [
-     1.384,
-     8.019,
-     1.029
+     1.526,
+     8.015,
+     0.729
     ],
     "target": [
-     1.384,
-     9.01,
-     0.959
+     1.526,
+     9.006,
+     0.659
     ],
     "lens": 28,
     "fstop": 4,
@@ -65,10 +67,10 @@
      "id": "drink",
      "kind": "soda_glass",
      "at": [
-      1.384,
-      9.01
+      1.526,
+      9.006
      ],
-     "z": 0.773,
+     "z": 0.473,
      "yaw": 0,
      "opts": {
       "frozen": true,
