@@ -2,6 +2,13 @@
 
 One command turns a filled-in form into checked pictures: `skill/rick-stickman-3d/film3d/film.sh`. The one page to read: `skill/rick-stickman-blender/references/START_HERE.md`. For films written by hand: `references/WRITE_A_FILM.md`.
 
+## Director upgrade (Ice Pop, Dirty Dish)
+
+- Films are told in pictures: mould and ice grow in front of the viewer, before-and-after shots, a sickbed, a lick.
+- Hands stay within arm's reach of what they touch, hold a stick by the stick, keep one arm and one elbow bend for the whole shot, also when the body leans. Who walks stays in sight. Nobody bounces while pushing at a table.
+- Both films: previews with voice and sound, 0 final-check faults, 0 shake faults, 21 of 24 reference measures. Sound not heard by a person yet. Final GPU render waits for the owner's yes.
+- Still open: `test_auto_direct.test_story` fails on `mould_1928` shot 3 (score -0.62, wants > .3): the hand now reaches the dish, so the person is seen side-on. The old picture passed with a hand that stopped short. Ice Pop: the boy's head is cut at the top in two close shots; shot 3's camera path warns once.
+
 ## Implemented
 
 - Staging and camera choice against the real geometry (`studio/auto_direct.py`), several standing places tried per person.
