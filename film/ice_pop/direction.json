@@ -7,33 +7,8 @@
     "shot_001"
    ],
    "narrative_purpose": "show the task being done by a person",
-   "main_subject": "drink",
-   "visual_event": "a glass of red ice stands with a stick in it",
-   "required_characters": [
-    "boy"
-   ],
-   "required_objects": [
-    "drink"
-   ],
-   "environment": "morning",
-   "character_action": "boy: lookSide (surprised)",
-   "object_action": "a glass of red ice stands with a stick in it",
-   "camera_framing": "CU 40mm",
-   "camera_movement": "none",
-   "duration_s": 3.07,
-   "sound_event": "bright sting@0.2",
-   "transition": "cut",
-   "comparison": false
-  },
-  {
-   "i": 1,
-   "text": "He was eleven, and stirring himself a soda with a wooden stick.",
-   "shots": [
-    "shot_002"
-   ],
-   "narrative_purpose": "show the task being done by a person",
    "main_subject": "boy",
-   "visual_event": "the boy stirs a drink on a crate",
+   "visual_event": "the boy stirs a red drink with a stick",
    "required_characters": [
     "boy"
    ],
@@ -42,19 +17,19 @@
    ],
    "environment": "yard",
    "character_action": "boy: lean (happy)",
-   "object_action": "the boy stirs a drink on a crate",
+   "object_action": "the boy stirs a red drink with a stick",
    "camera_framing": "MWS 32mm",
    "camera_movement": "none",
-   "duration_s": 3.23,
-   "sound_event": "stir spoon@0.2; stir spoon@1.1",
-   "transition": "dissolve",
+   "duration_s": 3.07,
+   "sound_event": "bright sting@1.105",
+   "transition": "cut",
    "comparison": false
   },
   {
-   "i": 2,
-   "text": "Then he got bored and wandered off. So how does a forgotten drink end up in every freezer in the world?",
+   "i": 1,
+   "text": "He was eleven. He stirred himself a soda, got bored, and wandered off.",
    "shots": [
-    "shot_003"
+    "shot_002"
    ],
    "narrative_purpose": "show the task being done by a person",
    "main_subject": "boy#2",
@@ -66,46 +41,69 @@
    "environment": "yard",
    "character_action": "boy: walk (tired)",
    "object_action": "the boy walks off and leaves the glass behind",
-   "camera_framing": "WS 32mm",
+   "camera_framing": "EWS 22mm",
    "camera_movement": "none",
-   "duration_s": 5.07,
+   "duration_s": 3.75,
    "sound_event": "footsteps on grass@0.1",
    "transition": "dissolve",
+   "comparison": false
+  },
+  {
+   "i": 2,
+   "text": "So how does a forgotten drink end up in every freezer in the world?",
+   "shots": [
+    "shot_003",
+    "shot_004"
+   ],
+   "narrative_purpose": "show the task being done by a person",
+   "main_subject": "boy#2",
+   "visual_event": "the boy runs off to play / then the boy has forgotten the glass and laughs",
+   "required_characters": [
+    "boy"
+   ],
+   "required_objects": [],
+   "environment": "yard",
+   "character_action": "boy: run (happy)",
+   "object_action": "the boy runs off to play",
+   "camera_framing": "MWS 24mm -> MCU 32mm",
+   "camera_movement": "none -> none",
+   "duration_s": 3.2,
+   "sound_event": "running on grass@0.1",
+   "transition": "cut",
    "comparison": false
   },
   {
    "i": 3,
    "text": "That night, the cold came down like a hammer. Nobody came back for the glass.",
    "shots": [
-    "shot_004"
+    "shot_005"
    ],
    "narrative_purpose": "show the task being done by a person",
    "main_subject": "drink",
-   "visual_event": "the glass stands alone in the dark yard",
+   "visual_event": "the soda stands liquid in the dark yard, then ice bulges over the rim and frost covers the glass",
    "required_characters": [],
    "required_objects": [
     "drink"
    ],
    "environment": "night",
    "character_action": "none (insert / environment shot)",
-   "object_action": "the glass stands alone in the dark yard",
-   "camera_framing": "WS 20mm",
+   "object_action": "the soda stands liquid in the dark yard, then ice bulges over the rim and frost covers the glass",
+   "camera_framing": "MS 28mm",
    "camera_movement": "none",
    "duration_s": 4.21,
-   "sound_event": "room tone",
+   "sound_event": "steam hiss@1.84",
    "transition": "dissolve",
    "comparison": false
   },
   {
    "i": 4,
-   "text": "By morning, it was solid ice, with the stick stuck right in the middle.",
+   "text": "By morning, the stick was stuck. He tugged. Nothing.",
    "shots": [
-    "shot_005",
     "shot_006"
    ],
    "narrative_purpose": "show the task being done by a person",
    "main_subject": "boy",
-   "visual_event": "the boy finds the glass and his eyes widen / then ice stands over the rim round the stick",
+   "visual_event": "the boy tugs at the frozen stick",
    "required_characters": [
     "boy"
    ],
@@ -113,13 +111,13 @@
     "drink"
    ],
    "environment": "morning",
-   "character_action": "boy: lookSide (surprised)",
-   "object_action": "the boy finds the glass and his eyes widen",
-   "camera_framing": "MCU 24mm -> ECU 50mm",
-   "camera_movement": "none -> none",
-   "duration_s": 3.59,
-   "sound_event": "bright sting@0.2; one voice@0.15",
-   "transition": "cut",
+   "character_action": "boy: pull (worried)",
+   "object_action": "the boy tugs at the frozen stick",
+   "camera_framing": "MWS 18mm",
+   "camera_movement": "none",
+   "duration_s": 2.91,
+   "sound_event": "rope snap@1.048",
+   "transition": "dissolve",
    "comparison": false
   },
   {
@@ -130,7 +128,7 @@
    ],
    "narrative_purpose": "show the task being done by a person",
    "main_subject": "drink",
-   "visual_event": "the ice holds the stick tight",
+   "visual_event": "the ice holds the stick tight and the boy points at it",
    "required_characters": [
     "boy"
    ],
@@ -138,44 +136,70 @@
     "drink"
    ],
    "environment": "morning",
-   "character_action": "boy: think (surprised)",
-   "object_action": "the ice holds the stick tight",
+   "character_action": "boy: idle (surprised)",
+   "object_action": "the ice holds the stick tight and the boy points at it",
    "camera_framing": "MS 28mm",
    "camera_movement": "none",
    "duration_s": 3.92,
-   "sound_event": "room tone",
+   "sound_event": "sleeve whoosh@0.3",
    "transition": "dissolve",
    "comparison": false
   },
   {
    "i": 6,
-   "text": "So he pulled, and the whole drink came out in one piece. Then he licked it.",
+   "text": "So he pulled, and the whole drink came out in one piece.",
    "shots": [
-    "shot_008"
+    "shot_008",
+    "shot_009"
+   ],
+   "narrative_purpose": "show the task being done by a person",
+   "main_subject": "boy",
+   "visual_event": "the boy pulls at the stick with both hands / then the boy holds the ice up by its stick",
+   "required_characters": [
+    "boy"
+   ],
+   "required_objects": [
+    "drink"
+   ],
+   "environment": "morning",
+   "character_action": "boy: pull (worried)",
+   "object_action": "the boy pulls at the stick with both hands",
+   "camera_framing": "LOW 26mm -> MCU 45mm",
+   "camera_movement": "none -> none",
+   "duration_s": 3.02,
+   "sound_event": "big reveal@0.0; bright sting@0.15; wood creak@0.1",
+   "transition": "cut",
+   "comparison": true
+  },
+  {
+   "i": 7,
+   "text": "Then, he licked it.",
+   "shots": [
+    "shot_010"
    ],
    "narrative_purpose": "show the task being done by a person",
    "main_subject": "boy#2",
-   "visual_event": "the boy holds the ice up by its stick",
+   "visual_event": "the boy licks the ice on the stick",
    "required_characters": [
     "boy"
    ],
    "required_objects": [],
    "environment": "morning",
-   "character_action": "boy: idle (shock)",
-   "object_action": "the boy holds the ice up by its stick",
+   "character_action": "boy: idle (happy)",
+   "object_action": "the boy licks the ice on the stick",
    "camera_framing": "MCU 32mm",
    "camera_movement": "none",
-   "duration_s": 3.95,
-   "sound_event": "big reveal@0.0; bright sting@1.04",
-   "transition": "cut",
+   "duration_s": 1.0,
+   "sound_event": "big reveal@0.0; wet lick@0.3",
+   "transition": "dissolve",
    "comparison": false
   },
   {
-   "i": 7,
+   "i": 8,
    "text": "Years later, he named it after himself. His children had a better idea: \"It's Pop's sicle!\"",
    "shots": [
-    "shot_009",
-    "shot_010"
+    "shot_011",
+    "shot_012"
    ],
    "narrative_purpose": "show the task being done by a person",
    "main_subject": "son",
@@ -197,25 +221,27 @@
    "comparison": false
   },
   {
-   "i": 8,
-   "text": "The first dessert ever invented by not doing the dishes: all because a boy forgot to clean up.",
+   "i": 9,
+   "text": "Every freezer in the world: all because one boy forgot to clean up.",
    "shots": [
-    "shot_011"
+    "shot_013"
    ],
    "narrative_purpose": "show the task being done by a person",
-   "main_subject": "pop",
-   "visual_event": "the grown inventor holds up an ice pop",
+   "main_subject": "boy",
+   "visual_event": "the boy stirs a red drink with a stick",
    "required_characters": [
-    "pop"
+    "boy"
    ],
-   "required_objects": [],
-   "environment": "home",
-   "character_action": "pop: idle (proud)",
-   "object_action": "the grown inventor holds up an ice pop",
-   "camera_framing": "MCU 32mm",
+   "required_objects": [
+    "drink"
+   ],
+   "environment": "yard",
+   "character_action": "boy: lean (happy)",
+   "object_action": "the boy stirs a red drink with a stick",
+   "camera_framing": "MWS 32mm",
    "camera_movement": "none",
-   "duration_s": 5.07,
-   "sound_event": "sleeve whoosh@0.3",
+   "duration_s": 4.17,
+   "sound_event": "bright sting@3.26; stir spoon@0.2; stir spoon@1.1",
    "transition": "dissolve",
    "comparison": false
   }

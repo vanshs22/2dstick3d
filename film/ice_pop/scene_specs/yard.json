@@ -32,6 +32,18 @@
     9.319,
     1.32
    ]
+  ],
+  "boy#3": [
+   [
+    -0.916,
+    8.819,
+    0.463
+   ],
+   [
+    0.084,
+    9.319,
+    1.293
+   ]
   ]
  },
  "assets": [
@@ -56,7 +68,10 @@
    ],
    "yaw": 0,
    "z": 0.773,
-   "opts": {},
+   "opts": {
+    "frozen": false,
+    "empty": false
+   },
    "subject": false,
    "clear": 0,
    "layer": "main_structures"
@@ -64,10 +79,10 @@
  ],
  "shots": [
   {
-   "id": "shot_002",
+   "id": "shot_001",
    "shot": "MWS",
    "subject": "boy",
-   "purpose": "setup: He was eleven, and stirring himself a soda with a wooden stick.",
+   "purpose": "oddity: The ice pop was invented by a boy who forgot to clean up.",
    "camera": {
     "loc": [
      1.603,
@@ -85,20 +100,8 @@
    },
    "faces": [],
    "also": [],
-   "assets": [
-    {
-     "id": "near",
-     "kind": "milk_churn",
-     "at": [
-      0.72,
-      7.6
-     ],
-     "z": 0.028,
-     "yaw": 0,
-     "opts": {}
-    }
-   ],
-   "narration": "He was eleven, and stirring himself a soda with a wooden stick.",
+   "assets": [],
+   "narration": "The ice pop was invented by a boy who forgot to clean up.",
    "chars": [
     {
      "id": "boy",
@@ -128,31 +131,43 @@
    ]
   },
   {
-   "id": "shot_003",
-   "shot": "WS",
+   "id": "shot_002",
+   "shot": "EWS",
    "subject": "boy#2",
-   "purpose": "question: Then he got bored and wandered off. So how does a forgotten drink end ",
+   "purpose": "setup: He was eleven. He stirred himself a soda, got bored, and wandered off.",
    "camera": {
     "loc": [
-     -1.95,
-     5.625,
-     0.753
+     1.93,
+     3.799,
+     1.498
     ],
     "target": [
-     -0.414,
-     9.073,
-     0.922
+     -0.476,
+     9.203,
+     1.732
     ],
-    "lens": 32,
-    "fstop": 8,
-    "focus": 3.774
+    "lens": 22,
+    "fstop": 11,
+    "focus": 5.798
    },
    "faces": [],
    "also": [
     "boy"
    ],
-   "assets": [],
-   "narration": "Then he got bored and wandered off. So how does a forgotten drink end up in every freezer in the world?",
+   "assets": [
+    {
+     "id": "near",
+     "kind": "milk_churn",
+     "at": [
+      0.36,
+      5.92
+     ],
+     "z": 0.06,
+     "yaw": 0,
+     "opts": {}
+    }
+   ],
+   "narration": "He was eleven. He stirred himself a soda, got bored, and wandered off.",
    "chars": [
     {
      "id": "boy",
@@ -169,6 +184,172 @@
      "face": [
       -3.089,
       7.866
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_003",
+   "shot": "MWS",
+   "subject": "boy#2",
+   "purpose": "question: So how does a forgotten drink end up in every freezer in the world?",
+   "camera": {
+    "loc": [
+     -1.868,
+     7.071,
+     0.731
+    ],
+    "target": [
+     -0.322,
+     9.002,
+     0.739
+    ],
+    "lens": 24,
+    "fstop": 5.6,
+    "focus": 2.477
+   },
+   "faces": [],
+   "also": [
+    "boy"
+   ],
+   "assets": [
+    {
+     "id": "near",
+     "kind": "milk_churn",
+     "at": [
+      -0.72,
+      7.72
+     ],
+     "z": 0.029,
+     "yaw": 0,
+     "opts": {}
+    }
+   ],
+   "narration": "So how does a forgotten drink end up in every freezer in the world?",
+   "chars": [
+    {
+     "id": "boy",
+     "act": "run",
+     "expr": "happy",
+     "t": 0.2,
+     "action": "run",
+     "phase": "main",
+     "pos": [
+      -0.416,
+      9.069,
+      0.055
+     ],
+     "face": [
+      0.784,
+      6.469
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_004",
+   "shot": "MCU",
+   "subject": "boy#3",
+   "purpose": "question: So how does a forgotten drink end up in every freezer in the world?",
+   "camera": {
+    "loc": [
+     -1.718,
+     6.145,
+     0.71
+    ],
+    "target": [
+     -0.313,
+     9.023,
+     0.878
+    ],
+    "lens": 32,
+    "fstop": 3.2,
+    "focus": 3.208
+   },
+   "faces": [],
+   "also": [
+    "boy"
+   ],
+   "assets": [
+    {
+     "id": "near",
+     "kind": "milk_churn",
+     "at": [
+      -0.36,
+      7.6
+     ],
+     "z": 0.056,
+     "yaw": 0,
+     "opts": {}
+    }
+   ],
+   "narration": "So how does a forgotten drink end up in every freezer in the world?",
+   "chars": [
+    {
+     "id": "boy",
+     "act": "idle",
+     "expr": "happy",
+     "t": 0.1,
+     "pos": [
+      -0.416,
+      9.069,
+      0.055
+     ],
+     "face": [
+      0.784,
+      6.469
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_013",
+   "shot": "MWS",
+   "subject": "boy",
+   "purpose": "echo: Every freezer in the world: all because one boy forgot to clean up.",
+   "camera": {
+    "loc": [
+     1.603,
+     6.027,
+     0.733
+    ],
+    "target": [
+     0.963,
+     9.041,
+     0.727
+    ],
+    "lens": 32,
+    "fstop": 5.6,
+    "focus": 3.068
+   },
+   "faces": [],
+   "also": [],
+   "assets": [],
+   "narration": "Every freezer in the world: all because one boy forgot to clean up.",
+   "chars": [
+    {
+     "id": "boy",
+     "act": "lean",
+     "expr": "happy",
+     "roll": 6,
+     "hands": {
+      "R": [
+       1.303,
+       9.04,
+       0.773
+      ]
+     },
+     "grip": "fist",
+     "action": "operate",
+     "phase": "contact",
+     "pos": [
+      0.96,
+      9.04,
+      0.047
+     ],
+     "face": [
+      1.384,
+      9.01
      ]
     }
    ]

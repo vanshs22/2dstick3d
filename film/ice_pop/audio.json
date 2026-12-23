@@ -11,25 +11,25 @@
   {
    "i": 1,
    "t0": 3.069,
-   "t1": 6.253,
+   "t1": 6.766,
    "delivery": "calm, warm",
-   "emphasis": [],
-   "pause_after": 0.2
-  },
-  {
-   "i": 2,
-   "t0": 6.303,
-   "t1": 11.321,
-   "delivery": "curious, even",
    "emphasis": [
-    "So"
+    "He"
    ],
    "pause_after": 0.2
   },
   {
+   "i": 2,
+   "t0": 6.816,
+   "t1": 9.967,
+   "delivery": "curious, even",
+   "emphasis": [],
+   "pause_after": 0.2
+  },
+  {
    "i": 3,
-   "t0": 11.371,
-   "t1": 15.53,
+   "t0": 10.017,
+   "t1": 14.176,
    "delivery": "driving, faster",
    "emphasis": [
     "Nobody"
@@ -38,16 +38,19 @@
   },
   {
    "i": 4,
-   "t0": 15.58,
-   "t1": 19.117,
+   "t0": 14.226,
+   "t1": 17.088,
    "delivery": "driving, faster",
-   "emphasis": [],
+   "emphasis": [
+    "He",
+    "Nothing."
+   ],
    "pause_after": 0.2
   },
   {
    "i": 5,
-   "t0": 19.167,
-   "t1": 23.032,
+   "t0": 17.138,
+   "t1": 21.003,
    "delivery": "hushed, slow",
    "emphasis": [
     "The"
@@ -56,18 +59,24 @@
   },
   {
    "i": 6,
-   "t0": 23.082,
-   "t1": 26.986,
+   "t0": 21.053,
+   "t1": 24.02,
    "delivery": "hushed, slow",
-   "emphasis": [
-    "Then"
-   ],
+   "emphasis": [],
    "pause_after": 0.2
   },
   {
    "i": 7,
-   "t0": 27.036,
-   "t1": 31.77,
+   "t0": 24.07,
+   "t1": 25.021,
+   "delivery": "hushed, slow",
+   "emphasis": [],
+   "pause_after": 0.2
+  },
+  {
+   "i": 8,
+   "t0": 25.071,
+   "t1": 29.805,
    "delivery": "hushed, slow",
    "emphasis": [
     "His",
@@ -76,9 +85,9 @@
    "pause_after": 0.2
   },
   {
-   "i": 8,
-   "t0": 31.82,
-   "t1": 36.385,
+   "i": 9,
+   "t0": 29.855,
+   "t1": 33.526,
    "delivery": "curious, even",
    "emphasis": [],
    "pause_after": 0.2
@@ -93,65 +102,76 @@
    ],
    [
     3.069,
-    6.303,
+    6.816,
     2
    ],
    [
-    6.303,
-    11.371,
+    6.816,
+    8.126,
     3
    ],
    [
-    11.371,
-    15.58,
+    8.126,
+    10.017,
+    3
+   ],
+   [
+    10.017,
+    14.226,
     1
    ],
    [
-    15.58,
-    16.69,
+    14.226,
+    17.138,
     4
    ],
    [
-    16.69,
-    19.167,
-    4
-   ],
-   [
-    19.167,
-    23.082,
+    17.138,
+    21.053,
     2
    ],
    [
-    23.082,
-    27.036,
+    21.053,
+    22.063,
     5
    ],
    [
-    27.036,
-    30.686,
+    22.063,
+    24.07,
+    5
+   ],
+   [
+    24.07,
+    25.071,
     3
    ],
    [
-    30.686,
-    31.82,
-    3
+    25.071,
+    28.721,
+    4
    ],
    [
-    31.82,
-    36.89,
+    28.721,
+    29.855,
+    4
+   ],
+   [
+    29.855,
+    34.03,
     4
    ]
   ],
-  "answer": 23.082,
+  "answer": 21.053,
   "mood": "playful",
   "direction": "sparse strings under narration, tempo follows tension; drop out for the reveal line",
   "tension_curve": [
    0.0,
-   0.25,
-   0.48,
-   0.69,
-   0.85,
-   0.95,
+   0.22,
+   0.43,
+   0.62,
+   0.78,
+   0.9,
+   0.97,
    1.0,
    1,
    0.55
@@ -166,66 +186,101 @@
  "events": [
   {
    "shot": "shot_001",
-   "t": 0.2,
+   "t": 1.1,
    "sound": "bright sting",
-   "why": "a glass of red ice stands with a stick in it",
+   "why": "the boy stirs a red drink with a stick",
    "level_db": -12
   },
   {
    "shot": "shot_002",
-   "t": 3.27,
-   "sound": "stir spoon",
-   "why": "the boy stirs a drink on a crate",
-   "level_db": -12
-  },
-  {
-   "shot": "shot_002",
-   "t": 4.17,
-   "sound": "stir spoon",
-   "why": "the boy stirs a drink on a crate",
-   "level_db": -18
-  },
-  {
-   "shot": "shot_003",
-   "t": 6.4,
+   "t": 3.17,
    "sound": "footsteps on grass",
    "why": "the boy walks off and leaves the glass behind",
    "level_db": -12
   },
   {
+   "shot": "shot_003",
+   "t": 6.92,
+   "sound": "running on grass",
+   "why": "the boy runs off to play",
+   "level_db": -12
+  },
+  {
    "shot": "shot_005",
-   "t": 15.73,
-   "sound": "one voice",
-   "why": "the boy finds the glass and his eyes widen",
+   "t": 11.86,
+   "sound": "steam hiss",
+   "why": "the soda stands liquid in the dark yard, then ice bulges over the rim and frost ",
    "level_db": -12
   },
   {
    "shot": "shot_006",
-   "t": 16.89,
-   "sound": "bright sting",
-   "why": "ice stands over the rim round the stick",
+   "t": 15.27,
+   "sound": "rope snap",
+   "why": "the boy tugs at the frozen stick",
+   "level_db": -12
+  },
+  {
+   "shot": "shot_007",
+   "t": 17.44,
+   "sound": "sleeve whoosh",
+   "why": "the ice holds the stick tight and the boy points at it",
    "level_db": -12
   },
   {
    "shot": "shot_008",
-   "t": 23.08,
+   "t": 21.15,
+   "sound": "wood creak",
+   "why": "the boy pulls at the stick with both hands",
+   "level_db": -12
+  },
+  {
+   "shot": "shot_009",
+   "t": 22.06,
    "sound": "big reveal",
    "why": "the boy holds the ice up by its stick",
    "level_db": -12
   },
   {
-   "shot": "shot_008",
-   "t": 24.12,
+   "shot": "shot_009",
+   "t": 22.21,
    "sound": "bright sting",
    "why": "the boy holds the ice up by its stick",
    "level_db": -18
   },
   {
-   "shot": "shot_011",
-   "t": 32.12,
-   "sound": "sleeve whoosh",
-   "why": "the grown inventor holds up an ice pop",
+   "shot": "shot_010",
+   "t": 24.07,
+   "sound": "big reveal",
+   "why": "the boy licks the ice on the stick",
    "level_db": -12
+  },
+  {
+   "shot": "shot_010",
+   "t": 24.37,
+   "sound": "wet lick",
+   "why": "the boy licks the ice on the stick",
+   "level_db": -18
+  },
+  {
+   "shot": "shot_013",
+   "t": 30.05,
+   "sound": "stir spoon",
+   "why": "the boy stirs a red drink with a stick",
+   "level_db": -12
+  },
+  {
+   "shot": "shot_013",
+   "t": 30.96,
+   "sound": "stir spoon",
+   "why": "the boy stirs a red drink with a stick",
+   "level_db": -18
+  },
+  {
+   "shot": "shot_013",
+   "t": 33.12,
+   "sound": "bright sting",
+   "why": "the boy stirs a red drink with a stick",
+   "level_db": -18
   }
  ],
  "transitions": [
@@ -236,43 +291,49 @@
    "shot": "shot_002"
   },
   {
-   "at": 6.303,
+   "at": 6.816,
    "kind": "dissolve",
    "sound": "soft low swell",
    "shot": "shot_003"
   },
   {
-   "at": 11.371,
-   "kind": "dissolve",
-   "sound": "soft low swell",
-   "shot": "shot_004"
-  },
-  {
-   "at": 15.58,
+   "at": 10.017,
    "kind": "dissolve",
    "sound": "soft low swell",
    "shot": "shot_005"
   },
   {
-   "at": 19.167,
+   "at": 14.226,
+   "kind": "dissolve",
+   "sound": "soft low swell",
+   "shot": "shot_006"
+  },
+  {
+   "at": 17.138,
    "kind": "dissolve",
    "sound": "soft low swell",
    "shot": "shot_007"
   },
   {
-   "at": 27.036,
+   "at": 24.07,
    "kind": "dissolve",
    "sound": "soft low swell",
-   "shot": "shot_009"
+   "shot": "shot_010"
   },
   {
-   "at": 31.82,
+   "at": 25.071,
    "kind": "dissolve",
    "sound": "soft low swell",
    "shot": "shot_011"
+  },
+  {
+   "at": 29.855,
+   "kind": "dissolve",
+   "sound": "soft low swell",
+   "shot": "shot_013"
   }
  ],
  "ducking": "music and ambience duck 9 dB while narration plays; sfx peaks kept under narration level",
  "subtitle_sync": "subtitles.json words are narration word timestamps",
- "total_s": 36.89
+ "total_s": 34.03
 }

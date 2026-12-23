@@ -19,7 +19,7 @@ ACTIONS = {
  'point': A(ph=(A(act='idle', hands=_h([.12, .62])), A(act='point', t=.3), A(act='point', t=.6), A(act='talk')), grip='point'),
  'grab': A(ph=(A(act='idle', hands=_h([.05, .58])), A(act='idle', hands=_h([.28, .7])), A(act='idle', hands='R', grip='fist'), A(act='idle', hands=_h([.18, .72]))), target=True, first='open'),
  'carry': A(ph=(A(act='crouch', t=.4, hands=_h([.2, .3], [.02, .3])), A(act='idle', hands=_h([.22, .55], [-.02, .55])), A(act='walk', t=.25, hands=_h([.22, .6], [-.02, .6])), A(act='walk', t=.6, hands=_h([.22, .6], [-.02, .6]))), both=True),
- 'push': A(ph=(A(act='idle', roll=-4, hands=_h([.15, .65], [.1, .6])), A(act='push', t=.3), A(act='push', t=.6, hands='B'), A(act='push', t=.9)), target=True, both=True, grip='open'),
+ 'push': A(ph=(A(act='idle', roll=-4, hands=_h([.15, .65], [.1, .6])), A(act='push', t=.3, hands='B'), A(act='push', t=.6, hands='B'), A(act='push', t=.9, hands='B')), target=True, both=True, grip='open'),
  'pull': A(ph=(A(act='idle', roll=5, hands='B'), A(act='pull', t=.3, roll=-6, hands='B'), A(act='pull', t=.6, roll=-12, hands='B'), A(act='idle', roll=-5, hands='B')), target=True, both=True),
  'open': A(ph=(A(act='idle', hands=_h([.15, .6])), A(act='lean', hands='R'), A(act='idle', roll=-5, hands='R'), A(act='present')), target=True),
  'close': A(ph=(A(act='present'), A(act='idle', hands='R'), A(act='lean', hands='R'), A(act='idle')), target=True),

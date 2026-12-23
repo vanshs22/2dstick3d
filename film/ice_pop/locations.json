@@ -39,7 +39,10 @@
     ],
     "z": 0.773,
     "yaw": 0,
-    "opts": {},
+    "opts": {
+     "frozen": false,
+     "empty": false
+    },
     "location": "yard"
    }
   ],
@@ -67,6 +70,18 @@
      0.084,
      9.319,
      1.32
+    ]
+   ],
+   "boy#3": [
+    [
+     -0.916,
+     8.819,
+     0.463
+    ],
+    [
+     0.084,
+     9.319,
+     1.293
     ]
    ]
   }
@@ -101,21 +116,24 @@
     "yaw": 0,
     "opts": {},
     "location": "night"
-   },
+   }
+  ],
+  "states": [
    {
     "id": "drink",
     "kind": "soda_glass",
+    "location": "night",
     "at": [
-     1.384,
-     9.01
+     0,
+     0
     ],
-    "z": 0.773,
-    "yaw": 0,
-    "opts": {},
-    "location": "night"
+    "opts": {
+     "frozen": false,
+     "empty": false
+    },
+    "need": "drink"
    }
   ],
-  "states": [],
   "subjects": {
    "drink": [
     [
@@ -161,24 +179,37 @@
     "yaw": 0,
     "opts": {},
     "location": "morning"
-   },
+   }
+  ],
+  "states": [
    {
     "id": "drink",
     "kind": "soda_glass",
+    "location": "morning",
     "at": [
-     1.384,
-     9.01
+     0,
+     0
     ],
-    "z": 0.773,
-    "yaw": 0,
     "opts": {
-     "frozen": true
+     "frozen": true,
+     "empty": false
     },
-    "location": "morning"
+    "need": "drink"
    }
   ],
-  "states": [],
   "subjects": {
+   "boy": [
+    [
+     0.46,
+     8.79,
+     0.047
+    ],
+    [
+     1.46,
+     9.29,
+     1.312
+    ]
+   ],
    "drink": [
     [
      1.303,
@@ -189,18 +220,6 @@
      1.466,
      9.092,
      1.146
-    ]
-   ],
-   "boy": [
-    [
-     0.22,
-     8.43,
-     0.439
-    ],
-    [
-     1.22,
-     8.93,
-     1.269
     ]
    ],
    "boy#2": [
@@ -261,18 +280,6 @@
      0.55,
      2.46,
      1.262
-    ]
-   ],
-   "pop": [
-    [
-     -0.45,
-     1.96,
-     0.624
-    ],
-    [
-     0.55,
-     2.46,
-     1.844
     ]
    ]
   }

@@ -32,24 +32,12 @@
     2.46,
     1.262
    ]
-  ],
-  "pop": [
-   [
-    -0.45,
-    1.96,
-    0.624
-   ],
-   [
-    0.55,
-    2.46,
-    1.844
-   ]
   ]
  },
  "assets": [],
  "shots": [
   {
-   "id": "shot_009",
+   "id": "shot_011",
    "shot": "TWO",
    "subject": "son",
    "purpose": "after: Years later, he named it after himself. His children had a better idea",
@@ -145,7 +133,7 @@
    ]
   },
   {
-   "id": "shot_010",
+   "id": "shot_012",
    "shot": "MCU",
    "subject": "son#2",
    "purpose": "after: Years later, he named it after himself. His children had a better idea",
@@ -198,63 +186,6 @@
      "face": [
       -0.67,
       2.33
-     ]
-    }
-   ]
-  },
-  {
-   "id": "shot_011",
-   "shot": "MCU",
-   "subject": "pop",
-   "purpose": "echo: The first dessert ever invented by not doing the dishes: all because a",
-   "camera": {
-    "loc": [
-     0.05,
-     -0.58,
-     1.088
-    ],
-    "target": [
-     -0.048,
-     2.21,
-     1.234
-    ],
-    "lens": 32,
-    "fstop": 3.2,
-    "focus": 2.798
-   },
-   "faces": [],
-   "also": [],
-   "assets": [],
-   "narration": "The first dessert ever invented by not doing the dishes: all because a boy forgot to clean up.",
-   "chars": [
-    {
-     "id": "pop",
-     "act": "idle",
-     "expr": "proud",
-     "hands": {
-      "R": {
-       "local": [
-        0.34,
-        1.05
-       ]
-      }
-     },
-     "grip": "fist",
-     "held": {
-      "kind": "ice_pop",
-      "hand": "R",
-      "deg": 0
-     },
-     "action": "hold_up",
-     "phase": "main",
-     "pos": [
-      0.05,
-      2.21,
-      0.024
-     ],
-     "face": [
-      -1.15,
-      -0.39
      ]
     }
    ]

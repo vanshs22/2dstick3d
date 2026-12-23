@@ -9,6 +9,18 @@
  ],
  "samples": 24,
  "subjects": {
+  "boy": [
+   [
+    0.46,
+    8.79,
+    0.047
+   ],
+   [
+    1.46,
+    9.29,
+    1.312
+   ]
+  ],
   "drink": [
    [
     1.303,
@@ -19,18 +31,6 @@
     1.466,
     9.092,
     1.146
-   ]
-  ],
-  "boy": [
-   [
-    0.22,
-    8.43,
-    0.439
-   ],
-   [
-    1.22,
-    8.93,
-    1.269
    ]
   ],
   "boy#2": [
@@ -59,164 +59,74 @@
    "subject": false,
    "clear": 0,
    "layer": "main_structures"
-  },
-  {
-   "kind": "soda_glass",
-   "at": [
-    1.384,
-    9.01
-   ],
-   "yaw": 0,
-   "z": 0.773,
-   "opts": {
-    "frozen": true
-   },
-   "subject": false,
-   "clear": 0,
-   "layer": "main_structures"
   }
  ],
  "shots": [
   {
-   "id": "shot_001",
-   "shot": "CU",
-   "subject": "drink",
-   "purpose": "oddity: The ice pop was invented by a boy who forgot to clean up.",
-   "camera": {
-    "loc": [
-     1.384,
-     7.995,
-     1.03
-    ],
-    "target": [
-     1.384,
-     9.01,
-     0.959
-    ],
-    "lens": 40,
-    "fstop": 2.8,
-    "focus": 1.017
-   },
-   "faces": [],
-   "also": [
-    "boy"
-   ],
-   "assets": [],
-   "narration": "The ice pop was invented by a boy who forgot to clean up.",
-   "chars": [
-    {
-     "id": "boy",
-     "act": "lookSide",
-     "expr": "surprised",
-     "t": 0.3,
-     "action": "look",
-     "phase": "main",
-     "pos": [
-      0.72,
-      8.68,
-      0.031
-     ],
-     "face": [
-      1.384,
-      9.01
-     ]
-    }
-   ]
-  },
-  {
-   "id": "shot_005",
-   "shot": "MCU",
+   "id": "shot_006",
+   "shot": "MWS",
    "subject": "boy",
-   "purpose": "worse: By morning, it was solid ice, with the stick stuck right in the middle",
+   "purpose": "worse: By morning, the stick was stuck. He tugged. Nothing.",
    "camera": {
     "loc": [
-     2.496,
-     8.103,
-     0.886
+     2.09,
+     7.488,
+     0.881
     ],
     "target": [
-     0.747,
-     8.763,
-     0.854
+     0.96,
+     9.045,
+     0.732
     ],
-    "lens": 24,
-    "fstop": 3.2,
-    "focus": 1.867
+    "lens": 18,
+    "fstop": 5.6,
+    "focus": 2.031
    },
    "faces": [],
    "also": [],
    "assets": [
     {
-     "id": "near",
-     "kind": "milk_churn",
+     "id": "drink",
+     "kind": "soda_glass",
      "at": [
-      1.32,
-      8.08
-     ],
-     "z": 0.05,
-     "yaw": 0,
-     "opts": {}
-    }
-   ],
-   "narration": "By morning, it was solid ice, with the stick stuck right in the middle.",
-   "chars": [
-    {
-     "id": "boy",
-     "act": "lookSide",
-     "expr": "surprised",
-     "t": 0.3,
-     "action": "look",
-     "phase": "main",
-     "pos": [
-      0.72,
-      8.68,
-      0.031
-     ],
-     "face": [
       1.384,
       9.01
-     ]
+     ],
+     "z": 0.773,
+     "yaw": 0,
+     "opts": {
+      "frozen": true,
+      "empty": false
+     }
     }
-   ]
-  },
-  {
-   "id": "shot_006",
-   "shot": "ECU",
-   "subject": "drink",
-   "purpose": "worse: By morning, it was solid ice, with the stick stuck right in the middle",
-   "camera": {
-    "loc": [
-     1.384,
-     8.105,
-     1.185
-    ],
-    "target": [
-     1.384,
-     9.01,
-     0.959
-    ],
-    "lens": 50,
-    "fstop": 4,
-    "focus": 0.933
-   },
-   "faces": [],
-   "also": [
-    "boy"
    ],
-   "assets": [],
-   "narration": "By morning, it was solid ice, with the stick stuck right in the middle.",
+   "narration": "By morning, the stick was stuck. He tugged. Nothing.",
    "chars": [
     {
      "id": "boy",
-     "act": "lookSide",
-     "expr": "surprised",
-     "t": 0.3,
-     "action": "look",
-     "phase": "main",
+     "act": "pull",
+     "expr": "worried",
+     "t": 0.6,
+     "roll": -12,
+     "hands": {
+      "R": [
+       1.303,
+       9.04,
+       0.773
+      ],
+      "L": [
+       1.303,
+       9.2,
+       0.713
+      ]
+     },
+     "grip": "fist",
+     "action": "pull",
+     "phase": "contact",
      "pos": [
-      0.72,
-      8.68,
-      0.031
+      0.96,
+      9.04,
+      0.047
      ],
      "face": [
       1.384,
@@ -232,9 +142,9 @@
    "purpose": "you_see: You see, freezing water grips wood like glue. The stick had become a h",
    "camera": {
     "loc": [
-     1.384,
-     8.019,
-     1.029
+     1.787,
+     8.107,
+     1.206
     ],
     "target": [
      1.384,
@@ -243,24 +153,49 @@
     ],
     "lens": 28,
     "fstop": 4,
-    "focus": 0.993
+    "focus": 1.019
    },
    "faces": [],
    "also": [
     "boy"
    ],
-   "assets": [],
+   "assets": [
+    {
+     "id": "drink",
+     "kind": "soda_glass",
+     "at": [
+      1.384,
+      9.01
+     ],
+     "z": 0.773,
+     "yaw": 0,
+     "opts": {
+      "frozen": true,
+      "empty": false
+     }
+    }
+   ],
    "narration": "You see, freezing water grips wood like glue. The stick had become a handle.",
    "chars": [
     {
      "id": "boy",
-     "act": "think",
+     "act": "idle",
      "expr": "surprised",
-     "t": 0.4,
+     "t": 0.3,
+     "action": "point",
+     "phase": "main",
+     "hands": {
+      "R": [
+       1.313,
+       9.015,
+       0.919
+      ]
+     },
+     "grip": "point",
      "pos": [
-      0.72,
-      8.68,
-      0.031
+      0.96,
+      9.04,
+      0.047
      ],
      "face": [
       1.384,
@@ -271,9 +206,167 @@
   },
   {
    "id": "shot_008",
+   "shot": "LOW",
+   "subject": "boy",
+   "purpose": "answer: So he pulled, and the whole drink came out in one piece.",
+   "camera": {
+    "loc": [
+     2.041,
+     6.619,
+     0.448
+    ],
+    "target": [
+     0.968,
+     9.028,
+     0.832
+    ],
+    "lens": 26,
+    "fstop": 7,
+    "focus": 2.769
+   },
+   "faces": [],
+   "also": [],
+   "assets": [
+    {
+     "id": "drink",
+     "kind": "soda_glass",
+     "at": [
+      1.384,
+      9.01
+     ],
+     "z": 0.773,
+     "yaw": 0,
+     "opts": {
+      "frozen": true,
+      "empty": false
+     }
+    }
+   ],
+   "narration": "So he pulled, and the whole drink came out in one piece.",
+   "chars": [
+    {
+     "id": "boy",
+     "act": "pull",
+     "expr": "worried",
+     "t": 0.6,
+     "roll": -12,
+     "hands": {
+      "R": [
+       1.303,
+       9.04,
+       0.773
+      ],
+      "L": [
+       1.303,
+       9.2,
+       0.713
+      ]
+     },
+     "grip": "fist",
+     "action": "pull",
+     "phase": "contact",
+     "pos": [
+      0.96,
+      9.04,
+      0.047
+     ],
+     "face": [
+      1.384,
+      9.01
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_009",
    "shot": "MCU",
    "subject": "boy#2",
-   "purpose": "answer: So he pulled, and the whole drink came out in one piece. Then he licke",
+   "purpose": "answer: So he pulled, and the whole drink came out in one piece.",
+   "camera": {
+    "loc": [
+     -2.505,
+     6.244,
+     0.649
+    ],
+    "target": [
+     0.67,
+     8.963,
+     0.868
+    ],
+    "lens": 45,
+    "fstop": 3.2,
+    "focus": 4.186
+   },
+   "faces": [],
+   "also": [
+    "boy"
+   ],
+   "assets": [
+    {
+     "id": "drink",
+     "kind": "soda_glass",
+     "at": [
+      1.384,
+      9.01
+     ],
+     "z": 0.773,
+     "yaw": 0,
+     "opts": {
+      "frozen": true,
+      "empty": true
+     }
+    },
+    {
+     "id": "near",
+     "kind": "milk_churn",
+     "at": [
+      -0.24,
+      7.48
+     ],
+     "z": 0.06,
+     "yaw": 0,
+     "opts": {}
+    }
+   ],
+   "narration": "So he pulled, and the whole drink came out in one piece.",
+   "chars": [
+    {
+     "id": "boy",
+     "act": "idle",
+     "expr": "grin",
+     "hands": {
+      "R": {
+       "local": [
+        0.34,
+        1.05
+       ]
+      }
+     },
+     "grip": "fist",
+     "held": {
+      "kind": "ice_pop",
+      "hand": "R",
+      "deg": 0
+     },
+     "action": "hold_up",
+     "phase": "main",
+     "pos": [
+      0.6,
+      9.04,
+      0.045
+     ],
+     "face": [
+      -0.6,
+      6.44
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shot_010",
+   "shot": "MCU",
+   "subject": "boy#2",
+   "purpose": "after: Then, he licked it.",
    "camera": {
     "loc": [
      -1.28,
@@ -293,18 +386,33 @@
    "also": [
     "boy"
    ],
-   "assets": [],
-   "narration": "So he pulled, and the whole drink came out in one piece. Then he licked it.",
+   "assets": [
+    {
+     "id": "drink",
+     "kind": "soda_glass",
+     "at": [
+      1.384,
+      9.01
+     ],
+     "z": 0.773,
+     "yaw": 0,
+     "opts": {
+      "frozen": true,
+      "empty": true
+     }
+    }
+   ],
+   "narration": "Then, he licked it.",
    "chars": [
     {
      "id": "boy",
      "act": "idle",
-     "expr": "shock",
+     "expr": "happy",
      "hands": {
       "R": {
        "local": [
-        0.34,
-        1.05
+        0.22,
+        0.74
        ]
       }
      },
@@ -312,9 +420,9 @@
      "held": {
       "kind": "ice_pop",
       "hand": "R",
-      "deg": 0
+      "deg": -14
      },
-     "action": "hold_up",
+     "action": "lick",
      "phase": "main",
      "pos": [
       0.6,

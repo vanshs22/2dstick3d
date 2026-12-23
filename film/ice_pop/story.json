@@ -52,138 +52,12 @@
    "energy": 4,
    "shots": [
     {
-     "event": "a glass of red ice stands with a stick in it",
+     "event": "the boy stirs a red drink with a stick",
      "sfx": [
-      "bright sting@0.2"
+      "bright sting@hit"
      ],
-     "understand": "a glass of red ice stands with a stick in it",
+     "understand": "the boy stirs a red drink with a stick",
      "role": "oddity",
-     "shot": "CU",
-     "loc": "morning",
-     "subject": "drink",
-     "agent": "boy",
-     "object": "drink",
-     "cam": {
-      "loc": [
-       1.384,
-       7.995,
-       1.03
-      ],
-      "target": [
-       1.384,
-       9.01,
-       0.959
-      ],
-      "lens": 40,
-      "fstop": 2.8,
-      "focus_on": [
-       1.384,
-       9.01,
-       0.959
-      ]
-     },
-     "path": [
-      {
-       "size": "CU",
-       "focus": "drink",
-       "cam": {
-        "loc": [
-         1.384,
-         7.995,
-         1.03
-        ],
-        "target": [
-         1.384,
-         9.01,
-         0.959
-        ],
-        "lens": 40.0,
-        "focus_on": [
-         1.384,
-         9.01,
-         0.959
-        ]
-       }
-      },
-      {
-       "size": "MWS",
-       "focus": "boy",
-       "at": 7,
-       "pull": true,
-       "cam": {
-        "loc": [
-         2.622,
-         5.114,
-         0.734
-        ],
-        "target": [
-         0.84,
-         8.767,
-         1.074
-        ],
-        "lens": 32.0,
-        "focus_on": [
-         0.72,
-         8.68,
-         0.895
-        ]
-       }
-      }
-     ],
-     "fx": [
-      {
-       "kind": "glint",
-       "t": 0.25,
-       "on": "drink",
-       "pos": [
-        1.384,
-        9.01,
-        1.052
-       ]
-      }
-     ],
-     "to": null,
-     "move": "none",
-     "people": {
-      "boy": {
-       "expr": "surprised",
-       "act": "lookSide",
-       "t": 0.3,
-       "action": "look",
-       "phase": "main",
-       "pos": [
-        0.72,
-        8.68,
-        0.031
-       ],
-       "face": [
-        1.384,
-        9.01
-       ]
-      }
-     },
-     "assets": [],
-     "act": "lookSide",
-     "expr": "surprised"
-    }
-   ],
-   "place": "morning",
-   "loc": "morning"
-  },
-  {
-   "s": 1,
-   "intent": "process",
-   "energy": 2,
-   "shots": [
-    {
-     "event": "the boy stirs a drink on a crate",
-     "sfx": [
-      "stir spoon@0.2",
-      "stir spoon@1.1"
-     ],
-     "transition": "dissolve",
-     "understand": "the boy stirs a drink on a crate",
-     "role": "setup",
      "shot": "MWS",
      "loc": "yard",
      "subject": "boy",
@@ -234,7 +108,7 @@
       {
        "size": "CU",
        "focus": "drink",
-       "at": 6,
+       "at": 7,
        "pull": false,
        "cam": {
         "loc": [
@@ -256,7 +130,19 @@
        }
       }
      ],
-     "fx": [],
+     "fx": [
+      {
+       "kind": "glint",
+       "t": "hit",
+       "on": "drink",
+       "power": 1.18,
+       "pos": [
+        1.384,
+        9.01,
+        1.052
+       ]
+      }
+     ],
      "to": null,
      "move": "none",
      "people": {
@@ -285,19 +171,7 @@
        ]
       }
      },
-     "assets": [
-      {
-       "id": "near",
-       "kind": "milk_churn",
-       "at": [
-        0.72,
-        7.6
-       ],
-       "z": 0.028,
-       "yaw": 0,
-       "opts": {}
-      }
-     ],
+     "assets": [],
      "act": "lean",
      "expr": "happy"
     }
@@ -306,9 +180,9 @@
    "loc": "yard"
   },
   {
-   "s": 2,
+   "s": 1,
    "intent": "process",
-   "energy": 3,
+   "energy": 2,
    "shots": [
     {
      "event": "the boy walks off and leaves the glass behind",
@@ -317,25 +191,25 @@
      ],
      "transition": "dissolve",
      "understand": "the boy walks off and leaves the glass behind",
-     "role": "question",
-     "shot": "WS",
+     "role": "setup",
+     "shot": "EWS",
      "loc": "yard",
      "subject": "boy#2",
      "agent": "boy",
      "object": null,
      "cam": {
       "loc": [
-       -1.95,
-       5.625,
-       0.753
+       1.93,
+       3.799,
+       1.498
       ],
       "target": [
-       -0.414,
-       9.073,
-       0.922
+       -0.476,
+       9.203,
+       1.732
       ],
-      "lens": 32,
-      "fstop": 8,
+      "lens": 22,
+      "fstop": 11,
       "focus_on": [
        -0.416,
        9.069,
@@ -344,20 +218,20 @@
      },
      "path": [
       {
-       "size": "WS",
+       "size": "EWS",
        "focus": "boy",
        "cam": {
         "loc": [
-         -1.95,
-         5.625,
-         0.753
+         1.93,
+         3.799,
+         1.498
         ],
         "target": [
-         -0.414,
-         9.073,
-         0.922
+         -0.476,
+         9.203,
+         1.732
         ],
-        "lens": 32.0,
+        "lens": 22.0,
         "focus_on": [
          -0.416,
          9.069,
@@ -368,17 +242,17 @@
       {
        "size": "MS",
        "focus": "boy",
-       "at": 8,
+       "at": 5,
        "pull": false,
        "cam": {
         "loc": [
-         -2.12,
+         1.288,
          6.808,
          0.852
         ],
         "target": [
-         -0.326,
-         9.001,
+         -0.416,
+         9.069,
          0.803
         ],
         "lens": 28.0,
@@ -391,25 +265,25 @@
       },
       {
        "size": "CU",
-       "focus": "boy",
-       "at": 15,
+       "focus": "drink",
+       "at": 9,
        "pull": false,
        "cam": {
         "loc": [
-         -2.019,
-         5.469,
-         0.732
+         1.349,
+         7.993,
+         1.03
         ],
         "target": [
-         -0.416,
-         9.069,
-         0.939
+         1.384,
+         9.01,
+         0.959
         ],
         "lens": 40.0,
         "focus_on": [
-         -0.416,
-         9.069,
-         0.919
+         1.384,
+         9.01,
+         0.959
         ]
        }
       }
@@ -435,9 +309,188 @@
        ]
       }
      },
-     "assets": [],
+     "assets": [
+      {
+       "id": "near",
+       "kind": "milk_churn",
+       "at": [
+        0.36,
+        5.92
+       ],
+       "z": 0.06,
+       "yaw": 0,
+       "opts": {}
+      }
+     ],
      "act": "walk",
      "expr": "tired"
+    }
+   ],
+   "loc": null
+  },
+  {
+   "s": 2,
+   "intent": "process",
+   "energy": 3,
+   "shots": [
+    {
+     "event": "the boy runs off to play",
+     "sfx": [
+      "running on grass@0.1"
+     ],
+     "transition": "dissolve",
+     "understand": "the boy runs off to play",
+     "role": "question",
+     "shot": "MWS",
+     "loc": "yard",
+     "subject": "boy#2",
+     "agent": "boy",
+     "object": null,
+     "cam": {
+      "loc": [
+       -1.868,
+       7.071,
+       0.731
+      ],
+      "target": [
+       -0.322,
+       9.002,
+       0.739
+      ],
+      "lens": 24,
+      "fstop": 5.6,
+      "focus_on": [
+       -0.416,
+       9.069,
+       0.919
+      ]
+     },
+     "path": null,
+     "fx": [
+      {
+       "kind": "dust",
+       "t": 0.15,
+       "on": "boy",
+       "power": 0.6,
+       "pos": [
+        -0.416,
+        9.069,
+        0.919
+       ]
+      }
+     ],
+     "to": null,
+     "move": "none",
+     "people": {
+      "boy": {
+       "expr": "happy",
+       "act": "run",
+       "t": 0.2,
+       "action": "run",
+       "phase": "main",
+       "pos": [
+        -0.416,
+        9.069,
+        0.055
+       ],
+       "face": [
+        0.784,
+        6.469
+       ]
+      }
+     },
+     "assets": [
+      {
+       "id": "near",
+       "kind": "milk_churn",
+       "at": [
+        -0.72,
+        7.72
+       ],
+       "z": 0.029,
+       "yaw": 0,
+       "opts": {}
+      }
+     ],
+     "act": "run",
+     "expr": "happy"
+    },
+    {
+     "event": "the boy has forgotten the glass and laughs",
+     "at": 7,
+     "sfx": [],
+     "understand": "the boy runs off to play",
+     "role": "question",
+     "shot": "MCU",
+     "loc": "yard",
+     "subject": "boy#3",
+     "agent": "boy",
+     "object": null,
+     "cam": {
+      "loc": [
+       -1.718,
+       6.145,
+       0.71
+      ],
+      "target": [
+       -0.313,
+       9.023,
+       0.878
+      ],
+      "lens": 32,
+      "fstop": 3.2,
+      "focus_on": [
+       -0.416,
+       9.069,
+       0.919
+      ]
+     },
+     "path": null,
+     "fx": [
+      {
+       "kind": "sweat",
+       "t": 0.1,
+       "on": "boy",
+       "pos": [
+        -0.416,
+        9.069,
+        0.919
+       ]
+      }
+     ],
+     "to": null,
+     "move": "none",
+     "people": {
+      "boy": {
+       "expr": "happy",
+       "act": "idle",
+       "t": 0.1,
+       "pos": [
+        -0.416,
+        9.069,
+        0.055
+       ],
+       "face": [
+        0.784,
+        6.469
+       ]
+      }
+     },
+     "assets": [
+      {
+       "id": "near",
+       "kind": "milk_churn",
+       "at": [
+        -0.36,
+        7.6
+       ],
+       "z": 0.056,
+       "yaw": 0,
+       "opts": {}
+      }
+     ],
+     "act": "idle",
+     "expr": "happy"
     }
    ],
    "loc": null
@@ -448,326 +501,17 @@
    "energy": 1,
    "shots": [
     {
-     "event": "the glass stands alone in the dark yard",
-     "sfx": [],
+     "event": "the soda stands liquid in the dark yard, then ice bulges over the rim and frost covers the glass",
+     "sfx": [
+      "steam hiss@#8"
+     ],
      "transition": "dissolve",
-     "understand": "the glass stands alone in the dark yard",
+     "understand": "the soda stands liquid in the dark yard",
      "role": "worse",
-     "shot": "WS",
+     "shot": "MS",
      "loc": "night",
      "subject": "drink",
      "agent": null,
-     "object": "drink",
-     "cam": {
-      "loc": [
-       1.384,
-       8.217,
-       1.015
-      ],
-      "target": [
-       1.384,
-       9.016,
-       1.038
-      ],
-      "lens": 20,
-      "fstop": 8,
-      "focus_on": [
-       1.384,
-       9.01,
-       0.959
-      ]
-     },
-     "path": [
-      {
-       "size": "WS",
-       "focus": "drink",
-       "cam": {
-        "loc": [
-         1.384,
-         8.217,
-         1.015
-        ],
-        "target": [
-         1.384,
-         9.016,
-         1.038
-        ],
-        "lens": 20.0,
-        "focus_on": [
-         1.384,
-         9.012,
-         1.038
-        ]
-       }
-      },
-      {
-       "size": "MS",
-       "focus": "drink",
-       "at": 8,
-       "pull": false,
-       "cam": {
-        "loc": [
-         0.938,
-         8.095,
-         1.03
-        ],
-        "target": [
-         1.384,
-         9.01,
-         0.959
-        ],
-        "lens": 28.0,
-        "focus_on": [
-         1.384,
-         9.01,
-         0.959
-        ]
-       }
-      }
-     ],
-     "fx": [
-      {
-       "kind": "snow",
-       "t": 0,
-       "pos": [
-        1.384,
-        8.657,
-        1.5
-       ]
-      }
-     ],
-     "to": null,
-     "move": "none",
-     "people": {},
-     "assets": [],
-     "act": "stand",
-     "expr": "neutral"
-    }
-   ],
-   "place": "night",
-   "loc": "night"
-  },
-  {
-   "s": 4,
-   "intent": "process",
-   "energy": 4,
-   "shots": [
-    {
-     "event": "the boy finds the glass and his eyes widen",
-     "sfx": [
-      "one voice@0.15"
-     ],
-     "transition": "dissolve",
-     "understand": "the boy finds the glass and his eyes widen",
-     "role": "worse",
-     "shot": "MCU",
-     "loc": "morning",
-     "subject": "boy",
-     "agent": "boy",
-     "object": null,
-     "cam": {
-      "loc": [
-       2.496,
-       8.103,
-       0.886
-      ],
-      "target": [
-       0.747,
-       8.763,
-       0.854
-      ],
-      "lens": 24,
-      "fstop": 3.2,
-      "focus_on": [
-       0.72,
-       8.68,
-       0.895
-      ]
-     },
-     "path": null,
-     "fx": [
-      {
-       "kind": "shock",
-       "t": 0.15,
-       "on": "boy",
-       "pos": [
-        0.72,
-        8.68,
-        0.995
-       ]
-      }
-     ],
-     "to": null,
-     "move": "none",
-     "people": {
-      "boy": {
-       "expr": "surprised",
-       "act": "lookSide",
-       "t": 0.3,
-       "action": "look",
-       "phase": "main",
-       "pos": [
-        0.72,
-        8.68,
-        0.031
-       ],
-       "face": [
-        1.384,
-        9.01
-       ]
-      }
-     },
-     "assets": [
-      {
-       "id": "near",
-       "kind": "milk_churn",
-       "at": [
-        1.32,
-        8.08
-       ],
-       "z": 0.05,
-       "yaw": 0,
-       "opts": {}
-      }
-     ],
-     "act": "lookSide",
-     "expr": "surprised"
-    },
-    {
-     "event": "ice stands over the rim round the stick",
-     "at": 5,
-     "sfx": [
-      "bright sting@0.2"
-     ],
-     "understand": "the boy finds the glass and his eyes widen",
-     "role": "worse",
-     "shot": "ECU",
-     "loc": "morning",
-     "subject": "drink",
-     "agent": "boy",
-     "object": "drink",
-     "cam": {
-      "loc": [
-       1.384,
-       8.105,
-       1.185
-      ],
-      "target": [
-       1.384,
-       9.01,
-       0.959
-      ],
-      "lens": 50,
-      "fstop": 4,
-      "focus_on": [
-       1.384,
-       9.01,
-       0.959
-      ]
-     },
-     "path": [
-      {
-       "size": "ECU",
-       "focus": "drink",
-       "cam": {
-        "loc": [
-         1.384,
-         8.105,
-         1.185
-        ],
-        "target": [
-         1.384,
-         9.01,
-         0.959
-        ],
-        "lens": 50.0,
-        "focus_on": [
-         1.384,
-         9.01,
-         0.959
-        ]
-       }
-      },
-      {
-       "size": "MS",
-       "focus": "drink",
-       "at": 9,
-       "pull": true,
-       "cam": {
-        "loc": [
-         1.158,
-         8.029,
-         1.03
-        ],
-        "target": [
-         1.384,
-         9.01,
-         0.959
-        ],
-        "lens": 28.0,
-        "focus_on": [
-         1.384,
-         9.01,
-         0.959
-        ]
-       }
-      }
-     ],
-     "fx": [
-      {
-       "kind": "glint",
-       "t": 0.25,
-       "on": "drink",
-       "pos": [
-        1.384,
-        9.01,
-        1.052
-       ]
-      }
-     ],
-     "to": null,
-     "move": "none",
-     "people": {
-      "boy": {
-       "expr": "surprised",
-       "act": "lookSide",
-       "t": 0.3,
-       "action": "look",
-       "phase": "main",
-       "pos": [
-        0.72,
-        8.68,
-        0.031
-       ],
-       "face": [
-        1.384,
-        9.01
-       ]
-      }
-     },
-     "assets": [],
-     "act": "lookSide",
-     "expr": "surprised"
-    }
-   ],
-   "place": "morning",
-   "loc": "morning"
-  },
-  {
-   "s": 5,
-   "intent": "process",
-   "energy": 2,
-   "shots": [
-    {
-     "event": "the ice holds the stick tight",
-     "sfx": [],
-     "transition": "dissolve",
-     "understand": "the ice holds the stick tight",
-     "role": "you_see",
-     "shot": "MS",
-     "loc": "morning",
-     "subject": "drink",
-     "agent": "boy",
      "object": "drink",
      "cam": {
       "loc": [
@@ -814,13 +558,307 @@
       {
        "size": "CU",
        "focus": "drink",
+       "at": 12,
+       "pull": false,
+       "cam": {
+        "loc": [
+         0.927,
+         8.073,
+         1.032
+        ],
+        "target": [
+         1.384,
+         9.01,
+         0.959
+        ],
+        "lens": 40.0,
+        "focus_on": [
+         1.384,
+         9.01,
+         0.959
+        ]
+       }
+      }
+     ],
+     "fx": [
+      {
+       "kind": "steam",
+       "t": "#8",
+       "on": "drink",
+       "power": 0.82,
+       "pos": [
+        1.384,
+        9.01,
+        1.146
+       ]
+      }
+     ],
+     "to": null,
+     "move": "none",
+     "people": {},
+     "assets": [
+      {
+       "id": "drink",
+       "kind": "soda_glass",
+       "at": [
+        1.384,
+        9.01
+       ],
+       "z": 0.773,
+       "yaw": 0,
+       "opts": {
+        "frozen": true,
+        "empty": false
+       },
+       "clock": "s",
+       "moves": [
+        [
+         0,
+         {
+          "frozen": false
+         }
+        ],
+        [
+         "#8",
+         {},
+         0.3,
+         "in"
+        ]
+       ]
+      }
+     ],
+     "act": "stand",
+     "expr": "neutral"
+    }
+   ],
+   "place": "night",
+   "loc": "night"
+  },
+  {
+   "s": 4,
+   "intent": "process",
+   "energy": 4,
+   "shots": [
+    {
+     "event": "the boy tugs at the frozen stick",
+     "sfx": [
+      "rope snap@hit"
+     ],
+     "transition": "dissolve",
+     "understand": "the boy tugs at the frozen stick",
+     "role": "worse",
+     "shot": "MWS",
+     "loc": "morning",
+     "subject": "boy",
+     "agent": "boy",
+     "object": "drink",
+     "cam": {
+      "loc": [
+       2.09,
+       7.488,
+       0.881
+      ],
+      "target": [
+       0.96,
+       9.045,
+       0.732
+      ],
+      "lens": 18,
+      "fstop": 5.6,
+      "focus_on": [
+       0.78,
+       9.04,
+       0.911
+      ]
+     },
+     "path": [
+      {
+       "size": "MWS",
+       "focus": "boy",
+       "cam": {
+        "loc": [
+         2.09,
+         7.488,
+         0.881
+        ],
+        "target": [
+         0.96,
+         9.045,
+         0.732
+        ],
+        "lens": 18.0,
+        "focus_on": [
+         0.78,
+         9.04,
+         0.911
+        ]
+       }
+      },
+      {
+       "size": "CU",
+       "focus": "drink",
+       "at": 7,
+       "pull": false,
+       "cam": {
+        "loc": [
+         1.774,
+         8.046,
+         1.032
+        ],
+        "target": [
+         1.384,
+         9.01,
+         0.959
+        ],
+        "lens": 40.0,
+        "focus_on": [
+         1.384,
+         9.01,
+         0.959
+        ]
+       }
+      }
+     ],
+     "fx": [
+      {
+       "kind": "debris",
+       "t": "hit",
+       "on": "drink",
+       "power": 1.18,
+       "pos": [
+        1.384,
+        9.01,
+        1.146
+       ]
+      }
+     ],
+     "to": null,
+     "move": "none",
+     "people": {
+      "boy": {
+       "expr": "worried",
+       "act": "pull",
+       "t": 0.6,
+       "roll": -12,
+       "hands": {
+        "R": [
+         1.303,
+         9.04,
+         0.773
+        ],
+        "L": [
+         1.303,
+         9.2,
+         0.713
+        ]
+       },
+       "grip": "fist",
+       "action": "pull",
+       "phase": "contact",
+       "pos": [
+        0.96,
+        9.04,
+        0.047
+       ],
+       "face": [
+        1.384,
+        9.01
+       ]
+      }
+     },
+     "assets": [
+      {
+       "id": "drink",
+       "kind": "soda_glass",
+       "at": [
+        1.384,
+        9.01
+       ],
+       "z": 0.773,
+       "yaw": 0,
+       "opts": {
+        "frozen": true,
+        "empty": false
+       }
+      }
+     ],
+     "act": "pull",
+     "expr": "worried"
+    }
+   ],
+   "place": "morning",
+   "loc": "morning"
+  },
+  {
+   "s": 5,
+   "intent": "process",
+   "energy": 2,
+   "shots": [
+    {
+     "event": "the ice holds the stick tight and the boy points at it",
+     "sfx": [
+      "sleeve whoosh@0.3"
+     ],
+     "transition": "dissolve",
+     "understand": "the ice holds the stick tight and the boy points at it",
+     "role": "you_see",
+     "shot": "MS",
+     "loc": "morning",
+     "subject": "drink",
+     "agent": "boy",
+     "object": "drink",
+     "cam": {
+      "loc": [
+       1.787,
+       8.107,
+       1.206
+      ],
+      "target": [
+       1.384,
+       9.01,
+       0.959
+      ],
+      "lens": 28,
+      "fstop": 4,
+      "focus_on": [
+       1.384,
+       9.01,
+       0.959
+      ]
+     },
+     "path": [
+      {
+       "size": "MS",
+       "focus": "drink",
+       "cam": {
+        "loc": [
+         1.787,
+         8.107,
+         1.206
+        ],
+        "target": [
+         1.384,
+         9.01,
+         0.959
+        ],
+        "lens": 28.0,
+        "focus_on": [
+         1.384,
+         9.01,
+         0.959
+        ]
+       }
+      },
+      {
+       "size": "CU",
+       "focus": "drink",
        "at": 3,
        "pull": false,
        "cam": {
         "loc": [
-         1.152,
-         8.005,
-         1.031
+         1.687,
+         8.02,
+         1.032
         ],
         "target": [
          1.384,
@@ -842,20 +880,20 @@
        "pull": true,
        "cam": {
         "loc": [
-         2.622,
-         5.114,
-         0.734
+         1.666,
+         6.739,
+         0.932
         ],
         "target": [
-         0.84,
-         8.767,
-         1.074
+         0.961,
+         9.045,
+         0.729
         ],
-        "lens": 32.0,
+        "lens": 24.0,
         "focus_on": [
-         0.72,
-         8.68,
-         0.895
+         0.96,
+         9.04,
+         0.911
         ]
        }
       }
@@ -866,12 +904,22 @@
      "people": {
       "boy": {
        "expr": "surprised",
-       "act": "think",
-       "t": 0.4,
+       "act": "idle",
+       "t": 0.3,
+       "action": "point",
+       "phase": "main",
+       "hands": {
+        "R": [
+         1.313,
+         9.015,
+         0.919
+        ]
+       },
+       "grip": "point",
        "pos": [
-        0.72,
-        8.68,
-        0.031
+        0.96,
+        9.04,
+        0.047
        ],
        "face": [
         1.384,
@@ -879,8 +927,23 @@
        ]
       }
      },
-     "assets": [],
-     "act": "think",
+     "assets": [
+      {
+       "id": "drink",
+       "kind": "soda_glass",
+       "at": [
+        1.384,
+        9.01
+       ],
+       "z": 0.773,
+       "yaw": 0,
+       "opts": {
+        "frozen": true,
+        "empty": false
+       }
+      }
+     ],
+     "act": "idle",
      "expr": "surprised"
     }
    ],
@@ -892,14 +955,266 @@
    "energy": 5,
    "shots": [
     {
-     "event": "the boy holds the ice up by its stick",
+     "event": "the boy pulls at the stick with both hands",
      "sfx": [
-      "big reveal@0",
-      "bright sting@#5"
+      "wood creak@0.1"
      ],
      "transition": "cut",
-     "understand": "the boy holds the ice up by its stick",
+     "understand": "the boy pulls at the stick with both hands",
      "role": "answer",
+     "shot": "LOW",
+     "loc": "morning",
+     "subject": "boy",
+     "agent": "boy",
+     "object": "drink",
+     "cam": {
+      "loc": [
+       2.041,
+       6.619,
+       0.448
+      ],
+      "target": [
+       0.968,
+       9.028,
+       0.832
+      ],
+      "lens": 26,
+      "fstop": 7,
+      "focus_on": [
+       0.78,
+       9.04,
+       0.911
+      ]
+     },
+     "path": null,
+     "fx": [],
+     "to": null,
+     "move": "none",
+     "people": {
+      "boy": {
+       "expr": "worried",
+       "act": "pull",
+       "t": 0.6,
+       "roll": -12,
+       "hands": {
+        "R": [
+         1.303,
+         9.04,
+         0.773
+        ],
+        "L": [
+         1.303,
+         9.2,
+         0.713
+        ]
+       },
+       "grip": "fist",
+       "action": "pull",
+       "phase": "contact",
+       "pos": [
+        0.96,
+        9.04,
+        0.047
+       ],
+       "face": [
+        1.384,
+        9.01
+       ]
+      }
+     },
+     "assets": [
+      {
+       "id": "drink",
+       "kind": "soda_glass",
+       "at": [
+        1.384,
+        9.01
+       ],
+       "z": 0.773,
+       "yaw": 0,
+       "opts": {
+        "frozen": true,
+        "empty": false
+       }
+      }
+     ],
+     "act": "pull",
+     "expr": "worried"
+    },
+    {
+     "event": "the boy holds the ice up by its stick",
+     "at": 5,
+     "sfx": [
+      "big reveal@0",
+      "bright sting@0.15"
+     ],
+     "understand": "the boy pulls at the stick with both hands",
+     "role": "answer",
+     "shot": "MCU",
+     "loc": "morning",
+     "subject": "boy#2",
+     "agent": "boy",
+     "object": null,
+     "cam": {
+      "loc": [
+       -2.505,
+       6.244,
+       0.649
+      ],
+      "target": [
+       0.67,
+       8.963,
+       0.868
+      ],
+      "lens": 45,
+      "fstop": 3.2,
+      "focus_on": [
+       0.6,
+       9.04,
+       0.909
+      ]
+     },
+     "path": [
+      {
+       "size": "MCU",
+       "focus": "boy",
+       "cam": {
+        "loc": [
+         -2.505,
+         6.244,
+         0.649
+        ],
+        "target": [
+         0.67,
+         8.963,
+         0.868
+        ],
+        "lens": 45.0,
+        "focus_on": [
+         0.6,
+         9.04,
+         0.909
+        ]
+       }
+      },
+      {
+       "size": "MWS",
+       "focus": "boy",
+       "at": 9,
+       "pull": true,
+       "cam": {
+        "loc": [
+         -1.275,
+         8.0,
+         0.715
+        ],
+        "target": [
+         0.649,
+         8.953,
+         0.722
+        ],
+        "lens": 24.0,
+        "focus_on": [
+         0.6,
+         9.04,
+         0.909
+        ]
+       }
+      }
+     ],
+     "fx": [
+      {
+       "kind": "glint",
+       "t": 0.15,
+       "on": "drink",
+       "power": 1.2999999999999998,
+       "pos": [
+        1.384,
+        9.01,
+        0.953
+       ]
+      }
+     ],
+     "to": null,
+     "move": "none",
+     "people": {
+      "boy": {
+       "expr": "grin",
+       "act": "idle",
+       "hands": {
+        "R": {
+         "local": [
+          0.34,
+          1.05
+         ]
+        }
+       },
+       "grip": "fist",
+       "held": {
+        "kind": "ice_pop",
+        "hand": "R",
+        "deg": 0
+       },
+       "action": "hold_up",
+       "phase": "main",
+       "pos": [
+        0.6,
+        9.04,
+        0.045
+       ],
+       "face": [
+        -0.6,
+        6.44
+       ]
+      }
+     },
+     "assets": [
+      {
+       "id": "drink",
+       "kind": "soda_glass",
+       "at": [
+        1.384,
+        9.01
+       ],
+       "z": 0.773,
+       "yaw": 0,
+       "opts": {
+        "frozen": true,
+        "empty": true
+       }
+      },
+      {
+       "id": "near",
+       "kind": "milk_churn",
+       "at": [
+        -0.24,
+        7.48
+       ],
+       "z": 0.06,
+       "yaw": 0,
+       "opts": {}
+      }
+     ],
+     "act": "idle",
+     "expr": "grin"
+    }
+   ],
+   "loc": null
+  },
+  {
+   "s": 7,
+   "intent": "process",
+   "energy": 3,
+   "shots": [
+    {
+     "event": "the boy licks the ice on the stick",
+     "sfx": [
+      "big reveal@0",
+      "wet lick@0.3"
+     ],
+     "transition": "dissolve",
+     "understand": "the boy licks the ice on the stick",
+     "role": "after",
      "shot": "MCU",
      "loc": "morning",
      "subject": "boy#2",
@@ -950,18 +1265,18 @@
       {
        "size": "MWS",
        "focus": "boy",
-       "at": 8,
+       "at": 2,
        "pull": true,
        "cam": {
         "loc": [
-         -0.852,
-         7.042,
-         0.721
+         -1.178,
+         7.494,
+         0.719
         ],
         "target": [
-         0.507,
-         9.109,
-         0.729
+         0.601,
+         9.041,
+         0.726
         ],
         "lens": 24.0,
         "focus_on": [
@@ -975,9 +1290,8 @@
      "fx": [
       {
        "kind": "glint",
-       "t": "#5",
+       "t": 0.4,
        "on": "hit",
-       "power": 1.2999999999999998,
        "pos": [
         0.6,
         9.04,
@@ -989,13 +1303,13 @@
      "move": "none",
      "people": {
       "boy": {
-       "expr": "shock",
+       "expr": "happy",
        "act": "idle",
        "hands": {
         "R": {
          "local": [
-          0.34,
-          1.05
+          0.22,
+          0.74
          ]
         }
        },
@@ -1003,9 +1317,9 @@
        "held": {
         "kind": "ice_pop",
         "hand": "R",
-        "deg": 0
+        "deg": -14
        },
-       "action": "hold_up",
+       "action": "lick",
        "phase": "main",
        "pos": [
         0.6,
@@ -1018,17 +1332,32 @@
        ]
       }
      },
-     "assets": [],
+     "assets": [
+      {
+       "id": "drink",
+       "kind": "soda_glass",
+       "at": [
+        1.384,
+        9.01
+       ],
+       "z": 0.773,
+       "yaw": 0,
+       "opts": {
+        "frozen": true,
+        "empty": true
+       }
+      }
+     ],
      "act": "idle",
-     "expr": "shock"
+     "expr": "happy"
     }
    ],
    "loc": null
   },
   {
-   "s": 7,
+   "s": 8,
    "intent": "process",
-   "energy": 3,
+   "energy": 4,
    "shots": [
     {
      "event": "his son speaks up beside his sister",
@@ -1211,87 +1540,89 @@
    "loc": "home"
   },
   {
-   "s": 8,
+   "s": 9,
    "intent": "process",
    "energy": 4,
    "shots": [
     {
-     "event": "the grown inventor holds up an ice pop",
+     "event": "the boy stirs a red drink with a stick",
      "settle": true,
      "sfx": [
-      "sleeve whoosh@0.3"
+      "stir spoon@0.2",
+      "stir spoon@1.1",
+      "bright sting@#12"
      ],
      "transition": "dissolve",
-     "understand": "the grown inventor holds up an ice pop",
+     "understand": "the boy stirs a red drink with a stick",
      "role": "echo",
-     "shot": "MCU",
-     "loc": "home",
-     "subject": "pop",
-     "agent": "pop",
-     "object": null,
+     "shot": "MWS",
+     "loc": "yard",
+     "subject": "boy",
+     "agent": "boy",
+     "object": "drink",
      "cam": {
       "loc": [
-       0.05,
-       -0.58,
-       1.088
+       1.603,
+       6.027,
+       0.733
       ],
       "target": [
-       -0.048,
-       2.21,
-       1.234
+       0.963,
+       9.041,
+       0.727
       ],
       "lens": 32,
-      "fstop": 3.2,
+      "fstop": 5.6,
       "focus_on": [
-       0.05,
-       2.21,
-       1.294
+       1.05,
+       9.04,
+       0.911
       ]
      },
      "path": [
       {
-       "size": "MCU",
-       "focus": "pop",
+       "size": "MWS",
+       "focus": "boy",
        "cam": {
         "loc": [
-         0.05,
-         -0.58,
-         1.088
+         1.603,
+         6.027,
+         0.733
         ],
         "target": [
-         -0.048,
-         2.21,
-         1.234
+         0.963,
+         9.041,
+         0.727
         ],
         "lens": 32.0,
         "focus_on": [
-         0.05,
-         2.21,
-         1.294
+         1.05,
+         9.04,
+         0.911
         ]
        }
       },
       {
-       "size": "WS",
-       "focus": "pop",
-       "at": 9,
-       "pull": true,
+       "size": "CU",
+       "focus": "drink",
+       "at": 8,
+       "pull": false,
        "cam": {
         "loc": [
-         -0.725,
-         -1.145,
-         1.014
+         1.841,
+         8.073,
+         1.032
         ],
         "target": [
-         0.051,
-         2.216,
-         1.297
+         1.384,
+         9.01,
+         0.959
         ],
-        "lens": 20.0,
+        "lens": 40.0,
         "focus_on": [
-         0.05,
-         2.21,
-         1.294
+         1.384,
+         9.01,
+         0.959
         ]
        }
       }
@@ -1299,54 +1630,50 @@
      "fx": [
       {
        "kind": "glint",
-       "t": "#17",
-       "on": "hit",
+       "t": "#12",
+       "on": "drink",
        "pos": [
-        0.05,
-        2.21,
-        1.539
+        1.384,
+        9.01,
+        1.052
        ]
       }
      ],
      "to": null,
      "move": "none",
      "people": {
-      "pop": {
-       "expr": "proud",
-       "act": "idle",
+      "boy": {
+       "expr": "happy",
+       "act": "lean",
+       "roll": 6,
        "hands": {
-        "R": {
-         "local": [
-          0.34,
-          1.05
-         ]
-        }
+        "R": [
+         1.303,
+         9.04,
+         0.773
+        ]
        },
        "grip": "fist",
-       "held": {
-        "kind": "ice_pop",
-        "hand": "R",
-        "deg": 0
-       },
-       "action": "hold_up",
-       "phase": "main",
+       "action": "operate",
+       "phase": "contact",
        "pos": [
-        0.05,
-        2.21,
-        0.024
+        0.96,
+        9.04,
+        0.047
        ],
        "face": [
-        -1.15,
-        -0.39
+        1.384,
+        9.01
        ]
       }
      },
      "assets": [],
-     "act": "idle",
-     "expr": "proud"
+     "act": "lean",
+     "expr": "happy"
     }
    ],
-   "loc": null
+   "place": "yard",
+   "loc": "yard"
   }
  ],
  "narration": [
@@ -1429,9 +1756,9 @@
   },
   {
    "i": 1,
-   "text": "He was eleven, and stirring himself a soda with a wooden stick.",
+   "text": "He was eleven. He stirred himself a soda, got bored, and wandered off.",
    "t0": 3.069,
-   "t1": 6.253,
+   "t1": 6.766,
    "words": [
     {
      "w": "He",
@@ -1441,617 +1768,575 @@
     {
      "w": "was",
      "t0": 3.129,
-     "t1": 3.249
+     "t1": 3.229
     },
     {
-     "w": "eleven,",
-     "t0": 3.408,
-     "t1": 3.949
+     "w": "eleven.",
+     "t0": 3.36,
+     "t1": 3.809
     },
     {
-     "w": "and",
-     "t0": 3.949,
-     "t1": 4.029
+     "w": "He",
+     "t0": 3.809,
+     "t1": 3.929
     },
     {
-     "w": "stirring",
-     "t0": 4.029,
-     "t1": 4.269
+     "w": "stirred",
+     "t0": 3.929,
+     "t1": 4.109
     },
     {
      "w": "himself",
-     "t0": 4.269,
-     "t1": 4.629
+     "t0": 4.109,
+     "t1": 4.389
     },
     {
      "w": "a",
-     "t0": 4.629,
-     "t1": 4.889
+     "t0": 4.389,
+     "t1": 4.649
     },
     {
-     "w": "soda",
-     "t0": 4.889,
-     "t1": 5.089
-    },
-    {
-     "w": "with",
-     "t0": 5.089,
-     "t1": 5.329
-    },
-    {
-     "w": "a",
-     "t0": 5.329,
-     "t1": 5.409
-    },
-    {
-     "w": "wooden",
-     "t0": 5.409,
-     "t1": 5.569
-    },
-    {
-     "w": "stick.",
-     "t0": 5.569,
-     "t1": 5.909
-    }
-   ],
-   "pause_after": 0.2,
-   "emphasis": [],
-   "tension": 0.25,
-   "delivery": "calm, warm"
-  },
-  {
-   "i": 2,
-   "text": "Then he got bored and wandered off. So how does a forgotten drink end up in every freezer in the world?",
-   "t0": 6.303,
-   "t1": 11.321,
-   "words": [
-    {
-     "w": "Then",
-     "t0": 6.303,
-     "t1": 6.423
-    },
-    {
-     "w": "he",
-     "t0": 6.423,
-     "t1": 6.523
+     "w": "soda,",
+     "t0": 4.649,
+     "t1": 4.909
     },
     {
      "w": "got",
-     "t0": 6.523,
-     "t1": 6.683
+     "t0": 5.189,
+     "t1": 5.269
     },
     {
-     "w": "bored",
-     "t0": 6.683,
-     "t1": 6.943
+     "w": "bored,",
+     "t0": 5.269,
+     "t1": 5.549
     },
     {
      "w": "and",
-     "t0": 6.943,
-     "t1": 7.123
+     "t0": 5.889,
+     "t1": 5.989
     },
     {
      "w": "wandered",
-     "t0": 7.123,
-     "t1": 7.343
+     "t0": 5.989,
+     "t1": 6.249
     },
     {
      "w": "off.",
-     "t0": 7.343,
-     "t1": 7.663
-    },
-    {
-     "w": "So",
-     "t0": 8.003,
-     "t1": 8.103
-    },
-    {
-     "w": "how",
-     "t0": 8.103,
-     "t1": 8.343
-    },
-    {
-     "w": "does",
-     "t0": 8.343,
-     "t1": 8.483
-    },
-    {
-     "w": "a",
-     "t0": 8.483,
-     "t1": 8.603
-    },
-    {
-     "w": "forgotten",
-     "t0": 8.603,
-     "t1": 8.923
-    },
-    {
-     "w": "drink",
-     "t0": 8.923,
-     "t1": 9.243
-    },
-    {
-     "w": "end",
-     "t0": 9.243,
-     "t1": 9.523
-    },
-    {
-     "w": "up",
-     "t0": 9.523,
-     "t1": 9.703
-    },
-    {
-     "w": "in",
-     "t0": 9.703,
-     "t1": 9.843
-    },
-    {
-     "w": "every",
-     "t0": 9.843,
-     "t1": 10.063
-    },
-    {
-     "w": "freezer",
-     "t0": 10.063,
-     "t1": 10.383
-    },
-    {
-     "w": "in",
-     "t0": 10.383,
-     "t1": 10.683
-    },
-    {
-     "w": "the",
-     "t0": 10.683,
-     "t1": 10.763
-    },
-    {
-     "w": "world?",
-     "t0": 10.763,
-     "t1": 10.983
+     "t0": 6.249,
+     "t1": 6.529
     }
    ],
    "pause_after": 0.2,
    "emphasis": [
-    "So"
+    "He"
    ],
-   "tension": 0.48,
+   "tension": 0.22,
+   "delivery": "calm, warm"
+  },
+  {
+   "i": 2,
+   "text": "So how does a forgotten drink end up in every freezer in the world?",
+   "t0": 6.816,
+   "t1": 9.967,
+   "words": [
+    {
+     "w": "So",
+     "t0": 6.816,
+     "t1": 6.936
+    },
+    {
+     "w": "how",
+     "t0": 6.936,
+     "t1": 7.096
+    },
+    {
+     "w": "does",
+     "t0": 7.096,
+     "t1": 7.196
+    },
+    {
+     "w": "a",
+     "t0": 7.196,
+     "t1": 7.296
+    },
+    {
+     "w": "forgotten",
+     "t0": 7.296,
+     "t1": 7.576
+    },
+    {
+     "w": "drink",
+     "t0": 7.576,
+     "t1": 7.916
+    },
+    {
+     "w": "end",
+     "t0": 7.916,
+     "t1": 8.196
+    },
+    {
+     "w": "up",
+     "t0": 8.196,
+     "t1": 8.316
+    },
+    {
+     "w": "in",
+     "t0": 8.316,
+     "t1": 8.436
+    },
+    {
+     "w": "every",
+     "t0": 8.436,
+     "t1": 8.676
+    },
+    {
+     "w": "freezer",
+     "t0": 8.676,
+     "t1": 9.016
+    },
+    {
+     "w": "in",
+     "t0": 9.016,
+     "t1": 9.336
+    },
+    {
+     "w": "the",
+     "t0": 9.336,
+     "t1": 9.436
+    },
+    {
+     "w": "world?",
+     "t0": 9.436,
+     "t1": 9.636
+    }
+   ],
+   "pause_after": 0.2,
+   "emphasis": [],
+   "tension": 0.43,
    "delivery": "curious, even"
   },
   {
    "i": 3,
    "text": "That night, the cold came down like a hammer. Nobody came back for the glass.",
-   "t0": 11.371,
-   "t1": 15.53,
+   "t0": 10.017,
+   "t1": 14.176,
    "words": [
     {
      "w": "That",
-     "t0": 11.371,
-     "t1": 11.451
+     "t0": 10.017,
+     "t1": 10.097
     },
     {
      "w": "night,",
-     "t0": 11.451,
-     "t1": 11.711
+     "t0": 10.097,
+     "t1": 10.357
     },
     {
      "w": "the",
-     "t0": 12.011,
-     "t1": 12.111
+     "t0": 10.657,
+     "t1": 10.757
     },
     {
      "w": "cold",
-     "t0": 12.111,
-     "t1": 12.371
+     "t0": 10.757,
+     "t1": 11.017
     },
     {
      "w": "came",
-     "t0": 12.371,
-     "t1": 12.651
+     "t0": 11.017,
+     "t1": 11.297
     },
     {
      "w": "down",
-     "t0": 12.651,
-     "t1": 12.931
+     "t0": 11.297,
+     "t1": 11.577
     },
     {
      "w": "like",
-     "t0": 12.931,
-     "t1": 13.091
+     "t0": 11.577,
+     "t1": 11.737
     },
     {
      "w": "a",
-     "t0": 13.091,
-     "t1": 13.211
+     "t0": 11.737,
+     "t1": 11.857
     },
     {
      "w": "hammer.",
-     "t0": 13.211,
-     "t1": 13.451
+     "t0": 11.857,
+     "t1": 12.097
     },
     {
      "w": "Nobody",
-     "t0": 13.751,
-     "t1": 13.931
+     "t0": 12.397,
+     "t1": 12.577
     },
     {
      "w": "came",
-     "t0": 13.931,
-     "t1": 14.351
+     "t0": 12.577,
+     "t1": 12.997
     },
     {
      "w": "back",
-     "t0": 14.351,
-     "t1": 14.611
+     "t0": 12.997,
+     "t1": 13.257
     },
     {
      "w": "for",
-     "t0": 14.611,
-     "t1": 14.791
+     "t0": 13.257,
+     "t1": 13.437
     },
     {
      "w": "the",
-     "t0": 14.791,
-     "t1": 14.891
+     "t0": 13.437,
+     "t1": 13.537
     },
     {
      "w": "glass.",
-     "t0": 14.891,
-     "t1": 15.111
+     "t0": 13.537,
+     "t1": 13.757
     }
    ],
    "pause_after": 0.2,
    "emphasis": [
     "Nobody"
    ],
-   "tension": 0.69,
+   "tension": 0.62,
    "delivery": "driving, faster"
   },
   {
    "i": 4,
-   "text": "By morning, it was solid ice, with the stick stuck right in the middle.",
-   "t0": 15.58,
-   "t1": 19.117,
+   "text": "By morning, the stick was stuck. He tugged. Nothing.",
+   "t0": 14.226,
+   "t1": 17.088,
    "words": [
     {
      "w": "By",
-     "t0": 15.58,
-     "t1": 15.66
+     "t0": 14.226,
+     "t1": 14.423
     },
     {
      "w": "morning,",
-     "t0": 15.66,
-     "t1": 15.98
-    },
-    {
-     "w": "it",
-     "t0": 16.34,
-     "t1": 16.38
-    },
-    {
-     "w": "was",
-     "t0": 16.38,
-     "t1": 16.48
-    },
-    {
-     "w": "solid",
-     "t0": 16.48,
-     "t1": 16.76
-    },
-    {
-     "w": "ice,",
-     "t0": 16.76,
-     "t1": 17.04
-    },
-    {
-     "w": "with",
-     "t0": 17.04,
-     "t1": 17.34
+     "t0": 14.423,
+     "t1": 14.876
     },
     {
      "w": "the",
-     "t0": 17.34,
-     "t1": 17.46
+     "t0": 14.876,
+     "t1": 15.097
     },
     {
      "w": "stick",
-     "t0": 17.46,
-     "t1": 17.64
+     "t0": 15.097,
+     "t1": 15.367
     },
     {
-     "w": "stuck",
-     "t0": 17.64,
-     "t1": 17.9
+     "w": "was",
+     "t0": 15.367,
+     "t1": 15.589
     },
     {
-     "w": "right",
-     "t0": 17.9,
-     "t1": 18.26
+     "w": "stuck.",
+     "t0": 15.589,
+     "t1": 15.993
     },
     {
-     "w": "in",
-     "t0": 18.26,
-     "t1": 18.52
+     "w": "He",
+     "t0": 15.993,
+     "t1": 16.19
     },
     {
-     "w": "the",
-     "t0": 18.52,
-     "t1": 18.6
+     "w": "tugged.",
+     "t0": 16.19,
+     "t1": 16.619
     },
     {
-     "w": "middle.",
-     "t0": 18.6,
-     "t1": 18.8
+     "w": "Nothing.",
+     "t0": 16.619,
+     "t1": 16.938
     }
    ],
    "pause_after": 0.2,
-   "emphasis": [],
-   "tension": 0.85,
+   "emphasis": [
+    "He",
+    "Nothing."
+   ],
+   "tension": 0.78,
    "delivery": "driving, faster"
   },
   {
    "i": 5,
    "text": "You see, freezing water grips wood like glue. The stick had become a handle.",
-   "t0": 19.167,
-   "t1": 23.032,
+   "t0": 17.138,
+   "t1": 21.003,
    "words": [
     {
      "w": "You",
-     "t0": 19.167,
-     "t1": 19.247
+     "t0": 17.138,
+     "t1": 17.218
     },
     {
      "w": "see,",
-     "t0": 19.247,
-     "t1": 19.467
+     "t0": 17.218,
+     "t1": 17.438
     },
     {
      "w": "freezing",
-     "t0": 19.827,
-     "t1": 20.027
+     "t0": 17.798,
+     "t1": 17.998
     },
     {
      "w": "water",
-     "t0": 20.027,
-     "t1": 20.367
+     "t0": 17.998,
+     "t1": 18.338
     },
     {
      "w": "grips",
-     "t0": 20.367,
-     "t1": 20.607
+     "t0": 18.338,
+     "t1": 18.578
     },
     {
      "w": "wood",
-     "t0": 20.639,
-     "t1": 20.887
+     "t0": 18.61,
+     "t1": 18.858
     },
     {
      "w": "like",
-     "t0": 20.887,
-     "t1": 21.107
+     "t0": 18.858,
+     "t1": 19.078
     },
     {
      "w": "glue.",
-     "t0": 21.107,
-     "t1": 21.327
+     "t0": 19.078,
+     "t1": 19.298
     },
     {
      "w": "The",
-     "t0": 21.607,
-     "t1": 21.667
+     "t0": 19.578,
+     "t1": 19.638
     },
     {
      "w": "stick",
-     "t0": 21.667,
-     "t1": 21.847
+     "t0": 19.638,
+     "t1": 19.818
     },
     {
      "w": "had",
-     "t0": 21.847,
-     "t1": 22.047
+     "t0": 19.818,
+     "t1": 20.018
     },
     {
      "w": "become",
-     "t0": 22.047,
-     "t1": 22.267
+     "t0": 20.018,
+     "t1": 20.238
     },
     {
      "w": "a",
-     "t0": 22.267,
-     "t1": 22.487
+     "t0": 20.238,
+     "t1": 20.458
     },
     {
      "w": "handle.",
-     "t0": 22.487,
-     "t1": 22.667
+     "t0": 20.458,
+     "t1": 20.638
     }
    ],
    "pause_after": 0.2,
    "emphasis": [
     "The"
    ],
-   "tension": 0.95,
+   "tension": 0.9,
    "delivery": "hushed, slow"
   },
   {
    "i": 6,
-   "text": "So he pulled, and the whole drink came out in one piece. Then he licked it.",
-   "t0": 23.082,
-   "t1": 26.986,
+   "text": "So he pulled, and the whole drink came out in one piece.",
+   "t0": 21.053,
+   "t1": 24.02,
    "words": [
     {
      "w": "So",
-     "t0": 23.082,
-     "t1": 23.222
+     "t0": 21.053,
+     "t1": 21.173
     },
     {
      "w": "he",
-     "t0": 23.222,
-     "t1": 23.362
+     "t0": 21.173,
+     "t1": 21.293
     },
     {
      "w": "pulled,",
-     "t0": 23.362,
-     "t1": 23.642
+     "t0": 21.293,
+     "t1": 21.593
     },
     {
      "w": "and",
-     "t0": 23.962,
-     "t1": 24.042
+     "t0": 21.913,
+     "t1": 22.033
     },
     {
      "w": "the",
-     "t0": 24.042,
-     "t1": 24.122
+     "t0": 22.033,
+     "t1": 22.133
     },
     {
      "w": "whole",
-     "t0": 24.122,
-     "t1": 24.282
+     "t0": 22.133,
+     "t1": 22.253
     },
     {
      "w": "drink",
-     "t0": 24.282,
-     "t1": 24.562
+     "t0": 22.253,
+     "t1": 22.513
     },
     {
      "w": "came",
-     "t0": 24.562,
-     "t1": 24.822
+     "t0": 22.513,
+     "t1": 22.773
     },
     {
      "w": "out",
-     "t0": 24.822,
-     "t1": 25.062
+     "t0": 22.773,
+     "t1": 23.013
     },
     {
      "w": "in",
-     "t0": 25.062,
-     "t1": 25.222
+     "t0": 23.013,
+     "t1": 23.173
     },
     {
      "w": "one",
-     "t0": 25.222,
-     "t1": 25.382
+     "t0": 23.173,
+     "t1": 23.333
     },
     {
      "w": "piece.",
-     "t0": 25.382,
-     "t1": 25.682
-    },
-    {
-     "w": "Then",
-     "t0": 26.122,
-     "t1": 26.222
-    },
-    {
-     "w": "he",
-     "t0": 26.222,
-     "t1": 26.342
-    },
-    {
-     "w": "licked",
-     "t0": 26.342,
-     "t1": 26.582
-    },
-    {
-     "w": "it.",
-     "t0": 26.582,
-     "t1": 26.702
+     "t0": 23.333,
+     "t1": 23.553
     }
    ],
    "pause_after": 0.2,
-   "emphasis": [
-    "Then"
-   ],
-   "tension": 1.0,
+   "emphasis": [],
+   "tension": 0.97,
    "delivery": "hushed, slow"
   },
   {
    "i": 7,
-   "text": "Years later, he named it after himself. His children had a better idea: \"It's Pop's sicle!\"",
-   "t0": 27.036,
-   "t1": 31.77,
+   "text": "Then, he licked it.",
+   "t0": 24.07,
+   "t1": 25.021,
    "words": [
     {
-     "w": "Years",
-     "t0": 27.036,
-     "t1": 27.136
-    },
-    {
-     "w": "later,",
-     "t0": 27.136,
-     "t1": 27.416
+     "w": "Then,",
+     "t0": 24.07,
+     "t1": 24.23
     },
     {
      "w": "he",
-     "t0": 27.736,
-     "t1": 27.816
+     "t0": 24.23,
+     "t1": 24.45
+    },
+    {
+     "w": "licked",
+     "t0": 24.45,
+     "t1": 24.63
+    },
+    {
+     "w": "it.",
+     "t0": 24.63,
+     "t1": 24.77
+    }
+   ],
+   "pause_after": 0.2,
+   "emphasis": [],
+   "tension": 1.0,
+   "delivery": "hushed, slow"
+  },
+  {
+   "i": 8,
+   "text": "Years later, he named it after himself. His children had a better idea: \"It's Pop's sicle!\"",
+   "t0": 25.071,
+   "t1": 29.805,
+   "words": [
+    {
+     "w": "Years",
+     "t0": 25.071,
+     "t1": 25.171
+    },
+    {
+     "w": "later,",
+     "t0": 25.171,
+     "t1": 25.451
+    },
+    {
+     "w": "he",
+     "t0": 25.771,
+     "t1": 25.851
     },
     {
      "w": "named",
-     "t0": 27.816,
-     "t1": 27.996
+     "t0": 25.851,
+     "t1": 26.031
     },
     {
      "w": "it",
-     "t0": 27.996,
-     "t1": 28.136
+     "t0": 26.031,
+     "t1": 26.171
     },
     {
      "w": "after",
-     "t0": 28.136,
-     "t1": 28.376
+     "t0": 26.171,
+     "t1": 26.411
     },
     {
      "w": "himself.",
-     "t0": 28.376,
-     "t1": 28.836
+     "t0": 26.411,
+     "t1": 26.871
     },
     {
      "w": "His",
-     "t0": 29.136,
-     "t1": 29.216
+     "t0": 27.171,
+     "t1": 27.251
     },
     {
      "w": "children",
-     "t0": 29.216,
-     "t1": 29.516
+     "t0": 27.251,
+     "t1": 27.551
     },
     {
      "w": "had",
-     "t0": 29.516,
-     "t1": 29.756
+     "t0": 27.551,
+     "t1": 27.791
     },
     {
      "w": "a",
-     "t0": 29.756,
-     "t1": 29.836
+     "t0": 27.791,
+     "t1": 27.871
     },
     {
      "w": "better",
-     "t0": 29.836,
-     "t1": 30.036
+     "t0": 27.871,
+     "t1": 28.071
     },
     {
      "w": "idea:",
-     "t0": 30.036,
-     "t1": 30.436
+     "t0": 28.071,
+     "t1": 28.471
     },
     {
      "w": "\"It's",
-     "t0": 30.756,
-     "t1": 30.856
+     "t0": 28.791,
+     "t1": 28.891
     },
     {
      "w": "Pop's",
-     "t0": 30.856,
-     "t1": 31.076
+     "t0": 28.891,
+     "t1": 29.111
     },
     {
      "w": "sicle!\"",
-     "t0": 31.268,
-     "t1": 31.72
+     "t0": 29.303,
+     "t1": 29.755
     }
    ],
    "pause_after": 0.2,
@@ -2063,100 +2348,75 @@
    "delivery": "hushed, slow"
   },
   {
-   "i": 8,
-   "text": "The first dessert ever invented by not doing the dishes: all because a boy forgot to clean up.",
-   "t0": 31.82,
-   "t1": 36.385,
+   "i": 9,
+   "text": "Every freezer in the world: all because one boy forgot to clean up.",
+   "t0": 29.855,
+   "t1": 33.526,
    "words": [
     {
-     "w": "The",
-     "t0": 31.82,
-     "t1": 31.88
+     "w": "Every",
+     "t0": 29.855,
+     "t1": 30.015
     },
     {
-     "w": "first",
-     "t0": 31.88,
-     "t1": 32.06
+     "w": "freezer",
+     "t0": 30.015,
+     "t1": 30.335
     },
     {
-     "w": "dessert",
-     "t0": 32.06,
-     "t1": 32.3
-    },
-    {
-     "w": "ever",
-     "t0": 32.3,
-     "t1": 32.6
-    },
-    {
-     "w": "invented",
-     "t0": 32.6,
-     "t1": 32.88
-    },
-    {
-     "w": "by",
-     "t0": 32.88,
-     "t1": 33.22
-    },
-    {
-     "w": "not",
-     "t0": 33.22,
-     "t1": 33.42
-    },
-    {
-     "w": "doing",
-     "t0": 33.42,
-     "t1": 33.62
+     "w": "in",
+     "t0": 30.335,
+     "t1": 30.635
     },
     {
      "w": "the",
-     "t0": 33.62,
-     "t1": 33.82
+     "t0": 30.635,
+     "t1": 30.735
     },
     {
-     "w": "dishes:",
-     "t0": 33.82,
-     "t1": 34.06
+     "w": "world:",
+     "t0": 30.735,
+     "t1": 30.935
     },
     {
      "w": "all",
-     "t0": 34.48,
-     "t1": 34.66
+     "t0": 31.335,
+     "t1": 31.515
     },
     {
      "w": "because",
-     "t0": 34.66,
-     "t1": 34.92
+     "t0": 31.515,
+     "t1": 31.795
     },
     {
-     "w": "a",
-     "t0": 34.92,
-     "t1": 35.08
+     "w": "one",
+     "t0": 31.795,
+     "t1": 32.055
     },
     {
      "w": "boy",
-     "t0": 35.08,
-     "t1": 35.24
+     "t0": 32.055,
+     "t1": 32.315
     },
     {
      "w": "forgot",
-     "t0": 35.24,
-     "t1": 35.64
+     "t0": 32.315,
+     "t1": 32.715
     },
     {
      "w": "to",
-     "t0": 35.64,
-     "t1": 35.82
+     "t0": 32.715,
+     "t1": 32.915
     },
     {
      "w": "clean",
-     "t0": 35.82,
-     "t1": 35.98
+     "t0": 32.915,
+     "t1": 33.115
     },
     {
      "w": "up.",
-     "t0": 35.98,
-     "t1": 36.2
+     "t0": 33.115,
+     "t1": 33.355
     }
    ],
    "pause_after": 0.2,
@@ -2165,7 +2425,7 @@
    "delivery": "curious, even"
   }
  ],
- "duration_s": 36.89,
+ "duration_s": 34.03,
  "warnings": [
   "no specific detail (number or name) in body"
  ],

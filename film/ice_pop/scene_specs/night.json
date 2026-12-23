@@ -35,45 +35,61 @@
    "subject": false,
    "clear": 0,
    "layer": "main_structures"
-  },
-  {
-   "kind": "soda_glass",
-   "at": [
-    1.384,
-    9.01
-   ],
-   "yaw": 0,
-   "z": 0.773,
-   "opts": {},
-   "subject": false,
-   "clear": 0,
-   "layer": "main_structures"
   }
  ],
  "shots": [
   {
-   "id": "shot_004",
-   "shot": "WS",
+   "id": "shot_005",
+   "shot": "MS",
    "subject": "drink",
    "purpose": "worse: That night, the cold came down like a hammer. Nobody came back for the",
    "camera": {
     "loc": [
      1.384,
-     8.217,
-     1.015
+     8.019,
+     1.029
     ],
     "target": [
      1.384,
-     9.016,
-     1.038
+     9.01,
+     0.959
     ],
-    "lens": 20,
-    "fstop": 8,
-    "focus": 0.795
+    "lens": 28,
+    "fstop": 4,
+    "focus": 0.993
    },
    "faces": [],
    "also": [],
-   "assets": [],
+   "assets": [
+    {
+     "id": "drink",
+     "kind": "soda_glass",
+     "at": [
+      1.384,
+      9.01
+     ],
+     "z": 0.773,
+     "yaw": 0,
+     "opts": {
+      "frozen": true,
+      "empty": false
+     },
+     "moves": [
+      [
+       0,
+       {
+        "frozen": false
+       }
+      ],
+      [
+       0.366,
+       {},
+       0.071,
+       "in"
+      ]
+     ]
+    }
+   ],
    "narration": "That night, the cold came down like a hammer. Nobody came back for the glass.",
    "chars": []
   }

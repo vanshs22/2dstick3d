@@ -1,7 +1,7 @@
 {
  "shots": {
   "shot_001": {
-   "rig": "dawn",
+   "rig": "warm_afternoon",
    "sources": [
     "daylight"
    ]
@@ -19,13 +19,13 @@
    ]
   },
   "shot_004": {
-   "rig": "night",
+   "rig": "warm_afternoon",
    "sources": [
     "daylight"
    ]
   },
   "shot_005": {
-   "rig": "dawn",
+   "rig": "night",
    "sources": [
     "daylight"
    ]
@@ -49,19 +49,31 @@
    ]
   },
   "shot_009": {
-   "rig": "warm_interior",
+   "rig": "dawn",
    "sources": [
     "daylight"
    ]
   },
   "shot_010": {
-   "rig": "warm_interior",
+   "rig": "dawn",
    "sources": [
     "daylight"
    ]
   },
   "shot_011": {
    "rig": "warm_interior",
+   "sources": [
+    "daylight"
+   ]
+  },
+  "shot_012": {
+   "rig": "warm_interior",
+   "sources": [
+    "daylight"
+   ]
+  },
+  "shot_013": {
+   "rig": "warm_afternoon",
    "sources": [
     "daylight"
    ]

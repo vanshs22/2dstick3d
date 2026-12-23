@@ -408,6 +408,29 @@
   ],
   "how": "heard"
  },
+ "eaecf43270ba": {
+  "text": "Then, he licked it.",
+  "sec": 0.801,
+  "words": [
+   [
+    0.0,
+    0.16
+   ],
+   [
+    0.16,
+    0.38
+   ],
+   [
+    0.38,
+    0.56
+   ],
+   [
+    0.56,
+    0.7
+   ]
+  ],
+  "how": "heard"
+ },
  "52382fbcf36b": {
   "text": "Years later, he named it after himself. His children had a better idea: \"It's Pop's sicle!\"",
   "sec": 4.684,

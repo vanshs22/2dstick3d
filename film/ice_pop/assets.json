@@ -24,7 +24,10 @@
     9.01
    ],
    "yaw": 0,
-   "opts": {},
+   "opts": {
+    "frozen": false,
+    "empty": false
+   },
    "decision": "REUSE",
    "source": "tools/period_assets.py / assets_lib.py"
   },
@@ -48,42 +51,46 @@
    "kind": "soda_glass",
    "location": "night",
    "at": [
-    1.384,
-    9.01
-   ],
-   "yaw": 0,
-   "opts": {},
-   "decision": "REUSE",
-   "source": "tools/period_assets.py / assets_lib.py"
-  },
-  {
-   "year": 1905,
-   "id": "crate",
-   "kind": "crate",
-   "location": "morning",
-   "at": [
-    1.68,
-    9.04
-   ],
-   "yaw": 0,
-   "opts": {},
-   "decision": "REUSE",
-   "source": "tools/period_assets.py / assets_lib.py"
-  },
-  {
-   "year": 1905,
-   "id": "drink",
-   "kind": "soda_glass",
-   "location": "morning",
-   "at": [
-    1.384,
-    9.01
+    0,
+    0
    ],
    "yaw": 0,
    "opts": {
-    "frozen": true
+    "frozen": false,
+    "empty": false
    },
+   "decision": "MODEL",
+   "source": "tools/period_assets.py / assets_lib.py"
+  },
+  {
+   "year": 1905,
+   "id": "crate",
+   "kind": "crate",
+   "location": "morning",
+   "at": [
+    1.68,
+    9.04
+   ],
+   "yaw": 0,
+   "opts": {},
    "decision": "REUSE",
+   "source": "tools/period_assets.py / assets_lib.py"
+  },
+  {
+   "year": 1905,
+   "id": "drink",
+   "kind": "soda_glass",
+   "location": "morning",
+   "at": [
+    0,
+    0
+   ],
+   "yaw": 0,
+   "opts": {
+    "frozen": true,
+    "empty": false
+   },
+   "decision": "MODEL",
    "source": "tools/period_assets.py / assets_lib.py"
   }
  ],
