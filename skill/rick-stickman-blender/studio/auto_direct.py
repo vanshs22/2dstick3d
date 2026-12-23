@@ -206,6 +206,7 @@ def person(P, cid, d, pos, look, tall):
     n = d.get('at') or d.get('look')
     if do == 'point' and ph in ('main', 'contact') and (str(n).split('.')[0] in P.things):   # the arm goes toward the thing, not to the drawn default side
         np = P.np; b = P.box(n); sh = np.array([pos[0], pos[1], pos[2] + .82 * K * tall]); v = (b[0] + b[1]) / 2 - sh; v = v / (np.linalg.norm(v) + 1e-6) * .5 * K * tall; q.update(act='idle', hands={'R' if v[0] > 0 else 'L': [round(float(x), 3) for x in sh + v]}, grip='point')
+    if len(q.get('hands') or {}) == 2 and 'target2' in (tg if do in actions.ACTIONS else {}) and math.dist(tg['target2'], [pos[0], pos[1], pos[2] + .77 * K * tall]) > .56 * K * tall: q['hands'] = {'R': q['hands']['R']}   # the other hand does not reach: it stays at his side
     if d.get('hold') and 'held' not in q: q.update(hands=dict(R=dict(local=[.2, .62])), grip='fist', held=dict(kind=d['hold'], hand='R', deg=0))
     return dict(base, **q, pos=[round(x, 3) for x in pos], face=[round(f[0], 3), round(f[1], 3)])
 
@@ -231,6 +232,9 @@ class Eye:
         np = s.np; e = np.array(cam['loc']); f = np.array(cam['target']) - e; f /= np.linalg.norm(f); r = np.cross(f, (0, 0, 1)); r /= np.linalg.norm(r); u = np.cross(r, f); H = 12.45 / cam['lens']; x, y = np.meshgrid(2 * (np.arange(w) + .5) / w - 1, 1 - 2 * (np.arange(h) + .5) / h); d = f + r * (x.ravel() * H * 9 / 16)[:, None] + u * (y.ravel() * H)[:, None]; d /= np.linalg.norm(d, axis=1, keepdims=True); p, t = s.P.hit(s.sc, e, d); return np.where(p >= 0, s.I[s.idx[np.maximum(p, 0)]], -1), np.where(p >= 0, t, 1e6), e + d * np.minimum(t, 1e4)[:, None]
 
 
+def lying(p, tall):
+    """head and shoulders of somebody who lies down"""
+    import numpy as np; h = K * tall / 1.2; r = math.radians(p['roll']); c = np.array(p['pos']) + [1.27 * h * math.sin(r) + .2, 0, 1.27 * h * math.cos(r)]; return c - [.55, .25, .4 * h + .1], c + [.55, .25, .4 * h + .12]
 def corners(b): return [(b[i][0], b[j][1], b[k][2]) for i in (0, 1) for j in (0, 1) for k in (0, 1)]
 
 
@@ -385,6 +389,7 @@ def direct(path):
                 people = {}; talk = [c for c in W]
                 def aim(c, d, sh=sh):
                     l = d.get('look') or (d.get('at') if d.get('at') else None)
+                    if d['do'] == 'lie_down': return np.array(pos[c][:2]) + [0, -3]
                     if l == 'camera': return None
                     if d['do'] == 'sit' and not d.get('look'): return np.array(pos[c][:2]) + 3 * P.seat(d['at'])[1] if d.get('at') else None
                     if l in pos and l != c: return np.array(pos[l][:2])
@@ -405,7 +410,7 @@ def direct(path):
                     q = sh['crowd']; cp, ca = crowd(P, q, list(pos.values())); faces = q.get('expr', 'neutral'); faces = [faces] if isinstance(faces, str) else faces
                     for i, (c, p) in enumerate(cp.items()): d = who_of(q.get('do', 'idle')); d['expr'] = faces[i % len(faces)]; people[c] = person(P, c, d, p, ca, talls[c]); people[c]['t'] = round((i * .37) % 1, 2)
                 reach = lambda c: max([.38 if size == 'TWO' else .78 if people[c].get('action') == 'point' and size in ('MS', 'MWS') else .5] + [abs(q['local'][0]) + .32 for q in (people[c].get('hands') or {}).values() if 'local' in q and people[c].get('held') and (size in ('MS', 'MWS', 'WS', 'LOW') or size == 'MCU' and 'shaft' in people[c]['held'])])   # what he swings is in the picture with him
-                box = lambda c: (lambda x, y, z, h, B: (np.array([x - reach(c), y - .25, z + B[0] * h]), np.array([x + reach(c), y + .25, z + B[1] * h])))(*people[c]['pos'], talls[c], BODY[size])
+                box = lambda c: lying(people[c], talls[c]) if abs(people[c].get('roll') or 0) > 45 else (lambda x, y, z, h, B: (np.array([x - reach(c), y - .25, z + B[0] * h]), np.array([x + reach(c), y + .25, z + B[1] * h])))(*people[c]['pos'], talls[c], BODY[size])
                 focus = sh.get('focus') or (next(iter(W)) if W else 'crowd' if sh.get('crowd') else 'place'); also = list(sh.get('also', [])) + [d['at'] for c, d in W.items() if d.get('at') and d['at'] not in W and c == focus and size in ('WS', 'MWS', 'MS', 'TWO', 'EWS')] + ([c for c in W if c != focus and not W[c].get('extra')] if size in ('TWO', 'OTS', 'WS', 'MWS', 'EWS') and focus in W else []); key = focus
                 if focus == 'crowd': ids = sh['crowd']['ids']; bb = [box(c) for c in ids]; first = (np.min([q[0] for q in bb], 0), np.max([q[1] for q in bb], 0)); w_ = np.array([1.0, 9, 9]) if size not in WIDE else 9; m_ = (first[0] + first[1]) / 2; first = (np.maximum(first[0], m_ - w_), np.minimum(first[1], m_ + w_)); key = ids[min(len(ids), max(3, math.ceil(math.sqrt(len(ids) * 2.0)))) // 2]   # faces near enough to read: the ends of the rows may leave the frame
                 elif focus == 'place': x, y = P.m['stage']; q = P.m['line'][1]; first = (np.array([x - 1.8, y - .5, P.z]), np.array([x + 1.8, y + .5, P.z + 3.0]))
@@ -432,7 +437,7 @@ def direct(path):
             prev = dict(dir=c['dir'], size=size); mv = sh.get('move', 'none' if sh.get('same') else 'push'); mid = E.head(lead, talls) if lead else (first[0] + first[1]) / 2; to = end_of(E, c, mv, mid) if mv != 'none' else None
             for rx, acts, fc in CARRY:   # what the text claims, the drawing must show
                 if people and re.search(rx, sh.get('event', ''), re.I) and not any((acts and p.get('action', p['act']) in acts) or (fc and p['expr'] in fc) for p in people.values()): errs.append(f"{tag}: the event says '{re.search(rx, sh['event'], re.I).group(0)}' but nobody in the shot does or looks it: {', '.join(c + ' ' + p.get('action', p['act']) + '/' + p['expr'] for c, p in people.items())}")
-            route = None; frame = lambda f_, z_: (lambda q: q)((np.array(first[0]), np.array(first[1])) if f_ == focus and z_ == size else (lambda x, y, z, h, B: (np.array([x - .5, y - .25, z + B[0] * h]), np.array([x + .5, y + .25, z + B[1] * h])))(*people[f_]['pos'], talls[f_], BODY[z_]) if f_ in people else (np.array([P.m['stage'][0] - 1.8, P.m['stage'][1] - .5, P.z]), np.array([P.m['stage'][0] + 1.8, P.m['stage'][1] + .5, P.z + 3.0])) if f_ == 'place' else (np.min([people[q]['pos'] for q in sh['crowd']['ids']], 0) + [-.4, -.3, .5], np.max([people[q]['pos'] for q in sh['crowd']['ids']], 0) + [.4, .3, 1.9]) if f_ == 'crowd' else P.box(f_))
+            route = None; frame = lambda f_, z_: (lambda q: q)((np.array(first[0]), np.array(first[1])) if f_ == focus and z_ == size else lying(people[f_], talls[f_]) if f_ in people and abs(people[f_].get('roll') or 0) > 45 else (lambda x, y, z, h, B: (np.array([x - .5, y - .25, z + B[0] * h]), np.array([x + .5, y + .25, z + B[1] * h])))(*people[f_]['pos'], talls[f_], BODY[z_]) if f_ in people else (np.array([P.m['stage'][0] - 1.8, P.m['stage'][1] - .5, P.z]), np.array([P.m['stage'][0] + 1.8, P.m['stage'][1] + .5, P.z + 3.0])) if f_ == 'place' else (np.min([people[q]['pos'] for q in sh['crowd']['ids']], 0) + [-.4, -.3, .5], np.max([people[q]['pos'] for q in sh['crowd']['ids']], 0) + [.4, .3, 1.9]) if f_ == 'crowd' else P.box(f_))
             if sh.get('path'):   # the camera goes on to other framings in the same take
                 touch = any(not isinstance(h, dict) for p in people.values() for h in (p.get('hands') or {}).values()); route = [dict(cam=c, size=size, focus=focus)]
                 for k in sh['path']:
@@ -445,7 +450,7 @@ def direct(path):
                 route = [dict({k: v for k, v in q.items() if k != 'cam' and v is not None}, cam=dict(loc=[round(float(x), 3) for x in q['cam']['loc']], target=[round(float(x), 3) for x in q['cam']['target']], lens=round(float(q['cam']['lens']), 1), focus_on=[round(float(x), 3) for x in (E.head(q['focus'], talls) if q['focus'] in people else np.array(q['cam']['loc']) + (np.array(q['cam']['target']) - q['cam']['loc']) / np.linalg.norm(np.array(q['cam']['target']) - q['cam']['loc']) * q['cam']['focus'])])) for q in route]; to = None
             fx = []
             for f in sh.get('fx', []):
-                n = f.get('on', focus); hand = next((h for p in people.values() for h in (p.get('hands') or {}).values() if not isinstance(h, dict)), None); b_ = None if n in people or n == 'hit' and hand else frame(n if n != 'hit' else focus, size); q = E.head(n, talls) + [0, 0, .1 if f['kind'] == 'shock' else 0] if n in people else np.array(hand) if b_ is None else np.array([*(b_[0] + b_[1])[:2] / 2, b_[0][2] + .03 if f['kind'] == 'dust' else b_[1][2] if f['kind'] != 'glint' else b_[0][2] * .25 + b_[1][2] * .75]); q = np.array([*(np.array(c['loc'])[:2] * .45 + np.array(c['target'])[:2] * .55), P.z + 1.5]) if f['kind'] in ('motes', 'snow', 'beam') else q; fx.append(dict(f, pos=[round(float(x), 3) for x in q]))
+                n = f.get('on', focus); hand = next((h for p in people.values() for h in (p.get('hands') or {}).values() if not isinstance(h, dict)), None); b_ = None if n in people or n == 'hit' and hand else frame(n if n != 'hit' else focus, size); q = E.head(n, talls) + [0, 0, .1 if f['kind'] == 'shock' else 0] if n in people else np.array(hand) if b_ is None else np.array([(b_[0][0] + b_[1][0]) / 2 + (.46 * (b_[1][0] - b_[0][0]) if f['kind'] == 'glint' else 0), (b_[0][1] + b_[1][1]) / 2, b_[0][2] + .03 if f['kind'] == 'dust' else b_[1][2] if f['kind'] != 'glint' else b_[1][2]]); q = np.array([*(np.array(c['loc'])[:2] * .45 + np.array(c['target'])[:2] * .55), P.z + 1.5]) if f['kind'] in ('motes', 'snow', 'beam') else q; fx.append(dict(f, pos=[round(float(x), 3) for x in q]))
             fs = {**dict(EWS=11, WS=8, HIGH=8, LOW=7, MWS=5.6, TWO=5.6, OTS=4.5, POV=5.6, MS=4, MCU=3.2, CU=2.8, ECU=4)}[size]; focus_on = mid
             moving = {n: dict(id=n, kind=t['kind'], at=[round(x, 3) for x in t['pos'][:2]], z=round(t['pos'][2], 3), yaw=t.get('yaw', 0), opts={**t.get('opts', {}), **(P.state.get(n) or {})}) for n, t in P.things.items() if n in changing(M, pid)}
             for n, old in was.items():

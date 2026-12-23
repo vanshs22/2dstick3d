@@ -218,7 +218,7 @@ def petri_dish(name='petri_dish', r=.13, seed=1, mould=True):
     for k in range(34): a, d = rnd.uniform(0, 6.28), r * .26 * math.sqrt(rnd.random()); R.sph(r * rnd.uniform(.05, .095) * q, (m.x + d * q * math.cos(a), m.y + d * q * math.sin(a), up + .0005), fur if k % 6 else col)
     for k in range(110):
         a, d = rnd.uniform(0, 6.28), r * .88 * math.sqrt(rnd.random()); x, y = d * math.cos(a), d * math.sin(a); dead = math.hypot(x - m.x, y - m.y) < r * .6 * q
-        R.sph(r * rnd.uniform(.02, .042) * (.02 if dead else 1), (x, y, .008 if dead else .021), col)   # the mould's juice kills what lies near it
+        R.sph(r * rnd.uniform(.02, .042) * (.02 if dead else 1), (x, y, .021), col)   # the mould's juice kills what lies near it
     return R.root
 
 
@@ -260,7 +260,7 @@ def bed(name='bed', L=1.75, w=.95, lies=False, seed=2):
     for y in (-1, 1): R.box((L, .05, .1), (0, y * w / 2, .38), fe, bevel=.01)
     R.box((L - .06, w - .04, .2), (0, 0, top - .1), ma, bevel=.05); R.box((.4, w - .2, .13), (-L / 2 + .26, 0, top + .06), ma, bevel=.06)
     rise = .25 if lies else .035; n, k = 26, 14; x0, x1 = -L / 2 + .58, L / 2 - .05
-    V = [(x0 + (x1 - x0) * i / (n - 1), (j / (k - 1) - .5) * (w + .05), z) for i in range(n) for j in range(k) for e in [abs(2 * j / (k - 1) - 1)] for z in [top - .2 if e == 1 else top + .015 + rise * max(0, 1 - e ** 3) * (1 - .45 * i / (n - 1)) + .008 * math.sin(i * 1.7 + j * 2.3)]]
+    V = [(x0 + (x1 - x0) * i / (n - 1), (j / (k - 1) - .5) * (w + .05), z) for i in range(n) for j in range(k) for e in [abs(2 * j / (k - 1) - 1)] for z in [top - .2 if e == 1 else top + .035 + rise * max(0, 1 - e ** 3) * (1 - .45 * i / (n - 1)) + .008 * math.sin(i * 1.7 + j * 2.3)]]
     mesh(R, V, [(i * k + j, (i + 1) * k + j, (i + 1) * k + j + 1, i * k + j + 1) for i in range(n - 1) for j in range(k - 1)], bl, True); return R.root
 
 

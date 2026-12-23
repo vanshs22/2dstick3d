@@ -29,7 +29,7 @@ def cast(b, **k):
     W = {b['who']: man(b, **k)}
     if b.get('other'): W[b['other']] = {q: v for q, v in dict(do=b.get('other_do', 'idle'), expr=b.get('other_face', 'neutral'), look=b['who'], spot=b.get('other_spot'), on=b.get('other_on')).items() if v}
     return {**W, **life(b)}
-def life(b): return {c: dict(do=('talk', 'walk', 'idle')[i % 3], look='away' if i % 3 == 1 else None, spot=('far_left', 'far_right', 'back_left')[i % 3], expr='happy' if b.get('face') in ('happy', 'grin', 'proud') else 'neutral', extra=True) for i, c in enumerate(b.get('behind', []))}
+def life(b): return {c: dict(do=('talk', 'walk', 'idle')[i % 3], look='away' if i % 3 == 1 else None, spot=('far_left', 'far_right', 'back_left')[i % 3], expr='worried' if b.get('face') in FEEL else 'happy', extra=True) for i, c in enumerate(b.get('behind', []))}
 def fx(b, t='hit', on=None):
     h = b.get('hit'); return [dict(kind=HIT[h][0], t=t, on=on or b.get('thing') or 'hit', power=.7 + .12 * b['energy'])] if h else []
 def feel(b, who, face, t=.15): return [dict(kind=FEEL[face], t=t, on=who)] if face in FEEL and b['energy'] > 2 else []
@@ -62,9 +62,9 @@ def before_after(b):   # the camera stands still and the thing changes in front 
     n = len(b['say'].split()); k = at_of(b, .5); return [sh('MS', b['thing'], b['shows'] + (', then ' + b['then'] if b.get('then') else ''), who=cast(b, **({'expr': b['then_face']} if b.get('then_face') else {})) if b.get('who') else None, move='none', state=b.get('state'), turns=(f'#{k}', .3 if b.get('hit') else 2.2), fx=fx(b, f'#{k}'), sfx=noise(b, f'#{k}'), path=[dict(at=min(n - 1, k + max(3, share(b, .25))), size='CU', focus=b['thing'])] if n - k > 3 else [])]
 def turned(b):   # the same place twice: how somebody was, and how they are now
     k = at_of(b, .5); bed = b.get('do') == 'lie_down'; o = b.get('other'); on = lambda v: {**(b.get('state') or {}), b['thing']: dict(lies=v)} if bed else None
-    late = cast(b, do=b['then_do'], expr=b.get('then_face', 'happy'), at=None, look=o)
+    late = cast(b, do=b['then_do'], expr=b.get('then_face', 'happy'), at=None, look='camera')
     if o: late[o] = {**late[o], 'do': b.get('then_other_do', 'idle'), 'expr': b.get('then_other_face', 'happy')}
-    return [sh('MS', b['thing'] if bed else b['who'], b['shows'], who=cast(b), also=[o] if o else None, state=on(True), turns=False), sh('TWO' if o else 'MWS', b['who'], then(b, f"now {N(b, 'who')} is changed"), at=k, who=late, state=on(False) or b.get('state'), turns=False, transition='dissolve', fx=fx(b, .2), sfx=noise(b, '0.2'), path=[dict(at=min(len(b['say'].split()) - 1, k + max(3, share(b, .3))), size='MCU', focus=b['who'])])]
+    return [sh('MS', b['thing'] if bed else b['who'], b['shows'], who=cast(b), also=[o] if o else None, state=on(True), turns=False, path=[dict(at=share(b, .2), size='CU' if bed else 'MCU', focus=b['who'])]), sh('TWO' if o else 'MWS', b['who'], then(b, f"now {N(b, 'who')} is changed"), at=k, who=late, state=on(False) or b.get('state'), turns=False, transition='dissolve', fx=fx(b, .2), sfx=noise(b, '0.2'), path=[dict(at=min(len(b['say'].split()) - 1, k + max(3, share(b, .3))), size='MCU', focus=b['who'])])]
 def pull_reveal(b):   # close on one thing, then the camera backs off and we see what it is part of
     return [sh('CU' if not b.get('who') or b.get('thing') else 'MCU', b.get('thing') or b['who'], b['shows'], who=cast(b) if b.get('who') else None, crowd=b.get('crowd'), state=b.get('state'), fx=fx(b, f'#{at_of(b, .45)}'), sfx=noise(b, f'#{at_of(b, .45)}'), path=[dict(at=at_of(b, .45), size='WS', focus=b.get('who') or b['thing'])])]
 def one_take(b):   # a long travelling shot: the place, the person, the thing

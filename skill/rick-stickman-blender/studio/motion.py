@@ -37,6 +37,7 @@ def phases(d):
     h = d.get('hands') or {}; T = [q for q in (h.get('R'), h.get('L')) if q is not None and not isinstance(q, dict)]; tg = T[0] if T else None; kind = (d.get('held') or {}).get('kind'); at = lambda ph: actions.pose(d['action'], ph, target=tg or [d['pos'][0], d['pos'][1], 1], target2=T[1] if len(T) > 1 else None, prop=kind)
     own = at(d['phase']); fix = {k: d[k] for k in ('expr', 'view', 'dir', 'grip') if k in d and d[k] != own.get(k)}; out = [{**at(p), **fix} for p in actions.PH]; out[actions.PH.index(d['phase'])] = d
     for q in out:   # a hand that must touch something keeps nothing in the air when nobody said where the thing is
+        if len(T) == 1 and not isinstance((q.get('hands') or {}).get('L', {}), dict): q['hands'] = {'R': q['hands']['R']}   # staged with one hand on it
         if tg is None and any(not isinstance(v, dict) for v in (q.get('hands') or {}).values()): q.pop('hands')
     return out
 
