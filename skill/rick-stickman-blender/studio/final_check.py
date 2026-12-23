@@ -71,12 +71,20 @@ def grade(film):
 
 
 def animatic(S, stills, out, total, film=None):
-    """film: the drawn video in place of the stills; a shot that dissolves away holds its last picture for that long"""
+    """film: the drawn video in place of the stills; a shot that dissolves away holds its last picture for that long. A blend begins with nothing of the new picture in it, so it begins on the last moving frame: begun one later, that frame would stand twice"""
     a, f, D = [], [], .28; cur = None; name = 'film' if film else 'animatic'
-    for i, s in enumerate(S): d = round((s['start'] + s['duration']) * FPS) / FPS - round(s['start'] * FPS) / FPS + (D if i + 1 < len(S) and S[i + 1]['transition'] in XF else 0); k0 = round(s['start'] * FPS); k1 = round((s['start'] + s['duration']) * FPS); cut = f"setpts=PTS-STARTPTS,trim=end_frame={k1 - k0},tpad=stop_mode=clone:stop_duration={D},trim=duration={d:.4f}," if film else ''; a += ['-ss', f'{max(0, k0 - .5) / FPS:.4f}', '-t', f'{(k1 - k0 + 1) / FPS:.4f}', '-i', film] if film else ['-loop', 1, '-framerate', FPS, '-t', f'{d:.4f}', '-i', f"{stills}/{s['id']}.png"]; f.append(f'[{i}:v]{cut}scale=1080:1920:flags=lanczos,setsar=1,format=yuv420p,settb=1/{FPS}[p{i}]')
+    for i, s in enumerate(S): d = round((s['start'] + s['duration']) * FPS) / FPS - round(s['start'] * FPS) / FPS + (D if i + 1 < len(S) and S[i + 1]['transition'] in XF else 0); k0 = round(s['start'] * FPS); k1 = round((s['start'] + s['duration']) * FPS); cut = f"setpts=PTS-STARTPTS,trim=end_frame={k1 - k0},tpad=stop_mode=clone:stop_duration={D},trim=duration={d:.4f}," if film else ''; a += ['-ss', f'{max(0, k0 - .5) / FPS:.4f}', '-t', f'{(k1 - k0 + 1) / FPS:.4f}', '-i', film] if film else ['-loop', 1, '-framerate', FPS, '-t', f'{d:.4f}', '-i', f"{stills}/{s['id']}.png"]; f.append(f'[{i}:v]{cut}scale=1080:1920:flags=lanczos,setsar=1,format=yuv420p{f",tpad=start=1:start_mode=clone" if i and s["transition"] in XF else ""},settb=1/{FPS}[p{i}]')
     cur = 'p0'
-    for i, s in enumerate(S[1:], 1): t = round(s['start'] * FPS) / FPS; f.append(f'[{cur}][p{i}]xfade=transition={XF[s["transition"]]}:duration={D}:offset={t:.4f}[q{i}]' if s['transition'] in XF else f'[{cur}][p{i}]concat=n=2:v=1:a=0,settb=1/{FPS}[q{i}]'); cur = f'q{i}'
+    for i, s in enumerate(S[1:], 1): t = round(s['start'] * FPS) / FPS; f.append(f'[{cur}][p{i}]xfade=transition={XF[s["transition"]]}:duration={D + 1 / FPS:.4f}:offset={t - 1 / FPS:.4f}[q{i}]' if s['transition'] in XF else f'[{cur}][p{i}]concat=n=2:v=1:a=0,settb=1/{FPS}[q{i}]'); cur = f'q{i}'
     f.append(f"[{cur}]{grade(film) + ',' if film else ''}ass={out}/words.ass[v]"); ff(*a, '-i', f'{out}/mix.wav', '-filter_complex', ';'.join(f), '-map', '[v]', '-map', f'{len(S)}:a', '-c:v', 'libx264', '-preset', 'medium' if film else 'veryfast', '-crf', 18 if film else 19, '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-t', f'{total:.3f}', f'{out}/{name}.mp4'); return f'{out}/{name}.mp4'
+
+
+def standing(video):
+    """seconds at which the finished film shows the same picture twice: a hitch in a camera that always moves. The words are cut away, they stand on purpose"""
+    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', video, '-vf', 'crop=iw:ih*.7:0:0,scale=270:336:flags=area', '-f', 'rawvideo', '-pix_fmt', 'gray', '-'], stdout=subprocess.PIPE); a, i, T = None, 0, []; import numpy as np
+    while len(b := p.stdout.read(270 * 336)) == 270 * 336:
+        c = np.frombuffer(b, 'u1').astype(float); a is not None and abs(c - a).mean() < .15 and T.append(round(i / FPS, 2)); a = c; i += 1
+    return T
 
 
 def panel(N, S, out, total):
@@ -97,6 +105,7 @@ def main(film, stills, out, o):
     if miss: sys.exit(f'no still for {miss}')
     R['faults'] += voice(N, o('voice-model'), out, total, film); r = sh(o('earshot'), os.path.join(HERE, 'sound_mix.py'), film, out, '--voice', f'{out}/voice.wav'); print(r.stdout[-600:], r.stderr[-300:] if r.returncode else ''); R['faults'] += [f"{e['shot']} {e['sound']}: {e['fault']}" for e in json.load(open(f'{out}/sound_report.json'))['events'] if 'fault' in e]
     words(N, out); video = animatic(S, stills, out, total, drawn); R['warnings'] += panel(N, S, out, total)
+    if drawn: R['faults'] += [f'the same picture stands twice at {x} s' for x in standing(video)]
     if '--no-measure' not in sys.argv:
         K = f'{ROOT}/.claude/skills/ricks-clips-check/scripts'; open(f'{out}/cuts.txt', 'w').write(','.join(f"{s['start']:.3f}" for s in S)); r = sh('python3', f'{K}/measure.py', video, '--out', f'{out}/gauge', '--shots', f'{out}/cuts.txt'); W = [dict(w=w['w'], s=w['t0'], e=w['t1']) for n in N for w in n['words']]
         r.returncode or json.dump(dict(model='the timings of our own voice', text=' '.join(n['text'] for n in N), words=W), open(f'{out}/gauge/words.json', 'w')); r2 = sh('python3', f'{K}/compare.py', f'{out}/gauge'); R['measure'] = f'{out}/gauge/report.md' if not r.returncode + r2.returncode else (r.stderr + r2.stderr)[-500:]
