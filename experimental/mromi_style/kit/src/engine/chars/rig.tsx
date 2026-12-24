@@ -551,7 +551,7 @@ export function computePose(c: PersonP, f: number, view: View, dir: number, cam?
   }
   if (c.talk) { const m = mouthAt(f); if (m) { p.vis = m.v; p.ms = [m.sx, m.sy]; } else p.vis = viseme(f, s); }
   const tw = c.talkW ?? (c.talk ? 1 : 0);   // the head goes with the talking and comes to rest slowly: switched on and off with each word it jerks
-  if (tw) { p.hd += tw * 0.03 * Math.sin(f * 0.37 + s); p.hy += tw * 0.005 * Math.abs(Math.sin(f * 0.5 + s)); p.brow += tw * 0.012 * Math.pow(pos(Math.sin(f * 0.21 + s)), 3); }
+  if (tw) { p.hd += tw * 0.02 * Math.sin(f * 0.11 + s); p.hy += tw * 0.002 * Math.abs(Math.sin(f * 0.11 + s)); p.brow += tw * 0.008 * Math.pow(pos(Math.sin(f * 0.11 + s)), 3); }
   if (c.hold && cam) applyGrip(p, c, view, dir, cam, L.scale ?? 1);
   if (c.basket && !c.hold) applyCarry(p, c, view, L.scale ?? 1);
   if (SIT_ACTS.includes(c.act!) && !c.sit) c = {...c, sit: {y: c.p[1] + 0.45 * 0.6, k: cl(entry(c.lf ?? f, 12).e)}};   // a real 0.45 m chair (x RS)

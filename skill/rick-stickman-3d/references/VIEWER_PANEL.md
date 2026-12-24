@@ -53,3 +53,7 @@ gates check that the picture is correct and the panel checks that it is worth wa
 `skill/rick-stickman-3d/tools/story_lint.mjs <planDir> [--words words.json]` checks REALISM_PLAN section 6 (rules `hook`, `turn`, `joke`,
 `slideshow`, `change`; the header of the file lists each). It needs `story.json` `hook {picture, line}`, `turn {beat}`,
 `joke {setup, payoff}` (shot names) and `scenes.json` `want`, `obstacle`, `change`. Test: `bash skill/rick-stickman-3d/tools/story_lint_test.sh`. `plan_lint.mjs` runs it. (`kit_story_lint.mjs` is the old `[beat]` format: do not use it.)
+
+## Blind viewer (studio films, gate 5)
+
+A fresh reader with no repository, logs or check results. Input: the script, one still per shot, 8-frame strips, `audio_qa.json`. Scores out of 10, one sentence of evidence and one fix each: scroll-stop hook, conflict and comedy, character appeal, camera and depth, loop and ending. It cannot hear: say so, do not score the sound.

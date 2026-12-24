@@ -1,0 +1,21 @@
+{
+ "teaser": true,
+ "beats": [
+  {
+   "beat": "hook",
+   "link": "OPEN_LOOP",
+   "text": "A doctor locked a tower of rotting germs inside for a month."
+  },
+  {
+   "beat": "mocker",
+   "link": "BUT",
+   "quoted_dialogue": true,
+   "text": "His boss snapped, 'You're running a swamp, not a lab!'"
+  },
+  {
+   "beat": "deadpan",
+   "link": "THEREFORE",
+   "text": "He just smirked, flicked one more dish on top, grabbed his bag, and left the window cracked."
+  }
+ ]
+}

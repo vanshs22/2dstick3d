@@ -9,6 +9,9 @@
     camera   a shot's camera goes one way on every axis (only an impact beat, COMEDY_PUNCH, may turn back)
     cut      across a cut in one room the camera does not travel back the way it came, and after a tracking shot the next angle clearly differs
     border   no limb or hand of a person in the picture touches the left or right edge
+    hidden   no more than 35 % of the story's person is behind the furniture (shot peek_gag: true allows it)
+    readable the prop a shot lives on (shot hero_prop {name, area}) takes that share of the picture
+    near     no foreground prop (assets named near*) comes closer than 2 m to the lens
     furniture  nobody stands in a bed or a chair (shots.json "furniture": [{tag, box [x0, x1, y0, y1] world}], a character's pose_mode)
 A thing is every node x_<name>_<nnn> of a shot file together. There is no list of exceptions."""
 import json, math, os, re, sys
@@ -129,11 +132,21 @@ class Shot:
                 if max(np.abs(o).max() for o in off) < 1e-4: off = None
             if off is None: P = thick
             s.parts.append((body_of(name), kind, P, track, off))
+        s.body = [(name[5:].rsplit('_s', 1)[0], sample(T, .03), s.track.get(name, s.track.get(re.sub(r'_\d+$', '', name)))) for name, mat, T in base if name.startswith('x_KC_') and mat.startswith('card_')]
         s.limbs = []   # (who, centre of one limb or hand card, its track)
         for name, mat, T in base:
             if not name.startswith('x_KC_') or not mat.startswith('card_') or mat.startswith('card_head'): continue
             s.limbs.append((name[5:].rsplit('_s', 1)[0], T.reshape(-1, 3).mean(0), s.track.get(name, s.track.get(re.sub(r'_\d+$', '', name)))))
         s.cache = {}
+
+    def body_at(s, f, who):
+        """points all over one person's cards on frame f"""
+        out = []
+        for w, p, track in s.body:
+            M = None if track is None else track[min(f, len(track) - 1)]
+            if w != who or (M is not None and np.isnan(M).any()): continue
+            out.append(p if M is None else p @ M[:3].astype(float) + M[3])
+        return np.vstack(out) if out else np.zeros((0, 3))
 
     def limbs_at(s, f):
         """{who: points}: every limb and hand card seen on frame f"""
@@ -270,6 +283,25 @@ def limb_border_margin(c, P, edge=EDGE):
     return int(((x < edge) | (x > 1 - edge)).sum()) if ((x > 0) & (x < 1)).any() else 0
 
 
+def hidden_share(c, person, solids, cell=(54, 96)):
+    """share of a person's points with something nearer in the same small cell of the picture"""
+    e = np.array(c['eye'], float); f = np.subtract(c['aim'], e); f = f / np.linalg.norm(f)
+    def cells(P):
+        q = on_screen(c, P); d = (P - e) @ f; ok = (q >= 0).all(1) & (q < 1).all(1) & (d > .05); ij = (q[ok] * cell).astype(int); return ij[:, 0] * cell[1] + ij[:, 1], d[ok]
+    z = np.full(cell[0] * cell[1], np.inf); i, d = cells(solids); np.minimum.at(z, i, d); j, dp = cells(person)
+    return float((z[j] < dp - .15).mean()) if len(j) else 0.0
+
+
+def screen_area(c, P):
+    """share of the picture inside the box round a thing"""
+    q = np.clip(on_screen(c, P), 0, 1); return float(np.prod(q.max(0) - q.min(0)))
+
+
+def too_near(c, P, least=2.0):
+    """a foreground prop inside the picture and closer to the lens than least metres"""
+    q = on_screen(c, P); seen = (q >= 0).all(1) & (q <= 1).all(1); return bool(seen.any() and np.linalg.norm(P[seen] - np.array(c['eye'], float), axis=1).min() < least)
+
+
 def in_furniture(people, poses, furniture):
     """[(who, tag)]: people: {name: (x, floor y, z, ...)} in file axes; a box is in world x and y"""
     return [(who, q['tag']) for who, p in people.items() for q in furniture or []
@@ -339,6 +371,18 @@ def check(x, only=None):
             for who, k, d in clashes(people, solids): say(m['id'], 'clash', f'{who} is inside {k}', f)
             everybody = {who: F[min(f, len(F) - 1)][:3] for who, F in ((m.get('move') or {}).get('feet') or {}).items()}
             for who, k in in_furniture(everybody, m.get('poses') or {}, m.get('furniture')): say(m['id'], 'furniture', f'{who} stands in a {k}', f)
+            if f % 6 == 0:
+                c = cam_at(m, f); who = (m.get('main') or [None])[0]; dark = m.get('dark') is not None and f / sh.n >= m['dark'] - .15
+                if who and not dark and not m.get('peek_gag') and not m.get('abed'):
+                    solid = [P for k, P in {**fixed, **things}.items() if k not in held and not k.startswith('KCP_') and k not in ('leaf', 'lab_door', 'floor')]
+                    body = sh.body_at(f, who)
+                    if len(body) and solid and hidden_share(c, body, np.vstack(solid)) > .35: say(m['id'], 'hidden', f'the furniture hides more than 35 % of {who}', f)
+                for k, P in things.items():
+                    if k.startswith('near') and too_near(c, P): say(m['id'], 'near', f'{k} is closer than 2 m to the lens', f)
+            h = m.get('hero_prop')
+            if h and f == round(m.get('still', .5) * (sh.n - 1)):
+                P = things.get(body_of(h['name']), things.get(h['name']))
+                if P is None or screen_area(cam_at(m, f), P) < h['area']: say(m['id'], 'readable', f"{h['name']} takes less than {h['area']:.1%} of the picture", f)
             for who, P in sh.limbs_at(f).items():
                 if limb_border_margin(cam_at(m, f), P): say(m['id'], 'border', f'a limb of {who} is at the edge of the picture', f)
             for k, (lo, hi) in (m.get('inside') or {}).items():

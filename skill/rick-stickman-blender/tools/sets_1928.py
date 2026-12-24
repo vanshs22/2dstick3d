@@ -44,6 +44,10 @@ def lab_shell(name='lab_shell'):
     for k in range(9): a = math.pi * (k + .5) / 9; R.box((.3, .26, .13), (-.9 - .72 * math.cos(a), Y + .05, 2.6 + .36 * math.sin(a)), stone, rot=(0, -math.atan2(.36 * math.cos(a), .72 * math.sin(a)), 0), bevel=.012)
     for x in (-1.14, -.66): R.box((.028, .03, 1.4), (x, Y + .1, 2.24), tr)
     for z in (2.02, 2.5): R.box((1.44, .03, .028), (-.9, Y + .1, z), tr)
+    a = math.radians(38); hx, hy = -.19, Y - .02; at_ = lambda d: (hx - d * math.cos(a), hy - d * math.sin(a))   # one casement left open: the clue of the opening
+    for d, w_, h_ in ((.02, .045, 1.0), (.46, .045, 1.0)): R.box((w_, .03, h_), (*at_(d), 2.02), tr, rot=(0, 0, a))
+    for z in (1.52, 2.02, 2.52): R.box((.46, .03, .045), (*at_(.24), z), tr, rot=(0, 0, a))
+    R.box((.42, .008, .96), (*at_(.24), 2.02), _m('glass', '#e6f4f6', 'glassware'), rot=(0, 0, a))
     for i, c in enumerate(('#e9b27a', '#e2c39c', '#bfcad0', '#8fb0cc', '#6f94bc')): R.box((3.2, .03, .42), (-.9, 7.3, 1.35 + i * .42), _lit(f'sky{i}', c, .9))
     for depth, col, lo, seeds in ((6.9, '#7b7a8c', 1.75, 1), (6.55, '#565366', 1.55, 2), (6.2, '#3a3646', 1.38, 3)):
         r2 = random.Random(seeds); x = -2.2

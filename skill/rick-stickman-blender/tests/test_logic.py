@@ -103,4 +103,16 @@ class Grammar(unittest.TestCase):
         self.assertEqual(logic.in_furniture({'kid': (0, 0, -6)}, {}, bed), [])
 
 
+class Staging(unittest.TestCase):
+    c = dict(eye=(0, 1, 4), aim=(0, 1, 0), lens=35)
+
+    def test_a_bench_that_swallows_the_actor(self):
+        man = box(0, 0, 0, .5, 1.6, .02); low = box(0, 0, 1, 2, .2, .1); high = box(0, 0, 1, 2, 1.1, .1)
+        self.assertLess(logic.hidden_share(self.c, man, low), .35); self.assertGreater(logic.hidden_share(self.c, man, high), .35)
+
+    def test_a_tiny_prop_and_a_prop_on_the_lens(self):
+        self.assertLess(logic.screen_area(self.c, box(0, 1, 0, .1, .1, .1)), .01); self.assertGreater(logic.screen_area(self.c, box(0, .5, 0, .6, .6, .1)), .03)
+        self.assertTrue(logic.too_near(self.c, box(0, .9, 2.5, .2, .2, .2))); self.assertFalse(logic.too_near(self.c, box(0, .9, 0, .2, .2, .2)))
+
+
 if __name__ == '__main__': unittest.main()

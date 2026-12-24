@@ -92,6 +92,7 @@ export function resolveCast(who: string, base: {look: any; shape: any}, spec: Ca
   look.hairStyle = b.hair ?? (spec.era ? hp : base.look.hairStyle); if (!HAIR12.includes(look.hairStyle)) throw new Error(`cast: hair "${look.hairStyle}" is not one of ${HAIR12.join(', ')}`);
   look.hair = b.hairCol ?? (fresh ? hc : base.look.hair);
   if ((b as any).glasses) look.glasses = true;
+  if ((b as any).mustache) look.mustache = true;
   if ((b as any).bowtie) look.layers = [...(look.layers ?? []), {k: 'tie', style: 'bow', col: (b as any).bowtie}];
   Object.assign(look, {scale: height, wide: torso, headK: head, nose, ears});
   if (skin !== undefined) Object.assign(look, {face: skinTone(skin), skin: skinTone(Math.min(1, skin + 0.04))});

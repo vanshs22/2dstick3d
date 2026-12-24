@@ -20,11 +20,15 @@ From checked pictures to the film: `python3 skill/rick-stickman-3d/film3d/gpu.py
 
 ## Studio films (stickman in a built 3D world): the order of work
 
-1. `art_bible.json` beside the film: era, at least 3 worlds or scales, light arc, character silhouette, visual metaphor per high-stakes line, banned things, one intention per shot. Example: `../rick-stickman-blender/film_spec/dirty_dish/art_bible.json`.
-2. Voice, then real word times (faster-whisper). Cuts and captions come from them.
-3. **One still per shot, shown to the owner. No video before a yes.**
-4. Animate (figures on twos), then `film3d/logic.py`, `shake.py`, `gate.py`, `tests/run_all.sh`. Look at every frame.
-5. Render the film on a graphics card only after a yes.
+Five gates, in order. A gate with one failed line is failed: nothing after it is built.
+
+1. **Story** — `story.json` beside the film, then `studio/story_gate.py <film> [words.json]`: hook of 9 to 14 words that keeps the ending back, a quoted line from somebody who mocks him, no two "and then" beats in a row, 205 to 235 words a minute. Every claim has a row in `FACTS.md`; what is invented says so.
+2. **Colour script** — `art_bible.json` with a `color_script` row per beat (warm or cool, key, shadow, value). No pure black shadow.
+3. **Sound first** — speak the lines, take the word times, cut .06 s before the word each shot shows. After the render `studio/audio_qa.py <film> <snd> <words.json> <mp4> <words.ass>`: -14 LUFS, voice 14 dB over music, 18 dB silence drop, a different tune per mood, every word captioned, no frozen or black frames.
+4. **Picture** — one still per shot, then `film3d/logic.py`, `shake.py`, `gate.py`, and 8-frame strips of the hook, the quote, the big action and the climax. Look at them.
+5. **Blind viewer** — a fresh reader who sees only the script, the stills, the strips and `audio_qa.json` scores hook, comedy, character, camera and ending out of 10 (`references/VIEWER_PANEL.md`). Below 8 means another staging round, or the owner is told the scores.
+
+Then: `tests/run_all.sh`; render the film on a graphics card only after a yes.
 
 Defaults for every studio film:
 - **Camera:** every shot declares a `beat_intent`; it alone sets lens, path and easing (`../rick-stickman-blender/studio/cine.py`). One direction per shot, no hand-held drift.
@@ -36,15 +40,17 @@ Defaults for every studio film:
 | `MICRO_DIVE` | 30 mm | 0.45 s crash dive, then 3 % creep |
 | `ACTION_TRACK` | 35 mm | sideways dolly at the walker's speed (`travel` = metres) |
 | `SUSPENSE_PAYOFF` | 26 mm | tripod, slam punch (`shake`), 4 % dread push (`hold`) |
+| `FMB_MEDIUM_STORY` | 35 mm | creeping in |
+| `KULESHOV_REACTION` | 50 mm, eye level | creeping in on a face that does nothing |
 | `COMEDY_PUNCH` | 50 mm | 4-frame snap of 14 %, then still |
 | `EXPLAINER_DIAGRAM` | 24 mm | high crane reveal |
-| `CROSS_SECTION_REVEAL` | 35 mm | sideways slide across a `clip` plane (no coloured cut face, no arrows yet) |
+| `CROSS_SECTION_CLIP` | 35 mm | sideways slide across a `clip` plane (no coloured cut face, no arrows yet) |
 
-  `EXPLAINER_DIAGRAM`, `CROSS_SECTION_REVEAL` and `COMEDY_PUNCH` have not been used in a film yet. A director film (`auto_direct.py`) may name `beat_intent` on a shot or beat; without one it keeps the old framing table.
+  A held camera still creeps .15 % a frame. A slam (`shake`) is seven frames that change sides and die away. `EXPLAINER_DIAGRAM` and `CROSS_SECTION_CLIP` have not been used in a film yet (no coloured cut face, no arrows). A director film (`auto_direct.py`) shot that names no beat gets one from its size.
 - **Poses:** nobody stands in furniture. In a bed use `pose_mode: "lying_in_bed"` (only the head on the pillow and two hands; `pos` = top of the pillow, `dir` 1 = body to the right). On a chair `pose_mode: "seated"`. List beds and chairs in the shot's `furniture`.
 - **Two things in two hands:** `held` and `held2`, one per hand.
 - **Animation:** figures on twos. A move that should feel alive uses ease `toon` (dip, 10 % past, settle) in a `moves` row.
-- **Checks (`film3d/logic.py`):** head size and caption zone, no repeated angle or set-up, the 180 degree line, something in front and behind, no objects from the wrong era, a camera that never turns back, no travel reversed across a cut, no limb at the side edge, nobody standing in a bed or chair.
+- **Checks (`film3d/logic.py`):** head size and caption zone, no repeated angle or set-up, the 180 degree line, something in front and behind, no objects from the wrong era, a camera that never turns back, no travel reversed across a cut, no limb at the side edge, nobody standing in a bed or chair, the hero not hidden by furniture (`peek_gag` allows it), the shot's `hero_prop` big enough, no `near*` prop within 2 m of the lens.
 - **Sound:** a music row may name `hook_mystery`, `reveal_wonder`, `micro_creepy`, `chaos_comedy` or `silence_drop`; a sound that starts below fraction 0 leads its picture by that much.
 
 # KIT-VIDEO QUICKSTART (the only pipeline for kit videos; follow it start to finish)

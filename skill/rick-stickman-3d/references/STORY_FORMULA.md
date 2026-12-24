@@ -77,3 +77,7 @@ It holds one strangely specific detail (a number, a material, a body part), no t
 **Imagined scenarios.** A "what if" does not need the fact check. Take the topic as given, frame it in the script ("What if...", "Imagine..."), keep every real fact in it correct, and list the invented parts in `story.json` `invented`. A legend is told as one ("the story goes").
 
 **Voice.** Direct each line for its emotion. A flat free TTS is the weakest part of our output: record the voice, or generate it elsewhere with line-by-line direction, and run `VOICE_FILE=<audio> bash $SK/tools/new_video.sh $K $V script.txt` (the script must be what is said, with numbers spelled out).
+
+## Studio films (checked by `rick-stickman-blender/studio/story_gate.py`)
+
+Six beats, each tied to the last by `BUT` or `THEREFORE` (never two `AND_THEN`): paradox hook (a strange act, reason kept back, no date, no greeting) · stakes · the mocker's quoted line, hero deadpan · three escalations and a false win · "You see," with an everyday comparison and a cut-open or overhead picture · the payoff lands on the mocker and the last frame leads back to the first. A new open question every 7 to 10 s. Never copy a reference film's script, characters or voice.

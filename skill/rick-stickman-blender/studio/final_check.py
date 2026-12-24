@@ -51,7 +51,7 @@ def words(N, out, emph=()):
             w and g.append(w)
     for a, b in zip(L, L[1:]): a[1] = b[0] if b[0] - a[1] < .35 else min(b[0], a[1] + .35)
     if L: L[-1][1] += .8   # the last word stays to be read: at its spoken length it flashed for a quarter second
-    open(f'{out}/words.ass', 'w').write('[Script Info]\nPlayResX: 1080\nPlayResY: 1920\n[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,OutlineColour,BackColour,Bold,Outline,Shadow,Alignment,MarginL,MarginR,MarginV\nStyle: W,DejaVu Sans,72,&H00FFFFFF,&H00101010,&H80000000,1,7,3,2,60,60,470\n[Events]\nFormat: Layer,Start,End,Style,Text\n' + ''.join(f'Dialogue: 0,{t(a)},{t(b)},W,{x}\n' for a, b, x in L))
+    open(f'{out}/words.ass', 'w').write('[Script Info]\nPlayResX: 1080\nPlayResY: 1920\n[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,OutlineColour,BackColour,Bold,Outline,Shadow,Alignment,MarginL,MarginR,MarginV\nStyle: W,DejaVu Sans,96,&H00FFFFFF,&H00101010,&H80000000,1,7,3,2,60,60,470\n[Events]\nFormat: Layer,Start,End,Style,Text\n' + ''.join(f'Dialogue: 0,{t(a)},{t(b)},W,{x}\n' for a, b, x in L))
 
 
 XF = dict(dissolve='fade', dip_black='fadeblack', dip_white='fadewhite', flash='fadewhite', whip='smoothleft', wipe='wipeleft')   # match, smash, jump and cut are straight cuts: the pictures and the sound carry them

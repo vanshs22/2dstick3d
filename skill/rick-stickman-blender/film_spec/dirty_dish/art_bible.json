@@ -1,16 +1,129 @@
 {
  "film": "Dirty Dish",
  "era": "1928 bacteriology laboratory; 1928-era hospital ward",
- "worlds": {"lab_1928": "where he works, the joke", "ward_1928": "what is at stake", "petri_world": "why it works, at germ size"},
- "light_arc": ["warm evening lab", "dark ward turned gold by the vial", "amber jelly", "lab again", "navy night, one moon shaft on the tower"],
- "character": {"who": "Fleming", "silhouette": ["side-parted hair", "round spectacles", "bow tie", "white lab coat with lapels"]},
- "metaphors": {"saved millions of lives": "a small warm light in a ward of beds, never a kitchen object"},
- "banned": ["kitchen sink", "floral plates", "sponge on a hook line", "potted plants"],
+ "worlds": {
+  "lab_1928": "where he works, the joke",
+  "petri_world": "why it works, at germ size",
+  "boss_close": "the insult, filling the frame"
+ },
+ "light_arc": [
+  "hook: warm",
+  "germs: warm",
+  "mocker: warm",
+  "deadpan: warm",
+  "toss: warm",
+  "left: cool"
+ ],
+ "character": {
+  "who": "Fleming",
+  "silhouette": [
+   "side-parted hair",
+   "round spectacles",
+   "bow tie",
+   "white lab coat with lapels"
+  ]
+ },
+ "metaphors": {
+  "saved millions of lives": "a small warm light in a ward of beds, never a kitchen object"
+ },
+ "banned": [
+  "kitchen sink",
+  "floral plates",
+  "sponge on a hook line",
+  "potted plants"
+ ],
  "shots": [
-  {"id": "shot_001", "intention": "lazy pride", "says": "This man never washed his dishes", "shows": "one more dish onto a tower"},
-  {"id": "shot_002", "intention": "stakes", "says": "and it saved millions of lives", "shows": "a ward warmed by a vial"},
-  {"id": "shot_003", "intention": "disgust, fun", "says": "The worst were lab dishes, crawling with germs", "shows": "germs marching on the jelly"},
-  {"id": "shot_004", "intention": "not a care", "says": "He piled them up like a teenager, and went on holiday", "shows": "a dish over the shoulder, case in hand"},
-  {"id": "shot_005", "intention": "left alone", "says": "(door, silence)", "shows": "night on the forgotten tower"}
+  {
+   "id": "shot_001",
+   "intention": "pride",
+   "says": "A doctor locked a tower of",
+   "shows": "one more dish onto a leaning tower"
+  },
+  {
+   "id": "shot_002",
+   "intention": "disgust, fun",
+   "says": "rotting germs inside for a month",
+   "shows": "germs marching on the jelly"
+  },
+  {
+   "id": "shot_003",
+   "intention": "insult",
+   "says": "You're running a swamp, not a lab!",
+   "shows": "the boss jabs a finger"
+  },
+  {
+   "id": "shot_004",
+   "intention": "not a care",
+   "says": "He just smirked",
+   "shows": "a deadpan face"
+  },
+  {
+   "id": "shot_005",
+   "intention": "swagger",
+   "says": "flicked one more dish on top, grabbed his bag",
+   "shows": "case in the near hand, a dish over the shoulder"
+  },
+  {
+   "id": "shot_006",
+   "intention": "left alone",
+   "says": "and left the window cracked",
+   "shows": "door slam, night air on the dishes"
+  },
+  {
+   "id": "shot_007",
+   "intention": "the clue",
+   "says": "(silence)",
+   "shows": "the open casement over the dishes"
+  }
+ ],
+ "color_script": [
+  {
+   "beat": "hook",
+   "temp": "warm",
+   "key_color": "#ffb36b",
+   "shadow_color": "#444380",
+   "value_key": "mid",
+   "transition": "open"
+  },
+  {
+   "beat": "germs",
+   "temp": "warm",
+   "key_color": "#d9a44a",
+   "shadow_color": "#3a2a40",
+   "value_key": "mid",
+   "transition": "abrupt"
+  },
+  {
+   "beat": "mocker",
+   "temp": "warm",
+   "key_color": "#ff8a5a",
+   "shadow_color": "#4a2a3a",
+   "value_key": "mid",
+   "transition": "abrupt"
+  },
+  {
+   "beat": "deadpan",
+   "temp": "warm",
+   "key_color": "#ffb36b",
+   "shadow_color": "#444380",
+   "value_key": "mid",
+   "transition": "gradual"
+  },
+  {
+   "beat": "toss",
+   "temp": "warm",
+   "key_color": "#ffb36b",
+   "shadow_color": "#444380",
+   "value_key": "mid",
+   "transition": "gradual"
+  },
+  {
+   "beat": "left",
+   "temp": "cool",
+   "key_color": "#8fb0ff",
+   "shadow_color": "#1c2040",
+   "value_key": "low",
+   "transition": "abrupt"
+  }
  ]
 }

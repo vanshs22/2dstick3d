@@ -113,8 +113,9 @@ function headPts(who: Who, view: View, rx: number, ry: number): Pt[] {
   const S = SHAPES[who], out: Pt[] = [], n = S.sq, N = LOOKS[who].nose ? 144 : 72, sk = view === 'back' ? -S.sk : S.sk;
   for (let i = 0; i < N; i++) {
     const a = (i / N) * Math.PI * 2, c = Math.cos(a), s = Math.sin(a);
-    let x = Math.sign(c) * Math.pow(Math.abs(c), 2 / n), y = Math.sign(s) * Math.pow(Math.abs(s), 2 / n);   // y down: +1 = chin
-    x *= rx * S.w * (1 + S.jaw * y); y *= ry * S.h;
+    const m = view === 'front' ? (s < 0 ? Math.min(n, 1.8) : Math.max(n, 2.26)) : n;   // bean, not ball: a pointier crown over a fuller jaw
+    let x = Math.sign(c) * Math.pow(Math.abs(c), 2 / m), y = Math.sign(s) * Math.pow(Math.abs(s), 2 / m);   // y down: +1 = chin
+    x *= rx * S.w * (1 + S.jaw * y) * (1 - .05 * Math.max(0, y)) * (view === 'front' ? 1 + .025 * c + .008 * Math.sin(3 * a + 1) : 1); y *= ry * S.h;   // narrower chin, two sides not alike
     x += sk * rx * (y / ry);
     if (view === 'side') x += 0.07 * rx * Math.max(0, y / ry) * Math.max(0, c) - 0.03 * rx * Math.max(0, -y / ry);   // chin forward, skull back
     if (view === 'side') x += noseBump(LOOKS[who], x, y, c, rx, ry);   // CAST: nose
@@ -655,8 +656,8 @@ export function eyesTex(k: EyeK, q = 0): PartTex {
       const x = s * EX; let kk = k;
       if (k === 'wink') kk = s > 0 ? 'happy' : 'dot';
       g.beginPath();
-      if (kk === 'dot') { ell(g, x, 0, 0.019, 0.027); g.fillStyle = INK; g.fill(); g.beginPath(); g.arc(x - 0.006, -0.01, 0.0055, 0, 7); g.fillStyle = '#fff'; g.fill(); }
-      else if (kk === 'wide') { ell(g, x, 0, 0.034, 0.038); fillInk(g, '#fff', 0.008); g.beginPath(); g.arc(x + px, 0.004, 0.014, 0, 7); g.fillStyle = INK; g.fill(); g.beginPath(); g.arc(x + px - 0.004, -0.001, 0.004, 0, 7); g.fillStyle = '#fff'; g.fill(); }
+      if (kk === 'dot') { ell(g, x, 0, 0.019, 0.027); g.fillStyle = INK; g.fill(); }
+      else if (kk === 'wide') { ell(g, x, 0, 0.034, 0.038); fillInk(g, '#fff', 0.008); g.beginPath(); g.arc(x + px, 0.004, 0.014, 0, 7); g.fillStyle = INK; g.fill(); }
       else if (kk === 'lid') { // FACES: RC deadpan - tall black oval, flat upper lid cutting across the top third, lid bar tilts down toward the nose
         g.save(); g.beginPath(); g.moveTo(x - 0.05, -0.006 + s * 0.002); g.lineTo(x + 0.05, -0.006 - s * 0.002); g.lineTo(x + 0.05, 0.06); g.lineTo(x - 0.05, 0.06); g.closePath(); g.clip();
         g.beginPath(); ell(g, x, 0.004, 0.0205, 0.03); g.fillStyle = INK; g.fill(); g.restore();
