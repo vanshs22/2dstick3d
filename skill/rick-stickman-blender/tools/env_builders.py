@@ -23,6 +23,10 @@ ROOMS = {
               [('cc0:drawer_cabinet', -4.1, 1.8, 90, dict(height=1.2)), ('cc0:potted_plant_02', 3.9, 1.3, 0, dict(height=1.4)), ('cc0:potted_plant_01', -3.9, 10.2, 0, dict(height=1.3)), ('cc0:steel_frame_shelves_01', 0, 10.6, 0, dict(height=2.0)), ('clock', 1.8, 10.92, 0, dict(z=2.1))]),
     'laboratory': _R(era='1900s', theme='cool_interior', size=(7.0, 8.5, 3.6), floor=('floor_tile', '#c9c4b4'), wall=('plaster', '#8fa89a'), dado=('floor_tile', '#e4e2d8', 1.3), beams=0, win=[('right', 2.4, 1.2, 1.7, 1.9), ('right', 5.6, 1.2, 1.7, 1.9)], curtain=None, lamp='pendant_lamp', stage=(0.0, 3.0),
         dress=[('bench_lab', -2.6, 3.0, 90, dict(L=3.6)), ('bench_lab', 1.7, 6.2, 0, dict(L=3.0)), ('cc0:chemistry_set', -2.6, 2.5, 90, dict(z=.92, height=.55)), ('cc0:vintage_microscope', -2.5, 4.1, 60, dict(z=.92, height=.42)), ('cc0:bunsen_burner', 1.0, 6.1, 0, dict(z=.92, height=.2)), ('flasks', 1.9, 6.2, 0, dict(z=.92, seed=3)), ('flasks', -2.6, 1.7, 90, dict(z=.92, seed=5)), ('cc0:wooden_bookshelf_worn', -1.6, 8.2, 0, dict(height=2.2)), ('blackboard', 1.4, 8.42, 0, dict(z=1.3, legs=0)), ('cc0:WoodenChair_01', .6, 5.2, 170, dict(height=.95)), ('flasks', 3.0, 1.2, 0, dict(z=.92, seed=8)), ('bench_lab', 2.9, 1.0, 90, dict(L=1.6))]),
+    'lab_1928': _R(era='1900s', theme='warm_afternoon_int', size=(4.8, 5.6, 3.4), floor=('planks', '#5a4030'), wall=('plaster', '#7c7a66'), dado=None, beams=0, win=[], curtain=None, lamp=None, stage=(0.0, 3.6), back=[(-1.62, -.18, 1.55, 2.95), (.8, 1.8, 0, 2.16)],
+        dress=[('lab_shell', 0, 0, 0, {}), ('cc0:vintage_microscope', -1.55, 5.0, 30, dict(z=.92, height=.46))]),
+    'ward_1928': _R(era='1900s', theme='dramatic_interior', size=(5.4, 7.0, 3.6), floor=('planks', '#31343f'), wall=('plaster', '#26304a'), dado=None, beams=0, win=[], curtain=None, lamp=None, stage=(0.0, 3.6), dress=[('ward_shell', 0, 0, 0, {})]),
+    'petri_world': _R(era='1900s', theme='warm_afternoon_int', size=(9.0, 9.0, 4.0), floor=('planks', '#241a14'), wall=('plaster', '#1a1614'), dado=None, beams=0, win=[], curtain=None, lamp=None, stage=(0.0, 3.6), dress=[('agar_world', 0, 4.0, 0, {})]),
     'sink_room': _R(era='1900s', theme='warm_afternoon_int', size=(4.6, 5.2, 3.2), floor=('floor_tile', '#c9b896'), wall=('plaster', '#86a596'), dado=('floor_tile', '#e4e2d8', 1.25), beams=0, win=[('right', 3.3, 1.15, 1.6, 1.6)], curtain=None, lamp='pendant_lamp', stage=(0.0, 3.6),
         dress=[('sink_counter', -.75, 4.82, 0, dict(L=3.0)), ('cc0:wooden_crate_01', -2.0, 3.2, 14, dict(height=.45)), ('cc0:vintage_microscope', -1.6, 4.82, 30, dict(z=.92, height=.46)), ('flasks', -2.05, 4.9, 0, dict(z=.92, seed=4))]),
     'workshop': _R(era='1900s', theme='warm_afternoon_int', size=(7.0, 8.5, 3.7), floor=('planks', '#8a6a48'), wall=('brick', '#93583f'), dado=None, beams=4, win=[('right', 2.6, 1.2, 1.9, 1.6), ('right', 5.8, 1.2, 1.9, 1.6)], curtain=None, lamp='pendant_lamp', stage=(0.0, 3.0),
@@ -98,7 +102,13 @@ def room(ctx, R):
     if R.get('era') == 'today' and R.get('lamp') == 'panel':   # offices and lobbies, not homes: a suspended ceiling: tiles between thin rails, flat light panels let into it
         tr, gl = m('metal', '#d7dade', 'ceil_rail'), sbl.principled('ceil_light', '#fffaf0', emit='#fff4e2', emit_strength=2.6); [B('crail', (.024, d + 1, .012), (-w / 2 + (k + .5) * .6, d / 2 - .5, h - .006), tr) for k in range(int(w / .6) + 1)]; [B('crail', (w, .024, .012), (0, .6 * k - .6, h - .006), tr) for k in range(int(d / .6) + 2)]
         nx = max(1, round(w / 2.4)); [B('cpanel', (.56, 1.16, .014), (-w / 2 + (int((i + .5) * w / nx / .6) + 1) * .6, 1.2 + 2.4 * j, h - .008), gl) for i in range(nx) for j in range(int(d / 2.4))]
-    B('wall_back', (w + 2 * t, t, h), (0, d + t / 2, h / 2), wm); B('wall_left', (t, d + 5, h), (-w / 2 - t / 2, d / 2 - 2.5, h / 2), wm)
+    at_ = -w / 2 - t
+    for x0, x1, z0, z1 in sorted(R.get('back', [])) + [(w / 2 + t, w / 2 + t, 0, h)]:
+        if x0 > at_: B('wall_back', (x0 - at_, t, h), ((at_ + x0) / 2, d + t / 2, h / 2), wm)
+        if x1 > x0 and z0 > 0: B('wall_back', (x1 - x0, t, z0), ((x0 + x1) / 2, d + t / 2, z0 / 2), wm)
+        if x1 > x0 and h > z1: B('wall_back', (x1 - x0, t, h - z1), ((x0 + x1) / 2, d + t / 2, (h + z1) / 2), wm)
+        at_ = x1
+    B('wall_left', (t, d + 5, h), (-w / 2 - t / 2, d / 2 - 2.5, h / 2), wm)
     y0 = -5.0; cuts = sorted((c - ww / 2, c + ww / 2, sill, sill + hh) for side, c, sill, ww, hh in R['win'])   # right wall with openings
     X = w / 2 + t / 2; at = y0
     for a, b, z0, z1 in cuts:

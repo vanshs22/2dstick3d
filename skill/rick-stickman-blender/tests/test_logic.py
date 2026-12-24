@@ -27,6 +27,21 @@ class Rest(unittest.TestCase):
         self.assertFalse(logic.airborne((0, 1.5, 0), (0, 1.52, 0)))
 
 
+class Framing(unittest.TestCase):
+    cam = dict(eye=(0, 1, 4), aim=(0, 1, 0), lens=35)
+
+    def test_a_head_that_fills_the_frame_or_sits_under_the_words(self):
+        head = lambda y, h: np.array([(-.1, y, 0), (.1, y + h, 0)])
+        self.assertEqual(logic.framing_faults(self.cam, head(1.0, .4)), [])
+        self.assertIn('high', logic.framing_faults(self.cam, head(.5, 1.2))[0])
+        self.assertIn('words', logic.framing_faults(self.cam, head(-.3, .4))[0])
+        self.assertFalse(any("high" in w for w in logic.framing_faults(self.cam, head(.5, 1.2), closeup=True)))
+
+    def test_no_dinner_plate_in_a_1928_lab(self):
+        self.assertTrue(logic.ERA['1928'].match('plate12'))
+        self.assertFalse(logic.ERA['1928'].match('tower3'))
+
+
 class Angle(unittest.TestCase):
     def test_same_side_same_size_is_refused(self):
         c = lambda eye, lens: dict(eye=eye, aim=(0, 1, 0), lens=lens)

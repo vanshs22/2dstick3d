@@ -14,7 +14,7 @@ import {secAngles, rootTrack, hairTex, hairIsLock, hairHides, tailTex, hasTails,
 type V3 = [number, number, number];
 export type ActName = 'idle' | 'walk' | 'talk' | 'push' | 'point' | 'cross' | 'flex' | 'shrug' | 'slump' | 'bounce' | 'cheer' | 'tired' | 'tiredWalk'
   | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave'
-  | 'dig' | 'run' | 'kneel' | 'crouch' | 'carry' | 'lean' | 'sit_chair' | 'sit_ground' | 'step_up' | 'sit_desk' | 'sit_lean_back' | 'sit_side';
+  | 'dig' | 'run' | 'kneel' | 'crouch' | 'carry' | 'lean' | 'sit_chair' | 'sit_ground' | 'step_up' | 'sit_desk' | 'sit_lean_back' | 'sit_side' | 'idle_smug' | 'stack_casual' | 'lazy_toss' | 'classic_shrug' | 'point_explain' | 'lean_peer' | 'shocked_jump';
 /** the acts that sit on a seat (PersonP.sit): the legs and hips come from applySit, the act shapes the upper body */
 export const SIT_ACTS: ActName[] = ['sit_chair', 'sit_desk', 'sit_lean_back', 'sit_side'];
 export type PersonP = {
@@ -149,6 +149,13 @@ export function digKin(t: number, hip: number) {
 }
 const ACTS: Record<ActName, (c: Ctx) => Pose> = {
   idle,
+  idle_smug: (c) => { const p = idle(c); p.hd = 0.09; p.sh = 0.012; p.aL = [0.1, 0.12, 0]; p.aR = [0.62, 1.9, 0.2]; return p; },   // a hand on the hip
+  stack_casual: (c) => { const p = idle(c); p.hd = 0.1; p.tilt = -0.03; p.aL = [2.05, 0.35, 0]; p.aR = [0.55, 1.75, 0.2]; p.hL = 'fist'; return p; },   // one arm lazily up and out, the other on his hip
+  lazy_toss: (c) => { const p = idle(c); p.hd = -0.08; p.tilt = 0.04; p.aL = [0.3, 0.5, 0]; p.aR = [2.5, 1.15, 0]; p.hR = 'open'; return p; },   // over the shoulder, without looking
+  classic_shrug: (c) => { const p = idle(c); p.sh = 0.07; p.hy = -0.035; p.hd = 0.14; p.brow = 0.025; p.aL = [0.78, 1.7, 0.45]; p.aR = [0.78, 1.7, 0.45]; p.hL = p.hR = 'open'; return p; },
+  point_explain: (c) => { const p = idle(c); p.aR = [1.5, 0.25, 0]; p.aL = [0.12, 0.15, 0]; p.hR = 'point'; return p; },
+  lean_peer: (c) => { const p = idle(c); p.lean = 0.2; p.hd = 0.1; p.aL = [0.25, 0.9, 0]; p.aR = [0.25, 0.9, 0]; return p; },
+  shocked_jump: (c) => { const p = idle(c), u = Math.min(1, c.lf / 12); p.y = 0.12 * Math.sin(Math.PI * u); p.sq = 1.05; p.aL = [2.3, 0.4, 0]; p.aR = [2.3, 0.4, 0]; p.hL = p.hR = 'open'; return p; },
   walk: (c) => walk(c),
   dig: (c) => {   // side view: knees bent, torso leaning into the stroke, both hands on the shovel shaft (digKin)
     const p = idle(c), side: View = 'side', t = c.lf / 30, hip = 0.335;

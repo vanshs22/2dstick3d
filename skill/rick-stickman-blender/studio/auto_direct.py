@@ -410,7 +410,7 @@ def direct(path):
                     if l == 'away': return np.array(pos[c][:2]) + [3.0 if pos[c][0] < P.m['stage'][0] else -3.0, -1.2]
                     if l:
                         x = P.box(l); m = (x[0] + x[1])[:2] / 2; w = (x[1] - x[0])[:2]
-                        if w[1] < .3 * w[0] and x[1][2] - x[0][2] > .5: v = m - pos[c][:2]; v = v / (np.hypot(*v) + 1e-6) + [0, -1.1]; m = np.array(pos[c][:2]) + v   # at a board he is turned half to us, as a teacher is
+                        if w[1] < .3 * w[0] and x[1][2] - x[0][2] > .5 or d.get('at') == l and d['do'] not in ('sit', 'walk', 'run'): v = m - pos[c][:2]; v = v / (np.hypot(*v) + 1e-6) + [0, -1.1]; m = np.array(pos[c][:2]) + v   # at a board, or with a hand on a thing, he is turned half to us, as on a stage
                         return m
                     o = [q for q in talk if q != c]; return np.array(pos[o[0]][:2]) if o else None
                 looks = {c: aim(c, d) for c, d in W.items()}; stage = np.array(P.m['stage'])

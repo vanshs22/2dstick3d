@@ -3,7 +3,7 @@
    Fronts face -Y, origin on the ground at the centre."""
 import bpy, bmesh, math, random
 from mathutils import Vector
-import sbl, materials_lib as ml, assets_lib as al, dishes
+import sbl, materials_lib as ml, assets_lib as al, dishes, sets_1928
 from rail_assets import Rig
 _m = lambda kind, color=None, region='', **o: ml.get(kind, color, region=region, **o); rad = math.radians; _w = al._window
 
@@ -358,16 +358,17 @@ def sink_counter(name='sink_counter', L=3.0):
     return R.root
 
 
-def lab_door(name='lab_door', open=0.0):
+def lab_door(name='lab_door', open=0.0, hollow=False):
     """a panelled door in its frame; open = radians it has swung into the room about its right edge, so who comes from the left has the opening free"""
     R = Rig(name); w = _m('wood', '#7a4a2a', 'door'); tr = _m('wood', '#e8dcc0', 'trim')
     for x in (-.53, .53): R.box((.09, .09, 2.16), (x, 0, 1.08), tr, bevel=.01)
     R.box((1.15, .09, .09), (0, 0, 2.18), tr, bevel=.01)
-    def quad(c, col, k=.55): mesh(R, [(x, .052, z) for x, z in c], [(0, 1, 2, 3)], _lit('hall' + col[1:], col, k))
-    O, I = [(-.485, 0), (.485, 0), (.485, 2.12), (-.485, 2.12)], [(-.17, .62), (.2, .62), (.2, 1.62), (-.17, 1.62)]   # a corridor painted in perspective: floor, walls, ceiling, a bright window at its end
-    for i, (col, k) in enumerate((('#6a4a34', .5), ('#b08a62', .55), ('#8a7058', .45), ('#caa474', .6))): quad((O[i], O[(i + 1) % 4], I[(i + 1) % 4], I[i]), col, k)
-    quad(I, '#e0c49a', .7)
-    for x0, x1, z0, z1, col in ((-.1, .13, .95, 1.45, '#fff2cc'), (.008, .022, .95, 1.45, '#7a6248'), (-.1, .13, 1.19, 1.21, '#7a6248')): mesh(R, [(x, .046, z) for x, z in ((x0, z0), (x1, z0), (x1, z1), (x0, z1))], [(0, 1, 2, 3)], _lit('end' + col[1:], col, 1.1 if col == '#fff2cc' else .4))
+    if not hollow:   # no real opening behind: a corridor painted in perspective
+        def quad(c, col, k=.55): mesh(R, [(x, .052, z) for x, z in c], [(0, 1, 2, 3)], _lit('hall' + col[1:], col, k))
+        O, I = [(-.485, 0), (.485, 0), (.485, 2.12), (-.485, 2.12)], [(-.17, .62), (.2, .62), (.2, 1.62), (-.17, 1.62)]   # a corridor painted in perspective: floor, walls, ceiling, a bright window at its end
+        for i, (col, k) in enumerate((('#6a4a34', .5), ('#b08a62', .55), ('#8a7058', .45), ('#caa474', .6))): quad((O[i], O[(i + 1) % 4], I[(i + 1) % 4], I[i]), col, k)
+        quad(I, '#e0c49a', .7)
+        for x0, x1, z0, z1, col in ((-.1, .13, .95, 1.45, '#fff2cc'), (.008, .022, .95, 1.45, '#7a6248'), (-.1, .13, 1.19, 1.21, '#7a6248')): mesh(R, [(x, .046, z) for x, z in ((x0, z0), (x1, z0), (x1, z1), (x0, z1))], [(0, 1, 2, 3)], _lit('end' + col[1:], col, 1.1 if col == '#fff2cc' else .4))
     D = Rig('leaf'); [D.box((.13, .05, 2.12), (x, 0, 1.06), w) for x in (-.065, -.895)]; [D.box((.7, .05, h), (-.48, 0, z), w) for z, h in ((.085, .17), (1.18, .22), (2.035, .17))]; [D.box((.7, .03, h), (-.48, 0, z), _m('wood', '#8f5a34', 'panel')) for z, h in ((.62, .9), (1.62, .66))]; D.sph(.04, (-.86, -.07, 1.04), _m('metal', '#c79a3e', 'knob'))
     D.root.parent = R.root; D.root.location = (.48, 0, 0); D.root.rotation_euler = (0, 0, open); R.parts += D.parts
     return R.root
@@ -375,10 +376,12 @@ def lab_door(name='lab_door', open=0.0):
 
 dish_heap = dishes.heap
 dish_tower = dishes.tower
+lone_dish = dishes.lone
+lab_shell, ward_shell, agar_world = sets_1928.lab_shell, sets_1928.ward_shell, sets_1928.agar_world
 
 
 FAMILIES = {k: (globals()[k], dim, tags) for k, dim, tags in (('church', (10, 22, 26), 'building background era:any'), ('shop_modern', (7.9, 8, 13), 'building street era:modern'), ('cabin', (6.6, 7, 5), 'building mountain'), ('barn', (10, 13, 9.5), 'building farm'), ('windpump', (2.6, 4, 10.6), 'farm'), ('lighthouse', (10, 5, 19), 'building coast'), ('palm', (6, 6, 7), 'vegetation beach'), ('parasol', (2.9, 2.9, 2.3), 'prop beach'), ('towel', (.9, 1.8, .04), 'prop beach'),
-    ('rowboat', (3.6, 1.4, .8), 'vehicle coast'), ('hay_bale', (1.25, 1.25, 1.25), 'prop farm'), ('luggage', (1, .6, 1), 'prop railway'), ('bench_lab', (3, .75, .92), 'interior laboratory'), ('flasks', (1.3, .3, .3), 'prop laboratory'), ('petri_dish', (.26, .26, .05), 'prop laboratory'), ('dish_heap', (1.6, .6, .5), 'prop laboratory'), ('sponge', (.17, .11, .07), 'prop laboratory'), ('dish_tower', (.2, .2, .4), 'prop laboratory'), ('sink_counter', (3, .72, 2.1), 'interior laboratory'), ('lab_door', (1.15, .1, 2.2), 'interior'), ('soda_glass', (.16, .16, .37), 'prop kitchen'), ('germ_wall', (.36, .36, .27), 'prop laboratory'), ('bed', (1.85, 1, 1.05), 'interior bedroom'), ('blackboard', (2.1, .1, 1.1), 'interior laboratory'), ('shavings', (2, 2, .06), 'prop workshop'), ('bookcase', (1, .32, 2.1), 'interior'), ('letters', (.4, .4, .2), 'prop office'))}
+    ('rowboat', (3.6, 1.4, .8), 'vehicle coast'), ('hay_bale', (1.25, 1.25, 1.25), 'prop farm'), ('luggage', (1, .6, 1), 'prop railway'), ('bench_lab', (3, .75, .92), 'interior laboratory'), ('flasks', (1.3, .3, .3), 'prop laboratory'), ('petri_dish', (.26, .26, .05), 'prop laboratory'), ('dish_heap', (1.6, .6, .5), 'prop laboratory'), ('sponge', (.17, .11, .07), 'prop laboratory'), ('dish_tower', (.2, .2, .4), 'prop laboratory'), ('lone_dish', (.2, .2, .03), 'prop laboratory'), ('lab_shell', (5, 6, 3.4), 'interior laboratory'), ('ward_shell', (5, 6, 3.4), 'interior'), ('agar_world', (3.6, 3.6, .6), 'interior'), ('sink_counter', (3, .72, 2.1), 'interior laboratory'), ('lab_door', (1.15, .1, 2.2), 'interior'), ('soda_glass', (.16, .16, .37), 'prop kitchen'), ('germ_wall', (.36, .36, .27), 'prop laboratory'), ('bed', (1.85, 1, 1.05), 'interior bedroom'), ('blackboard', (2.1, .1, 1.1), 'interior laboratory'), ('shavings', (2, 2, .06), 'prop workshop'), ('bookcase', (1, .32, 2.1), 'interior'), ('letters', (.4, .4, .2), 'prop office'))}
 def register():
     for k, v in FAMILIES.items(): al.CATALOGUE[k] = v
     return list(FAMILIES)

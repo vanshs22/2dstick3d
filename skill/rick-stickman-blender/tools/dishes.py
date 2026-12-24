@@ -166,12 +166,17 @@ def sink_walls():
             ((w + .1, .05, h), (0, -d / 2 - .025, -h / 2)), ((w + .1, .05, h), (0, d / 2 + .025, -h / 2)), ((.36, d + .1, .06), (w / 2 + .23, 0, -.03))]   # the last is the draining board
 
 
-def tower(name='dish_tower', n=10, top=False):
+def tower(name='dish_tower', n=10, top=False, lean=0.0):
     """used lab dishes stacked on the counter, origin under the lowest; top: the one he adds is on it"""
     R = bpy.data.objects.new(name, None); sbl.link(R); rnd = random.Random(8)
     for k in range(n + bool(top)):
-        d = build('culture', f'tower{k}', 41 if k == n else 60 + k); d.root.parent = R; d.root.location = (0 if k == n else rnd.uniform(-.008, .008), 0 if k == n else rnd.uniform(-.008, .008), k * .029)
+        d = build('culture', f'tower{k}', 41 if k == n else 60 + k); d.root.parent = R; d.root.location = ((0 if k == n else rnd.uniform(-.008, .008)) + lean * (k / n) ** 2, 0 if k == n else rnd.uniform(-.008, .008), k * .029)
     return R
+
+
+def lone(name='lone_dish', d=(0, 0, 0)):
+    """one lab dish by itself: opts d moves it, so a flight is a list of states"""
+    R = bpy.data.objects.new(name, None); sbl.link(R); q = build('culture', 'flyer', 41); q.root.parent = R; q.root.location = d; q.root.scale = (1.5, 1.5, 1.5); return R   # in the air it must read on a phone
 
 
 SETTLED = os.path.join(HERE, 'settled', 'sink.json')

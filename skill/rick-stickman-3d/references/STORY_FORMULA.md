@@ -39,6 +39,11 @@ The video starts on word 1 (no logo or intro) and ends 0.1-0.5 s after the last 
 - Characters are unnamed everymen ("he", "his boss", "the neighbour") or one nickname ("Slow Eddie").
 - Stories are true or plausible-legend; say which in the plan. Fiction is allowed as "what if" (memory shop, teleportation).
 
+## Worlds and literal pictures
+
+- A 45 to 75 s film visits at least 3 worlds or scales: where it happens, what is at stake, and why it works (tiny, cut open or from above).
+- A line with high stakes is never mimed with its nouns: "saved millions of lives" shows lives, not a kitchen sponge.
+
 ## Script → picture contract (used by the shot planner)
 For every sentence list: the hero noun (camera lands on it on that word), the verb (character act), the place (set), the time of day (light preset), and any number (must appear on a prop: sign, newspaper, certificate, counter).
 

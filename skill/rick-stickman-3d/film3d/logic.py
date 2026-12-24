@@ -166,6 +166,26 @@ def same_angle(cams):
     return out
 
 
+def on_screen(c, P):
+    """(x, y) of world points in the picture: 0,0 top left, 1,1 bottom right"""
+    e = np.array(c['eye'], float); f = np.subtract(c['aim'], e); f = f / np.linalg.norm(f); r = np.cross(f, (0, 1, 0)); r = r / np.linalg.norm(r); u = np.cross(r, f); d = P - e; h = 12.45 / c['lens']; z = np.maximum(d @ f, .05)
+    return np.stack([.5 + (d @ r) / z / (h * 9 / 16) / 2, .5 - (d @ u) / z / h / 2], 1)
+
+
+def framing_faults(c, head, closeup=False):
+    """what is wrong with where a face sits: too big for anything but a reaction, or under the words"""
+    q = on_screen(c, head); lo, hi = q.min(0), q.max(0); mid_, half = (lo + hi) / 2, (hi - lo) / 2 * .8; lo, hi = mid_ - half, mid_ + half   # a head card carries a clear margin round the drawing
+    if hi[0] < 0 or lo[0] > 1 or hi[1] < 0 or lo[1] > 1: return []
+    out = []
+    if hi[1] - lo[1] > .25 and not closeup: out.append(f'the head is {hi[1] - lo[1]:.0%} of the picture high: 12 to 25 % unless it is a reaction close-up')
+    if hi[1] > .74: out.append(f'the face reaches {hi[1]:.0%} down the picture, into the words')
+    return out
+
+
+# things a room of its time cannot hold
+ERA = {'1928': re.compile(r'^(plate|bowl|mug|spoon|pot\d|sink_counter|cc0_potted|potted)')}
+
+
 def mid(P): return (P.min(0) + P.max(0)) / 2
 
 
@@ -182,6 +202,12 @@ def check(x, only=None):
         if only and m['id'] not in only: continue
         sh = Shot(x, m, sets[m['place']]); prev = None; fixed = None; memo = Memo()
         if m['id'] in again: say(m['id'], 'angle', f"the same side at the same size as {again[m['id']]}", 0)
+        head = [T.reshape(-1, 3) for _, mat, T in nodes(os.path.join(x, m['id'] + '.glb')) if mat.startswith('card_head')]
+        for w_ in framing_faults(m['a'], np.vstack(head), m.get('closeup')) if head else []: say(m['id'], 'framing', w_, 0)
+        for era, bad in ERA.items():
+            if m['place'].endswith(era):
+                for k in sorted({*sets[m['place']], *sh.at(0)[0]}):
+                    if bad.match(k): say(m['id'], 'era', f'{k} has no place in {era}', 0)
         for c in m.get('contacts') or []: say(m['id'], 'touch', f"{c['char']}: {c['what']}, {c['gap']} m off", 0)
         for f in range(sh.n):
             things, hands = sh.at(f)
@@ -190,14 +216,17 @@ def check(x, only=None):
                 for k, T in sets[m['place']].items():
                     T = T[((T.max(1) >= lo) & (T.min(1) <= hi)).all(1)]
                     if len(T): q = thin(sample(T)); fixed[k] = q[((q >= lo) & (q <= hi)).all(1)]
-            move = {k: np.linalg.norm(mid(P) - mid(prev[k])) for k, P in things.items() if prev and k in prev}
+            was = prev
+            if was is None and sh.n > 1: nxt = sh.at(1)[0]; was = {k: 2 * mid(P) - mid(nxt[k]) for k, P in things.items() if k in nxt}   # the first frame: where it was a frame earlier, if it kept its way
+            elif was is not None: was = {k: mid(P) for k, P in was.items()}
+            move = {k: np.linalg.norm(mid(P) - was[k]) for k, P in things.items() if was and k in was}
             held = {k for k, P in things.items() if any(near(P, h, REACH, memo) for h in hands)}
-            falling = {k for k in move if airborne(mid(prev[k]), mid(things[k]))}
+            falling = {k for k in move if airborne(was[k], mid(things[k]))}
             if prev is None or any(v > STEP for v in move.values()) or len(things) != len(prev):
                 loose = supported(things, fixed, held, falling, memo)
             for k in loose: say(m['id'], 'rest', f'{k} rests on nothing', f)
             for k, v in move.items():
-                if v > LEAP: say(m['id'], 'jump', f'{k} jumps {v:.2f} m in one frame', f)
+                if prev is not None and v > LEAP: say(m['id'], 'jump', f'{k} jumps {v:.2f} m in one frame', f)
             if f == 0:
                 for k, P in things.items():
                     if k in last and not k.startswith('KCP_') and np.linalg.norm(mid(P) - last[k]) > CUT: say(m['id'], 'jump', f'{k} is {np.linalg.norm(mid(P) - last[k]):.2f} m from where the last shot left it', 0)

@@ -18,6 +18,14 @@ Open every picture. Fix the builder and never the scene, run again. Then `studio
 
 From checked pictures to the film: `python3 skill/rick-stickman-3d/film3d/gpu.py <work dir>/x drawn.mp4` draws it on a rented card (about 5 minutes and 0.09 USD for 30 s; it costs money, so only with the owner's yes, and it destroys the machine itself). Then `python3 skill/rick-stickman-blender/studio/final_check.py <film dir> x <out dir> --voice-model ... --earshot ... --film drawn.mp4` adds voice, sound and words and gives `film.mp4`. Look at every shot at six pictures a second before showing it.
 
+## Studio films (stickman in a built 3D world): the order of work
+
+1. `art_bible.json` beside the film: era, at least 3 worlds or scales, light arc, character silhouette, visual metaphor per high-stakes line, banned things, one intention per shot. Example: `../rick-stickman-blender/film_spec/dirty_dish/art_bible.json`.
+2. Voice, then real word times (faster-whisper). Cuts and captions come from them.
+3. **One still per shot, shown to the owner. No video before a yes.**
+4. Animate (figures on twos), then `film3d/logic.py`, `shake.py`, `gate.py`, `tests/run_all.sh`. Look at every frame.
+5. Render the film on a graphics card only after a yes.
+
 # KIT-VIDEO QUICKSTART (the only pipeline for kit videos; follow it start to finish)
 Two tool folders exist and the text always names the one it means: `$SK/tools` (plan tools: new_video.sh, catalog_coverage.mjs, place_scaffold.mjs,
 plan_lint.mjs, plan_build.mjs, story_lint.mjs) and `$K/tools` (gate.sh, cams.sh, stills.sh, review.sh, render.sh, ship.sh). Run everything from the repo root.
