@@ -4,9 +4,10 @@
     clash    nobody walks through a solid thing (dish through dish is the physics settler's job: it cannot happen there)
     jump     a thing stays where it was left: from one frame to the next and across a cut
     inside   a thing is where the story says (shots.json "inside": {name: [[x,y,z lo],[x,y,z hi]]}, file axes, y up)
+    angle    no camera repeats a side and size used in the last three shots
     touch    a hand or foot the exporter measured off its target (manifest "contacts")
 A thing is every node x_<name>_<nnn> of a shot file together. There is no list of exceptions."""
-import json, os, re, sys
+import json, math, os, re, sys
 import numpy as np
 from scipy.spatial import cKDTree
 import bake
@@ -151,11 +152,26 @@ def airborne(a, b):
     return bool(np.hypot(b[0] - a[0], b[2] - a[2]) > STEP or a[1] - b[1] > STEP)
 
 
+def framing(c):
+    """(azimuth in degrees, how much of the world the picture holds)"""
+    d = np.subtract(c['aim'], c['eye']); return math.degrees(math.atan2(d[0], d[2])), float(np.linalg.norm(d)) / c['lens']
+
+
+def same_angle(cams):
+    """[(later, earlier)]: cameras within the last three shots that show the same side at the same size"""
+    out = []; F = [framing(c) for c in cams]
+    for i, (a, s) in enumerate(F):
+        for j in range(max(0, i - 3), i):
+            if abs((a - F[j][0] + 180) % 360 - 180) < 20 and max(s, F[j][1]) / min(s, F[j][1]) < 1.25: out.append((i, j)); break
+    return out
+
+
 def mid(P): return (P.min(0) + P.max(0)) / 2
 
 
 def check(x, only=None):
     M = json.load(open(os.path.join(x, 'manifest.json'))); faults = {}; sets = {}; last = {}
+    again = {M['shots'][i]['id']: M['shots'][j]['id'] for i, j in same_angle([s['a'] for s in M['shots']])}
     def say(shot, kind, what, frame):
         faults.setdefault((shot, kind, what), [frame, 0]); faults[shot, kind, what][1] += 1
     for m in M['shots']:
@@ -165,6 +181,7 @@ def check(x, only=None):
             sets[m['place']] = {k: np.vstack(v) for k, v in fx.items()}
         if only and m['id'] not in only: continue
         sh = Shot(x, m, sets[m['place']]); prev = None; fixed = None; memo = Memo()
+        if m['id'] in again: say(m['id'], 'angle', f"the same side at the same size as {again[m['id']]}", 0)
         for c in m.get('contacts') or []: say(m['id'], 'touch', f"{c['char']}: {c['what']}, {c['gap']} m off", 0)
         for f in range(sh.n):
             things, hands = sh.at(f)
@@ -186,7 +203,7 @@ def check(x, only=None):
                     if k in last and not k.startswith('KCP_') and np.linalg.norm(mid(P) - last[k]) > CUT: say(m['id'], 'jump', f'{k} is {np.linalg.norm(mid(P) - last[k]):.2f} m from where the last shot left it', 0)
             feet = (m.get('move') or {}).get('feet') or {}
             people = {who: (*F[min(f, len(F) - 1)][:3], 1.2) for who, F in feet.items()}
-            solids = {k: P for k, P in {**fixed, **things}.items() if k not in held and k != 'floor'}
+            solids = {k: P for k, P in {**fixed, **things}.items() if k not in held and not k.startswith('KCP_') and k != 'floor'}   # what he holds or has just let go is not a wall he walks into
             for who, k, d in clashes(people, solids): say(m['id'], 'clash', f'{who} is inside {k}', f)
             for k, (lo, hi) in (m.get('inside') or {}).items():
                 if k in things and not ((mid(things[k]) >= lo) & (mid(things[k]) <= hi)).all(): say(m['id'], 'inside', f'{k} is not where the story puts it', f)

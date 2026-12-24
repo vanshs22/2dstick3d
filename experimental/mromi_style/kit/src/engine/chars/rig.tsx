@@ -449,12 +449,12 @@ function applyReach(p: Pose, c: PersonP, view: View, dir: number, cam: THREE.Vec
   const sh: [number, number] = [s * shx, SK.SY * p.tsy + p.sh], T: [number, number] = [s * t[0], t[1]], L1 = SK.UA * st, L2 = SK.FA * st;
   const dmin = minB > 0 ? Math.sqrt(L1 * L1 + L2 * L2 - 2 * L1 * L2 * Math.cos(minB)) : 0;
   // two IK solutions: keep the one with the LOWER elbow (an arm holding something near the body never wings up above the shoulder)
-  const sol = (w: [number, number], b: 1 | -1) => { const [u, e] = ik(w[0], w[1], sh[0], sh[1], L1, L2, b); return {u, e, ey: sh[1] - L1 * Math.cos(u)}; };
+  const sol = (w: [number, number], b: 1 | -1) => { const [u, e] = ik(w[0], w[1], sh[0], sh[1], L1, L2, b); return {u, e, ey: sh[1] - L1 * Math.cos(u), ex: sh[0] + L1 * Math.sin(u)}; };
   const dl = Math.hypot(T[0] - sh[0], T[1] - sh[1]) || 1; let d: [number, number] = [(T[0] - sh[0]) / dl, (T[1] - sh[1]) / dl], best = sol(T, -1), bend: 1 | -1 = -1;
   for (let it = 0; it < 4; it++) {   // the hand extends 0.035 along the FOREARM: aim the wrist at target - 0.035 * forearm direction (fixed point, 3-4 passes)
     let w: [number, number] = [T[0] - d[0] * 0.035, T[1] - d[1] * 0.035]; const dw = Math.hypot(w[0] - sh[0], w[1] - sh[1]);
     if (dw < dmin) w = [sh[0] + (w[0] - sh[0]) / (dw || 1) * dmin, sh[1] + (w[1] - sh[1]) / (dw || 1) * dmin];
-    if (it === 0) { const w0: [number, number] = t0 ? [s * t0[0], t0[1]] : w, A1 = sol(w0, 1), A2 = sol(w0, -1); bend = side ? -1 : (A1.ey <= A2.ey + (minB > 0 ? 0.1 : 0) ? 1 : -1); }   // pick the branch once (reach2: the elbow stays OUTWARD unless the other is 10 cm lower)
+    if (it === 0) { const w0: [number, number] = t0 ? [s * t0[0], t0[1]] : w, A1 = sol(w0, 1), A2 = sol(w0, -1); bend = side ? -1 : (A1.ey <= A2.ey + (minB > 0 ? 0.1 : 0) ? 1 : -1); const C = bend === 1 ? A1 : A2, D = bend === 1 ? A2 : A1; if (!side && minB === 0 && C.ex < sh[0] * 0.6 && D.ex > C.ex && D.ey < sh[1] + 0.05) bend = bend === 1 ? -1 : 1; }   // pick the branch once (reach2: the elbow stays OUTWARD unless the other is 10 cm lower)
     best = sol(w, bend); const ang = best.u + best.e; d = [Math.sin(ang), -Math.cos(ang)];
   }
   const a: Arm = [best.u, best.e, 0]; if (L) { p.aL = blendArm(p.aL, a, k); p.hL = k > 0.6 ? (r.grip ?? 'fist') : p.hL; } else { p.aR = blendArm(p.aR, a, k); p.hR = k > 0.6 ? (r.grip ?? 'fist') : p.hR; }

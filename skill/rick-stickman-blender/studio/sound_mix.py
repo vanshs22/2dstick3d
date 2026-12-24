@@ -97,6 +97,7 @@ def main(film, out, voice=None):
     mu = np.zeros((n, 2)); tune = None; Q = A.get('music') or {}
     if Q.get('rows'):   # the bed lies 15 dB under the voice in the pauses, 18 under the words, and never stops
         import score; mu, tune = score.bed(T, Q['rows'], Q.get('answer'), Q.get('mood') or 'playful'); mu = high(mu, 45) * DB(-17 - 13.5 - lufs_ish(mu)); mu *= (1 - .3 * np.clip(q / .08, 0, 1))[:, None] if voice else 1
+    if Q.get('stop'): i_ = int(Q['stop'] * SR); mu[i_:i_ + 1500] *= np.linspace(1, 0, len(mu[i_:i_ + 1500]))[:, None]; mu[i_ + 1500:] = 0   # the music is cut dead
     fx, am, mu = narrow(fx), narrow(am), narrow(mu); m = (vo + fx + am + mu) * swell(shots.values(), n)[:, None]; m *= DB(-15.6 - lufs_ish(m)); pk = np.abs(m).max(1); lim = np.minimum(1, .8 / np.maximum(pk, 1e-6)); w = 480; g = np.array([lim[max(0, i - w):i + 2 * w].min() for i in range(0, n, w)]); m *= np.interp(np.arange(n), np.arange(0, n, w), np.convolve(np.pad(g, 2, 'edge'), np.ones(5) / 5, 'valid'))[:, None]   # look-ahead limiter
     m *= min(1, .83 / max(1e-6, peak(m)))   # -1.6 dB true peak: coding to AAC adds some
     for k, x in dict(mix=m, voice=vo, fx=fx, ambience=am, music=mu).items(): save(f'{out}/{k}.wav', x)

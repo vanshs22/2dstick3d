@@ -81,7 +81,7 @@ def mug(R, seed, r=.046, h=.095):
     lathe(R, [(0, .012), (r * .84, .012), (r * .84, .016), (0, .0161)], sbl.principled(f'tea{seed}', '#5a3414', rough=.1))
 
 
-def culture(R, seed, r=.072, grown=1.0):
+def culture(R, seed, r=.092, grown=1.0):
     """a lab dish: clear glass, jelly, flat colonies, a furry patch, a loose lid a little bigger than the base"""
     rnd = random.Random(seed); g = ml.get('glass', '#e6f4f6', 'glassware'); S = Skin('#d6a044')
     for _ in range(rnd.randint(14, 24)): a, d = rnd.uniform(0, 6.3), .44 * rnd.random() ** .5; x, y, q = .5 + d * math.cos(a), .5 + d * math.sin(a), rnd.uniform(.015, .045) * grown; S.blob(x, y, q * 1.18, '#b07c2a', .8, rnd, .15); S.blob(x, y, q, rnd.choice(('#f7ecc4', '#f3e0a0', '#e9efd8')), 1, rnd, .12)
@@ -164,6 +164,14 @@ def sink_walls():
     w, d, h = BASIN['w'], BASIN['d'], BASIN['deep']
     return [((w + .1, d + .1, .1), (0, 0, -h - .05)), ((.05, d + .1, h), (-w / 2 - .025, 0, -h / 2)), ((.05, d + .1, h), (w / 2 + .025, 0, -h / 2)),
             ((w + .1, .05, h), (0, -d / 2 - .025, -h / 2)), ((w + .1, .05, h), (0, d / 2 + .025, -h / 2)), ((.36, d + .1, .06), (w / 2 + .23, 0, -.03))]   # the last is the draining board
+
+
+def tower(name='dish_tower', n=10, top=False):
+    """used lab dishes stacked on the counter, origin under the lowest; top: the one he adds is on it"""
+    R = bpy.data.objects.new(name, None); sbl.link(R); rnd = random.Random(8)
+    for k in range(n + bool(top)):
+        d = build('culture', f'tower{k}', 41 if k == n else 60 + k); d.root.parent = R; d.root.location = (0 if k == n else rnd.uniform(-.008, .008), 0 if k == n else rnd.uniform(-.008, .008), k * .029)
+    return R
 
 
 SETTLED = os.path.join(HERE, 'settled', 'sink.json')

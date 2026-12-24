@@ -193,7 +193,7 @@ def luggage(name='luggage', seed=1):
 
 def bench_lab(name='bench_lab', L=3.0):
     R = Rig(name); R.box((L, .75, .06), (0, 0, .89), _m('stone', '#3a3d42', 'top', rough=.35), bevel=.01); w = _m('wood', '#8a5c36', 'carcass'); R.box((L - .1, .66, .76), (0, .02, .46), w); R.box((L - .16, .58, .08), (0, .04, .04), _m('wood', '#3a2618', 'plinth')); n = max(2, int(L / .6))
-    for i in range(n): x = -L / 2 + .05 + (i + .5) * (L - .1) / n; W = (L - .1) / n - .04; R.box((W, .03, .18), (x, -.32, .73), w, bevel=.006); R.box((W, .03, .5), (x, -.32, .36), w, bevel=.006); R.box((W - .14, .015, .36), (x, -.34, .36), _m('wood', '#a5713f', 'panel'), bevel=.006); R.sph(.018, (x, -.36, .73), _m('metal', '#c79a3e', 'knob')); R.sph(.018, (x + W * .36, -.36, .5), _m('metal', '#c79a3e', 'knob'))
+    for i in range(n): x = -L / 2 + .05 + (i + .5) * (L - .1) / n; W = (L - .1) / n - .04; R.box((W, .03, .18), (x, -.32, .73), w, bevel=.006); R.box((W, .03, .5), (x, -.32, .36), w, bevel=.006); R.box((W - .14, .015, .36), (x, -.34, .36), _m('wood', '#6a4428', 'panel'), bevel=.006); R.sph(.018, (x, -.36, .73), _m('metal', '#c79a3e', 'knob')); R.sph(.018, (x + W * .36, -.36, .5), _m('metal', '#c79a3e', 'knob'))
     return R.root
 
 
@@ -310,16 +310,19 @@ def organic(name, blobs, mat, res=.045):
     bpy.context.view_layer.update(); me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); bpy.data.objects.remove(o, do_unlink=True); me.materials.clear(); me.materials.append(mat); [setattr(p, 'use_smooth', True) for p in me.polygons]; q = bpy.data.objects.new(name, me); sbl.link(q); return q
 
 
-def sponge_parts(R, z=0.0): R.box((.17, .11, .05), (0, 0, z + .025), _m('fabric', '#f0c63a', 'sponge'), bevel=.018); R.box((.17, .11, .02), (0, 0, z + .058), _m('fabric', '#3f7a52', 'scour'), bevel=.008)
+def sponge_parts(R, z=0.0): R.box((.22, .14, .065), (0, 0, z + .033), _m('fabric', '#f0c63a', 'sponge'), bevel=.022); R.box((.22, .14, .026), (0, 0, z + .076), _m('fabric', '#3f7a52', 'scour'), bevel=.01)
 
 
 def sponge(name='sponge'):
     R = Rig(name); sponge_parts(R); return R.root
 
 
+def _lit(name, col, k): return sbl.principled(name, col, rough=.9, emit=col, emit_strength=k)
+
+
 def sink_counter(name='sink_counter', L=3.0):
     """a lab washing counter along X: cupboards, stone top with a sunk white basin, a brass swan-neck tap, tiled splashback, shelf of bottles"""
-    R = Rig(name); w = _m('wood', '#8a5c36', 'carcass'); top = _m('stone', '#4a5258', 'top', rough=.3); br = _m('metal', '#c79a3e', 'brass', rough=.3); wh = _m('ceramic', '#eef1ee', 'basin', rough=.15); rnd = random.Random(9)
+    R = Rig(name); w = _m('wood', '#4f3220', 'carcass'); top = _m('stone', '#4a5258', 'top', rough=.3); br = _m('metal', '#c79a3e', 'brass', rough=.3); wh = _m('ceramic', '#eef1ee', 'basin', rough=.15); rnd = random.Random(9)
     bx = .55; bw, bd, deep = dishes.BASIN['w'], dishes.BASIN['d'], dishes.BASIN['deep']; fz = .92 - deep   # the basin: middle, inside size, floor height
     for x0, x1, h in ((-L / 2 + .04, bx - bw / 2 - .03, .8), (bx - bw / 2 - .03, bx + bw / 2 + .03, fz - .07), (bx + bw / 2 + .03, L / 2 - .04, .8)): R.box((x1 - x0, .62, h), ((x0 + x1) / 2, .03, .04 + h / 2), w)
     R.box((bw + .09, .012, .16), (bx, -.319, .778), w)
@@ -333,14 +336,25 @@ def sink_counter(name='sink_counter', L=3.0):
     _bar(R, (bx - .1, .32, .92), (bx - .1, .32, 1.34), .024, br); _bar(R, (bx - .1, .32, 1.34), (bx - .05, .16, 1.42), .02, br); _bar(R, (bx - .05, .16, 1.42), (bx, .04, 1.34), .018, br); R.cyl(.028, .055, (bx, .04, 1.32), br, 'z', seg=16)
     for s in (-1, 1): R.cyl(.02, .07, (bx - .1 + s * .12, .32, .96), br, 'z', seg=12); R.box((.09, .022, .022), (bx - .1 + s * .12, .32, 1.01), br, bevel=.006)
     for i in range(int(L / .6)):
-        x = -L / 2 + .04 + (i + .5) * (L - .08) / int(L / .6); W = (L - .08) / int(L / .6) - .04; R.box((W, .03, .16), (x, -.3, .74), w, bevel=.006); R.box((W, .03, .5), (x, -.3, .38), w, bevel=.006); R.box((W - .14, .016, .36), (x, -.32, .38), _m('wood', '#a5713f', 'panel'), bevel=.006); [R.sph(.018, (x, -.34, q), br) for q in (.74, .58)]
-    R.box((L, .02, .6), (0, .35, 1.22), _m('ceramic', '#dfe9e6', 'tiles', bricks=True, scale=.15, bump=.3))
-    tr = _m('wood', '#e8dcc0', 'trim'); sky = sbl.principled('sinksky', '#a9d4ee', rough=.8, emit='#bfe0f5', emit_strength=.9)   # a window over the sink: depth, and a reason for the light
-    R.box((1.05, .03, .92), (.2, .36, 2.2), sky); [R.box((.07, .09, 1.02), (.2 + s * .56, .33, 2.2), tr, bevel=.01) for s in (-1, 1)]; [R.box((1.2, .09, .07), (.2, .33, 2.2 + s * .49), tr, bevel=.01) for s in (-1, 1)]; R.box((.04, .05, .92), (.2, .33, 2.2), tr); R.box((1.05, .05, .04), (.2, .33, 2.24), tr); R.box((1.3, .2, .05), (.2, .28, 1.68), tr, bevel=.012)
+        x = -L / 2 + .04 + (i + .5) * (L - .08) / int(L / .6); W = (L - .08) / int(L / .6) - .04; R.box((W, .03, .16), (x, -.3, .74), w, bevel=.006); R.box((W, .03, .5), (x, -.3, .38), w, bevel=.006); R.box((W - .14, .016, .36), (x, -.32, .38), _m('wood', '#6a4428', 'panel'), bevel=.006); [R.sph(.018, (x, -.34, q), br) for q in (.74, .58)]
+    R.box((L, .02, .6), (0, .35, 1.22), _m('floor_tile', '#d6e2da', 'splash', tsize=.5))
+    tr = _m('wood', '#d8ccb0', 'trim')
+    for i, c in enumerate(('#f3c98f', '#e8cfa8', '#cbd6d6', '#a9cbe0', '#86b4da')): R.box((1.05, .02, .19), (.2, .37, 1.835 + i * .184), _lit(f'sky{i}', c, .85))   # evening sky, warm low down
+    town = _lit('town', '#4a4652', .5)
+    for x, wd, h in ((-.24, .26, .2), (-.02, .2, .12), (.2, .18, .27), (.45, .3, .16), (.66, .14, .22)): R.box((wd, .012, h), (x, .352, 1.74 + h / 2), town); R.cyl(wd * .62, .012, (x, .352, 1.74 + h), town, 'y', seg=4)
+    for x in (-.14, .28, .5): R.box((.035, .012, .1), (x, .35, 2.02), town)   # chimneys
+    [R.box((.07, .09, 1.02), (.2 + s * .56, .33, 2.2), tr, bevel=.01) for s in (-1, 1)]; [R.box((1.2, .09, .07), (.2, .33, 2.2 + s * .49), tr, bevel=.01) for s in (-1, 1)]; R.box((.035, .03, .92), (.2, .33, 2.2), tr); R.box((1.05, .03, .03), (.2, .33, 2.28), tr); R.box((1.3, .2, .05), (.2, .28, 1.68), tr, bevel=.012)
     R.cyl(.07, .12, (-.22, .26, 1.77), _m('ceramic', '#b4603c', 'pot'), 'z', r2=.09, seg=20); [R.sph((.05, .03, .09), (-.22 + .05 * math.cos(k * 1.3), .26 + .03 * math.sin(k * 2), 1.9 + .02 * (k % 3)), _m('grass', '#4f8a44', 'leaf', tsize=.2)) for k in range(7)]
-    for s in (-1, 1): R.box((.2, .05, .86), (.2 + s * .72, .31, 2.22), _m('fabric', '#d9c79a', 'curtain'), bevel=.02)
-    R.box((1.1, .22, .035), (-1.0, .27, 1.86), w, bevel=.008)
-    for i in range(5): x = -1.45 + i * .22; c = ('#3f7a6a', '#8a4a2a', '#2f5a8a', '#b08a2e', '#6a3a5a')[i]; R.cyl(.06, .17, (x, .27, 1.96), _m('ceramic', c, 'bottle' + str(i), rough=.12), 'z', seg=20); R.cyl(.025, .06, (x, .27, 2.07), _m('wood', '#c08a4e', 'cork'), 'z', seg=12)
+    gl = _m('glass', '#e6f4f6', 'glassware'); br_ = _m('metal', '#c79a3e', 'brass', rough=.3)
+    for x0, x1, z in ((-1.5, -.45, 1.86), (-1.5, -.45, 2.26), (.86, 1.5, 1.72), (.86, 1.5, 2.12)):   # reagent shelves: bottles of every colour
+        R.box((x1 - x0, .2, .03), ((x0 + x1) / 2, .27, z), w, bevel=.006); x = x0 + .08
+        while x < x1 - .05:
+            h = rnd.uniform(.11, .22); r = rnd.uniform(.032, .052); c = rnd.choice(('#2f6a5a', '#8a4a2a', '#2f4a7a', '#b08a2e', '#6a2f3a', '#3c6c8c', '#d8d2c0'))
+            R.cyl(r, h * .72, (x, .27, z + .015 + h * .36), _m('ceramic', c, 'bot' + c[1:], rough=.08), 'z', seg=14); R.cyl(r * .36, h * .2, (x, .27, z + .015 + h * .82), gl, 'z', seg=10); R.cyl(r * .42, .025, (x, .27, z + .015 + h * .93), _m('wood', '#c08a4e', 'cork'), 'z', seg=10); R.box((r * 1.2, .004, h * .26), (x, .27 - r, z + .015 + h * .36), _m('paper', '#efe6cc', 'label'))
+            x += r * 2 + rnd.uniform(.012, .05)
+    for z in (.93, 1.06): R.box((.34, .07, .015), (-.45, .26, z), w, bevel=.004)   # test tubes in their rack
+    for k in range(5): x = -.58 + k * .065; R.cyl(.016, .2, (x, .26, 1.04), gl, 'z', seg=10); R.cyl(.012, .05 + .02 * (k % 3), (x, .26, .96), _m('ceramic', ('#c84a3a', '#4a9a5a', '#3a7ac8', '#d8a83a', '#8a4ab0')[k], f'tube{k}', rough=.1), 'z', seg=10)
+    R.cyl(.008, .5, (-1.42, .27, 3.0), br_, 'z', seg=8); R.cyl(.15, .1, (-1.42, .27, 2.72), _m('painted_metal', '#2f4a40', 'shade'), 'z', r2=.04, seg=20)
     return R.root
 
 
@@ -348,17 +362,23 @@ def lab_door(name='lab_door', open=0.0):
     """a panelled door in its frame; open = radians it has swung into the room about its right edge, so who comes from the left has the opening free"""
     R = Rig(name); w = _m('wood', '#7a4a2a', 'door'); tr = _m('wood', '#e8dcc0', 'trim')
     for x in (-.53, .53): R.box((.09, .09, 2.16), (x, 0, 1.08), tr, bevel=.01)
-    R.box((1.15, .09, .09), (0, 0, 2.18), tr, bevel=.01); R.box((.97, .02, 2.12), (0, .05, 1.06), sbl.principled('corridor', '#c9a070', rough=.9, emit='#e8bd85', emit_strength=.5))
+    R.box((1.15, .09, .09), (0, 0, 2.18), tr, bevel=.01)
+    def quad(c, col, k=.55): mesh(R, [(x, .052, z) for x, z in c], [(0, 1, 2, 3)], _lit('hall' + col[1:], col, k))
+    O, I = [(-.485, 0), (.485, 0), (.485, 2.12), (-.485, 2.12)], [(-.17, .62), (.2, .62), (.2, 1.62), (-.17, 1.62)]   # a corridor painted in perspective: floor, walls, ceiling, a bright window at its end
+    for i, (col, k) in enumerate((('#6a4a34', .5), ('#b08a62', .55), ('#8a7058', .45), ('#caa474', .6))): quad((O[i], O[(i + 1) % 4], I[(i + 1) % 4], I[i]), col, k)
+    quad(I, '#e0c49a', .7)
+    for x0, x1, z0, z1, col in ((-.1, .13, .95, 1.45, '#fff2cc'), (.008, .022, .95, 1.45, '#7a6248'), (-.1, .13, 1.19, 1.21, '#7a6248')): mesh(R, [(x, .046, z) for x, z in ((x0, z0), (x1, z0), (x1, z1), (x0, z1))], [(0, 1, 2, 3)], _lit('end' + col[1:], col, 1.1 if col == '#fff2cc' else .4))
     D = Rig('leaf'); [D.box((.13, .05, 2.12), (x, 0, 1.06), w) for x in (-.065, -.895)]; [D.box((.7, .05, h), (-.48, 0, z), w) for z, h in ((.085, .17), (1.18, .22), (2.035, .17))]; [D.box((.7, .03, h), (-.48, 0, z), _m('wood', '#8f5a34', 'panel')) for z, h in ((.62, .9), (1.62, .66))]; D.sph(.04, (-.86, -.07, 1.04), _m('metal', '#c79a3e', 'knob'))
     D.root.parent = R.root; D.root.location = (.48, 0, 0); D.root.rotation_euler = (0, 0, open); R.parts += D.parts
     return R.root
 
 
 dish_heap = dishes.heap
+dish_tower = dishes.tower
 
 
 FAMILIES = {k: (globals()[k], dim, tags) for k, dim, tags in (('church', (10, 22, 26), 'building background era:any'), ('shop_modern', (7.9, 8, 13), 'building street era:modern'), ('cabin', (6.6, 7, 5), 'building mountain'), ('barn', (10, 13, 9.5), 'building farm'), ('windpump', (2.6, 4, 10.6), 'farm'), ('lighthouse', (10, 5, 19), 'building coast'), ('palm', (6, 6, 7), 'vegetation beach'), ('parasol', (2.9, 2.9, 2.3), 'prop beach'), ('towel', (.9, 1.8, .04), 'prop beach'),
-    ('rowboat', (3.6, 1.4, .8), 'vehicle coast'), ('hay_bale', (1.25, 1.25, 1.25), 'prop farm'), ('luggage', (1, .6, 1), 'prop railway'), ('bench_lab', (3, .75, .92), 'interior laboratory'), ('flasks', (1.3, .3, .3), 'prop laboratory'), ('petri_dish', (.26, .26, .05), 'prop laboratory'), ('dish_heap', (1.6, .6, .5), 'prop laboratory'), ('sponge', (.17, .11, .07), 'prop laboratory'), ('sink_counter', (3, .72, 2.1), 'interior laboratory'), ('lab_door', (1.15, .1, 2.2), 'interior'), ('soda_glass', (.16, .16, .37), 'prop kitchen'), ('germ_wall', (.36, .36, .27), 'prop laboratory'), ('bed', (1.85, 1, 1.05), 'interior bedroom'), ('blackboard', (2.1, .1, 1.1), 'interior laboratory'), ('shavings', (2, 2, .06), 'prop workshop'), ('bookcase', (1, .32, 2.1), 'interior'), ('letters', (.4, .4, .2), 'prop office'))}
+    ('rowboat', (3.6, 1.4, .8), 'vehicle coast'), ('hay_bale', (1.25, 1.25, 1.25), 'prop farm'), ('luggage', (1, .6, 1), 'prop railway'), ('bench_lab', (3, .75, .92), 'interior laboratory'), ('flasks', (1.3, .3, .3), 'prop laboratory'), ('petri_dish', (.26, .26, .05), 'prop laboratory'), ('dish_heap', (1.6, .6, .5), 'prop laboratory'), ('sponge', (.17, .11, .07), 'prop laboratory'), ('dish_tower', (.2, .2, .4), 'prop laboratory'), ('sink_counter', (3, .72, 2.1), 'interior laboratory'), ('lab_door', (1.15, .1, 2.2), 'interior'), ('soda_glass', (.16, .16, .37), 'prop kitchen'), ('germ_wall', (.36, .36, .27), 'prop laboratory'), ('bed', (1.85, 1, 1.05), 'interior bedroom'), ('blackboard', (2.1, .1, 1.1), 'interior laboratory'), ('shavings', (2, 2, .06), 'prop workshop'), ('bookcase', (1, .32, 2.1), 'interior'), ('letters', (.4, .4, .2), 'prop office'))}
 def register():
     for k, v in FAMILIES.items(): al.CATALOGUE[k] = v
     return list(FAMILIES)

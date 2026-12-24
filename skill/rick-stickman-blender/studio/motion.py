@@ -49,7 +49,7 @@ def track(s, cid, d, scale=1.0, before=None):
     pos = list(d['pos']) + [0.0] * (3 - len(d['pos'])); f = d.get('face') or [pos[0], pos[1] - 1]; L = math.hypot(f[0] - pos[0], f[1] - pos[1]) or 1; go = [(f[0] - pos[0]) / L, (f[1] - pos[1]) / L]; pace = .3 if d.get('act') in ('push', 'pull') and not d.get('moves') else 1.45; v = 0   # the kit's push and pull are a walk with a cart: who stands and works at something small leans into it slowly
     if w and not d.get('seat'): v = STEP * w * scale; need = v * (1 - st) * s['duration']; k = min(1, max(.35, (L - .5) / need)) if need > L - .5 else 1; v *= k; pace *= k   # nobody walks through what they walk to
     for i in range(n):
-        x = i / N; q = dict(act=d.get('act', 'stand'), expr=d.get('expr', 'neutral'), pos=[pos[0] + go[0] * v * (x - st) * s['duration'], pos[1] + go[1] * v * (x - st) * s['duration'], pos[2]], dz=d.get('dz', 0.0), roll=d.get('roll', 0.0), hands=d.get('hands'), grip=d.get('grip', 'fist'), deg=(d.get('held') or {}).get('deg', 0), pace=pace)
+        j_ = int(i // 2.5 * 2.5) if s.get('twos') else i; x = j_ / N; q = dict(act=d.get('act', 'stand'), expr=d.get('expr', 'neutral'), pos=[pos[0] + go[0] * v * (x - st) * s['duration'], pos[1] + go[1] * v * (x - st) * s['duration'], pos[2]], dz=d.get('dz', 0.0), roll=d.get('roll', 0.0), hands=d.get('hands'), grip=d.get('grip', 'fist'), deg=(d.get('held') or {}).get('deg', 0), pace=pace)
         if P:
             u = along(x, rows); j = max(-1, min(2, math.floor(u))); k = u - j; a = P[j] if j >= 0 else dict(act='idle', expr=P[0].get('expr', 'neutral'), hands=P[0].get('hands') if d.get('held') else None, held=P[0].get('held'), roll=0); b = P[j + 1]; num = lambda key: a.get(key, 0) * (1 - k) + b.get(key, 0) * k; near = b if k >= .5 else a
             q.update(act=b['act'], expr=near.get('expr') or q['expr'], dz=num('dz'), roll=num('roll'), grip=near.get('grip', 'fist'), deg=(a.get('held') or b.get('held') or {}).get('deg', 0) * (1 - k) + (b.get('held') or a.get('held') or {}).get('deg', 0) * k, hands=None, mix=(a.get('hands'), b.get('hands'), k), **({'from': dict(act=a['act'], expr=a.get('expr', 'neutral')), 'k': k} if a['act'] != b['act'] else {}))
@@ -65,7 +65,9 @@ def track(s, cid, d, scale=1.0, before=None):
                 val = M[0][1]
                 for at, to, dur, e in M[1:]: k = ease((x - at) / dur, e) if dur else float(x >= at); val = {h: [a + (b - a) * k for a, b in zip(val[h], to[h])] for h in to}
                 q['hands'], q['mix'] = val, None
-        q['talk'] = cid == s.get('speaker') and any(a <= i / FPS < b for a, b in s.get('talk') or []); q['f'] = round((d.get('t', 0.0) * .8 + 3) * FPS) + i; q['lf'] = 20 + i; out.append(q)
+            for m in d['moves']:   # the face changes on its moment
+                if 'expr' in m[1] and x >= m[0]: q['expr'] = m[1]['expr']
+        q['talk'] = cid == s.get('speaker') and any(a <= i / FPS < b for a, b in s.get('talk') or []); q['f'] = round((d.get('t', 0.0) * .8 + 3) * FPS) + j_; q['lf'] = 20 + j_; out.append(q)
     T = [float(q['talk']) for q in out]
     for i, q in enumerate(out): J = range(i - 8, i + 9); w = [1 + math.cos(math.pi * (j - i) / 9) for j in J]; q['talkW'] = round(sum(a * T[max(0, min(n - 1, j))] for a, j in zip(w, J)) / sum(w), 3)   # how much the head goes with the words
     return out, u

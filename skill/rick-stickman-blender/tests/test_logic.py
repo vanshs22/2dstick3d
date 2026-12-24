@@ -27,6 +27,13 @@ class Rest(unittest.TestCase):
         self.assertFalse(logic.airborne((0, 1.5, 0), (0, 1.52, 0)))
 
 
+class Angle(unittest.TestCase):
+    def test_same_side_same_size_is_refused(self):
+        c = lambda eye, lens: dict(eye=eye, aim=(0, 1, 0), lens=lens)
+        self.assertEqual(logic.same_angle([c((0, 1, 3), 35), c((3, 1, 0), 35), c((0, 1, 3.2), 36)]), [(2, 0)])
+        self.assertEqual(logic.same_angle([c((0, 1, 3), 35), c((0, 1, 3), 70)]), [])
+
+
 class Clash(unittest.TestCase):
     def test_walking_through_a_door(self):
         door = {'leaf': box(0, 0, 0, .05, 2.1, 1)}
