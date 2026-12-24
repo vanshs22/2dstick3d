@@ -20,6 +20,6 @@ def check(cast, chars, cam):
             p = cast.hand(cid, h, t); g = _screen_gap(p, t, cam) if p is not None else 9.0; out.append(dict(char=cid, what=f'hand {h} on target', gap=round(g, 3), ok=g <= MAX))
         if c.get('held'):
             r = [o for o in live if o.get('held_by') == cid]; g = min(((o.matrix_world.translation - Vector(o['grip'])).length for o in r), default=9.0); out.append(dict(char=cid, what=f"grip of {c['held']['kind']}", gap=round(g, 3), ok=g <= MAX))
-        if not c.get('sit') and not c.get('dz') and not c.get('roll'):
+        if not c.get('sit') and not c.get('dz') and not c.get('roll') and not c.get('pose_mode'):
             z = min((o.matrix_world @ Vector(v)).z for o in live if o.type == 'MESH' and 'pk' in o and not str(o['pk']).startswith('shadow') for v in o.bound_box); g = abs(z - c['pos'][2]); out.append(dict(char=cid, what='feet on the floor', gap=round(g, 3), ok=g <= .06))
     return out

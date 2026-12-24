@@ -14,7 +14,7 @@ CAST = {   # who = kit character id; cast = era / outfit / body (kit castparts.t
     'driver': dict(who='cop', cast=None),   # navy uniform, cap, moustache: the guard of the reference
 }
 ACT = {'run': 'run', 'stand': 'talk', 'walk': 'walk', 'sit_drive': 'sit_chair', 'hold_hand': 'point', 'reach': 'point', 'point': 'point', 'phone': 'think', 'recoil': 'shrug'}   # kit ActName (rig.tsx ACTS): it has no idle and no reach
-KIT_ACTS = set('idle walk talk push point cross flex shrug slump bounce cheer tired tiredWalk pull wink lookSide think present proud eureka wave run crouch kneel dig carry lean step_up sit_ground sit_chair sit_desk sit_lean_back sit_side idle_smug stack_casual lazy_toss classic_shrug point_explain lean_peer shocked_jump'.split())
+KIT_ACTS = set('idle walk talk push point cross flex shrug slump bounce cheer tired tiredWalk pull wink lookSide think present proud eureka wave run crouch kneel dig carry lean step_up sit_ground sit_chair sit_desk sit_lean_back sit_side lying_in_bed idle_smug stack_casual lazy_toss classic_shrug point_explain lean_peer shocked_jump'.split())
 KIT_EXPR = set('neutral happy fake sad smirk worried surprised closed wink angry smug tired proud rage grin shock'.split())
 def act_of(a): return ACT.get(a) or (a if a in KIT_ACTS else 'talk')
 def expr_of(e): return EXPR.get(e) or (e if e in KIT_EXPR else 'neutral')
@@ -29,6 +29,10 @@ def view_of(pos, yaw, cam):
     if d < -0.55: return 'back', 1
     rx, ry = -cy, cx   # screen right = view dir (-c) x up
     return 'side', 1 if fx * rx + fy * ry > 0 else -1
+
+POSE = dict(lying_in_bed='lying_in_bed', seated='sit_chair')   # a pose_mode names the act: nobody stands in a bed or a chair
+def moded(d): return {**d, 'act': POSE[d['pose_mode']]} if d.get('pose_mode') in POSE else d
+
 
 def actor_pose(cid, d):
     """(pos, yaw) the storyboard uses: seat / cab / pos+face"""
@@ -75,7 +79,7 @@ def cast_list(shots, cab_loc=(-18.6, -0.62, 3.4)):
             cm = k.get('camera', shot['camera']); chars = {c: dict(d) for c, d in shot['characters'].items()}
             for c, over in k.get('characters', {}).items(): chars.setdefault(c, {}).update(over)
             for cid, d in chars.items():
-                pos, yaw = actor_pose(cid, d); pos = pos or cab_loc
+                d = moded(d); pos, yaw = actor_pose(cid, d); pos = pos or cab_loc
                 view, dr = view_of(pos, yaw, cm['loc']); view, dr = d.get('view', view), d.get('dir', dr); sc = d.get('scale', shot.get('char_scale', 1.0)); H = hand_points(d, pos, cm['loc'], sc, dr); key = key_of(cid, d, view, dr, H)
                 if key in index: continue
                 act = act_of(d.get('act', 'stand')); e = dict(who=CAST[cid]['who'], act=act, expr=expr_of(d.get('expr', 'neutral')), view=view, dir=dr, t=d.get('t', 0.0) * 0.8, cast=CAST[cid]['cast'])
@@ -91,6 +95,7 @@ def motion_list(shots):
     for n, s in enumerate(shots):
         cam = s['camera']['loc']; T[s['id']] = {}
         for cid, d in s['characters'].items():
+            d = moded(d)
             if d.get('cab') or d.get('seat') in ('driver', 'passenger'): continue
             sc = d.get('scale', s.get('char_scale', 1.0)); pos, yaw = actor_pose(cid, d); view, dr = view_of(pos, yaw, cam); view, dr = d.get('view', view), d.get('dir', dr); b4 = last.get(cid); b4 = b4[1] if b4 and b4[0] == d.get('action') and n - b4[2] <= 2 else None
             tr, u = motion.track(s, cid, d, sc, b4); last[cid] = (d.get('action'), u, n); mid = round(motion.still(s) * s['duration'] * motion.FPS); ix, HH = [], []; h0 = d.get('hands') or {}; side = next(iter(hand_points(d, pos, cam, sc, dr))) if len(h0) == 1 and not d.get('held') and not isinstance(next(iter(h0.values())), dict) else None
@@ -124,6 +129,7 @@ class Cast:
 
     def place(self, cid, d, pos, yaw, cam, scale=1.0):
         """build cid's cards for this shot: entry by (act, expr, view, dir), root at pos, turned to face the camera. Returns the root empty."""
+        d = moded(d)
         import bpy
         from mathutils import Matrix, Vector
         import cards_blender as cb

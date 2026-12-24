@@ -129,22 +129,24 @@ def moving(ctx, sh, s, out):
     T = (ctx.cast.tracks if ctx.cast else {}).get(s['id'], {}); C = Matrix(((1, 0, 0, 0), (0, 0, 1, 0), (0, -1, 0, 0), (0, 0, 0, 1))); Ci = C.inverted(); names, rows, feet, hidden, HELD = [], [], {}, [], {}
     for cid, t in T.items():
         if cid not in ctx.cast.live: continue
-        d = next(c for c in sh['chars'] if c['id'] == cid); live = ctx.cast.live[cid]; R0 = live[0].matrix_world.copy(); p0 = R0.translation.copy(); sc = R0.to_scale()[0]; b = kit_cast.bill_of(p0, s['camera']['loc']); held = d.get('held'); mid, n = t['mid'], len(t['e']); q0 = Vector(t['pos'][mid]) + Vector((0, 0, t['dz'][mid]))
+        d = next(c for c in sh['chars'] if c['id'] == cid); live = ctx.cast.live[cid]; R0 = live[0].matrix_world.copy(); p0 = R0.translation.copy(); sc = R0.to_scale()[0]; b = kit_cast.bill_of(p0, s['camera']['loc']); held = d.get('held'); mid, n = t['mid'], len(t['e']); q0 = Vector((list(d['pos']) + [0])[:3] if any('pos' in m[1] for m in d.get('moves') or []) else t['pos'][mid]) + Vector((0, 0, t['dz'][mid]))   # a scripted walk says where, absolutely
         root = [Matrix.Translation(p0 + Vector(t['pos'][i]) + Vector((0, 0, t['dz'][i])) - q0) @ Matrix.Rotation(b, 4, 'Z') @ Matrix.Scale(sc, 4) @ Matrix.Rotation(math.radians(t['roll'][i]), 4, 'Y') for i in range(n)]
         F = [{k: root[i] @ cb.P @ m @ cb.PI for k, m in ctx.cast.frame(e).items()} for i, e in enumerate(t['e'])]; empty = [i for i, f in enumerate(F) if not f]; assert not empty, f'{s["id"]} {cid}: frames {empty[:5]} were not drawn: studio.py cast again'
-        prop = next((o for o in live if o.get('held_by') == cid), None); G = []
-        if prop:
+        props = [o for o in live if o.get('held_by') == cid]; wants = {h['kind']: h for h in (held, d.get('held2')) if h}; G = {}
+        for prop in props:
+            held = wants[prop.name.split(f'KCP_{cid}_', 1)[1].split('.')[0]]; G_, mine = [], []
             for i, f in enumerate(F):
-                hk = [k for k in f if k[0].startswith('hand')]; ix, M, front = props_held.grip([f[k].translation for k in hk], root[i].inverted(), b, {**held, 'deg': t['deg'][i]}, sc, t['dr'], t['H'][i] or None); G.append(M); f.update({('=' + hk[j][0], hk[j][1]): front @ f[hk[j]] for j in ix})
-        if prop and (held.get('pick') or held.get('drop')):   # not in the hand all shot: the fist closes only while it is
-            G = props_held.handover(G, held); away = lambda i: i < round((held.get('pick') or {}).get('t', 0) * (n - 1)) or bool(held.get('drop')) and i > round(held['drop']['t'] * (n - 1))
-            F = [{k: m for k, m in f.items() if not (k[0].startswith('=') and away(i))} for i, f in enumerate(F)]; prop.matrix_world = G[mid]
-        elif prop:
-            off = max(abs(x - y) for a, z in zip(G[mid], prop.matrix_world) for x, y in zip(a, z)); off < .02 or print('WARN', s['id'], cid, f'the still holds its {held["kind"]} {off:.2f} away from where the track does')
+                hk = [k for k in f if k[0].startswith('hand')]; ix, M, front = props_held.grip([f[k].translation for k in hk], root[i].inverted(), b, {**held, 'deg': t['deg'][i]}, sc, t['dr'], t['H'][i] or None); G_.append(M); mine.append([('=' + hk[j][0], *hk[j][1:]) for j in ix]); f.update({('=' + hk[j][0], hk[j][1]): front @ f[hk[j]] for j in ix})
+            if (held.get('pick') or held.get('drop')):   # not in the hand all shot: the fist closes only while it is
+                G_ = props_held.handover(G_, held); away = lambda i: i < round((held.get('pick') or {}).get('t', 0) * (n - 1)) or bool(held.get('drop')) and i > round(held['drop']['t'] * (n - 1))
+                F = [{k: m for k, m in f.items() if not (away(i) and k in mine[i])} for i, f in enumerate(F)]; prop.matrix_world = G_[mid]
+            else:
+                off = max(abs(x - y) for a, z in zip(G_[mid], prop.matrix_world) for x, y in zip(a, z)); off < .02 or print('WARN', s['id'], cid, f'the still holds its {held["kind"]} {off:.2f} away from where the track does')
+            G[prop.name] = G_
         for o in [o for o in live[1:] if o.get('pk')]: live.remove(o); bpy.data.objects.remove(o, do_unlink=True)
         for j, k in enumerate(dict.fromkeys(k for f in F for k in f)):
             on = [i for i in range(n) if k in F[i]]; r = min(on, key=lambda i: abs(i - mid)); nm = f'KC_{cid}_s{j:03d}'; pk = k[0].lstrip('='); o = bpy.data.objects.new(nm, ctx.cast.mesh(pk)); bpy.context.scene.collection.objects.link(o); o.matrix_world = F[r][k]; o['pk'] = pk; live.append(o); inv = F[r][k].inverted(); names.append(nm); rows.append([F[i].get(k) and C @ F[i][k] @ inv @ Ci for i in range(n)]); r == mid or hidden.append(nm)
-        if prop: prop.matrix_world = G[mid]; inv = G[mid].inverted(); names.append(prop.name); HELD[prop.name] = cid; rows.append([C @ M @ inv @ Ci for M in G])
+        for prop in props: T_ = G[prop.name]; prop.matrix_world = T_[mid]; inv = T_[mid].inverted(); names.append(prop.name); HELD[prop.name] = cid; rows.append([C @ M @ inv @ Ci for M in T_])
         feet[cid] = [[round(x, 4) for x in (*kit(root[i].translation - Vector((0, 0, t['dz'][i]))), t['dz'][i])] for i in range(n)]
     bpy.context.view_layer.update()
     if rows: np.array([[[np.nan] * 12 if M is None else [M[a][c] for c in range(4) for a in range(3)] for M in r] for r in rows], 'f4').tofile(os.path.join(out, s['id'] + '.move.bin'))
@@ -194,6 +196,9 @@ def travel(sc, s, a):
     """a camera with several framings (studio/camera_path.py), creeping less where something is in the way. Returns the manifest fields"""
     sys.path.insert(0, os.path.join(H, '..', 'studio')); import camera_path as cp; q = s['camera']; K = s.get('camera_path') or ([dict(t=0, **{k: q[k] for k in ('loc', 'tgt', 'lens', 'focus')})] if s.get('movement') == 'none' and not s.get('camera_end') and not s.get('still') else None)   # one framing creeps like the others
     if not K: return {}
+    if s.get('beat_intent'):
+        rows = [[*kit(k['loc']), *kit(k['tgt']), k['lens'], k['focus']] for k in K]; cam = lambda r: dict(eye=r[:3], aim=r[3:6], lens=r[6], roll=0)
+        return dict(a=cam(rows[0]), b=cam(rows[-1]), cam=rows, keys=[cam(rows[0]), cam(rows[-1])], ref=a['eye'])
     import motion; who = str(s.get('subject')).split('#')[0]; d = s['characters'].get(who); off = None
     if d and d.get('act') in motion.WALK and not d.get('seat'): off = [[a - b for a, b in zip(q['pos'][:2], d['pos'])] for q in motion.track(s, who, d, d.get('scale', s.get('char_scale', 1.0)))[0]]   # the camera walks with somebody who walks, a little behind
     K = [dict(k, go=k.get('on') in (None, who)) for k in K]   # a framing of a thing stays with the thing when the walker leaves
@@ -244,6 +249,6 @@ if __name__ == '__main__':
             k = (sh.get('light_mod') or {}).get('key_scale', 1); M['places'][loc] = dict(theme=th, tint=R['grade'][1], sat=R['grade'][2], lamps=[{**l, 'intensity': l['intensity'] / k} if l['type'] == 'SUN' else l for l in lamps(sc)], exposure=2 ** sc.view_settings.exposure, interior=R['kind'] == 'int', own_sun=bool(R.get('env_sun')))
         mv = moving(ctx, sh, s, out); write_glb(sc, os.path.join(out, s['id'] + '.glb'), tmp, lambda o: o not in fixed, eyes); sts = states(sc, ctx, sh, s, out, tmp, eyes); c, e = s['camera'], {**s['camera'], **(s.get('camera_end') or {})}; cam = lambda q: dict(eye=kit(q['loc']), aim=kit(q['tgt']), lens=q['lens'], roll=q.get('roll', 0)); lm = sh.get('light_mod') or {}; ca, cb_ = drift(sc, s, cam(c), cam(e)) if ctx.cast is None or ctx.cast.tracks else (cam(c), cam(e))
         lock = open(mf + '.lock', 'w'); fcntl.flock(lock, fcntl.LOCK_EX); mine = M['places'][loc]; M = read(); M['places'][loc] = mine   # another place may have written meanwhile
-        M['shots'] = sorted([x for x in M['shots'] if x['id'] != s['id']] + [dict(id=s['id'], place=loc, start=s['start'], duration=s['duration'], **{**dict(a=ca, b=cb_), **travel(sc, s, cam(c))}, fx=[{**f, 'pos': kit(shown(f, s))} for f in s.get('fx', [])], still=s.get('still') or .5, main=list(dict.fromkeys([str(s.get('subject')).split('#')[0], *list(s['characters'])[:1]])), move=mv, contacts=[r for r in ctx.contacts if not r['ok']], inside=s.get('inside'), look=s.get('look'), dark=s.get('dark'), closeup=s.get('closeup'), shake=s.get('shake'), clip=s.get('clip'), abed=s.get('abed'), **sts, fstop=c['fstop'], focus=c['focus'], sat=(lm.get('grade') or {}).get('sat_mul', 1), haze=(lm.get('grade') or {}).get('haze_scale', 1), key=lm.get('key_scale', 1), curve=s.get('time_curve'))], key=lambda x: x['start'])
+        M['shots'] = sorted([x for x in M['shots'] if x['id'] != s['id']] + [dict(id=s['id'], place=loc, start=s['start'], duration=s['duration'], **{**dict(a=ca, b=cb_), **travel(sc, s, cam(c))}, fx=[{**f, 'pos': kit(shown(f, s))} for f in s.get('fx', [])], still=s.get('still') or .5, main=list(dict.fromkeys([str(s.get('subject')).split('#')[0], *list(s['characters'])[:1]])), move=mv, contacts=[r for r in ctx.contacts if not r['ok']], inside=s.get('inside'), look=s.get('look'), dark=s.get('dark'), closeup=s.get('closeup'), shake=s.get('shake'), clip=s.get('clip'), abed=s.get('abed'), beat_intent=s.get('beat_intent'), furniture=s.get('furniture'), poses={c: d['pose_mode'] for c, d in s['characters'].items() if d.get('pose_mode')}, **sts, fstop=c['fstop'], focus=c['focus'], sat=(lm.get('grade') or {}).get('sat_mul', 1), haze=(lm.get('grade') or {}).get('haze_scale', 1), key=lm.get('key_scale', 1), curve=s.get('time_curve'))], key=lambda x: x['start'])
         json.dump(M, open(mf + '.new', 'w'), indent=1); os.replace(mf + '.new', mf); lock.close(); print('SHOT', s['id'], flush=True)
     sys.stdout.flush(); os._exit(0)

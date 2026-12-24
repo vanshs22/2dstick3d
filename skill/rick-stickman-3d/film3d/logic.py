@@ -6,6 +6,10 @@
     inside   a thing is where the story says (shots.json "inside": {name: [[x,y,z lo],[x,y,z hi]]}, file axes, y up)
     angle    no camera repeats a side and size used in the last three shots
     touch    a hand or foot the exporter measured off its target (manifest "contacts")
+    camera   a shot's camera goes one way on every axis (only an impact beat, COMEDY_PUNCH, may turn back)
+    cut      across a cut in one room the camera does not travel back the way it came, and after a tracking shot the next angle clearly differs
+    border   no limb or hand of a person in the picture touches the left or right edge
+    furniture  nobody stands in a bed or a chair (shots.json "furniture": [{tag, box [x0, x1, y0, y1] world}], a character's pose_mode)
 A thing is every node x_<name>_<nnn> of a shot file together. There is no list of exceptions."""
 import json, math, os, re, sys
 import numpy as np
@@ -125,7 +129,20 @@ class Shot:
                 if max(np.abs(o).max() for o in off) < 1e-4: off = None
             if off is None: P = thick
             s.parts.append((body_of(name), kind, P, track, off))
+        s.limbs = []   # (who, centre of one limb or hand card, its track)
+        for name, mat, T in base:
+            if not name.startswith('x_KC_') or not mat.startswith('card_') or mat.startswith('card_head'): continue
+            s.limbs.append((name[5:].rsplit('_s', 1)[0], T.reshape(-1, 3).mean(0), s.track.get(name, s.track.get(re.sub(r'_\d+$', '', name)))))
         s.cache = {}
+
+    def limbs_at(s, f):
+        """{who: points}: every limb and hand card seen on frame f"""
+        out = {}
+        for who, p, track in s.limbs:
+            M = None if track is None else track[min(f, len(track) - 1)]
+            if M is not None and np.isnan(M).any(): continue
+            out.setdefault(who, []).append(p if M is None else p @ M[:3].astype(float) + M[3])
+        return {k: np.array(v) for k, v in out.items()}
 
     def at(s, f):
         """{thing: points}, hands [points], on frame f"""
@@ -210,6 +227,55 @@ def flat_staging(c, P):
     return [w for w, ok in (('foreground', (d[seen] < .75 * F).any()), ('background', (d[seen] > 1.2 * F).any())) if not ok]
 
 
+EDGE = .06   # share of the picture's width at each side that no limb may enter
+TURNS_BACK = {'COMEDY_PUNCH'}
+
+
+def cam_at(m, f):
+    """the camera on frame f"""
+    R = m.get('cam')
+    if not R: return m['a']
+    r = R[min(f, len(R) - 1)]; return dict(eye=r[:3], aim=r[3:6], lens=r[6])
+
+
+def camera_monotonic_check(m):
+    """axes on which the camera of a shot goes one way and then back"""
+    if m.get('beat_intent') in TURNS_BACK or not m.get('cam'): return []
+    d = np.diff(np.array([r[:3] for r in m['cam']], float), axis=0)
+    return [n for i, n in enumerate(('x', 'height', 'depth')) if d[:, i].max(initial=0) > 2e-3 and d[:, i].min(initial=0) < -2e-3]
+
+
+def _travel(m):
+    """sideways metres of a shot's camera, + = to the right of its own picture"""
+    a, b = cam_at(m, 0), cam_at(m, 10 ** 9); f = np.subtract(a['aim'], a['eye']); r = np.cross(f, (0, 1, 0)); return float(np.dot(np.subtract(b['eye'], a['eye']), r / np.linalg.norm(r)))
+
+
+def cut_direction_continuity(shots):
+    """[(shot id, what)]: cuts in one room that bounce"""
+    out = []
+    for a, b in zip(shots, shots[1:]):
+        if a['place'] != b['place']: continue
+        u, v = _travel(a), _travel(b)
+        if abs(u) > .15 and abs(v) > .15 and u * v < 0: out.append((b['id'], f"the camera travels back the way {a['id']} came"))
+        elif abs(u) > .3 and abs(v) <= .15:
+            c, d = cam_at(a, 10 ** 9), cam_at(b, 0); (za, sa), (zb, sb) = framing(c), framing(d); up = lambda q: math.degrees(math.asin((q['eye'][1] - q['aim'][1]) / np.linalg.norm(np.subtract(q['eye'], q['aim']))))
+            if abs((za - zb + 180) % 360 - 180) < 30 and abs(up(c) - up(d)) < 12 and max(sa, sb) / min(sa, sb) < 1.6: out.append((b['id'], f"after the tracking shot {a['id']} the angle barely changes: go on across, or take a clearly other one"))
+    return out
+
+
+def limb_border_margin(c, P, edge=EDGE):
+    """how many of a person's limb and hand points are in the side margins; 0 when the whole person is out of the picture"""
+    if not len(P): return 0
+    x = on_screen(c, P)[:, 0]
+    return int(((x < edge) | (x > 1 - edge)).sum()) if ((x > 0) & (x < 1)).any() else 0
+
+
+def in_furniture(people, poses, furniture):
+    """[(who, tag)]: people: {name: (x, floor y, z, ...)} in file axes; a box is in world x and y"""
+    return [(who, q['tag']) for who, p in people.items() for q in furniture or []
+            if q['tag'] in ('bed', 'chair') and poses.get(who) not in ('lying_in_bed', 'seated') and q['box'][0] < p[0] < q['box'][1] and q['box'][2] < -p[2] < q['box'][3]]
+
+
 # things a room of its time cannot hold
 ERA = {'1928': re.compile(r'^(plate|bowl|mug|spoon|pot\d|sink_counter|cc0_potted|potted)')}
 
@@ -223,6 +289,8 @@ def check(x, only=None):
     again = {ID[i]: ID[j] for i, j in same_angle(A)}; twice = {ID[i]: ID[j] for i, j in duplicate_setups(A, PL)}; over = {ID[i] for i in crossed_line(A, PL)}
     def say(shot, kind, what, frame):
         faults.setdefault((shot, kind, what), [frame, 0]); faults[shot, kind, what][1] += 1
+    for shot, w_ in cut_direction_continuity(M['shots']):
+        if not only or shot in only: say(shot, 'cut', w_, 0)
     for m in M['shots']:
         if m['place'] not in sets:
             fx = {}
@@ -230,6 +298,7 @@ def check(x, only=None):
             sets[m['place']] = {k: np.vstack(v) for k, v in fx.items()}
         if only and m['id'] not in only: continue
         sh = Shot(x, m, sets[m['place']]); prev = None; fixed = None; memo = Memo()
+        for ax in camera_monotonic_check(m): say(m['id'], 'camera', f'the camera goes one way and then back ({ax})', 0)
         if m['id'] in again: say(m['id'], 'angle', f"the same side at the same size as {again[m['id']]}", 0)
         head = [T.reshape(-1, 3) for _, mat, T in nodes(os.path.join(x, m['id'] + '.glb')) if mat.startswith('card_head')]
         for w_ in framing_faults(m['a'], np.vstack(head), m.get('closeup')) if head else []: say(m['id'], 'framing', w_, 0)
@@ -268,6 +337,10 @@ def check(x, only=None):
             people = {who: (*F[min(f, len(F) - 1)][:3], 1.2) for who, F in feet.items()}
             solids = {k: P for k, P in {**fixed, **things}.items() if k not in held and not k.startswith('KCP_') and k != 'floor'}   # what he holds or has just let go is not a wall he walks into
             for who, k, d in clashes(people, solids): say(m['id'], 'clash', f'{who} is inside {k}', f)
+            everybody = {who: F[min(f, len(F) - 1)][:3] for who, F in ((m.get('move') or {}).get('feet') or {}).items()}
+            for who, k in in_furniture(everybody, m.get('poses') or {}, m.get('furniture')): say(m['id'], 'furniture', f'{who} stands in a {k}', f)
+            for who, P in sh.limbs_at(f).items():
+                if limb_border_margin(cam_at(m, f), P): say(m['id'], 'border', f'a limb of {who} is at the edge of the picture', f)
             for k, (lo, hi) in (m.get('inside') or {}).items():
                 if k in things and not ((mid(things[k]) >= lo) & (mid(things[k]) <= hi)).all(): say(m['id'], 'inside', f'{k} is not where the story puts it', f)
             prev = things

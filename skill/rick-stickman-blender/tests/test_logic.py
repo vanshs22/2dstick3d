@@ -75,4 +75,32 @@ class Clash(unittest.TestCase):
         self.assertEqual(logic.clashes({'man': (.4, 0, 0, 1.2)}, door), [])
 
 
+class Grammar(unittest.TestCase):
+    def shot(self, eyes, i='s1', aim=(0, 1, 0), **o): return dict(id=i, place='lab', cam=[[*e, *aim, 35, 4] for e in eyes], **o)
+
+    def test_a_wobbling_camera_is_a_fault_a_push_is_not(self):
+        push = [(0, 1, 4 - .02 * i) for i in range(30)]; wobble = [(.02 * (i % 10 if i % 20 < 10 else 10 - i % 10), 1, 4) for i in range(40)]
+        self.assertEqual(logic.camera_monotonic_check(self.shot(push)), [])
+        self.assertEqual(logic.camera_monotonic_check(self.shot(wobble)), ['x'])
+        self.assertEqual(logic.camera_monotonic_check(self.shot(wobble, beat_intent='COMEDY_PUNCH')), [])
+
+    def test_tracking_right_then_snapping_back_left_is_a_fault(self):
+        right = self.shot([(0, 1, 4), (1, 1, 4)]); left = self.shot([(1, 1, 4), (0, 1, 4)], 's2'); same = self.shot([(1, 1, 4), (1, 1, 4)], 's2'); wide = self.shot([(0, 1, 9)], 's2')
+        self.assertIn('back', logic.cut_direction_continuity([right, left])[0][1])
+        self.assertIn('barely', logic.cut_direction_continuity([right, same])[0][1])
+        self.assertEqual(logic.cut_direction_continuity([right, wide]), [])
+
+    def test_a_hand_at_the_edge(self):
+        c = dict(eye=(0, 1, 4), aim=(0, 1, 0), lens=35); inside = np.array([(0, 1, 0)]); edge = np.array([(0, 1, 0), (.79, 1, 0)])
+        self.assertEqual(logic.limb_border_margin(c, inside), 0)
+        self.assertEqual(logic.limb_border_margin(c, edge), 1)
+        self.assertEqual(logic.limb_border_margin(c, np.array([(3.0, 1, 0)])), 0)   # not in the picture at all
+
+    def test_nobody_stands_in_a_bed(self):
+        bed = [dict(tag='bed', box=[-1, 1, 4, 5])]; who = {'kid': (0, 0, -4.5)}
+        self.assertEqual(logic.in_furniture(who, {}, bed), [('kid', 'bed')])
+        self.assertEqual(logic.in_furniture(who, {'kid': 'lying_in_bed'}, bed), [])
+        self.assertEqual(logic.in_furniture({'kid': (0, 0, -6)}, {}, bed), [])
+
+
 if __name__ == '__main__': unittest.main()

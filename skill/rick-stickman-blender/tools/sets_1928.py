@@ -77,19 +77,23 @@ def near_glass(name='near_glass'):
     return R.root
 
 
+WARD_BEDS = ((-.1, 4.45, 0), (.15, 5.55, 180), (-.1, 6.65, 0))   # centre x, y; 0 = pillow to the left
+VIAL = (.36, 3.1)
+
+
 def ward_shell(name='ward_shell'):
     """a night ward in silhouette: iron beds with sleepers, tall blue windows, and in front a glass vial that gives warm light"""
     import env_assets
     R = Rig(name); Y = 7.0; iron = _m('metal', '#8a8f9c', 'iron', rough=.45); tr = _m('wood', '#20242f', 'wardframe')
     for x in (-1.8, 0.0, 1.8):
         R.box((.8, .04, 1.9), (x, Y - .02, 2.2), _lit('nightpane', '#38507e', .8)); [R.box((.04, .05, 1.9), (x + s, Y - .04, 2.2), tr) for s in (-.4, 0, .4)]; [R.box((.84, .05, .04), (x, Y - .04, z), tr) for z in (1.25, 2.2, 3.15)]
-    for x, y, lies in ((-.82, 5.0, False), (.82, 5.0, False), (-1.6, 6.3, True), (.05, 6.3, False), (1.6, 6.3, True)):
-        b = env_assets.bed(f'wbed{len(R.parts)}{x:.0f}{y:.0f}', lies=lies); b.parent = R.root; b.location = (x, y, 0); b.rotation_euler = (0, 0, math.radians(90))
-    R.box((.6, .5, .05), (0, 2.9, .9), _m('wood', '#3a2a1c', 'wardtable'), bevel=.01)
+    for i, (x, y, turn) in enumerate(WARD_BEDS):   # side on to the camera, so a head on its pillow is seen and no iron end stands before it
+        b = env_assets.bed(f'wbed{i}', lies=True); b.parent = R.root; b.location = (x, y, 0); b.rotation_euler = (0, 0, math.radians(turn))
+    R.box((.6, .5, .05), (VIAL[0], VIAL[1], .9), _m('wood', '#3a2a1c', 'wardtable'), bevel=.01)
     for s in (-1, 1):
-        for t in (-1, 1): R.box((.045, .045, .88), (s * .25, 2.9 + t * .2, .44), tr)
-    g = _m('glass', '#e6f4f6', 'glassware'); R.cyl(.075, .17, (0, 2.9, 1.04), _lit('penicillin', '#ffc24a', 3.2), 'z', seg=20); R.cyl(.092, .24, (0, 2.9, 1.065), g, 'z', seg=20); R.cyl(.05, .05, (0, 2.9, 1.205), g, 'z', seg=16); R.cyl(.056, .045, (0, 2.9, 1.25), _m('metal', '#c79a3e', 'brass', rough=.3), 'z', seg=16); R.box((.09, .004, .07), (0, 2.808, 1.04), _m('paper', '#f0e6c8', 'vlabel'))
-    _point('vial_glow', (0, 2.72, 1.22), 90, '#ffae3a', .1); _point('vial_wash', (0, 4.0, 1.5), 80, '#ffbe58', .5)
+        for t in (-1, 1): R.box((.045, .045, .88), (VIAL[0] + s * .25, VIAL[1] + t * .2, .44), tr)
+    g = _m('glass', '#e6f4f6', 'glassware'); R.cyl(.075, .17, (VIAL[0], VIAL[1], 1.04), _lit('penicillin', '#ffc24a', 3.2), 'z', seg=20); R.cyl(.092, .24, (VIAL[0], VIAL[1], 1.065), g, 'z', seg=20); R.cyl(.05, .05, (VIAL[0], VIAL[1], 1.205), g, 'z', seg=16); R.cyl(.056, .045, (VIAL[0], VIAL[1], 1.25), _m('metal', '#c79a3e', 'brass', rough=.3), 'z', seg=16); R.box((.09, .004, .07), (0, 2.808, 1.04), _m('paper', '#f0e6c8', 'vlabel'))
+    _point('vial_glow', (VIAL[0], VIAL[1] - .18, 1.22), 90, '#ffae3a', .1); _point('vial_wash', (0, 4.0, 1.5), 80, '#ffbe58', .5)
     return R.root
 
 

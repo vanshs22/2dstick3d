@@ -14,7 +14,7 @@ import {secAngles, rootTrack, hairTex, hairIsLock, hairHides, tailTex, hasTails,
 type V3 = [number, number, number];
 export type ActName = 'idle' | 'walk' | 'talk' | 'push' | 'point' | 'cross' | 'flex' | 'shrug' | 'slump' | 'bounce' | 'cheer' | 'tired' | 'tiredWalk'
   | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave'
-  | 'dig' | 'run' | 'kneel' | 'crouch' | 'carry' | 'lean' | 'sit_chair' | 'sit_ground' | 'step_up' | 'sit_desk' | 'sit_lean_back' | 'sit_side' | 'idle_smug' | 'stack_casual' | 'lazy_toss' | 'classic_shrug' | 'point_explain' | 'lean_peer' | 'shocked_jump';
+  | 'dig' | 'run' | 'kneel' | 'crouch' | 'carry' | 'lean' | 'sit_chair' | 'sit_ground' | 'step_up' | 'sit_desk' | 'sit_lean_back' | 'sit_side' | 'lying_in_bed' | 'idle_smug' | 'stack_casual' | 'lazy_toss' | 'classic_shrug' | 'point_explain' | 'lean_peer' | 'shocked_jump';
 /** the acts that sit on a seat (PersonP.sit): the legs and hips come from applySit, the act shapes the upper body */
 export const SIT_ACTS: ActName[] = ['sit_chair', 'sit_desk', 'sit_lean_back', 'sit_side'];
 export type PersonP = {
@@ -149,6 +149,7 @@ export function digKin(t: number, hip: number) {
 }
 const ACTS: Record<ActName, (c: Ctx) => Pose> = {
   idle,
+  lying_in_bed: (c) => idle(c),   // drawn by the lying branch of Person: head on a pillow and two hands on the fold, no body
   idle_smug: (c) => { const p = idle(c); p.hd = 0.09; p.sh = 0.012; p.aL = [0.1, 0.12, 0]; p.aR = [0.62, 1.9, 0.2]; return p; },   // a hand on the hip
   stack_casual: (c) => { const p = idle(c); p.hd = 0.1; p.tilt = -0.03; p.aL = [2.3, 0.3, 0]; p.aR = [0.55, 1.75, 0.2]; p.hL = 'fist'; return p; },   // one arm lazily up and out, the other on his hip
   lazy_toss: (c) => { const p = idle(c); p.hd = -0.08; p.tilt = 0.04; p.aL = [0.3, 0.5, 0]; p.aR = [2.5, 1.15, 0]; p.hR = 'open'; return p; },   // over the shoulder, without looking
@@ -707,6 +708,24 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
   const sl = cardScreenSlide(c, cam), gp = sl === 1 ? c.p : slidePoint(new THREE.Vector3(...c.p), cam, sl).toArray() as V3;
   const sy0 = S * p.sq, hipW = hipY * sy0, headW = (hipY + SK.NECK * p.tsy + SK.HC * hk) * sy0;
   const add = localLightAt([c.p[0], c.p[1] + headW * 0.6, c.p[2]]);
+  // in bed: c.p is the top of the pillow; the body is under the blanket, so only a tilted head and two resting hands are drawn (dir 1 = body to screen right)
+  if (c.act === 'lying_in_bed') return (<AddCtx.Provider value={add}>
+    <group position={gp} rotation={[0, yaw, 0]} scale={sl}><group scale={[dir * S, S, S]}>
+      <group position={[0, ry * 0.8, Z.head]} rotation={[0, 0, 0.52]}>
+        <Part p={headTex(c.who, view)} />
+        <group position={[0, p.lookY * hk, 0.002]} scale={[hk, hk, 1]}>
+          <Part p={eyesTex(eyeK, 0)} y={-0.004} z={0.001} />
+          <Part p={browsTex(ex.b)} y={0.066} z={0.0015} />
+          <Part p={mouthTex(ex.m, p.vis)} y={-0.112} z={0.001} />
+          <Part p={accTex(c.who)} z={0.002} />
+        </group>
+      </group>
+      {[[0.34, 0.1], [0.46, 0.07]].map(([hx, hy], i) => <group key={i} position={[hx, hy, Z.head + 0.004 + i * 0.002]} rotation={[0, 0, 1.25 + i * 0.2]}>
+        <IF t={fa} />
+        <group position={[0, -SK.FA, 0]}><IF t={handTex('open', big, FACE)} z={0.0004} /></group>
+      </group>)}
+    </group></group>
+  </AddCtx.Provider>);
   return (<AddCtx.Provider value={add}>
     {!c.bg && <ShadowProxy p={c.p} hip={hipW} S={S} head={headW} seated={!!c.sit} hat={!!hat} />}
     <group position={gp} rotation={[0, yaw, 0]} scale={sl}>

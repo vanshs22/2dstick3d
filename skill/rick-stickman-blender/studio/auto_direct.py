@@ -492,7 +492,7 @@ def apply(M, path):
         s = r['spec']; n = r['focus']; S = subj[r['place']]
         while n in S and S[n] != r['box']: n = (n.rsplit('#', 1)[0]) + '#' + str(int(n.rsplit('#', 1)[1]) + 1 if '#' in n else 2)
         S[n] = r['box']; lead = r['focus'] if r['focus'] in r['people'] else next(iter(r['people']), None); lead_do = r['people'].get(lead, {}); hand = next((q.get('at') for q in (s.get('who') or {}).values() if isinstance(q, dict) and q.get('at')), None)
-        B[r['beat']]['shots'].append({**{k: v for k, v in s.items() if k in ('at', 'role', 'event', 'understand', 'notice', 'change', 'sfx', 'craft', 'transition', 'overlay', 'light', 'light_mod', 'audio_lead', 'purpose', 'still', 'settle', 'talk')}, 'shot': s['size'], 'loc': r['place'], 'subject': n, 'agent': lead, 'object': s.get('object') or hand or (r['focus'] if r['focus'] not in r['people'] and r['focus'] not in ('place', 'crowd') else B[r['beat']].get('object')),
+        B[r['beat']]['shots'].append({**{k: v for k, v in s.items() if k in ('at', 'role', 'event', 'understand', 'notice', 'change', 'sfx', 'craft', 'transition', 'overlay', 'light', 'light_mod', 'audio_lead', 'purpose', 'still', 'settle', 'talk', 'beat_intent')}, 'shot': s['size'], 'loc': r['place'], 'subject': n, 'agent': lead, 'object': s.get('object') or hand or (r['focus'] if r['focus'] not in r['people'] and r['focus'] not in ('place', 'crowd') else B[r['beat']].get('object')),
             'cam': r['cam'], 'path': r.get('path'), 'fx': r.get('fx'), 'to': r['to'], 'move': r['move'], 'people': r['people'], 'assets': r['assets'], 'act': lead_do.get('act', 'stand'), 'expr': lead_do.get('expr', 'neutral')})
     L = {}
     for pid, p in M.PLACES.items():

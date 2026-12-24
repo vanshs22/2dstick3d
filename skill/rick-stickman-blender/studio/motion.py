@@ -70,7 +70,7 @@ def track(s, cid, d, scale=1.0, before=None):
             M = [(m[0], m[1]['hands'], m[2] if len(m) > 2 else 0, m[3] if len(m) > 3 else 'both') for m in d['moves'] if 'hands' in m[1]]
             if M:
                 val = M[0][1]
-                for at, to, dur, e in M[1:]: k = ease((x - at) / dur, e) if dur else float(x >= at); val = {h: [a + (b - a) * k for a, b in zip(val[h], to[h])] for h in to}
+                for at, to, dur, e in M[1:]: k = ease((x - at) / dur, e) if dur else float(x >= at); val = {h: dict(local=[a + (b - a) * k for a, b in zip(val[h]['local'], to[h]['local'])]) if isinstance(to[h], dict) else [a + (b - a) * k for a, b in zip(val[h], to[h])] for h in to}
                 q['hands'], q['mix'] = val, None
             for m in d['moves']:   # the face changes on its moment
                 if 'expr' in m[1] and x >= m[0]: q['expr'] = m[1]['expr']

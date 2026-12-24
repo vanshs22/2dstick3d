@@ -30,5 +30,45 @@ def bed(total, rows, answer=None, mood='playful', seed=7):
     f = int(.35 * SR); out[-f:] *= np.linspace(1, 0, f)[:, None]; return out, dict(style=m['style'], mode=plan['mode'], bpm=round(bpm, 2), bars=bars, parts={k: kind[k] for k in parts})
 
 
+# ---- one short tune per mood, so a change of beat is heard as a change of music
+MOODY = ('hook_mystery', 'reveal_wonder', 'micro_creepy', 'chaos_comedy', 'silence_drop')
+
+
+def _note(hz, sec, harm=((1, 1.0),), attack=.005, decay=None):
+    t = np.arange(int(sec * SR)) / SR; y = sum(a * np.sin(2 * np.pi * hz * k * t) for k, a in harm)
+    env = np.minimum(1, t / attack) * (np.exp(-t / decay) if decay else np.minimum(1, (sec - t) / min(.25, sec / 3))); return y * env
+
+
+def _phrase(name, sec):
+    n = int(sec * SR); y = np.zeros(n); add = lambda x, at: (lambda i: y.__setitem__(slice(i, i + len(x[:n - i])), y[i:i + len(x[:n - i])] + x[:n - i]))(int(at * SR)) if at < sec else None
+    if name == 'hook_mystery':   # dry plucked strings, a question that climbs
+        for i, m in enumerate((57, 60, 64, 63) * 8): add(_note(_hz(m), .3, ((1, 1), (2, .45), (3, .2)), .002, .07), .22 * i)
+    elif name == 'reveal_wonder':   # a held chord that opens
+        for m in (48, 55, 60, 64, 67, 72): add(.35 * (_note(_hz(m), sec, ((1, 1), (2, .25)), .5) + _note(_hz(m) * 1.004, sec, ((1, 1),), .5)), 0)
+    elif name == 'micro_creepy':   # a low reed that stumbles, and something buzzing
+        for i, m in enumerate((38, 41, 39, 44, 38) * 6): add(_note(_hz(m), .2, ((1, 1), (3, .5), (5, .3), (7, .15)), .02), .27 * i)
+        add(.08 * _note(176, sec, ((1, 1), (2, .7), (3, .5)), .1) * (.6 + .4 * np.sin(2 * np.pi * 11 * np.arange(n) / SR)), 0)
+    elif name == 'chaos_comedy':   # oom-pah, striding
+        for i in range(24): add(_note(_hz((43, 50)[i % 4 // 2]), .18, ((1, 1), (2, .3)), .004, .09), .36 * i); [add(.4 * _note(_hz(m), .12, ((1, 1), (2, .5)), .003, .05), .36 * i + .18) for m in (59, 62, 67)]
+    return y
+
+
+def _hz(midi): return 440 * 2 ** ((midi - 69) / 12)
+
+
+def moods(total, rows, fade=.18):
+    """rows = [(start, end, mood)] -> stereo, loudest 400 ms at about -20 dBFS; silence_drop is silence"""
+    n = int(total * SR); out = np.zeros(n)
+    for a, b, name in rows:
+        i = int(a * SR); x = _phrase(name, min(total, b + fade) - a); f = min(len(x) // 2, int(fade * SR))
+        if f: x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f)
+        out[i:i + len(x)] += x[:n - i]
+    w = int(.4 * SR); loud = max(np.sqrt((out[i:i + w] ** 2).mean()) for i in range(0, max(1, n - w), w)); out *= .1 / max(1e-9, loud)
+    return np.stack([out, out], 1), dict(moods=[r[2] for r in rows])
+
+
 if __name__ == '__main__':
+    R = [(0, 1, 'hook_mystery'), (1, 2, 'reveal_wonder'), (2, 3, 'micro_creepy'), (3, 4, 'chaos_comedy'), (4, 5, 'silence_drop')]; y, _ = moods(5.0, R)
+    top = lambda s: (lambda f: (f * np.arange(len(f))).sum() / f.sum())(np.abs(np.fft.rfft(y[int((s + .3) * SR):int((s + .7) * SR), 0])))
+    assert len({round(float(top(i)) / 40) for i in range(4)}) == 4 and np.abs(y[int(4.3 * SR):]).max() == 0, [top(i) for i in range(4)]
     assert abs((25.0 - .04) / (240 / tempo(120, 25.0, .04)) % 1) < 1e-6 or abs((25.0 - .04) / (240 / tempo(120, 25.0, .04)) % 1 - 1) < 1e-6; g = gains(SR * 4, [(0, 2, 1), (2, 4, 5)], 3); assert g[SR] < .01 and g[3 * SR] > .9; assert gains(SR * 4, [(0, 4, 1)], 1).min() >= .55; print('score ok')

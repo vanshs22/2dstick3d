@@ -295,15 +295,15 @@ def place_characters(ctx, cam, chars=None):
     for c in ch:
         pos = tuple(c['pos']) if len(c['pos']) == 3 else (c['pos'][0], c['pos'][1], 0.0); f = c.get('face'); yaw = math.atan2(f[0] - pos[0], -(f[1] - pos[1])) if f else math.radians(c.get('yaw', 0))
         d = dict(act=c.get('act', 'stand'), expr=c.get('expr', 'neutral'), t=c.get('t', 0.0)); d['seat'] = 'seat' if c.get('sit') else None
-        d.update({k: c[k] for k in ('hands', 'grip', 'roll', 'view', 'dir', 'held') if k in c}); sc_ = c.get('scale', ctx.spec.get('char_scale', 1.2 if ctx.spec.get('env') else 1.0))
+        d.update({k: c[k] for k in ('hands', 'grip', 'roll', 'view', 'dir', 'held', 'held2', 'pose_mode') if k in c}); sc_ = c.get('scale', ctx.spec.get('char_scale', 1.2 if ctx.spec.get('env') else 1.0))
         if ctx.spec.get('env') and not c.get('sit'):   # natural ground is never flat: stand on it, not in it
             hit, at, _, _, ob, _ = bpy.context.scene.ray_cast(bpy.context.evaluated_depsgraph_get(), (pos[0], pos[1], pos[2] + 1.4), (0, 0, -1), distance=2.6)
             if hit and ob.name.startswith(('land', 'path')) and abs(at.z - pos[2]) > .015: pos = (pos[0], pos[1], at.z); c['pos'] = list(pos)
         if c.get('dz'): pos = (pos[0], pos[1], pos[2] + c['dz'])
         try: ctx.cast.place(c['id'], d, pos, yaw, tuple(cam['loc']), scale=c.get('scale', ctx.spec.get('char_scale', 1.2 if ctx.spec.get('env') else 1.0)))
         except KeyError as e: print('cast', e); continue
-        if c.get('held'):
-            import props_held; v, dr = kit_cast.view_of(pos, yaw, cam['loc']); props_held.attach(ctx.cast, c['id'], c['held'], tuple(cam['loc']), sc_, c.get('dir', dr))
+        for h_ in [c[k] for k in ('held', 'held2') if c.get(k)]:
+            import props_held; v, dr = kit_cast.view_of(pos, yaw, cam['loc']); props_held.attach(ctx.cast, c['id'], h_, tuple(cam['loc']), sc_, c.get('dir', dr))
     import contacts; ctx.contacts = contacts.check(ctx.cast, ch, tuple(cam['loc'])); [print('CONTACT_FAIL', r) for r in ctx.contacts if not r['ok']]
 
 

@@ -68,6 +68,7 @@ def grip(hs, inv, b, held, scale=1.0, dr=1, H=None):
         G = list(dict.fromkeys(G))
     elif held.get('at') and not H: G = [min(range(len(hs)), key=lambda i: (hs[i] - Vector(held['at'])).length)]
     elif H and len(H) == 1: G = [near(next(iter(H.values())))]
+    elif H and held.get('hand') in H: G = [near(H[held['hand']])]   # two hands sent two places: the one this thing was given to
     else: G = [(max if held.get('hand', 'R') == 'R' else min)(range(len(hs)), key=lambda i: (inv @ hs[i]).x * dr)]   # R = the hand on the side the person faces
     k = scale * held.get('size', 1.0); return G, Matrix.Translation(hs[G[0]] + fw * .03) @ Matrix.Rotation(b, 4, 'Z') @ Matrix.Rotation(a * dr, 4, 'Y') @ Matrix.Diagonal((k * dr, k, k, 1)), Matrix.Translation(fw * (.03 + .035 * k))
 

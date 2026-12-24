@@ -27,9 +27,24 @@ From checked pictures to the film: `python3 skill/rick-stickman-3d/film3d/gpu.py
 5. Render the film on a graphics card only after a yes.
 
 Defaults for every studio film:
-- **Camera:** pick a set-up by name from `../rick-stickman-blender/studio/cine.py` (`HERO_HOOK_LOW`, `CONTRAST_METAPHOR_CUTAWAY`, `MINI_WORLD_DIVE`, `SIDE_TRACK_PROFILE`, `WIDE_REVERSE_PAYOFF`, `AERIAL_PHYSICS_DIAGRAM`, `CROSS_SECTION_CLIP`). The last two have not been used in a film; the cut has no coloured face and there are no arrows yet.
+- **Camera:** every shot declares a `beat_intent`; it alone sets lens, path and easing (`../rick-stickman-blender/studio/cine.py`). One direction per shot, no hand-held drift.
+
+| beat_intent | lens | camera |
+|---|---|---|
+| `PARADOX_HOOK` | 28 mm, 6° from below | one push-in of 8 %, ease out |
+| `EMOTIONAL_STAKES` | 35 mm | crane up 0.25 m and pull back 6 %, sine |
+| `MICRO_DIVE` | 30 mm | 0.45 s crash dive, then 3 % creep |
+| `ACTION_TRACK` | 35 mm | sideways dolly at the walker's speed (`travel` = metres) |
+| `SUSPENSE_PAYOFF` | 26 mm | tripod, slam punch (`shake`), 4 % dread push (`hold`) |
+| `COMEDY_PUNCH` | 50 mm | 4-frame snap of 14 %, then still |
+| `EXPLAINER_DIAGRAM` | 24 mm | high crane reveal |
+| `CROSS_SECTION_REVEAL` | 35 mm | sideways slide across a `clip` plane (no coloured cut face, no arrows yet) |
+
+  `EXPLAINER_DIAGRAM`, `CROSS_SECTION_REVEAL` and `COMEDY_PUNCH` have not been used in a film yet. A director film (`auto_direct.py`) may name `beat_intent` on a shot or beat; without one it keeps the old framing table.
+- **Poses:** nobody stands in furniture. In a bed use `pose_mode: "lying_in_bed"` (only the head on the pillow and two hands; `pos` = top of the pillow, `dir` 1 = body to the right). On a chair `pose_mode: "seated"`. List beds and chairs in the shot's `furniture`.
+- **Two things in two hands:** `held` and `held2`, one per hand.
 - **Animation:** figures on twos. A move that should feel alive uses ease `toon` (dip, 10 % past, settle) in a `moves` row.
-- **Checks (`film3d/logic.py`):** head size and caption zone, no repeated angle or set-up, the 180 degree line, something in front and behind, no objects from the wrong era.
+- **Checks (`film3d/logic.py`):** head size and caption zone, no repeated angle or set-up, the 180 degree line, something in front and behind, no objects from the wrong era, a camera that never turns back, no travel reversed across a cut, no limb at the side edge, nobody standing in a bed or chair.
 - **Sound:** a music row may name `hook_mystery`, `reveal_wonder`, `micro_creepy`, `chaos_comedy` or `silence_drop`; a sound that starts below fraction 0 leads its picture by that much.
 
 # KIT-VIDEO QUICKSTART (the only pipeline for kit videos; follow it start to finish)

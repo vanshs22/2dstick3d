@@ -546,7 +546,7 @@ function hairSideBack(g: G, L: Look, rx: number, ry: number, view: View) {
   };
   g.beginPath(); P(); g.fillStyle = L.hair; g.fill(); celBand(g, P, 0.03, 0.02, '#c9bccc'); g.beginPath(); P(); inkS(g);
   g.lineWidth = 0.0055; g.strokeStyle = 'rgba(36,23,38,.5)';
-  if (view === 'back') { brush(g, [rx * 0.05, -ry * 0.75], [-rx * 0.2, -ry * 0.55], [-rx * 0.1, -ry * 0.3], 0.002, 0.008, 0.001, 'rgba(255,255,255,.22)'); for (const x of [-0.62, -0.36, -0.1, 0.2, 0.48, 0.7]) brush(g, [x * rx, ry * (0.02 + 0.1 * Math.abs(x))], [x * rx * 0.96, ry * 0.4], [x * rx * 0.8, ry * (0.86 - 0.34 * x * x)], 0.002, 0.009, 0.001, 'rgba(36,23,38,.42)'); return; }   // FACES: parting/whorl highlight; combed strands to the nape: without them the back of a light head under a hat is a blank egg
+  if (view === 'back') { for (const x of [-0.62, -0.36, -0.1, 0.2, 0.48, 0.7]) brush(g, [x * rx, ry * (0.02 + 0.1 * Math.abs(x))], [x * rx * 0.96, ry * 0.4], [x * rx * 0.8, ry * (0.86 - 0.34 * x * x)], 0.002, 0.009, 0.001, 'rgba(36,23,38,.42)'); return; }   // FACES: matte, no shine; combed strands to the nape: without them the back of a light head under a hat is a blank egg
   g.beginPath(); g.moveTo(-rx * 0.2, -ry * 0.8); g.quadraticCurveTo(-rx * 0.7, -ry * 0.6, -rx * 0.8, -ry * 0.1); g.stroke();
 }
 export function headTex(who: Who, view: View): PartTex {
