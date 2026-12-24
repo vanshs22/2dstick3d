@@ -33,6 +33,7 @@ RIGS = {
     'warm_afternoon_int': dict(kind='int', key=(40, 45, 420.0, '#ffeacb', 1.6), fill=0.5, fill_col='#ffe9c8', rim=0.3, rim_col='#ffe0b0', amb=(0.30, '#d8c4a4'), ev=0.2, haze=('#e8cfa4', 0.10), grade=((1.0, 0.99, 0.98), (1.015, 1.0, 0.975), .92), tod='interior'),
     'hall_daylight': dict(kind='ext', env_sun=True, key=(55, 48, 2.2, '#fff4e0', 1.5), fill=0.5, fill_col='#fff1dc', rim=0.45, rim_col='#fff4e0', amb=(1.0, '#bcd4ee'), ev=0.1, haze=('#dfe6ea', 0.22), grade=((1.0, 0.995, 0.99), (1.03, 1.0, 0.96), 1.05), tod='day', mist=(12.0, 90.0)),
     'cool_interior': dict(kind='int', key=(40, 45, 700.0, '#e6f0ff', 1.5), fill=0.45, fill_col='#dce8f8', rim=0.15, rim_col='#d0e0ff', amb=(0.15, '#b8c8dc'), ev=0.2, haze=('#c8d4e4', 0.10), grade=((0.99, 1.0, 1.02), (0.98, 1.0, 1.04), 0.90), tod='interior'),
+    'ward_night':    dict(kind='int', key=(80, 30, 420.0, '#7fa0ff', 1.0), fill=0.22, fill_col='#33488c', rim=0.55, rim_col='#8fb0ff', amb=(0.05, '#1c2a5c'), ev=0.3, haze=('#0e1636', 0.12), grade=((0.96, 0.99, 1.05), (1.02, 1.0, 0.96), 1.05), tod='interior', practicals=True, window='night'),
     'dramatic_interior': dict(kind='int', key=(85, 30, 1100.0, '#ffcf90', 0.6), fill=0.10, fill_col='#506080', rim=0.50, rim_col='#ffcf90', amb=(0.04, '#303850'), ev=0.4, haze=('#241c18', 0.12), grade=((0.98, 0.985, 1.0), (1.06, 1.0, 0.90), 1.05), tod='interior', practicals=True, window='night'),
 }
 NAMES = list(RIGS)

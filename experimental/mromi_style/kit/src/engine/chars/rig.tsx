@@ -150,7 +150,7 @@ export function digKin(t: number, hip: number) {
 const ACTS: Record<ActName, (c: Ctx) => Pose> = {
   idle,
   idle_smug: (c) => { const p = idle(c); p.hd = 0.09; p.sh = 0.012; p.aL = [0.1, 0.12, 0]; p.aR = [0.62, 1.9, 0.2]; return p; },   // a hand on the hip
-  stack_casual: (c) => { const p = idle(c); p.hd = 0.1; p.tilt = -0.03; p.aL = [2.05, 0.35, 0]; p.aR = [0.55, 1.75, 0.2]; p.hL = 'fist'; return p; },   // one arm lazily up and out, the other on his hip
+  stack_casual: (c) => { const p = idle(c); p.hd = 0.1; p.tilt = -0.03; p.aL = [2.3, 0.3, 0]; p.aR = [0.55, 1.75, 0.2]; p.hL = 'fist'; return p; },   // one arm lazily up and out, the other on his hip
   lazy_toss: (c) => { const p = idle(c); p.hd = -0.08; p.tilt = 0.04; p.aL = [0.3, 0.5, 0]; p.aR = [2.5, 1.15, 0]; p.hR = 'open'; return p; },   // over the shoulder, without looking
   classic_shrug: (c) => { const p = idle(c); p.sh = 0.07; p.hy = -0.035; p.hd = 0.14; p.brow = 0.025; p.aL = [0.78, 1.7, 0.45]; p.aR = [0.78, 1.7, 0.45]; p.hL = p.hR = 'open'; return p; },
   point_explain: (c) => { const p = idle(c); p.aR = [1.5, 0.25, 0]; p.aL = [0.12, 0.15, 0]; p.hR = 'point'; return p; },

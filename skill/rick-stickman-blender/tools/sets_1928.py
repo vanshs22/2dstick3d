@@ -62,15 +62,18 @@ def lab_shell(name='lab_shell'):
     for k in range(4): R.box((.3, .22, .008), (-1.2 + .01 * k, 5.3, .925 + .009 * k), _m('paper', '#ddd0ac', f'note{k}'), rot=(0, 0, .12 * k - .2))
     # the lamp
     _rod(R, (-.42, 4.9, 3.4), (-.42, 4.9, 2.5), .012, br); R.cyl(.22, .15, (-.42, 4.9, 2.44), _m('painted_metal', '#23443a', 'shade'), 'z', r2=.05, seg=24); R.cyl(.225, .016, (-.42, 4.9, 2.365), br, 'z', seg=24); R.sph(.055, (-.42, 4.9, 2.36), _lit('bulb', '#ffd79a', 6)); _point('lab_lamp', (-.42, 4.9, 2.28), 28, '#ffc98a')
-    # something close to the lens: a side table with glass
-    R.box((.5, .4, .04), (-1.62, 2.15, .8), bench, bevel=.01)
-    for x in (-1.84, -1.4):
-        for y in (1.98, 2.32): R.box((.045, .045, .78), (x, y, .39), dark)
-    _flask(R, -1.5, 2.12, .82, '#2a4a7a', 1.5); _bottle(R, -1.66, 2.2, .82, rnd, .32); _bottle(R, -1.76, 2.06, .82, rnd, .24)
     # the corridor beyond the door: floor, walls, ceiling, end wall, a warm sconce
     pl = _m('plaster', '#8a6a4a', 'corridor'); R.box((1.3, 1.7, .08), (1.3, Y + .85, -.04), _m('planks', '#4a3224', 'hallfloor')); R.box((.08, 1.7, 2.3), (.72, Y + .93, 1.15), pl); R.box((.08, 1.7, 2.3), (1.88, Y + .93, 1.15), pl); R.box((1.3, 1.7, .08), (1.3, Y + .93, 2.32), pl); R.box((1.3, .08, 2.3), (1.3, Y + 1.76, 1.15), pl)
     R.box((1.1, .03, .08), (1.3, Y + 1.7, .95), tr); R.box((.42, .03, .6), (1.14, Y + 1.7, 1.5), tr, bevel=.01); R.box((.34, .02, .52), (1.14, Y + 1.68, 1.5), _m('fabric', '#5a6a5a', 'picture'))
     R.box((.05, .1, .14), (1.82, Y + .9, 1.6), br); R.sph(.06, (1.76, Y + .9, 1.72), _lit('sconce', '#ffc276', 7)); _point('hall_lamp', (1.6, Y + .9, 1.75), 22, '#ffbe72')
+    return R.root
+
+
+def near_glass(name='near_glass'):
+    """glassware on a draped stand, to sit in a bottom corner close to the lens: something in front, so a moving camera shows depth"""
+    R = Rig(name); rnd = random.Random(4)
+    R.box((.4, .3, .6), (0, 0, .3), _m('fabric', '#3f5a48', 'drape'), bevel=.05)
+    _flask(R, -.04, 0, .6, '#3a6a9a', 1.25); _bottle(R, .11, .04, .6, rnd, .24); _bottle(R, -.14, -.05, .6, rnd, .17)
     return R.root
 
 
@@ -80,13 +83,13 @@ def ward_shell(name='ward_shell'):
     R = Rig(name); Y = 7.0; iron = _m('metal', '#8a8f9c', 'iron', rough=.45); tr = _m('wood', '#20242f', 'wardframe')
     for x in (-1.8, 0.0, 1.8):
         R.box((.8, .04, 1.9), (x, Y - .02, 2.2), _lit('nightpane', '#38507e', .8)); [R.box((.04, .05, 1.9), (x + s, Y - .04, 2.2), tr) for s in (-.4, 0, .4)]; [R.box((.84, .05, .04), (x, Y - .04, z), tr) for z in (1.25, 2.2, 3.15)]
-    for x, y in ((-1.55, 5.2), (1.55, 5.2), (-1.6, 6.3), (.05, 6.3), (1.6, 6.3)):
-        b = env_assets.bed(f'wbed{len(R.parts)}', lies=True); b.parent = R.root; b.location = (x, y, 0); b.rotation_euler = (0, 0, math.radians(90))
+    for x, y, lies in ((-.82, 5.0, False), (.82, 5.0, False), (-1.6, 6.3, True), (.05, 6.3, False), (1.6, 6.3, True)):
+        b = env_assets.bed(f'wbed{len(R.parts)}{x:.0f}{y:.0f}', lies=lies); b.parent = R.root; b.location = (x, y, 0); b.rotation_euler = (0, 0, math.radians(90))
     R.box((.6, .5, .05), (0, 2.9, .9), _m('wood', '#3a2a1c', 'wardtable'), bevel=.01)
     for s in (-1, 1):
         for t in (-1, 1): R.box((.045, .045, .88), (s * .25, 2.9 + t * .2, .44), tr)
     g = _m('glass', '#e6f4f6', 'glassware'); R.cyl(.075, .17, (0, 2.9, 1.04), _lit('penicillin', '#ffc24a', 3.2), 'z', seg=20); R.cyl(.092, .24, (0, 2.9, 1.065), g, 'z', seg=20); R.cyl(.05, .05, (0, 2.9, 1.205), g, 'z', seg=16); R.cyl(.056, .045, (0, 2.9, 1.25), _m('metal', '#c79a3e', 'brass', rough=.3), 'z', seg=16); R.box((.09, .004, .07), (0, 2.808, 1.04), _m('paper', '#f0e6c8', 'vlabel'))
-    _point('vial_glow', (0, 2.75, 1.2), 55, '#ffb846', .1); _point('vial_wash', (0, 3.6, 1.9), 60, '#ffc766', .5)
+    _point('vial_glow', (0, 2.72, 1.22), 90, '#ffae3a', .1); _point('vial_wash', (0, 4.0, 1.5), 80, '#ffbe58', .5)
     return R.root
 
 
@@ -105,9 +108,11 @@ def agar_world(name='agar_world', r=1.7):
         for li in p.loop_indices: v = o.data.vertices[o.data.loops[li].vertex_index].co; L.data[li].uv = (v.x / (2 * r) + .5, v.y / (2 * r) + .5)
     R._add(o, (0, 0, 0), (0, 0, 0))
     R.cyl(r * 1.02, .1, (0, 0, .84), _m('glass', '#e6f4f6', 'glassware'), 'z', seg=72)
-    g = _m('glass', '#dff0f2', 'glassware')
-    for k in range(72):
-        a = (k + .5) * math.tau / 72; c = (r * 1.04 * math.cos(a), r * 1.04 * math.sin(a)); R.box((.022, r * 1.04 * math.tau / 72 * 1.02, .3), (*c, 1.04), g, rot=(0, 0, a)); R.sph(.028, (*c, 1.19), _m('ceramic', '#e9f6f8', 'rimshine', rough=.05))
+    prof = [(r * 1.035, .86), (r * 1.07, .86), (r * 1.075, 1.17), (r * 1.068, 1.2), (r * 1.052, 1.21), (r * 1.038, 1.2), (r * 1.032, 1.17)]; m = len(prof); seg = 144
+    W_ = [(q * math.cos(i * math.tau / seg), q * math.sin(i * math.tau / seg), z) for q, z in prof for i in range(seg)]
+    w_ = sbl.mesh_obj('wall', W_, [(k * seg + i, k * seg + (i + 1) % seg, ((k + 1) % m) * seg + (i + 1) % seg, ((k + 1) % m) * seg + i) for k in range(m) for i in range(seg)], _m('glass', '#dff0f2', 'glassware')); R._add(w_, (0, 0, 0), (0, 0, 0))
+    lip = sbl.principled('lipshine', '#ffffff', rough=.05, emit='#dff4ff', emit_strength=.5); q = r * 1.052
+    for i in range(seg): a0, a1 = i * math.tau / seg, (i + 1) * math.tau / seg; _rod(R, (q * math.cos(a0), q * math.sin(a0), 1.212), (q * math.cos(a1), q * math.sin(a1), 1.212), .004, lip, 6)
     cream = _m('ceramic', '#f1e2b0', 'colony', rough=.25)
     for _ in range(46):
         a, d = rnd.uniform(0, 6.3), r * .92 * rnd.random() ** .5; x, y = d * math.cos(a), d * math.sin(a); q = rnd.uniform(.03, .11)

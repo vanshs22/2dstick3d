@@ -69,6 +69,10 @@ def swell(shots, n):
     """the whole mix breathes with the story: .8 dB per step of energy, over about half a second. A calm row is quieter, so the hit after it is felt"""
     k = 480; g = np.zeros(n // k + 1); [g.__setitem__(slice(int(s['start'] * SR / k), None), .8 * (s.get('energy', 3) - 3)) for s in shots]; return DB(np.interp(np.arange(n), np.arange(len(g)) * k, np.convolve(np.pad(g, 25, 'edge'), np.ones(51) / 51, 'valid')))
 
+# a row of audio.json may name a mood where a number of instruments stood
+MOODS = dict(hook_mystery=2, reveal_wonder=4, micro_creepy=1, chaos_comedy=4, silence_drop=0)
+
+
 def main(film, out, voice=None):
     from earshot import sounds as C; from earshot.make import make
     A = json.load(open(f'{film}/audio.json')); shots = {s['id']: s for s in json.load(open(f'{film}/shots.json'))['shots']}; os.makedirs(out, exist_ok=True); T = A['total_s'] + .6; n = int(T * SR); fx, am = np.zeros((n, 2)), np.zeros((n, 2)); rep, seen = [], {}
@@ -96,7 +100,7 @@ def main(film, out, voice=None):
     if voice: vo *= DB(-17 - lufs_ish(vo)); q = np.interp(np.arange(n), np.arange(0, n, 480), np.convolve([np.abs(vo[i:i + 480]).max() for i in range(0, n, 480)], np.ones(14) / 14, 'same')); duck = 1 - .6 * np.clip(q / .08, 0, 1); am *= duck[:, None]; fx *= (1 - .42 * np.clip(q / .08, 0, 1))[:, None]
     mu = np.zeros((n, 2)); tune = None; Q = A.get('music') or {}
     if Q.get('rows'):   # the bed lies 15 dB under the voice in the pauses, 18 under the words, and never stops
-        import score; mu, tune = score.bed(T, Q['rows'], Q.get('answer'), Q.get('mood') or 'playful'); mu = high(mu, 45) * DB(-17 - 13.5 - lufs_ish(mu)); mu *= (1 - .3 * np.clip(q / .08, 0, 1))[:, None] if voice else 1
+        import score; mu, tune = score.bed(T, [[a_, b_, MOODS.get(e_, e_)] for a_, b_, e_ in Q['rows']], Q.get('answer'), Q.get('mood') or 'playful'); mu = high(mu, 45) * DB(-17 - 13.5 - lufs_ish(mu)); mu *= (1 - .3 * np.clip(q / .08, 0, 1))[:, None] if voice else 1
     if Q.get('stop'): i_ = int(Q['stop'] * SR); mu[i_:i_ + 1500] *= np.linspace(1, 0, len(mu[i_:i_ + 1500]))[:, None]; mu[i_ + 1500:] = 0   # the music is cut dead
     fx, am, mu = narrow(fx), narrow(am), narrow(mu); m = (vo + fx + am + mu) * swell(shots.values(), n)[:, None]; m *= DB(-15.6 - lufs_ish(m)); pk = np.abs(m).max(1); lim = np.minimum(1, .8 / np.maximum(pk, 1e-6)); w = 480; g = np.array([lim[max(0, i - w):i + 2 * w].min() for i in range(0, n, w)]); m *= np.interp(np.arange(n), np.arange(0, n, w), np.convolve(np.pad(g, 2, 'edge'), np.ones(5) / 5, 'valid'))[:, None]   # look-ahead limiter
     m *= min(1, .83 / max(1e-6, peak(m)))   # -1.6 dB true peak: coding to AAC adds some

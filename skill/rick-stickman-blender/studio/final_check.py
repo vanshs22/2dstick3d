@@ -47,7 +47,7 @@ def words(N, out, emph=()):
     for n in N:
         g = []
         for w in n['words'] + [None]:
-            if g and (w is None or len(g) == 3 or sum(len(x['w']) for x in g) + len(w['w']) > 15 or re.search(r'[,.;:!?]$', g[-1]['w'])): L.append([g[0]['t0'], g[-1]['t1'], r'{\fscx92\fscy92\t(0,40,\fscx106\fscy106)\t(40,100,\fscx100\fscy100)}' + ' '.join(r'{\1c&H00E6FF&}' + x['w'].strip(',.;:') + r'{\1c&HFFFFFF&}' if x['w'].strip(',.;:?!').lower() in emph else x['w'] for x in g).rstrip(',.;:')]); g = []
+            if g and (w is None or len(g) == 3 or sum(len(x['w']) for x in g) + len(w['w']) > 15 or re.search(r'[,.;:!?]$', g[-1]['w'])): L.append([g[0]['t0'], g[-1]['t1'], r'{\fscx92\fscy92\t(0,40,\fscx106\fscy106)\t(40,100,\fscx100\fscy100)}' + ' '.join(r'{\1c&H4DD8FF&}' + x['w'].strip(',.;:') + r'{\1c&HFFFFFF&}' if x['w'].strip(',.;:?!').lower() in emph else x['w'] for x in g).rstrip(',.;:')]); g = []
             w and g.append(w)
     for a, b in zip(L, L[1:]): a[1] = b[0] if b[0] - a[1] < .35 else a[1]
     open(f'{out}/words.ass', 'w').write('[Script Info]\nPlayResX: 1080\nPlayResY: 1920\n[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,OutlineColour,BackColour,Bold,Outline,Shadow,Alignment,MarginL,MarginR,MarginV\nStyle: W,DejaVu Sans,72,&H00FFFFFF,&H00101010,&H80000000,1,7,3,2,60,60,470\n[Events]\nFormat: Layer,Start,End,Style,Text\n' + ''.join(f'Dialogue: 0,{t(a)},{t(b)},W,{x}\n' for a, b, x in L))

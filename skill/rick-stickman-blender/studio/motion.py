@@ -11,7 +11,14 @@ WALK = {'walk': 1, 'tiredWalk': .7, 'run': 1.9}
 
 def frames(s): return round((s['start'] + s['duration']) * FPS) - round(s['start'] * FPS) + 1   # one more than is shown: the last picture blurs toward it
 def still(s): return s.get('still') or .5
-def ease(k, e='both'): k = min(1, max(0, k)); return {'in': k * k, 'out': 1 - (1 - k) ** 3, 'line': k}.get(e, k * k * (3 - 2 * k))
+def toon(k):
+    """cartoon timing: a small move the wrong way, fast to the goal, a tenth past it, settle"""
+    if k < .2: return -.1 * math.sin(math.pi * k / .2)
+    if k < .65: return 1.1 * math.sin(math.pi / 2 * (k - .2) / .45)
+    return 1 + .1 * math.cos(math.pi * (k - .65) / .35 * 1.5) * (1 - k) / .35
+
+
+def ease(k, e='both'): k = min(1, max(0, k)); return toon(k) if e == 'toon' else {'in': k * k, 'out': 1 - (1 - k) ** 3, 'line': k}.get(e, k * k * (3 - 2 * k))
 def along(x, rows):
     """piecewise eased value: rows (x, value, ease into it)"""
     if x <= rows[0][0]: return rows[0][1]
@@ -90,4 +97,5 @@ if __name__ == '__main__':
     p, _ = track(S('e', 0, 1), 'p', dict(act='push', pos=[0, 0, 0], face=[1, 0])); assert p[5]['pace'] < .5 < w[5]['pace'], 'nobody bounces at a table'
     track(S('f', 0, 1), 'l', dict(act='idle', action='point', phase='main', hands=dict(L=[-.4, 0, .9]), pos=[0, 0, 0], face=[-1, 0]))   # pointing with the left hand
     r, _ = track(S('g', 0, 1), 'h', dict(act='idle', pos=[0, 0, 0], hands=dict(R=[0, 0, 1]), moves=[[0, dict(hands=dict(R=[0, 0, 1]))], [.5, dict(hands=dict(R=[1, 0, 1])), .5, 'line']])); assert r[0]['hands']['R'][0] == 0 and abs(r[30]['hands']['R'][0] - 1) < 1e-9 and r[15]['hands']['R'][0] == 0, 'a hand travels'
+    assert toon(0) == 0 and toon(.1) < 0 and abs(toon(.65) - 1.1) < 1e-9 and abs(toon(1) - 1) < 1e-9, 'anticipation, overshoot, settle'
     g, on = weights([[0, 'a'], [.5, 'b', .2, 'line']], .6); assert abs(g[1] - .5) < 1e-6 and abs(sum(g) - 1) < 1e-6 and on == 1 and weights([[0, 'a'], [.1, 'b']], .05)[1] == 0; print('motion ok')

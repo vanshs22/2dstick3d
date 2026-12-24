@@ -3,6 +3,7 @@
 cd "$(dirname "$0")/.." || exit 1; rc=0
 python3 studio/motion.py || rc=1
 python3 studio/camera_path.py || rc=1
+python3 studio/cine.py || rc=1
 python3 studio/voice.py --self-test || rc=1
 for T in test_cards test_film3d test_craft_env test_studio test_tale; do python3 -W ignore tests/$T.py || rc=1; done
 E=${STUDIO_HOME:-$HOME/.cache/film3d}/env.sh; [ -f "$E" ] && { . "$E"; "$GEO" tests/test_auto_direct.py || rc=1; "$GEO" tests/test_logic.py || rc=1; }

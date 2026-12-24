@@ -182,6 +182,34 @@ def framing_faults(c, head, closeup=False):
     return out
 
 
+def _strip(c):
+    """what stretch of the wall behind the aim the picture shows, along x"""
+    half = float(np.linalg.norm(np.subtract(c['aim'], c['eye']))) * 12.45 / c['lens'] * 9 / 16; return c['aim'][0] - half, c['aim'][0] + half
+
+
+def duplicate_setups(cams, places):
+    """[(later, earlier)]: the same room from about the same side, at the same size, against the same wall"""
+    out = []
+    for i, c in enumerate(cams):
+        for j in range(i):
+            if places[i] != places[j]: continue
+            (a, s), (b, t) = framing(c), framing(cams[j]); (l0, h0), (l1, h1) = _strip(c), _strip(cams[j]); share = (min(h0, h1) - max(l0, l1)) / min(h0 - l0, h1 - l1)
+            if abs((a - b + 180) % 360 - 180) < 45 and max(s, t) / min(s, t) < 1.25 and share > .6: out.append((i, j)); break
+    return out
+
+
+def crossed_line(cams, places):
+    """shots whose camera jumped to the far side from the shot just before in the same room: left and right swap"""
+    return [i for i in range(1, len(cams)) if places[i] == places[i - 1] and abs((framing(cams[i])[0] - framing(cams[i - 1])[0] + 180) % 360 - 180) > 120]
+
+
+def flat_staging(c, P):
+    """what is missing from foreground, middle and background: nothing seen near the lens, or nothing behind"""
+    q = on_screen(c, P); e = np.array(c['eye'], float); d = np.linalg.norm(P - e, axis=1); F = np.linalg.norm(np.subtract(c['aim'], e))
+    seen = (q >= 0).all(1) & (q <= 1).all(1) & (((P - e) @ np.subtract(c['aim'], e)) > 0)
+    return [w for w, ok in (('foreground', (d[seen] < .75 * F).any()), ('background', (d[seen] > 1.2 * F).any())) if not ok]
+
+
 # things a room of its time cannot hold
 ERA = {'1928': re.compile(r'^(plate|bowl|mug|spoon|pot\d|sink_counter|cc0_potted|potted)')}
 
@@ -191,7 +219,8 @@ def mid(P): return (P.min(0) + P.max(0)) / 2
 
 def check(x, only=None):
     M = json.load(open(os.path.join(x, 'manifest.json'))); faults = {}; sets = {}; last = {}
-    again = {M['shots'][i]['id']: M['shots'][j]['id'] for i, j in same_angle([s['a'] for s in M['shots']])}
+    A = [s['a'] for s in M['shots']]; PL = [s['place'] for s in M['shots']]; ID = [s['id'] for s in M['shots']]
+    again = {ID[i]: ID[j] for i, j in same_angle(A)}; twice = {ID[i]: ID[j] for i, j in duplicate_setups(A, PL)}; over = {ID[i] for i in crossed_line(A, PL)}
     def say(shot, kind, what, frame):
         faults.setdefault((shot, kind, what), [frame, 0]); faults[shot, kind, what][1] += 1
     for m in M['shots']:
@@ -208,6 +237,11 @@ def check(x, only=None):
             if m['place'].endswith(era):
                 for k in sorted({*sets[m['place']], *sh.at(0)[0]}):
                     if bad.match(k): say(m['id'], 'era', f'{k} has no place in {era}', 0)
+        if m['id'] in twice: say(m['id'], 'setup', f"the same set-up as {twice[m['id']]}", 0)
+        if m['id'] in over: say(m['id'], 'line', 'the camera jumped across the line: left and right swap', 0)
+        if not m.get('closeup'):
+            P = np.vstack([T.reshape(-1, 3) for q in (f"set_{m['place']}", m['id']) for _, mat, T in nodes(os.path.join(x, q + '.glb')) if not mat.startswith('card_')])
+            for w_ in flat_staging(m['a'], P): say(m['id'], 'depth', f'no {w_} in the picture', 0)
         for c in m.get('contacts') or []: say(m['id'], 'touch', f"{c['char']}: {c['what']}, {c['gap']} m off", 0)
         for f in range(sh.n):
             things, hands = sh.at(f)
@@ -230,7 +264,7 @@ def check(x, only=None):
             if f == 0:
                 for k, P in things.items():
                     if k in last and not k.startswith('KCP_') and np.linalg.norm(mid(P) - last[k]) > CUT: say(m['id'], 'jump', f'{k} is {np.linalg.norm(mid(P) - last[k]):.2f} m from where the last shot left it', 0)
-            feet = (m.get('move') or {}).get('feet') or {}
+            feet = {k: v for k, v in ((m.get('move') or {}).get('feet') or {}).items() if k not in (m.get('abed') or [])}   # who lies in a bed is in it
             people = {who: (*F[min(f, len(F) - 1)][:3], 1.2) for who, F in feet.items()}
             solids = {k: P for k, P in {**fixed, **things}.items() if k not in held and not k.startswith('KCP_') and k != 'floor'}   # what he holds or has just let go is not a wall he walks into
             for who, k, d in clashes(people, solids): say(m['id'], 'clash', f'{who} is inside {k}', f)

@@ -26,6 +26,12 @@ From checked pictures to the film: `python3 skill/rick-stickman-3d/film3d/gpu.py
 4. Animate (figures on twos), then `film3d/logic.py`, `shake.py`, `gate.py`, `tests/run_all.sh`. Look at every frame.
 5. Render the film on a graphics card only after a yes.
 
+Defaults for every studio film:
+- **Camera:** pick a set-up by name from `../rick-stickman-blender/studio/cine.py` (`HERO_HOOK_LOW`, `CONTRAST_METAPHOR_CUTAWAY`, `MINI_WORLD_DIVE`, `SIDE_TRACK_PROFILE`, `WIDE_REVERSE_PAYOFF`, `AERIAL_PHYSICS_DIAGRAM`, `CROSS_SECTION_CLIP`). The last two have not been used in a film; the cut has no coloured face and there are no arrows yet.
+- **Animation:** figures on twos. A move that should feel alive uses ease `toon` (dip, 10 % past, settle) in a `moves` row.
+- **Checks (`film3d/logic.py`):** head size and caption zone, no repeated angle or set-up, the 180 degree line, something in front and behind, no objects from the wrong era.
+- **Sound:** a music row may name `hook_mystery`, `reveal_wonder`, `micro_creepy`, `chaos_comedy` or `silence_drop`; a sound that starts below fraction 0 leads its picture by that much.
+
 # KIT-VIDEO QUICKSTART (the only pipeline for kit videos; follow it start to finish)
 Two tool folders exist and the text always names the one it means: `$SK/tools` (plan tools: new_video.sh, catalog_coverage.mjs, place_scaffold.mjs,
 plan_lint.mjs, plan_build.mjs, story_lint.mjs) and `$K/tools` (gate.sh, cams.sh, stills.sh, review.sh, render.sh, ship.sh). Run everything from the repo root.

@@ -42,6 +42,25 @@ class Framing(unittest.TestCase):
         self.assertFalse(logic.ERA['1928'].match('tower3'))
 
 
+class Grammar(unittest.TestCase):
+    c = staticmethod(lambda eye, aim=(0, 1, 0), lens=35: dict(eye=eye, aim=aim, lens=lens))
+
+    def test_same_set_up_twice_in_a_room(self):
+        a, b, far = self.c((-1, 1, 5)), self.c((1, 1, 5)), self.c((4, 1, 3))
+        self.assertEqual(logic.duplicate_setups([a, b], ['lab', 'lab']), [(1, 0)])
+        self.assertEqual(logic.duplicate_setups([a, b], ['lab', 'ward']), [])
+        self.assertEqual(logic.duplicate_setups([a, far], ['lab', 'lab']), [])
+
+    def test_crossing_the_line(self):
+        self.assertEqual(logic.crossed_line([self.c((0, 1, 5)), self.c((0, 1, -5))], ['lab', 'lab']), [1])
+        self.assertEqual(logic.crossed_line([self.c((0, 1, 5)), self.c((3, 1, 4))], ['lab', 'lab']), [])
+
+    def test_depth_needs_a_front_and_a_back(self):
+        c = self.c((0, 1, 4))
+        self.assertEqual(logic.flat_staging(c, np.array([(0, 1, 0.)])), ['foreground', 'background'])
+        self.assertEqual(logic.flat_staging(c, np.array([(0, 1, 2.), (0, 1, -3.)])), [])
+
+
 class Angle(unittest.TestCase):
     def test_same_side_same_size_is_refused(self):
         c = lambda eye, lens: dict(eye=eye, aim=(0, 1, 0), lens=lens)

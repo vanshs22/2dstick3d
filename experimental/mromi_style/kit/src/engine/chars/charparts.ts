@@ -529,6 +529,9 @@ function hairSideBack(g: G, L: Look, rx: number, ry: number, view: View) {
         const lo = 0.5;   // the hair closes at the nape: a pale band under it reads as a second face
         g.moveTo(-rx * 1.0, ry * lo); g.ellipse(0, -ry * 0.04, rx * 1.04, ry * 1.0, 0, Math.PI * 0.97, Math.PI * 2.03); g.lineTo(rx * 0.96, ry * lo);
         g.quadraticCurveTo(rx * 0.66, ry * 0.96, 0, ry * 1.0); g.quadraticCurveTo(-rx * 0.66, ry * 0.96, -rx * 0.96, ry * lo); }
+    } else if (L.hairStyle === 'part' || L.hairStyle === 'slick') {
+      g.moveTo(rx * 0.66, -ry * 0.74); g.quadraticCurveTo(rx * 0.12, -ry * 0.5, -rx * 0.22, -ry * 0.34); g.quadraticCurveTo(-rx * 0.5, -ry * 0.12, -rx * 0.5, ry * 0.14);
+      g.quadraticCurveTo(-rx * 0.66, ry * 0.02, -rx * 0.93, ry * 0.3); g.ellipse(0, -ry * 0.015, rx * 1.015, ry * 1.015, 0, Math.PI * 0.91, Math.PI * 1.72); g.quadraticCurveTo(rx * 0.74, -ry * 0.86, rx * 0.66, -ry * 0.74);
     } else {
       const long = L.hairStyle === 'bob' || L.hairStyle === 'wave';
       g.moveTo(rx * 0.55, -ry * 0.82);
@@ -560,8 +563,8 @@ export function headTex(who: Who, view: View): PartTex {
     g.beginPath(); P(); inkS(g);
     if (view === 'front') hairFront(g, L, rx, ry);
     else hairSideBack(g, L, rx, ry, view);
-    if (view === 'side') { g.beginPath(); ell(g, -rx * 0.18, ry * 0.12, 0.03 * k * ek, 0.042 * k * ek); fillInk(g, L.skin, 0.009); g.beginPath(); g.arc(-rx * 0.18, ry * 0.12, 0.016 * k, -1.2, 1.2); g.lineWidth = 0.005; g.stroke(); }
-    if (view === 'back' && L.hairStyle !== 'bob' && L.hairStyle !== 'wave' && L.hairStyle !== 'long') for (const sx of [-1, 1]) { g.beginPath(); ell(g, sx * rx * 1.0, ry * 0.12, 0.028 * k * ek, 0.04 * k * ek); fillInk(g, L.face ?? FACE, 0.009); }   // FACES: ears = "back of the head" cue
+    if (view === 'side' && L.hairStyle !== 'part' && L.hairStyle !== 'slick') { g.beginPath(); ell(g, -rx * 0.18, ry * 0.12, 0.03 * k * ek, 0.042 * k * ek); fillInk(g, L.skin, 0.009); g.beginPath(); g.arc(-rx * 0.18, ry * 0.12, 0.016 * k, -1.2, 1.2); g.lineWidth = 0.005; g.stroke(); }
+    if (view === 'back' && !['bob', 'wave', 'long', 'part', 'slick'].includes(L.hairStyle)) for (const sx of [-1, 1]) { g.beginPath(); ell(g, sx * rx * 1.0, ry * 0.12, 0.028 * k * ek, 0.04 * k * ek); fillInk(g, L.face ?? FACE, 0.009); }   // FACES: ears = "back of the head" cue
   });
 }
 /** hats: anchor = head centre (same frame as the head texture) */
