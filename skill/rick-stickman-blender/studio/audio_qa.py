@@ -1,5 +1,6 @@
 """audio_qa: listens with numbers, since nobody here has ears.
-    python studio/audio_qa.py <film dir> <sound dir> <words.json> <film.mp4> <words.ass>      prints the figures, writes audio_qa.json, exit 1 when one is out"""
+    python studio/audio_qa.py <film dir> <sound dir> <words.json> <film.mp4 | mix.wav> <words.ass>      prints the figures, writes audio_qa.json, exit 1 when one is out
+A .wav in place of the film checks the sound alone, before any picture is rendered."""
 import json, re, subprocess, sys, wave
 import numpy as np
 
@@ -32,12 +33,13 @@ def check(film, snd, words, mp4, ass):
     vo, mu = load(snd + '/voice.wav'), load(snd + '/music.wav')
     said = [db(cut(vo, a, b)) - db(cut(mu, a, b)) for _, a, b in W if db(cut(mu, a, b)) > -90]
     duck = round(float(np.median(said)), 1); want('voice_over_music_db', duck, duck >= 14)
-    stop = Q['stop']; drop = round(db(cut(mu, stop - .5, stop - .05)) - db(cut(mu, stop + .1, stop + .45)), 1); want('silence_drop_db', drop, drop >= 18)
+    for stop in [Q['stop']] if Q.get('stop') else [a for a, _, m in Q['rows'] if m == 'silence_drop']:
+        drop = round(db(cut(mu, stop - .5, stop - .05)) - db(cut(mu, stop + .25, stop + .6)), 1); want(f'silence_drop_db_at_{stop:.1f}', drop, drop >= 18)
     C = [(m, round(centre(cut(mu, a + .2, b - .2), mu[1]))) for a, b, m in Q['rows'] if m != 'silence_drop' and b - a > .6]
     steps = [round(max(a, b) / max(1, min(a, b)), 2) for (p, a), (q, b) in zip(C, C[1:]) if p != q]; want('mood_pitch_steps', steps, all(s >= 1.2 for s in steps))
     said_ = re.sub(r'\{[^}]*\}', '', ' '.join(l.split(',', 4)[4] for l in open(ass).read().splitlines() if l.startswith('Dialogue')))
     norm = lambda s: re.findall(r"[a-z0-9']+", s.lower()); miss = len(norm(' '.join(w for w, _, _ in W))) - len(norm(said_)); want('caption_words_missing', miss, miss == 0)
-    V = ff(mp4, '-vf', 'freezedetect=n=0.001:d=0.4,blackdetect=d=0.05', '-an'); want('frozen_spans', V.count('freeze_start'), 'freeze_start' not in V); want('black_frames', V.count('black_start'), 'black_start' not in V)
+    if not mp4.endswith('.wav'): V = ff(mp4, '-vf', 'freezedetect=n=0.001:d=0.4,blackdetect=d=0.05', '-an'); want('frozen_spans', V.count('freeze_start'), 'freeze_start' not in V); want('black_frames', V.count('black_start'), 'black_start' not in V)
     return R, bad
 
 

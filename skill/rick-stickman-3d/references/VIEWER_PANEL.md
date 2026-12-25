@@ -57,3 +57,15 @@ gates check that the picture is correct and the panel checks that it is worth wa
 ## Blind viewer (studio films, gate 5)
 
 A fresh reader with no repository, logs or check results. Input: the script, one still per shot, 8-frame strips, `audio_qa.json`. Scores out of 10, one sentence of evidence and one fix each: scroll-stop hook, conflict and comedy, character appeal, camera and depth, loop and ending. It cannot hear: say so, do not score the sound.
+
+## The five critics (studio films, phase 5)
+
+Each a fresh agent. None sees another's answer, the logic or gate results, or this repository beyond the files named. Each writes `board/jury/<name>.json`: `{"score": 0-10, "findings": [{"shot": "shot_007", "x": 0.4, "y": 0.6, "problem": "...", "fix": "..."}]}` with x, y as shares of the picture.
+
+| name | reads | judges |
+|---|---|---|
+| story | storyboard.md, FACTS.md, storyboard.png | truth, hook, cause between beats, pace, the loop |
+| camera | storyboard.png, storyboard.md | scale, variety of size, two-shots, a reason for every move, where the eye goes across cuts |
+| lookdev | storyboard.png, panels | ink, exposure, colour arc, materials, depth, people standing off the walls |
+| acting | storyboard.png, panels | silhouettes, lines of action, heads, props in hands, who is stiff |
+| viewer | storyboard.png only | would a stranger keep watching: hook, clarity on a phone, laughs, captions |

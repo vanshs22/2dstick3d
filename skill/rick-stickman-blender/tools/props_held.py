@@ -1,9 +1,9 @@
 """props_held: objects that sit in a hand. Each is built with its GRIP at the origin, its long axis along +X, front to -Y, so `attach` can put the grip exactly on the hand card and turn it in the picture plane.
     props_held.attach(cast, 'otis', dict(kind='axe', hand='R', deg=-120), cam)  -> root empty, or raises if the hand card is missing
 Sizes are for a 1.7 m character. contacts.check() measures grip -> hand distance after placing."""
-import math, bpy
+import math, random, bpy
 from mathutils import Euler, Matrix, Vector
-import dishes, env_assets
+import dishes, env_assets, sets_1928
 import materials_lib as ml, sbl
 from rail_assets import Rig
 from env_assets import _bar, mesh, tube
@@ -24,6 +24,11 @@ def cane(R): _bar(R, (0, 0, .03), (0, 0, -.72), .013, m('wood', '#3a2216', 'cane
 def hammer(R): _bar(R, (-.12, 0, 0), (.24, 0, 0), .015, m('wood', '#c08a4e', 'haft')); R.box((.05, .05, .15), (.25, 0, 0), m('metal', '#6f787f', 'steel'), bevel=.008)
 def wrench(R): s = m('metal', '#9aa3aa', 'steel'); R.box((.34, .018, .035), (.08, 0, 0), s, bevel=.006); [R.box((.07, .022, .03), (.27, 0, z), s, bevel=.006) for z in (-.03, .035)]
 def letter(R): R.box((.22, .005, .15), (.06, 0, .03), m('paper', '#f3ecd8', 'paper')); R.sph((.018, .005, .018), (.06, -.005, .03), m('plastic', '#a3241c', 'seal'))
+def paper(R):
+    """a written sheet: a heading and lines of ink"""
+    R.box((.2, .004, .27), (.05, 0, .06), m('paper', '#f6f1e2', 'paper')); ink = m('plastic', '#2a2430', 'ink')
+    R.box((.11, .002, .012), (.05, -.004, .165), ink)
+    for k in range(7): R.box((.15 - .03 * (k == 6), .002, .006), (.05 - .015 * (k == 6), -.004, .13 - .027 * k), ink)
 def rope_end(R): r = m('fabric', '#cfae72', 'rope'); [_bar(R, (0, 0, -.1 * i), (.01 * (-1) ** i, 0, -.1 * (i + 1)), .018, r) for i in range(5)]; [_bar(R, (0, 0, .0), (.02 * k, 0, .07), .005, r) for k in (-2, -1, 0, 1, 2)]
 def suitcase(R): l = m('leather', '#8a5a34', 'case'); R.box((.46, .15, .32), (0, 0, -.22), l, bevel=.02); R.box((.13, .03, .03), (0, 0, -.02), m('leather', '#3a2216', 'handle'), bevel=.01); [R.box((.03, .155, .325), (x, 0, -.22), m('leather', '#3a2216', 'strap')) for x in (-.13, .13)]
 def bucket(R): R.cyl(.1, .22, (0, 0, -.25), m('metal', '#9aa3a8', 'zinc'), 'z', r2=.13, seg=24); [_bar(R, a, b, .006, m('metal', '#5a6066', 'wire')) for a, b in (((-.125, 0, -.15), (0, 0, 0)), ((0, 0, 0), (.125, 0, -.15)))]
@@ -33,6 +38,9 @@ def phone(R): R.box((.075, .012, .15), (0, 0, .03), m('plastic', '#16181c', 'pho
 
 
 def lab_dish(R): dishes.culture(R, 41)
+def mould_dish(R): dishes.culture(R, 7, ring=True)
+def bedpan(R): sets_1928._bedpan(R, 0, 0, -.04, random.Random(3))
+def juice(R): sets_1928._flask(R, 0, 0, -.12, '#ffb52e', 1.1)
 def sponge(R): env_assets.sponge_parts(R, -.03)
 
 
@@ -55,8 +63,8 @@ def handover(G, held):
     return out
 
 
-KINDS = {f.__name__: f for f in (lab_dish, sponge, axe, lantern, newspaper, top_hat, cane, hammer, wrench, letter, rope_end, suitcase, bucket, flask, ice_pop, phone)}
-UPRIGHT = {'lantern', 'cane', 'suitcase', 'bucket', 'flask', 'ice_pop', 'phone', 'top_hat', 'newspaper', 'letter', 'rope_end'}   # hang or stand by gravity: `deg` is measured from vertical
+KINDS = {f.__name__: f for f in (paper, lab_dish, mould_dish, bedpan, juice, sponge, axe, lantern, newspaper, top_hat, cane, hammer, wrench, letter, rope_end, suitcase, bucket, flask, ice_pop, phone)}
+UPRIGHT = {'paper', 'juice', 'bedpan', 'lantern', 'cane', 'suitcase', 'bucket', 'flask', 'ice_pop', 'phone', 'top_hat', 'newspaper', 'letter', 'rope_end'}   # hang or stand by gravity: `deg` is measured from vertical
 
 
 def grip(hs, inv, b, held, scale=1.0, dr=1, H=None):

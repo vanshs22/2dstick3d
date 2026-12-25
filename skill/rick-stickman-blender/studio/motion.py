@@ -18,7 +18,10 @@ def toon(k):
     return 1 + .1 * math.cos(math.pi * (k - .65) / .35 * 1.5) * (1 - k) / .35
 
 
-def ease(k, e='both'): k = min(1, max(0, k)); return toon(k) if e == 'toon' else {'in': k * k, 'out': 1 - (1 - k) ** 3, 'line': k}.get(e, k * k * (3 - 2 * k))
+ACT_KEYS = ('hd', 'lean', 'sq', 'look', 'turn')   # whole-body acting a moves row may set: head tilt, torso lean, squash, pupils, head turn
+
+
+def ease(k, e='both'): k = min(1, max(0, k)); return toon(k) if e == 'toon' else {'in': k * k, 'out': 1 - (1 - k) ** 3, 'snap': 1 - (1 - k) ** 3, 'line': k}.get(e, k * k * (3 - 2 * k))
 def along(x, rows):
     """piecewise eased value: rows (x, value, ease into it)"""
     if x <= rows[0][0]: return rows[0][1]
@@ -56,7 +59,8 @@ def track(s, cid, d, scale=1.0, before=None):
     pos = list(d['pos']) + [0.0] * (3 - len(d['pos'])); f = d.get('face') or [pos[0], pos[1] - 1]; L = math.hypot(f[0] - pos[0], f[1] - pos[1]) or 1; go = [(f[0] - pos[0]) / L, (f[1] - pos[1]) / L]; pace = .3 if d.get('act') in ('push', 'pull') and not d.get('moves') else 1.45; v = 0   # the kit's push and pull are a walk with a cart: who stands and works at something small leans into it slowly
     if w and not d.get('seat'): v = STEP * w * scale; need = v * (1 - st) * s['duration']; k = min(1, max(.35, (L - .5) / need)) if need > L - .5 else 1; v *= k; pace *= k   # nobody walks through what they walk to
     for i in range(n):
-        j_ = int(i // 2.5 * 2.5) if s.get('twos') else i; x = j_ / N; q = dict(act=d.get('act', 'stand'), expr=d.get('expr', 'neutral'), pos=[pos[0] + go[0] * v * (x - st) * s['duration'], pos[1] + go[1] * v * (x - st) * s['duration'], pos[2]], dz=d.get('dz', 0.0), roll=d.get('roll', 0.0), hands=d.get('hands'), grip=d.get('grip', 'fist'), deg=(d.get('held') or {}).get('deg', 0), pace=pace)
+        fast = any(len(r) > 3 and r[3] == 'snap' and r[0] <= i / N < r[0] + r[2] for r in d.get('moves') or [])   # a throw or a snap is drawn on every frame, or it sticks
+        j_ = int(i // 2.5 * 2.5) if s.get('twos') and not fast else i; x = j_ / N; q = dict(act=d.get('act', 'stand'), expr=d.get('expr', 'neutral'), pos=[pos[0] + go[0] * v * (x - st) * s['duration'], pos[1] + go[1] * v * (x - st) * s['duration'], pos[2]], dz=d.get('dz', 0.0), roll=d.get('roll', 0.0), hands=d.get('hands'), grip=d.get('grip', 'fist'), deg=(d.get('held') or {}).get('deg', 0), pace=pace)
         if P:
             u = along(x, rows); j = max(-1, min(2, math.floor(u))); k = u - j; a = P[j] if j >= 0 else dict(act='idle', expr=P[0].get('expr', 'neutral'), hands=P[0].get('hands') if d.get('held') else None, held=P[0].get('held'), roll=0); b = P[j + 1]; num = lambda key: a.get(key, 0) * (1 - k) + b.get(key, 0) * k; near = b if k >= .5 else a
             q.update(act=b['act'], expr=near.get('expr') or q['expr'], dz=num('dz'), roll=num('roll'), grip=near.get('grip', 'fist'), deg=(a.get('held') or b.get('held') or {}).get('deg', 0) * (1 - k) + (b.get('held') or a.get('held') or {}).get('deg', 0) * k, hands=None, mix=(a.get('hands'), b.get('hands'), k), **({'from': dict(act=a['act'], expr=a.get('expr', 'neutral')), 'k': k} if a['act'] != b['act'] else {}))
@@ -72,8 +76,19 @@ def track(s, cid, d, scale=1.0, before=None):
                 val = M[0][1]
                 for at, to, dur, e in M[1:]: k = ease((x - at) / dur, e) if dur else float(x >= at); val = {h: dict(local=[a + (b - a) * k for a, b in zip(val[h]['local'], to[h]['local'])]) if isinstance(to[h], dict) else [a + (b - a) * k for a, b in zip(val[h], to[h])] for h in to}
                 q['hands'], q['mix'] = val, None
-            for m in d['moves']:   # the face changes on its moment
+            for key in ACT_KEYS:
+                M = [(m[0], m[1][key], m[2] if len(m) > 2 else 0, m[3] if len(m) > 3 else 'both') for m in d['moves'] if key in m[1]]
+                if M:
+                    val = M[0][1]
+                    for at, to, dur, e in M[1:]: val = val + (to - val) * (ease((x - at) / dur, e) if dur else float(x >= at))
+                    q[key] = val
+            for m in d['moves']:   # the face changes on its moment, and a blink goes with the change
                 if 'expr' in m[1] and x >= m[0]: q['expr'] = m[1]['expr']
+                if 'expr' in m[1] and m[0] <= x < m[0] + 4 / N: q['blink'] = True
+        if d.get('head3q'): q['head3q'] = True
+        if d.get('alive', True):   # nobody is a statue: breath in the chest, weight from one leg to the other, the head following
+            w_ = j_ / FPS + (len(cid) * 1.7 + sum(map(ord, cid))) % 7
+            q['sq'] = q.get('sq', 1.0) * (1 + .014 * math.sin(2 * math.pi * w_ / 3.1)); q['lean'] = q.get('lean', 0.0) + .022 * math.sin(2 * math.pi * w_ / 5.3); q['hd'] = q.get('hd', 0.0) + .03 * math.sin(2 * math.pi * w_ / 4.1 - .9)
         q['talk'] = cid == s.get('speaker') and any(a <= i / FPS < b for a, b in s.get('talk') or []); q['f'] = round((d.get('t', 0.0) * .8 + 3) * FPS) + j_; q['lf'] = 20 + j_; out.append(q)
     T = [float(q['talk']) for q in out]
     for i, q in enumerate(out): J = range(i - 8, i + 9); w = [1 + math.cos(math.pi * (j - i) / 9) for j in J]; q['talkW'] = round(sum(a * T[max(0, min(n - 1, j))] for a, j in zip(w, J)) / sum(w), 3)   # how much the head goes with the words
@@ -97,5 +112,6 @@ if __name__ == '__main__':
     p, _ = track(S('e', 0, 1), 'p', dict(act='push', pos=[0, 0, 0], face=[1, 0])); assert p[5]['pace'] < .5 < w[5]['pace'], 'nobody bounces at a table'
     track(S('f', 0, 1), 'l', dict(act='idle', action='point', phase='main', hands=dict(L=[-.4, 0, .9]), pos=[0, 0, 0], face=[-1, 0]))   # pointing with the left hand
     r, _ = track(S('g', 0, 1), 'h', dict(act='idle', pos=[0, 0, 0], hands=dict(R=[0, 0, 1]), moves=[[0, dict(hands=dict(R=[0, 0, 1]))], [.5, dict(hands=dict(R=[1, 0, 1])), .5, 'line']])); assert r[0]['hands']['R'][0] == 0 and abs(r[30]['hands']['R'][0] - 1) < 1e-9 and r[15]['hands']['R'][0] == 0, 'a hand travels'
+    a_, _ = track(S('h', 0, 2), 'b', dict(act='idle', pos=[0, 0, 0], moves=[[0, dict(lean=0.0)], [.2, dict(lean=.2), .2, 'toon']])); assert abs(max(q['sq'] for q in a_) - min(q['sq'] for q in a_)) > .015, 'he breathes'; assert a_[-1]['lean'] > .15 and min(q['lean'] for q in a_[10:20]) < .02, 'winds up, then leans'
     assert toon(0) == 0 and toon(.1) < 0 and abs(toon(.65) - 1.1) < 1e-9 and abs(toon(1) - 1) < 1e-9, 'anticipation, overshoot, settle'
     g, on = weights([[0, 'a'], [.5, 'b', .2, 'line']], .6); assert abs(g[1] - .5) < 1e-6 and abs(sum(g) - 1) < 1e-6 and on == 1 and weights([[0, 'a'], [.1, 'b']], .05)[1] == 0; print('motion ok')

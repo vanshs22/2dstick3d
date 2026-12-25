@@ -23,6 +23,10 @@ export type PersonP = {
   lf?: number;                                         // frames since `act` started (pop-in gestures)
   talk?: boolean; talkW?: number; view?: View | 'auto'; dir?: 1 | -1; look?: number; turn?: number; pace?: number; seed?: number;
   basket?: boolean; sweat?: boolean; pointUp?: boolean;
+  /** acting on top of the act (studio/motion.py, frame by frame): head tilt, torso lean, squash (1 = none, width keeps the volume), a blink of the director's choosing */
+  hd?: number; lean?: number; sq?: number; blink?: boolean;
+  /** three-quarter head: the front head with its features turned toward the way he faces, on whatever body view */
+  head3q?: boolean;
   /** seated. `true` = legacy chair (hip 0.5 m). Object form: y = seat TOP in world metres (measured from the seat mesh),
    *  k = stand->sit blend 0..1 (animate it over ~15 frames: hips lower, knees bend, torso leans forward then settles),
    *  id = the seat's name in the story's SEATS table (the SEAT gate checks hips on that seat, feet on the floor). */
@@ -569,6 +573,10 @@ export function computePose(c: PersonP, f: number, view: View, dir: number, cam?
     if (g !== null) { p.look = lerp(p.look, g, a); p.turn = lerp(p.turn, 0.55 * g, a); p.hd += -0.13 * g + (c.gaze === 'cam' ? 0.05 * (hash(s) - 0.5) : 0); }
     else { const d0 = hash(s * 1.9) > 0.5 ? 1 : -1; p.turn += 0.22 * d0; p.look += 0.35 * d0; p.hd += -0.05 * d0; }   // never dead-front symmetric
   }
+  p.hd += c.hd ?? 0; p.lean += c.lean ?? 0; p.sq *= c.sq ?? 1;
+  if (p.expr === 'rage' || p.expr === 'smug') p.blink = false;   // a stare does not blink
+  if (c.blink !== undefined) p.blink = c.blink;
+  if (c.head3q) p.turn = view === 'side' ? 0.85 : 0.75;
   if (c.look !== undefined) p.look = c.look;
   if (c.turn !== undefined) p.turn = c.turn;
   if (c.sweat) p.sweat = 1;
@@ -702,8 +710,9 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
       </group>);
   };
   const shx = side ? [-0.025, 0.02] : [-SK.SX, SK.SX], hipx = side ? [-0.012, 0.012] : [-SK.HX, SK.HX];
-  const turn = side ? 1.15 : p.turn, rx = SK.RX * hk, ry = SK.RY * hk;
-  const hat = hatTex(c.who, view);
+  const hv: View = c.head3q && view !== 'back' ? 'front' : view;   // the head may face the camera a little more than the body does
+  const turn = hv === 'side' ? 1.15 : p.turn, rx = SK.RX * hk, ry = SK.RY * hk;
+  const hat = hatTex(c.who, hv);
   const drip = (f * 0.004) % 0.09;
   const sl = cardScreenSlide(c, cam), gp = sl === 1 ? c.p : slidePoint(new THREE.Vector3(...c.p), cam, sl).toArray() as V3;
   const sy0 = S * p.sq, hipW = hipY * sy0, headW = (hipY + SK.NECK * p.tsy + SK.HC * hk) * sy0;
@@ -743,15 +752,15 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
             {arm(p.aR, 1, shx[1], Z.aR, false, p.stR, p.hR, !!c.basket)}
             <group position={[0, SK.NECK * p.tsy + p.sh * 0.6 + p.hy, Z.head]} rotation={[0, 0, p.hd]}>
               <group position={[0, SK.HC * hk, 0]}>
-                <Part p={headTex(c.who, view)} />
+                <Part p={headTex(c.who, hv)} />
                 {sec && !hairHides(c.who) && (hairIsLock(c.who)
                   ? (side ? [-0.9] : [-1, 1]).map((k) => <group key={k} position={[rx * 0.98 * k, -ry * 0.1, -0.0025]} rotation={[0, 0, sec.hair]}><Part p={hairTex(c.who)} /></group>)
                   : <group position={[side ? -rx * 0.3 : rx * 0.12, ry * 0.88, -0.0025]} rotation={[0, 0, -sec.hair]}><Part p={hairTex(c.who)} /></group>)}
                 {/* FACES: 3/4 turn - features slide up to ~0.16 m*turn toward the look side and compress; eyes sit low and close under the brows */}
-                {!back && <group position={[(side ? 0.12 : 0.16) * turn * hk, p.lookY * hk, 0.002]} scale={[hk * (1 - 0.22 * Math.min(1, Math.abs(turn))), hk, 1]}>
+                {!back && <group position={[(hv === 'side' ? 0.12 : 0.16) * turn * hk, p.lookY * hk, 0.002]} scale={[hk * (1 - 0.22 * Math.min(1, Math.abs(turn))), hk, 1]}>
                   <Part p={eyesTex(eyeK, p.look * 2.2)} x={p.look * 0.024} y={-0.004} z={0.001} />
                   <Part p={browsTex(ex.b)} x={p.look * 0.014} y={0.066 + p.brow} z={0.0015} />
-                  <Part p={mouthTex(ex.m, p.vis)} x={p.look * 0.016 + (side ? 0.012 : 0)} y={-0.112} z={0.001} sx={p.ms?.[0]} sy={p.ms?.[1]} />
+                  <Part p={mouthTex(ex.m, p.vis)} x={p.look * 0.016 + (hv === 'side' ? 0.012 : 0)} y={-0.112} z={0.001} sx={p.ms?.[0]} sy={p.ms?.[1]} />
                   <Part p={accTex(c.who)} z={0.002} />
                 </group>}
                 {hat && <Part p={hat} y={p.hat} x={side ? 0.01 : 0} z={0.006} />}

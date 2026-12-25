@@ -41,18 +41,32 @@ def voice(N, model, out, total, film):
     return faults
 
 
-def words(N, out, emph=()):
-    """two or three words at a time, on the word, low third (74 % down), popping in; words named in emph are yellow"""
-    t = lambda s: f'{int(s // 3600)}:{int(s // 60) % 60:02d}:{s % 60:05.2f}'; L = []
+COLOURS = dict(gold='4DD8FF', red='5252FF', teal='F8BD38')   # ASS writes blue green red: payoff, conflict, clue
+# the box every phone app leaves free of its own buttons (1080 x 1920): left 60, right 180 off, bottom of the line 520 up
+STYLE = 'Style: W,Montserrat ExtraBold,82,&H00FFFFFF,&H00000000,&H90000000,0,7,3,2,60,180,520'
+
+
+def chunks(N):
+    """[(start, end, words)]: one to three words on a phrase boundary"""
+    L = []
     for n in N:
         g = []
         for w in n['words'] + [None]:
-            if g and (w is None or len(g) == 3 or sum(len(x['w']) for x in g) + len(w['w']) > 15 or re.search(r'[,.;:!?]$', g[-1]['w'])): L.append([g[0]['t0'], g[-1]['t1'], r'{\fscx92\fscy92\t(0,40,\fscx106\fscy106)\t(40,100,\fscx100\fscy100)}' + ' '.join(r'{\1c&H4DD8FF&}' + x['w'].strip(',.;:') + r'{\1c&HFFFFFF&}' if x['w'].strip(',.;:?!').lower() in emph else x['w'] for x in g).rstrip(',.;:')]); g = []
+            if g and (w is None or len(g) == 3 or sum(len(x['w']) for x in g) + len(w['w']) > 14 or re.search(r'[,.;:!?]["\']?$', g[-1]['w'])): L.append([g[0]['t0'], g[-1]['t1'], g]); g = []
             w and g.append(w)
+    return L
+
+
+def words(N, out, emph=(), lead=.067):
+    """captions two frames ahead of the voice, popping in, inside the safe box. emph: words shown gold, or {word: 'gold'|'red'|'teal'}"""
+    t = lambda s: f'{int(s // 3600)}:{int(s // 60) % 60:02d}:{s % 60:05.2f}'; emph = emph if isinstance(emph, dict) else dict.fromkeys(emph, 'gold'); L = []
+    bare = lambda w: w.strip('\'"\u2018\u2019\u201c\u201d,.;:')   # a quotation mark split across two chunks reads as a mistake
+    for a, b, g in chunks(N):
+        text = ' '.join(r'{\1c&H' + COLOURS[emph[k]] + '&}' + bare(x['w']) + r'{\1c&HFFFFFF&}' if (k := bare(x['w']).strip('?!').lower()) in emph else bare(x['w']) for x in g)
+        L.append([max(0, a - lead), b, r'{\fscx92\fscy92\t(0,40,\fscx106\fscy106)\t(40,100,\fscx100\fscy100)}' + text])
     for a, b in zip(L, L[1:]): a[1] = b[0] if b[0] - a[1] < .35 else min(b[0], a[1] + .35)
     if L: L[-1][1] += .8   # the last word stays to be read: at its spoken length it flashed for a quarter second
-    open(f'{out}/words.ass', 'w').write('[Script Info]\nPlayResX: 1080\nPlayResY: 1920\n[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,OutlineColour,BackColour,Bold,Outline,Shadow,Alignment,MarginL,MarginR,MarginV\nStyle: W,DejaVu Sans,96,&H00FFFFFF,&H00101010,&H80000000,1,7,3,2,60,60,470\n[Events]\nFormat: Layer,Start,End,Style,Text\n' + ''.join(f'Dialogue: 0,{t(a)},{t(b)},W,{x}\n' for a, b, x in L))
-
+    open(f'{out}/words.ass', 'w').write('[Script Info]\nPlayResX: 1080\nPlayResY: 1920\n[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,OutlineColour,BackColour,Bold,Outline,Shadow,Alignment,MarginL,MarginR,MarginV\n' + STYLE + '\n[Events]\nFormat: Layer,Start,End,Style,Text\n' + ''.join(f'Dialogue: 0,{t(a)},{t(b)},W,{x}\n' for a, b, x in L))
 
 XF = dict(dissolve='fade', dip_black='fadeblack', dip_white='fadewhite', flash='fadewhite', whip='smoothleft', wipe='wipeleft')   # match, smash, jump and cut are straight cuts: the pictures and the sound carry them
 

@@ -81,15 +81,18 @@ def mug(R, seed, r=.046, h=.095):
     lathe(R, [(0, .012), (r * .84, .012), (r * .84, .016), (0, .0161)], sbl.principled(f'tea{seed}', '#5a3414', rough=.1))
 
 
-def culture(R, seed, r=.092, grown=1.0):
-    """a lab dish: clear glass, jelly, flat colonies, a furry patch, a loose lid a little bigger than the base"""
+def culture(R, seed, r=.092, grown=1.0, ring=False):
+    """a lab dish: clear glass, jelly, flat colonies, a furry patch, a loose lid a little bigger than the base. ring: the patch is big and nothing grows round it, and the lid is off"""
     rnd = random.Random(seed); g = ml.get('glass', '#e6f4f6', 'glassware'); S = Skin('#d6a044')
-    for _ in range(rnd.randint(14, 24)): a, d = rnd.uniform(0, 6.3), .44 * rnd.random() ** .5; x, y, q = .5 + d * math.cos(a), .5 + d * math.sin(a), rnd.uniform(.015, .045) * grown; S.blob(x, y, q * 1.18, '#b07c2a', .8, rnd, .15); S.blob(x, y, q, rnd.choice(('#f7ecc4', '#f3e0a0', '#e9efd8')), 1, rnd, .12)
-    x, y = rnd.uniform(.3, .7), rnd.uniform(.3, .7)
-    for k in range(3): S.blob(x, y, (.15 - .045 * k) * grown, ('#cfd6b8', '#7f9a5a', '#4f6e3c')[k], .95, rnd, .35, .3)
+    x, y = (.66, .62) if ring else (None, None)
+    for _ in range(90 if ring else rnd.randint(14, 24)):
+        a, d = rnd.uniform(0, 6.3), .44 * rnd.random() ** .5; cx, cy, q = .5 + d * math.cos(a), .5 + d * math.sin(a), rnd.uniform(.015, .045) * grown
+        if not (ring and math.hypot(cx - x, cy - y) < .33 + q): S.blob(cx, cy, q, rnd.choice(('#f1e2b0', '#e8c96a', '#fff2c9')), .9, rnd)
+    if not ring: x, y = rnd.uniform(.3, .7), rnd.uniform(.3, .7)
+    for k in range(3): S.blob(x, y, (.15 - .045 * k) * grown * (1.25 if ring else 1), ('#cfd6b8', '#7f9a5a', '#4f6e3c')[k], .95, rnd, .35, .3)
     lathe(R, [(0, 0), (r * .94, 0), (r * .96, .022), (r * .93, .022), (r * .91, .004), (0, .004)], g)
     lathe(R, [(0, .004), (r * .89, .004), (r * .89, .010), (0, .0101)], S.material(f'agar{seed}', .25))
-    lathe(R, [(0, .0255), (r * .985, .0255), (r * .99, .010), (r * 1.02, .010), (r * 1.015, .029), (0, .029)], g)
+    if not ring: lathe(R, [(0, .0255), (r * .985, .0255), (r * .99, .010), (r * 1.02, .010), (r * 1.015, .029), (0, .029)], g)
 
 
 def spoon(R, seed):

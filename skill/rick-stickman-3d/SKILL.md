@@ -20,33 +20,43 @@ From checked pictures to the film: `python3 skill/rick-stickman-3d/film3d/gpu.py
 
 ## Studio films (stickman in a built 3D world): the order of work
 
-Five gates, in order. A gate with one failed line is failed: nothing after it is built.
+Phases, in order. One failed line fails its phase: nothing after it is built. **No video is rendered before the owner approves the whole storyboard.**
 
-1. **Story** — `story.json` beside the film, then `studio/story_gate.py <film> [words.json]`: hook of 9 to 14 words that keeps the ending back, a quoted line from somebody who mocks him, no two "and then" beats in a row, 205 to 235 words a minute. Every claim has a row in `FACTS.md`; what is invented says so.
-2. **Colour script** — `art_bible.json` with a `color_script` row per beat (warm or cool, key, shadow, value). No pure black shadow.
-3. **Sound first** — speak the lines, take the word times, cut .06 s before the word each shot shows. After the render `studio/audio_qa.py <film> <snd> <words.json> <mp4> <words.ass>`: -14 LUFS, voice 14 dB over music, 18 dB silence drop, a different tune per mood, every word captioned, no frozen or black frames.
-4. **Picture** — one still per shot, then `film3d/logic.py`, `shake.py`, `gate.py`, and 8-frame strips of the hook, the quote, the big action and the climax. Look at them.
-5. **Blind viewer** — a fresh reader who sees only the script, the stills, the strips and `audio_qa.json` scores hook, comedy, character, camera and ending out of 10 (`references/VIEWER_PANEL.md`). Below 8 means another staging round, or the owner is told the scores.
-
-Then: `tests/run_all.sh`; render the film on a graphics card only after a yes.
+1. **Facts, script, voice.** `FACTS.md` (`| F1 | true, anecdote, disputed or invented | what | source |`), `story.json` (archetype, beats tied by BUT / THEREFORE, the fact ids of each), `studio/story_gate.py <film> [words.json]`. Speak `lines.txt` (`board/voice.py ... 1.2 .14`); the word times are the clock.
+2. **Art bible.** `art_bible.json`: look, worlds, a `color_script` row per line, one `why` sentence per shot, caption `emphasis` words.
+3. **Stage.** `shoot.py <dir> <words.json>`: every cut .06 s before the word it shows, the camera chosen per shot, `cine.fit()` for distance. Then `studio.py cast <dir> <dir>/cast <dir> --motion`, `scenes/export_shots.py`, `film3d/logic.py` to 0 faults, `bake.py`, stills.
+4. **Storyboard.** Stills into `<dir>/st`, first and last frames of moving shots into `st_a`, `st_b` (`render.mjs --stills ... --at .04` / `.96`), then `studio/storyboard.py build <dir> <spec dir>`: `board/storyboard.png`, `.md`, `.html`.
+5. **Five critics**, each a fresh agent that sees none of the others and no check results (`references/VIEWER_PANEL.md`). Each writes `board/jury/<name>.json`. `studio/storyboard.py verdict <dir>`: every one must give 8 or more; a high score elsewhere does not make up for a low one. Revise and ask again.
+6. **The owner.** `studio/storyboard.py serve <dir>`: step through, leave notes per shot, Approve. That writes the lock; `render.mjs --video` refuses a storyboarded film without it, or after any change.
+7. **Video**, on a graphics card only after a yes: `shake.py`, `gate.py`, `studio/audio_qa.py`, 8-frame strips of each action, `tests/run_all.sh`.
 
 Defaults for every studio film:
 - **Camera:** every shot declares a `beat_intent`; it alone sets lens, path and easing (`../rick-stickman-blender/studio/cine.py`). One direction per shot, no hand-held drift.
 
-| beat_intent | lens | camera |
-|---|---|---|
-| `PARADOX_HOOK` | 28 mm, 6° from below | one push-in of 8 %, ease out |
-| `EMOTIONAL_STAKES` | 35 mm | crane up 0.25 m and pull back 6 %, sine |
-| `MICRO_DIVE` | 30 mm | 0.45 s crash dive, then 3 % creep |
-| `ACTION_TRACK` | 35 mm | sideways dolly at the walker's speed (`travel` = metres) |
-| `SUSPENSE_PAYOFF` | 26 mm | tripod, slam punch (`shake`), 4 % dread push (`hold`) |
-| `FMB_MEDIUM_STORY` | 35 mm | creeping in |
-| `KULESHOV_REACTION` | 50 mm, eye level | creeping in on a face that does nothing |
-| `COMEDY_PUNCH` | 50 mm | 4-frame snap of 14 %, then still |
-| `EXPLAINER_DIAGRAM` | 24 mm | high crane reveal |
-| `CROSS_SECTION_CLIP` | 35 mm | sideways slide across a `clip` plane (no coloured cut face, no arrows yet) |
+| beat_intent | lens | camera | choose it when |
+|---|---|---|---|
+| `ESTABLISH` | 28 | slow pull-out, sharp | a new place or time |
+| `PARADOX_HOOK` | 28, low | one push-in | the contradiction opens |
+| `DOLLY_IN` / `DOLLY_OUT` | 35 | walks in or out (`move` = share) | a real change of shot size: focus, or how small he is |
+| `CRANE_DOWN` / `CRANE_UP` | 30 | comes down onto it, or leaves it (`move` = metres) | into a small world, or loss |
+| `PAN_REVEAL` | 35 | stands and looks on to `to` | cause, then effect, in one breath |
+| `WHIP_IN` | 35 | snaps from `to` in .3 s | a jump in time |
+| `ARC_ORBIT` | 40 | goes round (`move` = degrees) | a thing is being made much of |
+| `RACK_FOCUS` | 50 | sharp on `to`, then the aim | a clue, then the face |
+| `DOLLY_ZOOM` | 35 | the room stretches | the ground gives way; once a film |
+| `ACTION_TRACK` | 35 | sideways at the walker's pace (`travel`) | somebody goes somewhere |
+| `TWO_SHOT` / `OVER_SHOULDER` | 35 / 40 | creeping | two people: share the frame before any single (`ots` = whose shoulder) |
+| `KULESHOV_REACTION` | 50, eye level | creeping | a face that does nothing after a big thing |
+| `AERIAL_DIAGRAM`, `EXPLAINER_DIAGRAM` | 28 / 24 | from above | where things are |
+| `CROSS_SECTION_CLIP` | 35 | slides across a `clip` plane, cut faces filled | inside a solid; for a whole house build it open (`cutaway` set) |
+| `MICRO_DIVE`, `SUSPENSE_PAYOFF`, `COMEDY_PUNCH`, `FMB_MEDIUM_STORY`, `EMOTIONAL_STAKES` | | as named | |
 
-  A held camera still creeps .15 % a frame. A slam (`shake`) is seven frames that change sides and die away. `EXPLAINER_DIAGRAM` and `CROSS_SECTION_CLIP` have not been used in a film yet (no coloured cut face, no arrows). A director film (`auto_direct.py`) shot that names no beat gets one from its size.
+`tilt` overrides the height angle (over a dish wall: 25°). Frame grown figures (1.9 m) at 40 to 65 % of the picture's height; heads of 60 % only for an earned reaction. Never three shots of one size in a row.
+
+**Acting:** a `moves` row may set `hands`, `pos`, `expr`, and `hd` (head tilt), `lean`, `sq` (squash), `look`, `turn`; ease `toon` winds up, overshoots and settles; ease `snap` draws on every frame. Everybody breathes and shifts weight unless `alive=False`. `head3q=True` turns a side-on head toward the camera. A mouth moves only inside `quote()`.
+
+**Look:** `tone='neutral'` keeps painted colours; world ink is on (`look={'ink': 0}` off); no film grain is needed for a painted look.
+
 - **Poses:** nobody stands in furniture. In a bed use `pose_mode: "lying_in_bed"` (only the head on the pillow and two hands; `pos` = top of the pillow, `dir` 1 = body to the right). On a chair `pose_mode: "seated"`. List beds and chairs in the shot's `furniture`.
 - **Two things in two hands:** `held` and `held2`, one per hand.
 - **Animation:** figures on twos. A move that should feel alive uses ease `toon` (dip, 10 % past, settle) in a `moves` row.

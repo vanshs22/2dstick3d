@@ -80,4 +80,16 @@ It holds one strangely specific detail (a number, a material, a body part), no t
 
 ## Studio films (checked by `rick-stickman-blender/studio/story_gate.py`)
 
-Six beats, each tied to the last by `BUT` or `THEREFORE` (never two `AND_THEN`): paradox hook (a strange act, reason kept back, no date, no greeting) · stakes · the mocker's quoted line, hero deadpan · three escalations and a false win · "You see," with an everyday comparison and a cut-open or overhead picture · the payoff lands on the mocker and the last frame leads back to the first. A new open question every 7 to 10 s. Never copy a reference film's script, characters or voice.
+Always: a hook of 9 to 15 words that keeps its reason back (no date, no greeting, ending not given away) · beats tied by `BUT` or `THEREFORE` (never two `AND_THEN`) · facts listed in `FACTS.md`, doubtful ones hedged · 205 to 235 words a minute · a new open question every 7 to 10 s · the last frame leads back to the first. Never copy a reference film's script, characters or voice.
+
+The story picks its archetype in `story.json`:
+
+| archetype | use it when | shape |
+|---|---|---|
+| `laugh_at_genius` | someone mocked the right idea (needs the mocker's quoted line) | hook · stakes · the mockery · escalation · the payoff lands on the mocker |
+| `rule_gone_wrong` | a rule or order backfired | hook · the rule · people obey or cheat · it gets worse · the twist |
+| `escalating_mystery` | something odd that nobody could explain | hook · clue · bigger clue · false answer · the real one |
+| `levels_showdown` | rivals or bigger and bigger tries | hook · level 1 · level 2 · level 3 · the winner and its price |
+| `accidental_hero` | a mistake or neglect led to the find | hook · the neglect · the find · nobody cares · others make it work · back to the mess |
+
+An explaining beat may use a cut-open or overhead picture when the thing cannot be seen from the room.

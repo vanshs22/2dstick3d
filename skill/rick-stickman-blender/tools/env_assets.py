@@ -360,7 +360,7 @@ def sink_counter(name='sink_counter', L=3.0):
 
 def lab_door(name='lab_door', open=0.0, hollow=False):
     """a panelled door in its frame; open = radians it has swung into the room about its right edge, so who comes from the left has the opening free"""
-    R = Rig(name); w = _m('wood', '#7a4a2a', 'door'); tr = _m('wood', '#e8dcc0', 'trim')
+    R = Rig(name); w = _m('wood', '#a8673a', 'door'); tr = _m('wood', '#e8dcc0', 'trim')
     for x in (-.53, .53): R.box((.09, .09, 2.16), (x, 0, 1.08), tr, bevel=.01)
     R.box((1.15, .09, .09), (0, 0, 2.18), tr, bevel=.01)
     if not hollow:   # no real opening behind: a corridor painted in perspective
@@ -378,10 +378,15 @@ dish_heap = dishes.heap
 dish_tower = dishes.tower
 lone_dish = dishes.lone
 lab_shell, ward_shell, agar_world, near_glass = sets_1928.lab_shell, sets_1928.ward_shell, sets_1928.agar_world, sets_1928.near_glass
+oxford_lab, works, cutaway, lab_flask, casement = sets_1928.oxford_lab, sets_1928.works, sets_1928.cutaway, sets_1928.lab_flask, sets_1928.casement
+
+
+def mould_dish(name='mould_dish'):
+    R = Rig(name); dishes.culture(R, 7, ring=True); return R.root
 
 
 FAMILIES = {k: (globals()[k], dim, tags) for k, dim, tags in (('church', (10, 22, 26), 'building background era:any'), ('shop_modern', (7.9, 8, 13), 'building street era:modern'), ('cabin', (6.6, 7, 5), 'building mountain'), ('barn', (10, 13, 9.5), 'building farm'), ('windpump', (2.6, 4, 10.6), 'farm'), ('lighthouse', (10, 5, 19), 'building coast'), ('palm', (6, 6, 7), 'vegetation beach'), ('parasol', (2.9, 2.9, 2.3), 'prop beach'), ('towel', (.9, 1.8, .04), 'prop beach'),
-    ('rowboat', (3.6, 1.4, .8), 'vehicle coast'), ('hay_bale', (1.25, 1.25, 1.25), 'prop farm'), ('luggage', (1, .6, 1), 'prop railway'), ('bench_lab', (3, .75, .92), 'interior laboratory'), ('flasks', (1.3, .3, .3), 'prop laboratory'), ('petri_dish', (.26, .26, .05), 'prop laboratory'), ('dish_heap', (1.6, .6, .5), 'prop laboratory'), ('sponge', (.17, .11, .07), 'prop laboratory'), ('dish_tower', (.2, .2, .4), 'prop laboratory'), ('lone_dish', (.2, .2, .03), 'prop laboratory'), ('lab_shell', (5, 6, 3.4), 'interior laboratory'), ('ward_shell', (5, 6, 3.4), 'interior'), ('agar_world', (3.6, 3.6, .6), 'interior'), ('near_glass', (.4, .3, .9), 'prop laboratory'), ('sink_counter', (3, .72, 2.1), 'interior laboratory'), ('lab_door', (1.15, .1, 2.2), 'interior'), ('soda_glass', (.16, .16, .37), 'prop kitchen'), ('germ_wall', (.36, .36, .27), 'prop laboratory'), ('bed', (1.85, 1, 1.05), 'interior bedroom'), ('blackboard', (2.1, .1, 1.1), 'interior laboratory'), ('shavings', (2, 2, .06), 'prop workshop'), ('bookcase', (1, .32, 2.1), 'interior'), ('letters', (.4, .4, .2), 'prop office'))}
+    ('rowboat', (3.6, 1.4, .8), 'vehicle coast'), ('hay_bale', (1.25, 1.25, 1.25), 'prop farm'), ('luggage', (1, .6, 1), 'prop railway'), ('bench_lab', (3, .75, .92), 'interior laboratory'), ('flasks', (1.3, .3, .3), 'prop laboratory'), ('petri_dish', (.26, .26, .05), 'prop laboratory'), ('dish_heap', (1.6, .6, .5), 'prop laboratory'), ('sponge', (.17, .11, .07), 'prop laboratory'), ('dish_tower', (.2, .2, .4), 'prop laboratory'), ('lone_dish', (.2, .2, .03), 'prop laboratory'), ('lab_shell', (5, 6, 3.4), 'interior laboratory'), ('ward_shell', (5, 6, 3.4), 'interior'), ('agar_world', (3.6, 3.6, .6), 'interior'), ('near_glass', (.4, .3, .9), 'prop laboratory'), ('oxford_lab', (4, 2, 3.4), 'interior laboratory'), ('works', (6, 4, 3.4), 'interior industry'), ('cutaway', (3.2, 1.3, 3.6), 'interior laboratory'), ('lab_flask', (.2, .2, .4), 'prop laboratory'), ('casement', (.5, .4, 1), 'interior laboratory'), ('mould_dish', (.2, .2, .03), 'prop laboratory'), ('sink_counter', (3, .72, 2.1), 'interior laboratory'), ('lab_door', (1.15, .1, 2.2), 'interior'), ('soda_glass', (.16, .16, .37), 'prop kitchen'), ('germ_wall', (.36, .36, .27), 'prop laboratory'), ('bed', (1.85, 1, 1.05), 'interior bedroom'), ('blackboard', (2.1, .1, 1.1), 'interior laboratory'), ('shavings', (2, 2, .06), 'prop workshop'), ('bookcase', (1, .32, 2.1), 'interior'), ('letters', (.4, .4, .2), 'prop office'))}
 def register():
     for k, v in FAMILIES.items(): al.CATALOGUE[k] = v
     return list(FAMILIES)

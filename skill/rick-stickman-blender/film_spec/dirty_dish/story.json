@@ -1,21 +1,169 @@
 {
- "teaser": true,
+ "archetype": "accidental_hero",
  "beats": [
   {
    "beat": "hook",
    "link": "OPEN_LOOP",
-   "text": "A doctor locked a tower of rotting germs inside for a month."
+   "facts": [
+    "F1"
+   ],
+   "quoted_dialogue": false,
+   "text": "A doctor left filthy dishes rotting on his bench for a month."
   },
   {
-   "beat": "mocker",
+   "beat": "setup",
    "link": "BUT",
-   "quoted_dialogue": true,
-   "text": "His boss snapped, 'You're running a swamp, not a lab!'"
+   "facts": [
+    "F1"
+   ],
+   "quoted_dialogue": false,
+   "text": "Not one was washed. He had simply gone on holiday."
   },
   {
-   "beat": "deadpan",
+   "beat": "stakes",
    "link": "THEREFORE",
-   "text": "He just smirked, flicked one more dish on top, grabbed his bag, and left the window cracked."
+   "facts": [
+    "F2"
+   ],
+   "quoted_dialogue": false,
+   "text": "This was London in 1928, and those germs were the kind that turn a scratch deadly."
+  },
+  {
+   "beat": "return",
+   "link": "BUT",
+   "facts": [
+    "F1"
+   ],
+   "quoted_dialogue": false,
+   "text": "But when Alexander Fleming came back, one dish looked wrong."
+  },
+  {
+   "beat": "clue",
+   "link": "THEREFORE",
+   "facts": [
+    "F3"
+   ],
+   "quoted_dialogue": false,
+   "text": "A fuzzy mould had moved in, and all around it the germs would not grow."
+  },
+  {
+   "beat": "colleague",
+   "link": "BUT",
+   "facts": [
+    "F4"
+   ],
+   "quoted_dialogue": true,
+   "text": "The story goes that an old colleague said, \"That's how you discovered lysozyme.\""
+  },
+  {
+   "beat": "funny",
+   "link": "THEREFORE",
+   "facts": [
+    "F5"
+   ],
+   "quoted_dialogue": true,
+   "text": "Fleming just muttered, \"That's funny.\""
+  },
+  {
+   "beat": "spore",
+   "link": "OPEN_LOOP",
+   "facts": [
+    "F6"
+   ],
+   "quoted_dialogue": false,
+   "text": "So where did the mould come from? Fleming blamed his open window."
+  },
+  {
+   "beat": "below",
+   "link": "BUT",
+   "facts": [
+    "F6",
+    "F7"
+   ],
+   "quoted_dialogue": false,
+   "text": "But that window usually stayed shut, and one floor below sat a lab full of mould."
+  },
+  {
+   "beat": "named",
+   "link": "THEREFORE",
+   "facts": [
+    "F8"
+   ],
+   "quoted_dialogue": false,
+   "text": "He named its juice penicillin and wrote it up in 1929."
+  },
+  {
+   "beat": "dust",
+   "link": "BUT",
+   "facts": [
+    "F9"
+   ],
+   "quoted_dialogue": false,
+   "text": "But nobody could make enough of it, so for ten years it mostly gathered dust."
+  },
+  {
+   "beat": "oxford",
+   "link": "BUT",
+   "facts": [
+    "F9",
+    "F10"
+   ],
+   "quoted_dialogue": false,
+   "text": "Then war came, and a team in Oxford started growing it in bedpans."
+  },
+  {
+   "beat": "policeman",
+   "link": "THEREFORE",
+   "facts": [
+    "F11"
+   ],
+   "quoted_dialogue": false,
+   "text": "In 1941 they gave it to a dying policeman, and he began to recover."
+  },
+  {
+   "beat": "ran_out",
+   "link": "BUT",
+   "facts": [
+    "F11"
+   ],
+   "quoted_dialogue": false,
+   "text": "But the supply ran out, and he died."
+  },
+  {
+   "beat": "tanks",
+   "link": "THEREFORE",
+   "facts": [
+    "F12"
+   ],
+   "quoted_dialogue": false,
+   "text": "So they learned to brew it by the tank, and it went on to save millions."
+  },
+  {
+   "beat": "how",
+   "link": "THEREFORE",
+   "facts": [
+    "F13"
+   ],
+   "quoted_dialogue": false,
+   "text": "You see, a germ wears a wall. Penicillin stops it building that wall, so it bursts."
+  },
+  {
+   "beat": "warning",
+   "link": "BUT",
+   "facts": [
+    "F14"
+   ],
+   "quoted_dialogue": false,
+   "text": "And Fleming left one warning. Use too little, and germs learn to fight back."
+  },
+  {
+   "beat": "loop",
+   "link": "CALLBACK",
+   "facts": [
+    "F14"
+   ],
+   "quoted_dialogue": false,
+   "text": "So somewhere tonight, in a dish nobody washed, something is learning."
   }
  ]
 }

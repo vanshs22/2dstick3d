@@ -90,6 +90,20 @@ class Grammar(unittest.TestCase):
         self.assertIn('barely', logic.cut_direction_continuity([right, same])[0][1])
         self.assertEqual(logic.cut_direction_continuity([right, wide]), [])
 
+    def test_going_round_is_one_direction_going_round_and_back_is_not(self):
+        a = np.radians(np.linspace(-20, 20, 30)); arc = [(4 * np.sin(x), 1, 4 * np.cos(x)) for x in a]; back = arc + arc[::-1]
+        self.assertEqual(logic.camera_monotonic_check(self.shot(arc, beat_intent='ARC_ORBIT')), [])
+        self.assertEqual(logic.camera_monotonic_check(self.shot(back, beat_intent='ARC_ORBIT')), ['angle'])
+
+    def test_another_room_is_never_the_same_angle(self):
+        c = dict(eye=(0, 1, 3), aim=(0, 1, 0), lens=35)
+        self.assertEqual(logic.same_angle([c, c], ['lab', 'ward']), []); self.assertEqual(logic.same_angle([c, c], ['lab', 'lab']), [(1, 0)])
+
+    def test_past_a_shoulder_is_not_a_repeat(self):
+        s = lambda i, **o: dict(id=i, place='lab', a=dict(eye=(0, 1, 3), aim=(0, 1, 0), lens=35), **o)
+        self.assertEqual(logic.repeats([s('a'), s('b')]), ({'b': 'a'}, {'b': 'a'}))
+        self.assertEqual(logic.repeats([s('a'), s('b', ots='doctor')]), ({}, {}))
+
     def test_a_hand_at_the_edge(self):
         c = dict(eye=(0, 1, 4), aim=(0, 1, 0), lens=35); inside = np.array([(0, 1, 0)]); edge = np.array([(0, 1, 0), (.79, 1, 0)])
         self.assertEqual(logic.limb_border_margin(c, inside), 0)

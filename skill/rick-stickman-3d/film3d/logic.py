@@ -187,13 +187,19 @@ def framing(c):
     d = np.subtract(c['aim'], c['eye']); return math.degrees(math.atan2(d[0], d[2])), float(np.linalg.norm(d)) / c['lens']
 
 
-def same_angle(cams):
-    """[(later, earlier)]: cameras within the last three shots that show the same side at the same size"""
+def same_angle(cams, places=None):
+    """[(later, earlier)]: cameras within the last three shots that show the same side of the same room at the same size"""
     out = []; F = [framing(c) for c in cams]
     for i, (a, s) in enumerate(F):
         for j in range(max(0, i - 3), i):
-            if abs((a - F[j][0] + 180) % 360 - 180) < 20 and max(s, F[j][1]) / min(s, F[j][1]) < 1.25: out.append((i, j)); break
+            if (places is None or places[i] == places[j]) and abs((a - F[j][0] + 180) % 360 - 180) < 20 and max(s, F[j][1]) / min(s, F[j][1]) < 1.25: out.append((i, j)); break
     return out
+
+
+def repeats(shots):
+    """({shot: earlier shot it repeats}, same for whole set-ups). A shot past a foreground shoulder (ots) is a new picture of the same side and size"""
+    A, PL, ID = [s['a'] for s in shots], [s['place'] for s in shots], [s['id'] for s in shots]; skip = {i for i, s in enumerate(shots) if s.get('ots')}
+    return tuple({ID[i]: ID[j] for i, j in f(A, PL) if i not in skip and j not in skip} for f in (same_angle, duplicate_setups))
 
 
 def on_screen(c, P):
@@ -218,10 +224,10 @@ def _strip(c):
 
 
 def duplicate_setups(cams, places):
-    """[(later, earlier)]: the same room from about the same side, at the same size, against the same wall"""
+    """[(later, earlier)]: the same room from about the same side, at the same size, against the same wall, again within four shots (later than that, an edit may come back)"""
     out = []
     for i, c in enumerate(cams):
-        for j in range(i):
+        for j in range(max(0, i - 4), i):
             if places[i] != places[j]: continue
             (a, s), (b, t) = framing(c), framing(cams[j]); (l0, h0), (l1, h1) = _strip(c), _strip(cams[j]); share = (min(h0, h1) - max(l0, l1)) / min(h0 - l0, h1 - l1)
             if abs((a - b + 180) % 360 - 180) < 45 and max(s, t) / min(s, t) < 1.25 and share > .6: out.append((i, j)); break
@@ -254,6 +260,9 @@ def cam_at(m, f):
 def camera_monotonic_check(m):
     """axes on which the camera of a shot goes one way and then back"""
     if m.get('beat_intent') in TURNS_BACK or not m.get('cam'): return []
+    if m.get('beat_intent') == 'ARC_ORBIT':   # going round a thing turns back on an axis; its one direction is the angle
+        v = np.array([r[:3] for r in m['cam']], float) - np.array(m['cam'][0][3:6], float); d = np.diff(np.unwrap(np.arctan2(v[:, 0], v[:, 2])))
+        return ['angle'] if d.max(initial=0) > 2e-3 and d.min(initial=0) < -2e-3 else []
     d = np.diff(np.array([r[:3] for r in m['cam']], float), axis=0)
     return [n for i, n in enumerate(('x', 'height', 'depth')) if d[:, i].max(initial=0) > 2e-3 and d[:, i].min(initial=0) < -2e-3]
 
@@ -317,8 +326,9 @@ def mid(P): return (P.min(0) + P.max(0)) / 2
 
 def check(x, only=None):
     M = json.load(open(os.path.join(x, 'manifest.json'))); faults = {}; sets = {}; last = {}
-    A = [s['a'] for s in M['shots']]; PL = [s['place'] for s in M['shots']]; ID = [s['id'] for s in M['shots']]
-    again = {ID[i]: ID[j] for i, j in same_angle(A)}; twice = {ID[i]: ID[j] for i, j in duplicate_setups(A, PL)}; over = {ID[i] for i in crossed_line(A, PL)}
+    before = None; A = [s['a'] for s in M['shots']]; PL = [s['place'] for s in M['shots']]; ID = [s['id'] for s in M['shots']]
+    again, twice = repeats(M['shots'])
+    over = {ID[i] for i in crossed_line(A, PL)}
     def say(shot, kind, what, frame):
         faults.setdefault((shot, kind, what), [frame, 0]); faults[shot, kind, what][1] += 1
     for shot, w_ in cut_direction_continuity(M['shots']):
@@ -333,7 +343,8 @@ def check(x, only=None):
         for ax in camera_monotonic_check(m): say(m['id'], 'camera', f'the camera goes one way and then back ({ax})', 0)
         if m['id'] in again: say(m['id'], 'angle', f"the same side at the same size as {again[m['id']]}", 0)
         head = [T.reshape(-1, 3) for _, mat, T in nodes(os.path.join(x, m['id'] + '.glb')) if mat.startswith('card_head')]
-        for w_ in framing_faults(m['a'], np.vstack(head), m.get('closeup')) if head else []: say(m['id'], 'framing', w_, 0)
+        whip = 10 if m.get('beat_intent') == 'WHIP_IN' else 0   # a whip is read from where it lands
+        for w_ in framing_faults(cam_at(m, whip), np.vstack(head), m.get('closeup')) if head else []: say(m['id'], 'framing', w_, 0)
         for era, bad in ERA.items():
             if m['place'].endswith(era):
                 for k in sorted({*sets[m['place']], *sh.at(0)[0]}):
@@ -362,9 +373,9 @@ def check(x, only=None):
             for k in loose: say(m['id'], 'rest', f'{k} rests on nothing', f)
             for k, v in move.items():
                 if prev is not None and v > LEAP: say(m['id'], 'jump', f'{k} jumps {v:.2f} m in one frame', f)
-            if f == 0:
+            if f == 0 and before == m['place']:
                 for k, P in things.items():
-                    if k in last and not k.startswith('KCP_') and np.linalg.norm(mid(P) - last[k]) > CUT: say(m['id'], 'jump', f'{k} is {np.linalg.norm(mid(P) - last[k]):.2f} m from where the last shot left it', 0)
+                    if k in last and k not in (m.get('changed') or []) and not k.startswith('KCP_') and np.linalg.norm(mid(P) - last[k]) > CUT: say(m['id'], 'jump', f'{k} is {np.linalg.norm(mid(P) - last[k]):.2f} m from where the last shot left it', 0)
             feet = {k: v for k, v in ((m.get('move') or {}).get('feet') or {}).items() if k not in (m.get('abed') or [])}   # who lies in a bed is in it
             people = {who: (*F[min(f, len(F) - 1)][:3], 1.2) for who, F in feet.items()}
             solids = {k: P for k, P in {**fixed, **things}.items() if k not in held and not k.startswith('KCP_') and k != 'floor'}   # what he holds or has just let go is not a wall he walks into
@@ -384,11 +395,11 @@ def check(x, only=None):
                 P = things.get(body_of(h['name']), things.get(h['name']))
                 if P is None or screen_area(cam_at(m, f), P) < h['area']: say(m['id'], 'readable', f"{h['name']} takes less than {h['area']:.1%} of the picture", f)
             for who, P in sh.limbs_at(f).items():
-                if limb_border_margin(cam_at(m, f), P): say(m['id'], 'border', f'a limb of {who} is at the edge of the picture', f)
+                if who != m.get('ots') and f >= whip and limb_border_margin(cam_at(m, f), P): say(m['id'], 'border', f'a limb of {who} is at the edge of the picture', f)
             for k, (lo, hi) in (m.get('inside') or {}).items():
                 if k in things and not ((mid(things[k]) >= lo) & (mid(things[k]) <= hi)).all(): say(m['id'], 'inside', f'{k} is not where the story puts it', f)
             prev = things
-        last = {k: mid(P) for k, P in (prev or {}).items()}
+        last = {k: mid(P) for k, P in (prev or {}).items()}; before = m['place']
     return [dict(shot=s, kind=k, what=w, first_frame=v[0], frames=v[1]) for (s, k, w), v in faults.items()]
 
 

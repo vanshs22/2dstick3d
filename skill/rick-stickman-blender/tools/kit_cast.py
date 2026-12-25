@@ -105,6 +105,7 @@ def motion_list(shots):
                     A, B, k = pts(q['mix'][0]), pts(q['mix'][1]), q['mix'][2]; w = 1 if A and B else k if B else 1 - k; H = {h: [round(a * (1 - k) + b * k, 5) for a, b in zip(A.get(h) or B[h], B.get(h) or A[h])] for h in {**A, **B}}
                 e = dict(who=CAST[cid]['who'], act=act_of(q['act']), expr=expr_of(q['expr']), view=view, dir=dr, f=q['f'], lf=q['lf'], pace=q['pace'], seed=round(1 + sum(map(ord, cid)) * .37 % 9, 2), cast=CAST[cid]['cast'])
                 if e['act'].startswith('sit_'): e['sit'] = SEAT_TOP
+                e.update({k_: round(q[k_], 3) if isinstance(q[k_], float) else q[k_] for k_ in (*motion.ACT_KEYS, 'blink', 'head3q') if k_ in q})
                 if q.get('talk'): e['talk'] = True
                 if q.get('talkW'): e['talkW'] = q['talkW']
                 if q.get('from'): e.update({'from': dict(act=act_of(q['from']['act']), expr=expr_of(q['from']['expr'])), 'k': round(q['k'], 3)})

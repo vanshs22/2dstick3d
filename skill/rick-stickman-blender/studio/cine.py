@@ -1,8 +1,10 @@
 """cine: the beat-to-camera grammar. A shot says what its beat is for (beat_intent) and that alone fixes lens, path and easing.
-    keys, lens, fstop = cine.shot('PARADOX_HOOK', aim, distance, side, duration)    keys = [(second, eye, target)], one per frame
+    keys, lens, fstop = cine.shot('PARADOX_HOOK', aim, distance, side, duration)    keys = [(second, eye, target, lens, focus distance)], one per frame
+    distance = cine.fit(1.75, .5, lens)     the distance at which something 1.75 m high fills half the picture
     aim = the thing the line is about; side = azimuth in degrees (0 = from the front, + = from the right)
     hold = fraction of the shot the camera stands still before it pushes (SUSPENSE_PAYOFF); travel = metres along +x (ACTION_TRACK: the walker's own distance)
-Every path goes one way only (logic.py camera_monotonic_check); only COMEDY_PUNCH may overshoot."""
+    to = a second point (PAN_REVEAL ends on it, WHIP_IN starts from it, RACK_FOCUS starts sharp on it); move = how much: share of the distance (DOLLY_*), degrees (ARC_ORBIT), metres (CRANE_*)
+The beat is chosen for what the story needs in that shot; the table only says how that move is made. Every path goes one way only (logic.py camera_monotonic_check); only COMEDY_PUNCH may overshoot."""
 import math
 FPS = 30
 
@@ -11,6 +13,9 @@ out_expo = lambda k: 1.0 if k >= 1 else (1 - 2 ** (-10 * k)) / (1 - 2 ** -10)
 sine = lambda k: (1 - math.cos(math.pi * k)) / 2
 quad = lambda k: 2 * k * k if k < .5 else 1 - (-2 * k + 2) ** 2 / 2
 out_back = lambda k: 1 + 2.70158 * (k - 1) ** 3 + 1.70158 * (k - 1) ** 2
+smoother = lambda k: k * k * k * (k * (6 * k - 15) + 10)
+clamp = lambda k: min(1.0, max(0.0, k))
+fit = lambda height, share, lens: round(height / share * lens / (2 * 12.45), 3)
 
 # beat_intent: pitch of the camera from the aim (degrees up), lens (mm), f-stop
 BEATS = dict(
@@ -24,20 +29,33 @@ BEATS = dict(
     CROSS_SECTION_CLIP=(4, 35, 4),       # lateral parallax slide across a cut-open model (shot clip=[...])
     FMB_MEDIUM_STORY=(-3, 35, 2.8),      # the plain story shot, creeping in
     KULESHOV_REACTION=(0, 50, 2.8),      # eye level on a face that does nothing, creeping in
+    ESTABLISH=(9, 28, 5.6),              # a new place or time: slow pull-out, everything sharp
+    DOLLY_IN=(0, 35, 2.8),               # a real change of shot size: the eye walks in (move .3)
+    DOLLY_OUT=(3, 35, 2.8),              # and out: the thing turns out to be small, or alone
+    CRANE_DOWN=(10, 30, 2.8),            # comes down onto it (move = metres)
+    CRANE_UP=(6, 30, 2.8),               # leaves it behind
+    PAN_REVEAL=(0, 35, 2.8),             # stands still and looks from one thing to what it means (to)
+    ARC_ORBIT=(2, 40, 2.8),              # walks round it (move = degrees)
+    WHIP_IN=(0, 35, 2.8),                # snaps over from `to` in .3 s
+    RACK_FOCUS=(-2, 50, 1.4),            # sharp on `to`, then on the aim
+    DOLLY_ZOOM=(0, 35, 2.8),             # the room stretches while the thing keeps its size
+    TWO_SHOT=(1, 35, 2.2),               # two people, one behind the other
+    OVER_SHOULDER=(1, 40, 2.0),          # past one shoulder onto the other face
+    AERIAL_DIAGRAM=(72, 28, 8),          # from above: where things are
 )
 CREEP, PUNCH = .0015, .0035   # share of the distance closed each frame: a hold is never dead still; faster after a slam
-STILL = {'EMOTIONAL_STAKES', 'CROSS_SECTION_CLIP', 'EXPLAINER_DIAGRAM', 'SUSPENSE_PAYOFF', 'MICRO_DIVE'}   # these say their own creep
+STILL = {'EMOTIONAL_STAKES', 'CROSS_SECTION_CLIP', 'EXPLAINER_DIAGRAM', 'SUSPENSE_PAYOFF', 'MICRO_DIVE', 'ESTABLISH', 'DOLLY_IN', 'DOLLY_OUT', 'CRANE_DOWN', 'CRANE_UP', 'ARC_ORBIT', 'DOLLY_ZOOM'}   # these say their own creep
 IMPACT = {'COMEDY_PUNCH'}   # the only beat whose path may turn back
 
 
-def shot(beat, aim, distance, side=0.0, duration=2.0, hold=.7, travel=1.0):
-    pitch, lens, fstop = BEATS[beat]; a = math.radians(side); right = (math.cos(a), math.sin(a), 0.0)
+def shot(beat, aim, distance, side=0.0, duration=2.0, hold=.7, travel=1.0, to=None, move=None, tilt=None):
+    pitch, lens, fstop = BEATS[beat]; pitch = pitch if tilt is None else tilt; right = (math.cos(math.radians(side)), math.sin(math.radians(side)), 0.0)
 
-    def at(d, deg=pitch, s=(0, 0, 0)):
-        p = math.radians(deg); return [aim[0] + d * math.cos(p) * math.sin(a) + s[0], aim[1] - d * math.cos(p) * math.cos(a) + s[1], aim[2] + d * math.sin(p) + s[2]]
+    def at(d, deg=pitch, s=(0, 0, 0), az=side):
+        a = math.radians(az); p = math.radians(deg); return [aim[0] + d * math.cos(p) * math.sin(a) + s[0], aim[1] - d * math.cos(p) * math.cos(a) + s[1], aim[2] + d * math.sin(p) + s[2]]
 
     def key(t):
-        k = min(1.0, t / duration); eye, tgt = at(distance), list(aim)
+        k = min(1.0, t / duration); eye, tgt, L, rack = at(distance), list(aim), lens, None
         if beat == 'PARADOX_HOOK': eye = at(distance * (1 - .08 / 1.08 * out_cubic(k)))
         elif beat == 'EMOTIONAL_STAKES': eye = at(distance * (1 + .06 * sine(k)), s=(0, 0, .25 * sine(k)))
         elif beat == 'MICRO_DIVE':
@@ -49,8 +67,22 @@ def shot(beat, aim, distance, side=0.0, duration=2.0, hold=.7, travel=1.0):
         elif beat == 'EXPLAINER_DIAGRAM': eye = at(distance, pitch - 25 * (1 - out_cubic(k)))
         elif beat == 'CROSS_SECTION_CLIP':
             s = [r * .4 * (sine(k) - .5) for r in right]; eye, tgt = at(distance, s=s), [q + r for q, r in zip(aim, s)]
-        if beat not in STILL: eye = [g + (e - g) * (1 - CREEP * t * FPS) for e, g in zip(eye, tgt)]
-        return (round(t, 4), [round(v, 4) for v in eye], [round(v, 4) for v in tgt])
+        elif beat == 'ESTABLISH': eye = at(distance * (1 + (move or .12) * sine(k)))
+        elif beat == 'DOLLY_IN': eye = at(distance * (1 + (move or .35) * (1 - smoother(clamp(k / .85)))))
+        elif beat == 'DOLLY_OUT': eye = at(distance * (1 - (move or .35) * (1 - smoother(clamp(k / .85)))))
+        elif beat in ('CRANE_DOWN', 'CRANE_UP'):
+            u = smoother(clamp(k / .85)); h = (move or .9) * ((1 - u) if beat == 'CRANE_DOWN' else u); eye, tgt = at(distance, s=(0, 0, h)), [aim[0], aim[1], aim[2] + h * .8]
+        elif beat == 'ARC_ORBIT': eye = at(distance, az=side + (move or 28) * (sine(k) - .5))
+        elif beat == 'PAN_REVEAL': u = smoother(clamp((k - .2) / .55)); tgt = [p + (q - p) * u for p, q in zip(aim, to)]
+        elif beat == 'WHIP_IN': u = out_cubic(clamp(t / .3)); tgt = [q + (p - q) * u for p, q in zip(aim, to)]
+        elif beat == 'RACK_FOCUS': rack = smoother(clamp((k - .3) / .3))
+        elif beat == 'DOLLY_ZOOM':
+            f = 1 + (move or .5) * smoother(k); eye = at(distance * f); L = lens * f
+        if beat not in STILL: eye = [g + (e - g) * (1 - CREEP * t * FPS) for e, g in zip(eye, aim if beat in ('PAN_REVEAL', 'WHIP_IN') else tgt)]   # a turning eye creeps toward the fixed subject
+        focus = math.dist(eye, tgt)
+        if rack is not None: focus = math.dist(eye, to) * (1 - rack) + focus * rack
+        return (round(t, 4), [round(v, 4) for v in eye], [round(v, 4) for v in tgt], round(L, 3), round(focus, 3))
+    assert to is not None or beat not in ('PAN_REVEAL', 'WHIP_IN', 'RACK_FOCUS'), f'{beat} needs `to`'
     n = round(duration * FPS)
     return [key(i / FPS) for i in range(n + 1)], lens, fstop
 
@@ -66,13 +98,13 @@ def path_of(beat, camera, duration, **o):
     """a director's camera (dict loc, tgt, lens) redrawn by its beat: same aim, side and framing size, the beat's lens, height and move -> camera_path rows"""
     d = [a - b for a, b in zip(camera['loc'], camera['tgt'])]; dist = math.sqrt(sum(v * v for v in d)) * BEATS[beat][1] / camera['lens']
     keys, lens, _ = shot(beat, camera['tgt'], dist, math.degrees(math.atan2(d[0], -d[1])), duration, **o)
-    return [dict(t=t, loc=e, tgt=g, lens=lens, focus=round(math.dist(e, g), 3), pull=False) for t, e, g in keys]
+    return [dict(t=t, loc=e, tgt=g, lens=L, focus=f, pull=False) for t, e, g, L, f in keys]
 
 
 if __name__ == '__main__':
     A = (0, 0, 1.5)
     for b in BEATS:
-        k, lens, _ = shot(b, A, 5, 20, 2.0)
+        k, lens, _ = shot(b, A, 5, 20 if b != 'ARC_ORBIT' else 30, 2.0, to=(1, 0, 1.5))
         assert len(k) == 61 and lens == BEATS[b][1], b
         if b not in IMPACT:   # one way only, on every axis
             for i in range(3):
@@ -84,4 +116,9 @@ if __name__ == '__main__':
     k = shot('ACTION_TRACK', A, 4, travel=1.1)[0]; assert abs(k[-1][1][0] - k[0][1][0] - 1.1) < .01 and abs(k[-1][2][0] - k[0][2][0] - 1.1) < .01, 'dolly: target goes too'
     p = path_of('PARADOX_HOOK', dict(loc=[0, -5, 1.5], tgt=[0, 0, 1.5], lens=35), 2.0); assert p[0]['lens'] == 28 and abs(math.dist(p[0]['loc'], p[0]['tgt']) - 4) < .01, 'same framing size on the beat\'s lens'
     assert {beat_of(s) for s in ('CU', 'WS', 'MS')} <= set(BEATS)
+    k = shot('DOLLY_ZOOM', A, 3)[0]; size = [far(q) / q[3] for q in k]; assert max(size) - min(size) < .002 and k[-1][3] > k[0][3] * 1.3, 'the thing keeps its size while the lens lengthens'
+    k = shot('PAN_REVEAL', A, 4, to=(1.5, 0, 2))[0]; assert k[0][2] == [0, 0, 1.5] and k[-1][2] == [1.5, 0, 2]
+    k = shot('RACK_FOCUS', A, 4, to=(0, -2, 1.5))[0]; assert k[0][4] < 2.2 and k[-1][4] > 3.5, 'focus moves from the near thing to the far one'
+    k = shot('ARC_ORBIT', A, 4, 30)[0]; assert abs(k[0][1][0] - k[-1][1][0]) > 1 and abs(far(k[0]) - far(k[-1])) < .01
+    assert abs(fit(1.75, .5, 35) - 4.92) < .01
     print('cine ok')

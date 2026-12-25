@@ -1,19 +1,235 @@
 {
  "film": "Dirty Dish",
- "era": "1928 bacteriology laboratory; 1928-era hospital ward",
- "worlds": {
-  "lab_1928": "where he works, the joke",
-  "petri_world": "why it works, at germ size",
-  "boss_close": "the insult, filling the frame"
+ "era": "1928 bacteriology laboratory; 1940-43 Oxford lab, hospital ward and brewing hall",
+ "look": {
+  "surface": "painted storybook: flat warm paint, near-black world ink, no film grain",
+  "figure_ground": "coats and suits darker or lighter than the wall behind them"
  },
- "light_arc": [
-  "hook: warm",
-  "germs: warm",
-  "mocker: warm",
-  "deadpan: warm",
-  "toss: warm",
-  "left: cool"
+ "worlds": {
+  "lab_1928": "warm sage room, the joke",
+  "petri_world": "amber jelly, the drama at germ size",
+  "cutaway_1928": "the house sliced open: where the spore may have come from",
+  "oxford_1940": "cream and crowded, war outside",
+  "ward_1928": "indigo night, one warm bottle",
+  "works_1943": "brick and steel, daylight, scale"
+ },
+ "color_script": [
+  {
+   "line": 1,
+   "beat": "hook",
+   "temp": "warm",
+   "key_color": "#ffd9a0",
+   "shadow_color": "#5a5a9a",
+   "value_key": "high",
+   "transition": "open"
+  },
+  {
+   "line": 2,
+   "beat": "setup",
+   "temp": "warm",
+   "key_color": "#ffd9a0",
+   "shadow_color": "#5a5a9a",
+   "value_key": "high",
+   "transition": "gradual"
+  },
+  {
+   "line": 3,
+   "beat": "stakes",
+   "temp": "warm",
+   "key_color": "#d9a44a",
+   "shadow_color": "#3a2a40",
+   "value_key": "mid",
+   "transition": "abrupt"
+  },
+  {
+   "line": 4,
+   "beat": "return",
+   "temp": "warm",
+   "key_color": "#ffd9a0",
+   "shadow_color": "#5a5a9a",
+   "value_key": "high",
+   "transition": "gradual"
+  },
+  {
+   "line": 5,
+   "beat": "clue",
+   "temp": "cool",
+   "key_color": "#bfe0a0",
+   "shadow_color": "#2a3a30",
+   "value_key": "mid",
+   "transition": "abrupt"
+  },
+  {
+   "line": 6,
+   "beat": "colleague",
+   "temp": "warm",
+   "key_color": "#ffd9a0",
+   "shadow_color": "#5a5a9a",
+   "value_key": "high",
+   "transition": "gradual"
+  },
+  {
+   "line": 7,
+   "beat": "funny",
+   "temp": "warm",
+   "key_color": "#ffd9a0",
+   "shadow_color": "#5a5a9a",
+   "value_key": "mid",
+   "transition": "gradual"
+  },
+  {
+   "line": 8,
+   "beat": "spore",
+   "temp": "cool",
+   "key_color": "#cfe0ff",
+   "shadow_color": "#3a3a6a",
+   "value_key": "mid",
+   "transition": "gradual"
+  },
+  {
+   "line": 9,
+   "beat": "below",
+   "temp": "cool",
+   "key_color": "#cfe0a0",
+   "shadow_color": "#2a2440",
+   "value_key": "mid",
+   "transition": "abrupt"
+  },
+  {
+   "line": 10,
+   "beat": "named",
+   "temp": "warm",
+   "key_color": "#ffc24a",
+   "shadow_color": "#5a3a50",
+   "value_key": "high",
+   "transition": "abrupt"
+  },
+  {
+   "line": 11,
+   "beat": "dust",
+   "temp": "cool",
+   "key_color": "#9fb8ff",
+   "shadow_color": "#1c2450",
+   "value_key": "low",
+   "transition": "abrupt"
+  },
+  {
+   "line": 12,
+   "beat": "oxford",
+   "temp": "warm",
+   "key_color": "#ffd28a",
+   "shadow_color": "#4a3a40",
+   "value_key": "mid",
+   "transition": "abrupt"
+  },
+  {
+   "line": 13,
+   "beat": "policeman",
+   "temp": "cool",
+   "key_color": "#ffb060",
+   "shadow_color": "#1c2450",
+   "value_key": "mid",
+   "transition": "abrupt"
+  },
+  {
+   "line": 14,
+   "beat": "ran_out",
+   "temp": "cool",
+   "key_color": "#9fb8ff",
+   "shadow_color": "#1c2450",
+   "value_key": "low",
+   "transition": "gradual"
+  },
+  {
+   "line": 15,
+   "beat": "tanks",
+   "temp": "warm",
+   "key_color": "#fff0d0",
+   "shadow_color": "#4a4a6a",
+   "value_key": "high",
+   "transition": "abrupt"
+  },
+  {
+   "line": 16,
+   "beat": "how",
+   "temp": "warm",
+   "key_color": "#ffd98a",
+   "shadow_color": "#3a2a50",
+   "value_key": "mid",
+   "transition": "abrupt"
+  },
+  {
+   "line": 17,
+   "beat": "warning",
+   "temp": "cool",
+   "key_color": "#9fb8ff",
+   "shadow_color": "#1c2450",
+   "value_key": "low",
+   "transition": "abrupt"
+  },
+  {
+   "line": 18,
+   "beat": "loop",
+   "temp": "cool",
+   "key_color": "#9fb8ff",
+   "shadow_color": "#1c2450",
+   "value_key": "low",
+   "transition": "gradual"
+  }
  ],
+ "why": {
+  "shot_001": "Walk in on a man adding one more plate to a leaning tower: the odd thing first.",
+  "shot_002": "Dive into what is on the plate: it is alive before we know why it matters.",
+  "shot_003": "Track with him past the mess as he leaves: not washing up, a holiday.",
+  "shot_004": "Pull back to place and year: the room, the open window, the roofs.",
+  "shot_005": "Push at one germ until it fills the frame: these can kill.",
+  "shot_006": "Look from the tower to the door: the owner is back.",
+  "shot_007": "Sharp on the plates, then on his face: this one is different.",
+  "shot_008": "Come down on the mould: the stranger in the dish.",
+  "shot_009": "From straight above: the clear ring is the whole discovery.",
+  "shot_010": "Two people, one in front of the other: somebody else reads the plate.",
+  "shot_011": "Past his shoulder onto the man who says it.",
+  "shot_012": "Eye level, still: the smallest reaction to the biggest thing.",
+  "shot_013": "Look from the plate up to the open leaf: his answer.",
+  "shot_014": "The leaf is shut and the room stretches: the answer does not hold.",
+  "shot_015": "Sink through the floor to the mould laboratory: the other answer.",
+  "shot_016": "Go round him and the gold bottle: it has a name.",
+  "shot_017": "Close on the pen and paper: written down, and that is all.",
+  "shot_018": "Draw away until he is small: nobody can make it.",
+  "shot_019": "One bottle in the dark: ten years.",
+  "shot_020": "Snap from the taped window to two people: war.",
+  "shot_021": "Walk the racks with him: bedpans as a factory.",
+  "shot_022": "A bed, a man, a bottle: the first try on a person.",
+  "shot_023": "Walk in on his face: it works.",
+  "shot_024": "Rise and leave him as the light goes: there was not enough.",
+  "shot_025": "Pull out from one man to the tanks: enough for everyone.",
+  "shot_026": "Walk up to one germ and draw its wall.",
+  "shot_027": "Go round as the wall fails and it bursts.",
+  "shot_028": "Walk in on the man giving the warning.",
+  "shot_029": "From below, germs filling the frame: what the warning means.",
+  "shot_030": "Look from the window down to tonight\u2019s dirty dishes.",
+  "shot_031": "Walk in on the tower as something stirs: the first picture again."
+ },
+ "emphasis": {
+  "filthy": "red",
+  "rotting": "red",
+  "deadly": "red",
+  "mould": "teal",
+  "ring": "teal",
+  "lysozyme": "teal",
+  "funny": "gold",
+  "window": "teal",
+  "penicillin": "gold",
+  "dust": "teal",
+  "bedpans": "gold",
+  "policeman": "gold",
+  "died": "red",
+  "millions": "gold",
+  "wall": "teal",
+  "bursts": "gold",
+  "fight": "red",
+  "learning": "red"
+ },
  "character": {
   "who": "Fleming",
   "silhouette": [
@@ -23,107 +239,10 @@
    "white lab coat with lapels"
   ]
  },
- "metaphors": {
-  "saved millions of lives": "a small warm light in a ward of beds, never a kitchen object"
- },
  "banned": [
   "kitchen sink",
   "floral plates",
   "sponge on a hook line",
   "potted plants"
- ],
- "shots": [
-  {
-   "id": "shot_001",
-   "intention": "pride",
-   "says": "A doctor locked a tower of",
-   "shows": "one more dish onto a leaning tower"
-  },
-  {
-   "id": "shot_002",
-   "intention": "disgust, fun",
-   "says": "rotting germs inside for a month",
-   "shows": "germs marching on the jelly"
-  },
-  {
-   "id": "shot_003",
-   "intention": "insult",
-   "says": "You're running a swamp, not a lab!",
-   "shows": "the boss jabs a finger"
-  },
-  {
-   "id": "shot_004",
-   "intention": "not a care",
-   "says": "He just smirked",
-   "shows": "a deadpan face"
-  },
-  {
-   "id": "shot_005",
-   "intention": "swagger",
-   "says": "flicked one more dish on top, grabbed his bag",
-   "shows": "case in the near hand, a dish over the shoulder"
-  },
-  {
-   "id": "shot_006",
-   "intention": "left alone",
-   "says": "and left the window cracked",
-   "shows": "door slam, night air on the dishes"
-  },
-  {
-   "id": "shot_007",
-   "intention": "the clue",
-   "says": "(silence)",
-   "shows": "the open casement over the dishes"
-  }
- ],
- "color_script": [
-  {
-   "beat": "hook",
-   "temp": "warm",
-   "key_color": "#ffb36b",
-   "shadow_color": "#444380",
-   "value_key": "mid",
-   "transition": "open"
-  },
-  {
-   "beat": "germs",
-   "temp": "warm",
-   "key_color": "#d9a44a",
-   "shadow_color": "#3a2a40",
-   "value_key": "mid",
-   "transition": "abrupt"
-  },
-  {
-   "beat": "mocker",
-   "temp": "warm",
-   "key_color": "#ff8a5a",
-   "shadow_color": "#4a2a3a",
-   "value_key": "mid",
-   "transition": "abrupt"
-  },
-  {
-   "beat": "deadpan",
-   "temp": "warm",
-   "key_color": "#ffb36b",
-   "shadow_color": "#444380",
-   "value_key": "mid",
-   "transition": "gradual"
-  },
-  {
-   "beat": "toss",
-   "temp": "warm",
-   "key_color": "#ffb36b",
-   "shadow_color": "#444380",
-   "value_key": "mid",
-   "transition": "gradual"
-  },
-  {
-   "beat": "left",
-   "temp": "cool",
-   "key_color": "#8fb0ff",
-   "shadow_color": "#1c2040",
-   "value_key": "low",
-   "transition": "abrupt"
-  }
  ]
 }

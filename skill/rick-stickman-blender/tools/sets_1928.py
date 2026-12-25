@@ -28,10 +28,40 @@ def _flask(R, x, y, z, col, k=1.0):
     g = _m('glass', '#e6f4f6', 'glassware'); R.cyl(.07 * k, .1 * k, (x, y, z + .052 * k), _m('ceramic', col, 'liq' + col[1:], rough=.08), 'z', r2=.042 * k, seg=18); R.cyl(.078 * k, .15 * k, (x, y, z + .076 * k), g, 'z', r2=.022 * k, seg=18); R.cyl(.022 * k, .09 * k, (x, y, z + .19 * k), g, 'z', seg=12)
 
 
+def _gable(R, x, y, z, w, d, h, mat):
+    """a pitched roof: ridge along x"""
+    V = [(x - w / 2, y - d / 2, z), (x + w / 2, y - d / 2, z), (x + w / 2, y + d / 2, z), (x - w / 2, y + d / 2, z), (x - w / 2, y, z + h), (x + w / 2, y, z + h)]
+    o = sbl.mesh_obj('roof', V, [(0, 1, 5, 4), (2, 3, 4, 5), (1, 2, 5), (3, 0, 4)], mat, smooth=False); R._add(o, (0, 0, 0), (0, 0, 0))
+
+
+def town(R, cx, Y):
+    """the town beyond the window: solid houses at three distances with pitched roofs, chimneys and lit windows, paler the farther off, under a painted sky"""
+    for i, c in enumerate(('#f6cfa0', '#eddcc0', '#cfe0ec', '#a8cbe6', '#86b2dc')): R.box((9.0, .03, .9), (cx, Y + 6.0, .4 + i * .9), _lit(f'sky{i}', c, .9))
+    for k, (dy, lo, walls, roofs, k_) in enumerate(((1.5, 1.2, ('#c9805a', '#d9a876', '#b8705a'), ('#8a4434', '#5f5468'), .25), (2.6, 1.1, ('#c49c90', '#d6bca4'), ('#8f6a78', '#77708e'), .38), (4.0, 1.0, ('#b6b0c6',), ('#9a96b4',), .55))):
+        r = random.Random(k + 1); x = cx - 1.9 - .5 * k
+        while x < cx + 1.9 + .5 * k:
+            w = r.uniform(.3, .62); h = r.uniform(.35, .75) + .12 * k; y = Y + dy + r.uniform(-.2, .2); wall = r.choice(walls); roof = r.choice(roofs)
+            R.box((w, .35, h), (x + w / 2, y, lo + h / 2), _lit('house' + wall[1:], wall, k_)); _gable(R, x + w / 2, y, lo + h, w * 1.08, .42, w * r.uniform(.35, .55), _lit('roofs' + roof[1:], roof, k_ * .8))
+            if r.random() < .75: R.box((.06, .06, .2), (x + w * r.uniform(.2, .8), y, lo + h + w * .28), _lit('chimney', '#7a4a3c', k_))
+            for wz in (h * .35, h * .68):
+                for wx in (w * .3, w * .7):
+                    if k < 2 and r.random() < .7: R.box((.06, .012, .09), (x + wx, y - .18, lo + wz), _lit('pane' + str(k), '#ffd58a' if r.random() < .3 else '#4a5a7a', .7))
+            x += w + r.uniform(0, .06)
+
+
+def casement(name='casement', open=38.0):
+    """the one window leaf that moves, at the right of the lab window; open = degrees swung into the room, 0 = shut"""
+    R = Rig(name); tr = _m('wood', '#8a5f3a', 'frame'); a = math.radians(open); hx, hy = -.19, 5.58; at_ = lambda d: (hx - d * math.cos(a), hy - d * math.sin(a))
+    for d in (.02, .46): R.box((.045, .03, 1.0), (*at_(d), 2.02), tr, rot=(0, 0, a))
+    for z in (1.52, 2.02, 2.52): R.box((.46, .03, .045), (*at_(.24), z), tr, rot=(0, 0, a))
+    R.box((.42, .008, .96), (*at_(.24), 2.02), _m('glass', '#e6f4f6', 'glassware'), rot=(0, 0, a))
+    return R.root
+
+
 def lab_shell(name='lab_shell'):
     """dark worn bench, tiled splash, a tall arched window with rooftops beyond, reagent shelves, a hanging brass lamp, and a real corridor behind the doorway (x .8 to 1.8 of the back wall at y 5.6)"""
     R = Rig(name); rnd = random.Random(12); Y = 5.6
-    bench = _m('wood', '#3b2616', 'bench', rough=.4); dark = _m('wood', '#2a1a10', 'benchdark'); br = _m('metal', '#b98c3a', 'brass', rough=.28); tr = _m('wood', '#4a3320', 'frame'); stone = _m('plaster', '#c4bba2', 'stone', tsize=.4)
+    bench = _m('wood', '#a8703f', 'bench', rough=.4); dark = _m('wood', '#7a4f2e', 'benchdark'); br = _m('metal', '#d0a452', 'brass', rough=.28); tr = _m('wood', '#8a5f3a', 'frame'); stone = _m('plaster', '#c4bba2', 'stone', tsize=.4)
     R.box((2.9, 1.0, .07), (-.9, 5.08, .885), bench, bevel=.015)
     for x in (-2.3, -1.38, -.46, .46):
         for y in (4.64, 5.5): R.box((.08, .08, .85), (x, y, .425), dark)
@@ -44,17 +74,7 @@ def lab_shell(name='lab_shell'):
     for k in range(9): a = math.pi * (k + .5) / 9; R.box((.3, .26, .13), (-.9 - .72 * math.cos(a), Y + .05, 2.6 + .36 * math.sin(a)), stone, rot=(0, -math.atan2(.36 * math.cos(a), .72 * math.sin(a)), 0), bevel=.012)
     for x in (-1.14, -.66): R.box((.028, .03, 1.4), (x, Y + .1, 2.24), tr)
     for z in (2.02, 2.5): R.box((1.44, .03, .028), (-.9, Y + .1, z), tr)
-    a = math.radians(38); hx, hy = -.19, Y - .02; at_ = lambda d: (hx - d * math.cos(a), hy - d * math.sin(a))   # one casement left open: the clue of the opening
-    for d, w_, h_ in ((.02, .045, 1.0), (.46, .045, 1.0)): R.box((w_, .03, h_), (*at_(d), 2.02), tr, rot=(0, 0, a))
-    for z in (1.52, 2.02, 2.52): R.box((.46, .03, .045), (*at_(.24), z), tr, rot=(0, 0, a))
-    R.box((.42, .008, .96), (*at_(.24), 2.02), _m('glass', '#e6f4f6', 'glassware'), rot=(0, 0, a))
-    for i, c in enumerate(('#e9b27a', '#e2c39c', '#bfcad0', '#8fb0cc', '#6f94bc')): R.box((3.2, .03, .42), (-.9, 7.3, 1.35 + i * .42), _lit(f'sky{i}', c, .9))
-    for depth, col, lo, seeds in ((6.9, '#7b7a8c', 1.75, 1), (6.55, '#565366', 1.55, 2), (6.2, '#3a3646', 1.38, 3)):
-        r2 = random.Random(seeds); x = -2.2
-        while x < .4:
-            w = r2.uniform(.2, .42); h = r2.uniform(.12, .42); R.box((w, .08, h), (x + w / 2, depth, lo + h / 2), _lit(f'town{seeds}', col, .55)); R.cyl(w * .6, .08, (x + w / 2, depth, lo + h), _lit(f'roof{seeds}', col, .4), 'y', seg=3)
-            if r2.random() < .7: R.box((.04, .06, .16), (x + w * .8, depth, lo + h + .1), _lit(f'town{seeds}', col, .55))
-            x += w + .02
+    town(R, -.9, Y)
     # shelves of reagents
     for x0, x1, z in ((-.06, .68, 1.7), (-.06, .68, 2.14), (-.06, .68, 2.58), (-2.34, -1.78, 1.72), (-2.34, -1.78, 2.2)):
         R.box((x1 - x0, .22, .035), ((x0 + x1) / 2, Y - .11, z), bench, bevel=.006); x = x0 + .08
@@ -76,7 +96,9 @@ def lab_shell(name='lab_shell'):
 def near_glass(name='near_glass'):
     """glassware on a draped stand, to sit in a bottom corner close to the lens: something in front, so a moving camera shows depth"""
     R = Rig(name); rnd = random.Random(4)
-    R.box((.4, .3, .6), (0, 0, .3), _m('fabric', '#3f5a48', 'drape'), bevel=.05)
+    w = _m('wood', '#b07a48', 'standwood', rough=.45); R.box((.44, .32, .03), (0, 0, .585), w, bevel=.008); R.box((.4, .28, .02), (0, 0, .24), w, bevel=.005)
+    for x in (-.19, .19):
+        for y in (-.13, .13): R.box((.028, .028, .58), (x, y, .29), w, bevel=.004)
     _flask(R, -.04, 0, .6, '#3a6a9a', 1.25); _bottle(R, .11, .04, .6, rnd, .24); _bottle(R, -.14, -.05, .6, rnd, .17)
     return R.root
 
@@ -99,6 +121,83 @@ def ward_shell(name='ward_shell'):
     g = _m('glass', '#e6f4f6', 'glassware'); R.cyl(.075, .17, (VIAL[0], VIAL[1], 1.04), _lit('penicillin', '#ffc24a', 3.2), 'z', seg=20); R.cyl(.092, .24, (VIAL[0], VIAL[1], 1.065), g, 'z', seg=20); R.cyl(.05, .05, (VIAL[0], VIAL[1], 1.205), g, 'z', seg=16); R.cyl(.056, .045, (VIAL[0], VIAL[1], 1.25), _m('metal', '#c79a3e', 'brass', rough=.3), 'z', seg=16); R.box((.09, .004, .07), (0, 2.808, 1.04), _m('paper', '#f0e6c8', 'vlabel'))
     _point('vial_glow', (VIAL[0], VIAL[1] - .18, 1.22), 90, '#ffae3a', .1); _point('vial_wash', (0, 4.0, 1.5), 80, '#ffbe58', .5)
     return R.root
+
+
+def _bedpan(R, x, y, z, rnd):
+    """an enamel bedpan with the mould floating in it"""
+    w = _m('ceramic', '#eef0ea', 'enamel', rough=.15); R.cyl(.1, .075, (x, y, z + .04), w, 'z', r2=.135, seg=20); R.cyl(.142, .012, (x, y, z + .08), _m('ceramic', '#3a4a6a', 'enamelrim', rough=.2), 'z', seg=20)
+    R.cyl(.12, .008, (x, y, z + .088), _m('fabric', rnd.choice(('#7f9a5a', '#a9bc7a', '#c9a44a')), 'broth' + str(rnd.randint(0, 2))), 'z', seg=20); R.cyl(.022, .14, (x + .17, y, z + .055), w, 'x', seg=10)
+
+
+def _window(R, x, y, z, w, h, sky, tr, k=.9):
+    R.box((w, .03, h), (x, y - .02, z), _lit('wsky' + sky[1:], sky, k)); [R.box((.05, .05, h), (x + s, y - .05, z), tr) for s in (-w / 2, 0, w / 2)]; [R.box((w + .08, .05, .05), (x, y - .05, z + s), tr) for s in (-h / 2, 0, h / 2)]
+
+
+def oxford_lab(name='oxford_lab'):
+    """1940: a crowded makeshift lab. Racks of bedpans growing mould, a long bench, a taped war window"""
+    R = Rig(name); rnd = random.Random(5); Y = 5.6; wood = _m('wood', '#9a6a40', 'oxbench', rough=.45); tr = _m('wood', '#6e5a44', 'oxframe'); br = _m('metal', '#c9a052', 'brass', rough=.3)
+    R.box((3.2, .7, .07), (.45, 4.95, .885), wood, bevel=.012)
+    for x in (-1.05, .45, 1.95):
+        for y in (4.65, 5.25): R.box((.07, .07, .85), (x, y, .425), tr)
+    for z in (1.45, 1.95, 2.45):
+        R.box((2.9, .34, .035), (.6, Y - .17, z), wood, bevel=.006)
+        for k in range(8): _bedpan(R, -.62 + k * .355, Y - .18, z + .018, rnd)
+    for x in (-.85, .6, 2.05): R.box((.06, .06, 2.6), (x, Y - .02, 1.3), tr)
+    for k in range(5): _bedpan(R, -.7 + k * .52, 4.95, .922, rnd)
+    for x, c in ((-1.0, '#e8b84a'), (1.75, '#b5651d')): _flask(R, x, 4.85, .92, c, 1.5)
+    _window(R, -1.65, Y, 2.15, .95, 1.3, '#8a93a8', tr, .8)
+    for s in (-1, 1): R.box((1.45, .012, .035), (-1.65, Y - .085, 2.15), _m('paper', '#e8dcc0', 'tape'), rot=(0, s * .93, 0))
+    for x in (-.5, 1.4): _rod(R, (x, 4.4, 3.4), (x, 4.4, 2.75), .012, br); R.cyl(.2, .12, (x, 4.4, 2.7), _m('painted_metal', '#2f4a3a', 'shade'), 'z', r2=.05, seg=24); R.sph(.05, (x, 4.4, 2.63), _lit('oxbulb', '#ffe2a0', 6))
+    _point('ox_lamp', (-.5, 4.4, 2.55), 45, '#ffd9a0', .1); _point('ox_lamp2', (1.4, 4.4, 2.55), 45, '#ffd9a0', .1)
+    return R.root
+
+
+def works(name='works'):
+    """1943: the brewing hall. Riveted tanks taller than a man, pipes, gauges, a gantry rail"""
+    R = Rig(name); steel = _m('painted_metal', '#8aa0ac', 'tank'); dark = _m('metal', '#5a6470', 'pipe', rough=.4); br = _m('metal', '#c9a052', 'brass', rough=.3); w = _m('paper', '#f4efe0', 'dial')
+    for i, (x, y) in enumerate(((-1.75, 5.2), (0.0, 5.6), (1.75, 5.2), (-.9, 7.0), (1.0, 7.0))):
+        R.cyl(.6, 2.1, (x, y, 1.25), steel, 'z', seg=36); R.sph((.6, .6, .28), (x, y, 2.3), steel)
+        for z in (.3, 1.25, 2.2): R.cyl(.625, .07, (x, y, z), dark, 'z', seg=36)
+        for s in (-.4, .4): R.box((.09, .09, .22), (x + s, y - .3, .1), dark)
+        if i < 3:
+            R.cyl(.11, .02, (x + .18, y - .61, 1.62), w, 'y', seg=20); R.cyl(.125, .012, (x + .18, y - .595, 1.62), br, 'y', seg=20); R.box((.012, .008, .09), (x + .2, y - .625, 1.65), dark, rot=(0, .6, 0))
+            R.box((.09, .02, .5), (x - .2, y - .6, 1.05), _lit('brew', '#ffb03a', 1.4)); _rod(R, (x, y, 2.55), (x, y, 3.2), .07, dark)
+    _rod(R, (-2.6, 5.4, 3.1), (2.6, 5.4, 3.1), .08, dark); _rod(R, (-2.6, 4.75, 1.0), (-1.1, 4.75, 1.0), .03, br)
+    for x in (-2.5, -1.9, -1.3): _rod(R, (x, 4.75, 0), (x, 4.75, 1.0), .025, br)
+    _point('works_key', (-1.2, 3.4, 3.2), 90, '#fff0d0', .3); _point('works_fill', (1.6, 3.8, 2.4), 60, '#bcd4ff', .3)
+    return R.root
+
+
+def cutaway(name='cutaway'):
+    """one house sliced open from the front: Fleming's bench upstairs, the mould laboratory on the floor below, the floor between them cut through"""
+    R = Rig(name); rnd = random.Random(9); wood = _m('wood', '#a8703f', 'cutbench'); tr = _m('wood', '#7a5234', 'cutframe'); g = _m('glass', '#e6f4f6', 'glassware')
+    up = _m('plaster', '#c6d2bc', 'upwall'); down = _m('plaster', '#8f7ea6', 'downwall'); brick = _m('brick', '#b4694a', 'cutbrick'); cut = _m('wood', '#e8c28a', 'endgrain')
+    R.box((2.9, .08, 1.7), (0, 5.55, 2.6), up); R.box((2.9, .08, 1.5), (0, 5.55, .75), down)
+    for s in (-1, 1): R.box((.16, 1.2, 3.6), (s * 1.52, 5.0, 1.8), brick, bevel=.01)
+    R.box((2.9, 1.2, .2), (0, 5.0, 1.6), _m('planks', '#8a5f3a', 'slab')); R.box((2.9, .03, .055), (0, 4.39, 1.67), cut); R.box((2.9, .03, .05), (0, 4.39, 1.52), _m('plaster', '#e4ddca', 'ceil'))
+    for k in range(9): R.box((.09, .03, .1), (-1.3 + k * .325, 4.385, 1.585), tr)
+    R.box((2.9, 1.2, .1), (0, 5.0, -.05), _m('planks', '#6a4a30', 'cutfloor'))
+    _window(R, -.85, 5.55, 2.6, .7, 1.0, '#9fc4e8', tr)
+    R.box((1.3, .42, .05), (.45, 5.2, 2.28), wood)
+    for x in (-.15, 1.05): R.box((.05, .36, .54), (x, 5.2, 1.98), tr)
+    for k in range(6): R.cyl(.075 - .001 * k, .026, (.15 + .006 * k * (-1) ** k, 5.15, 2.318 + .027 * k), g, 'z', seg=20)
+    for k in range(4): _bottle(R, .5 + .16 * k, 5.25, 2.31, rnd)
+    fur = [_m('grass', c, f'cfur{k}', tsize=.08) for k, c in enumerate(('#d8e4b4', '#8fb060', '#557a44'))]
+    def clump(x, y, z, r):
+        for _ in range(22): a, d = rnd.uniform(0, 6.3), r * rnd.random() ** .5; R.sph(r * rnd.uniform(.22, .42), (x + d * math.cos(a), y + d * math.sin(a) * .5, z + rnd.uniform(0, r * .35)), rnd.choice(fur))
+    R.box((1.5, .46, .05), (-.55, 5.15, .72), wood)
+    for x in (-1.25, .15): R.box((.05, .4, .7), (x, 5.15, .35), tr)
+    for x in (-1.1, -.68, -.26): R.cyl(.14, .045, (x, 5.05, .77), g, 'z', seg=24); clump(x, 5.05, .8, .11)
+    for z in (.55, 1.05):
+        R.box((1.0, .24, .035), (.82, 5.4, z), wood)
+        for k in range(4): x = .45 + k * .25; R.cyl(.085, .2, (x, 5.4, z + .12), g, 'z', seg=16); clump(x, 5.38, z + .02, .065)
+    _point('cut_up', (.1, 4.1, 3.0), 40, '#ffe2b0', .2); _point('cut_down', (-.3, 4.0, 1.25), 34, '#cfe0a0', .2)
+    return R.root
+
+
+def lab_flask(name='lab_flask'):
+    """one flask of the golden juice"""
+    R = Rig(name); _flask(R, 0, 0, 0, '#ffb52e', 1.5); R.cyl(.03, .03, (0, 0, .36), _m('wood', '#b07a42', 'cork'), 'z', seg=10); return R.root
 
 
 def agar_world(name='agar_world', r=1.7):

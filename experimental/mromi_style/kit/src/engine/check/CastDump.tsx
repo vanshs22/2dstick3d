@@ -13,7 +13,7 @@ export const CastDump: React.FC = () => {
   castLook(e.who, e.cast ?? null);
   const cam = new THREE.Vector3(0, 1.1, 6);
   const c: any = {who: e.who, p: [0, 0, 0], act: e.act ?? 'idle', expr: e.expr ?? 'neutral', view: e.view ?? 'front', dir: e.dir ?? 1, lf: e.lf ?? 20, gaze: 'cam'};
-  for (const k of ['from', 'k', 'seed', 'pace', 'talk', 'talkW']) if (e[k] !== undefined) c[k] = e[k];   // a frame of a moving track (studio/motion.py)
+  for (const k of ['from', 'k', 'seed', 'pace', 'talk', 'talkW', 'hd', 'lean', 'sq', 'blink', 'head3q']) if (e[k] !== undefined) c[k] = e[k];   // a frame of a moving track (studio/motion.py)
   if (e.sit !== undefined) c.sit = {y: e.sit, k: 1};
   if (e.reach) c.reach = e.reach;     // {p, hand, grip}: one hand on a point of the card plane (kit_cast.reach_of)
   if (e.reach2) c.reach2 = e.reach2;   // {pA, pB, grip}: both hands
