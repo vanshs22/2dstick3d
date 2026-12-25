@@ -118,7 +118,7 @@ def window(R, rnd):
     R.box((.10, .07, .16), (-.9, Y - .19, 3.0), stone, bevel=.014)   # keystone
     for x in (-1.14, -.66): R.box((.03, .035, 1.36), (x, Y + .1, 2.22), tr, bevel=.006)
     for z in (1.58, 2.02, 2.50): R.box((1.44, .035, .032), (-.9, Y + .1, z), tr, bevel=.006)
-    _cc0(R, 'potted_plant_01', -.34, Y - .16, 1.555, 0, height=.26); bottle(R, -1.48, Y - .12, 1.555, rnd, 'apothecary', .9); bottle(R, -1.36, Y - .08, 1.555, rnd, 'erlen', .8)
+    bottle(R, -.34, Y - .12, 1.555, rnd, 'round', 1.1); bottle(R, -1.48, Y - .12, 1.555, rnd, 'apothecary', .9); bottle(R, -1.36, Y - .08, 1.555, rnd, 'erlen', .8)
 
 
 def town(R):
