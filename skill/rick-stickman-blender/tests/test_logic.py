@@ -129,4 +129,10 @@ class Staging(unittest.TestCase):
         self.assertTrue(logic.too_near(self.c, box(0, .9, 2.5, .2, .2, .2))); self.assertFalse(logic.too_near(self.c, box(0, .9, 0, .2, .2, .2)))
 
 
+class States(unittest.TestCase):
+    def test_a_thing_that_grows_still_pairs_point_for_point(self):
+        T = np.array([[(0, 0, 0), (.1, 0, 0), (0, .1, 0)]], float); big = T * 4
+        self.assertNotEqual(len(logic.sample(T)), len(logic.sample(big)))   # by area alone the counts differ
+        self.assertEqual(logic.sample(big, by=T).shape, logic.sample(T).shape)
+
 if __name__ == '__main__': unittest.main()

@@ -634,7 +634,7 @@ export function hatTex(who: Who, view: View): PartTex | null {
 
 // ---------- face layers (shared by everybody; anchor = their own centre) ----------
 export type Expr = 'neutral' | 'happy' | 'fake' | 'sad' | 'smirk' | 'worried' | 'surprised' | 'closed' | 'wink' | 'angry' | 'smug' | 'tired' | 'proud'
-  | 'rage' | 'grin' | 'shock';   // FACES: peak-only expressions (teeth grid / big open mouth) - the defaults are small asymmetric mouths
+  | 'rage' | 'grin' | 'shock' | 'dead';   // FACES: peak-only expressions (teeth grid / big open mouth) - the defaults are small asymmetric mouths
 type EyeK = 'dot' | 'happy' | 'wide' | 'half' | 'closed' | 'wink' | 'tired' | 'blink' | 'lid';
 type BrowK = 'flat' | 'up' | 'high' | 'worried' | 'angry' | 'smirk';
 export type MouthK = 'line' | 'smile' | 'grin' | 'teeth' | 'frown' | 'smirk' | 'o' | 'wavy' | 'pant' | 'grit';
@@ -644,7 +644,7 @@ export const EXPR: Record<Expr, {e: EyeK; b: BrowK; m: MouthK}> = {
   sad: {e: 'dot', b: 'worried', m: 'frown'}, smirk: {e: 'half', b: 'smirk', m: 'smirk'}, worried: {e: 'wide', b: 'worried', m: 'wavy'},
   surprised: {e: 'wide', b: 'high', m: 'o'}, closed: {e: 'closed', b: 'flat', m: 'smile'}, wink: {e: 'wink', b: 'smirk', m: 'smirk'},
   angry: {e: 'lid', b: 'angry', m: 'frown'}, smug: {e: 'half', b: 'smirk', m: 'smile'}, tired: {e: 'tired', b: 'worried', m: 'pant'}, proud: {e: 'lid', b: 'up', m: 'smirk'},
-  rage: {e: 'dot', b: 'angry', m: 'grit'}, grin: {e: 'wide', b: 'up', m: 'grin'}, shock: {e: 'wide', b: 'high', m: 'teeth'},
+  rage: {e: 'dot', b: 'angry', m: 'grit'}, dead: {e: 'closed', b: 'worried', m: 'o'}, grin: {e: 'wide', b: 'up', m: 'grin'}, shock: {e: 'wide', b: 'high', m: 'teeth'},
 };
 export type Vis = 'M' | 'A' | 'E' | 'O';
 const EX = 0.075;   // eye half spacing

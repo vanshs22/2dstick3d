@@ -21,12 +21,12 @@
   },
   {
    "beat": "stakes",
-   "link": "THEREFORE",
+   "link": "BUT",
    "facts": [
     "F2"
    ],
    "quoted_dialogue": false,
-   "text": "This was London in 1928, and those germs were the kind that turn a scratch deadly."
+   "text": "But in London in 1928, germs like those could turn a scratch deadly."
   },
   {
    "beat": "return",
@@ -50,10 +50,11 @@
    "beat": "colleague",
    "link": "BUT",
    "facts": [
-    "F4"
+    "F4",
+    "F15"
    ],
    "quoted_dialogue": true,
-   "text": "The story goes that an old colleague said, \"That's how you discovered lysozyme.\""
+   "text": "The story goes that an old colleague recalled his earlier germ killer: \"That's how you discovered lysozyme.\""
   },
   {
    "beat": "funny",
@@ -62,7 +63,7 @@
     "F5"
    ],
    "quoted_dialogue": true,
-   "text": "Fleming just muttered, \"That's funny.\""
+   "text": "Fleming, they say, just muttered, \"That's funny.\""
   },
   {
    "beat": "spore",
@@ -81,7 +82,7 @@
     "F7"
    ],
    "quoted_dialogue": false,
-   "text": "But that window usually stayed shut, and one floor below sat a lab full of mould."
+   "text": "But some say that window stayed shut, and one floor below sat a lab full of mould."
   },
   {
    "beat": "named",
@@ -136,7 +137,7 @@
     "F12"
    ],
    "quoted_dialogue": false,
-   "text": "So they learned to brew it by the tank, and it went on to save millions."
+   "text": "So factories learned to brew it by the tank, and it went on to save millions."
   },
   {
    "beat": "how",
@@ -163,7 +164,7 @@
     "F14"
    ],
    "quoted_dialogue": false,
-   "text": "So somewhere tonight, in a dish nobody washed, something is learning."
+   "text": "So tonight, somewhere, someone takes too little, and something is learning."
   }
  ]
 }

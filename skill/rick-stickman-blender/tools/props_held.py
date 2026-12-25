@@ -26,9 +26,9 @@ def wrench(R): s = m('metal', '#9aa3aa', 'steel'); R.box((.34, .018, .035), (.08
 def letter(R): R.box((.22, .005, .15), (.06, 0, .03), m('paper', '#f3ecd8', 'paper')); R.sph((.018, .005, .018), (.06, -.005, .03), m('plastic', '#a3241c', 'seal'))
 def paper(R):
     """a written sheet: a heading and lines of ink"""
-    R.box((.2, .004, .27), (.05, 0, .06), m('paper', '#f6f1e2', 'paper')); ink = m('plastic', '#2a2430', 'ink')
-    R.box((.11, .002, .012), (.05, -.004, .165), ink)
-    for k in range(7): R.box((.15 - .03 * (k == 6), .002, .006), (.05 - .015 * (k == 6), -.004, .13 - .027 * k), ink)
+    R.box((.22, .004, .28), (.11, 0, .06), m('paper', '#f6f1e2', 'paper')); ink = m('plastic', '#2a2430', 'ink')   # held by its left edge: the fist is never over the writing
+    R.box((.11, .002, .012), (.11, -.004, .17), ink)
+    for k in range(7): R.box((.16 - .03 * (k == 6), .002, .006), (.11 - .015 * (k == 6), -.004, .135 - .027 * k), ink)
 def rope_end(R): r = m('fabric', '#cfae72', 'rope'); [_bar(R, (0, 0, -.1 * i), (.01 * (-1) ** i, 0, -.1 * (i + 1)), .018, r) for i in range(5)]; [_bar(R, (0, 0, .0), (.02 * k, 0, .07), .005, r) for k in (-2, -1, 0, 1, 2)]
 def suitcase(R): l = m('leather', '#8a5a34', 'case'); R.box((.46, .15, .32), (0, 0, -.22), l, bevel=.02); R.box((.13, .03, .03), (0, 0, -.02), m('leather', '#3a2216', 'handle'), bevel=.01); [R.box((.03, .155, .325), (x, 0, -.22), m('leather', '#3a2216', 'strap')) for x in (-.13, .13)]
 def bucket(R): R.cyl(.1, .22, (0, 0, -.25), m('metal', '#9aa3a8', 'zinc'), 'z', r2=.13, seg=24); [_bar(R, a, b, .006, m('metal', '#5a6066', 'wire')) for a, b in (((-.125, 0, -.15), (0, 0, 0)), ((0, 0, 0), (.125, 0, -.15)))]
@@ -37,8 +37,10 @@ def ice_pop(R): R.box((.03, .012, .16), (0, 0, .02), m('wood', '#d9b27a', 'stick
 def phone(R): R.box((.075, .012, .15), (0, 0, .03), m('plastic', '#16181c', 'phone', rough=.15), bevel=.008); R.box((.066, .004, .135), (0, -.007, .03), sbl.principled('screen', '#9fd0ff', emit='#7fb8ff', emit_strength=1.4))
 
 
-def lab_dish(R): dishes.culture(R, 41)
-def mould_dish(R): dishes.culture(R, 7, ring=True)
+def _by_the_rim(R):   # held from underneath: the fist sits at its near edge, not over the middle of what it shows
+    for o in R.parts: o.location.y += .075
+def lab_dish(R): dishes.culture(R, 41); _by_the_rim(R)
+def mould_dish(R): dishes.culture(R, 7, ring=True); _by_the_rim(R)
 def bedpan(R): sets_1928._bedpan(R, 0, 0, -.04, random.Random(3))
 def juice(R): sets_1928._flask(R, 0, 0, -.12, '#ffb52e', 1.1)
 def sponge(R): env_assets.sponge_parts(R, -.03)
@@ -78,7 +80,7 @@ def grip(hs, inv, b, held, scale=1.0, dr=1, H=None):
     elif H and len(H) == 1: G = [near(next(iter(H.values())))]
     elif H and held.get('hand') in H: G = [near(H[held['hand']])]   # two hands sent two places: the one this thing was given to
     else: G = [(max if held.get('hand', 'R') == 'R' else min)(range(len(hs)), key=lambda i: (inv @ hs[i]).x * dr)]   # R = the hand on the side the person faces
-    k = scale * held.get('size', 1.0); return G, Matrix.Translation(hs[G[0]] + fw * .03) @ Matrix.Rotation(b, 4, 'Z') @ Matrix.Rotation(a * dr, 4, 'Y') @ Matrix.Diagonal((k * dr, k, k, 1)), Matrix.Translation(fw * (.03 + .035 * k))
+    k = scale * held.get('size', 1.0); return G, Matrix.Translation(hs[G[0]] + fw * .03) @ Matrix.Rotation(b, 4, 'Z') @ Matrix.Rotation(a * dr, 4, 'Y') @ Matrix.Rotation(math.radians(held.get('tip', 0)), 4, 'X') @ Matrix.Diagonal((k * dr, k, k, 1)), Matrix.Translation(fw * (.03 + .035 * k))
 
 
 def attach(cast, cid, held, cam, scale=1.0, dr=1):

@@ -20,3 +20,4 @@ Dressed up in pictures, not said: what rooms, faces and clothes look like; the d
 | F12 | true | Mass production in deep fermentation tanks from 1943; millions of lives saved since | https://en.wikipedia.org/wiki/History_of_penicillin |
 | F13 | true | Penicillin blocks cell-wall building; growing bacteria burst | https://www.chm.bris.ac.uk/motm/penicillin/penicillinh.htm |
 | F14 | true | Nobel lecture, December 1945: underdosing can make microbes resistant | https://www.nobelprize.org/nobel_prizes/medicine/laureates/1945/fleming-faq.html |
+| F15 | true | Fleming had found lysozyme, an enzyme that kills some bacteria, and published it in 1922 | https://en.wikipedia.org/wiki/Lysozyme |

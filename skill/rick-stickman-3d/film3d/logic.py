@@ -29,10 +29,10 @@ REACH = .06       # a held thing and its hand
 SPACE = .006
 
 
-def sample(T, space=SPACE, seed=1):
-    """points on triangles [n,3,3], about one per space^2, corners included"""
+def sample(T, space=SPACE, seed=1, by=None):
+    """points on triangles [n,3,3], about one per space^2, corners included. by: take the count and places from these triangles, so two states of one mesh pair up point for point"""
     if not len(T): return np.zeros((0, 3))
-    area = np.linalg.norm(np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]), axis=1) / 2
+    S = T if by is None else by; area = np.linalg.norm(np.cross(S[:, 1] - S[:, 0], S[:, 2] - S[:, 0]), axis=1) / 2
     n = np.minimum((area / space ** 2).astype(int) + 1, 40000); i = np.repeat(np.arange(len(T)), n)
     r = np.random.default_rng(seed).random((len(i), 2)); s = np.sqrt(r[:, 0]); u, v = 1 - s, s * (1 - r[:, 1])
     P = T[i, 0] * u[:, None] + T[i, 1] * v[:, None] + T[i, 2] * (1 - u - v)[:, None]
@@ -128,7 +128,7 @@ class Shot:
             P = sample(T); thick = thin(P); track = s.track.get(name, s.track.get(re.sub(r'_\d+$', '', name)))
             off = None
             if alt and all((name, mat) in a and a[name, mat].shape == T.shape for a in alt):
-                off = [sample(a[name, mat]) - P for a in alt]
+                off = [sample(a[name, mat], by=T) - P for a in alt]
                 if max(np.abs(o).max() for o in off) < 1e-4: off = None
             if off is None: P = thick
             s.parts.append((body_of(name), kind, P, track, off))

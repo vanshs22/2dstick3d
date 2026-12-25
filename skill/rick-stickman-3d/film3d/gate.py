@@ -74,7 +74,7 @@ def main(d, only):
                     if len(near): r = float(np.percentile(near / np.maximum(dens, 1e-6), 70)); r > LIMIT['soft'] and say('soft', 'WARN', name, r); tiles = float(np.median(ppm / tt[k][good] / np.maximum(dens / m['px'][0], 1e-6))); share > .2 and tiles / 1080 < LIMIT['tiled'] and say('tiled', 'WARN', name, tiles / 1080)
                 if not m['clear'] and (back & k).sum() / n > LIMIT['inside'] and shut(m['q']): say('inside', 'WARN', name, (back & k).sum() / n)
             # people: heads in view, feet on the floor
-            left = [q for q in (x['q'] for x in w.m if x['card']) if q['name'].split('_')[1] == 'head'] if c is s['a'] else []
+            left = [q for q in (x['q'] for x in w.m if x['card']) if q['name'].split('_')[1] == 'head'] if c is s['a'] and not s.get('covered') else []   # covered: the story hides this head on purpose (a sheet drawn over the dead)
             for q in left:
                 P = q['P'].mean(0) + (q['P'] - q['P'].mean(0)) * .45; v = P - c['eye']; r = np.linalg.norm(v, axis=1); fw = np.array(c['aim'], float) - c['eye']; fw /= np.linalg.norm(fw); a = v @ fw
                 if (a < .2).any(): continue

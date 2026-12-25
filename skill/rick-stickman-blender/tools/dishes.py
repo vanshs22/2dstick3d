@@ -174,6 +174,16 @@ def tower(name='dish_tower', n=10, top=False, lean=0.0):
     R = bpy.data.objects.new(name, None); sbl.link(R); rnd = random.Random(8)
     for k in range(n + bool(top)):
         d = build('culture', f'tower{k}', 41 if k == n else 60 + k); d.root.parent = R; d.root.location = ((0 if k == n else rnd.uniform(-.008, .008)) + lean * (k / n) ** 2, 0 if k == n else rnd.uniform(-.008, .008), k * .029)
+    fur = [ml.get('ceramic', c, f'goo{i}', rough=.3) for i, c in enumerate(('#6f9a3a', '#3f6a2c', '#c9b23a', '#8a5a2a'))]
+    def goo(x, y, z, r, h, mat): o = sbl.sphere('goo', r=(r, r, h), loc=(x, y, z), mat=mat, seg=10, rings=6); o.parent = R
+    for k in range(n):   # what spilt over the rims: a stack of clean glass reads as pancakes
+        for _ in range(3):
+            a = rnd.uniform(-3.0, -.15); x, y, z, m_ = lean * (k / n) ** 2 + .094 * math.cos(a), .094 * math.sin(a), k * .029 + rnd.uniform(.008, .026), rnd.choice(fur)
+            goo(x, y, z, rnd.uniform(.012, .024), rnd.uniform(.007, .012), m_)
+            if rnd.random() < .35: goo(x, y, z - .02, .006, .02, m_)
+    hi = (n + bool(top) - 1) * .029 + .03
+    for _ in range(60):
+        a, d_ = rnd.uniform(0, 6.3), .06 * rnd.random() ** .5; goo(lean + d_ * math.cos(a), d_ * math.sin(a), hi + rnd.uniform(0, .02) * (1 - d_ / .07), .013, .012, fur[rnd.randrange(2)])
     return R
 
 

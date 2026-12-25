@@ -103,8 +103,9 @@ def near_glass(name='near_glass'):
     return R.root
 
 
-WARD_BEDS = ((-.1, 4.45, 0), (.15, 5.55, 180), (-.1, 6.65, 0))   # centre x, y; 0 = pillow to the left
-VIAL = (.36, 3.1)
+WARD_BEDS = ((-.1, 4.45, 0), (.15, 6.3, 180))   # room between them for somebody to lean over the first   # centre x, y; 0 = pillow to the left
+VIAL = (1.55, 4.9)          # the lamp table, off to the side so it never stands between the lens and the patient
+GLOW = (.36, 3.1)           # where its warm light comes from
 
 
 def ward_shell(name='ward_shell'):
@@ -118,15 +119,24 @@ def ward_shell(name='ward_shell'):
     R.box((.6, .5, .05), (VIAL[0], VIAL[1], .9), _m('wood', '#3a2a1c', 'wardtable'), bevel=.01)
     for s in (-1, 1):
         for t in (-1, 1): R.box((.045, .045, .88), (VIAL[0] + s * .25, VIAL[1] + t * .2, .44), tr)
-    g = _m('glass', '#e6f4f6', 'glassware'); R.cyl(.075, .17, (VIAL[0], VIAL[1], 1.04), _lit('penicillin', '#ffc24a', 3.2), 'z', seg=20); R.cyl(.092, .24, (VIAL[0], VIAL[1], 1.065), g, 'z', seg=20); R.cyl(.05, .05, (VIAL[0], VIAL[1], 1.205), g, 'z', seg=16); R.cyl(.056, .045, (VIAL[0], VIAL[1], 1.25), _m('metal', '#c79a3e', 'brass', rough=.3), 'z', seg=16); R.box((.09, .004, .07), (0, 2.808, 1.04), _m('paper', '#f0e6c8', 'vlabel'))
-    _point('vial_glow', (VIAL[0], VIAL[1] - .18, 1.22), 90, '#ffae3a', .1); _point('vial_wash', (0, 4.0, 1.5), 80, '#ffbe58', .5)
+    g = _m('glass', '#e6f4f6', 'glassware'); R.cyl(.075, .17, (VIAL[0], VIAL[1], 1.04), _lit('penicillin', '#ffc24a', 3.2), 'z', seg=20); R.cyl(.092, .24, (VIAL[0], VIAL[1], 1.065), g, 'z', seg=20); R.cyl(.05, .05, (VIAL[0], VIAL[1], 1.205), g, 'z', seg=16); R.cyl(.056, .045, (VIAL[0], VIAL[1], 1.25), _m('metal', '#c79a3e', 'brass', rough=.3), 'z', seg=16); R.box((.09, .004, .07), (VIAL[0], VIAL[1] - .095, 1.04), _m('paper', '#f0e6c8', 'vlabel'))
+    _point('vial_glow', (GLOW[0], GLOW[1] - .18, 1.22), 90, '#ffae3a', .1); _point('vial_wash', (0, 4.0, 1.5), 80, '#ffbe58', .5)
     return R.root
 
 
-def _bedpan(R, x, y, z, rnd):
-    """an enamel bedpan with the mould floating in it"""
-    w = _m('ceramic', '#eef0ea', 'enamel', rough=.15); R.cyl(.1, .075, (x, y, z + .04), w, 'z', r2=.135, seg=20); R.cyl(.142, .012, (x, y, z + .08), _m('ceramic', '#3a4a6a', 'enamelrim', rough=.2), 'z', seg=20)
-    R.cyl(.12, .008, (x, y, z + .088), _m('fabric', rnd.choice(('#7f9a5a', '#a9bc7a', '#c9a44a')), 'broth' + str(rnd.randint(0, 2))), 'z', seg=20); R.cyl(.022, .14, (x + .17, y, z + .055), w, 'x', seg=10)
+def _torus(R, c, rx, ry, r, mat, n=40, m=10):
+    V = [(c[0] + (rx + r * math.cos(b * math.tau / m)) * math.cos(a * math.tau / n), c[1] + (ry + r * math.cos(b * math.tau / m)) * math.sin(a * math.tau / n), c[2] + r * math.sin(b * math.tau / m)) for a in range(n) for b in range(m)]
+    o = sbl.mesh_obj('torus', V, [(a * m + b, (a + 1) % n * m + b, (a + 1) % n * m + (b + 1) % m, a * m + (b + 1) % m) for a in range(n) for b in range(m)], mat); R._add(o, (0, 0, 0), (0, 0, 0))
+
+
+def _bedpan(R, x, y, z, rnd, way=(1, 0)):
+    """an enamel bedpan with the mould floating in it: a long bowl, a broad rolled seat rim with a blue edge, and the hollow handle that gives it away. way: where the handle points"""
+    w = _m('ceramic', '#f3f4ee', 'enamel', rough=.15); blue = _m('ceramic', '#2f4a86', 'enamelrim', rough=.2); ux, uy = way
+    def oval(o, k=1.25): o.scale = (k if ux else 1, k if uy else 1, 1); return o
+    oval(R.cyl(.085, .07, (x, y, z + .037), w, 'z', r2=.12, seg=24))
+    kx, ky = (1.25, 1.0) if ux else (1.0, 1.25); _torus(R, (x, y, z + .08), .124 * kx, .124 * ky, .024, w); _torus(R, (x, y, z + .097), .143 * kx, .143 * ky, .008, blue)
+    oval(R.cyl(.105, .008, (x, y, z + .078), _m('fabric', rnd.choice(('#7f9a5a', '#a9bc7a', '#c9a44a')), 'broth' + str(rnd.randint(0, 2))), 'z', seg=24))
+    k = 1.25; tip = (x + ux * .29, y + uy * .29, z + .115); _rod(R, (x + ux * .14 * k, y + uy * .14 * k, z + .06), tip, .03, w, 12); R.sph(.022, (tip[0] + ux * .012, tip[1] + uy * .012, tip[2] + .006), blue)
 
 
 def _window(R, x, y, z, w, h, sky, tr, k=.9):
@@ -141,9 +151,9 @@ def oxford_lab(name='oxford_lab'):
         for y in (4.65, 5.25): R.box((.07, .07, .85), (x, y, .425), tr)
     for z in (1.45, 1.95, 2.45):
         R.box((2.9, .34, .035), (.6, Y - .17, z), wood, bevel=.006)
-        for k in range(8): _bedpan(R, -.62 + k * .355, Y - .18, z + .018, rnd)
+        for k in range(6): _bedpan(R, -.66 + k * .52, Y - .18, z + .018, rnd)
     for x in (-.85, .6, 2.05): R.box((.06, .06, 2.6), (x, Y - .02, 1.3), tr)
-    for k in range(5): _bedpan(R, -.7 + k * .52, 4.95, .922, rnd)
+    for k in range(4): _bedpan(R, -.66 + k * .68, 4.95, .922, rnd)
     for x, c in ((-1.0, '#e8b84a'), (1.75, '#b5651d')): _flask(R, x, 4.85, .92, c, 1.5)
     _window(R, -1.65, Y, 2.15, .95, 1.3, '#8a93a8', tr, .8)
     for s in (-1, 1): R.box((1.45, .012, .035), (-1.65, Y - .085, 2.15), _m('paper', '#e8dcc0', 'tape'), rot=(0, s * .93, 0))
@@ -155,13 +165,17 @@ def oxford_lab(name='oxford_lab'):
 def works(name='works'):
     """1943: the brewing hall. Riveted tanks taller than a man, pipes, gauges, a gantry rail"""
     R = Rig(name); steel = _m('painted_metal', '#8aa0ac', 'tank'); dark = _m('metal', '#5a6470', 'pipe', rough=.4); br = _m('metal', '#c9a052', 'brass', rough=.3); w = _m('paper', '#f4efe0', 'dial')
-    for i, (x, y) in enumerate(((-1.75, 5.2), (0.0, 5.6), (1.75, 5.2), (-.9, 7.0), (1.0, 7.0))):
+    for i, (x, y) in enumerate(((-1.75, 5.2), (0.0, 5.6), (1.75, 5.2), (-.9, 7.0), (1.0, 7.0), (-2.9, 7.6), (2.9, 7.6), (-1.95, 8.6), (.05, 8.6), (2.0, 8.6))):
         R.cyl(.6, 2.1, (x, y, 1.25), steel, 'z', seg=36); R.sph((.6, .6, .28), (x, y, 2.3), steel)
         for z in (.3, 1.25, 2.2): R.cyl(.625, .07, (x, y, z), dark, 'z', seg=36)
         for s in (-.4, .4): R.box((.09, .09, .22), (x + s, y - .3, .1), dark)
         if i < 3:
             R.cyl(.11, .02, (x + .18, y - .61, 1.62), w, 'y', seg=20); R.cyl(.125, .012, (x + .18, y - .595, 1.62), br, 'y', seg=20); R.box((.012, .008, .09), (x + .2, y - .625, 1.65), dark, rot=(0, .6, 0))
-            R.box((.09, .02, .5), (x - .2, y - .6, 1.05), _lit('brew', '#ffb03a', 1.4)); _rod(R, (x, y, 2.55), (x, y, 3.2), .07, dark)
+            g = _m('glass', '#e6f4f6', 'glassware'); gx, gy = x - .22, y - .66; _rod(R, (gx, gy, .82), (gx, gy, 1.12), .024, _m('ceramic', '#e8a52a', 'brewjuice', rough=.1)); _rod(R, (gx, gy, .8), (gx, gy, 1.34), .034, g); [(R.sph(.05, (gx, gy, q), br), _rod(R, (gx, gy, q), (gx, y - .57, q), .018, br)) for q in (.8, 1.34)]; _rod(R, (x, y, 2.55), (x, y, 3.2), .07, dark)
+    top = _m('wood', '#a8703f', 'vialbench'); gold = _m('ceramic', '#f0ad2c', 'vialgold', rough=.08); cap = _m('metal', '#c9ccd2', 'vialcap', rough=.3); R.box((1.1, .5, .05), (.85, 4.2, .6), top, bevel=.008)
+    for x in (.35, 1.35): [R.box((.05, .05, .58), (x, yy, .29), top) for yy in (4.0, 4.4)]
+    for j in range(4):
+        for i in range(11): x, y = .37 + i * .096, 4.03 + j * .11; R.cyl(.028, .085, (x, y, .668), gold, 'z', seg=10); R.cyl(.02, .025, (x, y, .723), cap, 'z', seg=10)
     _rod(R, (-2.6, 5.4, 3.1), (2.6, 5.4, 3.1), .08, dark); _rod(R, (-2.6, 4.75, 1.0), (-1.1, 4.75, 1.0), .03, br)
     for x in (-2.5, -1.9, -1.3): _rod(R, (x, 4.75, 0), (x, 4.75, 1.0), .025, br)
     _point('works_key', (-1.2, 3.4, 3.2), 90, '#fff0d0', .3); _point('works_fill', (1.6, 3.8, 2.4), 60, '#bcd4ff', .3)
@@ -182,22 +196,23 @@ def cutaway(name='cutaway'):
     for x in (-.15, 1.05): R.box((.05, .36, .54), (x, 5.2, 1.98), tr)
     for k in range(6): R.cyl(.075 - .001 * k, .026, (.15 + .006 * k * (-1) ** k, 5.15, 2.318 + .027 * k), g, 'z', seg=20)
     for k in range(4): _bottle(R, .5 + .16 * k, 5.25, 2.31, rnd)
-    fur = [_m('grass', c, f'cfur{k}', tsize=.08) for k, c in enumerate(('#d8e4b4', '#8fb060', '#557a44'))]
+    fur = [_m('grass', c, f'cfur{k}', tsize=.08) for k, c in enumerate(('#e4f4ea', '#6fbf9c', '#2c7a64'))]
     def clump(x, y, z, r):
-        for _ in range(22): a, d = rnd.uniform(0, 6.3), r * rnd.random() ** .5; R.sph(r * rnd.uniform(.22, .42), (x + d * math.cos(a), y + d * math.sin(a) * .5, z + rnd.uniform(0, r * .35)), rnd.choice(fur))
+        for _ in range(90): a, d = rnd.uniform(0, 6.3), r * rnd.random() ** .5; k = 2 if d < r * .35 else 1 if d < r * .72 else 0; R.sph((r * .13, r * .13, r * .09), (x + d * math.cos(a), y + d * math.sin(a) * .7, z + rnd.uniform(0, r * .12)), fur[k])
     R.box((1.5, .46, .05), (-.55, 5.15, .72), wood)
     for x in (-1.25, .15): R.box((.05, .4, .7), (x, 5.15, .35), tr)
-    for x in (-1.1, -.68, -.26): R.cyl(.14, .045, (x, 5.05, .77), g, 'z', seg=24); clump(x, 5.05, .8, .11)
+    for x in (-1.1, -.68, -.26): R.cyl(.18, .035, (x, 5.02, .765), g, 'z', seg=28); R.cyl(.165, .008, (x, 5.02, .776), _m('ceramic', '#e0a94e', 'cutagar', rough=.15), 'z', seg=28); clump(x, 5.02, .8, .17)
     for z in (.55, 1.05):
         R.box((1.0, .24, .035), (.82, 5.4, z), wood)
-        for k in range(4): x = .45 + k * .25; R.cyl(.085, .2, (x, 5.4, z + .12), g, 'z', seg=16); clump(x, 5.38, z + .02, .065)
-    _point('cut_up', (.1, 4.1, 3.0), 40, '#ffe2b0', .2); _point('cut_down', (-.3, 4.0, 1.25), 34, '#cfe0a0', .2)
+        for k in range(4): x = .45 + k * .25; R.cyl(.085, .2, (x, 5.4, z + .12), g, 'z', seg=16); clump(x, 5.36, z + .04, .085)
+    _point('cut_up', (.1, 4.1, 3.0), 40, '#ffe2b0', .2); _point('cut_down', (-.3, 4.0, 1.25), 75, '#e6f2c8', .2)
     return R.root
 
 
 def lab_flask(name='lab_flask'):
     """one flask of the golden juice"""
-    R = Rig(name); _flask(R, 0, 0, 0, '#ffb52e', 1.5); R.cyl(.03, .03, (0, 0, .36), _m('wood', '#b07a42', 'cork'), 'z', seg=10); return R.root
+    R = Rig(name); _flask(R, 0, 0, 0, '#ffb52e', 1.5); R.cyl(.03, .03, (0, 0, .36), _m('wood', '#b07a42', 'cork'), 'z', seg=10)
+    return R.root
 
 
 def agar_world(name='agar_world', r=1.7):
