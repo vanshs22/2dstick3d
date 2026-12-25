@@ -97,7 +97,7 @@ shot('lab_1928', 'PAN_REVEAL', (.35, 4.6, 1.2), FIT(ADULT, .6, 30), -6, LAB(fron
                 moves=[BEAT(0, pos=[1.32, 5.95, 0.0], hands=HANDS(L=(-.3, .68))), EASE(.1, .75, 'line', pos=[1.08, 4.75, 0.0])]))
 # ---- 7  one dish: the tower is sharp, then his face as he lifts it
 shot('lab_1928', 'RACK_FOCUS', (-.1, 4.1, 1.22), FIT(1.3, .66, 50), 9, LAB(), to=(-.53, 4.68, 1.3), still=.75, mood='reveal_wonder', closeup=True,
-     doctor=man(.02, 4.1, expr='worried', look=(-.4, 2.0), held=held('mould_dish', 'L', 1.8, tip=62), hands=HANDS(L=(-.37, .72)), grip='fist',
+     doctor=man(.02, 4.1, expr='worried', look=(-.4, 2.0), held=held('mould_dish', 'L', 1.8, tip=86), hands=HANDS(L=(-.37, .72)), grip='fist',
                 moves=[BEAT(0, hands=HANDS(L=(-.37, .62)), lean=0.0, hd=-.05), EASE(.1, .4, 'toon', hands=HANDS(L=(-.37, .74))), EASE(.35, .35, lean=.1), EASE(.4, .3, 'toon', hd=.14), BEAT(.55, expr='surprised')]))
 # ---- 8  the mould: down onto it
 shot('petri_world', 'CRANE_DOWN', (.55, 4.75, .96), 1.75, 10, subject='agar', move=.75, closeup=True, mood='reveal_wonder', sfx=[['reversed swell', 0, -16]],
@@ -108,7 +108,7 @@ shot('petri_world', 'AERIAL_DIAGRAM', (.55, 4.68, .93), 2.9, 0, subject='agar', 
      fx=[germ('germs' if i % 3 else 'germs2', (x, y, .93), .3, 3) for i, (x, y) in enumerate(RING)] + [dict(kind='clear', t=.3, pos=r((.55, 4.75, .99)), power=1.5)])
 # ---- 10  an old colleague: two of them, one behind the other
 shot('lab_1928', 'TWO_SHOT', (-.12, 3.95, 1.08), FIT(ADULT, .52, 35), -6, LAB(front((-.12, 3.95), FIT(ADULT, .52, 35), -6, 35, False)), subject='pryce', mood='chaos_comedy', sfx=[['footsteps on wood', .05, -20]],
-     doctor=man(.4, 4.35, expr='neutral', look=(-.6, 3.3), held=held('mould_dish', 'L', 1.6, tip=55), hands=HANDS(L=(-.36, .88)), grip='fist', moves=[BEAT(0, hands=HANDS(L=(-.36, .88)), hd=0.0), EASE(.4, .25, hd=-.14)]),
+     doctor=man(.4, 4.35, expr='neutral', look=(-.6, 3.3), held=held('mould_dish', 'L', 1.6, tip=86), hands=HANDS(L=(-.36, .88)), grip='fist', moves=[BEAT(0, hands=HANDS(L=(-.36, .88)), hd=0.0), EASE(.4, .25, hd=-.14)]),
      pryce=man(-.5, 3.55, expr='smirk', look=(.6, 3.0), head3q=True, moves=[BEAT(0, pos=[-.66, 3.55, 0.0], lean=0.0), EASE(0, .35, 'toon', pos=[-.5, 3.55, 0.0]), EASE(.45, .3, 'toon', lean=.13)]))
 # ---- 11  what he said, over Fleming's shoulder
 shot('lab_1928', 'OVER_SHOULDER', (.16, 4.2, 1.2), FIT(1.5, .62, 40), -10, LAB(), subject='pryce', mood='silence_drop', closeup=True, ots='doctor',
@@ -117,7 +117,7 @@ shot('lab_1928', 'OVER_SHOULDER', (.16, 4.2, 1.2), FIT(1.5, .62, 40), -10, LAB()
 quote('pryce', 6, "that's", 'lysozyme')
 # ---- 12  what he said back: eye level, nothing moves but the mouth
 shot('lab_1928', 'KULESHOV_REACTION', (.1, 4.2, 1.22), FIT(1.2, .64, 50), -3, LAB(), mood='silence_drop', closeup=True,
-     doctor=man(.1, 4.2, expr='neutral', look=(-.5, 2.4), alive=False, held=held('mould_dish', 'L', 1.35, tip=55), hands=HANDS(L=(-.32, .76)), grip='fist', moves=[BEAT(0, hd=0.0), EASE(.6, .2, hd=.13)]))
+     doctor=man(.1, 4.2, expr='neutral', look=(-.5, 2.4), alive=False, held=held('mould_dish', 'L', 1.35, tip=86), hands=HANDS(L=(-.32, .76)), grip='fist', moves=[BEAT(0, hd=0.0), EASE(.6, .2, hd=.13)]))
 quote('doctor', 7, "that's", 'funny')
 # ---- 13  where from? from the plate up to the open leaf
 shot('lab_1928', 'PAN_REVEAL', (.0, 4.75, 1.05), 2.9, 12, LAB(mould()), to=(-.75, 5.5, 2.15), subject='tower', mood='micro_creepy', closeup=True, lens=32, still=.85,

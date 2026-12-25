@@ -4,7 +4,7 @@
 // Limbs use an ink layer + fill layer per segment (all inks below all fills) so joints read as one continuous stroke.
 import React from 'react';
 import * as THREE from 'three';
-import {CART_K, SK, LOOKS, FACE, Who, View, Expr, Vis, HandK, EXPR, PartTex, InkFill, limbTex, handTex, fingersTex, HEAD, footTex, bodyTex, headTex, hatTex, eyesTex, browsTex, mouthTex, accTex, basketTex, sweatTex} from './charparts';
+import {CART_K, SK, LOOKS, FACE, Who, View, Expr, Vis, HandK, EXPR, PartTex, InkFill, limbTex, handTex, fingersTex, HEAD, TALL, footTex, bodyTex, headTex, hatTex, eyesTex, browsTex, mouthTex, accTex, basketTex, sweatTex} from './charparts';
 import {mouthAt, type Vis8} from './visemes';
 import {springFor, springStep, ANTICIP, OVERSHOOT, SETTLE, type SpringP} from './spring';
 import {cardMaterial} from './cardLight';
@@ -717,7 +717,7 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
   const drip = (f * 0.004) % 0.09;
   const sl = cardScreenSlide(c, cam), gp = sl === 1 ? c.p : slidePoint(new THREE.Vector3(...c.p), cam, sl).toArray() as V3;
   const sy0 = S * p.sq, hipW = hipY * sy0, headW = (hipY + SK.NECK * p.tsy + SK.HC * hk * HEAD) * sy0;
-  const quarter = !side && !back && (!!c.head3q || Math.abs(turn) > 0.4), faceView = quarter ? '3q' as const : hv;
+  const quarter = TALL && !side && !back && (!!c.head3q || Math.abs(turn) > 0.4), faceView = quarter ? '3q' as const : hv;
   const add = localLightAt([c.p[0], c.p[1] + headW * 0.6, c.p[2]]);
   // in bed: c.p is the top of the pillow; the body is under the blanket, so only a tilted head and two resting hands are drawn (dir 1 = body to screen right)
   if (c.act === 'lying_in_bed') return (<AddCtx.Provider value={add}>

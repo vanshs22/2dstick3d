@@ -199,5 +199,5 @@ def lab_shell(name='lab_shell'):
         x = s * 2.37; R.box((.035, w, h), (x, y, z), tr, bevel=.012); R.box((.02, w - .08, h - .08), (x - s * .016, y, z), _m('paper', '#e8dcbc', 'chart'))
         for i in range(6): R.box((.006, (w - .2) * rnd.uniform(.4, 1.0), .014), (x - s * .03, y, z - h * .3 + i * h * .11), ink)
     # the lamp over the bench
-    _cc0(R, 'hanging_industrial_lamp', -.42, 4.9, 2.46, 0, height=.94); R.sph(.03, (-.42, 4.9, 2.47), _lit('bulb', '#ffd79a', 2)); _point('lab_lamp', (-.42, 4.9, 2.16), 22, '#ffc98a')
+    _cc0(R, 'hanging_industrial_lamp', -.42, 4.9, 2.46, 0, height=.94); R.sph(.03, (-.42, 4.9, 2.47), _lit('bulb', '#ffd79a', .7)); _point('lab_lamp', (-.42, 4.9, 2.16), 14, '#ffc98a')
     return R.root

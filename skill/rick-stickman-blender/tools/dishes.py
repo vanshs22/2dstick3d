@@ -91,7 +91,7 @@ def culture(R, seed, r=.092, grown=1.0, ring=False):
     if not ring: x, y = rnd.uniform(.3, .7), rnd.uniform(.3, .7)
     for k in range(3): S.blob(x, y, (.15 - .045 * k) * grown * (1.25 if ring else 1), ('#cfd6b8', '#7f9a5a', '#4f6e3c')[k], .95, rnd, .35, .3)
     lathe(R, [(0, 0), (r * .94, 0), (r * .96, .022), (r * .93, .022), (r * .91, .004), (0, .004)], g)
-    lathe(R, [(0, .004), (r * .89, .004), (r * .89, .010), (0, .0101)], S.material(f'agar{seed}', .25))
+    lathe(R, [(0, .004), (r * .89, .004), (r * .89, .010)] + [(r * k / 9, .010) for k in range(8, 0, -1)] + [(0, .0101)], S.material(f'agar{seed}', .25))   # rings: light is stored per corner, a bare fan shades like pie slices
     if not ring: lathe(R, [(0, .0255), (r * .985, .0255), (r * .99, .010), (r * 1.02, .010), (r * 1.015, .029), (0, .029)], g)
 
 
