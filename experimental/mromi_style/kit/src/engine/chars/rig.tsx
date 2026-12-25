@@ -4,7 +4,7 @@
 // Limbs use an ink layer + fill layer per segment (all inks below all fills) so joints read as one continuous stroke.
 import React from 'react';
 import * as THREE from 'three';
-import {CART_K, SK, LOOKS, FACE, Who, View, Expr, Vis, HandK, EXPR, PartTex, InkFill, limbTex, handTex, footTex, bodyTex, headTex, hatTex, eyesTex, browsTex, mouthTex, accTex, basketTex, sweatTex} from './charparts';
+import {CART_K, SK, LOOKS, FACE, Who, View, Expr, Vis, HandK, EXPR, PartTex, InkFill, limbTex, handTex, fingersTex, HEAD, footTex, bodyTex, headTex, hatTex, eyesTex, browsTex, mouthTex, accTex, basketTex, sweatTex} from './charparts';
 import {mouthAt, type Vis8} from './visemes';
 import {springFor, springStep, ANTICIP, OVERSHOOT, SETTLE, type SpringP} from './spring';
 import {cardMaterial} from './cardLight';
@@ -696,7 +696,7 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
       </group>
     </group>);
   const arm = (a: Arm, s: number, x: number, z: number, far: boolean, st: number, hand: HandK, basket: boolean) => {
-    const ht = handTex(hand, big, FACE), comp = -(torsoRot + s * (a[0] + a[1] + a[2]));
+    const ht = handTex(hand, big, FACE), ft = fingersTex(hand, big, FACE), comp = -(torsoRot + s * (a[0] + a[1] + a[2]));
     return (
       <group position={[x, SK.SY * p.tsy + p.sh, z]} rotation={[0, 0, s * a[0]]}>
         <IF t={ua} sy={st} far={far} />
@@ -704,6 +704,7 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
           <IF t={fa} sy={st} far={far} />
           <group position={[0, -SK.FA * st, 0]} rotation={[0, 0, s * a[2]]}>
             <IF t={ht} far={far} z={0.0004} />
+            {ft && <IF t={ft} far={far} z={0.0009} />}
             {basket && <group rotation={[0, 0, comp + p.swing]}><Part p={basketTex()} z={-0.0012} far={far} /></group>}
           </group>
         </group>
@@ -715,7 +716,8 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
   const hat = hatTex(c.who, hv);
   const drip = (f * 0.004) % 0.09;
   const sl = cardScreenSlide(c, cam), gp = sl === 1 ? c.p : slidePoint(new THREE.Vector3(...c.p), cam, sl).toArray() as V3;
-  const sy0 = S * p.sq, hipW = hipY * sy0, headW = (hipY + SK.NECK * p.tsy + SK.HC * hk) * sy0;
+  const sy0 = S * p.sq, hipW = hipY * sy0, headW = (hipY + SK.NECK * p.tsy + SK.HC * hk * HEAD) * sy0;
+  const quarter = !side && !back && (!!c.head3q || Math.abs(turn) > 0.4), faceView = quarter ? '3q' as const : hv;
   const add = localLightAt([c.p[0], c.p[1] + headW * 0.6, c.p[2]]);
   // in bed: c.p is the top of the pillow; the body is under the blanket, so only a tilted head and two resting hands are drawn (dir 1 = body to screen right)
   if (c.act === 'lying_in_bed') return (<AddCtx.Provider value={add}>
@@ -751,8 +753,8 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
             {arm(p.aL, sg, shx[0], Z.aL, side, p.stL, p.hL, false)}
             {arm(p.aR, 1, shx[1], Z.aR, false, p.stR, p.hR, !!c.basket)}
             <group position={[0, SK.NECK * p.tsy + p.sh * 0.6 + p.hy, Z.head]} rotation={[0, 0, p.hd]}>
-              <group position={[0, SK.HC * hk, 0]}>
-                <Part p={headTex(c.who, hv)} />
+              <group scale={[HEAD, HEAD, 1]}><group position={[0, SK.HC * hk, 0]}>
+                <Part p={headTex(c.who, faceView, Math.sign(turn) || 1)} />
                 {sec && !hairHides(c.who) && (hairIsLock(c.who)
                   ? (side ? [-0.9] : [-1, 1]).map((k) => <group key={k} position={[rx * 0.98 * k, -ry * 0.1, -0.0025]} rotation={[0, 0, sec.hair]}><Part p={hairTex(c.who)} /></group>)
                   : <group position={[side ? -rx * 0.3 : rx * 0.12, ry * 0.88, -0.0025]} rotation={[0, 0, -sec.hair]}><Part p={hairTex(c.who)} /></group>)}
@@ -765,7 +767,7 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
                 </group>}
                 {hat && <Part p={hat} y={p.hat} x={side ? 0.01 : 0} z={0.006} />}
                 {p.sweat > 0.5 && !back && <Part p={sweatTex()} x={rx * 0.92} y={ry * 0.45 - drip} z={0.008} />}
-              </group>
+              </group></group>
             </group>
           </group>
         </group>

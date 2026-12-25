@@ -28,68 +28,12 @@ def _flask(R, x, y, z, col, k=1.0):
     g = _m('glass', '#e6f4f6', 'glassware'); R.cyl(.07 * k, .1 * k, (x, y, z + .052 * k), _m('ceramic', col, 'liq' + col[1:], rough=.08), 'z', r2=.042 * k, seg=18); R.cyl(.078 * k, .15 * k, (x, y, z + .076 * k), g, 'z', r2=.022 * k, seg=18); R.cyl(.022 * k, .09 * k, (x, y, z + .19 * k), g, 'z', seg=12)
 
 
-def _gable(R, x, y, z, w, d, h, mat):
-    """a pitched roof: ridge along x"""
-    V = [(x - w / 2, y - d / 2, z), (x + w / 2, y - d / 2, z), (x + w / 2, y + d / 2, z), (x - w / 2, y + d / 2, z), (x - w / 2, y, z + h), (x + w / 2, y, z + h)]
-    o = sbl.mesh_obj('roof', V, [(0, 1, 5, 4), (2, 3, 4, 5), (1, 2, 5), (3, 0, 4)], mat, smooth=False); R._add(o, (0, 0, 0), (0, 0, 0))
-
-
-def town(R, cx, Y):
-    """the town beyond the window: solid houses at three distances with pitched roofs, chimneys and lit windows, paler the farther off, under a painted sky"""
-    for i, c in enumerate(('#f6cfa0', '#eddcc0', '#cfe0ec', '#a8cbe6', '#86b2dc')): R.box((9.0, .03, .9), (cx, Y + 6.0, .4 + i * .9), _lit(f'sky{i}', c, .9))
-    for k, (dy, lo, walls, roofs, k_) in enumerate(((1.5, 1.2, ('#c9805a', '#d9a876', '#b8705a'), ('#8a4434', '#5f5468'), .25), (2.6, 1.1, ('#c49c90', '#d6bca4'), ('#8f6a78', '#77708e'), .38), (4.0, 1.0, ('#b6b0c6',), ('#9a96b4',), .55))):
-        r = random.Random(k + 1); x = cx - 1.9 - .5 * k
-        while x < cx + 1.9 + .5 * k:
-            w = r.uniform(.3, .62); h = r.uniform(.35, .75) + .12 * k; y = Y + dy + r.uniform(-.2, .2); wall = r.choice(walls); roof = r.choice(roofs)
-            R.box((w, .35, h), (x + w / 2, y, lo + h / 2), _lit('house' + wall[1:], wall, k_)); _gable(R, x + w / 2, y, lo + h, w * 1.08, .42, w * r.uniform(.35, .55), _lit('roofs' + roof[1:], roof, k_ * .8))
-            if r.random() < .75: R.box((.06, .06, .2), (x + w * r.uniform(.2, .8), y, lo + h + w * .28), _lit('chimney', '#7a4a3c', k_))
-            for wz in (h * .35, h * .68):
-                for wx in (w * .3, w * .7):
-                    if k < 2 and r.random() < .7: R.box((.06, .012, .09), (x + wx, y - .18, lo + wz), _lit('pane' + str(k), '#ffd58a' if r.random() < .3 else '#4a5a7a', .7))
-            x += w + r.uniform(0, .06)
-
-
 def casement(name='casement', open=38.0):
     """the one window leaf that moves, at the right of the lab window; open = degrees swung into the room, 0 = shut"""
     R = Rig(name); tr = _m('wood', '#8a5f3a', 'frame'); a = math.radians(open); hx, hy = -.19, 5.58; at_ = lambda d: (hx - d * math.cos(a), hy - d * math.sin(a))
     for d in (.02, .46): R.box((.045, .03, 1.0), (*at_(d), 2.02), tr, rot=(0, 0, a))
     for z in (1.52, 2.02, 2.52): R.box((.46, .03, .045), (*at_(.24), z), tr, rot=(0, 0, a))
     R.box((.42, .008, .96), (*at_(.24), 2.02), _m('glass', '#e6f4f6', 'glassware'), rot=(0, 0, a))
-    return R.root
-
-
-def lab_shell(name='lab_shell'):
-    """dark worn bench, tiled splash, a tall arched window with rooftops beyond, reagent shelves, a hanging brass lamp, and a real corridor behind the doorway (x .8 to 1.8 of the back wall at y 5.6)"""
-    R = Rig(name); rnd = random.Random(12); Y = 5.6
-    bench = _m('wood', '#a8703f', 'bench', rough=.4); dark = _m('wood', '#7a4f2e', 'benchdark'); br = _m('metal', '#d0a452', 'brass', rough=.28); tr = _m('wood', '#8a5f3a', 'frame'); stone = _m('plaster', '#c4bba2', 'stone', tsize=.4)
-    R.box((2.9, 1.0, .07), (-.9, 5.08, .885), bench, bevel=.015)
-    for x in (-2.3, -1.38, -.46, .46):
-        for y in (4.64, 5.5): R.box((.08, .08, .85), (x, y, .425), dark)
-    for x in (-1.84, -.92, 0.0): R.box((.86, .04, .2), (x, 4.66, .74), bench, bevel=.008); R.sph(.022, (x, 4.63, .74), br)
-    R.box((2.7, .05, .05), (-.9, 5.5, .28), dark)
-    R.box((2.95, .03, .6), (-.9, Y - .015, 1.22), _m('floor_tile', '#aeb8a4', 'splash', tsize=.45)); R.box((2.95, .06, .05), (-.9, Y - .03, 1.54), tr, bevel=.008)
-    # the window: deep reveal, arch, mullions, and beyond it a town in layers
-    for x in (-1.65, -.15): R.box((.09, .3, 1.42), (x, Y + .05, 2.25), tr, bevel=.01)
-    R.box((1.6, .34, .07), (-.9, Y + .03, 1.53), stone, bevel=.012)
-    for k in range(9): a = math.pi * (k + .5) / 9; R.box((.3, .26, .13), (-.9 - .72 * math.cos(a), Y + .05, 2.6 + .36 * math.sin(a)), stone, rot=(0, -math.atan2(.36 * math.cos(a), .72 * math.sin(a)), 0), bevel=.012)
-    for x in (-1.14, -.66): R.box((.028, .03, 1.4), (x, Y + .1, 2.24), tr)
-    for z in (2.02, 2.5): R.box((1.44, .03, .028), (-.9, Y + .1, z), tr)
-    town(R, -.9, Y)
-    # shelves of reagents
-    for x0, x1, z in ((-.06, .68, 1.7), (-.06, .68, 2.14), (-.06, .68, 2.58), (-2.34, -1.78, 1.72), (-2.34, -1.78, 2.2)):
-        R.box((x1 - x0, .22, .035), ((x0 + x1) / 2, Y - .11, z), bench, bevel=.006); x = x0 + .08
-        while x < x1 - .05: _bottle(R, x, Y - .11, z + .018, rnd); x += rnd.uniform(.09, .14)
-    # on the bench: test tubes, flasks, a stack of notes
-    for z in (.93, 1.05): R.box((.34, .07, .015), (-.1, 5.4, z), tr, bevel=.004)
-    for k in range(5): x = -.23 + k * .065; R.cyl(.016, .2, (x, 5.4, 1.04), _m('glass', '#e6f4f6', 'glassware'), 'z', seg=10); R.cyl(.012, .06, (x, 5.4, .97), _m('ceramic', ('#8a3a2a', '#3f6a4a', '#2a4a7a', '#8a6a1e', '#5a2a5a')[k], f'tube{k}', rough=.1), 'z', seg=10)
-    _flask(R, -2.1, 4.9, .92, '#3f6a4a', 1.25); _flask(R, -1.88, 5.2, .92, '#7a3f22'); _flask(R, .3, 5.2, .92, '#2a4a7a', 1.1)
-    for k in range(4): R.box((.3, .22, .008), (-1.2 + .01 * k, 5.3, .925 + .009 * k), _m('paper', '#ddd0ac', f'note{k}'), rot=(0, 0, .12 * k - .2))
-    # the lamp
-    _rod(R, (-.42, 4.9, 3.4), (-.42, 4.9, 2.5), .012, br); R.cyl(.22, .15, (-.42, 4.9, 2.44), _m('painted_metal', '#23443a', 'shade'), 'z', r2=.05, seg=24); R.cyl(.225, .016, (-.42, 4.9, 2.365), br, 'z', seg=24); R.sph(.055, (-.42, 4.9, 2.36), _lit('bulb', '#ffd79a', 6)); _point('lab_lamp', (-.42, 4.9, 2.28), 28, '#ffc98a')
-    # the corridor beyond the door: floor, walls, ceiling, end wall, a warm sconce
-    pl = _m('plaster', '#8a6a4a', 'corridor'); R.box((1.3, 1.7, .08), (1.3, Y + .85, -.04), _m('planks', '#4a3224', 'hallfloor')); R.box((.08, 1.7, 2.3), (.72, Y + .93, 1.15), pl); R.box((.08, 1.7, 2.3), (1.88, Y + .93, 1.15), pl); R.box((1.3, 1.7, .08), (1.3, Y + .93, 2.32), pl); R.box((1.3, .08, 2.3), (1.3, Y + 1.76, 1.15), pl)
-    R.box((1.1, .03, .08), (1.3, Y + 1.7, .95), tr); R.box((.42, .03, .6), (1.14, Y + 1.7, 1.5), tr, bevel=.01); R.box((.34, .02, .52), (1.14, Y + 1.68, 1.5), _m('fabric', '#5a6a5a', 'picture'))
-    R.box((.05, .1, .14), (1.82, Y + .9, 1.6), br); R.sph(.06, (1.76, Y + .9, 1.72), _lit('sconce', '#ffc276', 7)); _point('hall_lamp', (1.6, Y + .9, 1.75), 22, '#ffbe72')
     return R.root
 
 

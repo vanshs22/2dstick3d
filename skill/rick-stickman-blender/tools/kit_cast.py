@@ -63,8 +63,12 @@ def one_arm(H, side):
     (x, y, z), = H.values(); return {side: [-abs(x) if side == 'L' else abs(x), y, z]}
 
 
+def grip_of(d, g):
+    """a hand with a thing in it wraps it (palm behind, fingers in front), it is not a ball in front of it"""
+    return 'grip' if g == 'fist' and d.get('held') and any(c.get('tall') for c in CAST.values()) else g   # older films keep their ball hands
+
 def reach_of(d, pos, cam, scale=1.0, dr=1):
-    H = hand_points(d, pos, cam, scale, dr); g = d.get('grip', 'fist')
+    H = hand_points(d, pos, cam, scale, dr); g = grip_of(d, d.get('grip', 'fist'))
     if len(H) == 2: return dict(reach2=dict(pA=H['L'], pB=H['R'], k=1, grip=g))
     return dict(reach=dict(p=next(iter(H.values())), k=1, hand=next(iter(H)), grip=g)) if H else {}
 
@@ -109,7 +113,7 @@ def motion_list(shots):
                 if q.get('talk'): e['talk'] = True
                 if q.get('talkW'): e['talkW'] = q['talkW']
                 if q.get('from'): e.update({'from': dict(act=act_of(q['from']['act']), expr=expr_of(q['from']['expr'])), 'k': round(q['k'], 3)})
-                if H and w > .01: r = dict(k=round(w, 3), grip=q['grip']); e.update(dict(reach2=dict(pA=H['L'], pB=H['R'], **r)) if len(H) == 2 else dict(reach=dict(p=next(iter(H.values())), hand=next(iter(H)), **r)))
+                if H and w > .01: r = dict(k=round(w, 3), grip=grip_of(d, q['grip'])); e.update(dict(reach2=dict(pA=H['L'], pB=H['R'], **r)) if len(H) == 2 else dict(reach=dict(p=next(iter(H.values())), hand=next(iter(H)), **r)))
                 ix.append(len(E)); E.append(e); HH.append(H)
             if len(HH[mid]) == 2: [E[i]['reach2'].update(ref=dict(pA=HH[mid]['L'], pB=HH[mid]['R'])) for i in ix if 'reach2' in E[i]]   # one way to bend per shot
             if len(HH[mid]) == 1: [E[i]['reach'].update(ref=next(iter(HH[mid].values()))) for i in ix if 'reach' in E[i]]
@@ -205,6 +209,6 @@ if __name__ == '__main__':
         e, i = cast_list(S); tf = os.path.join(sys.argv[3], 'tracks.json')
         if MOTION: e, i, t = motion_list(S); json.dump(t, open(tf, 'w'))
         elif os.path.exists(tf): os.remove(tf)
-        json.dump(dict(cast=e, chardump=True), open(os.path.join(sys.argv[3], 'cast.json'), 'w'), indent=0); json.dump(i, open(os.path.join(sys.argv[3], 'index.json'), 'w'), indent=0)
+        json.dump(dict(cast=e, chardump=True, tall=any(c.get('tall') for c in CAST.values())), open(os.path.join(sys.argv[3], 'cast.json'), 'w'), indent=0); json.dump(i, open(os.path.join(sys.argv[3], 'index.json'), 'w'), indent=0)
         print(len(e), 'poses')
     else: sys.exit(__doc__)

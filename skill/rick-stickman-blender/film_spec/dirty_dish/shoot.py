@@ -12,12 +12,12 @@ AT = [(1, 'a'), (1, 'rotting'), (2, 'not'), (3, 'but'), (3, 'germs'), (4, 'but')
       (11, 'so'), (12, 'then'), (12, 'and'), (13, 'in'), (13, 'and'), (14, 'but'), (15, 'so'), (16, 'you'), (16, 'penicillin'), (17, 'and'), (17, 'use'), (18, 'so'), (18, 'something')]
 CUTS = [0.0] + [round(when(l, w) - .06, 3) for l, w in AT[1:]] + [END]
 
-CAST = dict(doctor=dict(who='man', cast=dict(era='1920s', outfit='scientist', body=dict(hairCol='#6e5f50', seed='fleming', hair='slick', skin=.25, nose=.3, glasses=True, bowtie='#7a2a2a'))),
-            pryce=dict(who='man', cast=dict(era='1920s', outfit='clerk', body=dict(seed='pryce', hair='part', hairCol='#2a1a12', skin=.3, height=1.0, torso=1.0))),
-            heatley=dict(who='man', cast=dict(era='1920s', outfit='scientist', body=dict(seed='heatley', hair='curly', hairCol='#8a5a2a', skin=.2, glasses=True, bowtie='#2a4a3a', height=.98))),
-            police=dict(who='man', cast=dict(era='1920s', outfit='worker', body=dict(seed='albert', hair='buzz', hairCol='#4a3020', skin=.35, mustache=True))),
-            chain=dict(who='man', cast=dict(era='1940s', outfit='scientist', body=dict(seed='chain', hair='slick', hairCol='#17100c', skin=.4, mustache=True, bowtie='#1f2a5a'))),
-            brewer=dict(who='man', cast=dict(era='1940s', outfit='worker', body=dict(seed='brewer', skin=.55, torso=1.2))))
+CAST = dict(doctor=dict(who='man', tall=True, cast=dict(era='1920s', outfit='scientist', body=dict(hairCol='#6e5f50', seed='fleming', hair='slick', skin=.25, nose=.3, glasses=True, bowtie='#7a2a2a'))),
+            pryce=dict(who='man', tall=True, cast=dict(era='1920s', outfit='clerk', body=dict(seed='pryce', hair='part', hairCol='#2a1a12', skin=.3, height=1.0, torso=1.0))),
+            heatley=dict(who='man', tall=True, cast=dict(era='1920s', outfit='scientist', body=dict(seed='heatley', hair='curly', hairCol='#8a5a2a', skin=.2, glasses=True, bowtie='#2a4a3a', height=.98))),
+            police=dict(who='man', tall=True, cast=dict(era='1920s', outfit='worker', body=dict(seed='albert', hair='buzz', hairCol='#4a3020', skin=.35, mustache=True))),
+            chain=dict(who='man', tall=True, cast=dict(era='1940s', outfit='scientist', body=dict(seed='chain', hair='slick', hairCol='#17100c', skin=.4, mustache=True, bowtie='#1f2a5a'))),
+            brewer=dict(who='man', tall=True, cast=dict(era='1940s', outfit='worker', body=dict(seed='brewer', skin=.55, torso=1.2))))
 r = lambda v: [round(float(x), 3) for x in v]
 
 

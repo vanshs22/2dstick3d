@@ -78,7 +78,7 @@ def tidy(items, eyes):
     bpy.data.batch_remove([o for _, o in todo]); bpy.data.scenes.remove(tmp); return new
 
 
-def write_glb(sc, path, tmp, keep, eyes=()):
+def write_glb(sc, path, tmp, keep, eyes=(), light=None, front=None):
     dg = bpy.context.evaluated_depsgraph_get(); dg.update(); new = []; cache = {}; sizes = {}; at = {}; out = bpy.data.scenes.new('export')
     for i in dg.object_instances:
         o = i.object
@@ -98,6 +98,7 @@ def write_glb(sc, path, tmp, keep, eyes=()):
     new = [(k, cache[k], mw) for k, _, mw in new]
     for k, me, mw in new:
         if len(me.polygons): q = bpy.data.objects.new('x_' + k, me); q.matrix_world = mw; out.collection.objects.link(q)
+    if light: import bake_sets; bake_sets.lightmap(out, sc, light, px=int(os.environ.get('LIGHTMAP_PX', 2048)), samples=int(os.environ.get('LIGHTMAP_SAMPLES', 32)), front=front)
     bpy.context.window.scene = out; bpy.ops.export_scene.gltf(filepath=path, use_active_scene=True, export_yup=True, export_apply=False, export_animations=False, export_image_format='AUTO')
     bpy.context.window.scene = sc; bpy.data.batch_remove(list(out.objects)); bpy.data.scenes.remove(out); bpy.data.batch_remove(list(cache.values())); return len(new)
 
@@ -136,7 +137,7 @@ def moving(ctx, sh, s, out):
         for prop in props:
             held = wants[prop.name.split(f'KCP_{cid}_', 1)[1].split('.')[0]]; G_, mine = [], []
             for i, f in enumerate(F):
-                hk = [k for k in f if k[0].startswith('hand')]; ix, M, front = props_held.grip([f[k].translation for k in hk], root[i].inverted(), b, {**held, 'deg': t['deg'][i]}, sc, t['dr'], t['H'][i] or None); G_.append(M); mine.append([('=' + hk[j][0], *hk[j][1:]) for j in ix]); f.update({('=' + hk[j][0], hk[j][1]): front @ f[hk[j]] for j in ix})
+                hk = [k for k in f if k[0].startswith('hand')]; ix, M, front = props_held.grip([f[k].translation for k in hk], root[i].inverted(), b, {**held, 'deg': t['deg'][i]}, sc, t['dr'], t['H'][i] or None); G_.append(M); mine.append(props_held.close_over(f, hk, ix, front))
             if (held.get('pick') or held.get('drop')):   # not in the hand all shot: the fist closes only while it is
                 G_ = props_held.handover(G_, held); away = lambda i: i < round((held.get('pick') or {}).get('t', 0) * (n - 1)) or bool(held.get('drop')) and i > round(held['drop']['t'] * (n - 1))
                 F = [{k: m for k, m in f.items() if not (away(i) and k in mine[i])} for i, f in enumerate(F)]; prop.matrix_world = G_[mid]
@@ -245,8 +246,12 @@ if __name__ == '__main__':
         M['places'].get(loc, {}).get('theme', th) == th or print('WARN', sh['id'], 'asks for light', th, 'but its place is lit as', M['places'][loc]['theme'], flush=True)
         if n == 0:   # one light for the whole place: shots of one place must agree
             keep = os.environ.get('KEEP_SETS') and os.path.exists(os.path.join(out, f'sky_{loc}.hdr')) and os.path.exists(os.path.join(out, f'set_{loc}.glb'))   # KEEP_SETS=1: only the shots changed, the place and its light stay
-            if not keep: k = write_glb(sc, os.path.join(out, f'set_{loc}.glb'), tmp, lambda o: o in fixed, eyes); write_sky(sc, os.path.join(out, f'sky_{loc}.hdr')); print('SET', loc, k, 'objects', flush=True)
-            k = (sh.get('light_mod') or {}).get('key_scale', 1); M['places'][loc] = dict(theme=th, tint=R['grade'][1], sat=R['grade'][2], lamps=[{**l, 'intensity': l['intensity'] / k} if l['type'] == 'SUN' else l for l in lamps(sc)], exposure=2 ** sc.view_settings.exposure, interior=R['kind'] == 'int', own_sun=bool(R.get('env_sun')))
+            import env_builders as eb; kind = (sp.get('env') or {}).get('kind'); front = (eb.ROOMS[kind]['size'][0], eb.ROOMS[kind]['size'][2]) if kind in eb.ROOMS else None
+            lm = os.path.join(out, f'set_{loc}.lm.hdr') if R['kind'] == 'int' and not os.environ.get('NO_LIGHTMAP') else None
+            if not keep:
+                if not lm and os.path.exists(os.path.join(out, f'set_{loc}.lm.hdr')): os.remove(os.path.join(out, f'set_{loc}.lm.hdr'))   # a picture of another geometry
+                k = write_glb(sc, os.path.join(out, f'set_{loc}.glb'), tmp, lambda o: o in fixed, eyes, lm, front); write_sky(sc, os.path.join(out, f'sky_{loc}.hdr')); print('SET', loc, k, 'objects', flush=True)
+            k = (sh.get('light_mod') or {}).get('key_scale', 1); M['places'][loc] = dict(theme=th, tint=R['grade'][1], sat=R['grade'][2], lamps=[{**l, 'intensity': l['intensity'] / k} if l['type'] == 'SUN' else l for l in lamps(sc)], exposure=2 ** sc.view_settings.exposure, interior=R['kind'] == 'int', lightmap=os.path.exists(os.path.join(out, f'set_{loc}.lm.hdr')), own_sun=bool(R.get('env_sun')))
         mv = moving(ctx, sh, s, out); write_glb(sc, os.path.join(out, s['id'] + '.glb'), tmp, lambda o: o not in fixed, eyes); sts = states(sc, ctx, sh, s, out, tmp, eyes); c, e = s['camera'], {**s['camera'], **(s.get('camera_end') or {})}; cam = lambda q: dict(eye=kit(q['loc']), aim=kit(q['tgt']), lens=q['lens'], roll=q.get('roll', 0)); lm = sh.get('light_mod') or {}; ca, cb_ = drift(sc, s, cam(c), cam(e)) if ctx.cast is None or ctx.cast.tracks else (cam(c), cam(e))
         lock = open(mf + '.lock', 'w'); fcntl.flock(lock, fcntl.LOCK_EX); mine = M['places'][loc]; M = read(); M['places'][loc] = mine   # another place may have written meanwhile
         M['shots'] = sorted([x for x in M['shots'] if x['id'] != s['id']] + [dict(id=s['id'], place=loc, start=s['start'], duration=s['duration'], **{**dict(a=ca, b=cb_), **travel(sc, s, cam(c))}, fx=[{**f, 'pos': kit(shown(f, s))} for f in s.get('fx', [])], still=s.get('still') or .5, main=list(dict.fromkeys([str(s.get('subject')).split('#')[0], *list(s['characters'])[:1]])), move=mv, contacts=[r for r in ctx.contacts if not r['ok']], inside=s.get('inside'), look=s.get('look'), dark=s.get('dark'), dim=s.get('dim'), covered=s.get('covered'), closeup=s.get('closeup'), shake=s.get('shake'), clip=s.get('clip'), abed=s.get('abed'), beat_intent=s.get('beat_intent'), tone=s.get('tone'), ots=s.get('ots'), changed=s.get('changed'), furniture=s.get('furniture'), hero_prop=s.get('hero_prop'), poses={c: d['pose_mode'] for c, d in s['characters'].items() if d.get('pose_mode')}, **sts, fstop=c['fstop'], focus=c['focus'], sat=(lm.get('grade') or {}).get('sat_mul', 1), haze=(lm.get('grade') or {}).get('haze_scale', 1), key=lm.get('key_scale', 1), curve=s.get('time_curve'))], key=lambda x: x['start'])

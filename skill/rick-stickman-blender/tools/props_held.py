@@ -46,6 +46,16 @@ def juice(R): sets_1928._flask(R, 0, 0, -.12, '#ffb52e', 1.1)
 def sponge(R): env_assets.sponge_parts(R, -.03)
 
 
+def close_over(f, hk, ix, front):
+    """one frame: the drawn fingers of each gripping hand come in front of the thing; a hand with none drawn gets a copy of itself there. Returns the keys added"""
+    fk = [k for k in f if k[0].startswith('fingers')]; made, done = [], set()
+    for j in ix:
+        own = [k for k in fk if (f[k].translation - f[hk[j]].translation).length < .03 and k not in done]   # ink and fill are two cards: both come forward
+        for k in own: f[k] = front @ f[k]; done.add(k)
+        if not own and not any(k[0].startswith('fingers') for k in f): c = ('=' + hk[j][0], *hk[j][1:]); f[c] = front @ f[hk[j]]; made.append(c)
+    return made
+
+
 def handover(G, held):
     """where a thing is on every frame. G: where the hand would have it. held may say
     pick=dict(t, pos, rot): it lies there until fraction t of the shot, then it is in the hand
@@ -90,6 +100,11 @@ def attach(cast, cid, held, cam, scale=1.0, dr=1):
     b = math.atan2(cam[0] - root.location.x, -(cam[1] - root.location.y)); G, M, front = grip([o.matrix_world.translation.copy() for o in hs], root.matrix_world.inverted(), b, held, scale, dr)
     R = Rig(f'KCP_{cid}_{held["kind"]}'); KINDS[held['kind']](R); R.root.matrix_world = M; R.root['grip'] = tuple(hs[G[0]].matrix_world.translation); R.root['held_by'] = cid
     bpy.context.view_layer.update()
-    for o in (hs[i] for i in G):   # the fist closes round it: the same drawn hand again, in front
+    fk = [o for o in cast.live[cid] if str(o.get('pk', '')).startswith('fingers')]; done = set()
+    for o in (hs[i] for i in G):   # the hand closes round it: its fingers come in front; a ball hand is drawn again in front
+        if fk:
+            for q in fk:
+                if q not in done and (q.matrix_world.translation - o.matrix_world.translation).length < .03: q.matrix_world = front @ q.matrix_world; done.add(q)
+            continue
         f = o.copy(); f.parent = None; f.matrix_world = front @ o.matrix_world; f['pk'] = 'fist'; bpy.context.scene.collection.objects.link(f); cast.live[cid].append(f)
     cast.live[cid] += [R.root] + R.parts; return R.root

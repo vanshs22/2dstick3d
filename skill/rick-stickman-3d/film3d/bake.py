@@ -33,7 +33,9 @@ def save(p, g, B, groups, cache=None):
     for q in (c for q in groups for c in chunks(q)):
         at = dict(POSITION=a(q['P'].astype('f4'), 'VEC3', mm=True), NORMAL=a(q['N'].astype('f4'), 'VEC3'), _BAKE=a(q['E'].astype('f4'), 'VEC3'))
         if q['U'] is not None: at['TEXCOORD_0'] = a(q['U'][:, :2].astype('f4'), 'VEC2')
-        T = [dict(POSITION=a(q['U'][:, i:i + 3].astype('f4'), 'VEC3', mm=True)) for i in range(2, q['U'].shape[1], 3)] if q['U'] is not None else []   # where a moving part goes in the other states of the shot
+        first = 4 if q.get('lm') else 2
+        if q.get('lm'): at['TEXCOORD_1'] = a(q['U'][:, 2:4].astype('f4'), 'VEC2')
+        T = [dict(POSITION=a(q['U'][:, i:i + 3].astype('f4'), 'VEC3', mm=True)) for i in range(first, q['U'].shape[1], 3)] if q['U'] is not None else []   # where a moving part goes in the other states of the shot
         meshes.append(dict(primitives=[dict(**(dict(targets=T) if T else {}), attributes=at, indices=a(q['F'].astype('u4').reshape(-1, 1), 'SCALAR', 34963), **(dict(material=q['m']) if q['m'] is not None else {}))])); nodes.append(dict(mesh=len(meshes) - 1, name=q['name'], extras=q.get('x', {})))
     h = {k: g[k] for k in ('asset', 'materials', 'textures', 'samplers', 'extensionsUsed') if k in g}; bin_ = out.getvalue(); bin_ += b'\0' * (-len(bin_) % 4)
     h.update(images=ims, bufferViews=views, accessors=ac, meshes=meshes, nodes=nodes, scenes=[dict(nodes=list(range(len(nodes))))], scene=0, buffers=[dict(byteLength=len(bin_))]); j = json.dumps(h).encode(); j += b' ' * (-len(j) % 4)
@@ -98,18 +100,19 @@ def groups(g, B, eyes=(), alts=()):
     for g_, B_, n, p, m, see in [(g, B, n, p, p.get('material'), None) for n in g['nodes'] if 'mesh' in n for p in g['meshes'][n['mesh']]['primitives']] + new:
         M = mat4(n); R = np.linalg.inv(M[:3, :3]).T; flip = np.linalg.det(M[:3, :3]) < 0; name = n.get('name', '')
         # a leaf folded to a line has no normal: it looks up, or its light is not a number
-        at = p['attributes']; P = acc(g_, B_, at['POSITION']) @ M[:3, :3].T + M[:3, 3]; N = acc(g_, B_, at['NORMAL']) @ R.T; N = np.nan_to_num(N); l_ = np.linalg.norm(N, axis=1, keepdims=True); N = np.where(l_ > 1e-6, N / np.maximum(l_, 1e-9), (0., 1., 0.)); F = acc(g_, B_, p['indices']).reshape(-1, 3).astype('i8'); F = F[:, ::-1] if flip else F; U = acc(g_, B_, at['TEXCOORD_0']) if 'TEXCOORD_0' in at else np.zeros((len(P), 2)); x = {}
+        at = p['attributes']; P = acc(g_, B_, at['POSITION']) @ M[:3, :3].T + M[:3, 3]; N = acc(g_, B_, at['NORMAL']) @ R.T; N = np.nan_to_num(N); l_ = np.linalg.norm(N, axis=1, keepdims=True); N = np.where(l_ > 1e-6, N / np.maximum(l_, 1e-9), (0., 1., 0.)); F = acc(g_, B_, p['indices']).reshape(-1, 3).astype('i8'); F = F[:, ::-1] if flip else F; U = acc(g_, B_, at['TEXCOORD_0']) if 'TEXCOORD_0' in at else np.zeros((len(P), 2)); x = {}; lm = 'TEXCOORD_1' in at
+        if lm: U = np.hstack([U, acc(g_, B_, at['TEXCOORD_1'])])   # the light picture's own layout rides along (sets never morph)
         card = m is not None and g['materials'][m]['name'].startswith('card_'); held = re.match(r'x_(KCP_.+)_\d+$', name)
         if card: k = (m, len(D)); x = dict(slot=name[2:])
         elif held: k = (m, held[1]); x = dict(mover=held[1])
         else:
             d, see = moved.get(id(p), (None, see)); go = d is not None and np.abs(d).max() > 1e-4; x = dict(see=see) if see and not all(see) else {}; k = (m, str((go, x)))
             if go: U = np.hstack([U, d])
-        X[k] = x; D.setdefault(k, []).append((P, N, U, F, acc(g_, B_, at['_BAKE']).astype(float) if '_BAKE' in at else None))
+        k = (k, lm); X[k] = x; D.setdefault(k, []).append((P, N, U, F, acc(g_, B_, at['_BAKE']).astype(float) if '_BAKE' in at else None))
     out = []
-    for (m, i_), L in D.items():
+    for ((m, i_), lm), L in D.items():
         o = np.cumsum([0] + [len(q[0]) for q in L[:-1]]); name = g['materials'][m]['name'] if m is not None else 'none'
-        q = dict(m=m, name=name, P=np.vstack([x[0] for x in L]), N=np.vstack([x[1] for x in L]), U=np.vstack([x[2] for x in L]), F=np.vstack([x[3] + s for x, s in zip(L, o)])); q['card'] = name.startswith('card_'); q['x'] = X[m, i_]
+        q = dict(m=m, name=name, P=np.vstack([x[0] for x in L]), N=np.vstack([x[1] for x in L]), U=np.vstack([x[2] for x in L]), F=np.vstack([x[3] + s for x, s in zip(L, o)])); q['card'] = name.startswith('card_'); q['x'] = X[((m, i_), lm)]; q['lm'] = lm
         if not q['card'] and '_BAKE' not in g['meshes'][0]['primitives'][0]['attributes']: refine(q, eyes)   # a baked file is already cut
         if '_BAKE' in g['meshes'][0]['primitives'][0]['attributes']: q['E'] = np.vstack([x[4] for x in L])
         out.append(q)

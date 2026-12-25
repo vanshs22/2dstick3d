@@ -25,24 +25,30 @@ const AIR = {pars: 'varying vec3 vW; uniform float uAir, uK; uniform vec3 uAirCo
     gl_FragColor.rgb = mix(gl_FragColor.rgb, uAirCol, f) + uBeam * beam * f; }`};
 const WEAR = `float n3(vec3 p) { vec3 i = floor(p), f = fract(p); f *= f * (3. - 2. * f); vec4 a = vec4(0., 1., 0., 1.); #define Z(q) rand(q.xy + q.z * 37.)
   return mix(mix(mix(Z(i), Z((i + a.yxx)), f.x), mix(Z((i + a.xyx)), Z((i + a.yyx)), f.x), f.y), mix(mix(Z((i + a.xxy)), Z((i + a.yxy)), f.x), mix(Z((i + a.xyy)), Z((i + a.yyy)), f.x), f.y), f.z); }`.replace(' #define', '\n#define');
-function surface(m) {
+function surface(m, lm) {
   const leaf = /leaf|leaves|foliage|frond/i.test(m.name), glass = m.transparent && !m.map; if (glass) Object.assign(m, {depthWrite: false, roughness: Math.min(m.roughness, .06), blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor});
   m.side = THREE.DoubleSide; for (const k of ['map', 'normalMap', 'roughnessMap']) if (m[k]) m[k].anisotropy = 8; const cloth = /fabric|carpet|hessian|curtain|velvet/i.test(m.name); if (m.normalMap) m.normalScale.setScalar(cloth ? .7 : 1.3); if (cloth) { m.roughness = 1; m.roughnessMap = null; }   // wool does not glint
-  m.onBeforeCompile = (s) => { Object.assign(s.uniforms, air);
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 bake; varying vec3 vBake, vW, vO;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvBake = bake; vO = position;').replace('#include <morphtarget_vertex>', '#include <morphtarget_vertex>\nvW = (modelMatrix * vec4(transformed, 1.)).xyz;');
-    s.fragmentShader = s.fragmentShader.replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n' + AIR.pars + 'varying vec3 vBake, vO; uniform float uProbe, uLook;\n' + WEAR)
+  if (lm) m.defines = {...m.defines, LIGHTMAPPED: ''};
+  m.onBeforeCompile = (s) => { Object.assign(s.uniforms, air, lm ? {uLm: {value: lm}} : {});
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 bake; varying vec3 vBake, vW, vO;\n#ifdef LIGHTMAPPED\nattribute vec2 lmUv; varying vec2 vLm;\n#endif').replace('#include <begin_vertex>', '#include <begin_vertex>\nvBake = bake; vO = position;\n#ifdef LIGHTMAPPED\nvLm = lmUv;\n#endif').replace('#include <morphtarget_vertex>', '#include <morphtarget_vertex>\nvW = (modelMatrix * vec4(transformed, 1.)).xyz;');
+    s.fragmentShader = s.fragmentShader.replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n' + AIR.pars + 'varying vec3 vBake, vO; uniform float uProbe, uLook;\n#ifdef LIGHTMAPPED\nvarying vec2 vLm; uniform sampler2D uLm;\n#endif\n' + WEAR)
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + (leaf ? `#if NUM_DIR_LIGHTS > 0
         { diffuseColor.rgb *= .72 + .7 * n3(vO * 1.7) + .25 * (n3(vO * 9.) - .5); float b = dot(normal, directionalLights[0].direction); if (b < 0.) { normal = normalize(normal - 2. * b * directionalLights[0].direction); diffuseColor.rgb *= vec3(1.05, .95, .45) * .8; } }   // light comes through a leaf, yellower
       #endif` : ''))
       .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>\n${glass ? '' : `{ float a = n3(vO * 5.3), b = n3(vO * 23.), c = n3(vO * vec3(210., 210., 14.)); roughnessFactor = clamp(roughnessFactor + ${m.metalness > .5 ? '.07' : '.22'} * (a * .6 + b * .4 - .5) + ${(m.metalness > .5 ? .16 : .05).toFixed(2)} * (c - .5), .05, 1.); ${m.map ? '' : 'diffuseColor.rgb *= 1. + .16 * (a - .5) + .09 * (b - .5);'} diffuseColor.rgb *= 1. - .42 * uLook * smoothstep(.5, .02, vW.y) * smoothstep(.35, .75, n3(vO * 8.)); }`}`)
       .replace('#include <shadowmap_pars_fragment>', '#include <shadowmap_pars_fragment>')
       .replace('#include <lights_fragment_maps>', THREE.ShaderChunk.lights_fragment_maps.replace('iblIrradiance += getIBLIrradiance( geometryNormal );', '') + `
-        irradiance += vBake; ${m.metalness > .5 && !/pane|curtain|lobby/.test(m.name) ? 'radiance = mix(vec3(dot(radiance, vec3(.2126, .7152, .0722))), radiance, .45);' : ''} radiance *= clamp(dot(vBake, vec3(.333)) / uProbe, .05, 1.4);`)   // a corner no light reaches must not mirror the bright room
+        #ifdef LIGHTMAPPED
+        vec3 baked = texture2D(uLm, vLm).rgb * PI;   // Cycles keeps light as irradiance / pi
+        #else
+        vec3 baked = vBake;
+        #endif
+        irradiance += baked; ${m.metalness > .5 && !/pane|curtain|lobby/.test(m.name) ? 'radiance = mix(vec3(dot(radiance, vec3(.2126, .7152, .0722))), radiance, .45);' : ''} radiance *= clamp(dot(baked, vec3(.333)) / uProbe, .05, 1.4);`)   // a corner no light reaches must not mirror the bright room
       .replace('#include <opaque_fragment>', (glass ? `vec3 sp = reflectedLight.directSpecular + reflectedLight.indirectSpecular; float body = diffuseColor.a * (.28 + .22 * uLook * smoothstep(.55, .85, n3(vO * 31.))), fr = .04 + .96 * pow(1. - abs(dot(normal, normalize(vViewPosition))), 5.), cover = clamp(body + fr, 0., 1.);
         gl_FragColor = vec4(reflectedLight.indirectDiffuse * body + reflectedLight.directDiffuse * body + sp, cover);` : '#include <opaque_fragment>') + '\n' + (glass ? '' : AIR.main + '\n#if NUM_CLIPPING_PLANES > 0\nif (!gl_FrontFacing) gl_FragColor.rgb = vec3(.05, .028, .02);\n#endif')); };
   return m;
 }
-const cards = [], SPEC = {head: 0, hat: 0, limb: .22, hand: .2, foot2: .3, body: .05, sec: .04}, FAR = {hat: .055, head: .06, body: .035, limb: .022, hand: .022, sec: .014, acc2: .01, foot2: .012};
+const cards = [], SPEC = {head: 0, hat: 0, limb: .22, hand: .2, fingers: .2, foot2: .3, body: .05, sec: .04}, FAR = {hat: .055, head: .06, body: .035, limb: .022, hand: .022, fingers: .018, sec: .014, acc2: .01, foot2: .012};
 // People: the skill's drawn art with the form relief.py read out of it. Lit by the shot's own key light and the light where they stand. Alpha 0 tells the grade to leave their colours alone
 const lamp = {uL: {value: new THREE.Vector3(0, 1, 0)}, uWarm: {value: new THREE.Color(1, 1, 1)}};
 const PLANE = `vec3 ax = dFdx(vP), ay = dFdy(vP); vec2 ux = dFdx(vMapUv), uy = dFdy(vMapUv); float det = ux.x * uy.y - ux.y * uy.x; vec3 T = normalize((ax * uy.y - ay * ux.y) * sign(det)), B = normalize((ay * ux.x - ax * uy.x) * sign(det)), N0 = normalize(cross(ax, ay)); if (dot(N0, cameraPosition - vP) < 0.) N0 = -N0;`;
@@ -68,8 +74,8 @@ function card(p, mesh) {
     const q = new THREE.Mesh(mesh.geometry, sm); q.renderOrder = 5; mesh.add(q); }
   cards.push({mesh, u, sun: x.sun ?? 0, E: V(E)}); return m;
 }
-const load = async (url) => { const g = (await new GLTFLoader().loadAsync(url)).scene, made = new Map(); const L = []; g.traverse((o) => { if (o.isMesh) L.push(o); });
-  for (const o of L) { const p = o.material, isCard = p.name.startsWith('card_'); if (isCard) o.material = card(p, o); else { o.geometry.setAttribute('bake', o.geometry.getAttribute('_bake')); if (!made.has(p)) made.set(p, surface(p)); o.material = made.get(p); } o.castShadow = !p.transparent && !isCard; o.receiveShadow = !isCard; }
+const load = async (url, lm) => { const g = (await new GLTFLoader().loadAsync(url)).scene, made = new Map(); const L = []; g.traverse((o) => { if (o.isMesh) L.push(o); });
+  for (const o of L) { const p = o.material, isCard = p.name.startsWith('card_'); if (isCard) o.material = card(p, o); else { o.geometry.setAttribute('bake', o.geometry.getAttribute('_bake')); if (lm && o.geometry.getAttribute('uv1')) o.geometry.setAttribute('lmUv', o.geometry.getAttribute('uv1')); const lit = lm && o.geometry.getAttribute('uv1') ? lm : null; const key = p.uuid + (lit ? 'L' : ''); if (!made.has(key)) made.set(key, surface(p.clone(), lit)); o.material = made.get(key); } o.castShadow = !p.transparent && !isCard; o.receiveShadow = !isCard; }
   return g; };
 const blobTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 4, 64, 64, 64); g.addColorStop(0, 'rgba(0,0,0,.95)'); g.addColorStop(.35, 'rgba(0,0,0,.7)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
 const blob = () => { const b = new THREE.Mesh(new THREE.PlaneGeometry(1.3, .8), new THREE.MeshBasicMaterial({map: blobTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, blending: THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor})); b.rotation.x = -Math.PI / 2; return b; };
@@ -104,7 +110,8 @@ function pose(g, s, t, eye) {
 const S = new THREE.Scene(), cam = new THREE.PerspectiveCamera(); let place = null, shot = null, set = null, props = null, sun = null, env = null; const pm = new THREE.PMREMGenerator(R);
 async function goPlace(id) {
   if (place === id) return; place = id; const P = M.places[id]; for (const o of [set, sun, sun?.target]) if (o) S.remove(o);
-  const sky = await new HDRLoader().loadAsync(`/data/sky_${id}.hdr`); sky.mapping = THREE.EquirectangularReflectionMapping; S.background = sky; S.backgroundIntensity = 1.2; set = await load(`/data/set_${id}.lit.glb`); S.add(set);
+  const sky = await new HDRLoader().loadAsync(`/data/sky_${id}.hdr`); sky.mapping = THREE.EquirectangularReflectionMapping; S.background = sky; S.backgroundIntensity = 1.2; let lm = null; if (P.lightmap && !window.NOLM) { lm = await new HDRLoader().loadAsync(`/data/set_${id}.lm.hdr`); lm.flipY = false; lm.colorSpace = THREE.LinearSRGBColorSpace; lm.minFilter = lm.magFilter = THREE.LinearFilter; lm.needsUpdate = true; }
+  set = await load(`/data/set_${id}.lit.glb`, lm); S.add(set);
   const top = (k) => P.lamps.filter((x) => x.type === k).sort((a, b) => b.intensity - a.intensity)[0], l = top('SUN') ?? (P.interior ? top('AREA') : null); sun = null;   // the same key light bake.py left out
   if (l) { sun = l.type === 'SUN' ? new THREE.DirectionalLight(new THREE.Color(...l.color), l.intensity) : new THREE.SpotLight(new THREE.Color(...l.color), l.intensity, 0, 1.15, 1, 2); sun.lamp = l; sun.dir = V(l.dir); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0006; sun.shadow.normalBias = .02; if (l.type !== 'SUN') { sun.shadow.camera.near = .2; sun.shadow.camera.far = 60; } S.add(sun, sun.target); }
 }
@@ -178,7 +185,7 @@ const FX = {
 // Which lens and film effects a shot gets. 1 on, 0 off; a film says look={...} on a shot, render.mjs --look overrules both
 function look(s) {
   const P = M.places[s.place], close = s.a.lens >= 45;
-  return {ink: 1, weather: 1, glass: 1, bloom: 1, halation: 1, flare: 1, radial: close ? 0 : 1, dust: P.interior ? 1 : 0, grade: 1, grain: 1, ...(s.look ?? {}), ...(window.LOOK ?? {})};
+  return {ink: 0, weather: 1, glass: 1, bloom: 1, halation: 1, flare: 1, radial: close ? 0 : 1, dust: P.interior ? 1 : 0, grade: 1, grain: 1, ...(s.look ?? {}), ...(window.LOOK ?? {})};
 }
 function stageFx(s) {
   const L = look(s), own = (s.fx ?? []).some((f) => f.kind === 'motes'), air_ = L.dust && !own ? [{kind: 'motes', t: 0, pos: [(s.a.eye[0] + s.a.aim[0]) / 2, (s.a.eye[1] + s.a.aim[1]) / 2, (s.a.eye[2] + s.a.aim[2]) / 2], n: 34}] : [];

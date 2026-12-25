@@ -389,7 +389,8 @@ def lab_door(name='lab_door', open=0.0, hollow=False):
 dish_heap = dishes.heap
 dish_tower = dishes.tower
 lone_dish = dishes.lone
-lab_shell, ward_shell, agar_world, near_glass = sets_1928.lab_shell, sets_1928.ward_shell, sets_1928.agar_world, sets_1928.near_glass
+import lab_1928
+lab_shell, ward_shell, agar_world, near_glass = lab_1928.lab_shell, sets_1928.ward_shell, sets_1928.agar_world, sets_1928.near_glass
 oxford_lab, works, cutaway, lab_flask, casement = sets_1928.oxford_lab, sets_1928.works, sets_1928.cutaway, sets_1928.lab_flask, sets_1928.casement
 
 

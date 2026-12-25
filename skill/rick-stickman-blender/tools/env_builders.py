@@ -23,7 +23,7 @@ ROOMS = {
               [('cc0:drawer_cabinet', -4.1, 1.8, 90, dict(height=1.2)), ('cc0:potted_plant_02', 3.9, 1.3, 0, dict(height=1.4)), ('cc0:potted_plant_01', -3.9, 10.2, 0, dict(height=1.3)), ('cc0:steel_frame_shelves_01', 0, 10.6, 0, dict(height=2.0)), ('clock', 1.8, 10.92, 0, dict(z=2.1))]),
     'laboratory': _R(era='1900s', theme='cool_interior', size=(7.0, 8.5, 3.6), floor=('floor_tile', '#c9c4b4'), wall=('plaster', '#8fa89a'), dado=('floor_tile', '#e4e2d8', 1.3), beams=0, win=[('right', 2.4, 1.2, 1.7, 1.9), ('right', 5.6, 1.2, 1.7, 1.9)], curtain=None, lamp='pendant_lamp', stage=(0.0, 3.0),
         dress=[('bench_lab', -2.6, 3.0, 90, dict(L=3.6)), ('bench_lab', 1.7, 6.2, 0, dict(L=3.0)), ('cc0:chemistry_set', -2.6, 2.5, 90, dict(z=.92, height=.55)), ('cc0:vintage_microscope', -2.5, 4.1, 60, dict(z=.92, height=.42)), ('cc0:bunsen_burner', 1.0, 6.1, 0, dict(z=.92, height=.2)), ('flasks', 1.9, 6.2, 0, dict(z=.92, seed=3)), ('flasks', -2.6, 1.7, 90, dict(z=.92, seed=5)), ('cc0:wooden_bookshelf_worn', -1.6, 8.2, 0, dict(height=2.2)), ('blackboard', 1.4, 8.42, 0, dict(z=1.3, legs=0)), ('cc0:WoodenChair_01', .6, 5.2, 170, dict(height=.95)), ('flasks', 3.0, 1.2, 0, dict(z=.92, seed=8)), ('bench_lab', 2.9, 1.0, 90, dict(L=1.6))]),
-    'lab_1928': _R(era='1900s', theme='warm_afternoon_int', size=(4.8, 5.6, 3.4), floor=('planks', '#a3734a'), wall=('plaster', '#c6d2bc'), dado=None, beams=0, win=[], curtain=None, lamp=None, stage=(0.0, 3.6), back=[(-1.62, -.18, 1.55, 2.95), (.8, 1.8, 0, 2.16)],
+    'lab_1928': _R(era='1900s', theme='warm_afternoon_int', size=(4.8, 5.6, 3.4), floor=('planks', '#a3734a'), wall=('plaster', '#c6d2bc'), dado=None, beams=3, win=[('right', 3.0, 1.15, 1.3, 1.6)], curtain=None, lamp=None, stage=(0.0, 3.6), back=[(-1.62, -.18, 1.55, 2.95), (.8, 1.8, 0, 2.16)],
         dress=[('lab_shell', 0, 0, 0, {}), ('cc0:vintage_microscope', -1.55, 5.0, 30, dict(z=.92, height=.46))]),
     'ward_1928': _R(era='1900s', theme='dramatic_interior', size=(5.4, 7.0, 3.6), floor=('planks', '#565a72'), wall=('plaster', '#4c5c8c'), dado=None, beams=0, win=[], curtain=None, lamp=None, stage=(0.0, 3.6), dress=[('ward_shell', 0, 0, 0, {})]),
     'petri_world': _R(era='1900s', theme='warm_afternoon_int', size=(9.0, 9.0, 4.0), floor=('planks', '#241a14'), wall=('plaster', '#1a1614'), dado=None, beams=0, win=[], curtain=None, lamp=None, stage=(0.0, 3.6), dress=[('agar_world', 0, 4.0, 0, {})]),
@@ -131,7 +131,12 @@ def room(ctx, R):
         if dk == 'wood':
             for i in range(int(w / .55) + 1): B('stile', (.06, .05, dh), (-w / 2 + .05 + i * (w - .1) / int(w / .55), d - .03, dh / 2), cap, .006)
             for i in range(int(d / .55) + 1): B('stile', (.05, .06, dh), (-w / 2 + .03, i * d / int(d / .55), dh / 2), cap, .006)
-    sk = m('wood', '#4a2e1a' if R.get('dado') and R['dado'][0] == 'wood' else '#efe4cc', 'skirt'); B('skirt', (w, .05, .13), (0, d - .025, .065), sk, .008); B('skirt', (.05, d + 5, .13), (-w / 2 + .025, d / 2 - 2.5, .065), sk, .008); B('skirt', (.05, d + 5, .13), (w / 2 - .025, d / 2 - 2.5, .065), sk, .008)
+    sk = m('wood', '#4a2e1a' if R.get('dado') and R['dado'][0] == 'wood' else '#efe4cc', 'skirt'); at_ = -w / 2
+    for x0, x1, z0, _z in sorted(R.get('back', [])) + [(w / 2, w / 2, 0, 0)]:   # not across a doorway: somebody walks through it
+        if z0 == 0:
+            if x0 - at_ > .02: B('skirt', (x0 - at_, .05, .13), ((at_ + x0) / 2, d - .025, .065), sk, .008)
+            at_ = x1
+    B('skirt', (.05, d + 5, .13), (-w / 2 + .025, d / 2 - 2.5, .065), sk, .008); B('skirt', (.05, d + 5, .13), (w / 2 - .025, d / 2 - 2.5, .065), sk, .008)
     if R.get('beams'):
         bm = m('planks', '#4e341f', 'beam'); [B('beam', (w, .24, .28), (0, (i + .5) * d / R['beams'], h - .14), bm, .015) for i in range(R['beams'])]
         for x in (-w * .22, w * .22): B('joist', (.12, d + 5, .12), (x, d / 2 - 2.5, h - .34), bm, .01)

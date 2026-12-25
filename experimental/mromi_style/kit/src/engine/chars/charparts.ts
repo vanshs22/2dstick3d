@@ -7,7 +7,10 @@ import {getInputProps} from 'remotion';
 export const INK = '#241726';
 
 // ---------- skeleton (metres, adult, before Look.scale) ----------
-export const SK = {
+// film proportions (cast `tall`): about 3.5 heads, legs 1.4 heads long. Older films and videos keep the short build
+export const TALL = !!(getInputProps() as any)?.tall;
+export const HEAD = TALL ? 0.86 : 1;   // the head is drawn as before and shown this much smaller
+const BUILD = {
   T: 0.18, S: 0.18, FH: 0.035,          // FACES: thigh, shin, ankle height - legs ~0.8 head heights (RC 0.6-0.9; was 0.30/0.29 = 1.3-1.6)
   HX: 0.06,                             // hip half spacing (front view; narrower body)
   NECK: 0.49, HC: 0.205,                // neck pivot above hips, head centre above neck
@@ -16,8 +19,9 @@ export const SK = {
   RX: 0.258, RY: 0.252,                 // FACES: head radii - white ball, h:w ~0.96 after SHAPES (RC 0.9-1.05)
   TOP: 0.56, BOT: 0.075,                // body top above hips / bottom below hips
 };
+export const SK: typeof BUILD = TALL ? {...BUILD, T: 0.30, S: 0.30, FH: 0.04, NECK: 0.50, SY: 0.385, UA: 0.235, FA: 0.22, TOP: 0.57} : BUILD;
 /** FACES: leg length removed vs the old rig (m) - in-car seats and props that sat on the old hip height move up/down by this */
-export const LEG_DROP = 0.23;
+export const LEG_DROP = TALL ? -0.01 : 0.23;
 /** ENGINE v1.1: props sized to the short-legged cast. Shopping cart scale (handle 1.0 m -> 0.65 m, just above the hips; heads stay above the basket) */
 export const CART_K = 0.65;
 /** FACES: every head is an unlit near-white ball (RC #fcf7f4, luma 0.97-1.0); Look.skin is kept for big bare arms only */
@@ -313,7 +317,7 @@ export function limbTex(kind: 'arm' | 'fore' | 'leg' | 'shin' | 'bigU' | 'bigF',
   }
   return t;
 }
-export type HandK = 'fist' | 'open' | 'point' | 'thumb';
+export type HandK = 'fist' | 'open' | 'point' | 'thumb' | 'grip' | 'pinch' | 'cup' | 'flat';
 export function handTex(kind: HandK, big = false, skin = '#f2d6bd'): InkFill {
   const r = big ? 0.048 : 0.03, col = big ? skin : LIMB;
   const ps: Prim[] = [];
@@ -321,7 +325,20 @@ export function handTex(kind: HandK, big = false, skin = '#f2d6bd'): InkFill {
   if (kind === 'open') ps.push({e: [0, 0.018, r * 1.05, r * 1.3, 0]}, {e: [r * 0.95, 0.0, r * 0.38, r * 0.62, -0.7]});
   if (kind === 'point') ps.push({c: [0, 0.006, r]}, {k: [0, 0.01, 0, r + 0.05, r * 0.5]});
   if (kind === 'thumb') ps.push({c: [0, 0.008, r * 1.05]}, {k: [0, 0, 0, r + 0.035, r * 0.75]});
+  if (kind === 'grip' || kind === 'pinch') ps.push({e: [0, 0.012, r * 0.95, r * 1.12, 0]});   // the palm: it goes BEHIND what is held, fingersTex goes in front
+  if (kind === 'cup') ps.push({e: [0, 0.014, r * 1.35, r * 0.8, 0]});
+  if (kind === 'flat') ps.push({e: [0, 0.028, r * 0.8, r * 1.5, 0]});
   return primTex(`hand:${kind}:${big}:${col}`, ps, col, big ? 0.011 : LIMB_INK, [-r * 1.6, -r * 1.4, r * 1.6, r * 1.6 + 0.06]);
+}
+/** the fingers that close OVER a held thing: two or three curled tips and the thumb, drawn in front of it */
+export function fingersTex(kind: HandK, big = false, skin = '#f2d6bd'): InkFill | null {
+  if (kind !== 'grip' && kind !== 'pinch') return null;
+  const r = big ? 0.048 : 0.03, col = big ? skin : LIMB, ps: Prim[] = [];
+  for (let i = 0; i < (kind === 'grip' ? 3 : 1); i++) ps.push({e: [r * 0.42, -0.012 + i * r * 0.62, r * 0.66, r * 0.34, 0.15]});
+  ps.push({e: [-r * 0.66, 0.006, r * 0.36, r * 0.8, 0.55]});   // the thumb, from the other side
+  const key = `fingers:${kind}:${big}:${col}`, t = primTex(key, ps, col, big ? 0.011 : LIMB_INK, [-r * 1.8, -r * 1.6, r * 1.8, r * 2.2]), f = t.fill;
+  t.fill = mk(key + ':lines', f.w, f.h, f.ax, f.ay, 900, (g) => ps.forEach((p) => { prims(g, [p], INK, LIMB_INK * 0.45); prims(g, [p], big ? col : '#6b5054', 0); }));   // one finger at a time, so each keeps its own edge on the dark palm
+  return t;
 }
 /** shoe at the ankle; side view points to +x. SHAPE: a wedge - square heel, tapered toe that tips up (was an ellipse) */
 export function footTex(view: View, col: string, small = false): InkFill {
@@ -550,7 +567,8 @@ function hairSideBack(g: G, L: Look, rx: number, ry: number, view: View) {
   if (view === 'back') { for (const x of [-0.62, -0.36, -0.1, 0.2, 0.48, 0.7]) brush(g, [x * rx, ry * (0.02 + 0.1 * Math.abs(x))], [x * rx * 0.96, ry * 0.4], [x * rx * 0.8, ry * (0.86 - 0.34 * x * x)], 0.002, 0.009, 0.001, 'rgba(36,23,38,.42)'); return; }   // FACES: matte, no shine; combed strands to the nape: without them the back of a light head under a hat is a blank egg
   g.beginPath(); g.moveTo(-rx * 0.2, -ry * 0.8); g.quadraticCurveTo(-rx * 0.7, -ry * 0.6, -rx * 0.8, -ry * 0.1); g.stroke();
 }
-export function headTex(who: Who, view: View): PartTex {
+export function headTex(who: Who, view: View | '3q', toward = 1): PartTex {
+  if (view === '3q') return quarterTex(who, toward);
   const L = LOOKS[who], k = L.headK ?? 1, rx = SK.RX * k, ry = SK.RY * k, ek = L.ears === undefined ? 1 : 0.5 + 1.25 * L.ears;   // CAST: ear size 1 = preset
   return mk(`head:${who}${lk(who)}:${view}`, rx * 2.8, ry * 3.0, rx * 1.4, ry * 1.6, 1150, (g) => {
     // hair behind the head (bun, bob volume)
@@ -566,6 +584,20 @@ export function headTex(who: Who, view: View): PartTex {
     else hairSideBack(g, L, rx, ry, view);
     if (view === 'side' && L.hairStyle !== 'part' && L.hairStyle !== 'slick') { g.beginPath(); ell(g, -rx * 0.18, ry * 0.12, 0.03 * k * ek, 0.042 * k * ek); fillInk(g, L.skin, 0.009); g.beginPath(); g.arc(-rx * 0.18, ry * 0.12, 0.016 * k, -1.2, 1.2); g.lineWidth = 0.005; g.stroke(); }
     if (view === 'back' && !['bob', 'wave', 'long', 'part', 'slick'].includes(L.hairStyle)) for (const sx of [-1, 1]) { g.beginPath(); ell(g, sx * rx * 1.0, ry * 0.12, 0.028 * k * ek, 0.04 * k * ek); fillInk(g, L.face ?? FACE, 0.009); }   // FACES: ears = "back of the head" cue
+  });
+}
+/** three-quarter head: the skull a little narrower on the near side, the parting turned with the face, one ear on the side away from it, the nose just breaking the outline */
+function quarterTex(who: Who, toward: number): PartTex {
+  const L = LOOKS[who], k = L.headK ?? 1, rx = SK.RX * k, ry = SK.RY * k, ek = L.ears === undefined ? 1 : 0.5 + 1.25 * L.ears, t = toward < 0 ? -1 : 1;
+  return mk(`head:${who}${lk(who)}:3q${t}`, rx * 2.8, ry * 3.0, rx * 1.4, ry * 1.6, 1150, (g) => {
+    if (L.hairStyle === 'bun') { g.beginPath(); g.arc(-t * rx * 0.4, -ry * 0.98, 0.075 * k, 0, 7); fillInk(g, L.hair); }
+    castBehind(g, CH, L, 'side', rx, ry);
+    const hp = headPts(who, 'front', rx, ry).map(([x, y]) => [x * t > 0 ? x * 0.93 : x, y] as [number, number]), P = () => poly(g, hp);
+    inkUnder(g, P);
+    g.beginPath(); P(); g.fillStyle = L.face ?? FACE; g.fill(); celBand(g, P, 0.03 * t, -0.035, '#ebe7ee'); g.beginPath(); P(); inkS(g);
+    g.save(); g.translate(t * rx * 0.16, 0); hairFront(g, L, rx * 0.98, ry); g.restore();
+    g.beginPath(); ell(g, -t * rx * 0.93, ry * 0.14, 0.034 * k * ek, 0.048 * k * ek); fillInk(g, L.face ?? FACE, 0.009);
+    g.beginPath(); g.moveTo(t * rx * 0.9, -0.014); g.quadraticCurveTo(t * rx * 1.07, 0.018, t * rx * 0.9, 0.042); g.fillStyle = L.face ?? FACE; g.fill(); inkS(g);
   });
 }
 /** hats: anchor = head centre (same frame as the head texture) */
