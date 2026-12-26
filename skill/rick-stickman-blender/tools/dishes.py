@@ -81,6 +81,18 @@ def mug(R, seed, r=.046, h=.095):
     lathe(R, [(0, .012), (r * .84, .012), (r * .84, .016), (0, .0161)], sbl.principled(f'tea{seed}', '#5a3414', rough=.1))
 
 
+def mould(R, rnd, at, q):
+    """a living Penicillium colony: a velvet blue-green dome with a white fringe and threads running out over the jelly. q: radius of the velvet"""
+    ball = lambda d, col: R._add(sbl.sphere('s', r=(d, d, d * .8), mat=ml.get('plaster', col, 'myc' + col[1:], rough=.95), seg=8, rings=5), (0, 0, 0), (0, 0, 0))   # a few hundred of them: keep each light
+    for n, lo, hi, high, size, cols in ((34, 1.0, 1.45, .02, .085, ('#e9efe0',)), (46, .62, 1.05, .14, .15, ('#b9d3c2', '#8fbaa6')), (48, .25, .7, .34, .16, ('#4f8f7c', '#69a58c')), (20, 0, .3, .5, .15, ('#2f6660', '#3d7b6e'))):
+        for _ in range(n):
+            a, d = rnd.uniform(0, 6.3), q * rnd.uniform(lo, hi); o = ball(q * size * rnd.uniform(.7, 1.25), rnd.choice(cols))
+            o.location = (at[0] + d * math.cos(a), at[1] + d * math.sin(a), at[2] + q * high * rnd.uniform(.6, 1.2))
+    for k in range(26):
+        a = k * math.tau / 26 + rnd.uniform(-.1, .1); L = q * rnd.uniform(.3, .75); o = R._add(sbl.sphere('s', r=(L, q * .022, q * .022), mat=ml.get('plaster', '#e9efe0', 'mycthread', rough=1.0), seg=8, rings=4), (0, 0, 0), (0, 0, 0))
+        o.location = (at[0] + (q * 1.25 + L * .7) * math.cos(a), at[1] + (q * 1.25 + L * .7) * math.sin(a), at[2] + q * .02); o.rotation_euler = (0, 0, a)
+
+
 def culture(R, seed, r=.092, grown=1.0, ring=False):
     """a lab dish: clear glass, jelly, flat colonies, a furry patch, a loose lid a little bigger than the base. ring: the patch is big and nothing grows round it, and the lid is off"""
     rnd = random.Random(seed); g = ml.get('glass', '#e6f4f6', 'glassware'); S = Skin('#d6a044')
@@ -89,9 +101,10 @@ def culture(R, seed, r=.092, grown=1.0, ring=False):
         a, d = rnd.uniform(0, 6.3), .44 * rnd.random() ** .5; cx, cy, q = .5 + d * math.cos(a), .5 + d * math.sin(a), rnd.uniform(.015, .045) * grown
         if not (ring and math.hypot(cx - x, cy - y) < .33 + q): S.blob(cx, cy, q, rnd.choice(('#f1e2b0', '#e8c96a', '#fff2c9')), .9, rnd)
     if not ring: x, y = rnd.uniform(.3, .7), rnd.uniform(.3, .7)
-    for k in range(3): S.blob(x, y, (.15 - .045 * k) * grown * (1.25 if ring else 1), ('#cfd6b8', '#7f9a5a', '#4f6e3c')[k], .95, rnd, .35, .3)
+    for k in range(1 if ring else 3): S.blob(x, y, (.15 - .045 * k) * grown * (1.1 if ring else 1), ('#cfd6b8', '#7f9a5a', '#4f6e3c')[k], .95, rnd, .35, .3)
     lathe(R, [(0, 0), (r * .94, 0), (r * .96, .022), (r * .93, .022), (r * .91, .004), (0, .004)], g)
-    lathe(R, [(0, .004), (r * .89, .004), (r * .89, .010)] + [(r * k / 9, .010) for k in range(8, 0, -1)] + [(0, .0101)], S.material(f'agar{seed}', .25))   # rings: light is stored per corner, a bare fan shades like pie slices
+    lathe(R, [(0, .004), (r * .89, .004), (r * .89, .010)] + [(r * k / 9, .010) for k in range(8, 0, -1)] + [(0, .0101)], S.material(f'agar{seed}', .1))   # rings: light is stored per corner, a bare fan shades like pie slices
+    if ring: mould(R, rnd, ((x - .5) * 1.78 * r, (y - .5) * 1.78 * r, .010), .17 * r * grown); lathe(R, [(0, .0092), (r * .892, .0092), (r * .892, .0145), (r * .878, .0135), (r * .862, .0102), (0, .0093)], g)   # the jelly climbs the glass
     if not ring: lathe(R, [(0, .0255), (r * .985, .0255), (r * .99, .010), (r * 1.02, .010), (r * 1.015, .029), (0, .029)], g)
 
 

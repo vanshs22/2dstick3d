@@ -78,7 +78,7 @@ def bench(R, rnd):
 
 def tiles(R, rnd):
     """glazed tiles with real joints, two rows of green trim on top"""
-    glaze = [_m('ceramic', c, 'tile' + c[1:], rough=.12) for c in ('#d9d8c4', '#cfd2bc', '#e2ddca', '#c6cdb8')]; trim = _m('ceramic', '#3f6a55', 'tiletrim', rough=.12); grout = _m('plaster', '#8d8a78', 'grout')
+    glaze = [_m('ceramic', c, 'tile' + c[1:], rough=.12) for c in ('#d9d8c4', '#cfd2bc', '#e2ddca', '#c6cdb8')]; trim = _m('ceramic', '#3f6a55', 'tiletrim', rough=.12); grout = _m('plaster', '#b7b59f', 'grout')
     x0, x1, z0, z1 = -2.38, .66, TOP, 1.50; R.box((x1 - x0, .012, z1 - z0), ((x0 + x1) / 2, Y - .006, (z0 + z1) / 2), grout)
     tw, th, n = .152, .0725, 0
     while z0 + n * (th + .004) + th < z1 - .06:
@@ -124,7 +124,7 @@ def window(R, rnd):
 def town(R):
     """the street seen from an upper floor: brick houses with tiled roofs and chimneys, a sky behind them"""
     import assets_lib as al
-    for i, c in enumerate(('#f6cfa0', '#eddcc0', '#cfe0ec', '#a8cbe6', '#86b2dc')): R.box((18.0, .03, 1.7), (-.9, Y + 16.0, .2 + i * 1.7), _lit(f'sky{i}', c, .9))
+    for i, c in enumerate(('#ffd29a', '#f6e2bc', '#b4d8f6', '#7fbcf2', '#549ae8')): R.box((18.0, .03, 1.7), (-.9, Y + 16.0, .2 + i * 1.7), _lit(f'sky{i}', c, .9))
     for n, (x, y, z, w, wall, roof, fl) in enumerate(((-4.9, 14.4, -3.4, 4.2, '#a8604a', '#5f5468', 2), (-.7, 15.0, -3.9, 4.0, '#c9a27a', '#8a4434', 2), (3.4, 14.2, -3.2, 3.9, '#8f4a38', '#6a3a30', 2), (-2.6, 19.5, -2.0, 4.6, '#b98a72', '#77708e', 2), (2.2, 20.5, -2.4, 4.8, '#c49c90', '#8f6a78', 2))):
         o = al.build('house', name=f'town{n}', w=w, d=3.0, h=2.7, floors=fl, wall='brick', wall_col=wall, roof_col=roof, seed=n + 2); o.parent = R.root; o.location = (x, y, z)
 
@@ -176,6 +176,15 @@ def paperwork(R, x, y, z, rnd):
     for i in range(5): R.box((.26, .19, .006), (x + rnd.uniform(-.012, .012), y + rnd.uniform(-.012, .012), z + .003 + i * .0065), _m('paper', rnd.choice(('#ddd0ac', '#e8dcc0', '#cfc09a')), f'note{i}'), rot=(0, 0, rnd.uniform(-.2, .2)), bevel=.001)
 
 
+def pendant(R, x, y, z, k=1.0, top=3.4, green='#1f4a3a'):
+    """an enamel factory shade on a cord: painted outside, cream inside, a warm bulb tucked under it; z = the rim"""
+    br = _m('metal', '#c99a48', 'brass', rough=.3)
+    _lathe(R, [(r * k, h * k) for r, h in ((0, .150), (.045, .146), (.105, .118), (.165, .062), (.208, .012), (.215, 0), (.205, 0), (.196, .014), (.155, .058), (.098, .106), (.04, .134), (0, .136))], _m('ceramic', green, 'enamel' + green[1:], rough=.16), (x, y, z), 36)
+    _lathe(R, [(r * k, h * k) for r, h in ((0, .132), (.04, .130), (.096, .102), (.150, .055), (.192, .012), (.19, .012), (.146, .052), (.093, .098), (0, .128))], _lit('shadein', '#ffe3b4', .55), (x, y, z), 36)
+    _lathe(R, [(r * k, h * k) for r, h in ((0, .150), (.036, .150), (.036, .19), (.022, .215), (0, .216))], br, (x, y, z), 20)
+    R.sph(.042 * k, (x, y, z + .05 * k), _lit('bulb', '#ffd9a0', 2.2)); _rod(R, (x, y, z + .2 * k), (x, y, top), .006, _m('plastic', '#2a2430', 'ink'))
+
+
 def lab_shell(name='lab_shell'):
     R = Rig(name); rnd = random.Random(12); br = _m('metal', '#d0a452', 'brass', rough=.28); tr = _m('wood', '#8a5f3a', 'frame'); ink = _m('plastic', '#2a2430', 'ink')
     bench(R, rnd); tiles(R, rnd); window(R, rnd); town(R); corridor(R); pipes(R); wainscot(R)
@@ -199,5 +208,5 @@ def lab_shell(name='lab_shell'):
         x = s * 2.37; R.box((.035, w, h), (x, y, z), tr, bevel=.012); R.box((.02, w - .08, h - .08), (x - s * .016, y, z), _m('paper', '#e8dcbc', 'chart'))
         for i in range(6): R.box((.006, (w - .2) * rnd.uniform(.4, 1.0), .014), (x - s * .03, y, z - h * .3 + i * h * .11), ink)
     # the lamp over the bench
-    _cc0(R, 'hanging_industrial_lamp', -.42, 4.9, 2.46, 0, height=.94); R.sph(.03, (-.42, 4.9, 2.47), _lit('bulb', '#ffd79a', .7)); _point('lab_lamp', (-.42, 4.9, 2.16), 14, '#ffc98a')
+    pendant(R, -.42, 4.9, 2.42); _point('lab_lamp', (-.42, 4.9, 2.34), 14, '#ffc98a')
     return R.root
