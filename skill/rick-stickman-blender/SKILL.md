@@ -1,9 +1,33 @@
 ---
 name: rick-stickman-blender
-description: Art-directed production workflow for stylised 3D cartoon shorts in Blender (bpy 4.2 / 5.0): scene design spec first, layered environments from 10 scene-independent templates, 18-material library, 12 lighting rigs, camera grammar with composition checks, storyboard schema with a visual event per narration line, deterministic animation, a QA gate system with visual pass, and a shared film spec + GLB catalogue that the Remotion/three.js kit reads. Use for any new story, not only wrong_way.
+description: Art-directed production workflow for stylised 3D cartoon shorts in Blender (bpy 4.2 / 5.0): scene design spec first, layered environments from 10 scene-independent templates, 18-material library, 12 lighting rigs, camera grammar with composition checks, storyboard schema with a visual event per narration line, deterministic animation, a QA gate system with visual pass, and a shared film spec + GLB catalogue that the Remotion/three.js kit reads. Upgraded with structured script+AI director layer (beat tags mapped to camera), inked hybrid Grease Pencil / mesh-outline stickman characters that cast real shadows, and detailed EEVEE 3D backgrounds with secondary FX. Use for any new story, not only wrong_way.
 ---
 
 # rick-stickman-blender: plan first, build in layers, gate every stage
+
+**Upgraded workflow (plan points 1-2-3 implemented)**
+
+Every short now follows a strict structure and uses an AI director layer before any generation:
+
+1. **Script writing + AI director layer**
+   - Structure every short as: Hook (0–5 s weird fact/action) → Setup/problem → Experiment or visual metaphor → Reveal → Clear educational payoff.
+   - Tag every beat with purpose: `establish`, `action`, `reaction`, `explanation`, `prop_focus`, `scale`, `payoff`.
+   - The director AI (or rule engine in `studio/auto_direct.py` + `tools/camera_grammar.py`) maps tags to camera choices (see updated `references/DIRECTOR.md` and `references/CAMERA.md`).
+   - Output a timed storyboard (HTML or JSON) with spoken line, character action, camera intent, and caption **before any Blender generation**. Use `tools/storyboard_schema.py` extended with beat tags.
+
+2. **Character design & rigging (inked hybrid)**
+   - Adopt a flat 2.5D Grease Pencil or mesh-outline stickman that sits in 3D space and casts real shadows (approach used by open projects like stickblend and Clara-Vale 3d-stickman-animation).
+   - Base template: white fill + thick black stroke face, simple stick limbs, modular clothing layers (lab coat, safety vest, hard hat, etc.).
+   - Expression library (20–30 moods): fear, smile, spiral eyes, sweat, gritted teeth, open mouth, wink, rage, etc. Implement as GP layers, shape keys, or procedural face draws (extend `tools/character_rig.py` and `sbl.Stick`).
+   - Simple armature or procedural IK for limbs + separate face/expression system so characters stay consistent across shots and episodes.
+   - Clothing and props parented to bones so they move with the body.
+   - Start from or study existing open Grease Pencil stickman rigs and the modular system in stickblend (hats, outfits, 30 facial moods, procedural poses). Current `character_rig.py` is the base; upgrade to hybrid inked for reference quality.
+
+3. **3D backgrounds & objects**
+   - Build or procedurally generate key environments: desert (displaced sand plane + PBR or stylized shader), lattice towers, indoor rooms, pipelines with loops, props (gauges, wrist displays, blueprints, nets, vehicles). Extend `tools/scene_templates.py`, `tools/env_assets.py`, `tools/assets_lib.py`.
+   - Use EEVEE with strong sun + fill lights, contact shadows, and basic materials so the 3D reads as detailed and semi-realistic while characters stay flat-inked (see `tools/lighting_rigs.py` + EEVEE settings).
+   - Asset library or parametric generators so the skill can spawn “tower + net + parking lot” or “desert + looped pipeline + truck” from story tags.
+   - Secondary elements: sweat drops, flying papers, oil geysers, breathing loops — simple particle or animated GP/mesh FX timed to narration (add to `tools/animation_lib.py` or new FX module).
 
 The kit's own cast cards are the characters (`tools/kit_cast.py`, `film_spec/wrong_way_cast`); everything else is built by these tools. Every instruction below names a tool that exists and runs.
 
