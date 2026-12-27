@@ -49,6 +49,8 @@ LAYOUT = {
     'mountain': _R(era='any', theme='bright_day', line=((0, 0), (6, 60)), stage=(0.5, 9.0), bounds=(-14, 14, -10, 40, .3, 16), ext=True),
     'beach': _R(era='any', theme='bright_day', line=((0, 0), (-3, 50)), stage=(0.5, 8.0), bounds=(-12, 12, -9, 22, .3, 12), ext=True),
     'farm': _R(era='any', theme='warm_afternoon', line=((0, 0), (0, 40)), stage=(0.6, 9.0), bounds=(-9, 9, -9, 26, .3, 12), ext=True),
+    'desert': _R(era='any', theme='bright_day', line=((0, 0), (0, 50)), stage=(0.5, 8.0), bounds=(-12, 12, -9, 30, .3, 16), ext=True),
+    'drop_tower': _R(era='today', theme='bright_day', line=((0, 0), (0, 40)), stage=(0.0, 8.0), bounds=(-12, 12, -14, 30, .3, 22), ext=True),
     'factory': _R(era='1900s', theme='factory_daylight', key_scale=.5, line=((0, 2), (0, 32)), stage=(0, 9.0), bounds=(-6.0, 6.0, 1.2, 33, .3, 5.8), ext=False),
     'exhibition_hall': _R(era='1850s', theme='hall_daylight', line=((0, 0), (0, 40)), stage=(0, 14.0), bounds=(-9.0, 9.0, -7, 38, .3, 13), ext=False),
 }
@@ -369,7 +371,53 @@ def exhibition_hall(ctx, d=42.0, w=20.0, trim='#b5483a', iron='#e9dcb8', accent=
     ctx.roots.append(R.root); ctx.layers['main_structures'] += 1; ctx.layers['background'] += 1; _sun(ctx, (-.55, .42, -.72), 4.6, '#fff0d4', 1.0)
 
 
-BUILD = dict(street_1900s=street_1900s, street_modern=street_modern, station=station, mountain=mountain, beach=beach, farm=farm, factory=factory, exhibition_hall=exhibition_hall)
+def desert(ctx):
+    """dunes, an oil pipeline with a tall expansion loop and a pressure gauge, rocks: the pipeline runs away from the camera beside the stage"""
+    import materials_lib as ml, assets_lib as al, env_assets as ea
+    def fn(x, y): k = min(1.0, max(0.0, (math.hypot(x, y - 8) - 9) / 14)); return k * (1.6 * math.sin(x * .11 + y * .045) ** 2 + 1.1 * _n2(x, y, .045)) + .04 * math.sin(x * 2.2 + 2 * _n2(x, y, .2))
+    m = [ml.get('sand', '#e3bd7e', region='sand'), ml.get('sand', '#d2a566', region='dune')]
+    terrain('land', -100, 100, -30, 150, fn, m, lambda x, y, z, s: 0, step=1.0)
+    R = ea.Rig('pipeline'); steel = ml.get('metal', '#b9bfc4', region='pipe'); dark = ml.get('metal', '#3a3f44', region='flange')
+    X = 3.2; P = [(X, -8, .7), (X, 6, .7), (X, 10.5, .7), (X, 11, 1.2), (X, 11, 3.6), (X, 11.6, 4.2), (X, 13.4, 4.2), (X, 14, 3.6), (X, 14, 1.2), (X, 14.5, .7), (X, 20, .7), (X, 60, .7)]
+    ea.tube(R, P, .28, steel, seg=16)
+    for y in (-4, 1, 6, 17, 23, 29, 36, 44, 52): R.cyl(.36, .12, (X, y, .7), dark, 'y', seg=20); ea._bar(R, (X, y + .6, 0), (X, y + .6, .5), .09, dark)
+    R.cyl(.05, .5, (X, 8.6, 1.2), dark, 'z', seg=8); R.cyl(.3, .1, (X - .02, 8.6, 1.6), dark, 'x', seg=28); R.cyl(.25, .02, (X - .08, 8.6, 1.6), ml.get('plaster', '#f6f2e6', region='dial'), 'x', seg=28); ea._bar(R, (X - .1, 8.6, 1.6), (X - .1, 8.75, 1.74), .012, ml.get('metal', '#c8402f', region='needle'))
+    ctx.roots.append(R.root)
+    ctx.layers['midground'] += len(al.scatter(['rock'], (-16, 16, -4, 40), 40, avoid=lambda x, y: -3.5 < x < 4.5 and y < 24, seed=5, scale=(.3, 1.1), ground_z=fn)); ctx.layers['terrain'] += 1; ctx.layers['main_structures'] += 1; ctx.ground_fn = fn
+
+
+def drop_tower(ctx):
+    """a steel lattice drop tower with a top platform, a catch net under it, a parking lot with lamp posts"""
+    import materials_lib as ml, env_assets as ea, sbl
+    sbl.plane('ground', size=(500, 500), loc=(0, 100, -.02), mat=ml.get('concrete', '#8d8a82', region='yard')); sbl.plane('lot', size=(34, 30), loc=(0, 8, .0), mat=ml.get('asphalt', '#55585e', region='asphalt'))
+    for i in range(-5, 6):
+        for y in (-1, 21): sbl.box('bay', size=(.1, 4.0, .01), loc=(i * 2.7, y, .012), mat=ml.get('plaster', '#e8e4d8', region='paint'))
+    R = ea.Rig('tower'); red = ml.get('metal', '#c8452f', region='tower'); white = ml.get('metal', '#e9e6de', region='tower_w'); cy, H, b, t, n = 14.0, 18.0, 2.6, 1.3, 9
+    at = lambda sx, sy, k: (sx * (b + (t - b) * k / n), cy + sy * (b + (t - b) * k / n), H * k / n); C = ((-1, -1), (1, -1), (1, 1), (-1, 1))
+    for k in range(n):
+        mt = red if k % 2 == 0 else white
+        for i, (sx, sy) in enumerate(C):
+            ux, uy = C[(i + 1) % 4]; ea._bar(R, at(sx, sy, k), at(sx, sy, k + 1), .09, mt); ea._bar(R, at(sx, sy, k + 1), at(ux, uy, k + 1), .05, mt); ea._bar(R, at(sx, sy, k), at(ux, uy, k + 1), .04, mt); ea._bar(R, at(ux, uy, k), at(sx, sy, k + 1), .04, mt)
+    R.box((3.8, 3.8, .2), (0, cy, H + .1), white)
+    for sx, sy in C: ea._bar(R, (sx * 1.85, cy + sy * 1.85, H), (sx * 1.85, cy + sy * 1.85, H + 1.1), .04, red)
+    for i, (sx, sy) in enumerate(C): ux, uy = C[(i + 1) % 4]; ea._bar(R, (sx * 1.85, cy + sy * 1.85, H + 1.1), (ux * 1.85, cy + uy * 1.85, H + 1.1), .04, red)
+    ctx.roots.append(R.root)
+    N = ea.Rig('net'); cord = ml.get('fabric', '#e8b23a', region='net'); w, ny, z = 3.4, 8.0, 1.9; sag = lambda u, v: z - .7 * (1 - u * u) * (1 - v * v)
+    P = lambda u, v: (u * w, ny + v * 2.6, sag(u, v))
+    for i in range(13):
+        a = -1 + i / 6
+        for j in range(12): b0, b1 = -1 + j / 6, -1 + (j + 1) / 6; ea._bar(N, P(a, b0), P(a, b1), .012, cord, seg=5); ea._bar(N, P(b0, a), P(b1, a), .012, cord, seg=5)
+    for sx in (-1, 1):
+        for sy in (-1, 1): ea._bar(N, (sx * w, ny + sy * 2.6, 0), (sx * w, ny + sy * 2.6, z + .1), .08, red)
+    ctx.roots.append(N.root)
+    for x, y in ((-8, 4), (8, 4), (-8, 18), (8, 18)):
+        L = ea.Rig('lamp_post'); ea._bar(L, (x, y, 0), (x, y, 5), .07, ml.get('metal', '#3a3f44', region='flange')); L.box((.6, .25, .12), (x - .25 * (1 if x > 0 else -1), y, 5), ml.get('metal', '#3a3f44', region='flange')); ctx.roots.append(L.root)
+    ctx.layers['terrain'] += 1; ctx.layers['main_structures'] += 2; ctx.layers['supporting_structures'] += 4; ctx.ground_fn = lambda x, y: 0.0
+
+
+BUILD = dict(desert=desert, drop_tower=drop_tower, street_1900s=street_1900s, street_modern=street_modern, station=station, mountain=mountain, beach=beach, farm=farm, factory=factory, exhibition_hall=exhibition_hall)
+
+
 def build(ctx, kind, **o):
     import env_assets, forest_lib; env_assets.register()   # forest_lib registers the organic trees over the old lollipop ones
     if kind in ROOMS: R = dict(ROOMS[kind]); R.update(o); room(ctx, R)

@@ -2,6 +2,9 @@
 
 `tools/scene_templates.py`: `build(spec)` then `shoot(spec, ctx, out_dir)`. A template is a workflow with expected layers, never a story. Ten templates: exterior, interior, roadside, village, forest, railway, industrial, vehicle_interior, vehicle_exterior, character_interaction. `film_spec/validation/make_specs.py` writes six working specs (copy one).
 
+## Places for films
+`tools/env_builders.py` (`ENVS`). Blender builds the set, three.js draws it. `desert` and `drop_tower` are fully procedural (no downloads). Preview: `<bpy python> scenes/env_preview.py <kind> <out prefix>` writes a low and a high still.
+
 ## Scene design spec (before any modelling)
 `design`: purpose, mood, layers (one line per layer). Then `theme` (a lighting rig), `seed`, `assets` (kind, at, yaw, opts, subject, clear), `veg`, `cover`, `ridge_opts`, `characters`, `subjects` (boxes the cameras must frame), `shots`.
 
