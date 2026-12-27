@@ -2,7 +2,7 @@
     python3 studio/tale.py <form.py>            -> story.py beside it (or every fault, each with what to write instead)
     python3 studio/tale.py --rows               the parts of a story and the sequences, printed from the code
 The form is references/START_HERE.md. Rules come from ten Rick's Clips Shorts: a strange fact, a question by a third, it gets worse, "You see," the reason, the answer at two thirds, an end that says the beginning again."""
-import json, os, pprint, re, sys
+import html, json, os, pprint, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(HERE, '..', 'tools')]
 import sequences as sq
 from story_intel import GENERIC, spoken
@@ -92,6 +92,7 @@ def check(T, places=None):
     k = sum(sq.CUTS[r['scene']] for r in R); sec = tot / 215 * 60 + .25 * len(R)
     if k * 60 / sec > 22: E.append(f"{k} pictures in about {sec:.0f} s: at most {int(sec * 22 / 60)}. danger, discover, turned and hurry have two each: swap one for at_work or one_take")
     if k * 60 / sec < 10: E.append(f'{k} pictures in about {sec:.0f} s: too few')
+    E += [f"row {i + 1}: tag='{r['tag']}' is not one of {', '.join(CAMERA)}" for i, r in enumerate(R) if r.get('tag') and r['tag'] not in CAMERA]
     if T.get('direct'): E += direct(T)
     W.append(f'{tot} words, about {sec:.0f} s, {k} pictures, question at {at("question"):.0%}, answer at {at("answer"):.0%}, {join:.0%} joined sentences'); return E, W
 
@@ -123,7 +124,7 @@ def direct(T):
 def movie(T):
     """form -> the pieces of a film module"""
     names = {k: v.get('name', k) for k, v in T['roles'].items()}; first = T['rows'][0]['say']; F = [dict(id=k, **(v if isinstance(v, dict) else dict(text=v[0], source=v[1], status='verified', confidence=(v[2] if len(v) > 2 else 'medium')))) for k, v in T['facts'].items()]
-    [f.setdefault('status', 'verified') for f in F]; brief = dict(title=T['title'], topic=T.get('topic', T['title']), kind=T.get('kind', 'invention'), year=T['year'], region=T['region'], rules=3, duration_s=0, voice=dict(dict(speed=1.12, pause_stop=.2, lead=.08, tail=.45), **T.get('voice', {})), logline=T.get('logline', first), hook_material=dict(contradiction=first), visual_hooks=dict(contradiction=True), facts=F, reconstructions=T.get('invented', ['Places, clothes and small gestures are invented.']), joke=T['joke'], mood=T.get('mood', 'playful'), parts=[r['part'] for r in T['rows']])
+    [f.setdefault('status', 'verified') for f in F]; brief = dict(title=T['title'], topic=T.get('topic', T['title']), kind=T.get('kind', 'invention'), year=T['year'], region=T['region'], rules=3, duration_s=0, voice=dict(dict(speed=1.0, pause_stop=.2, lead=.08, tail=.45), **T.get('voice', {})), logline=T.get('logline', first), hook_material=dict(contradiction=first), visual_hooks=dict(contradiction=True), facts=F, reconstructions=T.get('invented', ['Places, clothes and small gestures are invented.']), joke=T['joke'], mood=T.get('mood', 'playful'), parts=[r['part'] for r in T['rows']])
     B, S = [], []
     for i, r in enumerate(T['rows']):
         b = dict(r, i=i, kind=T['places'][pl := r.get('place') or (pl if i else next(iter(T['places'])))]['kind'], names={**names, **{k: k for p in T['places'].values() for k in p.get('things', {})}}); b['hit'] = 'break_' if b.get('hit') == 'break' else b.get('hit'); shots = sq.SEQ[r['scene']][2](b); shots[0].setdefault('transition', r.get('join') or ('dissolve' if i and r['energy'] < 5 else 'cut' if i else None)); shots = [{k: v for k, v in s.items() if v is not None} for s in shots]
@@ -132,10 +133,32 @@ def movie(T):
     return dict(BRIEF=brief, SCRIPT=S, ROLES={k: {q: w for q, w in v.items() if q != 'name'} for k, v in T['roles'].items()}, PLACES={n: {**p, 'opts': {'night': True, **p.get('opts', {})}} if p['kind'] == 'factory' and p.get('light') in ('night', 'dramatic_interior', 'candle') else p for n, p in T['places'].items()}, BEATS=B)
 
 
+# one purpose per beat, and the camera the target spec prefers for it
+CAMERA = dict(establish='high-angle long shot or push', action='tracking / follow', reaction='slow push-in, medium close-up', explanation='medium shot or cutaway to a diagram', prop_focus='close-up or push on the object', scale='high-angle long shot or push', payoff='pull-back or elevated view of the result')
+BY_PART = dict(setup='establish', you_see='explanation', answer='payoff', echo='payoff')
+BY_SCENE = dict(odd_object='prop_focus', alone='prop_focus', how_it_works='explanation', crowd='scale', pull_reveal='scale', turned='reaction', discover='reaction', says='reaction', one_take='establish', loop_end='payoff', last_look='payoff')
+def tag(r): return r.get('tag') or BY_PART.get(r['part']) or BY_SCENE.get(r['scene'], 'action')
+
+
+def storyboard(T, M):
+    """timed rows to read before anything is built. Times are estimates from word count until the voice is recorded"""
+    t, out = 0.0, []
+    for i, (r, b) in enumerate(zip(T['rows'], M['BEATS'])):
+        d = wc(r['say']) / 180 * 60 + .2
+        cam = ', then '.join(f"{s.get('size', '?')} {s.get('move', 'push')}" for s in b['shots'])
+        out.append(dict(row=i + 1, t0=round(t, 2), t1=round(t + d, 2), tag=tag(r), spoken=r['say'], action=r['shows'], expression=r.get('face', ''), camera_planned=cam, camera_wanted=CAMERA[tag(r)], caption=r['say'])); t += d
+    return out
+
+
+def sheet(rows):
+    K = list(rows[0]); e = lambda v: html.escape(str(v))
+    return '<!doctype html><meta charset="utf-8"><title>Storyboard</title><style>body{font:14px sans-serif}table{border-collapse:collapse}td,th{border:1px solid #999;padding:6px;vertical-align:top}</style><table><tr>' + ''.join(f'<th>{k}</th>' for k in K) + '</tr>' + ''.join('<tr>' + ''.join(f'<td>{e(r[k])}</td>' for k in K) + '</tr>' for r in rows) + '</table>'
+
+
 def write(form):
     import auto_direct; T = auto_direct.load(os.path.abspath(form)).TALE; E, W = check(T)
     if E: print(f'THE FORM IS NOT READY: {len(E)} thing{"s" * (len(E) > 1)} to change'); [print(f'  {i + 1}. {e}') for i, e in enumerate(E)]; return None
-    out = os.path.join(os.path.dirname(os.path.abspath(form)), 'story.py'); M = movie(T); open(out, 'w').write(f'"""Written by studio/tale.py from {os.path.basename(form)}: change the form, not this file."""\n' + '\n'.join(f'{k} = ' + pprint.pformat(v, width=220, sort_dicts=False) for k, v in M.items()) + '\n'); print(*W); print('energy  ' + ' '.join('▁▂▄▆█'[r['energy'] - 1] for r in T['rows'])); print('wrote', out); return out
+    out = os.path.join(os.path.dirname(os.path.abspath(form)), 'story.py'); M = movie(T); open(out, 'w').write(f'"""Written by studio/tale.py from {os.path.basename(form)}: change the form, not this file."""\n' + '\n'.join(f'{k} = ' + pprint.pformat(v, width=220, sort_dicts=False) for k, v in M.items()) + '\n'); print(*W); print('energy  ' + ' '.join('▁▂▄▆█'[r['energy'] - 1] for r in T['rows'])); B = storyboard(T, M); d = os.path.dirname(out); json.dump(B, open(os.path.join(d, 'storyboard.json'), 'w'), indent=1); open(os.path.join(d, 'storyboard.html'), 'w').write(sheet(B)); print('wrote', out, 'and storyboard.html'); return out
 
 
 if __name__ == '__main__':

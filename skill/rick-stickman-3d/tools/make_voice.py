@@ -6,7 +6,7 @@
 #   start_s is where the sentence's speech really starts in voice.wav (silence trimmed to 5 ms before it), the truth word times are held to.
 import json, subprocess, wave, sys, numpy as np, os
 story, OUT = sys.argv[1], sys.argv[2]; LEAD = float(sys.argv[3]) if len(sys.argv) > 3 else 0.35; GAP = float(sys.argv[4]) if len(sys.argv) > 4 else 0.2
-LS = os.environ.get('PIPER_LENGTH', '0.86')   # piper's own speaking rate (not a time stretch): ryan-high at 0.86 speaks ~3.5 words/s, the references' 3.5-3.9
+LS = os.environ.get('PIPER_LENGTH', '1.0')   # the voice is never sped up or slowed down
 BEAT = 0.45   # references: no pause reaches 0.5 s (research P003)
 SR = 48000; MODEL = os.environ.get('PIPER_MODEL', '')
 if not os.path.exists(MODEL): sys.exit('make_voice: set PIPER_MODEL to the piper voice .onnx (e.g. en_US-ryan-high.onnx); got "' + MODEL + '"')

@@ -77,6 +77,12 @@ def test_a_reason_ends_on_a_face_and_a_dark_factory_is_dark():
     P = tale.movie(form('otis'))['PLACES']; assert P['warehouse']['opts']['night'] and 'night' not in P['hall'].get('opts', {})
 
 
+def test_every_row_has_one_tag_and_a_place_in_the_storyboard():
+    import auto_direct
+    T = auto_direct.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'film_spec', 'ice_pop', 'form.py')).TALE; B = tale.storyboard(T, tale.movie(T))
+    assert len(B) == len(T['rows']) and all(r['tag'] in tale.CAMERA and r['camera_planned'] for r in B) and all(a['t1'] <= b['t0'] + .01 for a, b in zip(B, B[1:])) and '<table>' in tale.sheet(B)
+
+
 if __name__ == '__main__':
     F = [v for k, v in list(globals().items()) if k.startswith('test_')]
     for f in F: f(); print('ok', f.__name__)

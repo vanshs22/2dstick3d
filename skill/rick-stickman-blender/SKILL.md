@@ -43,6 +43,10 @@ Every short now follows a strict structure and uses an AI director layer before 
    5. FFmpeg post: burn captions, mix audio, color grade lightly, export vertical 1080×1920 (or target aspect).
    6. Critic / QC pass (optional second agent) checking framing, timing, readability, subject framing, no sudden jolts.
 
+**What the code does today** (the four points above are the target, not all built):
+- Built: captions are Poppins ExtraBold, white with black outline; the voice is never sped up or slowed (a line that does not fit is a fault); every form row gets one beat tag (`tag=` overrides); `studio/tale.py` writes `storyboard.json` and `storyboard.html` beside `story.py` before anything is built, with estimated times.
+- Not built: tags do not yet choose the camera (the storyboard shows planned against wanted); mesh-outline characters, the larger expression set, new environments and secondary FX. High angles stay limited to 17 degrees while people are flat cards.
+
 The kit's own cast cards are the characters (`tools/kit_cast.py`, `film_spec/wrong_way_cast`); everything else is built by these tools. Every instruction below names a tool that exists and runs.
 
 ## Default route for a new film (three.js pictures, no Blender render)

@@ -1,6 +1,6 @@
 """final_check: watch and hear the story before a single second of film is drawn.
     python3 studio/final_check.py <film dir> <stills dir> <out dir> --voice-model x.onnx --earshot <python with earshot> [--film drawn.mp4] [--no-measure]
-1 voice      every line spoken (piper), fitted to its time; a line that must be rushed or stretched too far is a fault of the script
+1 voice      every line spoken (piper), fitted to its time; never sped or slowed: a line that does not fit its time is a fault of the script
 2 sound      sound_mix.py: every sound event made, placed, mixed
 3 animatic   the approved stills at their real lengths, joined as the shot list says, words on screen, full sound -> animatic.mp4. With --film the drawn video takes the place of the stills -> film.mp4
 4 panel      PANEL_TIMELINE.md for ten viewers who know nothing (rick-stickman-3d/references/VIEWER_PANEL.md), and the hook checks that need no viewer
@@ -9,6 +9,7 @@ Writes final_check.json; exit 1 on a fault. It cannot say that the film is good:
 import math, json, os, re, subprocess, sys, wave
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '../../..')); FPS = 30; SR = 48000
+FONTS = os.path.join(ROOT, '.claude/skills/rick-clips-shorts/templates/public/fonts')
 TENSE = re.compile(r"[?!]|\b(never|only|why|how|first|last|secret|truth|nobody|every|accident|mistake|insult|lie|cut|killed|died|ordered|own|against)\b", re.I)
 def sh(*a, **k): r = subprocess.run(list(map(str, a)), capture_output=True, text=True, **k); return r
 def ff(*a): r = sh('ffmpeg', '-y', '-loglevel', 'error', *a); assert r.returncode == 0, r.stderr[-900:]
@@ -33,8 +34,8 @@ def voice(N, model, out, total, film):
             if abs(np.log(best / (n['t1'] - n['t0']))) < .08: break
         os.replace(cut + '.best', cut); L = best
         k = L / (n['t1'] - n['t0'])
-        if not .74 < k < 1.28: faults.append(f"line {n['i'] + 1} ({' '.join(n['text'].split()[:4])} ...): spoken in {L:.1f} s, has {n['t1'] - n['t0']:.1f} s: {'cut words' if k > 1 else 'let it breathe or add a beat'}")
-        ff('-i', cut, '-af', f"atempo={min(2, max(.5, k)):.4f},highpass=f=75,acompressor=threshold=-20dB:ratio=2:attack=8:release=120", p)
+        if not .74 < k <= 1.02: faults.append(f"line {n['i'] + 1} ({' '.join(n['text'].split()[:4])} ...): spoken in {L:.1f} s, has {n['t1'] - n['t0']:.1f} s: {'cut words' if k > 1 else 'let it breathe or add a beat'}")
+        ff('-i', cut, '-af', f"highpass=f=75,acompressor=threshold=-20dB:ratio=2:attack=8:release=120", p)
         with wave.open(p) as w: a = np.frombuffer(w.readframes(w.getnframes()), '<i2') / 32768
         i = int(n['t0'] * SR); a = a[:len(bus) - i]; bus[i:i + len(a)] += a; [os.remove(q) for q in (cut, p) if os.path.exists(q)]
     with wave.open(f'{out}/voice.wav', 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(bus, -1, 1) * 32767).astype('<i2').tobytes())
@@ -50,7 +51,7 @@ def words(N, out):
             if g and (w is None or len(g) == 3 or sum(len(x['w']) for x in g) + len(w['w']) > 15 or re.search(r'[,.;:!?]$', g[-1]['w'])): L.append([g[0]['t0'], g[-1]['t1'], ' '.join(x['w'] for x in g).strip(',.;:')]); g = []
             w and g.append(w)
     for a, b in zip(L, L[1:]): a[1] = b[0] if b[0] - a[1] < .35 else a[1]
-    open(f'{out}/words.ass', 'w').write('[Script Info]\nPlayResX: 1080\nPlayResY: 1920\n[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,OutlineColour,BackColour,Bold,Outline,Shadow,Alignment,MarginL,MarginR,MarginV\nStyle: W,DejaVu Sans,64,&H00FFFFFF,&H00101010,&H80000000,1,5,2,2,60,60,430\n[Events]\nFormat: Layer,Start,End,Style,Text\n' + ''.join(f'Dialogue: 0,{t(a)},{t(b)},W,{x}\n' for a, b, x in L))
+    open(f'{out}/words.ass', 'w').write('[Script Info]\nPlayResX: 1080\nPlayResY: 1920\n[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,OutlineColour,BackColour,Bold,Outline,Shadow,Alignment,MarginL,MarginR,MarginV\nStyle: W,Poppins ExtraBold,120,&H00FFFFFF,&H00000000,&H80000000,0,9,2,2,60,60,430\n[Events]\nFormat: Layer,Start,End,Style,Text\n' + ''.join(f'Dialogue: 0,{t(a)},{t(b)},W,{x}\n' for a, b, x in L))
 
 
 XF = dict(dissolve='fade', dip_black='fadeblack', dip_white='fadewhite', flash='fadewhite', whip='smoothleft', wipe='wipeleft')   # match, smash, jump and cut are straight cuts: the pictures and the sound carry them
@@ -76,7 +77,7 @@ def animatic(S, stills, out, total, film=None):
     for i, s in enumerate(S): d = round((s['start'] + s['duration']) * FPS) / FPS - round(s['start'] * FPS) / FPS + (D if i + 1 < len(S) and S[i + 1]['transition'] in XF else 0); k0 = round(s['start'] * FPS); k1 = round((s['start'] + s['duration']) * FPS); cut = f"setpts=PTS-STARTPTS,trim=end_frame={k1 - k0},tpad=stop_mode=clone:stop_duration={D},trim=end_frame={math.ceil(d * FPS - .001)}," if film else ''; a += ['-ss', f'{max(0, k0 - .5) / FPS:.4f}', '-t', f'{(k1 - k0 + 1) / FPS:.4f}', '-i', film] if film else ['-loop', 1, '-framerate', FPS, '-t', f'{d:.4f}', '-i', f"{stills}/{s['id']}.png"]; f.append(f'[{i}:v]{cut}scale=1080:1920:flags=lanczos,setsar=1,format=yuv420p{f",tpad=start=1:start_mode=clone" if i and s["transition"] in XF else ""},settb=1/{FPS}[p{i}]')
     cur = 'p0'
     for i, s in enumerate(S[1:], 1): t = round(s['start'] * FPS) / FPS; f.append(f'[{cur}][p{i}]xfade=transition={XF[s["transition"]]}:duration={D + 1 / FPS:.4f}:offset={t - 1 / FPS:.4f}[q{i}]' if s['transition'] in XF else f'[{cur}][p{i}]concat=n=2:v=1:a=0,settb=1/{FPS}[q{i}]'); cur = f'q{i}'
-    f.append(f"[{cur}]{grade(film) + ',' if film else ''}ass={out}/words.ass[v]"); ff(*a, '-i', f'{out}/mix.wav', '-filter_complex', ';'.join(f), '-map', '[v]', '-map', f'{len(S)}:a', '-c:v', 'libx264', '-preset', 'medium' if film else 'veryfast', '-crf', 18 if film else 19, '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-t', f'{total:.3f}', f'{out}/{name}.mp4'); return f'{out}/{name}.mp4'
+    f.append(f"[{cur}]{grade(film) + ',' if film else ''}ass={out}/words.ass:fontsdir={FONTS}[v]"); ff(*a, '-i', f'{out}/mix.wav', '-filter_complex', ';'.join(f), '-map', '[v]', '-map', f'{len(S)}:a', '-c:v', 'libx264', '-preset', 'medium' if film else 'veryfast', '-crf', 18 if film else 19, '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-t', f'{total:.3f}', f'{out}/{name}.mp4'); return f'{out}/{name}.mp4'
 
 
 def standing(video):
