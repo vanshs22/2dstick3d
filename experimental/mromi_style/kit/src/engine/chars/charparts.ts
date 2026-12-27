@@ -630,8 +630,9 @@ export function hatTex(who: Who, view: View): PartTex | null {
 
 // ---------- face layers (shared by everybody; anchor = their own centre) ----------
 export type Expr = 'neutral' | 'happy' | 'fake' | 'sad' | 'smirk' | 'worried' | 'surprised' | 'closed' | 'wink' | 'angry' | 'smug' | 'tired' | 'proud'
-  | 'rage' | 'grin' | 'shock';   // FACES: peak-only expressions (teeth grid / big open mouth) - the defaults are small asymmetric mouths
-type EyeK = 'dot' | 'happy' | 'wide' | 'half' | 'closed' | 'wink' | 'tired' | 'blink' | 'lid';
+  | 'rage' | 'grin' | 'shock'
+  | 'dizzy' | 'fear' | 'gritted' | 'scream' | 'laugh' | 'pain' | 'determined' | 'suspicious' | 'sleepy';   // FACES: peak-only expressions (teeth grid / big open mouth) - the defaults are small asymmetric mouths
+type EyeK = 'dot' | 'happy' | 'wide' | 'half' | 'closed' | 'wink' | 'tired' | 'blink' | 'lid' | 'spiral' | 'pin';
 type BrowK = 'flat' | 'up' | 'high' | 'worried' | 'angry' | 'smirk';
 export type MouthK = 'line' | 'smile' | 'grin' | 'teeth' | 'frown' | 'smirk' | 'o' | 'wavy' | 'pant' | 'grit';
 // FACES: RC default = lidded deadpan eye + thick angled brow + small (10-15 % HW) asymmetric mouth; teeth grids only for rage / fake / grin
@@ -640,6 +641,9 @@ export const EXPR: Record<Expr, {e: EyeK; b: BrowK; m: MouthK}> = {
   sad: {e: 'dot', b: 'worried', m: 'frown'}, smirk: {e: 'half', b: 'smirk', m: 'smirk'}, worried: {e: 'wide', b: 'worried', m: 'wavy'},
   surprised: {e: 'wide', b: 'high', m: 'o'}, closed: {e: 'closed', b: 'flat', m: 'smile'}, wink: {e: 'wink', b: 'smirk', m: 'smirk'},
   angry: {e: 'lid', b: 'angry', m: 'frown'}, smug: {e: 'half', b: 'smirk', m: 'smile'}, tired: {e: 'tired', b: 'worried', m: 'pant'}, proud: {e: 'lid', b: 'up', m: 'smirk'},
+  dizzy: {e: 'spiral', b: 'worried', m: 'wavy'}, fear: {e: 'pin', b: 'worried', m: 'wavy'}, gritted: {e: 'wide', b: 'worried', m: 'grit'},
+  scream: {e: 'pin', b: 'high', m: 'pant'}, laugh: {e: 'happy', b: 'high', m: 'grin'}, pain: {e: 'closed', b: 'worried', m: 'grit'},
+  determined: {e: 'lid', b: 'angry', m: 'line'}, suspicious: {e: 'half', b: 'angry', m: 'line'}, sleepy: {e: 'closed', b: 'flat', m: 'o'},
   rage: {e: 'dot', b: 'angry', m: 'grit'}, grin: {e: 'wide', b: 'up', m: 'grin'}, shock: {e: 'wide', b: 'high', m: 'teeth'},
 };
 export type Vis = 'M' | 'A' | 'E' | 'O';
@@ -654,6 +658,9 @@ export function eyesTex(k: EyeK, q = 0): PartTex {
       g.beginPath();
       if (kk === 'dot') { ell(g, x, 0, 0.019, 0.027); g.fillStyle = INK; g.fill(); g.beginPath(); g.arc(x - 0.006, -0.01, 0.0055, 0, 7); g.fillStyle = '#fff'; g.fill(); }
       else if (kk === 'wide') { ell(g, x, 0, 0.034, 0.038); fillInk(g, '#fff', 0.008); g.beginPath(); g.arc(x + px, 0.004, 0.014, 0, 7); g.fillStyle = INK; g.fill(); g.beginPath(); g.arc(x + px - 0.004, -0.001, 0.004, 0, 7); g.fillStyle = '#fff'; g.fill(); }
+      else if (kk === 'spiral' || kk === 'pin') { ell(g, x, 0, 0.034, 0.038); fillInk(g, '#fff', 0.008); g.beginPath();
+        if (kk === 'pin') { g.arc(x, 0.002, 0.007, 0, 7); g.fillStyle = INK; g.fill(); }
+        else { for (let i = 0; i <= 60; i++) { const a = i * 0.26 * s, r = 0.0005 * i; i ? g.lineTo(x + r * Math.cos(a), r * Math.sin(a)) : g.moveTo(x, 0); } g.lineWidth = 0.005; g.strokeStyle = INK; g.stroke(); } }
       else if (kk === 'lid') { // FACES: RC deadpan - tall black oval, flat upper lid cutting across the top third, lid bar tilts down toward the nose
         g.save(); g.beginPath(); g.moveTo(x - 0.05, -0.006 + s * 0.002); g.lineTo(x + 0.05, -0.006 - s * 0.002); g.lineTo(x + 0.05, 0.06); g.lineTo(x - 0.05, 0.06); g.closePath(); g.clip();
         g.beginPath(); ell(g, x, 0.004, 0.0205, 0.03); g.fillStyle = INK; g.fill(); g.restore();

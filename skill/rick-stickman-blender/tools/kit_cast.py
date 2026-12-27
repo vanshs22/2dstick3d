@@ -15,10 +15,10 @@ CAST = {   # who = kit character id; cast = era / outfit / body (kit castparts.t
 }
 ACT = {'run': 'run', 'stand': 'talk', 'walk': 'walk', 'sit_drive': 'sit_chair', 'hold_hand': 'point', 'reach': 'point', 'point': 'point', 'phone': 'think', 'recoil': 'shrug'}   # kit ActName (rig.tsx ACTS): it has no idle and no reach
 KIT_ACTS = set('idle walk talk push point cross flex shrug slump bounce cheer tired tiredWalk pull wink lookSide think present proud eureka wave run crouch kneel dig carry lean step_up sit_ground sit_chair sit_desk sit_lean_back sit_side'.split())
-KIT_EXPR = set('neutral happy fake sad smirk worried surprised closed wink angry smug tired proud rage grin shock'.split())
+KIT_EXPR = set('neutral happy fake sad smirk worried surprised closed wink angry smug tired proud rage grin shock dizzy fear gritted scream laugh pain determined suspicious sleepy'.split())
 def act_of(a): return ACT.get(a) or (a if a in KIT_ACTS else 'talk')
 def expr_of(e): return EXPR.get(e) or (e if e in KIT_EXPR else 'neutral')
-EXPR = {'fearful': 'shock', 'thinking': 'worried', 'neutral': 'neutral', 'surprised': 'surprised', 'angry': 'angry', 'happy': 'happy', 'smug': 'smug', 'worried': 'worried'}
+EXPR = {'fearful': 'fear', 'thinking': 'worried', 'neutral': 'neutral', 'surprised': 'surprised', 'angry': 'angry', 'happy': 'happy', 'smug': 'smug', 'worried': 'worried'}
 SEAT_TOP = 0.45   # kit seat height used for the dump; Blender lowers the card group by it onto the real seat
 
 def view_of(pos, yaw, cam):
