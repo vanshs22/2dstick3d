@@ -1,6 +1,6 @@
 ---
 name: rick-stickman-blender
-description: Art-directed production workflow for stylised 3D cartoon shorts in Blender (bpy 4.2 / 5.0): scene design spec first, layered environments from 10 scene-independent templates, 18-material library, 12 lighting rigs, camera grammar with composition checks, storyboard schema with a visual event per narration line, deterministic animation, a QA gate system with visual pass, and a shared film spec + GLB catalogue that the Remotion/three.js kit reads. Upgraded with structured script+AI director layer (beat tags mapped to camera), inked hybrid Grease Pencil / mesh-outline stickman characters that cast real shadows, and detailed EEVEE 3D backgrounds with secondary FX. Use for any new story, not only wrong_way.
+description: Art-directed production workflow for stylised 3D cartoon shorts in Blender (bpy 4.2 / 5.0): scene design spec first, layered environments from 10 scene-independent templates, 18-material library, 12 lighting rigs, camera grammar with composition checks, storyboard schema with a visual event per narration line, deterministic animation, a QA gate system with visual pass, and a shared film spec + GLB catalogue that the Remotion/three.js kit reads. Upgraded with structured script+AI director layer (beat tags mapped to camera), inked hybrid Grease Pencil / mesh-outline stickman characters that cast real shadows, detailed EEVEE 3D backgrounds with secondary FX, voice/sound/captions pipeline (TTS + forced alignment + bold outlined captions), and full end-to-end workflow. Use for any new story, not only wrong_way.
 ---
 
 # rick-stickman-blender: plan first, build in layers, gate every stage
@@ -28,6 +28,20 @@ Every short now follows a strict structure and uses an AI director layer before 
    - Use EEVEE with strong sun + fill lights, contact shadows, and basic materials so the 3D reads as detailed and semi-realistic while characters stay flat-inked (see `tools/lighting_rigs.py` + EEVEE settings).
    - Asset library or parametric generators so the skill can spawn “tower + net + parking lot” or “desert + looped pipeline + truck” from story tags.
    - Secondary elements: sweat drops, flying papers, oil geysers, breathing loops — simple particle or animated GP/mesh FX timed to narration (add to `tools/animation_lib.py` or new FX module).
+
+4. **Voice, sound & captions**
+   - TTS with energetic, clear delivery (ElevenLabs, local models, or similar). Never speed the voice.
+   - Forced alignment (Whisper or equivalent) to get precise word timings for captions and animation.
+   - Caption style matching references: bold white fill, thick black outline/stroke, bottom-center, sized for mobile (Poppins ExtraBold or similar ≥ 90 px at 1080 wide), timed tightly to speech (phrase or word-level). Hidden after last word.
+   - Mix: narration primary, light music under (ducked), SFX for falls, geysers, doors, impacts, etc. Keep dialogue clear. Target -14 LUFS.
+
+5. **End-to-end pipeline**
+   1. Topic → script + beat tags + timed narration.
+   2. Generate storyboard.html / JSON with camera intents, character actions, captions.
+   3. Python episode script builds Blender scene: 3D environment, placed GP/mesh characters with expressions, keyed camera paths, secondary FX.
+   4. Render stills for review → full EEVEE sequence.
+   5. FFmpeg post: burn captions, mix audio, color grade lightly, export vertical 1080×1920 (or target aspect).
+   6. Critic / QC pass (optional second agent) checking framing, timing, readability, subject framing, no sudden jolts.
 
 The kit's own cast cards are the characters (`tools/kit_cast.py`, `film_spec/wrong_way_cast`); everything else is built by these tools. Every instruction below names a tool that exists and runs.
 
