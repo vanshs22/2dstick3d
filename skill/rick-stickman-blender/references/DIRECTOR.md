@@ -1,5 +1,31 @@
 # Direct a film: what to show, when to move, how it is acted
 
+**Upgraded AI director layer (plan point 1)**
+
+Every short follows this structure:
+- Hook (0–5 s): weird fact/action
+- Setup/problem
+- Experiment or visual metaphor
+- Reveal
+- Clear educational payoff
+
+Tag every beat with one purpose: `establish`, `action`, `reaction`, `explanation`, `prop_focus`, `scale`, `payoff`.
+
+The director (rule engine in `studio/auto_direct.py` + `tools/camera_grammar.py`) maps tags to camera choices (AI chooses by beat; validate no jolts, subject stays framed):
+
+| Beat type | Preferred camera move |
+|---|---|
+| Establish / scale | Aerial / high-angle long shot or push |
+| Action (fall, race, tracking) | Tracking / follow + slight dynamic |
+| Reaction / emphasis | Slow push-in or medium close-up |
+| Explanation | Medium shot or cutaway to diagram / blueprint overlay |
+| Prop focus | Close-up or push on object |
+| Payoff / reveal | Pull-back or elevated view of result |
+
+Choose among: Push-in / pull-out (dolly), Tracking / follow, Pan / tilt, High angle / low angle / worm’s-eye, Continuous long take vs. motivated cut, Slight zoom (focal length change) for emphasis without physical move, Camera constraint to a path or subject bone. The AI receives the beat tags + story context and picks + parameterizes the move (speed, easing, FOV).
+
+Output a timed storyboard (JSON or HTML via `tools/storyboard_schema.py`) with: spoken line, character action, camera intent (tag), caption, before any Blender generation.
+
 Numbers marked (R) are measured on ten Rick's Clips Shorts (`.claude/skills/ricks-clips-check/research`). Numbers marked (J) are our own judgement: test them, do not treat them as facts.
 
 ## 1. The one rule
