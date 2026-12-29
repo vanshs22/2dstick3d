@@ -1,0 +1,122 @@
+[
+ {
+  "row": 1,
+  "t0": 0.0,
+  "t1": 4.53,
+  "tag": "action",
+  "spoken": "The ice pop was invented by a boy who forgot to clean up.",
+  "action": "the boy stirs a red drink with a stick",
+  "expression": "happy",
+  "camera_planned": "MWS push",
+  "camera_wanted": "tracking / follow",
+  "caption": "The ice pop was invented by a boy who forgot to clean up."
+ },
+ {
+  "row": 2,
+  "t0": 4.53,
+  "t1": 9.07,
+  "tag": "establish",
+  "spoken": "He was eleven. He stirred himself a soda, got bored, and wandered off.",
+  "action": "the boy walks off and leaves the glass behind",
+  "expression": "tired",
+  "camera_planned": "EWS push",
+  "camera_wanted": "high-angle long shot or push",
+  "caption": "He was eleven. He stirred himself a soda, got bored, and wandered off."
+ },
+ {
+  "row": 3,
+  "t0": 9.07,
+  "t1": 13.93,
+  "tag": "action",
+  "spoken": "So how does a forgotten drink end up in every freezer in the world?",
+  "action": "the boy runs off to play",
+  "expression": "happy",
+  "camera_planned": "MWS track, then MCU push",
+  "camera_wanted": "tracking / follow",
+  "caption": "So how does a forgotten drink end up in every freezer in the world?"
+ },
+ {
+  "row": 4,
+  "t0": 13.93,
+  "t1": 19.13,
+  "tag": "action",
+  "spoken": "That night, the cold came down like a hammer. Nobody came back for the glass.",
+  "action": "the soda stands liquid in the dark yard",
+  "expression": "",
+  "camera_planned": "MS none",
+  "camera_wanted": "tracking / follow",
+  "caption": "That night, the cold came down like a hammer. Nobody came back for the glass."
+ },
+ {
+  "row": 5,
+  "t0": 19.13,
+  "t1": 22.33,
+  "tag": "action",
+  "spoken": "By morning, the stick was stuck. He tugged. Nothing.",
+  "action": "the boy tugs at the frozen stick",
+  "expression": "worried",
+  "camera_planned": "MWS push",
+  "camera_wanted": "tracking / follow",
+  "caption": "By morning, the stick was stuck. He tugged. Nothing."
+ },
+ {
+  "row": 6,
+  "t0": 22.33,
+  "t1": 27.2,
+  "tag": "explanation",
+  "spoken": "You see, freezing water grips wood like glue. The stick had become a handle.",
+  "action": "the ice holds the stick tight and the boy points at it",
+  "expression": "surprised",
+  "camera_planned": "MS push",
+  "camera_wanted": "medium shot or cutaway to a diagram",
+  "caption": "You see, freezing water grips wood like glue. The stick had become a handle."
+ },
+ {
+  "row": 7,
+  "t0": 27.2,
+  "t1": 31.4,
+  "tag": "payoff",
+  "spoken": "So he pulled, and the whole drink came out in one piece.",
+  "action": "the boy pulls at the stick with both hands",
+  "expression": "grin",
+  "camera_planned": "LOW push, then MCU push",
+  "camera_wanted": "pull-back or elevated view of the result",
+  "caption": "So he pulled, and the whole drink came out in one piece."
+ },
+ {
+  "row": 8,
+  "t0": 31.4,
+  "t1": 35.27,
+  "tag": "action",
+  "spoken": "Then he did what any boy would do: he licked it.",
+  "action": "the boy licks the ice on the stick",
+  "expression": "happy",
+  "camera_planned": "MCU push",
+  "camera_wanted": "tracking / follow",
+  "caption": "Then he did what any boy would do: he licked it."
+ },
+ {
+  "row": 9,
+  "t0": 35.27,
+  "t1": 40.8,
+  "tag": "reaction",
+  "spoken": "Years later, he named it after himself. His children had a better idea: \"It's Pop's sicle!\"",
+  "action": "his son speaks up beside his sister",
+  "expression": "grin",
+  "camera_planned": "TWO push, then MCU push",
+  "camera_wanted": "slow push-in, medium close-up",
+  "caption": "Years later, he named it after himself. His children had a better idea: \"It's Pop's sicle!\""
+ },
+ {
+  "row": 10,
+  "t0": 40.8,
+  "t1": 45.33,
+  "tag": "payoff",
+  "spoken": "Every freezer in the world: all because one boy forgot to clean up.",
+  "action": "the boy stirs a red drink with a stick",
+  "expression": "happy",
+  "camera_planned": "MWS push",
+  "camera_wanted": "pull-back or elevated view of the result",
+  "caption": "Every freezer in the world: all because one boy forgot to clean up."
+ }
+]

@@ -91,6 +91,12 @@ def test_a_leaning_body_keeps_its_hand_on_the_thing():
         for x in (-.4, .4): dr = 1 if x > 0 else -1; d = dict(hands={'R': [x, 0, .7]}, roll=roll); (px, pz, _), = kc.hand_points(d, [0, 0, 0], [0, -3, 1], 1.0, dr).values(); t = math.radians(roll) * dr; got = (px * math.cos(t) + pz * math.sin(t), -px * math.sin(t) + pz * math.cos(t)); assert math.dist(got, (x, .7)) < .001, (roll, x, got)   # tipped as Cast.place and export_shots tip it
 
 
+def test_every_row_has_one_tag_and_a_place_in_the_storyboard():
+    import auto_direct
+    T = auto_direct.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'film_spec', 'ice_pop', 'form.py')).TALE; B = tale.storyboard(T, tale.movie(T))
+    assert len(B) == len(T['rows']) and all(r['tag'] in tale.CAMERA and r['camera_planned'] for r in B) and all(a['t1'] <= b['t0'] + .01 for a, b in zip(B, B[1:])) and '<table>' in tale.sheet(B)
+
+
 if __name__ == '__main__':
     F = [v for k, v in list(globals().items()) if k.startswith('test_')]
     for f in F: f(); print('ok', f.__name__)

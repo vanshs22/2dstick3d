@@ -11,7 +11,7 @@ for i, (t, a, b) in enumerate(w):
     if a >= sec: break
     end = min(b + 0.12, w[i + 1][1] if i + 1 < len(w) else b + 0.3, sec)
     t = t.replace("'", "\u2019").replace(':', '\\:').replace('%', '\\%')
-    parts.append(f"drawtext=fontfile='{font}':text='{t}':fontsize=52:fontcolor=white:borderw=7:bordercolor=black:shadowcolor=black@0.5:shadowx=2:shadowy=3:x=(w-text_w)/2:y=h*0.70:enable='between(t,{a:.3f},{end:.3f})'")
+    parts.append(f"drawtext=fontfile='{font}':text='{t}':fontsize=90:fontcolor=white:borderw=9:bordercolor=black:shadowcolor=black@0.5:shadowx=2:shadowy=3:x=(w-text_w)/2:y=h*0.70:enable='between(t,{a:.3f},{end:.3f})'")
 import os
 grade = os.environ.get('MUX_EQ', "selectivecolor=greens='0.15 0.30 0.35 0.10':yellows='0 0.10 0.25 0':correction_method=relative,eq=brightness=-0.07:contrast=1.14:saturation=1.05")   # the Blender frames measured brightness 148 / contrast 172 / saturation 0.38; the references sit at 60-129 / 165-201 / 0.31-0.57
 print('[0:v]' + (grade + ',' if grade else '') + ','.join(parts) + '[v]')
