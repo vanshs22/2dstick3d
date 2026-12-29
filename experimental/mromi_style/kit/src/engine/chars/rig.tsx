@@ -680,6 +680,8 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
   const roots = c.bg ? null : rootTrack(), sec = roots ? secAngles((g) => { const q = roots(g, c.who, c.seed) ?? c.p; return q[0] * Math.cos(yaw) - q[2] * Math.sin(yaw); }, f, dir) : null;
   const side = view === 'side', back = view === 'back', sg = side ? 1 : -1, Z = ZT[view];
   // ---- textures (cached)
+  // how far a limb of the tall cast bows, from how bent its joint is: three steps, so few textures are drawn
+  const bow = (bend: number) => TALL ? Math.round(Math.max(-1, Math.min(1, -bend / 1.0)) * 2) / 2 * 0.016 : 0;
   const thigh = limbTex('leg', SK.T), shin = limbTex('shin', SK.S),   /* SHAPE: tapered lower segments */ foot = footTex(side ? 'side' : 'front', L.shoe ?? '#2a1d1a', L.outfit === 'dress');
   const ua = limbTex(big ? 'bigU' : 'arm', SK.UA, FACE), fa = limbTex(big ? 'bigF' : 'fore', SK.FA, FACE);
   const ex = EXPR[p.expr], eyeK = p.blink && ex.e !== 'closed' && ex.e !== 'happy' ? (ex.e === 'wink' ? 'wink' : 'blink') : ex.e;
@@ -689,9 +691,9 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
   const torsoRot = -p.lean + p.tilt;
   const leg = (l: Leg, s: number, x: number, z: number, far: boolean) => (
     <group position={[x, 0, z]} rotation={[0, 0, s * l[0]]}>
-      <IF t={thigh} sy={1 - l[3]} far={far} />
+      <IF t={TALL ? limbTex('leg', SK.T, FACE, bow(s * l[1])) : thigh} sy={1 - l[3]} far={far} />
       <group position={[0, -SK.T * (1 - l[3]), 0]} rotation={[0, 0, s * l[1]]}>
-        <IF t={shin} far={far} />
+        <IF t={TALL ? limbTex('shin', SK.S, FACE, bow(s * l[1])) : shin} far={far} />
         <group position={[0, -SK.S, 0]} rotation={[0, 0, -s * (l[0] + l[1]) + s * l[2]]}><IF t={foot} far={far} z={0.0002} /></group>
       </group>
     </group>);
@@ -699,9 +701,9 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
     const ht = handTex(hand, big, FACE), ft = fingersTex(hand, big, FACE), comp = -(torsoRot + s * (a[0] + a[1] + a[2]));
     return (
       <group position={[x, SK.SY * p.tsy + p.sh, z]} rotation={[0, 0, s * a[0]]}>
-        <IF t={ua} sy={st} far={far} />
+        <IF t={TALL && !big ? limbTex('arm', SK.UA, FACE, bow(s * a[1])) : ua} sy={st} far={far} />
         <group position={[0, -SK.UA * st, 0]} rotation={[0, 0, s * a[1]]}>
-          <IF t={fa} sy={st} far={far} />
+          <IF t={TALL && !big ? limbTex('fore', SK.FA, FACE, bow(s * a[1])) : fa} sy={st} far={far} />
           <group position={[0, -SK.FA * st, 0]} rotation={[0, 0, s * a[2]]}>
             <IF t={ht} far={far} z={0.0004} />
             {ft && <IF t={ft} far={far} z={0.0009} />}
@@ -759,7 +761,7 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
                   ? (side ? [-0.9] : [-1, 1]).map((k) => <group key={k} position={[rx * 0.98 * k, -ry * 0.1, -0.0025]} rotation={[0, 0, sec.hair]}><Part p={hairTex(c.who)} /></group>)
                   : <group position={[side ? -rx * 0.3 : rx * 0.12, ry * 0.88, -0.0025]} rotation={[0, 0, -sec.hair]}><Part p={hairTex(c.who)} /></group>)}
                 {/* FACES: 3/4 turn - features slide up to ~0.16 m*turn toward the look side and compress; eyes sit low and close under the brows */}
-                {!back && <group position={[(hv === 'side' ? 0.12 : 0.16) * turn * hk, p.lookY * hk, 0.002]} scale={[hk * (1 - 0.22 * Math.min(1, Math.abs(turn))), hk, 1]}>
+                {!back && <group position={[(hv === 'side' ? 0.12 : quarter ? 0.07 : 0.16) * turn * hk, p.lookY * hk, 0.002]} scale={[hk * (1 - 0.22 * Math.min(1, Math.abs(turn))), hk, 1]}>
                   <Part p={eyesTex(eyeK, p.look * 2.2)} x={p.look * 0.024} y={-0.004} z={0.001} />
                   <Part p={browsTex(ex.b)} x={p.look * 0.014} y={0.066 + p.brow} z={0.0015} />
                   <Part p={mouthTex(ex.m, p.vis)} x={p.look * 0.016 + (hv === 'side' ? 0.012 : 0)} y={-0.112} z={0.001} sx={p.ms?.[0]} sy={p.ms?.[1]} />

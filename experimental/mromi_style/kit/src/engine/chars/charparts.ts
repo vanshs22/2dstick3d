@@ -9,7 +9,7 @@ export const INK = '#241726';
 // ---------- skeleton (metres, adult, before Look.scale) ----------
 // film proportions (cast `tall`): about 3.5 heads, legs 1.4 heads long. Older films and videos keep the short build
 export const TALL = !!(getInputProps() as any)?.tall;
-export const HEAD = TALL ? 0.86 : 1;   // the head is drawn as before and shown this much smaller
+export const HEAD = TALL ? 0.84 : 1;   // the head is drawn as before and shown this much smaller
 const BUILD = {
   T: 0.18, S: 0.18, FH: 0.035,          // FACES: thigh, shin, ankle height - legs ~0.8 head heights (RC 0.6-0.9; was 0.30/0.29 = 1.3-1.6)
   HX: 0.06,                             // hip half spacing (front view; narrower body)
@@ -19,9 +19,9 @@ const BUILD = {
   RX: 0.258, RY: 0.252,                 // FACES: head radii - white ball, h:w ~0.96 after SHAPES (RC 0.9-1.05)
   TOP: 0.56, BOT: 0.075,                // body top above hips / bottom below hips
 };
-export const SK: typeof BUILD = TALL ? {...BUILD, T: 0.30, S: 0.30, FH: 0.04, NECK: 0.50, SY: 0.385, UA: 0.235, FA: 0.22, TOP: 0.57} : BUILD;
+export const SK: typeof BUILD = TALL ? {...BUILD, T: 0.33, S: 0.33, FH: 0.04, BOT: 0.03, NECK: 0.50, SY: 0.385, UA: 0.235, FA: 0.22, TOP: 0.57} : BUILD;
 /** FACES: leg length removed vs the old rig (m) - in-car seats and props that sat on the old hip height move up/down by this */
-export const LEG_DROP = TALL ? -0.01 : 0.23;
+export const LEG_DROP = TALL ? -0.07 : 0.23;
 /** ENGINE v1.1: props sized to the short-legged cast. Shopping cart scale (handle 1.0 m -> 0.65 m, just above the hips; heads stay above the basket) */
 export const CART_K = 0.65;
 /** FACES: every head is an unlit near-white ball (RC #fcf7f4, luma 0.97-1.0); Look.skin is kept for big bare arms only */
@@ -301,12 +301,17 @@ export type InkFill = ReturnType<typeof primTex>;
 /** a limb segment hanging DOWN from its pivot (length len). kinds: arm / leg / bigU (strong upper arm) / bigF */
 // SHAPE: limbs taper toward the extremity (thigh 32->28 mm, shin 28->23, upper arm 27->23, forearm 23->19); widths match at the joints
 const LIMB_W: Record<string, [number, number]> = {leg: [0.032, 0.028], shin: [0.028, 0.023], arm: [0.027, 0.023], fore: [0.023, 0.019], bigU: [0.095, 0.08], bigF: [0.082, 0.062]};
-export function limbTex(kind: 'arm' | 'fore' | 'leg' | 'shin' | 'bigU' | 'bigF', len: number, skin = '#f2d6bd'): InkFill {
+export function limbTex(kind: 'arm' | 'fore' | 'leg' | 'shin' | 'bigU' | 'bigF', len: number, skin = '#f2d6bd', bow = 0): InkFill {
   const [w, w1] = LIMB_W[kind];
   const col = kind === 'bigU' || kind === 'bigF' ? skin : LIMB;
   const ps: Prim[] = [{t: [0, 0, 0, len, w, w1]}];
+  if (bow) {   // a gentle curve instead of a ruled stick: a tapered quadratic bend, round at both ends
+    const at = (u: number): Pt => [2 * u * (1 - u) * bow * 2, u * len], L: Pt[] = [], R: Pt[] = [];
+    for (let i = 0; i <= 10; i++) { const u = i / 10, [x, y] = at(u), dx = 2 * (1 - 2 * u) * bow * 2, d = Math.hypot(dx, len), nx = len / d, ny = -dx / d, h = (w + (w1 - w) * u) / 2; L.push([x + nx * h, y + ny * h]); R.unshift([x - nx * h, y - ny * h]); }
+    ps.splice(0, 1, {p: [...L, ...R]}, {c: [0, 0, w / 2]}, {c: [0, len, w1 / 2]});
+  }
   if (kind === 'bigU') ps.push({e: [0.012, len * 0.45, 0.058, 0.08, 0]});   // biceps bulge
-  const t = primTex(`limb:${kind}:${len.toFixed(3)}:${col}`, ps, col, LIMB_INK, [-w, -w / 2, w + 0.06, len + w / 2]);
+  const t = primTex(`limb:${kind}:${len.toFixed(3)}:${col}${bow ? ':b' + bow.toFixed(3) : ''}`, ps, col, LIMB_INK, [-w - Math.abs(bow), -w / 2, w + 0.06, len + w / 2]);
   if (kind === 'bigU') { // rolled cream sleeve over the shoulder end (drawn into the fill layer)
     const k2 = `limb:bigU:${len.toFixed(3)}:${col}:sleeve`;
     const f = t.fill; t.fill = mk(k2, f.w, f.h, f.ax, f.ay, 900, (g) => {
@@ -381,7 +386,7 @@ export function sackFor(who: Who, view: View): Sack {
   }
 }
 export function bodyTex(who: Who, view: View): PartTex {
-  const L = LOOKS[who], {wt, wb} = bodyDims(L, view), top = -SK.TOP, bot = SK.BOT + (L.hem ?? 0), W = Math.max(wt, wb) * 1.3 + 0.1;
+  const L = LOOKS[who], {wt, wb} = bodyDims(L, view), top = -SK.TOP, bot = SK.BOT + (L.hem ?? 0) * (TALL ? 0.3 : 1), W = Math.max(wt, wb) * 1.3 + 0.1;
   const pts = sackPts(top, bot, sackFor(who, view));
   return mk(`body:${who}${lk(who)}:${view}`, W, SK.TOP + bot + 0.1, W / 2, SK.TOP + 0.04, 900, (g) => {
     const P = () => poly(g, pts);
@@ -592,11 +597,11 @@ function quarterTex(who: Who, toward: number): PartTex {
   return mk(`head:${who}${lk(who)}:3q${t}`, rx * 2.8, ry * 3.0, rx * 1.4, ry * 1.6, 1150, (g) => {
     if (L.hairStyle === 'bun') { g.beginPath(); g.arc(-t * rx * 0.4, -ry * 0.98, 0.075 * k, 0, 7); fillInk(g, L.hair); }
     castBehind(g, CH, L, 'side', rx, ry);
+    g.beginPath(); ell(g, -t * rx * 1.02, ry * 0.14, 0.034 * k * ek, 0.048 * k * ek); fillInk(g, L.face ?? FACE, 0.009);   // behind the head, so only its outer half shows
     const hp = headPts(who, 'front', rx, ry).map(([x, y]) => [x * t > 0 ? x * 0.93 : x, y] as [number, number]), P = () => poly(g, hp);
     inkUnder(g, P);
     g.beginPath(); P(); g.fillStyle = L.face ?? FACE; g.fill(); celBand(g, P, 0.03 * t, -0.035, '#ebe7ee'); g.beginPath(); P(); inkS(g);
     g.save(); g.translate(t * rx * 0.16, 0); hairFront(g, L, rx * 0.98, ry); g.restore();
-    g.beginPath(); ell(g, -t * rx * 0.93, ry * 0.14, 0.034 * k * ek, 0.048 * k * ek); fillInk(g, L.face ?? FACE, 0.009);
     g.beginPath(); g.moveTo(t * rx * 0.9, -0.014); g.quadraticCurveTo(t * rx * 1.07, 0.018, t * rx * 0.9, 0.042); g.fillStyle = L.face ?? FACE; g.fill(); inkS(g);
   });
 }
