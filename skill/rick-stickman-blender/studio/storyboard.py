@@ -77,7 +77,7 @@ def build(film, spec):
     W = [x for r in said for x in r['words']]; D = []; md = ['# Storyboard', '']
     for k, s in enumerate(J):
         t0, t1 = s['start'], s['start'] + s['duration']; pics = []
-        frames = [('a', .04), ('b', .96)] if s['beat_intent'] in MOVES else [('', s.get('still', .5))]
+        frames = [('a', .06), ('m', .52), ('b', .94)] if s['beat_intent'] == 'TAKE' else [('a', .04), ('b', .96)] if s['beat_intent'] in MOVES else [('', s.get('still', .5))]   # a long take is shown where it starts, turns and ends
         for tag, at in frames:
             src = os.path.join(film, 'st' + ('_' + tag if tag else ''), s['id'] + '.png')
             if not os.path.exists(src): src, at = os.path.join(film, 'st', s['id'] + '.png'), s.get('still', .5)

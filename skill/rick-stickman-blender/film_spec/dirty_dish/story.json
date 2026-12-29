@@ -8,7 +8,7 @@
     "F1"
    ],
    "quoted_dialogue": false,
-   "text": "A doctor left filthy dishes rotting on his bench for a month."
+   "text": "A doctor left filthy dishes on his bench for a month."
   },
   {
    "beat": "setup",
@@ -26,81 +26,55 @@
     "F2"
    ],
    "quoted_dialogue": false,
-   "text": "But in London in 1928, germs like those could turn a scratch deadly."
+   "text": "But these were lab dishes, crawling with bacteria that could turn a scratch deadly."
   },
   {
    "beat": "return",
    "link": "BUT",
    "facts": [
-    "F1"
-   ],
-   "quoted_dialogue": false,
-   "text": "But when Alexander Fleming came back, one dish looked wrong."
-  },
-  {
-   "beat": "clue",
-   "link": "THEREFORE",
-   "facts": [
+    "F1",
     "F3"
    ],
    "quoted_dialogue": false,
-   "text": "A fuzzy mould had moved in, and all around it the germs would not grow."
+   "text": "Alexander Fleming came back, picked one up, and stopped. A fuzzy mould had moved in. And all around it, nothing would grow."
   },
   {
    "beat": "colleague",
-   "link": "BUT",
-   "facts": [
-    "F4",
-    "F15"
-   ],
-   "quoted_dialogue": true,
-   "text": "The story goes that an old colleague recalled his earlier germ killer: \"That's how you discovered lysozyme.\""
-  },
-  {
-   "beat": "funny",
    "link": "THEREFORE",
    "facts": [
     "F5"
    ],
    "quoted_dialogue": true,
-   "text": "Fleming, they say, just muttered, \"That's funny.\""
+   "text": "An old colleague leaned in. Fleming, they say, just muttered, \"That's funny.\""
   },
   {
-   "beat": "spore",
-   "link": "OPEN_LOOP",
+   "beat": "how",
+   "link": "THEREFORE",
    "facts": [
-    "F6"
+    "F13"
    ],
    "quoted_dialogue": false,
-   "text": "So where did the mould come from? Fleming blamed his open window."
+   "text": "You see, these bacteria wear a tiny wall. The mould's juice stops them building it. So they burst."
   },
   {
-   "beat": "below",
-   "link": "BUT",
+   "beat": "where",
+   "link": "OPEN_LOOP",
    "facts": [
     "F6",
     "F7"
    ],
    "quoted_dialogue": false,
-   "text": "But some say that window stayed shut, and one floor below sat a lab full of mould."
+   "text": "But where did it come from? Some blamed the open window. Others, the mould lab one floor below."
   },
   {
    "beat": "named",
    "link": "THEREFORE",
    "facts": [
-    "F8"
-   ],
-   "quoted_dialogue": false,
-   "text": "He named its juice penicillin and wrote it up in 1929."
-  },
-  {
-   "beat": "dust",
-   "link": "BUT",
-   "facts": [
+    "F8",
     "F9"
    ],
    "quoted_dialogue": false,
-   "text": "But nobody could make enough of it, so for ten years it mostly gathered dust."
+   "text": "Fleming named the juice penicillin. But nobody could make enough. So for ten years, it gathered dust."
   },
   {
    "beat": "oxford",
@@ -110,7 +84,7 @@
     "F10"
    ],
    "quoted_dialogue": false,
-   "text": "Then war came, and a team in Oxford started growing it in bedpans."
+   "text": "Then war came, and a team in Oxford grew it in anything. Even bedpans."
   },
   {
    "beat": "policeman",
@@ -119,16 +93,7 @@
     "F11"
    ],
    "quoted_dialogue": false,
-   "text": "In 1941 they gave it to a dying policeman, and he began to recover."
-  },
-  {
-   "beat": "ran_out",
-   "link": "BUT",
-   "facts": [
-    "F11"
-   ],
-   "quoted_dialogue": false,
-   "text": "But the supply ran out, and he died."
+   "text": "They gave it to a dying policeman. Within days, he was getting better. But they ran out. And he died."
   },
   {
    "beat": "tanks",
@@ -137,16 +102,7 @@
     "F12"
    ],
    "quoted_dialogue": false,
-   "text": "So factories learned to brew it by the tank, and it went on to save millions."
-  },
-  {
-   "beat": "how",
-   "link": "THEREFORE",
-   "facts": [
-    "F13"
-   ],
-   "quoted_dialogue": false,
-   "text": "You see, a germ wears a wall. Penicillin stops it building that wall, so it bursts."
+   "text": "So bedpans became giant tanks, and it saved millions."
   },
   {
    "beat": "warning",
@@ -155,16 +111,7 @@
     "F14"
    ],
    "quoted_dialogue": false,
-   "text": "And Fleming left one warning. Use too little, and germs learn to fight back."
-  },
-  {
-   "beat": "loop",
-   "link": "CALLBACK",
-   "facts": [
-    "F14"
-   ],
-   "quoted_dialogue": false,
-   "text": "So tonight, somewhere, someone takes too little, and something is learning."
+   "text": "But Fleming left one warning. Use too little, and bacteria learn to fight back. And tonight, somewhere, one of them is learning."
   }
  ]
 }

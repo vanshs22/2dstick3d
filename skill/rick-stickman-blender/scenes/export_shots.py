@@ -149,9 +149,16 @@ def moving(ctx, sh, s, out):
             on = [i for i in range(n) if k in F[i]]; r = min(on, key=lambda i: abs(i - mid)); nm = f'KC_{cid}_s{j:03d}'; pk = k[0].lstrip('='); o = bpy.data.objects.new(nm, ctx.cast.mesh(pk)); bpy.context.scene.collection.objects.link(o); o.matrix_world = F[r][k]; o['pk'] = pk; live.append(o); inv = F[r][k].inverted(); names.append(nm); rows.append([F[i].get(k) and C @ F[i][k] @ inv @ Ci for i in range(n)]); r == mid or hidden.append(nm)
         for prop in props: T_ = G[prop.name]; prop.matrix_world = T_[mid]; inv = T_[mid].inverted(); names.append(prop.name); HELD[prop.name] = cid; rows.append([C @ M @ inv @ Ci for M in T_])
         feet[cid] = [[round(x, 4) for x in (*kit(root[i].translation - Vector((0, 0, t['dz'][i]))), t['dz'][i])] for i in range(n)]
+    loose = []
+    for a in sh.get('assets', []):   # things Jolt moves: they fall, break or fly (tools/physics.py)
+        if not a.get('physics'): continue
+        import physics
+        n_ = len(rows[0]) if rows else int(round(s['duration'] * 30)) + 1
+        for j, (o, Ms) in enumerate(physics.drive(getattr(ctx, 'shot_assets', {}).get(a['id'], []), n_, a['physics'], s['duration'])):
+            o.name = f"KCP_{a['id']}{j:03d}_0"; name = o.name[:-2]; inv = o.matrix_world.inverted(); names.append(name); rows.append([C @ M @ inv @ Ci for M in Ms]); loose.append(name)
     bpy.context.view_layer.update()
     if rows: np.array([[[np.nan] * 12 if M is None else [M[a][c] for c in range(4) for a in range(3)] for M in r] for r in rows], 'f4').tofile(os.path.join(out, s['id'] + '.move.bin'))
-    return dict(names=names, who=[n[3:].rsplit('_s', 1)[0] if n.startswith('KC_') else HELD.get(n) for n in names], touch=[c['id'] for c in sh['chars'] if any(not isinstance(v, dict) for v in (c.get('hands') or {}).values())], flat=[c['id'] for c in sh['chars'] if abs(c.get('roll') or 0) > 45], frames=len(rows[0]) if rows else 0, feet=feet, hidden=hidden) if rows else None
+    return dict(names=names, who=[n[3:].rsplit('_s', 1)[0] if n.startswith('KC_') else HELD.get(n) for n in names], touch=[c['id'] for c in sh['chars'] if any(not isinstance(v, dict) for v in (c.get('hands') or {}).values())], flat=[c['id'] for c in sh['chars'] if abs(c.get('roll') or 0) > 45], frames=len(rows[0]) if rows else 0, feet=feet, hidden=hidden, physics=loose) if rows else None
 
 
 def states(sc, ctx, sh, s, out, tmp, eyes):

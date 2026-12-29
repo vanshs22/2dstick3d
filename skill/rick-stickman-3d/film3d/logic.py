@@ -372,6 +372,7 @@ def check(x, only=None):
             elif was is not None: was = {k: mid(P) for k, P in was.items()}
             move = {k: np.linalg.norm(mid(P) - was[k]) for k, P in things.items() if was and k in was}
             held = {k for k, P in things.items() if any(near(P, h, REACH, memo) for h in hands)}
+            held |= {k for k in (m.get('move') or {}).get('physics', []) if k in things}   # Jolt moves it: it may fly, fall and lie where it lands
             falling = {k for k in move if airborne(was[k], mid(things[k]))}
             if prev is None or any(v > STEP for v in move.values()) or len(things) != len(prev):
                 loose = supported(things, fixed, held, falling, memo)

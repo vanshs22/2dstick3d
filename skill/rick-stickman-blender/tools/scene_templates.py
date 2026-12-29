@@ -319,7 +319,9 @@ def stage_shot(spec, ctx, sh, cam):
     if sh.get('see_through'): ml.tune_glass(**(sh['see_through'] if isinstance(sh['see_through'], dict) else {}))   # shooting through glass: reflections must not hide what is behind
     for o in getattr(ctx, 'shot_objs', []): bpy.data.objects.remove(o, do_unlink=True)
     ctx.shot_objs = []; before = set(bpy.data.objects); nr = len(ctx.roots)
-    for a in sh.get('assets', []): put_any(ctx, a)   # the state of a machine in THIS shot (rope whole / cut, doors open / shut)
+    ctx.shot_assets = {}
+    for a in sh.get('assets', []):   # the state of a machine in THIS shot (rope whole / cut, doors open / shut)
+        had = set(bpy.data.objects); put_any(ctx, a); ctx.shot_assets[a['id']] = [o for o in bpy.data.objects if o not in had]
     ctx.shot_objs = [o for o in bpy.data.objects if o not in before]; del ctx.roots[nr:]
     place_characters(ctx, cam, sh.get('chars'))
     return co
