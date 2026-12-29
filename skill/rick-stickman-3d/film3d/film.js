@@ -248,8 +248,9 @@ function lens(s, p, k, n, t = 0) {
   { const d = eye.distanceTo(aim);   // no hand-held drift: the camera moves only the way its beat says
     if (s.shake != null) { const u = (t - s.shake * s.duration) * 30; if (u >= 0 && u < 7) { const h = .012 * d * Math.exp(-u / 30 * 9) * (Math.floor(u) % 2 ? 1 : -1); eye.y += h; aim.y += h * .6; } }   // a slam: seven frames that change sides and die away
     cam.position.copy(eye); cam.lookAt(aim); cam.updateMatrixWorld(); }
-  const F = C ? at(7) : s.focus * eye.distanceTo(aim) / V(s.a.eye).distanceTo(V(s.a.aim)), vh = F * 24.9 / f, dofPx = 24 * THREE.MathUtils.clamp((2.9 - vh) / 1.3, 0, 1),   // width of the blur of the far background, pixels on a 1080 frame: none on a wide, creamy on a close one
-    ap = Math.min(f / 1000 / s.fstop / 2 * 1.6, dofPx / 2 / 540 * F / cam.projectionMatrix.elements[0]), r = Math.sqrt((k + .5) / n) * ap, a = k * 2.39996, x = Math.cos(a) * r, y = Math.sin(a) * r, e = cam.projectionMatrix.elements;
+  const F = C ? at(7) : s.focus * eye.distanceTo(aim) / V(s.a.eye).distanceTo(V(s.a.aim)), vh = F * 24.9 / f, dofPx = M.places[s.place].dof ?? 24 * THREE.MathUtils.clamp((2.9 - vh) / 1.3, 0, 1),   // width of the blur of the far background, pixels on a 1080 frame: none on a wide, creamy on a close one
+    wide = dofPx / 2 / 540 * F / cam.projectionMatrix.elements[0], ap = M.places[s.place].dof != null ? wide : Math.min(f / 1000 / s.fstop / 2 * 1.6, wide), r =   // a miniature world asks for its own blur, past what the lens would give
+     Math.sqrt((k + .5) / n) * ap, a = k * 2.39996, x = Math.cos(a) * r, y = Math.sin(a) * r, e = cam.projectionMatrix.elements;
   cam.position.addScaledVector(new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), x).addScaledVector(new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1), y); cam.updateMatrixWorld(); e[8] += -e[0] * x / F + 2 * (halton(k + 1, 2) - .5) / W; e[9] += -e[5] * y / F + 2 * (halton(k + 1, 3) - .5) / H; cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert(); return {eye, aim, F};
 }
 window.shoot = async (id, t, n, fps = 30) => {   // t: seconds inside the shot

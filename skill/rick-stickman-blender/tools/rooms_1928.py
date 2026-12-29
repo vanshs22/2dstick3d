@@ -304,3 +304,54 @@ def ward_shell(name='ward_shell'):
     tube(R, [(.98 + .024 * i, Y - .08, 2.38 + .1 * abs(math.sin(i * 1.7))) for i in range(11)], .004, _m('ceramic', '#b23a2a', 'fever'), seg=5)
     _point('vial_glow', (vx - .25, vy - .55, 1.3), 26, '#ffae3a', .12); _point('ward_moon', (-1.6, 4.9, 2.6), 38, '#6f8fe0', .35); _point('ward_fill', (.6, 2.2, 2.6), 22, '#8aa0e0', .6)
     return R.root
+
+
+# ---------------------------------------------------------------- inside the dish
+
+def agar_world(name='agar_world', r=1.7):
+    """the inside of a lab dish at the size of a country: wet amber jelly, a tall velvet wall of blue-green mould with the clear ring it keeps round itself,
+    colonies like low hills, the glass rim, and the lab far beyond it as soft shapes of light. Ground level .9"""
+    R = Rig(name); rnd = random.Random(21); n, rings = 96, 30
+    S = dishes.Skin('#c8902e')
+    for _ in range(340): S.blob(rnd.random(), rnd.random(), rnd.uniform(.004, .026), rnd.choice(('#e0ac48', '#b27a20', '#d79b34', '#f0c262')), .75, rnd)
+    S.blob(.66, .72, .26, '#ecc46a', .85, rnd, .5, .2)   # the clear ring: nothing grows, the jelly stays bright
+    jelly = S.material('agar_ground', .07)
+    def hz(x, y): return .9 + .016 * math.sin(x * 4.3 + 1) * math.cos(y * 3.1) + .009 * math.sin((x + y) * 8.7) - .03 * math.exp(-((x - .55) ** 2 + (y - .75) ** 2) * 2.2)
+    V = [(0, 0, hz(0, 0))] + [(r * k / rings * math.cos(i * math.tau / n), r * k / rings * math.sin(i * math.tau / n), hz(r * k / rings * math.cos(i * math.tau / n), r * k / rings * math.sin(i * math.tau / n))) for k in range(1, rings + 1) for i in range(n)]
+    at = lambda k, i: 1 + (k - 1) * n + i % n
+    F = [(0, at(1, i), at(1, i + 1)) for i in range(n)] + [(at(k, i), at(k + 1, i), at(k + 1, i + 1), at(k, i + 1)) for k in range(1, rings) for i in range(n)]
+    o = sbl.mesh_obj('ground', V, F, jelly); L = o.data.uv_layers.new(name='uv')
+    for p in o.data.polygons:
+        for li in p.loop_indices: v = o.data.vertices[o.data.loops[li].vertex_index].co; L.data[li].uv = (v.x / (2 * r) + .5, v.y / (2 * r) + .5)
+    R._add(o, (0, 0, 0), (0, 0, 0))
+    g = _glass(); R.cyl(r * 1.02, .1, (0, 0, .84), g, 'z', seg=96)
+    prof = [(r * 1.035, .86), (r * 1.07, .86), (r * 1.075, 1.17), (r * 1.068, 1.2), (r * 1.052, 1.21), (r * 1.038, 1.2), (r * 1.032, 1.17)]; m, seg = len(prof), 144
+    W = [(q * math.cos(i * math.tau / seg), q * math.sin(i * math.tau / seg), z) for q, z in prof for i in range(seg)]
+    R._add(sbl.mesh_obj('wall', W, [(k * seg + i, k * seg + (i + 1) % seg, ((k + 1) % m) * seg + (i + 1) % seg, ((k + 1) % m) * seg + i) for k in range(m) for i in range(seg)], g), (0, 0, 0), (0, 0, 0))
+    lip = sbl.principled('lipshine', '#ffffff', rough=.05, emit='#fff0d0', emit_strength=.9)
+    tube(R, [(r * 1.052 * math.cos(i * math.tau / 72), r * 1.052 * math.sin(i * math.tau / 72), 1.212) for i in range(73)], .005, lip, seg=6)
+    # the mould: one great velvet colony with its fringe, taller ones crowded at its back
+    dishes.mould(R, rnd, (.6, .82, hz(.6, .82) - .01), .34, fine=7)
+    for dx, dy, q in ((-.22, .22, .2), (.2, .24, .24), (.02, .34, .27), (.32, .02, .17), (-.05, .1, .2)):
+        dishes.mould(R, rnd, (.6 + dx, .82 + dy, hz(.6 + dx, .82 + dy) + q * .12), q, fine=4)
+    stalk = _m('plaster', '#d9e6dc', 'mycstalk'); heads = [_m('plaster', c, 'spore' + c[1:]) for c in ('#3d7b6e', '#69a58c', '#9cc4ae')]
+    for _ in range(70):   # spore stalks stand up out of the velvet, each with its little brush of spores
+        a, d = rnd.uniform(0, 6.3), .42 * rnd.random() ** .5; x, y = .62 + d * math.cos(a), .95 + d * .7 * math.sin(a); h = rnd.uniform(.1, .34) * (1 - d); z = hz(x, y) + .04
+        tip = (x + rnd.uniform(-.04, .04), y + rnd.uniform(-.04, .04), z + h); tube(R, [(x, y, z), (x, y, z + h * .5), tip], .006, stalk, seg=5)
+        for _ in range(5): R._add(sbl.sphere('s', r=(.016, .016, .016), mat=rnd.choice(heads), seg=8, rings=5), (tip[0] + rnd.uniform(-.022, .022), tip[1] + rnd.uniform(-.022, .022), tip[2] + rnd.uniform(0, .03)), (0, 0, 0))
+    cream = [_m('ceramic', c, 'colony' + c[1:], rough=.12) for c in ('#f1e2b0', '#eccd7c', '#f7edd0')]
+    for _ in range(54):
+        a, d = rnd.uniform(0, 6.3), r * .93 * rnd.random() ** .5; x, y = d * math.cos(a), d * math.sin(a); q = rnd.uniform(.028, .095)
+        if math.hypot(x + .2, y + .5) > .6 and math.hypot(x - .6, y - .85) > .72: R._add(sbl.sphere('s', r=(q, q, q * .5), mat=rnd.choice(cream), seg=16, rings=9), (x, y, hz(x, y) + q * .1), (0, 0, 0))
+    for _ in range(90):   # droplets on the jelly
+        a, d = rnd.uniform(0, 6.3), r * .96 * rnd.random() ** .5; x, y = d * math.cos(a), d * math.sin(a); q = rnd.uniform(.006, .016)
+        R._add(sbl.sphere('s', r=(q, q, q * .7), mat=g, seg=8, rings=6), (x, y, hz(x, y) + q * .4), (0, 0, 0))
+    # beyond the glass: the lab, too big and too near the eye's limit to be more than light and shapes
+    warm = [_lit(f'far{i}', c, k) for i, (c, k) in enumerate((('#4a3626', .45), ('#5c6a6a', .5), ('#a9d0f0', .8), ('#ffd08a', 3.0), ('#2a1e16', .35)))]
+    R.box((14, .1, 1.6), (0, 4.6, .5), warm[4]); R.box((14, .1, 2.4), (0, 4.7, 2.4), warm[0])
+    for x in (-2.2, 2.4): R.box((1.5, .1, 1.5), (x, 4.55, 2.45), warm[2]); [R.box((.07, .14, 1.55), (x + s, 4.5, 2.45), warm[4]) for s in (-.75, 0, .75)]
+    for x, h, q in ((-3.3, 1.0, .22), (-1.0, 1.3, .3), (-.3, .8, .18), (.9, 1.1, .24), (1.3, .7, .2), (3.2, 1.2, .28)):
+        _lathe(R, [(0, 0), (q, 0), (q, h * .6), (q * .45, h * .78), (q * .35, h), (0, h)], warm[1], (x, 4.3, 1.25), seg=16)
+    for x, z in ((-1.7, 3.2), (.2, 3.5), (1.9, 3.1), (-3.1, 2.9)): R.sph(.09, (x, 4.2, z), warm[3])
+    _point('dish_key', (-.9, -.7, 2.6), 55, '#ffe2b0', .5); _point('mould_glow', (.55, .5, 1.75), 8, '#bfe8d0', .3); _point('dish_rim', (.3, 2.0, 1.5), 26, '#ffb860', .2)
+    return R.root

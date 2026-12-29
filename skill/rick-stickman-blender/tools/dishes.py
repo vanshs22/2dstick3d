@@ -81,12 +81,12 @@ def mug(R, seed, r=.046, h=.095):
     lathe(R, [(0, .012), (r * .84, .012), (r * .84, .016), (0, .0161)], sbl.principled(f'tea{seed}', '#5a3414', rough=.1))
 
 
-def mould(R, rnd, at, q):
+def mould(R, rnd, at, q, fine=1):
     """a living Penicillium colony: a velvet blue-green dome with a white fringe and threads running out over the jelly. q: radius of the velvet"""
     ball = lambda d, col: R._add(sbl.sphere('s', r=(d, d, d * .8), mat=ml.get('plaster', col, 'myc' + col[1:], rough=.95), seg=8, rings=5), (0, 0, 0), (0, 0, 0))   # a few hundred of them: keep each light
     for n, lo, hi, high, size, cols in ((34, 1.0, 1.45, .02, .085, ('#e9efe0',)), (46, .62, 1.05, .14, .15, ('#b9d3c2', '#8fbaa6')), (48, .25, .7, .34, .16, ('#4f8f7c', '#69a58c')), (20, 0, .3, .5, .15, ('#2f6660', '#3d7b6e'))):
-        for _ in range(n):
-            a, d = rnd.uniform(0, 6.3), q * rnd.uniform(lo, hi); o = ball(q * size * rnd.uniform(.7, 1.25), rnd.choice(cols))
+        for _ in range(int(n * fine)):
+            a, d = rnd.uniform(0, 6.3), q * rnd.uniform(lo, hi); o = ball(q * size * rnd.uniform(.7, 1.25) / fine ** .5, rnd.choice(cols))
             o.location = (at[0] + d * math.cos(a), at[1] + d * math.sin(a), at[2] + q * high * rnd.uniform(.6, 1.2))
     for k in range(26):
         a = k * math.tau / 26 + rnd.uniform(-.1, .1); L = q * rnd.uniform(.3, .75); o = R._add(sbl.sphere('s', r=(L, q * .022, q * .022), mat=ml.get('plaster', '#e9efe0', 'mycthread', rough=1.0), seg=8, rings=4), (0, 0, 0), (0, 0, 0))
