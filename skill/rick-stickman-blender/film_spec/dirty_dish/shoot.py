@@ -167,7 +167,7 @@ take('works_1943', [(None, view((-.1, 5.0, 1.45), 2.7, .66, 32, 6, .2)), ((11, '
 # 12  one warning, and tonight: onto the tower, as the film began
 take('lab_1928', [(None, view((.3, 4.2, 1.42), 1.0, .64, 50, -14)), ((12, 'little'), view((.34, 4.2, 1.42), 1.15, .66, 55, -8)), ((12, 'tonight'), view((-.2, 4.8, 1.5), 2.5, .66, 32, 12, .3)), ((12, 'learning'), TOPV)],
      LAB(), subject='tower', mood='hook_mystery', join='cut', closeup=True, dark=0.0, dim=.8, still=.3, sfx=[['low swell', .35, -16], ['wet lick', .9, -10]],
-     doctor=man(.3, 4.2, expr='worried', look=(.3, 1.0), head3q=True, hands=HANDS(L=(-.36, 1.2)), grip='point', moves=[BEAT(0, hands=HANDS(L=(-.32, .72)), lean=0.0), EASE(.03, .1, 'toon', hands=HANDS(L=(-.4, 1.5))), EASE(F(12, 'little'), .12, lean=.09)]),
+     doctor=man(.3, 4.2, expr='worried', look=(.3, 1.0), head3q=True, hands=HANDS(L=(-.26, 1.2)), grip='point', moves=[BEAT(0, hands=HANDS(L=(-.22, .72)), lean=0.0), EASE(.03, .1, 'toon', hands=HANDS(L=(-.28, 1.5))), EASE(F(12, 'little'), .12, lean=.09)]),
      fx=[dict(hero((-.53, 4.6, TOP[2] + .02), .17), t=round(max(0, when(12, 'learning') - CUTS[len(SHOTS)] - .1), 3)), germ('stink', (-.53, 4.66, 1.32), .09, 3), air((-.5, 4.4, 1.7), 'beam', power=.45, col=[.55, .75, 1.6])])
 assert len(SHOTS) == len(AT), (len(SHOTS), len(AT))
 

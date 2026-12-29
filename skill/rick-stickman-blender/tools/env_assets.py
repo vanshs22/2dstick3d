@@ -360,8 +360,8 @@ def sink_counter(name='sink_counter', L=3.0):
 
 def shroud(name='shroud', pull=1.0):
     """a white sheet drawn up over somebody's head; origin at the pillow under the middle of the head. pull 0..1: how far up it has come"""
-    R = Rig(name); w = _m('fabric', '#eef0f4', 'shroudlinen'); n, k = 30, 19; x1 = .5; x0 = x1 - .06 - .9 * pull
-    def H(x): return max(.17 + .27 * max(0, 1 - (x / .34) ** 2) ** .5, .2 - .2 * max(0, x - .3))   # a head, then the chest
+    R = Rig(name); w = _m('fabric', '#eef0f4', 'shroudlinen'); n, k = 30, 19; x1 = 1.05; x0 = x1 - .06 - 1.45 * pull
+    def H(x): return max(.17 + .19 * max(0, 1 - (x / .3) ** 2) ** .5, .27 - .1 * max(0, x - .3)) + .07 * max(0, 1 - ((x - .95) / .09) ** 2)   # head, chest, feet: a body, not one dome   # a head, then the chest
     V = []
     for i in range(n):
         x = x0 + (x1 - x0) * i / (n - 1); round_ = min(1, .3 + ((x - x0) / .2) ** .5)
