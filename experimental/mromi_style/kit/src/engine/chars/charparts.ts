@@ -591,18 +591,17 @@ export function headTex(who: Who, view: View | '3q', toward = 1): PartTex {
     if (view === 'back' && !['bob', 'wave', 'long', 'part', 'slick'].includes(L.hairStyle)) for (const sx of [-1, 1]) { g.beginPath(); ell(g, sx * rx * 1.0, ry * 0.12, 0.028 * k * ek, 0.04 * k * ek); fillInk(g, L.face ?? FACE, 0.009); }   // FACES: ears = "back of the head" cue
   });
 }
-/** three-quarter head: the skull a little narrower on the near side, the parting turned with the face, one ear on the side away from it, the nose just breaking the outline */
+/** three-quarter head: the front skull and hair, one ear on the side away from where he faces; the turn is in the face layer */
 function quarterTex(who: Who, toward: number): PartTex {
   const L = LOOKS[who], k = L.headK ?? 1, rx = SK.RX * k, ry = SK.RY * k, ek = L.ears === undefined ? 1 : 0.5 + 1.25 * L.ears, t = toward < 0 ? -1 : 1;
   return mk(`head:${who}${lk(who)}:3q${t}`, rx * 2.8, ry * 3.0, rx * 1.4, ry * 1.6, 1150, (g) => {
     if (L.hairStyle === 'bun') { g.beginPath(); g.arc(-t * rx * 0.4, -ry * 0.98, 0.075 * k, 0, 7); fillInk(g, L.hair); }
     castBehind(g, CH, L, 'side', rx, ry);
     g.beginPath(); ell(g, -t * rx * 1.02, ry * 0.14, 0.034 * k * ek, 0.048 * k * ek); fillInk(g, L.face ?? FACE, 0.009);   // behind the head, so only its outer half shows
-    const hp = headPts(who, 'front', rx, ry).map(([x, y]) => [x * t > 0 ? x * 0.93 : x, y] as [number, number]), P = () => poly(g, hp);
+    const hp = headPts(who, 'front', rx, ry), P = () => poly(g, hp);
     inkUnder(g, P);
     g.beginPath(); P(); g.fillStyle = L.face ?? FACE; g.fill(); celBand(g, P, 0.03 * t, -0.035, '#ebe7ee'); g.beginPath(); P(); inkS(g);
-    g.save(); g.translate(t * rx * 0.16, 0); hairFront(g, L, rx * 0.98, ry); g.restore();
-    g.beginPath(); g.moveTo(t * rx * 0.9, -0.014); g.quadraticCurveTo(t * rx * 1.07, 0.018, t * rx * 0.9, 0.042); g.fillStyle = L.face ?? FACE; g.fill(); inkS(g);
+    hairFront(g, L, rx, ry);   // on the same skull: shifted or narrowed, a lock of hair floated beside the head; the face's own shift shows the turn
   });
 }
 /** hats: anchor = head centre (same frame as the head texture) */

@@ -437,8 +437,8 @@ def study_shelf(name='study_shelf'):
     # the desk
     work_table(R, -.8, .8, 4.6, 5.2, .80, wood, dark)
     R.box((.9, .5, .006), (-.3, 4.84, .803), _m('leather', '#3f5a44', 'blotter'), bevel=.002)
-    for k in range(5): R.box((.21, .29, .002), (-.71 + .012 * k, 4.82 - .006 * k, .808 + .0025 * k), paper, rot=(0, 0, .14 - .05 * k))
-    for k in range(11): R.box((.12 + .04 * rnd.random(), .0035, .001), (-.68, 4.92 - .019 * k, .8215), ink, rot=(0, 0, -.06))
+    for k in range(5): R.box((.21, .29, .002), (-.46 + .012 * k, 4.82 - .006 * k, .808 + .0025 * k), paper, rot=(0, 0, .14 - .05 * k))
+    for k in range(11): R.box((.12 + .04 * rnd.random(), .0035, .001), (-.43, 4.92 - .019 * k, .8215), ink, rot=(0, 0, -.06))
     _lathe(R, [(0, 0), (.045, 0), (.05, .015), (.045, .055), (.02, .065), (.022, .085), (0, .085)], g, (.3, 4.95, .80), seg=20); R.cyl(.038, .03, (.3, 4.95, .82), ink, 'z', seg=16)
     _cc0(R, 'book_encyclopedia_set_01', .55, 5.04, .80, -6, height=.22); _cc0(R, 'magnifying_glass_01', .42, 4.72, .80, 25, height=.035)
     _cc0(R, 'vintage_wooden_drawer_01', -1.85, 5.1, 0, 0, height=.78); _cc0(R, 'wicker_basket_01', 1.15, 4.75, 0, 20, height=.3); _cc0(R, 'brass_vase_01', -1.85, 5.1, .78, 0, height=.3)
