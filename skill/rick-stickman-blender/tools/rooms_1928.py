@@ -216,3 +216,91 @@ def works(name='works'):
     _cc0(R, 'metal_jug', -1.7, 3.55, .42, 0, height=.34); _cc0(R, 'wooden_bucket_01', .25, 3.6, 0, 0, height=.34)
     _point('works_key', (-1.4, 3.2, 3.1), 70, '#ffe8c4', .3); _point('works_fill', (1.7, 3.6, 2.6), 40, '#bcd4ff', .3); _point('works_back', (0, 6.4, 3.3), 50, '#ffcf90', .4)
     return R.root
+
+
+# ---------------------------------------------------------------- the hospital ward, 1941
+
+def profile(P, u):
+    """a height along the bed from a few (place, height) points, smooth between them"""
+    for (a, x), (b, y) in zip(P, P[1:]):
+        if a <= u <= b: t = (u - a) / (b - a); return x + (y - x) * t * t * (3 - 2 * t)
+    return P[-1][1]
+
+
+BODY_UP = [(0, .10), (.14, .20), (.34, .12), (.46, .14), (.60, .22), (.74, .10), (.90, .17), (1.0, .02)]   # chest, waist, hips, knees, shins, feet
+
+
+def iron_bed(R, x, y, turn, rnd, cover, asleep=True, L=1.75, w=.95):
+    """a tubular iron bed along x, pillow at local -x, a blanket drawn over a body: chest, knees and feet read through it"""
+    iron = _m('painted_metal', '#d9dbd4', 'bedframe', rough=.35); brass = _m('metal', '#c9a052', 'brass', rough=.3); linen = _m('plaster', '#efeadc', 'linen'); bl = _m('fabric', cover, 'blanket' + cover[1:]); top = .56
+    c, s = math.cos(turn), math.sin(turn); at = lambda px, py, pz: (x + px * c - py * s, y + px * s + py * c, pz)
+    for e, H in ((-1, 1.08), (1, .84)):
+        ex = e * L / 2
+        tube(R, [at(ex, -w / 2, 0), at(ex, -w / 2, H - .1), at(ex, -w / 2 + .06, H - .02), at(ex, -w / 2 + .18, H), at(ex, w / 2 - .18, H), at(ex, w / 2 - .06, H - .02), at(ex, w / 2, H - .1), at(ex, w / 2, 0)], .026, iron, seg=12)
+        tube(R, [at(ex, -w / 2, .44), at(ex, w / 2, .44)], .018, iron)
+        for k in range(1, 6): py = -w / 2 + k * w / 6; tube(R, [at(ex, py, .44), at(ex, py, H)], .011, iron, seg=8)
+        for py in (-w / 2, w / 2): R.sph(.04, at(ex, py, H - .06), brass)
+    for py in (-w / 2, w / 2): tube(R, [at(-L / 2, py, .4), at(L / 2, py, .4)], .028, iron)
+    mesh_box = lambda size, p, m, bev: R.box(size, at(*p), m, rot=(0, 0, turn), bevel=bev)
+    mesh_box((L - .08, w - .06, .18), (0, 0, top - .1), linen, .06); mesh_box((.36, w - .24, .12), (-L / 2 + .25, 0, top + .04), linen, .06)
+    n, k = 48, 30; x0, x1 = -L / 2 + .44, L / 2 - .02; V = []
+    for i in range(n):
+        u = i / (n - 1); px = x0 + (x1 - x0) * u; up = profile(BODY_UP, u) if asleep else .02; wide = .26 - .09 * u
+        for j in range(k):
+            q = 2 * j / (k - 1) - 1; py = q * (w / 2 + .045)
+            body = up * math.exp(-(abs(py) / wide) ** 2.6); z = top + .012 + body + .008 * math.sin(u * 17 + q * 5) * (1 - abs(q))
+            if abs(q) > .84: t = (abs(q) - .84) / .16; z = top + .012 - .24 * t + .022 * math.sin(u * 26 + q) * t
+            V.append(at(px, py, z))
+    mesh(R, 'blanket', V, [(i * k + j, (i + 1) * k + j, (i + 1) * k + j + 1, i * k + j + 1) for i in range(n - 1) for j in range(k - 1)], bl)
+    fold = []
+    for i in range(5):
+        u = i / 4 * .07; px = x0 + (x1 - x0) * u; up = profile(BODY_UP, u) if asleep else .02
+        for j in range(k):
+            q = 2 * j / (k - 1) - 1; py = q * (w / 2 + .05); z = top + .026 + up * math.exp(-(abs(py) / .26) ** 2.6)
+            if abs(q) > .84: z = top + .026 - .24 * (abs(q) - .84) / .16
+            fold.append(at(px, py, z))
+    mesh(R, 'sheetfold', fold, [(i * k + j, (i + 1) * k + j, (i + 1) * k + j + 1, i * k + j + 1) for i in range(4) for j in range(k - 1)], linen)
+
+
+def side_table(R, x, y, z=.9, mat=None):
+    wood = mat or _m('wood', '#5a4030', 'wardtable'); R.box((.56, .46, .04), (x, y, z - .02), wood, bevel=.012); R.box((.5, .4, .12), (x, y, z - .10), wood, bevel=.008); R.sph(.016, (x, y - .21, z - .10), _m('metal', '#c9a052', 'brass', rough=.3))
+    for s in (-1, 1):
+        for t in (-1, 1): tube(R, [(x + s * .23, y + t * .18, z - .14), (x + s * .25, y + t * .2, 0)], .02, wood)
+
+
+def night_window(R, cx, cz=2.05, w=.8, h=1.7):
+    frame = _m('wood', '#1c2130', 'wardframe'); R.box((w, .02, h), (cx, Y - .03, cz), _lit('moonsky', '#43639c', .9))
+    R.sph(.085, (cx + w * .22, Y - .06, cz + h * .3), _lit('moon', '#e8eeff', 2.2))
+    for s in (-w / 2, 0, w / 2): R.box((.05, .07, h + .05), (cx + s, Y - .08, cz), frame, bevel=.008)
+    for s in (-h / 2, -h / 6, h / 6, h / 2): R.box((w + .08, .07, .045), (cx, Y - .08, cz + s), frame, bevel=.008)
+    R.box((w + .2, .18, .05), (cx, Y - .12, cz - h / 2 - .03), frame, bevel=.012)
+    cloth(R, cx - w / 2 - .26, cx - w / 2 + .02, cz - h / 2 - .3, cz + h / 2 + .06, Y - .17, _m('fabric', '#2c3a5c', 'wardcurtain'), folds=3, deep=.05, seed=int(abs(cx) * 7) + 1)
+    cloth(R, cx + w / 2 - .02, cx + w / 2 + .26, cz - h / 2 - .3, cz + h / 2 + .06, Y - .17, _m('fabric', '#2c3a5c', 'wardcurtain'), folds=3, deep=.05, seed=int(abs(cx) * 7) + 2)
+
+
+def ward_shell(name='ward_shell'):
+    R = Rig(name); rnd = random.Random(9); iron = _m('painted_metal', '#c9ccc6', 'standiron', rough=.35); br = _m('metal', '#c9a052', 'brass', rough=.3); g = _glass()
+    R.box((5.4, .04, 1.05), (0, Y - .02, .525), _m('painted_metal', '#2a3550', 'warddado', rough=.3)); R.box((5.4, .07, .045), (0, Y - .04, 1.07), _m('wood', '#1c2130', 'wardframe'), bevel=.01)
+    for x in (-1.75, .2, 2.0): night_window(R, x)
+    iron_bed(R, -.1, 4.45, 0.0, rnd, '#7a96b4'); iron_bed(R, 1.45, 5.15, 0.0, rnd, '#8c8ea8', L=1.6, w=.8); iron_bed(R, -2.05, 3.05, math.pi / 2, rnd, '#8c8ea8', asleep=False, L=1.6, w=.8)
+    side_table(R, 1.05, 4.55); vx, vy = 1.0, 4.45
+    _lathe(R, [(0, 0), (.062, 0), (.068, .012), (.068, .13), (.038, .165), (.036, .2), (.044, .205), (.03, .21), (0, .21)], g, (vx, vy, .9), seg=24); R.cyl(.058, .1, (vx, vy, .955), _lit('penicillin', '#ffc24a', 3.0), 'z', seg=20); R.cyl(.042, .035, (vx, vy, 1.125), br, 'z', seg=16); R.box((.07, .004, .05), (vx, vy - .07, .955), _m('paper', '#f0e6c8', 'vlabel'))
+    tray = _m('metal', '#c9ced4', 'tray', rough=.22); R.box((.24, .16, .012), (1.17, 4.5, .906), tray, bevel=.006)
+    tube(R, [(1.09, 4.5, .925), (1.2, 4.52, .925)], .014, g, seg=10); tube(R, [(1.2, 4.52, .925), (1.265, 4.533, .925)], .0028, tray, seg=6); tube(R, [(1.06, 4.494, .925), (1.09, 4.5, .925)], .005, tray, seg=6)
+    # the drip stand
+    sx, sy = -.95, 4.95
+    tube(R, [(sx, sy, .06), (sx, sy, 1.85)], .014, iron); tube(R, [(sx - .14, sy, 1.83), (sx + .14, sy, 1.83)], .01, iron)
+    for a in range(3): an = a * math.tau / 3 + .4; tube(R, [(sx, sy, .12), (sx + .2 * math.cos(an), sy + .2 * math.sin(an), .02)], .014, iron)
+    _lathe(R, [(0, 0), (.022, .004), (.048, .03), (.048, .17), (.02, .2), (0, .2)], g, (sx + .12, sy, 1.58), seg=20); R.cyl(.04, .09, (sx + .12, sy, 1.64), _m('ceramic', '#d8b45a', 'dripjuice', rough=.06), 'z', seg=14)
+    tube(R, [(sx + .12, sy, 1.58), (sx + .16, sy - .08, 1.2), (sx + .3, sy - .3, .84), (-.35, 4.55, .72)], .0045, _m('plastic', '#b8c4d8', 'dripline'), seg=6)
+    # round the room
+    _cc0(R, 'WoodenChair_01', .82, 3.95, 0, 205, height=.92); _cc0(R, 'ClassicNightstand_01', -1.45, 4.95, 0, 0, height=.7); _cc0(R, 'medical_box', -1.45, 4.92, .7, 0, length=.34); _cc0(R, 'metal_jug', -1.3, 5.0, .7, 0, height=.24); _cc0(R, 'pot_enamel_01', 1.1, 4.62, .28, 0, height=.16)
+    _cc0(R, 'vintage_cabinet_01', 2.4, 3.7, 0, -90, height=1.9); _cc0(R, 'painted_wooden_cabinet', -2.4, 4.6, 0, 90, height=.95); _cc0(R, 'vintage_oil_lamp', -2.38, 4.6, .95, 0, height=.36); _cc0(R, 'wicker_basket_01', 1.95, 3.55, 0, 0, height=.26); _cc0(R, 'mantel_clock_01', -2.38, 4.35, .95, 90, height=.24)
+    for x in (-.8, 1.1):
+        R.box((.06, .1, .16), (x, Y - .08, 1.75), br, bevel=.01); R.sph(.055, (x, Y - .17, 1.82), _lit('wardsconce', '#ffb866', 4))
+    c = (-.8, Y - .06, 2.55); R.cyl(.2, .05, c, _m('wood', '#1c2130', 'wardframe'), 'y', seg=32); R.cyl(.17, .02, (c[0], c[1] - .025, c[2]), _m('paper', '#f4efe0', 'dial'), 'y', seg=32)
+    ink = _m('plastic', '#2a2430', 'ink'); tube(R, [(c[0], c[1] - .04, c[2]), (c[0] - .09, c[1] - .04, c[2] + .02)], .007, ink, seg=5); tube(R, [(c[0], c[1] - .04, c[2]), (c[0] + .02, c[1] - .04, c[2] + .12)], .005, ink, seg=5)
+    R.box((.3, .03, .4), (1.1, Y - .05, 2.45), _m('wood', '#3a2a1c', 'chartboard'), bevel=.008); R.box((.25, .008, .34), (1.1, Y - .07, 2.45), _m('paper', '#e8dcbc', 'chart'))
+    tube(R, [(.98 + .024 * i, Y - .08, 2.38 + .1 * abs(math.sin(i * 1.7))) for i in range(11)], .004, _m('ceramic', '#b23a2a', 'fever'), seg=5)
+    _point('vial_glow', (vx - .25, vy - .55, 1.3), 26, '#ffae3a', .12); _point('ward_moon', (-1.6, 4.9, 2.6), 38, '#6f8fe0', .35); _point('ward_fill', (.6, 2.2, 2.6), 22, '#8aa0e0', .6)
+    return R.root
