@@ -25,6 +25,7 @@ def held(kind, hand='R', size=1 / 1.2, **o): return dict(dict(kind=kind, hand=ha
 
 def thing(i, kind, at=(0, 0), z=0.0, moves=None, yaw=0, **opts):
     a = dict(id=i, kind=kind, at=list(at), z=z, yaw=yaw, opts=opts)
+    if 'physics' in opts: a['physics'] = opts.pop('physics')   # for the export, not for the builder
     if moves: a['moves'] = moves
     return a
 
