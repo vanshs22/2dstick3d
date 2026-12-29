@@ -391,7 +391,8 @@ dish_tower = dishes.tower
 lone_dish = dishes.lone
 import lab_1928
 lab_shell, ward_shell, agar_world, near_glass = lab_1928.lab_shell, sets_1928.ward_shell, sets_1928.agar_world, sets_1928.near_glass
-oxford_lab, works, cutaway, lab_flask, casement = sets_1928.oxford_lab, sets_1928.works, sets_1928.cutaway, sets_1928.lab_flask, sets_1928.casement
+import rooms_1928
+oxford_lab, works, cutaway, lab_flask, casement = rooms_1928.oxford_lab, sets_1928.works, sets_1928.cutaway, sets_1928.lab_flask, sets_1928.casement
 
 
 def mould_dish(name='mould_dish'):
