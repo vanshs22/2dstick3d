@@ -100,6 +100,11 @@ Assets: `tools/assets_lib.py` (`CATALOGUE`, `build`, `check`, `scatter`). Method
 ## Environment
 `skill/rick-stickman-3d/film3d/setup.sh` installs everything on a new machine and `film.sh` calls it when it is missing. The tools run on `bpy` 4.2, 5.0 and 5.3 (`tools/bcompat.py`); 4.2 is the default. No GPU is needed.
 
+## Added since the first version
+- **Physics:** Jolt moves whatever falls, breaks or flies: `references/PHYSICS.md`.
+- **Shot cards:** what each beat tag lets the camera do: `references/SHOT_CARDS.md`.
+- **Takes:** a film may be a few long camera moves (`take(...)` in `film_spec/dirty_dish/shoot.py`).
+
 ## Files
 `tools/`: sbl, rail_assets, hero_assets, assets_lib, materials_lib, lighting_rigs, grade_diagnosis, camera_grammar, qa_gates, scene_templates, storyboard_schema, animation_lib, spec_to_kit, film_spec_check, kit_cast, bcompat. `scenes/`: validate_scenes, asset_sheet, material_eval, sheet, export_catalogue, export_assets, ref_side, storyboard, plus the film scripts. `film_spec/`: SCHEMA.md, validation/, wrong_way_cast. `references/`: CAMERA, ENVIRONMENTS, LIGHTING, MATERIALS, QA, STORY_ANIM, LAYERS, NEW_REFERENCES, WRITE_A_FILM (start here), LEGACY_TOASTER.
 

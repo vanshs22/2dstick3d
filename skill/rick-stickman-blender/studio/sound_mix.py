@@ -1,7 +1,7 @@
 """sound_mix: the film's sound, made and mixed. Every sound event of audio.json becomes a real sound from Earshot (github.com/Leonxlnx/earshot, MIT: `pip install <clone>`), placed on its picture, in the acoustics of its place, under the voice.
     <python with earshot> studio/sound_mix.py <film dir> <out dir> [--voice voice.wav]      writes mix.wav, stems (voice, fx, ambience), sound_report.json; exit 1 when an event has no honest sound
 The name of an event is looked up in WANT first (a sound built from recorded parts, tuned for film), then asked for in words. Earshot says when it only guesses: a guess is a fault here, never a silent stand-in."""
-import json, os, re, sys, wave
+import json, os, re, subprocess, sys, wave
 import numpy as np
 SR = 48000; DB = lambda x: 10 ** (x / 20)
 P = lambda s, **k: dict(sound=s, **k)
@@ -57,6 +57,27 @@ def tail(x, wet, sec):
 def put(bus, x, t): i = max(0, int(t * SR)); n = min(len(x), len(bus) - i); n > 0 and np.add(bus[i:i + n], x[:n], out=bus[i:i + n])
 def save(p, x):
     with wave.open(p, 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(x, -1, 1) * 32767).astype('<i2').tobytes())
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools')); import sfx_cc0
+# a recording comes first (tools/sfx_cc0.py, CC0); a made sound only where no recording is fetched or listed
+R = lambda name, **k: dict(sound='rec/' + name, **k)
+REC = [
+ (r'glass clink', [R('glass_01', gain=-4)]), (r'door shuts', [R('door_close_02', gain=-3)]), (r'footsteps on wood', [R(f'sfx100v2_footstep_wood_0{1 + i % 4}', at=.5 * i, gain=-8) for i in range(3)]),
+ (r'paper page', [R('paper_01', gain=-6)]), (r'metal tick', [R('metal_01', gain=-8)]), (r'metal ring', [R('metal_05', gain=-5)]), (r'soft thud', [R('sfx100v2_wood_hit_01', gain=-6, lowpass=1800)]),
+ (r'wet lick', [R('sfx100v2_footstep_wet_01', gain=-8)]), (r'\bpop\b', [R('plop_01', gain=-4), R('splash_01', at=.04, gain=-12)]),
+]
+
+
+def recorded(text):
+    """the recorded layers for an event, or None when there is no recording of it on this machine"""
+    hit = [L for rx, L in REC if re.search(rx, text, re.I)]
+    return hit[0] if hit and all(os.path.exists(sfx_cc0.path(l['sound'][4:])) for l in hit[0]) else None
+
+
+def decode(p):
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'], capture_output=True, check=True)
+    return np.frombuffer(r.stdout, '<f4').reshape(-1, 2).astype(float)
+
+
 def load(p):
     with wave.open(p) as w: a = np.frombuffer(w.readframes(w.getnframes()), '<i2').reshape(-1, w.getnchannels()) / 32768; sr = w.getframerate()
     a = np.repeat(a, 2, 1) if a.shape[1] == 1 else a; n = int(len(a) * SR / sr); t = np.arange(n) * sr / SR; return np.stack([np.interp(t, np.arange(len(a)), a[:, c]) for c in (0, 1)], 1)
@@ -73,12 +94,12 @@ def main(film, out, voice=None):
     from earshot import sounds as C; from earshot.make import make
     A = json.load(open(f'{film}/audio.json')); shots = {s['id']: s for s in json.load(open(f'{film}/shots.json'))['shots']}; os.makedirs(out, exist_ok=True); T = A['total_s'] + .6; n = int(T * SR); fx, am = np.zeros((n, 2)), np.zeros((n, 2)); rep, seen = [], {}
     def shaped(l, seed):
-        k = {q: l[q] for q in ('pitch',) if False}; y, meta = C.render(l['sound'], seed=seed); y = np.asarray(y, float); y = y if y.ndim == 2 else np.stack([y, y], 1); y = y / max(1e-6, np.abs(y).max()) * .7
+        k = {q: l[q] for q in ('pitch',) if False}; y = decode(sfx_cc0.path(l['sound'][4:])) if l['sound'].startswith('rec/') else np.asarray(C.render(l['sound'], seed=seed)[0], float); y = y if y.ndim == 2 else np.stack([y, y], 1); y = y / max(1e-6, np.abs(y).max()) * .7
         if l.get('pitch'): r = 2 ** (l['pitch'] / 12); t = np.arange(int(len(y) / r)) * r; y = np.stack([np.interp(t, np.arange(len(y)), y[:, c]) for c in (0, 1)], 1)
         if l.get('dur') and len(y) > l['dur'] * SR: y = y[:int(l['dur'] * SR)].copy(); f = min(len(y), int(.25 * SR)); y[-f:] *= np.linspace(1, 0, f)[:, None]
         return low(y, l.get('lowpass')) * DB(l.get('gain', 0))
     for e in A['events']:
-        s = shots[e['shot']]; seen[e['sound']] = sd = seen.get(e['sound'], 0) + 1; hit = [x for x in WANT if re.search(x[0], e['sound'], re.I)]
+        s = shots[e['shot']]; seen[e['sound']] = sd = seen.get(e['sound'], 0) + 1; hit = [x for x in WANT if re.search(x[0], e['sound'], re.I)]; rec = recorded(e['sound']); hit = [(None, rec)] if rec else hit
         if hit: L = hit[0][1]; how = '+'.join(l['sound'] for l in L) or 'nothing (on purpose)'
         else:
             r = make(e['sound'], os.path.join(out, 'tmp.wav')); how = r['sound']; L = [P(r['sound'], gain=-4)]
