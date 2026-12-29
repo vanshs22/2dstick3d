@@ -99,7 +99,7 @@ def check(T, places=None):
     W.append(f'{tot} words, about {sec:.0f} s, {k} pictures, question at {at("question"):.0%}, answer at {at("answer"):.0%}, {join:.0%} joined sentences'); return E, W
 
 
-WPS = 3.1   # words a second of the voice at its own speed (never sped up)
+WPS = 3.6   # words a second of the voice (about 220 a minute)
 
 
 def hooks(T):
