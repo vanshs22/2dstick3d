@@ -97,6 +97,19 @@ def test_every_row_has_one_tag_and_a_place_in_the_storyboard():
     assert len(B) == len(T['rows']) and all(r['tag'] in tale.CAMERA and r['camera_planned'] for r in B) and all(a['t1'] <= b['t0'] + .01 for a, b in zip(B, B[1:])) and '<table>' in tale.sheet(B)
 
 
+def test_the_tag_chooses_the_camera_unless_the_row_says_why():
+    r = dict(part='answer', scene='show_off'); shot = dict(size='CU'); tale.aim(r, shot); assert shot['size'] == 'MWS' and shot['move'] == 'pull'
+    shot = dict(size='CU'); tale.aim(dict(r, camera_why='his face is the answer'), shot); assert shot == dict(size='CU')
+
+
+def test_hooks_are_checked_when_asked_for():
+    good = dict(say='A dish grew mould.', shows='a dish of mould on a bench', screen='this dish', thing='dish')
+    T = dict(rows=[dict(say=good['say'])], hooks=[dict(good, kind=k) for k in ('question', 'stakes', 'number', 'stakes', 'number', 'question')])
+    assert not tale.hooks(T) and not tale.hooks(dict(rows=[], hooks=None))
+    bad = tale.hooks(dict(T, hooks=[dict(good, kind='x', shows='a man', screen='wow', say='Hello, look.')]))
+    assert len(bad) >= 4, bad
+
+
 if __name__ == '__main__':
     F = [v for k, v in list(globals().items()) if k.startswith('test_')]
     for f in F: f(); print('ok', f.__name__)

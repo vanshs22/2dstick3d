@@ -58,7 +58,7 @@ def check(T, places=None):
     n = [wc(r['say']) for r in R]; tot = sum(n); at = lambda p: sum(n[:parts.index(p)]) / tot; first, last = R[0]['say'], R[-1]['say']
     q = R[parts.index('question')]['say']; y = R[parts.index('you_see')]['say']
     if tot < 85: E.append(f'{tot} words: a film needs 95 to 150 (30 to 45 s). Add a worse row')
-    if tot > 230: E.append(f'{tot} words: over a minute. Cut the row that would be missed least')
+    if tot > 200: E.append(f'{tot} words: over a minute. Cut the row that would be missed least')
     if wc(first) > 16: E.append(f'the first line has {wc(first)} words: at most 16, one clause')
     if re.search(r'\b1[0-9]{3}\b|\b20\d\d\b', first): E.append('the first line has a year: move it to a later row, open on the strange thing')
     if '?' not in q: E.append(f"the question row has no question mark. Like: {PARTS['question'][2]}")
@@ -89,12 +89,47 @@ def check(T, places=None):
     if len({r['scene'] for r in R}) < min(5, len(R) - 2): E.append('too few kinds of scenes: use at least five different ones')
     if not any(p.get('light') in DARK for p in T['places'].values()): E.append(f"no dark place: give one place light='night' or 'dramatic_interior' and play a quiet row there")
     if not any(r.get('hit') for r in R): E.append(f"nothing hits: give one row hit=... ({', '.join(h.rstrip('_') for h in sq.HIT)}) with on='<the word it happens on>'")
-    k = sum(sq.CUTS[r['scene']] for r in R); sec = tot / 215 * 60 + .25 * len(R)
+    k = sum(sq.CUTS[r['scene']] for r in R); sec = tot / WPS + .25 * len(R)
     if k * 60 / sec > 22: E.append(f"{k} pictures in about {sec:.0f} s: at most {int(sec * 22 / 60)}. danger, discover, turned and hurry have two each: swap one for at_work or one_take")
     if k * 60 / sec < 10: E.append(f'{k} pictures in about {sec:.0f} s: too few')
+    E += hooks(T)
     E += [f"row {i + 1}: tag='{r['tag']}' is not one of {', '.join(CAMERA)}" for i, r in enumerate(R) if r.get('tag') and r['tag'] not in CAMERA]
     if T.get('direct'): E += direct(T)
+    W += weakest(R)
     W.append(f'{tot} words, about {sec:.0f} s, {k} pictures, question at {at("question"):.0%}, answer at {at("answer"):.0%}, {join:.0%} joined sentences'); return E, W
+
+
+WPS = 3.1   # words a second of the voice at its own speed (never sped up)
+
+
+def hooks(T):
+    """form 'hooks': six openings or more, three kinds or more, each a picture (shows), a spoken line (say) and words on screen (screen). It must name a thing that is in the picture and be read with the sound off. None: not asked for"""
+    H = T.get('hooks')
+    if not H: return []
+    E = [f'hooks: {len(H)} openings written, write at least 6'] * (len(H) < 6)
+    E += ['hooks: use at least 3 kinds (kind=...): question, strange_fact, stakes, contradiction, number'] * (len({h.get('kind') for h in H}) < 3)
+    for i, h in enumerate(H):
+        n = f'hook {i + 1}'; miss = [k for k in ('say', 'shows', 'screen', 'thing') if not h.get(k)]
+        if miss: E.append(f"{n}: missing {', '.join(miss)}"); continue
+        t = h['thing'].replace('_', ' ').lower()
+        if t not in h['shows'].lower(): E.append(f"{n}: '{t}' is not in the picture (shows): the first frame must show what is named")
+        if t not in (h['screen'] + ' ' + h['say']).lower(): E.append(f"{n}: neither the screen words nor the line names '{t}': with no sound it must still make sense")
+        if wc(h['screen']) > 7: E.append(f'{n}: {wc(h["screen"])} words on screen: at most 7')
+        if re.match(r'^(in (1[5-9]|20)\d\d|hi\b|hello|hey\b|welcome|have you ever|did you know)', h['say'], re.I): E.append(f'{n}: opens with a year or a greeting')
+    if not any(h.get('say') == T['rows'][0]['say'] for h in H): E.append('hooks: the first row must be one of them: pick the best and copy its line')
+    return E
+
+
+def weakest(R, n=3):
+    """the lines a person should look at first: long to say, nothing to picture, or starting like the one before"""
+    out = []
+    for i, r in enumerate(R):
+        w = r['say'].split(); why = []
+        if len(w) > 18: why.append(f'{len(w)} words, about {len(w) / WPS:.0f} s without a breath')
+        if not (r.get('thing') or r.get('who')): why.append('no person or thing to picture')
+        if i and w[0].lower() == R[i - 1]['say'].split()[0].lower(): why.append(f'starts with "{w[0]}" like the line before')
+        if why: out.append((len(why) + len(w) / 100, f'row {i + 1}: ' + '; '.join(why)))
+    return [t for _, t in sorted(out, reverse=True)[:n]]
 
 
 MOVES = {'walk', 'run', 'grab', 'carry', 'push', 'pull', 'open', 'close', 'fall', 'drop', 'react', 'gasp', 'cheer', 'operate', 'chop', 'tip_hat', 'point', 'lick'}
@@ -128,6 +163,7 @@ def movie(T):
     B, S = [], []
     for i, r in enumerate(T['rows']):
         b = dict(r, i=i, kind=T['places'][pl := r.get('place') or (pl if i else next(iter(T['places'])))]['kind'], names={**names, **{k: k for p in T['places'].values() for k in p.get('things', {})}}); b['hit'] = 'break_' if b.get('hit') == 'break' else b.get('hit'); shots = sq.SEQ[r['scene']][2](b); shots[0].setdefault('transition', r.get('join') or ('dissolve' if i and r['energy'] < 5 else 'cut' if i else None)); shots = [{k: v for k, v in s.items() if v is not None} for s in shots]
+        aim(r, shots[0])
         for s in shots: s['understand'] = r.get('understand') or r['shows']; s['role'] = r['part']
         B.append(dict(s=i, intent='process', energy=r['energy'], shots=shots, **({'place': r['place']} if r.get('place') else {}))); S.append(r['say'] + (f"{{f:{r['fact']}}}" if r.get('fact') else '{r}'))
     return dict(BRIEF=brief, SCRIPT=S, ROLES={k: {q: w for q, w in v.items() if q != 'name'} for k, v in T['roles'].items()}, PLACES={n: {**p, 'opts': {'night': True, **p.get('opts', {})}} if p['kind'] == 'factory' and p.get('light') in ('night', 'dramatic_interior', 'candle') else p for n, p in T['places'].items()}, BEATS=B)
@@ -138,13 +174,22 @@ CAMERA = dict(establish='high-angle long shot or push', action='tracking / follo
 BY_PART = dict(setup='establish', you_see='explanation', answer='payoff', echo='payoff')
 BY_SCENE = dict(odd_object='prop_focus', alone='prop_focus', how_it_works='explanation', crowd='scale', pull_reveal='scale', turned='reaction', discover='reaction', says='reaction', one_take='establish', loop_end='payoff', last_look='payoff')
 def tag(r): return r.get('tag') or BY_PART.get(r['part']) or BY_SCENE.get(r['scene'], 'action')
+# what each tag lets the first picture of its row be (references/SHOT_CARDS.md): sizes allowed (first is the one used), and the camera's way
+CARD = dict(establish=(('WS', 'HIGH', 'EWS', 'MWS'), 'push'), scale=(('HIGH', 'WS', 'EWS', 'MWS'), 'push'), action=(('MS', 'MWS', 'WS', 'TWO', 'CU'), 'push'), reaction=(('MCU', 'CU', 'MS', 'TWO'), 'push'),
+            explanation=(('MS', 'MWS', 'TWO', 'MCU', 'CU', 'OTS'), 'push'), prop_focus=(('CU', 'ECU', 'MCU', 'MS'), 'push'), payoff=(('MWS', 'WS', 'HIGH', 'EWS'), 'pull'))
+def aim(r, shot):
+    """the tag chooses the camera: a picture whose size does not fit its tag takes the card's, unless the row says why not (camera_why)"""
+    sizes, move = CARD[tag(r)]
+    if r.get('camera_why'): return
+    if shot.get('size') not in sizes: shot['size'] = sizes[0]
+    shot.setdefault('move', move)
 
 
 def storyboard(T, M):
     """timed rows to read before anything is built. Times are estimates from word count until the voice is recorded"""
     t, out = 0.0, []
     for i, (r, b) in enumerate(zip(T['rows'], M['BEATS'])):
-        d = wc(r['say']) / 180 * 60 + .2
+        d = wc(r['say']) / WPS + .2
         cam = ', then '.join(f"{s.get('size', '?')} {s.get('move', 'push')}" for s in b['shots'])
         out.append(dict(row=i + 1, t0=round(t, 2), t1=round(t + d, 2), tag=tag(r), spoken=r['say'], action=r['shows'], expression=r.get('face', ''), camera_planned=cam, camera_wanted=CAMERA[tag(r)], caption=r['say'])); t += d
     return out

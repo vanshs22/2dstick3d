@@ -66,8 +66,20 @@ def words(N, out, emph=(), lead=.067):
         text = ' '.join(r'{\1c&H' + COLOURS[emph[k]] + '&}' + bare(x['w']) + r'{\1c&HFFFFFF&}' if (k := bare(x['w']).strip('?!').lower()) in emph else bare(x['w']) for x in g)
         L.append([max(0, a - lead), b, r'{\fscx92\fscy92\t(0,40,\fscx106\fscy106)\t(40,100,\fscx100\fscy100)}' + text])
     for a, b in zip(L, L[1:]): a[1] = b[0] if b[0] - a[1] < .35 else min(b[0], a[1] + .35)
+    for i, c in enumerate(L): c[1] = max(c[1], min(c[0] + .35, L[i + 1][0] if i + 1 < len(L) else c[0] + .35))   # no caption shorter than a glance
     if L: L[-1][1] += .8   # the last word stays to be read: at its spoken length it flashed for a quarter second
     open(f'{out}/words.ass', 'w').write('[Script Info]\nPlayResX: 1080\nPlayResY: 1920\n[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,OutlineColour,BackColour,Bold,Outline,Shadow,Alignment,MarginL,MarginR,MarginV\n' + STYLE + '\n[Events]\nFormat: Layer,Start,End,Style,Text\n' + ''.join(f'Dialogue: 0,{t(a)},{t(b)},W,{x}\n' for a, b, x in L))
+
+def flashing(Y, fps=30, jump=38):
+    """seconds where the picture flashes: more than 3 big changes of brightness within one second (WCAG 2.3.1). Y: mean brightness of each frame, 0..255"""
+    hit = [i for i in range(1, len(Y)) if abs(Y[i] - Y[i - 1]) > jump]
+    return sorted({round(a / fps, 1) for k, a in enumerate(hit) if k + 3 < len(hit) and hit[k + 3] - a <= fps})
+
+
+def brightness(video):
+    r = sh('ffmpeg', '-v', 'error', '-i', video, '-vf', 'signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-', '-f', 'null', '-')
+    return [float(x.split('=')[1]) for x in r.stdout.splitlines() if 'YAVG' in x]
+
 
 XF = dict(dissolve='fade', dip_black='fadeblack', dip_white='fadewhite', flash='fadewhite', whip='smoothleft', wipe='wipeleft')   # match, smash, jump and cut are straight cuts: the pictures and the sound carry them
 
@@ -120,7 +132,7 @@ def main(film, stills, out, o):
     drawn = o('film') if '--film' in sys.argv else None; miss = [s['id'] for s in S if not drawn and not os.path.exists(f"{stills}/{s['id']}.png")]
     if miss: sys.exit(f'no still for {miss}')
     R['faults'] += voice(N, o('voice-model'), out, total, film); r = sh(o('earshot'), os.path.join(HERE, 'sound_mix.py'), film, out, '--voice', f'{out}/voice.wav'); print(r.stdout[-600:], r.stderr[-300:] if r.returncode else ''); R['faults'] += [f"{e['shot']} {e['sound']}: {e['fault']}" for e in json.load(open(f'{out}/sound_report.json'))['events'] if 'fault' in e]
-    words(N, out); video = animatic(S, stills, out, total, drawn); R['warnings'] += panel(N, S, out, total)
+    words(N, out); video = animatic(S, stills, out, total, drawn); R['faults'] += [f'the picture flashes at {t} s' for t in flashing(brightness(video))]; R['warnings'] += panel(N, S, out, total)
     if drawn: R['faults'] += [f'the same picture stands twice at {x} s' for x in standing(video)]
     if '--no-measure' not in sys.argv:
         K = f'{ROOT}/.claude/skills/ricks-clips-check/scripts'; open(f'{out}/cuts.txt', 'w').write(','.join(f"{s['start']:.3f}" for s in S)); r = sh('python3', f'{K}/measure.py', video, '--out', f'{out}/gauge', '--shots', f'{out}/cuts.txt'); W = [dict(w=w['w'], s=w['t0'], e=w['t1']) for n in N for w in n['words']]

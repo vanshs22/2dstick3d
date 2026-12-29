@@ -37,6 +37,19 @@ def size_of(s):
     return 'W' if high > 2.9 else 'M' if high > 1.45 else 'C'
 
 
+def flips(J):
+    """two people who change sides of the picture from one shot to the next in the same place (the camera crossed their line)"""
+    def order(s):
+        c = s['camera']; fx, fy = c['tgt'][0] - c['loc'][0], c['tgt'][1] - c['loc'][1]; n = (fx * fx + fy * fy) ** .5 or 1
+        return {k: ((d['pos'][0] - c['loc'][0]) * fy - (d['pos'][1] - c['loc'][1]) * fx) / n for k, d in s.get('characters', {}).items() if d.get('pos')}
+    out = []
+    for a, b in zip(J, J[1:]):
+        if a.get('location') != b.get('location'): continue
+        A, B = order(a), order(b); who = sorted(set(A) & set(B))
+        out += [(b['id'], p, q) for i, p in enumerate(who) for q in who[i + 1:] if (A[p] - A[q]) * (B[p] - B[q]) < -.01]
+    return out
+
+
 def panel(src, t, ass, out):
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-loop', '1', '-framerate', '30', '-i', src, '-vf', f'setpts=PTS+{t:.3f}/TB,ass={ass}', '-frames:v', '1', '-q:v', '2', out], check=True)
 
@@ -78,7 +91,8 @@ def build(film, spec):
         D.append(dict(id=s['id'], time=f'{t0:.2f}-{t1:.2f} s ({s["duration"]:.2f})', words=html.escape(words), pics=pics, rows=rows))
         md += [f"## {s['id']}  {t0:.2f}-{t1:.2f} s", f'**"{words}"**', f"- {size_of(s)} shot, {s['camera']['lens']:.0f} mm, {s['beat_intent']}: {why.get(s['id'], '')}", f'- {chars}; {quoted}', f"- sound: {', '.join(n for n, _, _ in s['sfx']) or 'room'}; music: {s.get('mood')}; colour: {c.get('temp')} {c.get('key_color')}", '']
     sizes = [size_of(s) for s in J]; runs = [i for i in range(2, len(J)) if sizes[i] == sizes[i - 1] == sizes[i - 2]]
-    md += ['## Checks', f'- shot sizes: {"".join(sizes)}' + (f'; three alike in a row ending at {", ".join(J[i]["id"] for i in runs)}' if runs else '; never three alike in a row'), '']
+    md += ['## Checks'] + [f'- {p} and {q} change sides at {i}' for i, p, q in flips(J)]
+    md += [f'- shot sizes: {"".join(sizes)}' + (f'; three alike in a row ending at {", ".join(J[i]["id"] for i in runs)}' if runs else '; never three alike in a row'), '']
     open(B + '/storyboard.md', 'w').write('\n'.join(md))
     label = []
     for s, d in zip(J, D):

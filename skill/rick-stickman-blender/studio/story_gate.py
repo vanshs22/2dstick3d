@@ -1,7 +1,7 @@
 """story_gate: stops a script before anything is built.
     python3 studio/story_gate.py <film dir with story.json> [words.json]        exit 1 when something fails; no argument: self-test
 story.json = {archetype, teaser, beats: [{beat, link OPEN_LOOP|BUT|THEREFORE|CALLBACK|AND_THEN, facts: [FACTS.md ids], quoted_dialogue, text}]}.
-What every story keeps: a hook that hides its reason, beats joined by cause, facts that are sourced and hedged when unsure, 205 to 235 words a minute.
+What every story keeps: a hook that hides its reason, beats joined by cause, facts that are sourced and hedged when unsure, 170 to 205 words a minute: the voice is never sped up.
 What the story chooses: its archetype, and with it whether somebody mocks (only laugh_at_genius needs it). A teaser is an opening of a longer film."""
 import json, os, re, sys
 
@@ -33,7 +33,7 @@ def faults(S, words=None, facts=None):
     if 'color_script' in S: len({c['temp'] for c in S['color_script']}) > 1 or out.append('the colour script never changes temperature')
     if words:
         t = [x for r in words for x in r['words']]; wpm = 60 * len(t) / (t[-1][2] - t[0][1])
-        205 <= wpm <= 235 or out.append(f'{wpm:.0f} words a minute, not 205 to 235')
+        170 <= wpm <= 205 or out.append(f'{wpm:.0f} words a minute, not 170 to 205 (the voice at its own speed)')
     return out
 
 

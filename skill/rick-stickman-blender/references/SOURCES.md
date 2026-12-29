@@ -1,0 +1,3 @@
+- Hook in three layers, muted check: `vyralcontent/content-skills` (MIT).
+- Shot card, key info holds 1 s: `Vincentwei1021/video-shotcraft` (Apache-2.0).
+- Flash limit of 3 a second: `alirezarezvani/claude-skills` video-animatic (MIT), from WCAG 2.3.1.
