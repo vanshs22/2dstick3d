@@ -745,8 +745,10 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
       <mesh geometry={blobGeo} material={blobMat()} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.006, 0]} scale={[0.78 * S, 0.42 * S, 1]} renderOrder={1} />
       <group scale={[dir * S / Math.sqrt(p.sq), S * p.sq, S]}>
         <group position={[0, hipY, 0]}>
-          {leg(p.lL, sg, hipx[0], Z.lL, side)}
-          {leg(p.lR, 1, hipx[1], Z.lR, false)}
+          <group position={[c.sit ? p.x : 0, 0, 0]}>{/* seated, the hips go back onto the seat and the legs start at the hips: without this a gap opens between body and thigh */}
+            {leg(p.lL, sg, hipx[0], Z.lL, side)}
+            {leg(p.lR, 1, hipx[1], Z.lR, false)}
+          </group>
           {c.act === 'dig' && <group position={[0, 0, 0.015]}><DigTool f={c.lf ?? f} hip={hipY} /></group>}
           <group position={[p.x, 0, 0]} rotation={[0, 0, torsoRot]}>
             {sec && hasTails(c.who) && (view === 'side' ? [-0.6] : [-1, 1]).map((k) => { const [tx, ty] = tailPos(c.who, view); return <group key={k} position={[tx * k, -ty * p.tsy, Z.body - 0.002]} rotation={[0, 0, sec.tail]}><Part p={tailTex(c.who)} /></group>; })}
