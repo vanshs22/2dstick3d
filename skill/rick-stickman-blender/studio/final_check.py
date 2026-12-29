@@ -69,6 +69,8 @@ def words(N, out, emph=(), lead=.067):
     for i, c in enumerate(L): c[1] = max(c[1], min(c[0] + .35, L[i + 1][0] if i + 1 < len(L) else c[0] + .35))   # no caption shorter than a glance
     if L: L[-1][1] += .8   # the last word stays to be read: at its spoken length it flashed for a quarter second
     open(f'{out}/words.ass', 'w').write('[Script Info]\nPlayResX: 1080\nPlayResY: 1920\n[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,OutlineColour,BackColour,Bold,Outline,Shadow,Alignment,MarginL,MarginR,MarginV\n' + STYLE + '\n[Events]\nFormat: Layer,Start,End,Style,Text\n' + ''.join(f'Dialogue: 0,{t(a)},{t(b)},W,{x}\n' for a, b, x in L))
+    return L
+
 
 def flashing(Y, fps=30, jump=38):
     """seconds where the picture flashes: more than 3 big changes of brightness within one second (WCAG 2.3.1). Y: mean brightness of each frame, 0..255"""

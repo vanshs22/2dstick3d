@@ -401,13 +401,16 @@ def cutaway(name='cutaway'):
     R.box((1.55, .46, .045), (-.55, 5.1, .72), wood, bevel=.01)
     for x in (-1.27, .17):
         for y in (4.93, 5.27): tube(R, [(x, y, 0), (x, y, .70)], .024, dark)
-    for x in (-1.12, -.7, -.28): R.cyl(.18, .03, (x, 5.02, .76), g, 'z', seg=32); R.cyl(.167, .008, (x, 5.02, .752), _m('ceramic', '#e0a94e', 'cutagar', rough=.12), 'z', seg=28); clump(x, 5.02, .76, .11)
+    for x in (-1.12, -.7, -.28): R.cyl(.18, .03, (x, 5.02, .76), g, 'z', seg=32); R.cyl(.167, .008, (x, 5.02, .752), _m('ceramic', '#e0a94e', 'cutagar', rough=.12), 'z', seg=28); clump(x, 5.02, .76, .15)
     R.cyl(.09, .2, (.03, 5.1, .845), g, 'z', seg=20); clump(.03, 5.1, .76, .07)
     for z in (.45, .95, 1.32):
         R.box((.95, .22, .028), (.78, 5.42, z), wood, bevel=.006)
         for k in range(4):
             x = .42 + k * .24; R.cyl(.075, .17 if z < 1.2 else .12, (x, 5.42, z + (.1 if z < 1.2 else .075)), g, 'z', seg=18); clump(x, 5.40, z + .02, .055)
     pendant(R, -.55, 4.75, 1.33, .55, 1.51, '#4a2a4a')
+    for z in (1.02, 1.27): shelf(R, -1.36, .16, z, rnd)   # the wall behind the bench is as crowded as the bench
+    for x, z, a in ((-1.22, .42, .06), (-.92, .46, -.05), (-.58, .4, .03)): R.box((.24, .006, .3), (x, 5.51, z), _m('paper', '#d8cfae', 'notes'), rot=(0, a, 0))
+    _cc0(R, 'wooden_crate_02', -.72, 5.2, 0, -8, height=.36); _cc0(R, 'metal_jug', -1.05, 5.15, 0, 40, height=.26)
     _cc0(R, 'wooden_crate_02', .55, 4.75, 0, 15, height=.24); _cc0(R, 'wooden_bucket_01', 1.02, 4.8, 0, 0, height=.28); _cc0(R, 'metal_jug', -.2, 4.85, 0, 0, height=.3); _cc0(R, 'wicker_basket_01', -1.15, 4.8, 0, 0, height=.22); _cc0(R, 'book_encyclopedia_set_01', .25, 5.02, .743, 8, height=.14)
     _point('cut_up', (-.1, 4.2, 3.0), 28, '#ffe2b0', .2); _point('cut_down', (-.45, 4.35, 1.2), 26, '#d8f0c8', .2); _point('cut_front', (.3, 2.2, 1.9), 30, '#fff0d8', .8)
     return R.root
@@ -433,13 +436,18 @@ def study_shelf(name='study_shelf'):
     R.box((2.3, .08, .06), (0, 5.52, 1.03), wood, bevel=.012)
     # the desk
     work_table(R, -.8, .8, 4.6, 5.2, .80, wood, dark)
-    R.box((1.0, .5, .006), (-.02, 4.84, .803), _m('leather', '#3f5a44', 'blotter'), bevel=.002)
-    for k in range(5): R.box((.21, .29, .002), (-.14 + .012 * k, 4.82 - .006 * k, .808 + .0025 * k), paper, rot=(0, 0, .14 - .05 * k))
-    for k in range(11): R.box((.12 + .04 * rnd.random(), .0035, .001), (-.11, 4.92 - .019 * k, .8215), ink, rot=(0, 0, -.06))
-    tube(R, [(.02, 4.74, .828), (.1, 4.77, .828), (.17, 4.80, .828)], .009, _m('plastic', '#1e2a4a', 'pen', rough=.15), seg=10); tube(R, [(.02, 4.74, .828), (-.01, 4.729, .826)], .004, br, seg=8)
+    R.box((.9, .5, .006), (-.3, 4.84, .803), _m('leather', '#3f5a44', 'blotter'), bevel=.002)
+    for k in range(5): R.box((.21, .29, .002), (-.62 + .012 * k, 4.82 - .006 * k, .808 + .0025 * k), paper, rot=(0, 0, .14 - .05 * k))
+    for k in range(11): R.box((.12 + .04 * rnd.random(), .0035, .001), (-.59, 4.92 - .019 * k, .8215), ink, rot=(0, 0, -.06))
     _lathe(R, [(0, 0), (.045, 0), (.05, .015), (.045, .055), (.02, .065), (.022, .085), (0, .085)], g, (.3, 4.95, .80), seg=20); R.cyl(.038, .03, (.3, 4.95, .82), ink, 'z', seg=16)
-    _cc0(R, 'vintage_oil_lamp', -.58, 5.02, .80, 0, height=.42); _cc0(R, 'book_encyclopedia_set_01', .55, 5.04, .80, -6, height=.22); _cc0(R, 'magnifying_glass_01', .42, 4.72, .80, 25, height=.035)
-    _cc0(R, 'WoodenChair_01', -.05, 4.18, 0, 180, height=.96); _cc0(R, 'vintage_wooden_drawer_01', -1.5, 5.1, 0, 0, height=.78); _cc0(R, 'wicker_basket_01', 1.15, 4.75, 0, 20, height=.3); _cc0(R, 'brass_vase_01', -1.5, 5.1, .78, 0, height=.3)
+    _cc0(R, 'book_encyclopedia_set_01', .55, 5.04, .80, -6, height=.22); _cc0(R, 'magnifying_glass_01', .42, 4.72, .80, 25, height=.035)
+    _cc0(R, 'vintage_wooden_drawer_01', -1.85, 5.1, 0, 0, height=.78); _cc0(R, 'wicker_basket_01', 1.15, 4.75, 0, 20, height=.3); _cc0(R, 'brass_vase_01', -1.85, 5.1, .78, 0, height=.3)
+    # his chair, at the left end, facing the desk: the seat top is where the seated rig puts his hips
+    R.box((.42, .44, .05), (-1.06, 4.82, .5), wood, bevel=.015)
+    for x in (-1.23, -.89):
+        for y in (4.66, 4.98): tube(R, [(x, y, 0), (x, y, .48)], .026, dark)
+    for y in (4.66, 4.98): tube(R, [(-1.25, y, .5), (-1.31, y, 1.08)], .026, dark)
+    for z, x in ((.8, -1.28), (1.0, -1.305)): R.box((.035, .36, .09), (x, 4.82, z), wood, bevel=.012)
     # the shelf above, and the flask nobody came back for
     z = 1.55
     R.box((1.7, .3, .045), (0, 5.42, z), wood, bevel=.01)

@@ -206,7 +206,7 @@ def travel(sc, s, a):
     if not K: return {}
     if s.get('beat_intent'):
         rows = [[*kit(k['loc']), *kit(k['tgt']), k['lens'], k['focus']] for k in K]; cam = lambda r: dict(eye=r[:3], aim=r[3:6], lens=r[6], roll=0)
-        return dict(a=cam(rows[0]), b=cam(rows[-1]), cam=rows, keys=[cam(rows[0]), cam(rows[-1])], ref=a['eye'])
+        return dict(a=cam(rows[0]), b=cam(rows[-1]), cam=rows, keys=[cam(rows[0]), cam(rows[-1])], ref=a['eye'], **({'legs': s['legs']} if s.get('legs') else {}))
     import motion; who = str(s.get('subject')).split('#')[0]; d = s['characters'].get(who); off = None
     if d and d.get('act') in motion.WALK and not d.get('seat'): off = [[a - b for a, b in zip(q['pos'][:2], d['pos'])] for q in motion.track(s, who, d, d.get('scale', s.get('char_scale', 1.0)))[0]]   # the camera walks with somebody who walks, a little behind
     K = [dict(k, go=k.get('on') in (None, who)) for k in K]   # a framing of a thing stays with the thing when the walker leaves

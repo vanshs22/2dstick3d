@@ -54,6 +54,12 @@ def panel(src, t, ass, out):
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-loop', '1', '-framerate', '30', '-i', src, '-vf', f'setpts=PTS+{t:.3f}/TB,ass={ass}', '-frames:v', '1', '-q:v', '2', out], check=True)
 
 
+def captioned(caps, t, t0, t1):
+    """the moment nearest t, inside the shot, at which a caption is on screen: no panel without words"""
+    near = [min(max(t, a + .08), b - .02) for a, b, _ in caps if b > t0 and a < t1]
+    return min(near, key=lambda x: abs(x - t)) if near else t
+
+
 PAGE = """<!doctype html><meta charset=utf-8><title>Storyboard</title>
 <style>body{margin:0;background:#141210;color:#eee;font:15px/1.45 system-ui}#top{display:flex;gap:12px;align-items:center;padding:8px 14px;position:sticky;top:0;background:#1e1b18}
 #view{display:flex;gap:16px;padding:14px;flex-wrap:wrap}#view img{height:78vh;border-radius:6px}#info{max-width:430px}textarea{width:100%;height:110px;background:#0d0c0b;color:#eee;border:1px solid #444}
@@ -73,7 +79,7 @@ def build(film, spec):
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import final_check
     J = json.load(open(os.path.join(film, 'shots.json')))['shots']; said = json.load(open(os.path.join(film, 'words.json'))); B = os.path.join(film, 'board'); os.makedirs(B + '/jury', exist_ok=True)
     bible = json.load(open(os.path.join(spec, 'art_bible.json'))); colour = {c['line']: c for c in bible.get('color_script', [])}; why = bible.get('why', {})
-    final_check.words([dict(words=[dict(w=w, t0=a, t1=b) for w, a, b in r['words']]) for r in said], B, emph=bible.get('emphasis', {}))
+    caps = final_check.words([dict(words=[dict(w=w, t0=a, t1=b) for w, a, b in r['words']]) for r in said], B, emph=bible.get('emphasis', {}))
     W = [x for r in said for x in r['words']]; D = []; md = ['# Storyboard', '']
     for k, s in enumerate(J):
         t0, t1 = s['start'], s['start'] + s['duration']; pics = []
@@ -81,7 +87,7 @@ def build(film, spec):
         for tag, at in frames:
             src = os.path.join(film, 'st' + ('_' + tag if tag else ''), s['id'] + '.png')
             if not os.path.exists(src): src, at = os.path.join(film, 'st', s['id'] + '.png'), s.get('still', .5)
-            name = f"{s['id']}{tag}.jpg"; panel(src, t0 + at * s['duration'], B + '/words.ass', os.path.join(B, name)); pics.append(name)
+            name = f"{s['id']}{tag}.jpg"; panel(src, captioned(caps, t0 + at * s['duration'], t0, t1), B + '/words.ass', os.path.join(B, name)); pics.append(name)
         words = ' '.join(w for w, a, b in W if t0 - .05 <= a < t1 - .05) or '(no words)'; c = colour.get(s.get('line'), {})
         chars = ', '.join(f"{n}: {d.get('act')} / {d.get('expr')}" for n, d in s['characters'].items()) or 'no people'
         quoted = f"mouth moves for quoted words only ({s['speaker']})" if s.get('talk') else 'no lip movement'
@@ -98,6 +104,8 @@ def build(film, spec):
     for s, d in zip(J, D):
         for p in d['pics']: label += ['-label', f"{p[:-4].replace('shot_', '')} {s['start']:.1f}s", os.path.join(B, p)]
     subprocess.run(['montage', '-pointsize', '18', '-fill', '#eee', '-background', '#141210', *label, '-tile', '8x', '-geometry', '270x480+4+4', '-depth', '8', 'PNG24:' + B + '/storyboard.png'], check=True)
+    hi = sorted(glob.glob(os.path.join(film, 'st_hi', '*.png')))   # full-size stills, if drawn: the middle of each, pixel for pixel
+    if hi: subprocess.run(['montage', '-background', '#141210', *[a for p in hi for a in ('(', p, '-gravity', 'center', '-crop', '720x900+0+0', '+repage', ')')], '-tile', '4x', '-geometry', '+4+4', '-depth', '8', 'PNG24:' + B + '/crops.png'], check=True)
     write_page(film, D); print(len(J), 'shots on the board,', sum(len(d['pics']) for d in D), 'panels;', B + '/storyboard.html')
 
 
@@ -131,6 +139,7 @@ if __name__ == '__main__':
         open(d + '/shots.json', 'w').write('{"changed": 1}'); assert not approved(d), 'a changed storyboard loses its approval'
         for c in CRITICS: json.dump(dict(score=9), open(f'{d}/board/jury/{c}.json', 'w'))
         assert verdict(d)[0]; json.dump(dict(score=7.9), open(d + '/board/jury/viewer.json', 'w')); assert not verdict(d)[0], 'one low score fails it'
+        assert captioned([(1.0, 2.0, '')], 0.2, 0.0, 3.0) == 1.08 and captioned([(1.0, 2.0, '')], 1.5, 0.0, 3.0) == 1.5
         print('storyboard ok')
     elif a[0] == 'build': build(a[1], a[2])
     elif a[0] == 'serve': serve(a[1], int(a[2]) if len(a) > 2 else 8765)

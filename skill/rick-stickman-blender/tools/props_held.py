@@ -29,6 +29,8 @@ def paper(R):
     R.box((.22, .004, .28), (.11, 0, .06), m('paper', '#f6f1e2', 'paper')); ink = m('plastic', '#2a2430', 'ink')   # held by its left edge: the fist is never over the writing
     R.box((.11, .002, .012), (.11, -.004, .17), ink)
     for k in range(7): R.box((.16 - .03 * (k == 6), .002, .006), (.11 - .015 * (k == 6), -.004, .135 - .027 * k), ink)
+def pen(R):   # along x, nib at the far end
+    R.box((.15, .014, .014), (.02, 0, 0), m('plastic', '#1e2a4a', 'pen', rough=.15), bevel=.005); R.box((.03, .008, .008), (.11, 0, 0), m('metal', '#c9a052', 'brass', rough=.3))
 def rope_end(R): r = m('fabric', '#cfae72', 'rope'); [_bar(R, (0, 0, -.1 * i), (.01 * (-1) ** i, 0, -.1 * (i + 1)), .018, r) for i in range(5)]; [_bar(R, (0, 0, .0), (.02 * k, 0, .07), .005, r) for k in (-2, -1, 0, 1, 2)]
 def suitcase(R): l = m('leather', '#8a5a34', 'case'); R.box((.46, .15, .32), (0, 0, -.22), l, bevel=.02); R.box((.13, .03, .03), (0, 0, -.02), m('leather', '#3a2216', 'handle'), bevel=.01); [R.box((.03, .155, .325), (x, 0, -.22), m('leather', '#3a2216', 'strap')) for x in (-.13, .13)]
 def bucket(R): R.cyl(.1, .22, (0, 0, -.25), m('metal', '#9aa3a8', 'zinc'), 'z', r2=.13, seg=24); [_bar(R, a, b, .006, m('metal', '#5a6066', 'wire')) for a, b in (((-.125, 0, -.15), (0, 0, 0)), ((0, 0, 0), (.125, 0, -.15)))]
@@ -75,7 +77,7 @@ def handover(G, held):
     return out
 
 
-KINDS = {f.__name__: f for f in (paper, lab_dish, mould_dish, bedpan, juice, sponge, axe, lantern, newspaper, top_hat, cane, hammer, wrench, letter, rope_end, suitcase, bucket, flask, ice_pop, phone)}
+KINDS = {f.__name__: f for f in (paper, lab_dish, mould_dish, bedpan, juice, sponge, axe, lantern, newspaper, top_hat, cane, hammer, wrench, letter, rope_end, suitcase, bucket, flask, ice_pop, phone, pen)}
 UPRIGHT = {'paper', 'juice', 'bedpan', 'lantern', 'cane', 'suitcase', 'bucket', 'flask', 'ice_pop', 'phone', 'top_hat', 'newspaper', 'letter', 'rope_end'}   # hang or stand by gravity: `deg` is measured from vertical
 
 

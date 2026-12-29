@@ -258,13 +258,13 @@ def cam_at(m, f):
 
 
 def camera_monotonic_check(m):
-    """axes on which the camera of a shot goes one way and then back"""
+    """axes on which the camera goes one way and then back. A shot with several framings lists in `legs` the frame ranges that each have to go one way"""
     if m.get('beat_intent') in TURNS_BACK or not m.get('cam'): return []
     if m.get('beat_intent') == 'ARC_ORBIT':   # going round a thing turns back on an axis; its one direction is the angle
         v = np.array([r[:3] for r in m['cam']], float) - np.array(m['cam'][0][3:6], float); d = np.diff(np.unwrap(np.arctan2(v[:, 0], v[:, 2])))
         return ['angle'] if d.max(initial=0) > 2e-3 and d.min(initial=0) < -2e-3 else []
-    d = np.diff(np.array([r[:3] for r in m['cam']], float), axis=0)
-    return [n for i, n in enumerate(('x', 'height', 'depth')) if d[:, i].max(initial=0) > 2e-3 and d[:, i].min(initial=0) < -2e-3]
+    d = np.diff(np.array([r[:3] for r in m['cam']], float), axis=0); legs = m.get('legs') or [[0, len(d)]]
+    return [n for i, n in enumerate(('x', 'height', 'depth')) if any(d[a:b, i].max(initial=0) > 2e-3 and d[a:b, i].min(initial=0) < -2e-3 for a, b in legs)]
 
 
 def _travel(m):

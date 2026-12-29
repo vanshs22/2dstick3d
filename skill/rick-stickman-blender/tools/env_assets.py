@@ -360,13 +360,13 @@ def sink_counter(name='sink_counter', L=3.0):
 
 def shroud(name='shroud', pull=1.0):
     """a white sheet drawn up over somebody's head; origin at the pillow under the middle of the head. pull 0..1: how far up it has come"""
-    R = Rig(name); w = _m('plaster', '#f2efe6', 'shroudlinen'); n, k = 30, 19; x1 = .5; x0 = x1 - .06 - .9 * pull
-    def H(x): return max(.2 + .2 * max(0, 1 - (x / .45) ** 2) ** .5 + .03 * max(0, 1 - ((x + .02) / .07) ** 2), .24 - .2 * max(0, x - .3))   # a head, then the chest
+    R = Rig(name); w = _m('fabric', '#eef0f4', 'shroudlinen'); n, k = 30, 19; x1 = .5; x0 = x1 - .06 - .9 * pull
+    def H(x): return max(.17 + .27 * max(0, 1 - (x / .34) ** 2) ** .5, .2 - .2 * max(0, x - .3))   # a head, then the chest
     V = []
     for i in range(n):
         x = x0 + (x1 - x0) * i / (n - 1); round_ = min(1, .3 + ((x - x0) / .2) ** .5)
         for j in range(k):
-            e = 2 * j / (k - 1) - 1; V.append((x, e * (.27 + .05 * abs(e) ** 3), -.1 + .06 * (1 - abs(e) ** 6) + H(x) * round_ * max(0, 1 - e ** 4) ** .5 + .012 * math.sin(i * 1.9 + j * 2.7)))
+            e = 2 * j / (k - 1) - 1; V.append((x, e * (.3 + .1 * abs(e) ** 3), -.15 + .11 * (1 - abs(e) ** 6) + H(x) * round_ * max(0, 1 - e ** 4) ** .5 + .012 * math.sin(i * 1.9 + j * 2.7) * (1 - e ** 4)))
     mesh(R, V, [(i * k + j, (i + 1) * k + j, (i + 1) * k + j + 1, i * k + j + 1) for i in range(n - 1) for j in range(k - 1)], w, True); return R.root
 
 

@@ -28,7 +28,7 @@ def check(film, snd, words, mp4, ass):
     L = ff(mp4, '-af', 'ebur128=peak=true', '-vn'); tail = L[L.rfind('Summary:'):]
     lufs = float(re.search(r'I:\s+(-?[\d.]+) LUFS', tail).group(1)); peak = float(re.search(r'Peak:\s+(-?[\d.]+) dBFS', tail).group(1))
     want('lufs', lufs, -15 <= lufs <= -13); want('true_peak_dbtp', peak, peak <= -1.0)   # the mix is made at -1.5; coding to AAC adds a little
-    wpm = round(60 * len(W) / (W[-1][2] - W[0][1])); want('words_per_minute', wpm, 205 <= wpm <= 235)
+    wpm = round(60 * len(W) / (W[-1][2] - W[0][1])); want('words_per_minute', wpm, 170 <= wpm <= 205)   # the story gate's range: the voice at its own speed
     want('voice_starts_s', W[0][1], W[0][1] <= .12)
     vo, mu = load(snd + '/voice.wav'), load(snd + '/music.wav')
     said = [db(cut(vo, a, b)) - db(cut(mu, a, b)) for _, a, b in W if db(cut(mu, a, b)) > -90]

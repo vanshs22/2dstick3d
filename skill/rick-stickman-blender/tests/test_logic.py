@@ -84,6 +84,12 @@ class Grammar(unittest.TestCase):
         self.assertEqual(logic.camera_monotonic_check(self.shot(wobble)), ['x'])
         self.assertEqual(logic.camera_monotonic_check(self.shot(wobble, beat_intent='COMEDY_PUNCH')), [])
 
+    def test_each_move_of_a_long_take_is_judged_on_its_own(self):
+        there = [(.02 * i, 1, 4) for i in range(30)]; back = there + there[::-1]
+        self.assertEqual(logic.camera_monotonic_check(self.shot(back, legs=[[0, 29], [30, 59]])), [])   # right, then on the next move left
+        shake = there + [(.58 + .04 * (i % 2), 1, 4) for i in range(30)]
+        self.assertEqual(logic.camera_monotonic_check(self.shot(shake, legs=[[0, 29], [30, 59]])), ['x'])   # to and fro inside one move
+
     def test_tracking_right_then_snapping_back_left_is_a_fault(self):
         right = self.shot([(0, 1, 4), (1, 1, 4)]); left = self.shot([(1, 1, 4), (0, 1, 4)], 's2'); same = self.shot([(1, 1, 4), (1, 1, 4)], 's2'); wide = self.shot([(0, 1, 9)], 's2')
         self.assertIn('back', logic.cut_direction_continuity([right, left])[0][1])
