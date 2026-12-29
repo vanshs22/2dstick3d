@@ -15,6 +15,13 @@ from embreex import rtcore_scene as rs
 from embreex.mesh_construction import TriangleMesh
 GLASS, LEAF = re.compile(r'glass|window(?!.*(frame|sill))|pane(?!l)|bottle', re.I), re.compile(r'leaf|leaves|foliage|canopy|frond|needles', re.I); GW, GH = 72, 128
 LIMIT = dict(plain=.16, black=.10, empty=.60, soft=3.2, inside=.03, tiled=.12)
+PROPS = 12   # a room a camera looks into holds at least this many different surfaces: an empty set reads as a stage
+
+
+def sparse(names, closeup=False):
+    """the fault line when a picture that is not a close-up shows too little of a furnished place"""
+    n = len({x for x in names if x and x != 'none'})
+    return None if closeup or n >= PROPS else f'{n} different surfaces in view, a furnished place has at least {PROPS}'
 
 
 def surfaces(g, B):
@@ -36,7 +43,7 @@ class View:
     def __init__(s, parts):
         V, F, N, U, M = [], [], [], [], []; o = 0; s.m = []
         for gs, sf in parts:
-            for q in gs: V.append(q['P']); N.append(q['N']); U.append(q['U']); F.append(q['F'] + o); o += len(q['P']); M.append(np.full(len(q['F']), len(s.m))); s.m.append(dict(sf[q['m'] if q['m'] is not None else -1], q=q))
+            for q in gs: V.append(q['P']); N.append(q['N']); U.append(q['U'][:, :2]); F.append(q['F'] + o); o += len(q['P']); M.append(np.full(len(q['F']), len(s.m))); s.m.append(dict(sf[q['m'] if q['m'] is not None else -1], q=q))
         s.V, s.N, s.U, s.F, s.M = np.vstack(V), np.vstack(N), np.vstack(U), np.vstack(F), np.concatenate(M); s.sc = rs.EmbreeScene(); s.keep = TriangleMesh(s.sc, s.V[s.F].astype('f4')); T = s.V[s.F]; s.n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]); s.a = np.linalg.norm(s.n, axis=1); t = s.U[s.F]; e, f = t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]; s.t = np.abs(e[:, 0] * f[:, 1] - e[:, 1] * f[:, 0])
     def look(s, o, d):   # first thing hit
         r = s.sc.run(np.broadcast_to(np.asarray(o, 'f4'), d.shape).copy(), d.astype('f4'), output=True); return r['primID'].astype('i8'), r['tfar']
@@ -60,6 +67,7 @@ def main(d, only):
             D, ppm = rays(c, c['lens']); p, t = w.look(c['eye'], D); h = p >= 0; n = len(D); f = p[h]; mi = w.M[f]; tt = t[h]; back = (w.n[f] * D[h]).sum(1) > 0
             by = {}
             for i in np.unique(mi): by.setdefault(w.m[i]['name'], []).append(i)
+            if c is s['a'] and M['places'][s['place']].get('interior') and (q_ := sparse([w.m[i]['name'] for i in np.unique(mi) if not w.m[i]['card'] and (mi == i).sum() > .001 * n], s.get('closeup'))): say('sparse', 'FAIL', q_, 1)
             for name, ids in by.items():
                 k = np.isin(mi, ids); m = w.m[ids[0]]; share = k.sum() / n
                 if m['card']: continue
@@ -68,7 +76,7 @@ def main(d, only):
                     say('leaves', 'FAIL', name, share)
                 if not m['px'] and not m['clear'] and not m['glow'] and m['metal'] < .5 and share > LIMIT['plain']: say('plain', 'WARN' if 'painted_metal' in name else 'FAIL', name, share)   # paint on steel is plain in life too: film.js gives it wear and patchy shine
                 if m['lum'] < .012 and not m['glow'] and not m['clear'] and share > LIMIT['black']: say('black', 'WARN', name, share)
-                if share > LIMIT['empty']: say('empty', 'FAIL', name, share)
+                if share > LIMIT['empty'] and not (s.get('push_into') and c is s['b']): say('empty', 'FAIL', name, share)   # going into a thing, it fills the last picture
                 if m['px'] and share > .03:
                     q = f[k]; good = w.t[q] > 1e-12; dens = np.sqrt(w.t[q][good] / np.maximum(w.a[q][good], 1e-12) * m['px'][0] * m['px'][1]); near = ppm / tt[k][good]   # texels per metre against screen pixels per metre
                     if len(near): r = float(np.percentile(near / np.maximum(dens, 1e-6), 70)); r > LIMIT['soft'] and say('soft', 'WARN', name, r); tiles = float(np.median(ppm / tt[k][good] / np.maximum(dens / m['px'][0], 1e-6))); share > .2 and tiles / 1080 < LIMIT['tiled'] and say('tiled', 'WARN', name, tiles / 1080)

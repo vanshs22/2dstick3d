@@ -324,6 +324,11 @@ ERA = {'1928': re.compile(r'^(plate|bowl|mug|spoon|pot\d|sink_counter|cc0_potted
 def mid(P): return (P.min(0) + P.max(0)) / 2
 
 
+def diving(m, eye, things, held, near=3.5):
+    """the camera is on its way into a thing somebody holds (shot 'push_into': its name): the body then leaves the picture on purpose"""
+    return bool(m.get('push_into')) and any(m['push_into'] in k and np.linalg.norm(np.asarray(eye) - mid(things[k])) < near for k in held if k in things)
+
+
 def check(x, only=None):
     M = json.load(open(os.path.join(x, 'manifest.json'))); faults = {}; sets = {}; last = {}
     before = None; A = [s['a'] for s in M['shots']]; PL = [s['place'] for s in M['shots']]; ID = [s['id'] for s in M['shots']]
@@ -395,7 +400,7 @@ def check(x, only=None):
                 P = things.get(body_of(h['name']), things.get(h['name']))
                 if P is None or screen_area(cam_at(m, f), P) < h['area']: say(m['id'], 'readable', f"{h['name']} takes less than {h['area']:.1%} of the picture", f)
             for who, P in sh.limbs_at(f).items():
-                if who != m.get('ots') and f >= whip and limb_border_margin(cam_at(m, f), P): say(m['id'], 'border', f'a limb of {who} is at the edge of the picture', f)
+                if who != m.get('ots') and f >= whip and limb_border_margin(cam_at(m, f), P) and not diving(m, cam_at(m, f)['eye'], things, held): say(m['id'], 'border', f'a limb of {who} is at the edge of the picture', f)
             for k, (lo, hi) in (m.get('inside') or {}).items():
                 if k in things and not ((mid(things[k]) >= lo) & (mid(things[k]) <= hi)).all(): say(m['id'], 'inside', f'{k} is not where the story puts it', f)
             prev = things

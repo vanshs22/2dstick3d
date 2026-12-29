@@ -9,4 +9,11 @@ import re, kit_cast as kc
 rig = open(os.path.join(H, '..', '..', '..', 'experimental', 'mromi_style', 'kit', 'src', 'engine', 'chars', 'rig.tsx')).read()
 acts = set(re.findall(r"'(\w+)'", re.search(r'export type ActName\s*=(.*?);', rig, re.S).group(1)))
 assert not acts - kc.KIT_ACTS, f'actions the rig draws but a film cannot name (they turn into talking): {sorted(acts - kc.KIT_ACTS)}'
+sys.path.insert(0, os.path.join(H, '..', '..', 'rick-stickman-3d', 'film3d'))
+try: import gate, logic, numpy as np
+except ImportError: print('skipped gate and logic: no embree here')
+else:
+    assert gate.sparse(['a'] * 40) and not gate.sparse([str(i) for i in range(12)]) and not gate.sparse(['a'], closeup=True), 'sparse'
+    box = {'x_KCP_man_mould_dish': np.array([[0, 0, 0], [.2, .2, .2]], float)}
+    assert logic.diving(dict(push_into='mould_dish'), (0, 0, 1), box, set(box)) and not logic.diving(dict(), (0, 0, 1), box, set(box)) and not logic.diving(dict(push_into='mould_dish'), (0, 0, 5), box, set(box)), 'diving'
 print('OK')
