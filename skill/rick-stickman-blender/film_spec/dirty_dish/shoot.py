@@ -123,7 +123,7 @@ shot('discover', 'lab_1928', [MOULD, closer(MOULD, .68)], LAB(), mood='reveal_wo
 # 7  a colleague leans in, and two words: one take, from the two of them to the one who says it
 PRYCE = lambda *mv, **k: man(-.62, 3.6, look=(.6, 3.3), head3q=True, moves=list(mv), **k)
 NEAR3 = front((-.1, 4.1), FIT(2.2, .62, 35), 24, 35, out=.8, near=3.15)
-shot('discover', 'lab_1928', [view((-.1, 4.1, 1.2), 2.2, .62, 35, 24, .1), view((-.08, 4.15, 1.45), 1.85, .66, 52, -4)], LAB(NEAR3), mood='silence_drop', on=(5, "that's"), fstop=1.8, closeup=True, sfx=[['footsteps on wood', .03, -20], ['low swell', .6, -20]],
+shot('discover', 'lab_1928', [view((-.12, 4.1, 1.2), 2.3, .62, 35, 24, .1), view((-.08, 4.15, 1.45), 1.95, .66, 52, -4)], LAB(NEAR3), mood='silence_drop', on=(5, "that's"), fstop=1.8, closeup=True, sfx=[['footsteps on wood', .03, -20], ['low swell', .6, -20]],
      doctor=man(.3, 4.3, expr='neutral', look=(-.6, 3.0), head3q=True, held=held('mould_dish', 'L', 1.5, tip=86), hands=HANDS(L=(-.3, .9), R=(.24, .72)), grip='fist',
                 moves=[BEAT(0, expr='neutral', hands=HANDS(L=(-.3, .9), R=(.24, .72)), hd=0.0), BEAT(F(5, "that's", .25), expr='surprised'), EASE(F(5, "that's", .2), .08, hd=.16), BEAT(F(5, 'funny', .0), expr='smirk')]),
      pryce=PRYCE(BEAT(0, pos=[-.74, 3.75, 0.0], lean=0.0, expr='neutral'), EASE(0, .16, 'toon', pos=[-.48, 3.95, 0.0]), EASE(F(5, 'leaned'), .12, lean=.14), BEAT(F(5, 'muttered'), expr='surprised'), expr='neutral'))
@@ -161,7 +161,7 @@ lying = lambda expr, z=.68, **o: dict(dict(act='idle', expr=expr, t=.3, pose_mod
 NURSE = lambda *mv, **k: man(.1, 3.72, look=(-.6, 2.2), head3q=True, held=held('juice', 'R', 1.2), grip='fist', moves=list(mv), **k)
 SHEET = lambda *mv, **o: thing('sheet', 'shroud', (-.6, 4.4), .66, list(mv) or None, **o)
 W1 = view((-.15, 4.45, 1.15), 3.0, .62, 35, 6, .25)
-shot('discover', 'ward_1928', [W1, view((-.22, 4.45, 1.05), 2.15, .62, 44, -6, .22)], [front((-.15, 4.45), FIT(3.0, .62, 35), 4, 35, out=1.1, near=4.8), SHEET(pull=0.0)], subject='police', abed=['police'], furniture=BEDBOX, mood='reveal_wonder', on=(10, 'better'), covered=True, closeup=True,
+shot('discover', 'ward_1928', [W1, view((-.21, 4.45, 1.05), 2.25, .62, 44, -6, .22)], [front((-.15, 4.45), FIT(3.0, .62, 35), 4, 35, out=1.1, near=4.8), SHEET(pull=0.0)], subject='police', abed=['police'], furniture=BEDBOX, mood='reveal_wonder', on=(10, 'better'), covered=True, closeup=True,
      sfx=[['soft thud', .05, -22], ['bright sting', .8, -20]], fx=[air((.36, 3.1, 1.3), 'beam', power=.3), air((.36, 3.0, 1.45), n=40)],
      police=lying('tired', moves=[BEAT(0, pos=[-.62, 4.45, .68], expr='tired'), BEAT(F(10, 'was', .1), expr='happy'), EASE(F(10, 'was', .1), .08, pos=[-.62, 4.45, .76])]),
      heatley=NURSE(BEAT(0, hands=HANDS(R=(-.3, .8), L=(.22, .72)), lean=0.0), EASE(F(10, 'gave', .1), .1, 'toon', hands=HANDS(R=(-.46, .95), L=(.22, .72)), lean=.14), expr='worried'))
@@ -169,7 +169,7 @@ shot('discover', 'ward_1928', [W1, view((-.22, 4.45, 1.05), 2.15, .62, 44, -6, .
 END_BED = view((-.16, 4.45, .95), 2.35, .62, 40, -6, .7)
 shot('loss', 'ward_1928', [END_BED, view((-.1, 4.45, 1.05), 3.2, .62, 35, -14, .7)], [SHEET(BEAT(0, pull=0.0), EASE(F(10, 'died', .25), .2, 'line', pull=1.0), pull=0.0)], subject='police', abed=['police'], furniture=BEDBOX, mood='silence_drop', covered=True, closeup=True,
      sfx=[['soft thud', .3, -16]], fx=[air((.36, 3.0, 1.45), n=40)],
-     police=lying('tired', moves=[BEAT(0, pos=[-.62, 4.45, .68], expr='tired'), BEAT(F(10, 'died', .4), expr='dead'), EASE(F(10, 'died', .1), .1, pos=[-.62, 4.45, .3])]),
+     police=lying('tired', moves=[BEAT(0, pos=[-.62, 4.45, .68], expr='tired'), BEAT(F(10, 'died', .4), expr='dead'), BEAT(F(10, 'died', .05), pos=[-.62, 4.45, -1.2])]),
      heatley=NURSE(BEAT(0, hands=HANDS(R=(-.34, .9), L=(.22, .72)), expr='worried', hd=0.0), EASE(F(10, 'ran'), .25, hands=HANDS(R=(-.16, .62), L=(.22, .72)), hd=.18), BEAT(F(10, 'out', .0), expr='sad'), expr='worried'))
 # 17 bedpans became tanks, and then the bottles by the million: one take down the line
 shot('look', 'works_1943', [view((-.05, 5.2, 1.6), 3.3, .66, 28, -6, .5), view((1.2, 3.95, .74), .72, .7, 48, 2, .5)], [], subject='tank', mood='reveal_wonder', on=(11, 'millions'), closeup=True, ots='brewer', sfx=[['low rumble', 0, -18], ['metal ring', .2, -18], ['glass clink', .8, -16]],
