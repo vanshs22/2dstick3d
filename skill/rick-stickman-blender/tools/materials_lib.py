@@ -19,6 +19,7 @@ Styles (when to use which, see references/MATERIALS.md):
 GLB export keeps base colour, roughness, metallic (Principled inputs); procedural variation does not survive export, so
 `bake_flat(mat)` below returns the plain Principled twin the exporter should see (export_hero uses it)."""
 import bpy
+import os
 from sbl import hexlin
 
 # kind: base colour, rough, metal, spec, bump, scale(m), variation, wear, extra
@@ -75,8 +76,9 @@ def _image_detail(nt, b, ctl, tid, size, keep, relief, oc):
         return t.outputs['Color']
     want = hexlin(ctl['color'])[:3]; mean = T['mean']; lum = sum(mean) / 3
     base = img('Diffuse', False)
-    g = _n(nt, 'ShaderNodeHueSaturation'); g.inputs['Saturation'].default_value = 0.25 + 0.75 * keep; nt.links.new(base, g.inputs['Color']); base = g.outputs[0]   # keep = share of the texture's hue that survives the tint
+    g = _n(nt, 'ShaderNodeHueSaturation'); g.inputs['Saturation'].default_value = 1.0 if os.environ.get('REAL_TEX') else 0.25 + 0.75 * keep; nt.links.new(base, g.inputs['Color']); base = g.outputs[0]   # keep = share of the texture's hue that survives the tint
     gain = [w / max(lum * (1 - keep) + m * keep, 0.01) for w, m in zip(want, mean)]
+    if os.environ.get('REAL_TEX'): gain = [(w / max(m, .01)) ** .55 for w, m in zip(want, mean)]   # photo render: keep the photograph's own colour, only leaned toward the palette
     mx = _n(nt, 'ShaderNodeVectorMath'); mx.operation = 'MULTIPLY'; nt.links.new(base, mx.inputs[0]); mx.inputs[1].default_value = gain
     if 'Rough' in T:   # texture roughness swings around the kind's own value
         r = _n(nt, 'ShaderNodeMath'); r.operation = 'MULTIPLY_ADD'; r.use_clamp = True; nt.links.new(img('Rough', True), r.inputs[0]); r.inputs[1].default_value = 0.5; r.inputs[2].default_value = max(0.02, ctl['rough'] - 0.3); nt.links.new(r.outputs[0], b.inputs['Roughness'])
