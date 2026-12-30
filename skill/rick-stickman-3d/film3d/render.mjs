@@ -16,6 +16,7 @@ const b = await chromium.launch({executablePath: process.env.CHROME_PATH, args: 
 let bad = 0; p.on('console', (m) => { if (m.type() === 'error' || /Shader Error|THREE\./.test(m.text())) { if (/Shader Error|ERROR:/.test(m.text())) bad++; console.log('PAGE', m.text().slice(0, 1500)); } }); p.on('pageerror', (e) => { bad++; console.log('PAGE ERROR', e.message); }); p.setDefaultTimeout(300000);
 await p.goto(`http://127.0.0.1:${srv.address().port}/?w=${W}&h=${H}`); await p.waitForFunction('window.READY'); const card = String(await p.evaluate('window.GPU')); console.log('GPU', card); if (opt('gpu') && /swiftshader|llvmpipe|software/i.test(card)) { console.log('NO GRAPHICS CARD: this browser draws in software'); process.exit(3); }
 if (opt('views')) await p.evaluate((v) => window.MANIFEST.shots.push(...v), JSON.parse(fs.readFileSync(opt('views'), 'utf8')));   // extra cameras on an exported film: studio/sheets.py
+if (opt('matte')) await p.evaluate(() => { window.MATTE = 1; });
 if (opt('look')) await p.evaluate((v) => { window.LOOK = v; }, JSON.parse(opt('look')));   // on/off proof of one effect: --look '{"halation":0}'
 if (opt('nolm')) await p.evaluate(() => { window.NOLM = true; });   // on/off proof of the light picture
 const M = await p.evaluate('window.MANIFEST'), pick = (v) => v && v !== true && v !== 'all' ? v.split(',') : M.shots.filter((s) => !opt('views') || s.glb).map((s) => s.id), grab = async (t = 'image/png') => Buffer.from((await p.evaluate((t) => document.querySelector('canvas').toDataURL(t, .95), t)).split(',')[1], 'base64');
