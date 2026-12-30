@@ -123,7 +123,7 @@ shot('discover', 'lab_1928', [MOULD, closer(MOULD, .68)], LAB(), mood='reveal_wo
 # 7  a colleague leans in, and two words: one take, from the two of them to the one who says it
 PRYCE = lambda *mv, **k: man(-.62, 3.6, look=(.6, 3.3), head3q=True, moves=list(mv), **k)
 NEAR3 = front((-.1, 4.1), FIT(2.2, .62, 35), 24, 35, out=.8, near=3.15)
-shot('discover', 'lab_1928', [view((-.1, 4.1, 1.2), 2.2, .62, 35, 24, .1), view((.3, 4.3, 1.47), 1.3, .66, 52, -4)], LAB(NEAR3), mood='silence_drop', on=(5, "that's"), fstop=1.8, ots='pryce', closeup=True, sfx=[['footsteps on wood', .03, -20], ['low swell', .6, -20]],
+shot('discover', 'lab_1928', [view((-.1, 4.1, 1.2), 2.2, .62, 35, 24, .1), view((.38, 4.3, 1.47), 1.3, .66, 52, -4)], LAB(NEAR3), mood='silence_drop', on=(5, "that's"), fstop=1.8, ots='pryce', closeup=True, sfx=[['footsteps on wood', .03, -20], ['low swell', .6, -20]],
      doctor=man(.3, 4.3, expr='neutral', look=(-.6, 3.0), head3q=True, held=held('mould_dish', 'L', 1.5, tip=86), hands=HANDS(L=(-.4, .9), R=(.24, .72)), grip='fist',
                 moves=[BEAT(0, expr='neutral', hands=HANDS(L=(-.4, .9), R=(.24, .72)), hd=0.0), BEAT(F(5, "that's", .25), expr='surprised'), EASE(F(5, "that's", .2), .08, hd=.16), BEAT(F(5, 'funny', .0), expr='smirk')]),
      pryce=PRYCE(BEAT(0, pos=[-.82, 3.55, 0.0], lean=0.0, expr='neutral'), EASE(0, .16, 'toon', pos=[-.6, 3.65, 0.0]), EASE(F(5, 'leaned'), .12, lean=.18), BEAT(F(5, 'muttered'), expr='surprised'), expr='neutral'))
@@ -158,10 +158,10 @@ shot('hold', 'oxford_1940', [view((.1, 4.8, 1.0), 1.1, .7, 50, -6, .4)], [], sub
 BEDS = ((-.1, 4.45, 0), (1.45, 5.15, 0))
 BEDBOX = [dict(tag='bed', box=[x - .9, x + .9, y - .5, y + .5]) for x, y, _ in BEDS]
 lying = lambda expr, z=.68, **o: dict(dict(act='idle', expr=expr, t=.3, pose_mode='lying_in_bed', pos=[-.62, 4.45, z], face=[-.62, 1.45], view='front', dir=1, scale=1.05, alive=False), **o)
-NURSE = lambda *mv, **k: man(.15, 3.72, look=(-.6, 2.2), head3q=True, held=held('juice', 'L', 1.2), grip='fist', moves=list(mv), **k)
+NURSE = lambda *mv, **k: man(-.02, 3.72, look=(-.6, 2.2), head3q=True, held=held('juice', 'L', 1.2), grip='fist', moves=list(mv), **k)
 SHEET = lambda *mv, **o: thing('sheet', 'shroud', (-.6, 4.4), .66, list(mv) or None, **o)
 W1 = view((-.15, 4.45, 1.15), 3.0, .62, 35, 6, .25)
-shot('discover', 'ward_1928', [W1, view((-.02, 4.45, 1.05), 1.95, .62, 44, -6, .22)], [front((-.15, 4.45), FIT(3.0, .62, 35), 4, 35, out=1.1, near=4.8), SHEET(pull=0.0)], subject='police', abed=['police'], furniture=BEDBOX, mood='reveal_wonder', on=(10, 'better'), covered=True, closeup=True,
+shot('discover', 'ward_1928', [W1, view((-.24, 4.45, 1.05), 1.95, .62, 44, -6, .22)], [front((-.15, 4.45), FIT(3.0, .62, 35), 4, 35, out=1.1, near=4.8), SHEET(pull=0.0)], subject='police', abed=['police'], furniture=BEDBOX, mood='reveal_wonder', on=(10, 'better'), covered=True, closeup=True,
      sfx=[['soft thud', .05, -22], ['bright sting', .8, -20]], fx=[air((.36, 3.1, 1.3), 'beam', power=.3), air((.36, 3.0, 1.45), n=40)],
      police=lying('tired', moves=[BEAT(0, pos=[-.62, 4.45, .68], expr='tired'), BEAT(F(10, 'was', .1), expr='happy'), EASE(F(10, 'was', .1), .08, pos=[-.62, 4.45, .76])]),
      heatley=NURSE(BEAT(0, hands=HANDS(L=(.3, .76), R=(-.22, .72)), lean=0.0), EASE(F(10, 'gave', .1), .1, 'toon', hands=HANDS(L=(.46, .9), R=(-.22, .72)), lean=.14), expr='worried'))

@@ -187,7 +187,7 @@ def truss(R, y, z, w=6.2):
 
 def vial_bench(R, x, y, rnd, rows=4, per=11):
     """the finished drug: a steel-topped bench of small capped vials of gold"""
-    top = _m('metal', '#b9c2c8', 'vialtop', rough=.28); wood = _m('wood', '#8a5f3a', 'vialwood'); gold = _m('ceramic', '#f0ad2c', 'vialgold', rough=.06); cap = _m('metal', '#c9ccd2', 'vialcap', rough=.3); paper = _m('paper', '#f0e6c8', 'vlabel'); g = _glass()
+    top = _m('painted_metal', '#aab4ba', 'vialtop', rough=.35); wood = _m('wood', '#8a5f3a', 'vialwood'); gold = _m('ceramic', '#f0ad2c', 'vialgold', rough=.06); cap = _m('metal', '#c9ccd2', 'vialcap', rough=.3); paper = _m('paper', '#f0e6c8', 'vlabel'); g = _glass()
     R.box((1.3, .55, .045), (x, y, .62), top, bevel=.012)
     for s in (-1, 1):
         for t in (-1, 1): R.box((.06, .06, .6), (x + s * .58, y + t * .2, .3), wood, bevel=.008)
