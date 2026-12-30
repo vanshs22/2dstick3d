@@ -107,13 +107,13 @@ shot('follow', 'lab_1928', [view((-.05, 4.3, 1.05), 2.2, .66, 35, -8, .2), view(
 # 3  and what he left: dive into the top dish
 shot('dive', 'lab_1928', [TOPV, closer(TOPV, .45)], LAB(d=1.5), subject='tower', mood='hook_mystery', closeup=True, fx=TOWER_FX)
 # 4  the small world: from above, down onto one of them as it is called deadly
-DEADLY = view((-.1, 2.82, 1.1), .62, .62, 42, -12, .34)
+DEADLY = view((-.1, 2.82, 1.1), .66, .62, 42, -12, .42)
 shot('discover', 'petri_world', [view((.0, 3.3, 1.02), 1.55, .7, 32, 8, .65), DEADLY], subject='agar', mood='hook_mystery', on=(3, 'deadly'), tilt=26, sfx=[['wet lick', .02, -14], ['low rumble', .3, -20], ['wet lick', .75, -12]],
      fx=[germ('germs', (-.1, 2.72, .93), .46, 2), germ('germs2', (.14, 2.9, .93), .42, 1), germ('germs', (-.05, 3.55, .93), .34, 6), germ('germs2', (-.45, 3.9, .93), .3, 3), germ('germs', (.45, 4.55, .93), .2, 7), germ('stink', (-.1, 3.7, .93), .42, 5)])
 # 5  he is back, lifts one and stops: one take, closing on his face
 DISH = (-.46, 4.1, 1.5)
 FLEM = lambda **k: man(.02, 4.1, look=(-.4, 2.0), head3q=True, **k)
-shot('discover', 'lab_1928', [view((-.2, 4.1, 1.22), 1.75, .66, 40, 8), view((-.1, 4.1, 1.48), 1.38, .66, 50, -6)], LAB(), mood='reveal_wonder', on=(4, 'stopped'), closeup=True, sfx=[['footsteps on wood', .02, -20], ['glass clink', .35, -16], ['reversed swell', .7, -18]],
+shot('discover', 'lab_1928', [view((-.2, 4.1, 1.22), 1.75, .66, 40, 8), view((-.1, 4.1, 1.48), 1.46, .66, 50, -6)], LAB(), mood='reveal_wonder', on=(4, 'stopped'), closeup=True, sfx=[['footsteps on wood', .02, -20], ['glass clink', .35, -16], ['reversed swell', .7, -18]],
      doctor=FLEM(expr='happy', held=held('mould_dish', 'L', 1.8, tip=86), hands=HANDS(L=(-.37, .62), R=(.28, .7)), grip='fist',
                  moves=[BEAT(0, expr='happy', hands=HANDS(L=(-.37, .62), R=(.28, .7)), lean=0.0, hd=0.0), EASE(F(4, 'picked', .2), .3, 'both', hands=HANDS(L=(-.5, 1.16), R=(.3, .76)), hd=.1), BEAT(F(4, 'stopped', .15), expr='surprised'), EASE(F(4, 'stopped', .15), .12, 'toon', hd=.16, lean=.08)]))
 # 6  what he sees: the mould and the bare ring round it
