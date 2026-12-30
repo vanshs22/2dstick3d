@@ -134,7 +134,7 @@ WALL = view((.0, 3.1, 1.16), .78, .58, 42, -10, .32)
 shot('snap', 'petri_world', [WALL, view((.0, 3.1, 1.17), .92, .55, 38, 2, .28)], [thing('cell', 'germ_wall', (.0, 3.1), .9, r=.24, physics=dict(at=round(BT / (CUTS[len(SHOTS) + 1] - CUTS[len(SHOTS)]), 3), out=1.3, up=1.5, spin=14, floor=.9, bounce=.35))],
      subject='agar', mood='micro_creepy', on=(6, 'burst'), tilt=26, sfx=[['pop', .15, -18], ['wet lick', .5, -12], ['pop', .82, -6]], fx=[dict(kind='shock', t=BT, pos=r((0, 3.05, 1.24)), power=1.1)])
 # 13  where from: he points, the camera swings to the window
-shot('whip', 'lab_1928', [view((.05, 4.5, 1.35), 2.4, .66, 35, -22, .05), view((-.48, 5.45, 2.0), 1.25, .66, 40, 4, -.1)], LAB(mould(), front((.05, 4.5), FIT(2.4, .66, 35), -22, 35, left=False, out=.9, near=2.65)), mood='micro_creepy', on=(7, 'window'), sfx=[['sleeve whoosh', .45, -22]],
+shot('whip', 'lab_1928', [view((.05, 4.5, 1.35), 2.4, .66, 35, -22, .05), view((-.78, 5.45, 2.08), 1.15, .66, 40, 4, -.1)], LAB(mould(), front((.05, 4.5), FIT(2.4, .66, 35), -22, 35, left=False, out=.9, near=2.65)), mood='micro_creepy', on=(7, 'window'), sfx=[['sleeve whoosh', .45, -22]],
      fx=[dict(kind='rise', t=0, pos=r((-.5, 5.35, 2.0)), power=.16, col=[.8, 1.1, .6]), air((-.45, 5.0, 1.8), n=50)],
      doctor=man(.22, 4.45, expr='worried', look=(-1.6, 3.0), head3q=True, hands=HANDS(L=(-.36, .72), R=(.24, .72)), grip='point', moves=[BEAT(0, hands=HANDS(L=(-.36, .72), R=(.24, .72)), hd=0.0), EASE(F(7, 'some', .1), .2, 'toon', hands=HANDS(L=(-.5, 1.42), R=(.24, .72)), hd=-.1)]))
 # 14  or the floor below
