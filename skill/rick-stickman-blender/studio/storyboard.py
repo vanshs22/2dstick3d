@@ -8,7 +8,7 @@ import glob, hashlib, html, json, os, subprocess, sys, tempfile, time
 
 CRITICS = ('story', 'camera', 'lookdev', 'acting', 'viewer')
 LOCK = 'storyboard_approved.lock'
-MOVES = {'DOLLY_IN', 'DOLLY_OUT', 'PAN_REVEAL', 'ARC_ORBIT', 'CRANE_DOWN', 'CRANE_UP', 'RACK_FOCUS', 'DOLLY_ZOOM', 'ACTION_TRACK', 'ESTABLISH', 'MICRO_DIVE', 'WHIP_IN'}   # these show their first and last frame
+CAMERA = dict(hold='holds, creeps', establish='wide, slow push', follow='travels with him', look='swings to it', discover='pushes in', loss='pulls out', dive='dives in', snap='snaps on the burst')   # shots.json movement
 
 
 def digest(film):
@@ -83,26 +83,27 @@ def build(film, spec):
     W = [x for r in said for x in r['words']]; D = []; md = ['# Storyboard', '']
     for k, s in enumerate(J):
         t0, t1 = s['start'], s['start'] + s['duration']; pics = []
-        frames = [('a', .06), ('m', .52), ('b', .94)] if s['beat_intent'] == 'TAKE' else [('a', .04), ('b', .96)] if s['beat_intent'] in MOVES else [('', s.get('still', .5))]   # a long take is shown where it starts, turns and ends
+        frames = [('a', .06), ('m', .52), ('b', .94)] if s['beat_intent'] == 'TAKE' else [('a', .04), ('b', .96)]   # every shot moves: show where the camera starts and where it ends
         for tag, at in frames:
             src = os.path.join(film, 'st' + ('_' + tag if tag else ''), s['id'] + '.png')
             if not os.path.exists(src): src, at = os.path.join(film, 'st', s['id'] + '.png'), s.get('still', .5)
             name = f"{s['id']}{tag}.jpg"; panel(src, captioned(caps, t0 + at * s['duration'], t0, t1), B + '/words.ass', os.path.join(B, name)); pics.append(name)
         words = ' '.join(w for w, a, b in W if t0 - .05 <= a < t1 - .05) or '(no words)'; c = colour.get(s.get('line'), {})
+        move = CAMERA.get(s.get('movement'), s['beat_intent']); join = 'last shot' if k == len(J) - 1 else 'blends into the next place' if s.get('join') == 'dissolve' else 'hard cut'
         chars = ', '.join(f"{n}: {d.get('act')} / {d.get('expr')}" for n, d in s['characters'].items()) or 'no people'
         quoted = f"mouth moves for quoted words only ({s['speaker']})" if s.get('talk') else 'no lip movement'
-        rows = [f"<b>{size_of(s)}</b> · {s['camera']['lens']:.0f} mm · {s['beat_intent']} · {s['scene']}", html.escape(why.get(s['id'], '')), html.escape(chars) + ' · ' + quoted,
+        rows = [f"<b>{size_of(s)}</b> · {s['camera']['lens']:.0f} mm · {move} · then {join} · {s['scene']}", html.escape(why.get(s['id'], '')), html.escape(chars) + ' · ' + quoted,
                 'sound: ' + html.escape(', '.join(n for n, _, _ in s['sfx']) or 'room') + f" · music: {s.get('mood')}" + (' · J-cut .22 s' if k and J[k - 1].get('mood') != s.get('mood') else ''),
                 f"colour: {c.get('temp', '?')} <span style=color:{c.get('key_color', '#888')}>key</span> <span style=background:{c.get('shadow_color', '#000')}>shadow</span>"]
         D.append(dict(id=s['id'], time=f'{t0:.2f}-{t1:.2f} s ({s["duration"]:.2f})', words=html.escape(words), pics=pics, rows=rows))
-        md += [f"## {s['id']}  {t0:.2f}-{t1:.2f} s", f'**"{words}"**', f"- {size_of(s)} shot, {s['camera']['lens']:.0f} mm, {s['beat_intent']}: {why.get(s['id'], '')}", f'- {chars}; {quoted}', f"- sound: {', '.join(n for n, _, _ in s['sfx']) or 'room'}; music: {s.get('mood')}; colour: {c.get('temp')} {c.get('key_color')}", '']
+        md += [f"## {s['id']}  {t0:.2f}-{t1:.2f} s", f'**"{words}"**', f"- {size_of(s)} shot, {s['camera']['lens']:.0f} mm, camera {move}, then {join}. {why.get(s['id'], '')}", f'- {chars}; {quoted}', f"- sound: {', '.join(n for n, _, _ in s['sfx']) or 'room'}; music: {s.get('mood')}; colour: {c.get('temp')} {c.get('key_color')}", '']
     sizes = [size_of(s) for s in J]; runs = [i for i in range(2, len(J)) if sizes[i] == sizes[i - 1] == sizes[i - 2]]
     md += ['## Checks'] + [f'- {p} and {q} change sides at {i}' for i, p, q in flips(J)]
     md += [f'- shot sizes: {"".join(sizes)}' + (f'; three alike in a row ending at {", ".join(J[i]["id"] for i in runs)}' if runs else '; never three alike in a row'), '']
     open(B + '/storyboard.md', 'w').write('\n'.join(md))
     label = []
     for s, d in zip(J, D):
-        for p in d['pics']: label += ['-label', f"{p[:-4].replace('shot_', '')} {s['start']:.1f}s", os.path.join(B, p)]
+        for p in d['pics']: label += ['-label', f"{p[:-4].replace('shot_', '')} {CAMERA.get(s.get('movement'), '')}", os.path.join(B, p)]
     subprocess.run(['montage', '-pointsize', '18', '-fill', '#eee', '-background', '#141210', *label, '-tile', '8x', '-geometry', '270x480+4+4', '-depth', '8', 'PNG24:' + B + '/storyboard.png'], check=True)
     hi = sorted(glob.glob(os.path.join(film, 'st_hi', '*.png')))   # full-size stills, if drawn: the middle of each, pixel for pixel
     if hi: subprocess.run(['montage', '-background', '#141210', *[a for p in hi for a in ('(', p, '-gravity', 'center', '-crop', '720x900+0+0', '+repage', ')')], '-tile', '4x', '-geometry', '+4+4', '-depth', '8', 'PNG24:' + B + '/crops.png'], check=True)
