@@ -8,7 +8,7 @@ import glob, hashlib, html, json, os, subprocess, sys, tempfile, time
 
 CRITICS = ('story', 'camera', 'lookdev', 'acting', 'viewer')
 LOCK = 'storyboard_approved.lock'
-CAMERA = dict(hold='holds, creeps', establish='wide, slow push', follow='travels with him', look='swings to it', discover='pushes in', loss='pulls out', dive='dives in', snap='snaps on the burst')   # shots.json movement
+CAMERA = dict(hold='holds, creeps', establish='wide, slow push', follow='travels with him', look='swings to it', discover='pushes in', loss='pulls out', dive='dives in', snap='snaps on the burst', whip='whips across')   # shots.json movement
 
 
 def digest(film):

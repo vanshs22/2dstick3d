@@ -44,7 +44,7 @@ def voice(N, model, out, total, film):
 
 COLOURS = dict(gold='4DD8FF', red='5252FF', teal='F8BD38')   # ASS writes blue green red: payoff, conflict, clue
 # the box every phone app leaves free of its own buttons (1080 x 1920): left 60, right 180 off, bottom of the line 520 up
-STYLE = 'Style: W,Poppins ExtraBold,90,&H00FFFFFF,&H00000000,&H90000000,0,9,3,2,60,180,520'
+STYLE = 'Style: W,Poppins ExtraBold,112,&H00FFFFFF,&H00000000,&H90000000,0,12,3,2,60,180,520'
 
 
 def chunks(N):

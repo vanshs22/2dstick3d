@@ -29,7 +29,8 @@ GRAMMAR = dict(
     discover=('DOLLY_IN', 0, None, .02),        # it dawns on somebody, or one subject leads into the next: one long push
     loss=('DOLLY_OUT', 0, None, .02),           # alone, too late, gone: draw away
     dive=('MICRO_DIVE', 0, None, .02),          # into the small world: rush in
-    snap=('COMEDY_PUNCH', .3, .2, .03))         # the punch: a short push, then a fast one on the word
+    snap=('COMEDY_PUNCH', .3, .2, .03),
+    whip=('PAN_REVEAL', .35, .28, .02))         # from one subject to the next on its word: hold, then a fast swing that smears         # the punch: a short push, then a fast one on the word
 
 
 BEATS = dict(

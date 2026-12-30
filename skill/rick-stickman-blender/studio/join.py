@@ -5,4 +5,4 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import final_che
 
 if __name__ == '__main__':
     W, out = sys.argv[1], sys.argv[2]
-    fc.ff('-i', f'{W}/film.mp4', '-i', f'{W}/snd/mix.wav', '-vf', f'ass={W}/board/words.ass:fontsdir={fc.FONTS}', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out)
+    fc.ff('-i', f'{W}/film.mp4', '-i', f'{W}/snd/mix.wav', '-vf', f'{fc.grade(W + "/film.mp4")},ass={W}/board/words.ass:fontsdir={fc.FONTS}', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out)
