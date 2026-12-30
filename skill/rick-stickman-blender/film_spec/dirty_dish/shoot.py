@@ -102,28 +102,28 @@ TOWER_FX = [germ('germs2', (-.66, 4.46, .93), .09, 3), germ('stink', (-.53, 4.66
 # 1  the odd thing first
 shot('discover', 'lab_1928', [TOWER, closer(TOWER, .88)], LAB(d=1.5), subject='tower', mood='hook_mystery', closeup=True, fx=TOWER_FX, sfx=[['glass clink', .03, -10]])
 # 2  who did it, walking out with his case: the camera goes with him
-shot('follow', 'lab_1928', [view((-.05, 4.3, 1.05), 2.2, .66, 35, -8, .2), view((.62, 4.5, 1.05), 2.2, .66, 35, -8, .2)], LAB(d=1.5), mood='hook_mystery', sfx=[['footsteps on wood', .05, -16], ['door shuts', .9, -16]],
+shot('follow', 'lab_1928', [view((-.05, 4.3, 1.05), 2.2, .66, 35, -8, .2), view((.62, 4.5, 1.05), 2.2, .66, 35, -8, .2)], LAB(front((-.05, 4.3), FIT(2.2, .66, 35), -8, 35, out=.95, near=2.65), d=1.5), mood='hook_mystery', sfx=[['footsteps on wood', .05, -16], ['door shuts', .9, -16]],
      doctor=man(-.25, 4.15, act='walk', expr='happy', look=(3, 3.9), head3q=True, held=held('suitcase', 'R', 1.1), hands=HANDS(R=(.3, .72)), grip='fist', moves=[BEAT(0, pos=[-.25, 4.15, 0.0], hands=HANDS(R=(.3, .72))), EASE(0, .9, 'line', pos=[.9, 4.55, 0.0])]))
 # 3  and what he left: dive into the top dish
 shot('dive', 'lab_1928', [TOPV, closer(TOPV, .45)], LAB(d=1.5), subject='tower', mood='hook_mystery', closeup=True, fx=TOWER_FX)
 # 4  the small world: from above, down onto one of them as it is called deadly
 DEADLY = view((-.1, 2.82, 1.1), .62, .62, 42, -12, .24)
-shot('discover', 'petri_world', [view((.0, 3.3, 1.02), 1.7, .7, 32, 8, .75), DEADLY], subject='agar', mood='hook_mystery', on=(3, 'deadly'), tilt=26, sfx=[['wet lick', .02, -14], ['low rumble', .3, -20], ['wet lick', .75, -12]],
+shot('discover', 'petri_world', [view((.0, 3.3, 1.02), 1.55, .7, 32, 8, .65), DEADLY], subject='agar', mood='hook_mystery', on=(3, 'deadly'), tilt=26, sfx=[['wet lick', .02, -14], ['low rumble', .3, -20], ['wet lick', .75, -12]],
      fx=[germ('germs', (-.1, 2.72, .93), .46, 2), germ('germs2', (.14, 2.9, .93), .42, 1), germ('germs', (-.05, 3.55, .93), .34, 6), germ('germs2', (-.45, 3.9, .93), .3, 3), germ('germs', (.45, 4.55, .93), .2, 7), germ('stink', (-.1, 3.7, .93), .42, 5)])
 # 5  he is back, lifts one and stops: one take, closing on his face
 DISH = (-.46, 4.1, 1.5)
 FLEM = lambda **k: man(.02, 4.1, look=(-.4, 2.0), head3q=True, **k)
-shot('discover', 'lab_1928', [view((-.2, 4.1, 1.22), 1.75, .66, 40, 8), view((-.06, 4.1, 1.5), 1.0, .66, 50, -6)], LAB(), mood='reveal_wonder', on=(4, 'stopped'), closeup=True, sfx=[['footsteps on wood', .02, -20], ['glass clink', .35, -16], ['reversed swell', .7, -18]],
+shot('discover', 'lab_1928', [view((-.2, 4.1, 1.22), 1.75, .66, 40, 8), view((-.1, 4.1, 1.48), 1.3, .66, 50, -6)], LAB(), mood='reveal_wonder', on=(4, 'stopped'), closeup=True, sfx=[['footsteps on wood', .02, -20], ['glass clink', .35, -16], ['reversed swell', .7, -18]],
      doctor=FLEM(expr='happy', held=held('mould_dish', 'L', 1.8, tip=86), hands=HANDS(L=(-.37, .62), R=(.28, .7)), grip='fist',
                  moves=[BEAT(0, expr='happy', hands=HANDS(L=(-.37, .62), R=(.28, .7)), lean=0.0, hd=0.0), EASE(F(4, 'picked', .2), .3, 'both', hands=HANDS(L=(-.5, 1.16), R=(.3, .76)), hd=.1), BEAT(F(4, 'stopped', .15), expr='surprised'), EASE(F(4, 'stopped', .15), .12, 'toon', hd=.16, lean=.08)]))
 # 6  what he sees: the mould and the bare ring round it
-MOULD = view(DISH, .56, .7, 55, 4)
+MOULD = view((DISH[0], DISH[1], DISH[2] - .1), .56, .7, 55, 4)
 shot('discover', 'lab_1928', [MOULD, closer(MOULD, .68)], LAB(), mood='reveal_wonder', closeup=True, push_into='mould', fstop=1.8, sfx=[['bright sting', .25, -18]],
      doctor=FLEM(expr='surprised', held=held('mould_dish', 'L', 1.8, tip=86), hands=HANDS(L=(-.5, 1.16)), grip='fist'))
 # 7  a colleague leans in, and two words: one take, from the two of them to the one who says it
 PRYCE = lambda *mv, **k: man(-.62, 3.6, look=(.6, 3.3), head3q=True, moves=list(mv), **k)
-NEAR3 = front((-.16, 4.1), FIT(2.0, .62, 35), 4, 35, out=.75, near=2.65)
-shot('discover', 'lab_1928', [view((-.16, 4.1, 1.2), 2.0, .62, 35, 4, .1), view((.2, 4.3, 1.48), 1.05, .66, 52, -10)], LAB(NEAR3), mood='silence_drop', on=(5, "that's"), fstop=1.8, closeup=True, sfx=[['footsteps on wood', .03, -20], ['low swell', .6, -20]],
+NEAR3 = front((-.1, 4.1), FIT(2.2, .62, 35), 24, 35, out=.8, near=2.65)
+shot('discover', 'lab_1928', [view((-.1, 4.1, 1.2), 2.2, .62, 35, 24, .1), view((.16, 4.3, 1.46), 1.25, .66, 52, -4)], LAB(NEAR3), mood='silence_drop', on=(5, "that's"), fstop=1.8, ots='pryce', closeup=True, sfx=[['footsteps on wood', .03, -20], ['low swell', .6, -20]],
      doctor=man(.3, 4.3, expr='neutral', look=(-.6, 3.0), head3q=True, held=held('mould_dish', 'L', 1.5, tip=86), hands=HANDS(L=(-.4, .9), R=(.24, .72)), grip='fist',
                 moves=[BEAT(0, expr='neutral', hands=HANDS(L=(-.4, .9), R=(.24, .72)), hd=0.0), BEAT(F(5, "that's", .25), expr='surprised'), EASE(F(5, "that's", .2), .08, hd=.16), BEAT(F(5, 'funny', .0), expr='smirk')]),
      pryce=PRYCE(BEAT(0, pos=[-.82, 3.55, 0.0], lean=0.0, expr='neutral'), EASE(0, .16, 'toon', pos=[-.6, 3.65, 0.0]), EASE(F(5, 'leaned'), .12, lean=.18), BEAT(F(5, 'muttered'), expr='surprised'), expr='neutral'))
@@ -134,7 +134,7 @@ WALL = view((.0, 3.1, 1.16), .78, .58, 42, -10, .32)
 shot('snap', 'petri_world', [WALL, view((.0, 3.1, 1.17), .92, .55, 38, 2, .28)], [thing('cell', 'germ_wall', (.0, 3.1), .9, r=.24, physics=dict(at=round(BT / (CUTS[len(SHOTS) + 1] - CUTS[len(SHOTS)]), 3), out=1.3, up=1.5, spin=14, floor=.9, bounce=.35))],
      subject='agar', mood='micro_creepy', on=(6, 'burst'), tilt=26, sfx=[['pop', .15, -18], ['wet lick', .5, -12], ['pop', .82, -6]], fx=[dict(kind='shock', t=BT, pos=r((0, 3.05, 1.24)), power=1.1)])
 # 13  where from: he points, the camera swings to the window
-shot('look', 'lab_1928', [view((.05, 4.5, 1.35), 1.9, .66, 35, -12, .05), view((-.48, 5.45, 2.0), 1.25, .66, 40, 4, -.1)], LAB(mould()), mood='micro_creepy', sfx=[['sleeve whoosh', .45, -22]],
+shot('look', 'lab_1928', [view((.05, 4.5, 1.35), 2.4, .66, 35, -28, .05), view((-.14, 5.0, 1.55), 2.0, .66, 40, 6, 0.0)], LAB(mould(), front((.05, 4.5), FIT(2.4, .66, 35), -28, 35, left=False, out=.9, near=2.65)), mood='micro_creepy', sfx=[['sleeve whoosh', .45, -22]],
      fx=[dict(kind='rise', t=0, pos=r((-.5, 5.35, 2.0)), power=.16, col=[.8, 1.1, .6]), air((-.45, 5.0, 1.8), n=50)],
      doctor=man(.22, 4.45, expr='worried', look=(-1.6, 3.0), head3q=True, hands=HANDS(L=(-.36, .72), R=(.24, .72)), grip='point', moves=[BEAT(0, hands=HANDS(L=(-.36, .72), R=(.24, .72)), hd=0.0), EASE(F(7, 'some', .1), .2, 'toon', hands=HANDS(L=(-.5, 1.42), R=(.24, .72)), hd=-.1)]))
 # 14  or the floor below
@@ -142,16 +142,16 @@ shot('look', 'cutaway_1928', [view((.0, 4.9, 2.4), 2.0, .7, 30, 4, .1), view((-.
      fx=[dict(kind='rise', t=0, pos=r((-.55, 4.7, .85)), power=1.0, col=[1.0, 2.4, .5]), dict(kind='motes', t=0, pos=r((0, 4.6, 1.3)), n=50)],
      doctor=man(-.62, 5.0, act='idle', expr='worried', z=1.7, look=(.6, 3.0), scale=.62))
 # 15  he writes it down
-shot('hold', 'study_1930', [view((-.72, 4.75, 1.08), 1.55, .66, 40, -2, .3)], [front((-.72, 4.75), FIT(1.55, .66, 40), -2, 40, left=False, out=1.0, near=2.65)], subject='house', mood='silence_drop', dark=None, abed=['doctor'], sfx=[['paper page', .2, -14]],
+shot('hold', 'study_1930', [view((-.72, 4.75, 1.08), 1.95, .66, 40, -2, .3)], [front((-.72, 4.75), FIT(1.95, .66, 40), -2, 40, left=False, out=1.0, near=2.65)], subject='house', mood='silence_drop', dark=None, abed=['doctor'], sfx=[['paper page', .2, -14]],
      doctor=man(-.72, 4.76, act='sit_desk', expr='proud', look=(2.0, 4.6), head3q=True, held=held('pen', 'R', 1.4), grip='fist'))
 # 16  nobody could make enough: the one bottle, and the camera leaves it
-FLASK = view((.08, 5.36, 1.66), .62, .7, 55, 4)
-shot('loss', 'study_1930', [FLASK, view((.08, 5.32, 1.62), 1.5, .7, 45, -4, .1)], [], subject='house', mood='silence_drop', dark=None, closeup=True, sfx=[['room tone', .1, -22]], fx=[dict(kind='motes', t=0, pos=r((.0, 5.0, 1.75)), n=90)])
+FLASK = view((.08, 5.36, 1.66), .62, .7, 55, -4)
+shot('loss', 'study_1930', [FLASK, view((.08, 5.32, 1.62), 1.5, .7, 45, 4, .1)], [], subject='house', mood='silence_drop', dark=None, closeup=True, sfx=[['room tone', .1, -22]], fx=[dict(kind='motes', t=0, pos=r((.0, 5.0, 1.75)), n=90)])
 # 17  war, and the team
 HEAT = lambda *mv, **k: man(-.2, 4.3, look=(-3, 3.9), head3q=True, moves=list(mv), **k)
-shot('establish', 'oxford_1940', [view((-.2, 4.5, 1.25), 2.8, .64, 32, -6, .14), view((.0, 4.5, 1.2), 2.45, .66, 35, 2, .14)], [], subject='heatley', mood='chaos_comedy', sfx=[['low rumble', .02, -20], ['footsteps on wood', .15, -18], ['metal tick', .6, -16]],
+shot('establish', 'oxford_1940', [view((.08, 4.4, 1.2), 3.2, .64, 32, -6, .14), view((.06, 4.4, 1.18), 2.95, .66, 35, 2, .14)], [front((.08, 4.4), FIT(3.2, .64, 32), -6, 32, out=1.0, near=2.65)], subject='heatley', mood='chaos_comedy', sfx=[['low rumble', .02, -20], ['footsteps on wood', .15, -18], ['metal tick', .6, -16]],
      heatley=man(-.2, 4.3, act='walk', expr='proud', look=(-3, 3.9), head3q=True, held=held('bedpan', 'R', 1.3), hands=HANDS(R=(.36, .82), L=(-.24, .76)), grip='fist', moves=[BEAT(0, pos=[-.2, 4.3, 0.0], hands=HANDS(R=(.36, .82), L=(-.24, .76))), EASE(0, .6, 'line', pos=[-.66, 4.3, 0.0])]),
-     chain=man(.86, 3.98, expr='worried', look=(-.6, 4.3), head3q=True, hands=HANDS(R=(.34, .9)), grip='point', moves=[BEAT(0, hands=HANDS(R=(.2, .72)), lean=0.0), EASE(F(9, 'oxford'), .15, 'toon', hands=HANDS(R=(.38, 1.05)), lean=.1), BEAT(F(9, 'oxford'), expr='happy')]))
+     chain=man(.68, 3.98, expr='worried', look=(-.6, 4.3), head3q=True, hands=HANDS(R=(.34, .9)), grip='point', moves=[BEAT(0, hands=HANDS(R=(.2, .72)), lean=0.0), EASE(F(9, 'oxford'), .15, 'toon', hands=HANDS(R=(.38, 1.05)), lean=.1), BEAT(F(9, 'oxford'), expr='happy')]))
 # 18  even bedpans
 shot('hold', 'oxford_1940', [view((.1, 4.8, 1.0), 1.1, .7, 50, -6, .4)], [], subject='heatley', mood='chaos_comedy', closeup=True, sfx=[['metal tick', .15, -16], ['metal tick', .55, -18]])
 # 15 a dying man, and he gets better: one take, coming in to him as he does
@@ -161,18 +161,18 @@ lying = lambda expr, z=.68, **o: dict(dict(act='idle', expr=expr, t=.3, pose_mod
 NURSE = lambda *mv, **k: man(.15, 3.72, look=(-.9, 3.4), head3q=True, held=held('juice', 'L', 1.2), grip='fist', moves=list(mv), **k)
 SHEET = lambda *mv, **o: thing('sheet', 'shroud', (-.6, 4.4), .66, list(mv) or None, **o)
 W1 = view((-.15, 4.45, 1.15), 3.0, .62, 35, 6, .25)
-shot('discover', 'ward_1928', [W1, view((-.34, 4.45, 1.05), 1.45, .62, 44, -6, .22)], [front((-.15, 4.45), FIT(3.0, .62, 35), 4, 35, out=1.1, near=4.8), SHEET(pull=0.0)], subject='police', abed=['police'], furniture=BEDBOX, mood='reveal_wonder', on=(10, 'better'), covered=True, closeup=True,
+shot('discover', 'ward_1928', [W1, view((-.15, 4.45, 1.05), 1.9, .62, 44, -6, .22)], [front((-.15, 4.45), FIT(3.0, .62, 35), 4, 35, out=1.1, near=4.8), SHEET(pull=0.0)], subject='police', abed=['police'], furniture=BEDBOX, mood='reveal_wonder', on=(10, 'better'), covered=True, closeup=True,
      sfx=[['soft thud', .05, -22], ['bright sting', .8, -20]], fx=[air((.36, 3.1, 1.3), 'beam', power=.3), air((.36, 3.0, 1.45), n=40)],
      police=lying('tired', moves=[BEAT(0, pos=[-.62, 4.45, .68], expr='tired'), BEAT(F(10, 'was', .1), expr='happy'), EASE(F(10, 'was', .1), .08, pos=[-.62, 4.45, .76])]),
      heatley=NURSE(BEAT(0, hands=HANDS(L=(.3, .76), R=(-.22, .72)), lean=0.0), EASE(F(10, 'gave', .1), .1, 'toon', hands=HANDS(L=(.46, .9), R=(-.22, .72)), lean=.14), expr='worried'))
 # it runs out and he dies: draw away from them
-END_BED = view((-.35, 4.45, .95), 1.5, .62, 40, -6, .55)
-shot('loss', 'ward_1928', [END_BED, view((-.2, 4.45, 1.05), 3.0, .62, 35, -4, .7)], [SHEET(BEAT(0, pull=0.0), EASE(F(10, 'died', .25), .2, 'line', pull=1.0), pull=0.0)], subject='police', abed=['police'], furniture=BEDBOX, mood='silence_drop', covered=True, closeup=True,
+END_BED = view((-.2, 4.45, .95), 2.1, .62, 40, -6, .65)
+shot('loss', 'ward_1928', [END_BED, view((-.1, 4.45, 1.05), 3.2, .62, 35, -14, .7)], [SHEET(BEAT(0, pull=0.0), EASE(F(10, 'died', .25), .2, 'line', pull=1.0), pull=0.0)], subject='police', abed=['police'], furniture=BEDBOX, mood='silence_drop', covered=True, closeup=True,
      sfx=[['soft thud', .3, -16]], fx=[air((.36, 3.0, 1.45), n=40)],
      police=lying('tired', moves=[BEAT(0, pos=[-.62, 4.45, .68], expr='tired'), BEAT(F(10, 'died', .4), expr='dead'), EASE(F(10, 'died', .1), .1, pos=[-.62, 4.45, .3])]),
      heatley=NURSE(BEAT(0, hands=HANDS(L=(.3, .9), R=(-.22, .72)), expr='worried', hd=0.0), EASE(F(10, 'ran'), .25, hands=HANDS(L=(.14, .62), R=(-.22, .72)), hd=.18), BEAT(F(10, 'out', .0), expr='sad'), expr='worried'))
 # 17 bedpans became tanks, and then the bottles by the million: one take down the line
-shot('look', 'works_1943', [view((-.05, 5.2, 1.6), 3.3, .66, 28, -6, .5), view((1.2, 3.95, .74), .72, .7, 48, 2, .5)], [], subject='tank', mood='reveal_wonder', on=(11, 'millions'), closeup=True, sfx=[['low rumble', 0, -18], ['metal ring', .2, -18], ['glass clink', .8, -16]],
+shot('look', 'works_1943', [view((-.05, 5.2, 1.6), 3.3, .66, 28, -6, .5), view((1.2, 3.95, .74), .72, .7, 48, 2, .5)], [], subject='tank', mood='reveal_wonder', on=(11, 'millions'), closeup=True, ots='brewer', sfx=[['low rumble', 0, -18], ['metal ring', .2, -18], ['glass clink', .8, -16]],
      fx=[air((-1.6, 4.6, 2.6), 'steam', power=.8), air((1.6, 4.6, 2.6), 'steam', power=.8), air((0, 4.0, 2.0), n=60)],
      brewer=man(-.85, 4.35, expr='happy', look=(.4, 4.9), head3q=True, hands=HANDS(R=(.42, 1.0), L=(-.24, .76)), grip='point', moves=[BEAT(0, hands=HANDS(R=(.24, .7), L=(-.24, .76))), EASE(.08, .12, 'toon', hands=HANDS(R=(.42, 1.1), L=(-.24, .76))), BEAT(.3, expr='proud')]))
 # 25  the warning, to us

@@ -64,7 +64,7 @@ def shop_modern(name='shop_modern', w=7.9, d=8.0, floors=4, wall_col='#c9b79a', 
     R = Rig(name); fh = 3.4; H = fh + 3.0 * (floors - 1); wm = _m('brick' if seed % 3 == 1 or wall_col in ('#8f4a38', '#b06a4a') else 'plaster', wall_col, 'wall'); fr = _m('painted_metal', '#2a2e33', 'frame'); fa = _m('painted_metal', fascia, 'fascia'); yf = -d / 2; st = _m('concrete', '#d2ccc0', 'trim')
     R.box((w, d, H - fh), (0, 0, fh + (H - fh) / 2), wm); R.box((w, d - 1.3, fh), (0, .65, fh / 2), wm); [R.box((.3, 1.4, fh), (s * (w / 2 - .15), yf + .65, fh / 2), wm) for s in (-1, 1)]; _front(R, w, yf, 2.7, fa, seed)
     R.box((w, .22, .62), (0, yf - .05, 3.05), fa, bevel=.02); t = sbl.text(f'{name}_s', sign, (0, yf - .18, 2.94), size=.36, color='#fbf3df', rot=(math.pi / 2, 0, 0)); R._add(t, (0, yf - .18, 2.94), (math.pi / 2, 0, 0)); awning and _awning(R, w * .62, yf - .1, 2.72, awning)
-    g = _m('metal', '#5f7688', 'pane', rough=.1)
+    g = _m('metal', '#5f7688', 'pane', rough=.1, tex=False)
     for f in range(1, floors):
         z = fh + 3.0 * (f - 1)
         for k, wx in enumerate((-w * .3, 0, w * .3)):
@@ -94,7 +94,7 @@ def barn(name='barn', w=10.0, d=13.0, h=4.6, col='#a5382c'):
     for (ax, az), (bx, bz) in zip(prof, prof[1:]):
         L = math.hypot(bx - ax, bz - az); a = math.atan2(bz - az, bx - ax); R.box((L + .3, d + 1.0, .12), ((ax + bx) / 2, 0, (az + bz) / 2 + .08), rf, rot=(0, -a, 0)); R.box((L + .3, .1, .26), ((ax + bx) / 2, -d / 2 - .5, (az + bz) / 2 + .02), wh, rot=(0, -a, 0))
     yf = -d / 2 - .06
-    for s in (-1, 1): R.box((1.75, .1, 3.3), (s * .9, yf, 1.65), wl, bevel=.01); [R.box((1.75, .08, .16), (s * .9, yf - .07, z), wh) for z in (.1, 1.65, 3.2)]; [R.box((.16, .08, 3.3), (s * .9 + q, yf - .07, 1.65), wh) for q in (-.8, .8)]; [R.box((.13, .07, 2.15), (s * .9, yf - .06, z), wh, rot=(0, rad(47) * q, 0)) for z, q in ((.88, 1), (2.42, -1))]; R.box((.2, .12, h), (s * (w / 2 - .05), yf + .02, h / 2), wh); _w(R, s * 3.4, -d / 2, 2.0, 1.0, 1.0, wh, _m('metal', '#5f7688', 'pane', rough=.1), -1)
+    for s in (-1, 1): R.box((1.75, .1, 3.3), (s * .9, yf, 1.65), wl, bevel=.01); [R.box((1.75, .08, .16), (s * .9, yf - .07, z), wh) for z in (.1, 1.65, 3.2)]; [R.box((.16, .08, 3.3), (s * .9 + q, yf - .07, 1.65), wh) for q in (-.8, .8)]; [R.box((.13, .07, 2.15), (s * .9, yf - .06, z), wh, rot=(0, rad(47) * q, 0)) for z, q in ((.88, 1), (2.42, -1))]; R.box((.2, .12, h), (s * (w / 2 - .05), yf + .02, h / 2), wh); _w(R, s * 3.4, -d / 2, 2.0, 1.0, 1.0, wh, _m('metal', '#5f7688', 'pane', rough=.1, tex=False), -1)
     R.box((1.6, .1, 1.5), (0, yf, h + 1.5), _m('planks', '#3a2418', 'loft')); [R.box((.14, .12, 1.6), (q, yf - .04, h + 1.5), wh) for q in (-.8, .8)]; R.box((1.8, .12, .14), (0, yf - .04, h + 2.3), wh); R.box((.16, 1.6, .18), (0, yf - .6, h + 3.0), _m('wood', '#4a3020', 'hoist')); R.cyl(.02, 1.2, (0, yf - 1.2, h + 2.4), _m('fabric', '#c9b07a', 'rope'), 'z', seg=6)
     R.box((1.4, 1.4, 1.2), (0, 0, h + 4.5), wh); R.cyl(1.25, .9, (0, 0, h + 5.5), rf, 'z', r2=.02, seg=4).rotation_euler = (0, 0, rad(45)); return R.root
 

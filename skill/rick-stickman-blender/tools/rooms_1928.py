@@ -379,7 +379,7 @@ def brickwork(R, x, z0, z1, mats, rnd, width=.16, y0=4.4, y1=5.6):
 def cutaway(name='cutaway'):
     """one house sliced open from the front: Fleming's bench upstairs, La Touche's mould laboratory below, and between them the cut floor with its joists, boards and ceiling plaster"""
     R = Rig(name); rnd = random.Random(9); wood = _m('wood', '#a8703f', 'cutbench'); dark = _m('wood', '#5e4430', 'cutdark'); g = _glass()
-    up = _m('plaster', '#b3c8ae', 'upwall'); down = _m('plaster', '#8f7ea6', 'downwall'); brick = [_m('brick', c, 'cutbrick' + c[1:]) for c in ('#a85a42', '#b46a4a', '#944c38')]
+    up = _m('plaster', '#b3c8ae', 'upwall'); down = _m('brick', '#b7ab97', 'downwall'); brick = [_m('brick', c, 'cutbrick' + c[1:]) for c in ('#a85a42', '#b46a4a', '#944c38')]
     R.box((2.9, .08, 1.85), (0, 5.56, 2.62), up); R.box((2.9, .08, 1.55), (0, 5.56, .775), down)
     for s in (-1, 1): brickwork(R, s * 1.52, -.1, 3.6, brick, rnd)
     # the floor between: ceiling plaster under, joists cut across, floorboards on top
@@ -393,7 +393,7 @@ def cutaway(name='cutaway'):
     # the drainpipe from the bench down into the mould room
     tube(R, [(1.18, 5.3, 2.55), (1.3, 5.3, 2.4), (1.3, 5.3, 1.8), (1.3, 5.3, .9), (1.34, 5.3, .35), (1.34, 5.3, 0)], .032, _m('metal', '#b0724a', 'copper', rough=.35), seg=10)
     # upstairs: window, bench, glass, shelves
-    fr = _m('wood', '#8a5f3a', 'cutframe'); R.box((.66, .02, .9), (-.95, 5.50, 2.68), _lit('cutsky', '#9fc4e8', 1.0))
+    import lab_1928 as lab; fr = _m('wood', '#8a5f3a', 'cutframe'); lab.sky_photo(R, 'kloofendal_48d_partly_cloudy_puresky', (-.95, 5.50, 2.68), .66, .9)
     for s in (-.33, 0, .33): R.box((.035, .05, .92), (-.95 + s, 5.47, 2.68), fr, bevel=.005)
     for s in (-.45, 0, .45): R.box((.72, .05, .035), (-.95, 5.47, 2.68 + s), fr, bevel=.005)
     R.box((1.35, .45, .045), (.45, 5.15, 2.13), wood, bevel=.01)
@@ -415,7 +415,7 @@ def cutaway(name='cutaway'):
         R.box((.95, .22, .028), (.78, 5.42, z), wood, bevel=.006)
         for k in range(4):
             x = .42 + k * .24; R.cyl(.075, .17 if z < 1.2 else .12, (x, 5.42, z + (.1 if z < 1.2 else .075)), g, 'z', seg=18); clump(x, 5.40, z + .02, .055)
-    pendant(R, -.55, 4.75, 1.33, .55, 1.51, '#4a2a4a')
+    pendant(R, -.55, 4.75, 1.33, .55, 1.51, '#2f4a3a')
     for z in (1.02, 1.27): shelf(R, -1.36, .16, z, rnd)   # the wall behind the bench is as crowded as the bench
     for x, z, a in ((-1.22, .42, .06), (-.92, .46, -.05), (-.58, .4, .03)): R.box((.24, .006, .3), (x, 5.51, z), _m('paper', '#d8cfae', 'notes'), rot=(0, a, 0))
     _cc0(R, 'wooden_crate_02', -.72, 5.2, 0, -8, height=.36); _cc0(R, 'metal_jug', -1.05, 5.15, 0, 40, height=.26)
