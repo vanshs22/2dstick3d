@@ -30,7 +30,7 @@ def _flask(R, x, y, z, col, k=1.0):
 
 def casement(name='casement', open=38.0):
     """the one window leaf that moves, at the right of the lab window; open = degrees swung into the room, 0 = shut"""
-    R = Rig(name); tr = _m('wood', '#8a5f3a', 'frame'); a = math.radians(open); hx, hy = -.19, 5.58; at_ = lambda d: (hx - d * math.cos(a), hy - d * math.sin(a))
+    R = Rig(name); tr = _m('plastic', '#d6cfba', 'winframe', rough=.4); a = math.radians(open); hx, hy = -.19, 5.58; at_ = lambda d: (hx - d * math.cos(a), hy - d * math.sin(a))
     for d in (.02, .46): R.box((.045, .03, 1.0), (*at_(d), 2.02), tr, rot=(0, 0, a))
     for z in (1.52, 2.02, 2.52): R.box((.46, .03, .045), (*at_(.24), z), tr, rot=(0, 0, a))
     R.box((.42, .008, .96), (*at_(.24), 2.02), _m('glass', '#e6f4f6', 'glassware'), rot=(0, 0, a))

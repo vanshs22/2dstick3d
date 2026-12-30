@@ -11,7 +11,7 @@ def moves(keys, energy=3):
     """(start, end) second of the move into each framing after the first. A framing's `hold` seconds are not moved away from"""
     out = []
     for a, b in zip(keys, keys[1:]):
-        m = min((b['t'] - a['t']) * .9, (1.1 if size(b) > size(a) else 1.5) * (1.25 - .08 * energy), max(.3, b['t'] - a['t'] - a.get('hold', 0)))
+        m = min((b['t'] - a['t']) * .9, b.get('move') or (1.1 if size(b) > size(a) else 1.5) * (1.25 - .08 * energy), max(.1, b['t'] - a['t'] - a.get('hold', 0)))
         out.append((b['t'] - m, b['t']))
     return out
 

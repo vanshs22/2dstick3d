@@ -223,15 +223,17 @@ def petri_dish(name='petri_dish', r=.13, seed=1, mould=True):
 
 
 def germ_wall(name='germ_wall', r=.16, broken=False, seed=4):
-    """how penicillin works, as a thing to look at: a germ inside its round brick wall; broken=True: the wall has a gap, the bricks lie outside and the germ has gone flat"""
-    rnd = random.Random(seed); R = Rig(name); br = _m('ceramic', '#c8583a', 'brick', rough=.8); g = _m('ceramic', '#8ccf4d', 'germ', rough=.35); w = _m('ceramic', '#ffffff', 'eye', rough=.3); k = _m('plastic', '#17141c', 'pupil'); n = 18; h = r * .24
+    """a bacterium as a microscope shows Fleming's: a grape-like cluster of round cells inside a wall of small pale blocks; broken=True: the wall has a gap, the blocks lie outside and the cells have slumped"""
+    rnd = random.Random(seed); R = Rig(name); br = _m('ceramic', '#cfc49a', 'wallblock', rough=.45); n = 22; h = r * .24
+    cells = [_m('ceramic', c, 'coccus' + c[1:], rough=.3) for c in ('#77822f', '#66702a', '#8b9440')]
     for row in range(3):
         for i in range(n):
             a = (i + .5 * (row % 2)) * math.tau / n; gap = broken and -2.35 < math.atan2(math.sin(a), math.cos(a)) < -.8
             q = r * rnd.uniform(1.2, 1.55) if gap else r; z = h * .5 if gap else h * (row + .5)
-            R.box((r * .32, r * .15, h * .9), (q * math.cos(a), q * math.sin(a), z), br, rot=(0, 0, a + math.pi / 2 + (rnd.uniform(-.9, .9) if gap else 0)), bevel=.006)
-    s = .42 if broken else 1; R.sph((r * (.78 if broken else .66), r * (.78 if broken else .66), r * .8 * s), (0, 0, r * .8 * s), g)
-    for x in (-1, 1): R.sph(r * .17, (x * r * .24, -r * .42, r * (.62 if broken else 1.12)), w); R.sph(r * .075, (x * r * .24, -r * .57, r * (.6 if broken else 1.12)), k)
+            R.box((r * .25, r * .13, h * .88), (q * math.cos(a), q * math.sin(a), z), br, rot=(0, 0, a + math.pi / 2 + (rnd.uniform(-.9, .9) if gap else 0)), bevel=.008)
+    for k in range(26):   # packed like grapes: a low wide layer, then fewer on top
+        layer = 0 if k < 14 else 1 if k < 23 else 2; a = k * 2.4; d = r * (.62 if layer == 0 else .4 if layer == 1 else .15) * (.35 + .65 * ((k * 7) % 10) / 10) ** .5
+        R.sph(r * rnd.uniform(.2, .25), (d * math.cos(a), d * math.sin(a), r * (.24 + .3 * layer) * (.55 if broken else 1)), cells[k % 3])
     return R.root
 
 

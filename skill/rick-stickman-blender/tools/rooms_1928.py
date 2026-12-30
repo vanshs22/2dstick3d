@@ -43,8 +43,8 @@ def outline(n=28, long=.36, wide=.27):
 
 def bedpan(R, x, y, z, rnd, yaw=0.0, k=1.0):
     """a porcelain hospital bedpan: a wedge (low at the back, high in front), a broad rolled rim, a hollow spout handle, mould broth inside"""
-    white = _m('ceramic', '#f4f2ea', 'porcelain', rough=.1); blue = _m('ceramic', '#3a5a8a', 'porcelainrim', rough=.12)
-    broth = _m('ceramic', rnd.choice(('#c79a3a', '#b9a04a', '#a8a85a')), 'broth' + str(rnd.randint(0, 2)), rough=.06)
+    white = _m('ceramic', '#e4e2d8', 'enamelpan', rough=.22); blue = _m('ceramic', '#2c4468', 'enamelpanrim', rough=.25)   # hospital enamel
+    broth = _m('glass', rnd.choice(('#b98a2a', '#a8903a', '#98983e')), 'broth' + str(rnd.randint(0, 2)), alpha=.86)
     P = outline(); n = len(P); c, s = math.cos(yaw), math.sin(yaw); top = lambda px: (.042 + .082 * (px / .18 + 1) / 2)
     def at(px, py, pz): return (x + (px * c - py * s) * k, y + (px * s + py * c) * k, z + pz * k)
     rings = [(.62, lambda px: 0.0), (.80, lambda px: .008), (.96, lambda px: top(px) * .55), (1.0, lambda px: top(px)), (1.10, lambda px: top(px) + .012), (1.02, lambda px: top(px) + .022), (.82, lambda px: top(px) + .014), (.72, lambda px: top(px) * .6)]
@@ -52,6 +52,7 @@ def bedpan(R, x, y, z, rnd, yaw=0.0, k=1.0):
     F = [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(len(rings) - 1) for i in range(n)]
     mesh(R, 'pan', V, F + [tuple(range(n))[::-1]], white)
     mesh(R, 'liquid', [at(px * .735, py * .735, top(px) * .66) for px, py in P], [tuple(range(n))], broth)
+    for j in range(3): dishes.mould(R, rnd, at(rnd.uniform(-.07, .07), rnd.uniform(-.04, .04), top(0) * .66 + .001), .018 * k, fine=1)   # what they are growing
     tube(R, [at(px * 1.06, py * 1.06, top(px) + .02) for px, py in P + [P[0]]], .0065 * k, blue, seg=6)
     tube(R, [at(-.15, 0, .028), at(-.23, 0, .045), at(-.29, 0, .085), at(-.305, 0, .13)], .026 * k, white, seg=10)
     tube(R, [at(-.305 + .026 * math.cos(a), .026 * math.sin(a), .132) for a in (i * math.tau / 10 for i in range(11))], .007 * k, blue, seg=6)
@@ -346,13 +347,20 @@ def agar_world(name='agar_world', r=1.7):
     for _ in range(90):   # droplets on the jelly
         a, d = rnd.uniform(0, 6.3), r * .96 * rnd.random() ** .5; x, y = d * math.cos(a), d * math.sin(a); q = rnd.uniform(.006, .016)
         R._add(sbl.sphere('s', r=(q, q, q * .7), mat=g, seg=8, rings=6), (x, y, hz(x, y) + q * .4), (0, 0, 0))
-    # beyond the glass: the lab, too big and too near the eye's limit to be more than light and shapes
-    warm = [_lit(f'far{i}', c, k) for i, (c, k) in enumerate((('#4a3626', .45), ('#5c6a6a', .5), ('#a9d0f0', .8), ('#ffd08a', 3.0), ('#2a1e16', .35)))]
-    R.box((14, .1, 1.6), (0, 4.6, .5), warm[4]); R.box((14, .1, 2.4), (0, 4.7, 2.4), warm[0])
-    for x in (-2.2, 2.4): R.box((1.5, .1, 1.5), (x, 4.55, 2.45), warm[2]); [R.box((.07, .14, 1.55), (x + s, 4.5, 2.45), warm[4]) for s in (-.75, 0, .75)]
-    for x, h, q in ((-3.3, 1.0, .22), (-1.0, 1.3, .3), (-.3, .8, .18), (.9, 1.1, .24), (1.3, .7, .2), (3.2, 1.2, .28)):
-        _lathe(R, [(0, 0), (q, 0), (q, h * .6), (q * .45, h * .78), (q * .35, h), (0, h)], warm[1], (x, 4.3, 1.25), seg=16)
-    for x, z in ((-1.7, 3.2), (.2, 3.5), (1.9, 3.1), (-3.1, 2.9)): R.sph(.09, (x, 4.2, z), warm[3])
+    # beyond the glass: the real lab, seen from the size of a germ and thrown far out of focus: bench, tiled wall, window on a real sky, the same glassware grown huge
+    import lab_1928 as lab
+    R.box((11.0, 7.5, .06), (0, 1.5, .72), _m('wood', '#8a5a34', 'farbench', rough=.4), bevel=.02)
+    R.box((14, .1, 4.4), (0, 5.0, 2.6), _m('plaster', '#a9bea8', 'farwall'))
+    tile = [_m('ceramic', c, 'fartile' + c[1:], rough=.12) for c in ('#d9d8c4', '#cfd2bc', '#e2ddca')]
+    for row in range(5):
+        for i in range(-14, 15): R.box((.45, .04, .2), (i * .47 + (row % 2) * .23, 4.93, .9 + row * .215), rnd.choice(tile), bevel=.012)
+    fr = _m('plastic', '#d6cfba', 'farframe', rough=.4)
+    for x in (-2.3, 2.5):
+        lab.sky_photo(R, 'kloofendal_48d_partly_cloudy_puresky', (x, 4.9, 2.0), 1.7, 1.9)
+        for s_ in (-.85, 0, .85): R.box((.08, .08, 1.95), (x + s_, 4.84, 2.95), fr, bevel=.01)
+        for z in (2.0, 2.95, 3.92): R.box((1.8, .08, .08), (x, 4.84, z), fr, bevel=.01)
+    for x, kind, k in ((-3.6, 'apothecary', 5.5), (-3.0, 'erlen', 4.5), (-1.25, 'round', 5.0), (-.65, 'jar', 4.2), (.35, 'apothecary', 3.8), (1.0, 'erlen', 5.2), (1.55, 'beaker', 4.0), (3.5, 'apothecary', 5.8), (4.1, 'jar', 4.5)):
+        lab.bottle(R, x, 4.3 + rnd.uniform(-.25, .25), .75, rnd, kind, k)
     _point('dish_key', (-.9, -.7, 2.6), 55, '#ffe2b0', .5); _point('mould_glow', (.55, .5, 1.75), 8, '#bfe8d0', .3); _point('dish_rim', (.3, 2.0, 1.5), 26, '#ffb860', .2)
     return R.root
 

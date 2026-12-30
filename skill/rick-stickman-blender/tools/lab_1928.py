@@ -27,12 +27,13 @@ def bottle(R, x, y, z, rnd, kind=None, k=1.0):
     kind = kind or rnd.choice(('apothecary', 'apothecary', 'jar', 'erlen', 'round', 'beaker'))
     k *= rnd.uniform(.85, 1.18); at = (x, y, z)
     tint = rnd.choice(('#2f5a4a', '#7a3f22', '#23395f', '#8a6a1e', '#4a2430', '#2f5a72')); liq = rnd.choice(('#c98a2a', '#3f7a5a', '#8a3a2a', '#3a6a9a', '#b8a44a'))
-    body = _m('ceramic', tint, 'bot' + tint[1:], rough=.07); juice = _m('ceramic', liq, 'liq' + liq[1:], rough=.1); cork = _m('wood', '#b07a42', 'cork'); paper = _m('paper', '#e8dcbc', 'label'); g = _glass()
+    body = _m('glass', tint, 'bot' + tint[1:], alpha=.62); juice = _m('ceramic', liq, 'liq' + liq[1:], rough=.1); cork = _m('wood', '#b07a42', 'cork'); paper = _m('paper', '#e8dcbc', 'label'); g = _glass()
     S = lambda P: [(r * k, h * k) for r, h in P]
     if kind == 'apothecary':   # coloured glass, shoulder, short neck, stopper, label
         _lathe(R, S([(0, 0), (.040, 0), (.046, .008), (.046, .105), (.038, .128), (.017, .142), (.017, .165), (.022, .170), (0, .170)]), body, at)
         _lathe(R, S([(0, .170), (.015, .170), (.015, .186), (.020, .190), (.016, .202), (0, .204)]), rnd.choice((cork, body)), at)
         _lathe(R, S([(0, .034), (.0472, .034), (.0474, .088), (0, .088)]), paper, at)
+        f = rnd.uniform(.03, .09); _lathe(R, S([(0, .006), (.041, .008), (.041, .008 + f), (0, .008 + f)]), juice, at)   # what is in it, seen through the coloured glass
     elif kind == 'jar':   # wide mouth, ground lid
         _lathe(R, S([(0, 0), (.052, 0), (.056, .010), (.056, .098), (.048, .110), (.048, .120), (.044, .120), (.044, .108), (.052, .096), (.052, .008), (0, .008)]), g, at)
         _lathe(R, S([(0, .009), (.050, .009), (.050, .009 + rnd.uniform(.03, .08)), (0, .050)]), juice, at)
@@ -111,7 +112,7 @@ def arch(R, cx, z, rx, rz, ring, depth, y, mat, seg=24, fill=None, top=None):
 
 
 def window(R, rnd):
-    tr = _m('wood', '#8a5f3a', 'frame'); stone = _m('plaster', '#c4bba2', 'stone', tsize=.4)
+    tr = _m('plastic', '#d6cfba', 'winframe', rough=.4); stone = _m('plaster', '#c4bba2', 'stone', tsize=.4)
     for x in (-1.665, -.135): R.box((.095, .34, 1.12), (x, Y + .05, 2.10), tr, bevel=.012); R.box((.13, .06, 1.10), (x, Y - .12, 2.10), stone, bevel=.014)
     R.box((1.72, .46, .07), (-.9, Y - .02, 1.52), stone, bevel=.016); R.box((1.66, .34, .04), (-.9, Y - .02, 1.47), stone, bevel=.01)
     arch(R, -.9, 2.62, .72, .30, .13, .40, Y + .01, stone, fill=_m('plaster', '#c6d2bc', 'wall'), top=3.06)
@@ -121,10 +122,21 @@ def window(R, rnd):
     bottle(R, -.34, Y - .12, 1.555, rnd, 'round', 1.1); bottle(R, -1.48, Y - .12, 1.555, rnd, 'apothecary', .9); bottle(R, -1.36, Y - .08, 1.555, rnd, 'erlen', .8)
 
 
+def sky_photo(R, aid, at, w, h):
+    """one plane carrying a photograph of a real sky, lit by itself"""
+    import bpy, cc0
+    m = bpy.data.materials.new('sky_' + aid); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
+    t = nt.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(cc0.sky(aid), check_existing=True); e = nt.nodes.new('ShaderNodeEmission'); o = nt.nodes.new('ShaderNodeOutputMaterial'); e.inputs['Strength'].default_value = .95
+    nt.links.new(t.outputs['Color'], e.inputs['Color']); nt.links.new(e.outputs[0], o.inputs['Surface'])
+    q = sbl.mesh_obj('skyplane', [(-w / 2, 0, 0), (w / 2, 0, 0), (w / 2, 0, h), (-w / 2, 0, h)], [(0, 1, 2, 3)], m, smooth=False); uv = q.data.uv_layers.new(name='uv')
+    for i, c in enumerate(((0, 0), (1, 0), (1, 1), (0, 1))): uv.data[i].uv = c
+    R._add(q, at, (0, 0, 0))
+
+
 def town(R):
     """the street seen from an upper floor: brick houses with tiled roofs and chimneys, a sky behind them"""
     import assets_lib as al
-    for i, c in enumerate(('#ffd29a', '#f6e2bc', '#b4d8f6', '#7fbcf2', '#549ae8')): R.box((18.0, .03, 1.7), (-.9, Y + 16.0, .2 + i * 1.7), _lit(f'sky{i}', c, .9))
+    sky_photo(R, 'kloofendal_48d_partly_cloudy_puresky', (-.9, Y + 16.0, -.3), 20.0, 8.6)
     for n, (x, y, z, w, wall, roof, fl) in enumerate(((-4.9, 14.4, -3.4, 4.2, '#a8604a', '#5f5468', 2), (-.7, 15.0, -3.9, 4.0, '#c9a27a', '#8a4434', 2), (3.4, 14.2, -3.2, 3.9, '#8f4a38', '#6a3a30', 2), (-2.6, 19.5, -2.0, 4.6, '#b98a72', '#77708e', 2), (2.2, 20.5, -2.4, 4.8, '#c49c90', '#8f6a78', 2))):
         o = al.build('house', name=f'town{n}', w=w, d=3.0, h=2.7, floors=fl, wall='brick', wall_col=wall, roof_col=roof, seed=n + 2); o.parent = R.root; o.location = (x, y, z)
 
@@ -202,8 +214,7 @@ def lab_shell(name='lab_shell'):
         for i in range(n): bottle(R, 2.18, 1.55 + i * .28 + .05 * k, z, rnd, k=1.1)
     for x, y in ((2.02, 4.75), (2.08, 4.95), (-1.92, 1.45), (-1.98, 2.0)): bottle(R, x, y, .95 if x > 0 else .92, rnd, k=1.2)
     # on the walls: a clock over the door, framed charts over the panelling
-    c = (1.3, Y - .03, 2.62); _rod(R, (c[0], c[1], c[2]), (c[0], Y - .005, c[2]), .17, tr, 32); _rod(R, (c[0], c[1] - .012, c[2]), (c[0], c[1] - .004, c[2]), .142, _m('paper', '#f4efe0', 'dial'), 32)
-    _rod(R, (c[0], c[1] - .016, c[2]), (c[0] + .075, c[1] - .016, c[2] + .05), .006, ink); _rod(R, (c[0], c[1] - .016, c[2]), (c[0] - .02, c[1] - .016, c[2] + .11), .005, ink); R.sph(.012, (c[0], c[1] - .018, c[2]), br)
+    _cc0(R, 'wall_clock', 1.3, Y - .05, 2.42, 0, height=.38); _cc0(R, 'wooden_bowl_01', -1.55, 5.05, TOP, 0, height=.07); _cc0(R, 'ceramic_vase_01', -2.2, 4.72, TOP, 0, height=.24)
     for s, y, z, w, h in ((-1, 2.4, 1.95, .62, .8), (1, 3.55, 1.9, .5, .66), (1, .6, 1.85, .7, .52), (-1, .2, 1.8, .5, .66)):
         x = s * 2.37; R.box((.035, w, h), (x, y, z), tr, bevel=.012); R.box((.02, w - .08, h - .08), (x - s * .016, y, z), _m('paper', '#e8dcbc', 'chart'))
         for i in range(6): R.box((.006, (w - .2) * rnd.uniform(.4, 1.0), .014), (x - s * .03, y, z - h * .3 + i * h * .11), ink)

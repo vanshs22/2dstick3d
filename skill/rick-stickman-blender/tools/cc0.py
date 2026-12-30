@@ -68,6 +68,16 @@ def tex(aid):
     d = os.path.join(DIR, 'textures', aid); return dict({m: os.path.join(d, m + '.jpg') for m in e['maps']}, mean=e['mean'])
 
 
+def sky(aid, band=(.30, .50), turn=(.10, .40), width=2048):
+    """a photograph of a real sky (Poly Haven, CC0) for behind a window: a piece just above the horizon, cached as a JPG"""
+    from PIL import Image
+    out = os.path.join(DIR, 'skies', f'{aid}_{band[0]}_{turn[0]}.jpg')
+    if not os.path.exists(out):
+        os.makedirs(os.path.dirname(out), exist_ok=True); raw = out + '.full'; _get(f'https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/{aid}.jpg', raw)
+        Image.MAX_IMAGE_PIXELS = None; im = Image.open(raw).convert('RGB'); W, H = im.size; im.crop((int(turn[0] * W), int(band[0] * H), int(turn[1] * W), int(band[1] * H))).resize((width, width // 3), Image.LANCZOS).save(out, quality=90); os.remove(raw)
+    return out
+
+
 def model(aid, height=None, length=None, name=None, tint=None):
     """import a CC0 model under one empty; origin = ground centre. height or length (m) rescales it. The mesh data is shared between copies."""
     import bpy

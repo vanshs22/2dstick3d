@@ -46,12 +46,12 @@ KINDS = {
 # The texture is divided by its mean colour and multiplied by the asked colour, so a palette colour stays that colour and only gains real detail.
 TEX = {
     'rope': ('hessian_230', .12, 0.1, 0.001),
-    'wood': ('wood_table_001', 0.9, 0.0, 0.002), 'floorboards': ('old_wood_floor', 2.2, 0.15, 0.006), 'planks': ('weathered_planks', 2.0, 0.1, 0.008), 'parquet': ('herringbone_parquet', 1.6, 0.2, 0.003),
+    'wood': ('wood_table_001', 0.9, 0.0, 0.002), 'floorboards': ('brown_planks_05', 2.0, 0.35, 0.006), 'planks': ('weathered_planks', 2.0, 0.1, 0.008), 'parquet': ('herringbone_parquet', 1.6, 0.2, 0.003),
     'brick': ('red_brick_03', 1.5, 0.35, 0.012), 'stone': ('brushed_concrete', 2.0, 0.0, 0.004), 'stone_block': ('castle_brick_07', 3.0, 0.3, 0.03), 'concrete': ('concrete_floor_02', 3.0, 0.1, 0.004),
     'cobble': ('cobblestone_floor_04', 2.4, 0.3, 0.04), 'asphalt': ('asphalt_02', 2.5, 0.2, 0.006), 'roof_tile': ('clay_roof_tiles_02', 2.0, 0.3, 0.04), 'slate': ('grey_roof_tiles', 2.0, 0.2, 0.025), 'corrugated': ('corrugated_iron_02', 1.6, 0.3, 0.02),
     'marble': ('marble_01', 1.6, 0.2, 0.0), 'floor_tile': ('floor_tiles_06', 2.0, 0.2, 0.003), 'aged_paint': ('rusty_painted_metal', 1.4, 0.25, 0.003), 'aged_metal': ('rusty_metal_02', 1.2, 0.5, 0.003), 'painted_wood': ('blue_painted_planks', 2.0, 0.0, 0.006),
     'paving': ('concrete_pavement_02', 2.4, 0.2, 0.01), 'sand': ('coast_sand_01', 2.0, 0.3, 0.02), 'wet_sand': ('damp_beach_sand', 2.0, 0.3, 0.015), 'snow': ('snow_03', 3.0, 0.1, 0.03), 'leather': ('brown_leather', 0.6, 0.0, 0.002), 'fabric': ('hessian_230', 0.35, 0.0, 0.001),
-    'plaster': ('beige_wall_001', 2.5, 0.0, 0.003), 'rock': ('rock_face', 4.0, 0.4, 0.15), 'soil': ('brown_mud_02', 2.5, 0.3, 0.03), 'grass': ('leafy_grass', 3.0, 0.35, 0.03), 'gravel': ('gravel_floor_02', 2.0, 0.3, 0.03), 'carpet': ('dirty_carpet', 1.5, 0.0, 0.004),
+    'plaster': ('painted_plaster_wall', 2.4, 0.3, 0.004), 'metal': ('brushed_concrete', 1.4, 0.0, 0.0004), 'painted_metal': ('brushed_concrete', 1.1, 0.0, 0.0006), 'ceramic': ('marble_01', 0.7, 0.0, 0.0), 'paper': ('beige_wall_001', 0.25, 0.0, 0.0002), 'mechanical': ('brushed_concrete', 0.8, 0.0, 0.001), 'rock': ('rock_face', 4.0, 0.4, 0.15), 'soil': ('brown_mud_02', 2.5, 0.3, 0.03), 'grass': ('leafy_grass', 3.0, 0.35, 0.03), 'gravel': ('gravel_floor_02', 2.0, 0.3, 0.03), 'carpet': ('dirty_carpet', 1.5, 0.0, 0.004),
 }
 for _k, _b in dict(floorboards=('wood', '#7a5636'), planks=('wood', '#8a6a48'), parquet=('wood', '#9a6a3c'), stone_block=('stone', '#a49a88'), cobble=('stone', '#77726c'), asphalt=('concrete', '#4a4b50'), roof_tile=('brick', '#9a5236'), slate=('stone', '#565c66'),
                    corrugated=('metal', '#8a9096'), marble=('ceramic', '#e6e2da'), floor_tile=('ceramic', '#cfc8ba'), aged_paint=('painted_metal', '#5a7a78'), aged_metal=('mechanical', '#7a5a46'), painted_wood=('wood', '#5f8a8a'), sand=('soil', '#d9c08c'),

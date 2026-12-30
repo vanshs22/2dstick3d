@@ -18,6 +18,20 @@ clamp = lambda k: min(1.0, max(0.0, k))
 fit = lambda height, share, lens: round(height / share * lens / (2 * 12.45), 3)
 
 # beat_intent: pitch of the camera from the aim (degrees up), lens (mm), f-stop
+# Camera grammar: the story situation picks the camera. Numbers follow the ten measured reference films (.claude/skills/ricks-clips-check/research): the camera is never
+# locked off, seven shots in ten travel forward, a move is already running at the cut and settles without stopping, and push comes with a little sideways drift.
+#   name: (beat, seconds held before the move, seconds the move takes (None = the whole shot), creep a second: the push and drift that never stop)
+GRAMMAR = dict(
+    hold=('KULESHOV_REACTION', 0, None, .035),  # somebody speaks, acts or reacts, or a thing is shown: the slow push in
+    establish=('ESTABLISH', 0, None, .03),      # a new place or time: wide, coming in
+    follow=('ACTION_TRACK', 0, None, .02),      # somebody walks: travel with them
+    look=('PAN_REVEAL', .2, .9, .025),          # a look or a point leads the eye from one thing to another: swing to it
+    discover=('DOLLY_IN', 0, None, .02),        # it dawns on somebody, or one subject leads into the next: one long push
+    loss=('DOLLY_OUT', 0, None, .02),           # alone, too late, gone: draw away
+    dive=('MICRO_DIVE', 0, None, .02),          # into the small world: rush in
+    snap=('COMEDY_PUNCH', .3, .2, .03))         # the punch: a short push, then a fast one on the word
+
+
 BEATS = dict(
     PARADOX_HOOK=(-6, 28, 2.2),          # low, one assertive push-in of 8 % onto the contradiction
     EMOTIONAL_STAKES=(14, 35, 2.8),      # slow crane up 0.25 m and pull back 6 %

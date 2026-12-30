@@ -13,6 +13,10 @@
    "file": "ClassicNightstand_01_1k.gltf",
    "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/ClassicNightstand_01/ClassicNightstand_01_1k.gltf"
   },
+  "GothicBed_01": {
+   "file": "GothicBed_01_1k.gltf",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/GothicBed_01/GothicBed_01_1k.gltf"
+  },
   "SchoolDesk_01": {
    "file": "SchoolDesk_01_1k.gltf",
    "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/SchoolDesk_01/SchoolDesk_01_1k.gltf"
@@ -28,6 +32,10 @@
   "WoodenTable_01": {
    "file": "WoodenTable_01_1k.gltf",
    "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/WoodenTable_01/WoodenTable_01_1k.gltf"
+  },
+  "WoodenTable_02": {
+   "file": "WoodenTable_02_1k.gltf",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/WoodenTable_02/WoodenTable_02_1k.gltf"
   },
   "antique_ceramic_vase_01": {
    "file": "antique_ceramic_vase_01_1k.gltf",
@@ -60,6 +68,10 @@
   "bunsen_burner": {
    "file": "bunsen_burner_1k.gltf",
    "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/bunsen_burner/bunsen_burner_1k.gltf"
+  },
+  "ceramic_vase_01": {
+   "file": "ceramic_vase_01_1k.gltf",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/ceramic_vase_01/ceramic_vase_01_1k.gltf"
   },
   "chemistry_set": {
    "file": "chemistry_set_1k.gltf",
@@ -104,6 +116,14 @@
   "hanging_industrial_lamp": {
    "file": "hanging_industrial_lamp_1k.gltf",
    "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/hanging_industrial_lamp/hanging_industrial_lamp_1k.gltf"
+  },
+  "hanging_picture_frame_01": {
+   "file": "hanging_picture_frame_01_1k.gltf",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/hanging_picture_frame_01/hanging_picture_frame_01_1k.gltf"
+  },
+  "hanging_picture_frame_02": {
+   "file": "hanging_picture_frame_02_1k.gltf",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/hanging_picture_frame_02/hanging_picture_frame_02_1k.gltf"
   },
   "hatchet": {
    "file": "hatchet_1k.gltf",
@@ -225,6 +245,10 @@
    "file": "vintage_wooden_drawer_01_1k.gltf",
    "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/vintage_wooden_drawer_01/vintage_wooden_drawer_01_1k.gltf"
   },
+  "wall_clock": {
+   "file": "wall_clock_1k.gltf",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wall_clock/wall_clock_1k.gltf"
+  },
   "wicker_basket_01": {
    "file": "wicker_basket_01_1k.gltf",
    "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wicker_basket_01/wicker_basket_01_1k.gltf"
@@ -236,6 +260,10 @@
   "wooden_bookshelf_worn": {
    "file": "wooden_bookshelf_worn_1k.gltf",
    "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wooden_bookshelf_worn/wooden_bookshelf_worn_1k.gltf"
+  },
+  "wooden_bowl_01": {
+   "file": "wooden_bowl_01_1k.gltf",
+   "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wooden_bowl_01/wooden_bowl_01_1k.gltf"
   },
   "wooden_bucket_01": {
    "file": "wooden_bucket_01_1k.gltf",
@@ -330,6 +358,18 @@
     0.1313,
     0.088,
     0.0297
+   ]
+  },
+  "brown_planks_05": {
+   "maps": {
+    "Diffuse": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_planks_05/brown_planks_05_diff_1k.jpg",
+    "Displacement": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_planks_05/brown_planks_05_disp_1k.jpg",
+    "Rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_planks_05/brown_planks_05_rough_1k.jpg"
+   },
+   "mean": [
+    0.3315,
+    0.3065,
+    0.2541
    ]
   },
   "brushed_concrete": {
@@ -570,6 +610,30 @@
     0.0928,
     0.0633,
     0.0449
+   ]
+  },
+  "painted_plaster_wall": {
+   "maps": {
+    "Diffuse": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_plaster_wall/painted_plaster_wall_diff_1k.jpg",
+    "Displacement": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_plaster_wall/painted_plaster_wall_disp_1k.jpg",
+    "Rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_plaster_wall/painted_plaster_wall_rough_1k.jpg"
+   },
+   "mean": [
+    0.4145,
+    0.3728,
+    0.3575
+   ]
+  },
+  "plastered_wall_04": {
+   "maps": {
+    "Diffuse": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/plastered_wall_04/plastered_wall_04_diff_1k.jpg",
+    "Displacement": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/plastered_wall_04/plastered_wall_04_disp_1k.jpg",
+    "Rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/plastered_wall_04/plastered_wall_04_rough_1k.jpg"
+   },
+   "mean": [
+    0.2715,
+    0.2603,
+    0.2489
    ]
   },
   "red_brick_03": {
