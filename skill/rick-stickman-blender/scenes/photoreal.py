@@ -77,7 +77,8 @@ else:
             if m.get('ml_kind') == 'glass' and output_of(m): glass(m)
     vs.view_transform = 'Khronos PBR Neutral'   # keeps a drawn palette's hue and strength; AgX, the builder's default, greys it
     vs.exposure += float(os.environ.get('EV', .5))
-    L = bpy.data.lights.new('photofill', 'AREA'); L.size = 3.0; L.energy = float(os.environ.get('FILL', 120)); L.color = (1.0, .95, .88)   # the open front of the room: a soft window behind the camera
+    L = bpy.data.lights.new('photofill', 'AREA'); L.size = 3.0; L.energy = float(os.environ.get('FILL', 190)); L.color = (.72, .84, 1.0)   # the open front of the room: cool daylight behind the camera, so a green wall stays green beside the warm lamp
+    sc.world = bpy.data.worlds.new('room'); sc.world.use_nodes = True; sc.world.node_tree.nodes['Background'].inputs['Color'].default_value = (.20, .23, .27, 1)   # glass needs something to mirror
     F = bpy.data.objects.new('photofill', L); sc.collection.objects.link(F); F.location = (-1.6, .7, 2.7); F.rotation_euler = (Vector((0, 4.5, .9)) - F.location).to_track_quat('-Z', 'Y').to_euler()
 sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = W, W * 16 // 9, 100
 sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_mode = 'RGB'; sc.render.filepath = out
