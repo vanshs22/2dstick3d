@@ -6,11 +6,12 @@ The drawn people and story effects are not in this picture (the people cast thei
 Light keeps a surface's own colour: the light falling on a surface is taken apart from what the surface is painted, and most of the light's tint is removed
 before they are put together again (KEEP_COLOUR), so a sage wall stays sage under a warm lamp while glints, glows and shadows stay as they fall."""
 import json, math, os, sys
+import numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.join(H, '..', 'tools'), H]
 LAYER = int(os.environ.get('LAYER', 5))
 os.environ['PHOTO'] = '1'
 if LAYER < 2: os.environ['NO_TEX'] = '1'   # flat palette, no photograph textures
-import bpy, numpy as np, scene_templates as st
+import bpy, scene_templates as st
 from mathutils import Vector
 
 # per place: the soft fill (the window behind the camera: colour, watts at 3 m), the unseen rest of the room for glass to mirror, how much of the light's tint surfaces lose
@@ -25,11 +26,27 @@ LIGHT = dict(
 
 film, x, sid, out = sys.argv[1], sys.argv[2], sys.argv[3], os.path.abspath(sys.argv[4]); W = int(sys.argv[5]) if len(sys.argv) > 5 else 540
 loc = next(s['location'] for s in json.load(open(film + '/shots.json'))['shots'] if s['id'] == sid); K = {**LIGHT['default'], **LIGHT.get(loc, {})}
-sp = json.load(open(f'{film}/scene_specs/{loc}.json')); sp['shots'] = [s for s in sp['shots'] if s['id'] == sid]; ctx = st.build(sp); sc = ctx.sc
-st.stage_shot(sp, ctx, sp['shots'][0], ctx.cams[sid]); sc.frame_set(sc.frame_current); bpy.context.view_layer.update()
+sp = json.load(open(f'{film}/scene_specs/{loc}.json')); sp['web'] = True; sp['shots'] = [s for s in sp['shots'] if s['id'] == sid]
+S = next(s for s in json.load(open(x + '/manifest.json'))['shots'] if s['id'] == sid); sh = sp['shots'][0]
+for a in sh.get('assets', []):   # a thing that changes during the shot (a sheet drawn up) is built as it is at the still
+    for m in a.get('moves') or []:
+        if m[0] <= S['still']: a['opts'] = {**a.get('opts', {}), **m[1]}
+ctx = st.build(sp); sc = ctx.sc; st.stage_shot(sp, ctx, sh, ctx.cams[sid]); bpy.context.view_layer.update()
+
+# held, carried and thrown things stand where the film has them at the still: the export's own movement, applied to this scene
+import tempfile, export_shots as ex
+from mathutils import Matrix
+shot = next(s for s in json.load(open(film + '/shots.json'))['shots'] if s['id'] == sid); tmp = tempfile.mkdtemp(); mv = ex.moving(ctx, sh, shot, tmp)
+if mv:
+    n = mv['frames']; i = min(n - 1, round(S['still'] * S['duration'] * 30)); rows = np.fromfile(f'{tmp}/{sid}.move.bin', 'f4').reshape(-1, n, 12); C = Matrix(((1, 0, 0, 0), (0, 0, 1, 0), (0, -1, 0, 0), (0, 0, 0, 1)))
+    for name, row in zip(mv['names'], rows):
+        q = bpy.data.objects.get(name); parts = [q] if q else [o for o in bpy.data.objects if o.name.startswith(name + '_')]
+        for q in parts:
+            if np.isnan(row[i]).any(): q.hide_render = True; continue
+            D = Matrix([[float(row[i][c * 3 + a]) for c in range(4)] for a in range(3)] + [[0, 0, 0, 1]]); q.matrix_world = C.inverted() @ D @ C @ q.matrix_world
+bpy.context.view_layer.update()
 
 # the camera the film renderer has at the shot's still, read from the export (file axes: y up, z = -Blender y)
-S = next(s for s in json.load(open(x + '/manifest.json'))['shots'] if s['id'] == sid)
 r = S['cam'][min(len(S['cam']) - 1, round(S['still'] * S['duration'] * 30))] if S.get('cam') else [*S['a']['eye'], *S['a']['aim'], S['a']['lens'], 3]
 eye, aim = Vector((r[0], -r[2], r[1])), Vector((r[3], -r[5], r[4]))
 cam = bpy.data.cameras.new('photo'); cam.lens = r[6]; cam.sensor_fit = 'VERTICAL'; cam.sensor_height = 24.9
