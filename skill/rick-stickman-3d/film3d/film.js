@@ -257,9 +257,11 @@ function lens(s, p, k, n, t = 0) {
 }
 // where the drawn people are in the picture, white on black, the set still covering them: what another renderer's room needs to take them in
 function matte(s, t) {
-  const L = lens({...s, fstop: 1e3}, ease(Math.min(1, Math.max(0, t / s.duration)), s.curve), 0, 1, t); if (props.src === s) pose(props, s, t, L.eye);
+  const L = lens({...s, fstop: 1e3}, ease(Math.min(1, Math.max(0, t / s.duration)), s.curve), 0, 1, t); if (props.src === s) pose(props, s, t, L.eye); effects(s, t, 1);
+  const story = new Set((fxG.list ?? []).filter((q) => ['germs', 'germs2', 'hero', 'stink', 'shock'].includes(q.f.kind)).flatMap((q) => q.A));   // drawn story things another renderer does not have
+  const paint = (m) => { m.onBeforeCompile = (q) => { q.fragmentShader = q.fragmentShader.replace('#include <opaque_fragment>', 'gl_FragColor = vec4(1.);'); }; m.alphaTest = .4; m.needsUpdate = true; return m; };
   const black = new THREE.MeshBasicMaterial({side: THREE.DoubleSide}); black.color.set(0); const own = new Set(cards.map((c) => c.mesh)), undo = [], white = (map) => { const m = new THREE.MeshBasicMaterial({map, alphaTest: .5, side: THREE.DoubleSide}); m.onBeforeCompile = (q) => { q.fragmentShader = q.fragmentShader.replace('#include <opaque_fragment>', 'gl_FragColor = vec4(1.);'); }; return m; };
-  S.traverse((o) => { if (!(o.isMesh || o.isSprite) || !o.visible) return; const was = o.material, m = own.has(o) ? white(was.map) : o.isSprite || was.transparent || own.has(o.parent) ? null : black; undo.push([o, was]); if (m) o.material = m; else o.visible = false; });
+  S.traverse((o) => { if (!(o.isMesh || o.isSprite) || !o.visible) return; const was = o.material, m = own.has(o) ? white(was.map) : story.has(o) ? paint(was.clone()) : o.isSprite || was.transparent || own.has(o.parent) ? null : black; undo.push([o, was]); if (m) o.material = m; else o.visible = false; });
   const bg = S.background; S.background = null; R.setRenderTarget(null); R.setClearColor(0, 1); R.clear(); R.render(S, cam); S.background = bg; for (const [o, m] of undo) { o.material = m; o.visible = true; }
 }
 window.shoot = async (id, t, n, fps = 30) => {   // t: seconds inside the shot

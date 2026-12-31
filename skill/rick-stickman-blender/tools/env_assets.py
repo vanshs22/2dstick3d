@@ -374,9 +374,9 @@ def shroud(name='shroud', pull=1.0):
 
 def lab_door(name='lab_door', open=0.0, hollow=False):
     """a panelled door in its frame; open = radians it has swung into the room about its right edge, so who comes from the left has the opening free"""
-    R = Rig(name); w = _m('wood', '#a8673a', 'door'); tr = _m('wood', '#e8dcc0', 'trim')
-    for x in (-.53, .53): R.box((.09, .09, 2.16), (x, 0, 1.08), tr, bevel=.01)
-    R.box((1.15, .09, .09), (0, 0, 2.18), tr, bevel=.01)
+    R = Rig(name); w = _m('wood', '#a8673a', 'door'); tr = _m('wood', '#8a5a32', 'trim')   # the bench's wood, one step darker
+    for x in (-.53, .53): R.box((.09, .09, 2.16), (x, 0, 1.08), tr, bevel=.018)
+    R.box((1.15, .09, .09), (0, 0, 2.18), tr, bevel=.018)
     if not hollow:   # no real opening behind: a corridor painted in perspective
         def quad(c, col, k=.55): mesh(R, [(x, .052, z) for x, z in c], [(0, 1, 2, 3)], _lit('hall' + col[1:], col, k))
         O, I = [(-.485, 0), (.485, 0), (.485, 2.12), (-.485, 2.12)], [(-.17, .62), (.2, .62), (.2, 1.62), (-.17, 1.62)]   # a corridor painted in perspective: floor, walls, ceiling, a bright window at its end

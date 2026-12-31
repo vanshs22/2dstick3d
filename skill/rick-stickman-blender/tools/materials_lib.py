@@ -69,6 +69,8 @@ def _image_detail(nt, b, ctl, tid, size, keep, relief, oc):
     if not T:
         if tid not in _missing: _missing.add(tid); print(f'materials_lib: texture {tid} not fetched, procedural shader used (python3 tools/cc0.py fetch)')
         return None
+    woody = os.environ.get('PHOTO') and ('wood' in tid or 'plank' in tid or 'parquet' in tid)
+    if woody: size *= 1.6   # photo render: larger, calmer grain
     mp = _n(nt, 'ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1.0 / size,) * 3; nt.links.new(oc, mp.inputs['Vector'])
     def img(m, data):
         t = _n(nt, 'ShaderNodeTexImage'); t.image = bpy.data.images.load(T[m], check_existing=True); t.projection = 'BOX'; t.projection_blend = 0.2; nt.links.new(mp.outputs[0], t.inputs['Vector'])
@@ -80,6 +82,8 @@ def _image_detail(nt, b, ctl, tid, size, keep, relief, oc):
     gain = [w / max(lum * (1 - keep) + m * keep, 0.01) for w, m in zip(want, mean)]
     if os.environ.get('PHOTO'):   # photo render: divide by the average the picture has after the hue is taken out, or a dark wood comes out twice as bright as its colour
         s = 0.25 + 0.75 * keep; gain = [w / max(max(mean) - (max(mean) - m) * s, 0.004) for w, m in zip(want, mean)]
+        flat_ = [max(mean) - (max(mean) - m) * s for m in mean]; soft = _n(nt, 'ShaderNodeMix'); soft.data_type = 'RGBA'; soft.inputs[0].default_value = .45 if woody else .8   # share of the picture's contrast that stays
+        soft.inputs[6].default_value = flat_ + [1]; nt.links.new(base, soft.inputs[7]); base = soft.outputs[2]
     mx = _n(nt, 'ShaderNodeVectorMath'); mx.operation = 'MULTIPLY'; nt.links.new(base, mx.inputs[0]); mx.inputs[1].default_value = gain
     if 'Rough' in T:   # texture roughness swings around the kind's own value
         r = _n(nt, 'ShaderNodeMath'); r.operation = 'MULTIPLY_ADD'; r.use_clamp = True; nt.links.new(img('Rough', True), r.inputs[0]); r.inputs[1].default_value = 0.5; r.inputs[2].default_value = max(0.02, ctl['rough'] - 0.3); nt.links.new(r.outputs[0], b.inputs['Roughness'])
