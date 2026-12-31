@@ -67,6 +67,8 @@ Rules:
 
 ## 5. Environments and light
 
+Photo-real rooms (stills): `references/PHOTO_ROOMS.md` has the layers, light table and texture rules.
+
 - Build a room in layers: something near the lens, the action, furniture, a textured wall, a window with a real sky.
 - Every surface has a picture texture (`tools/materials_lib.py` `TEX`, CC0 from `tools/cc0.py`). No flat single-colour walls or floors.
 - Props come from the CC0 models or the sculpted builders (`tools/lab_1928.py`, `rooms_1928.py`). No plain box standing in for an object.
