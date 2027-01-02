@@ -1,0 +1,42 @@
+{
+ "video": "sci_time.mp4",
+ "width": 720,
+ "height": 1280,
+ "source_fps": 30.0,
+ "dur_s": 40.042,
+ "n_grid_frames": 961,
+ "shots_from": "automatic draft (shots.py rules)",
+ "n_shots": 19,
+ "caption_band_pct": [
+  67.2,
+  74.1
+ ],
+ "caption_band_peak_fraction": 0.1331,
+ "held_frames_noise": {
+  "floor_mad": 3.0,
+  "T_px": 11.279827235839502,
+  "flag": "floor capped"
+ },
+ "n_pairs_held_total": 1181,
+ "held_share_no_change": 0.1406,
+ "transcript": "not requested",
+ "open_luma_step": 0.06,
+ "open_edge_speed_median": 5.08,
+ "end_edge_speed_median": 39.05,
+ "end_luma_step": 3.27,
+ "fades": [],
+ "lufs_integrated": -14.0,
+ "lra_lu": 1.6,
+ "true_peak_dbtp": -2.7,
+ "momentary_within_3lu_share": 0.906801007556675,
+ "audio": true,
+ "sample_rate_hz": 44100,
+ "channels": 2,
+ "level_median_50ms_dbfs": -17.87,
+ "sound_onset_s": 0.05,
+ "tail_after_last_loud_s": 0.404,
+ "bed_min_50ms_dbfs": -38.83,
+ "bed_share_10ms_below_m40": 0.0041,
+ "stereo_corr_lr": 0.9966,
+ "stereo_side_minus_mid_db": -27.72
+}

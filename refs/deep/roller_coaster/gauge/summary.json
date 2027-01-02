@@ -1,0 +1,42 @@
+{
+ "video": "roller_coaster.mp4",
+ "width": 720,
+ "height": 1280,
+ "source_fps": 30.0,
+ "dur_s": 63.208,
+ "n_grid_frames": 1517,
+ "shots_from": "automatic draft (shots.py rules)",
+ "n_shots": 23,
+ "caption_band_pct": [
+  67.3,
+  74.0
+ ],
+ "caption_band_peak_fraction": 0.1216,
+ "held_frames_noise": {
+  "floor_mad": 3.0,
+  "T_px": 11.279827235839502,
+  "flag": "floor capped"
+ },
+ "n_pairs_held_total": 1872,
+ "held_share_no_change": 0.2153,
+ "transcript": "not requested",
+ "open_luma_step": 0.32,
+ "open_edge_speed_median": 21.21,
+ "end_edge_speed_median": 8.72,
+ "end_luma_step": 0.63,
+ "fades": [],
+ "lufs_integrated": -14.0,
+ "lra_lu": 1.7,
+ "true_peak_dbtp": -2.1,
+ "momentary_within_3lu_share": 0.9125596184419714,
+ "audio": true,
+ "sample_rate_hz": 44100,
+ "channels": 2,
+ "level_median_50ms_dbfs": -17.87,
+ "sound_onset_s": 0.1,
+ "tail_after_last_loud_s": 0.205,
+ "bed_min_50ms_dbfs": -45.98,
+ "bed_share_10ms_below_m40": 0.0118,
+ "stereo_corr_lr": 0.9894,
+ "stereo_side_minus_mid_db": -22.74
+}

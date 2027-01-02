@@ -1,0 +1,9 @@
+[  0.0] Gambling is illegal in Japan, yet there's a gambling haul on almost every street.
+[  4.7] Inside, thousands of machines are flashing and screaming while people carry out buckets full of steel balls.
+[ 10.8] Police stroll right past the door, but nobody ever gets arrested, so you win a bucket yourself and try to cash it in, but the counter won't give you a single yen.
+[ 18.9] Instead, you can pick cookies, chocolate, a bottle of shampoo, or a few tiny plastic tokens.
+[ 23.9] The guy in front of you takes the tokens and heads straight outside.
+[ 26.7] You follow him around the corner to a little window in a wall with no sign.
+[ 30.4] You see, that window isn't part of the gambling haul.
+[ 33.0] It's technically a separate shop that just happens to buy those exact tokens, so the haul only ever gives out prizes, and the shop is just buying one.
+[ 40.9] He slides the tokens through, a hand slides over cash, and on paper, nobody gambled.

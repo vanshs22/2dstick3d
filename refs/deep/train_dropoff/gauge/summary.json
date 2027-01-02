@@ -1,0 +1,42 @@
+{
+ "video": "train_dropoff.mp4",
+ "width": 720,
+ "height": 1280,
+ "source_fps": 30.0,
+ "dur_s": 54.167,
+ "n_grid_frames": 1300,
+ "shots_from": "automatic draft (shots.py rules)",
+ "n_shots": 33,
+ "caption_band_pct": [
+  66.7,
+  73.4
+ ],
+ "caption_band_peak_fraction": 0.1409,
+ "held_frames_noise": {
+  "floor_mad": 3.0,
+  "T_px": 11.279827235839502,
+  "flag": "floor capped"
+ },
+ "n_pairs_held_total": 1590,
+ "held_share_no_change": 0.3447,
+ "transcript": "not requested",
+ "open_luma_step": 4.2,
+ "open_edge_speed_median": 88.19,
+ "end_edge_speed_median": 15.67,
+ "end_luma_step": 0.27,
+ "fades": [],
+ "lufs_integrated": -13.9,
+ "lra_lu": 2.8,
+ "true_peak_dbtp": -2.3,
+ "momentary_within_3lu_share": 0.7695167286245354,
+ "audio": true,
+ "sample_rate_hz": 44100,
+ "channels": 2,
+ "level_median_50ms_dbfs": -18.86,
+ "sound_onset_s": 0.05,
+ "tail_after_last_loud_s": 0.199,
+ "bed_min_50ms_dbfs": -40.72,
+ "bed_share_10ms_below_m40": 0.0026,
+ "stereo_corr_lr": 0.946,
+ "stereo_side_minus_mid_db": -15.56
+}

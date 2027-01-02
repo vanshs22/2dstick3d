@@ -1,0 +1,29 @@
+[  0.0] He unhooked the last carriage from a speeding train
+[  2.3] with all the passengers still inside.
+[  4.2] As the gap widens, a man in a gray cap grabs the windowsill,
+[  7.4] nearly crushing the red flower in his other hand.
+[  9.7] His wife is waiting for him at the little station up ahead.
+[ 12.1] My husband's on the express.
+[ 13.4] Does it stop here?
+[ 14.2] She asks.
+[ 14.8] The porter tips his cap and laughs.
+[ 16.7] Madam, if that express stops here, I'll eat my hat.
+[ 19.9] A whistle blows and the engine comes around the bend.
+[ 22.6] She raises her hand to wave,
+[ 23.9] but the rush of air nearly takes her own hat off.
+[ 26.4] She searches every window for that gray cap
+[ 28.3] until the very last window flies past.
+[ 31.0] The porter turns to leave.
+[ 32.4] Then he hears another set of wheels,
+[ 34.0] only this time there's no whistle.
+[ 35.9] The guard in that loose carriage
+[ 37.0] can see the platform straight ahead.
+[ 38.8] He's got a brake and no engine.
+[ 40.5] If he stops short,
+[ 41.4] what's going to pull them the rest of the way?
+[ 43.3] You see, on some British expresses,
+[ 45.2] passengers for smaller stations rode in a slip coach.
+[ 47.8] The carriage keeps rolling
+[ 48.8] long after the engine pulls away.
+[ 50.7] The guard eases it to a stop
+[ 52.0] and her husband hands her the flower.

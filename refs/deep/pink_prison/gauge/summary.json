@@ -1,0 +1,42 @@
+{
+ "video": "pink_prison.mp4",
+ "width": 720,
+ "height": 1280,
+ "source_fps": 30.0,
+ "dur_s": 65.25,
+ "n_grid_frames": 1566,
+ "shots_from": "automatic draft (shots.py rules)",
+ "n_shots": 27,
+ "caption_band_pct": [
+  67.3,
+  74.0
+ ],
+ "caption_band_peak_fraction": 0.1269,
+ "held_frames_noise": {
+  "floor_mad": 2.322115421295166,
+  "T_px": 8.73102025796271,
+  "flag": ""
+ },
+ "n_pairs_held_total": 1930,
+ "held_share_no_change": 0.4119,
+ "transcript": "not requested",
+ "open_luma_step": 0.36,
+ "open_edge_speed_median": 6.25,
+ "end_edge_speed_median": 24.2,
+ "end_luma_step": 0.78,
+ "fades": [],
+ "lufs_integrated": -14.3,
+ "lra_lu": 2.2,
+ "true_peak_dbtp": -0.9,
+ "momentary_within_3lu_share": 0.901386748844376,
+ "audio": true,
+ "sample_rate_hz": 44100,
+ "channels": 2,
+ "level_median_50ms_dbfs": -17.87,
+ "sound_onset_s": 0.15,
+ "tail_after_last_loud_s": 0.052,
+ "bed_min_50ms_dbfs": -44.09,
+ "bed_share_10ms_below_m40": 0.0167,
+ "stereo_corr_lr": 0.9852,
+ "stereo_side_minus_mid_db": -21.27
+}

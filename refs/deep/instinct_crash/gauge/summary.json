@@ -1,0 +1,42 @@
+{
+ "video": "instinct_crash.mp4",
+ "width": 720,
+ "height": 1280,
+ "source_fps": 30.0,
+ "dur_s": 59.5,
+ "n_grid_frames": 1428,
+ "shots_from": "automatic draft (shots.py rules)",
+ "n_shots": 34,
+ "caption_band_pct": [
+  67.3,
+  74.0
+ ],
+ "caption_band_peak_fraction": 0.1184,
+ "held_frames_noise": {
+  "floor_mad": 2.6413819789886475,
+  "T_px": 9.931444128950595,
+  "flag": ""
+ },
+ "n_pairs_held_total": 1749,
+ "held_share_no_change": 0.4528,
+ "transcript": "not requested",
+ "open_luma_step": 0.96,
+ "open_edge_speed_median": 26.18,
+ "end_edge_speed_median": 1.51,
+ "end_luma_step": 0.32,
+ "fades": [],
+ "lufs_integrated": -14.0,
+ "lra_lu": 2.5,
+ "true_peak_dbtp": -2.1,
+ "momentary_within_3lu_share": 0.9001692047377327,
+ "audio": true,
+ "sample_rate_hz": 44100,
+ "channels": 2,
+ "level_median_50ms_dbfs": -17.82,
+ "sound_onset_s": 0.05,
+ "tail_after_last_loud_s": 0.34,
+ "bed_min_50ms_dbfs": -41.42,
+ "bed_share_10ms_below_m40": 0.0056,
+ "stereo_corr_lr": 0.995,
+ "stereo_side_minus_mid_db": -26.02
+}

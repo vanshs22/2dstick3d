@@ -19,3 +19,7 @@ film/*/cast/dump*
 film/*/probe_jobs.json
 film/*/cast/
 skill/rick-stickman-blender/assets/sfx/
+refs/deep/*/gauge/strips/
+refs/deep/*/gauge/pairs.csv
+refs/deep/*.log
+refs/deep/_ours/*/strips/

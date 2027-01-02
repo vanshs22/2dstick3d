@@ -1,0 +1,42 @@
+{
+ "video": "storm_oil.mp4",
+ "width": 480,
+ "height": 854,
+ "source_fps": 30.0,
+ "dur_s": 64.583,
+ "n_grid_frames": 1550,
+ "shots_from": "automatic draft (shots.py rules)",
+ "n_shots": 24,
+ "caption_band_pct": [
+  67.3,
+  74.0
+ ],
+ "caption_band_peak_fraction": 0.1151,
+ "held_frames_noise": {
+  "floor_mad": 3.0,
+  "T_px": 11.279827235839502,
+  "flag": "floor capped"
+ },
+ "n_pairs_held_total": 1913,
+ "held_share_no_change": 0.3241,
+ "transcript": "not requested",
+ "open_luma_step": 2.32,
+ "open_edge_speed_median": 18.01,
+ "end_edge_speed_median": 10.48,
+ "end_luma_step": 0.23,
+ "fades": [],
+ "lufs_integrated": -14.2,
+ "lra_lu": 2.4,
+ "true_peak_dbtp": -0.2,
+ "momentary_within_3lu_share": 0.8722741433021807,
+ "audio": true,
+ "sample_rate_hz": 44100,
+ "channels": 2,
+ "level_median_50ms_dbfs": -17.92,
+ "sound_onset_s": 0.15,
+ "tail_after_last_loud_s": 0.001,
+ "bed_min_50ms_dbfs": -41.09,
+ "bed_share_10ms_below_m40": 0.0058,
+ "stereo_corr_lr": 0.9828,
+ "stereo_side_minus_mid_db": -20.62
+}

@@ -1,0 +1,42 @@
+{
+ "video": "car_tracks.mp4",
+ "width": 720,
+ "height": 1280,
+ "source_fps": 30.0,
+ "dur_s": 84.0,
+ "n_grid_frames": 2016,
+ "shots_from": "automatic draft (shots.py rules)",
+ "n_shots": 29,
+ "caption_band_pct": [
+  66.7,
+  73.4
+ ],
+ "caption_band_peak_fraction": 0.1481,
+ "held_frames_noise": {
+  "floor_mad": 2.9090521335601807,
+  "T_px": 10.937868495536378,
+  "flag": ""
+ },
+ "n_pairs_held_total": 2489,
+ "held_share_no_change": 0.3853,
+ "transcript": "not requested",
+ "open_luma_step": 0.19,
+ "open_edge_speed_median": 159.78,
+ "end_edge_speed_median": 0.14,
+ "end_luma_step": 0.17,
+ "fades": [],
+ "lufs_integrated": -14.0,
+ "lra_lu": 4.9,
+ "true_peak_dbtp": -2.2,
+ "momentary_within_3lu_share": 0.5956937799043063,
+ "audio": true,
+ "sample_rate_hz": 44100,
+ "channels": 2,
+ "level_median_50ms_dbfs": -20.22,
+ "sound_onset_s": 0.05,
+ "tail_after_last_loud_s": 0.537,
+ "bed_min_50ms_dbfs": -39.76,
+ "bed_share_10ms_below_m40": 0.0041,
+ "stereo_corr_lr": 0.9804,
+ "stereo_side_minus_mid_db": -20.04
+}

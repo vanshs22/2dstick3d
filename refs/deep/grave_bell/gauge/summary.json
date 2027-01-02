@@ -1,0 +1,42 @@
+{
+ "video": "grave_bell.mp4",
+ "width": 720,
+ "height": 1280,
+ "source_fps": 30.0,
+ "dur_s": 59.542,
+ "n_grid_frames": 1429,
+ "shots_from": "automatic draft (shots.py rules)",
+ "n_shots": 29,
+ "caption_band_pct": [
+  67.3,
+  74.0
+ ],
+ "caption_band_peak_fraction": 0.1252,
+ "held_frames_noise": {
+  "floor_mad": 3.0,
+  "T_px": 11.279827235839502,
+  "flag": "floor capped"
+ },
+ "n_pairs_held_total": 1756,
+ "held_share_no_change": 0.3622,
+ "transcript": "not requested",
+ "open_luma_step": 2.74,
+ "open_edge_speed_median": 122.66,
+ "end_edge_speed_median": 8.04,
+ "end_luma_step": 0.21,
+ "fades": [],
+ "lufs_integrated": -14.0,
+ "lra_lu": 2.3,
+ "true_peak_dbtp": -1.9,
+ "momentary_within_3lu_share": 0.847972972972973,
+ "audio": true,
+ "sample_rate_hz": 44100,
+ "channels": 2,
+ "level_median_50ms_dbfs": -17.81,
+ "sound_onset_s": 0.1,
+ "tail_after_last_loud_s": 0.059,
+ "bed_min_50ms_dbfs": -41.8,
+ "bed_share_10ms_below_m40": 0.0073,
+ "stereo_corr_lr": 0.997,
+ "stereo_side_minus_mid_db": -28.27
+}

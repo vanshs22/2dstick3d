@@ -1,0 +1,42 @@
+{
+ "video": "dirty_dish.mp4",
+ "width": 1080,
+ "height": 1920,
+ "source_fps": 30.0,
+ "dur_s": 52.792,
+ "n_grid_frames": 1267,
+ "shots_from": "automatic draft (shots.py rules)",
+ "n_shots": 22,
+ "caption_band_pct": [
+  67.5,
+  73.4
+ ],
+ "caption_band_peak_fraction": 0.1603,
+ "held_frames_noise": {
+  "floor_mad": 2.2134244441986084,
+  "T_px": 8.322348443381458,
+  "flag": ""
+ },
+ "n_pairs_held_total": 1561,
+ "held_share_no_change": 0.5593,
+ "transcript": "not requested",
+ "open_luma_step": 0.11,
+ "open_edge_speed_median": 5.96,
+ "end_edge_speed_median": 13.0,
+ "end_luma_step": 0.31,
+ "fades": [],
+ "lufs_integrated": -13.6,
+ "lra_lu": 2.1,
+ "true_peak_dbtp": -1.8,
+ "momentary_within_3lu_share": 0.8034351145038168,
+ "audio": true,
+ "sample_rate_hz": 48000,
+ "channels": 2,
+ "level_median_50ms_dbfs": -19.0,
+ "sound_onset_s": 0.05,
+ "tail_after_last_loud_s": 0.357,
+ "bed_min_50ms_dbfs": -37.95,
+ "bed_share_10ms_below_m40": 0.0025,
+ "stereo_corr_lr": 0.998,
+ "stereo_side_minus_mid_db": -29.93
+}

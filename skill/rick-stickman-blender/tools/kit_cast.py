@@ -124,6 +124,8 @@ def motion_list(shots):
 class Cast:
     def __init__(self, cdir, heights=None):
         import gzip
+        if not os.path.isdir(cdir) and '/2dstick3d/' in cdir:   # a spec written on another machine: same place in this checkout
+            cdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', cdir.split('/2dstick3d/', 1)[1])
         self.cdir = cdir; self.d = json.load(gzip.open(os.path.join(cdir, 'cards.json.gz'), 'rt')); self.index = json.load(open(os.path.join(cdir, 'index.json')))
         self.mats, self.meshes, self.live = {}, {}, {}; t = os.path.join(cdir, 'tracks.json'); self.tracks = json.load(open(t)) if os.path.exists(t) else {}
 
