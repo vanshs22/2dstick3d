@@ -1,0 +1,241 @@
+{
+ "film": "Under Venice",
+ "era": "Venice from the first piles to today",
+ "look": {
+  "surface": "lit 3D world (Poly Haven textures, baked light), flat white-headed ink people",
+  "figure_ground": "people read against the sky or a lit wall"
+ },
+ "worlds": {
+  "section_day": "the city cut open: house, stone, planks, piles, mud, clay, the canal beside it",
+  "lagoon_dawn": "mud islands at dawn, the city far off",
+  "valley": "a mountain valley of larch and pine with a river",
+  "canal_gold": "a canal in the golden evening",
+  "canal_night": "the same canal at night",
+  "section_dusk": "the cut at sunset, water falling",
+  "section_night": "the cut at night"
+ },
+ "color_script": [
+  {
+   "line": 1,
+   "beat": "hook",
+   "temp": "cool",
+   "key_color": "#b8d4ff",
+   "shadow_color": "#1f2a4a",
+   "value_key": "mid",
+   "transition": "gradual"
+  },
+  {
+   "line": 2,
+   "beat": "setup",
+   "temp": "cool",
+   "key_color": "#b8d4ff",
+   "shadow_color": "#1f2a4a",
+   "value_key": "mid",
+   "transition": "gradual"
+  },
+  {
+   "line": 2,
+   "beat": "stakes",
+   "temp": "cool",
+   "key_color": "#b8d4ff",
+   "shadow_color": "#1f2a4a",
+   "value_key": "mid",
+   "transition": "gradual"
+  },
+  {
+   "line": 3,
+   "beat": "question",
+   "temp": "cool",
+   "key_color": "#b8d4ff",
+   "shadow_color": "#1f2a4a",
+   "value_key": "mid",
+   "transition": "gradual"
+  },
+  {
+   "line": 4,
+   "beat": "answer",
+   "temp": "warm",
+   "key_color": "#ffd59a",
+   "shadow_color": "#5a4a7a",
+   "value_key": "mid",
+   "transition": "gradual"
+  },
+  {
+   "line": 5,
+   "beat": "answer",
+   "temp": "warm",
+   "key_color": "#ffd59a",
+   "shadow_color": "#5a4a7a",
+   "value_key": "mid",
+   "transition": "gradual"
+  },
+  {
+   "line": 6,
+   "beat": "process",
+   "temp": "warm",
+   "key_color": "#ffd59a",
+   "shadow_color": "#5a4a7a",
+   "value_key": "mid",
+   "transition": "gradual"
+  },
+  {
+   "line": 7,
+   "beat": "process",
+   "temp": "warm",
+   "key_color": "#ffd59a",
+   "shadow_color": "#5a4a7a",
+   "value_key": "mid",
+   "transition": "gradual"
+  },
+  {
+   "line": 8,
+   "beat": "process",
+   "temp": "warm",
+   "key_color": "#ffd59a",
+   "shadow_color": "#5a4a7a",
+   "value_key": "mid",
+   "transition": "gradual"
+  },
+  {
+   "line": 9,
+   "beat": "scale",
+   "temp": "warm",
+   "key_color": "#ffd59a",
+   "shadow_color": "#5a4a7a",
+   "value_key": "mid",
+   "transition": "gradual"
+  },
+  {
+   "line": 9,
+   "beat": "scale",
+   "temp": "warm",
+   "key_color": "#ffd59a",
+   "shadow_color": "#5a4a7a",
+   "value_key": "mid",
+   "transition": "gradual"
+  },
+  {
+   "line": 10,
+   "beat": "process",
+   "temp": "warm",
+   "key_color": "#ffd59a",
+   "shadow_color": "#5a4a7a",
+   "value_key": "mid",
+   "transition": "gradual"
+  },
+  {
+   "line": 11,
+   "beat": "proof",
+   "temp": "warm",
+   "key_color": "#ffd59a",
+   "shadow_color": "#5a4a7a",
+   "value_key": "mid",
+   "transition": "gradual"
+  },
+  {
+   "line": 12,
+   "beat": "joke",
+   "temp": "warm",
+   "key_color": "#ffd59a",
+   "shadow_color": "#5a4a7a",
+   "value_key": "mid",
+   "transition": "gradual"
+  },
+  {
+   "line": 12,
+   "beat": "question",
+   "temp": "cool",
+   "key_color": "#b8d4ff",
+   "shadow_color": "#1f2a4a",
+   "value_key": "mid",
+   "transition": "gradual"
+  },
+  {
+   "line": 13,
+   "beat": "reason",
+   "temp": "cool",
+   "key_color": "#b8d4ff",
+   "shadow_color": "#1f2a4a",
+   "value_key": "mid",
+   "transition": "gradual"
+  },
+  {
+   "line": 15,
+   "beat": "reason",
+   "temp": "cool",
+   "key_color": "#b8d4ff",
+   "shadow_color": "#1f2a4a",
+   "value_key": "mid",
+   "transition": "gradual"
+  },
+  {
+   "line": 16,
+   "beat": "turn",
+   "temp": "cool",
+   "key_color": "#b8d4ff",
+   "shadow_color": "#1f2a4a",
+   "value_key": "mid",
+   "transition": "gradual"
+  },
+  {
+   "line": 17,
+   "beat": "back",
+   "temp": "cool",
+   "key_color": "#b8d4ff",
+   "shadow_color": "#1f2a4a",
+   "value_key": "mid",
+   "transition": "gradual"
+  },
+  {
+   "line": 18,
+   "beat": "loop",
+   "temp": "cool",
+   "key_color": "#b8d4ff",
+   "shadow_color": "#1f2a4a",
+   "value_key": "mid",
+   "transition": "gradual"
+  }
+ ],
+ "why": {
+  "shot_001": "The odd thing first, already moving: from the roofs of a Venice house straight down through the stone into the forest of piles under it.",
+  "shot_002": "Where it began: mud islands at dawn, two men and a pile driver, the city far off. People are small here.",
+  "shot_003": "What stone does on mud: a low camera beside a stone hut as it sinks and tilts; the worker jumps.",
+  "shot_004": "The question on a face: the master builder with his plan, close.",
+  "shot_005": "The answer starts in the mountains: a valley of larch and pine, a man at a trunk, sharpened logs.",
+  "shot_006": "Down the rivers: straight down over the water, travelling with the floating logs.",
+  "shot_007": "Sharpened and driven: low at the mud beside one pile and the man who sets it.",
+  "shot_008": "The pile drivers: men on the ropes, the ram goes up and falls on 'thump'. The camera walks round them. The master shouts 'Again!'.",
+  "shot_009": "Until the point hits clay: inside the cut, down a pile to its tip on the hard clay.",
+  "shot_010": "Nine in a square metre: straight down on the cut pile heads, one man standing on them for size.",
+  "shot_011": "A pincushion the size of a city: high over the canal in the golden evening.",
+  "shot_012": "The long take: the camera rises through the cut as the tops are cut level, then planks, stone, walls, each on its word.",
+  "shot_013": "The Rialto: low on the water, gliding toward the arch, a gentleman on the bridge.",
+  "shot_014": "'Everybody knows that': the gentleman, very sure of himself. The joke is on him.",
+  "shot_015": "So why is it still standing: back and up until the whole canal and its tower are in.",
+  "shot_016": "No air down there: from the piles in the dark mud up to the mooring post above the water, where the fungi are.",
+  "shot_017": "The calm hold: close on one pile, a few bacteria, very slowly.",
+  "shot_018": "If the water drops: the canal level falls in the cut and the wood darkens. Dusk.",
+  "shot_019": "Today: a visitor walks along the canal at night.",
+  "shot_020": "Under your feet: the first picture again, at night, down into the forest standing on its head."
+ },
+ "emphasis": {
+  "forest": "gold",
+  "sink": "red",
+  "swamp": "teal",
+  "again": "gold",
+  "clay": "teal",
+  "city": "gold",
+  "rots": "red",
+  "air": "teal",
+  "head": "gold"
+ },
+ "character": {
+  "head": "cream-white ball (kit skin 0), thick near-black outline",
+  "identity": "hat, hair and coat colour"
+ },
+ "banned": [
+  "spoken years",
+  "the disputed Salute pile count",
+  "petrified wood"
+ ]
+}

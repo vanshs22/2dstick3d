@@ -50,6 +50,19 @@ Deliverable (the stop point): `out/venice/storyboard.png` (start and end picture
 `crops.png` (full-size details), `storyboard.md` (shot bible), the script, the checker numbers, and the critics'
 scores. Then wait for "approved".
 
+## 3b. Going past the references (after the Venice video is approved)
+The references win on three things we do not have yet. Each is a build item, in this order:
+1. **The cutaway as a set.** grave_bell's section under the grave has coloured soil bands, pebbles, worms and a lit edge. Our `venice.pile_section` is boxes of one texture: add strata, stones, a bright cut edge and water with a surface line.
+2. **Change you can see inside a take.** The references change light and weather inside one shot (day to dusk, snow starting). Add a `light_arc` per shot to `film.js` (sun angle and colour keyed over the shot), and drive `stone_hut` sink and `pile_section` water from the same keys so they animate in the video, not only between stills.
+3. **Crowds and scale.** cart_army and gambling_window show hundreds of tiny people. Add an instanced crowd of cast cards (one card, many copies, a few poses) for wides.
+Then measure the finished video with `ricks-clips-check` and put the numbers beside the 13 references.
+
+## Status 2027-01-02
+- Venice storyboard: `docs/venice_board/` (storyboard.jpg, storyboard.md, storyboard.html). 20 shots, 60.1 s, 218 words at 3.65 words/s, 7 places under 5 kinds of light, realism gate 0 fails.
+- Not done: `logic.py` lists 13 faults on shots 1-11 (limbs at the frame edge, no foreground in 3 shots, one camera that turns back); shots 12-20 not run yet (about 100 s a shot). The five critics have not scored it.
+- Seen faults: the hut does not visibly sink in the stills (shot 3), the ropes in shot 8 do not reach the hands, the cut (shots 9, 12, 16, 17) is one brown wall of trunks, shot 20 is too dark.
+- The video render is locked by `studio/storyboard.py` until the owner presses Approve on the board.
+
 ## 4. Order of work
 1. Commit the study, the fixes and this plan. (now)
 2. Fact research and script (cheap research agent, then me).
