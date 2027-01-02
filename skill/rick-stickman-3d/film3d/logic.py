@@ -27,13 +27,16 @@ CUT = .03         # across a cut a thing is where it was
 BODY = .12        # half the depth a drawn person takes up at size 1.2: less than his width, so he can stand at a sink
 REACH = .06       # a held thing and its hand
 SPACE = .006
+CAP = 150000     # points on one thing at most
 
 
 def sample(T, space=SPACE, seed=1, by=None):
     """points on triangles [n,3,3], about one per space^2, corners included. by: take the count and places from these triangles, so two states of one mesh pair up point for point"""
     if not len(T): return np.zeros((0, 3))
     S = T if by is None else by; area = np.linalg.norm(np.cross(S[:, 1] - S[:, 0], S[:, 2] - S[:, 0]), axis=1) / 2
-    n = np.minimum((area / space ** 2).astype(int) + 1, 40000); i = np.repeat(np.arange(len(T)), n)
+    n = np.minimum((area / space ** 2).astype(int) + 1, 40000)
+    if n.sum() > CAP: n = np.maximum(1, (n * CAP / n.sum()).astype(int))   # a house front or a street needs no 6 mm points: the spacing grows with the thing, small loose things keep theirs
+    i = np.repeat(np.arange(len(T)), n)
     r = np.random.default_rng(seed).random((len(i), 2)); s = np.sqrt(r[:, 0]); u, v = 1 - s, s * (1 - r[:, 1])
     P = T[i, 0] * u[:, None] + T[i, 1] * v[:, None] + T[i, 2] * (1 - u - v)[:, None]
     return np.vstack([P, T.reshape(-1, 3)])

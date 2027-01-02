@@ -63,6 +63,10 @@ LAYOUT = {
     'drop_tower': _R(era='today', theme='bright_day', line=((0, 0), (0, 40)), stage=(0.0, 8.0), bounds=(-12, 12, -14, 30, .3, 22), ext=True),
     'factory': _R(era='1900s', theme='factory_daylight', key_scale=.5, line=((0, 2), (0, 32)), stage=(0, 9.0), bounds=(-6.0, 6.0, 1.2, 33, .3, 5.8), ext=False),
     'exhibition_hall': _R(era='1850s', theme='hall_daylight', line=((0, 0), (0, 40)), stage=(0, 14.0), bounds=(-9.0, 9.0, -7, 38, .3, 13), ext=False),
+    'venice_canal': _R(era='any', theme='golden_hour', line=((5.6, 0), (0, 60)), stage=(5.6, 6.0), bounds=(-4.0, 7.2, -14, 60, -.2, 30), ext=True),
+    'lagoon': _R(era='any', theme='dawn', line=((0, 0), (0, 150)), stage=(0, 6.0), bounds=(-30, 30, -14, 40, .2, 40), ext=True),
+    'section_yard': _R(era='any', theme='golden_hour', line=((0, -10), (0, 60)), stage=(0, 0.0), bounds=(-14, 14, -30, 3, -8, 24), ext=True),
+    'timber_valley': _R(era='any', theme='bright_day', line=((0, 0), (0, 80)), stage=(-4.0, 6.0), bounds=(-30, 30, -14, 60, .2, 40), ext=True),
 }
 ENVS = list(LAYOUT) + list(ROOMS)
 
@@ -436,11 +440,12 @@ def drop_tower(ctx):
     ctx.layers['terrain'] += 1; ctx.layers['main_structures'] += 2; ctx.layers['supporting_structures'] += 4; ctx.ground_fn = lambda x, y: 0.0
 
 
-BUILD = dict(desert=desert, drop_tower=drop_tower, street_1900s=street_1900s, street_modern=street_modern, station=station, mountain=mountain, beach=beach, farm=farm, factory=factory, exhibition_hall=exhibition_hall)
+_V = lambda k: lambda ctx, **o: getattr(__import__('venice'), k)(ctx, **o)   # Venice (tools/venice.py) needs bpy: imported when built
+BUILD = dict(venice_canal=_V('venice_canal'), lagoon=_V('lagoon'), timber_valley=_V('timber_valley'), section_yard=_V('section_yard'), desert=desert, drop_tower=drop_tower, street_1900s=street_1900s, street_modern=street_modern, station=station, mountain=mountain, beach=beach, farm=farm, factory=factory, exhibition_hall=exhibition_hall)
 
 
 def build(ctx, kind, **o):
-    import env_assets, forest_lib; env_assets.register()   # forest_lib registers the organic trees over the old lollipop ones
+    import env_assets, forest_lib; env_assets.register(); __import__('venice').register()   # forest_lib registers the organic trees over the old lollipop ones
     if kind in ROOMS: R = dict(ROOMS[kind]); R.update(o); room(ctx, R)
     elif kind == 'forest': raise KeyError("forest is a template of its own: set template='forest', forest='summer' | 'dense' | 'autumn' | 'misty' on the location")
     else: BUILD[kind](ctx, **o)

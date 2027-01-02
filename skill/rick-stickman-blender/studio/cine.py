@@ -63,8 +63,8 @@ STILL = {'EMOTIONAL_STAKES', 'CROSS_SECTION_CLIP', 'EXPLAINER_DIAGRAM', 'SUSPENS
 IMPACT = {'COMEDY_PUNCH'}   # the only beat whose path may turn back
 
 
-def shot(beat, aim, distance, side=0.0, duration=2.0, hold=.7, travel=1.0, to=None, move=None, tilt=None):
-    pitch, lens, fstop = BEATS[beat]; pitch = pitch if tilt is None else tilt; right = (math.cos(math.radians(side)), math.sin(math.radians(side)), 0.0)
+def shot(beat, aim, distance, side=0.0, duration=2.0, hold=.7, travel=1.0, to=None, move=None, tilt=None, lens=None):
+    pitch, lens_, fstop = BEATS[beat]; lens = lens or lens_; pitch = pitch if tilt is None else tilt; right = (math.cos(math.radians(side)), math.sin(math.radians(side)), 0.0)
 
     def at(d, deg=pitch, s=(0, 0, 0), az=side):
         a = math.radians(az); p = math.radians(deg); return [aim[0] + d * math.cos(p) * math.sin(a) + s[0], aim[1] - d * math.cos(p) * math.cos(a) + s[1], aim[2] + d * math.sin(p) + s[2]]
@@ -109,10 +109,13 @@ def beat_of(size, move='none'):
     return 'FMB_MEDIUM_STORY'
 
 
-def path_of(beat, camera, duration, **o):
-    """a director's camera (dict loc, tgt, lens) redrawn by its beat: same aim, side and framing size, the beat's lens, height and move -> camera_path rows"""
-    d = [a - b for a, b in zip(camera['loc'], camera['tgt'])]; dist = math.sqrt(sum(v * v for v in d)) * BEATS[beat][1] / camera['lens']
-    keys, lens, _ = shot(beat, camera['tgt'], dist, math.degrees(math.atan2(d[0], -d[1])), duration, **o)
+def path_of(beat, camera, duration, bounds=None, **o):
+    """a director's camera (dict loc, tgt, lens) redrawn by its beat: same aim, side and framing size, the beat's lens, height and move -> camera_path rows.
+    bounds (x0, x1, y0, y1, z0, z1): where a camera may stand. A longer beat lens backs the camera away; when that leaves the place (through a room's wall), the director's own lens and distance are kept"""
+    d = [a - b for a, b in zip(camera['loc'], camera['tgt'])]; d0 = math.sqrt(sum(v * v for v in d)); side = math.degrees(math.atan2(d[0], -d[1]))
+    keys, lens, _ = shot(beat, camera['tgt'], d0 * BEATS[beat][1] / camera['lens'], side, duration, **o)
+    inside = lambda e: bounds[0] <= e[0] <= bounds[1] and bounds[2] <= e[1] <= bounds[3] and e[2] <= bounds[5]
+    if bounds and not all(inside(k[1]) for k in keys): keys, lens, _ = shot(beat, camera['tgt'], d0, side, duration, lens=camera['lens'], **o)
     return [dict(t=t, loc=e, tgt=g, lens=L, focus=f, pull=False) for t, e, g, L, f in keys]
 
 
@@ -137,3 +140,6 @@ if __name__ == '__main__':
     k = shot('ARC_ORBIT', A, 4, 30)[0]; assert abs(k[0][1][0] - k[-1][1][0]) > 1 and abs(far(k[0]) - far(k[-1])) < .01
     assert abs(fit(1.75, .5, 35) - 4.92) < .01
     print('cine ok')
+    W = (-2.35, 2.35, -4.2, 5.1, .25, 2.5); p = path_of('KULESHOV_REACTION', dict(loc=[-1.72, 1.63, .75], tgt=[.02, 2.29, .85], lens=24), 1.4, bounds=W)   # the Ice Pop parlour close-up that a 50 mm lens pushed through the wall
+    assert all(W[0] <= q['loc'][0] <= W[1] for q in p) and p[0]['lens'] == 24, p[0]
+    assert path_of('KULESHOV_REACTION', dict(loc=[0, -3, 1], tgt=[0, 0, 1], lens=24), 1.4, bounds=(-9, 9, -20, 9, 0, 9))[0]['lens'] == 50   # room to back away: the beat's lens
