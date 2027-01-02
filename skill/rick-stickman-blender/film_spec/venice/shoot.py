@@ -75,17 +75,17 @@ def ring(i, n=4, rad=2.75):
     a = math.pi * (.15 + .7 * i / (n - 1)); return (round(rad * math.cos(a), 3), round(6 - .35 - rad * math.sin(a), 3))
 
 # 1  the odd thing, in motion from the first frame: down from a house, through the canal's edge, into the forest it stands on
-shot('look', 'section_day', [cam((-1.2, -9.5, 5.2), (-1.2, 0, 3.6), 32), cam((-1.0, -8.0, -2.4), (-1.0, 0, -3.0), 32)], [SEC(stage=5, lit=.1)], size='EWS', on=(1, 'upside'), mood='hook_mystery', closeup=True,
+shot('look', 'section_day', [cam((-.6, -17.0, 8.5), (-.6, 0, 6.0), 28), cam((-.4, -12.5, -2.2), (-.4, 0, -2.6), 28)], [SEC(stage=5, lit=.1)], size='EWS', on=(1, 'upside'), mood='hook_mystery', closeup=True,
      sfx=[['water lap', .02, -18], ['reversed swell', .45, -16]], fxs=[fx('rise', (3.6, .4, -1.6), .5, col=[.8, 1.0, 1.2])])
 # 2  islands of soft mud, from the air at dawn: a handful of people, the whole lagoon
-shot('establish', 'lagoon_dawn', [cam((9, -16, 13), (0, 8, 0), 26), cam((8, -13, 11.5), (0, 8, 0), 26)], [thing('rig', 'pile_rig', (0, 6), ISLAND_Z, ram=.3), thing('hut', 'stone_hut', (-5.2, 2.8), ISLAND_Z - .05, sink=0.0)], subject='island', size='EWS', mood='hook_mystery',
-     sfx=[['gulls', .05, -20], ['water lap', .1, -20]], piero=man(1.8, 4.0, act='idle', expr='neutral', look=(0, 6), z=ISLAND_Z), toni=man(-1.6, 4.3, act='idle', expr='neutral', look=(0, 6), z=ISLAND_Z))
+shot('establish', 'lagoon_dawn', [cam((7.5, -9.5, 4.2), (-.5, 6, 1.3), 24), cam((6.6, -8.0, 3.6), (-.8, 6, 1.3), 24)], [thing('rig', 'pile_rig', (0, 6), ISLAND_Z, ram=.3), thing('hut', 'stone_hut', (-5.2, 2.8), ISLAND_Z - .05, sink=0.0)], subject='island', size='EWS', mood='hook_mystery',
+     sfx=[['gulls', .05, -20], ['water lap', .1, -20]], piero=man(3.2, 3.0, act='idle', expr='neutral', look=(0, 6), z=ISLAND_Z), toni=man(-2.8, 3.2, act='idle', expr='neutral', look=(0, 6), z=ISLAND_Z))
 # 3  a stone house on bare mud simply sinks: low, beside it, as it goes
-shot('discover', 'lagoon_dawn', [cam((-1.6, -3.6, .75), (-4.6, 2.8, 1.2), 30), cam((-1.9, -2.6, .7), (-4.9, 2.8, 1.0), 30)], [thing('hut', 'stone_hut', (-5.2, 2.8), ISLAND_Z - .05, [BEAT(0, sink=0.0), EASE(F(2, 'stone'), .9, sink=1.0)], sink=0.0)],
+shot('discover', 'lagoon_dawn', [cam((-.6, -5.6, 1.1), (-4.2, 2.6, 1.4), 24), cam((-.9, -4.6, 1.0), (-4.4, 2.6, 1.2), 24)], [thing('hut', 'stone_hut', (-5.2, 2.8), ISLAND_Z - .05, [BEAT(0, sink=0.0), EASE(F(2, 'stone'), .9, sink=1.0)], sink=0.0)],
      subject='hut', size='WS', on=(2, 'sink'), mood='chaos_comedy', sfx=[['low rumble', .2, -14], ['mud squelch', .6, -12]], fxs=[fx('dust', (-5.2, 2.8, ISLAND_Z + .1), .8, t=.9)],
      toni=man(-2.6, 1.4, act='shocked_jump', expr='shock', look=(-5.2, 2.8), z=ISLAND_Z, head3q=True))
 # 4  the question, on the master builder's face
-shot('hold', 'lagoon_dawn', [cam((1.6, 2.35, 1.6), (1.1, 4.0, 1.5), 50)], [], subject='maestro', size='MCU', mood='silence_drop', closeup=True, fstop=2.8, sfx=[['paper page', .3, -16]],
+shot('hold', 'lagoon_dawn', [cam((1.75, 1.55, 2.05), (1.1, 4.0, 1.95), 40)], [], subject='maestro', size='MCU', mood='silence_drop', closeup=True, fstop=2.8, sfx=[['paper page', .3, -16]],
      maestro=man(1.1, 4.0, act='think', expr='worried', look=(1.5, 1.0), z=ISLAND_Z, head3q=True, held=held('paper', 'L', 1.2), grip='fist'))
 # 5  a mountain of trees: the valley, a man with an axe, chips flying
 shot('discover', 'valley', [cam((-1.2, -3.0, 1.5), (-4.0, 6.0, 2.2), 26), cam((-1.8, -1.6, 1.45), (-4.0, 6.0, 1.9), 26)], [], subject='piero', size='WS', mood='reveal_wonder', sfx=[['axe chop', .25, -12], ['axe chop', .65, -12], ['birdsong', .0, -22]],
@@ -93,7 +93,7 @@ shot('discover', 'valley', [cam((-1.2, -3.0, 1.5), (-4.0, 6.0, 2.2), 26), cam((-
 # 6  down the rivers: straight down over the logs, travelling with the water
 shot('follow', 'valley', [cam((.6, -1.0, 13.0), (0, 6.0, 0), 24), cam((.6, 14.0, 13.0), (0, 21.0, 0), 24)], [], subject='river', size='EWS', mood='reveal_wonder', sfx=[['river', .0, -16]])
 # 7  sharpened to a point and driven in: low, at the mud
-shot('discover', 'lagoon_dawn', [cam((2.9, -.9, .62), (2.5, 1.0, .8), 40), cam((2.8, -.2, .55), (2.5, 1.0, .65), 40)], [thing('pile1', 'pile', (2.5, 1.0), ISLAND_Z, [BEAT(0, driven=0.0), EASE(F(6, 'driven'), .5, driven=.3)], driven=0.0)],
+shot('discover', 'lagoon_dawn', [cam((4.2, -2.2, 1.25), (2.6, 1.1, 1.2), 30), cam((3.9, -1.5, 1.05), (2.6, 1.1, 1.0), 30)], [thing('pile1', 'pile', (2.5, 1.0), ISLAND_Z, [BEAT(0, driven=0.0), EASE(F(6, 'driven'), .5, driven=.3)], driven=0.0)],
      subject='pile', size='CU', on=(6, 'mud'), mood='chaos_comedy', closeup=True, sfx=[['mud squelch', .6, -10]], fxs=[fx('splash', (2.5, 1.0, ISLAND_Z + .05), .35, t=.6, col=[.45, .35, .25])],
      bepi=man(2.9, 1.6, act='push', expr='gritted', look=(2.5, 1.0), z=ISLAND_Z, head3q=True, hands=HANDS(R=(-.2, 1.3), L=(-.3, 1.25)), grip='fist'))
 # 8  the pile drivers haul the ram up and let it fall: the camera walks round them, "Again!", thump
@@ -104,38 +104,38 @@ shot('look', 'lagoon_dawn', [cam((-5.2, -1.2, 2.2), (0, 5.2, 1.9), 28), cam((3.8
      **{w: PULL(i) for i, w in enumerate(WORKERS)}, maestro=man(-3.4, 3.2, act='point', expr='angry', look=(0, 6), z=ISLAND_Z, head3q=True, grip='point'))
 quote('maestro', 8, 'again', 'again')
 # 9  until the point hits hard clay: inside the cut, down a pile to its tip
-shot('look', 'section_day', [cam((-3.0, -5.2, -2.3), (-3.0, 0, -3.0), 35), cam((-3.0, -5.0, -3.9), (-3.0, 0, -4.8), 35)], [SEC(stage=1)], size='MS', on=(8, 'clay'), mood='micro_creepy', sfx=[['heavy thud', .1, -10], ['low rumble', .5, -18]])
+shot('look', 'section_day', [cam((-2.6, -6.5, -2.6), (-2.6, 0, -3.2), 28), cam((-2.6, -5.2, -3.9), (-2.6, 0, -4.5), 28)], [SEC(stage=1)], size='MS', on=(8, 'clay'), mood='micro_creepy', sfx=[['heavy thud', .1, -10], ['low rumble', .5, -18]])
 # 10  side by side, nine in a square metre: straight down on the heads, a man among them for size
 shot('discover', 'lagoon_dawn', [cam((-6.4, 8.4, 6.2), (-6.4, 9.5, 0), 35), cam((-6.4, 8.8, 4.8), (-6.4, 9.5, 0), 35)], [], subject='grid', size='HIGH', mood='reveal_wonder', sfx=[['wood knock', .3, -16], ['wood knock', .6, -16]],
      nane=man(-5.9, 10.6, act='proud', expr='proud', look=(-6.2, 7.0), z=ISLAND_Z + .25, head3q=True))
 # 11  a pincushion the size of a city: high over the canal and its roofs, golden evening
-shot('establish', 'canal_gold', [cam((2.0, -14, 24), (0, 32, 0), 24), cam((1.6, -11, 22), (0, 32, 0), 24)], [], subject='canal', size='EWS', mood='reveal_wonder', sfx=[['bell toll', .3, -20], ['water lap', .0, -22]])
+shot('establish', 'canal_gold', [cam((1.2, -9, 10.5), (0, 30, 2), 24), cam((1.0, -6.5, 9.5), (0, 30, 2), 24)], [], subject='canal', size='EWS', mood='reveal_wonder', sfx=[['bell toll', .3, -20], ['water lap', .0, -22]])
 # 12  the long take: tops cut level, planks, stone, walls, each on its word, the camera rising with them
 BUILD = [BEAT(0, stage=1), BEAT(F(10, 'level', .1), stage=2), BEAT(F(10, 'planks', .1), stage=3), BEAT(F(10, 'stone', .1), stage=4), BEAT(F(10, 'walls', .1), stage=5)]
-shot('look', 'section_day', [cam((-2.2, -8.6, -2.1), (-2.2, 0, -2.0), 32), cam((-2.2, -11.5, 3.2), (-2.2, 0, 2.4), 32)], [SEC(*BUILD, stage=1)], size='WS', on=(10, 'walls'), mood='reveal_wonder',
+shot('look', 'section_day', [cam((-1.6, -10.5, -2.4), (-1.6, 0, -2.0), 28), cam((-1.2, -14.5, 3.4), (-1.2, 0, 3.0), 28)], [SEC(*BUILD, stage=1)], size='WS', on=(10, 'walls'), mood='reveal_wonder',
      sfx=[['saw', .05, -16], ['wood knock', .4, -12], ['stone thud', .58, -10], ['stone thud', .82, -12]])
 # 13  the Rialto: low on the water, gliding toward the arch
 shot('discover', 'canal_gold', [cam((-.8, 17.0, .25), (-.3, 30, 2.6), 28), cam((-.7, 21.5, .35), (-.3, 30, 2.8), 28)], [], subject='bridge', size='WS', mood='reveal_wonder', sfx=[['water lap', .0, -16], ['bell toll', .5, -22]],
      conte=man(-.5, 30, act='walk', expr='smug', look=(-.5, 27), z=2.36, head3q=True, moves=[BEAT(0, pos=[-.9, 30.2, 2.36]), EASE(0, 1.0, 'line', pos=[.2, 29.9, 2.36])]))
 # 14  everybody knows that: a gentleman, very sure, on the water's edge
-shot('hold', 'canal_gold', [cam((5.0, 6.3, 1.62), (5.5, 8.0, 1.55), 50)], [], subject='conte', size='MCU', mood='chaos_comedy', closeup=True, fstop=2.8, sfx=[['sniff', .5, -16]],
+shot('hold', 'canal_gold', [cam((4.9, 5.6, 1.68), (5.5, 8.0, 1.62), 40)], [], subject='conte', size='MCU', mood='chaos_comedy', closeup=True, fstop=2.8, sfx=[['sniff', .5, -16]],
      conte=man(5.5, 8.0, act='idle_smug', expr='smug', look=(4.8, 5.0), head3q=True))
 # 15  so why is it still standing: back and up until the whole canal and its tower are in
 shot('loss', 'canal_gold', [cam((3.6, 5.0, 1.8), (1.0, 22, 3.2), 28), cam((3.0, -1.5, 3.8), (.6, 26, 9.0), 28)], [], subject='canal', size='WS', mood='silence_drop', sfx=[['low swell', .2, -18]])
 # 16  no air down there; the fungi live above the water, where there is
-shot('look', 'section_day', [cam((-1.2, -3.6, -2.7), (-.6, 0, -2.6), 35), cam((2.2, -3.4, .3), (2.9, .35, .2), 35)], [SEC(stage=5, fungi=True)], size='MS', on=(14, 'air'), mood='micro_creepy',
+shot('look', 'section_day', [cam((-1.4, -7.0, -2.4), (-.8, 0, -2.4), 28), cam((2.0, -5.6, .4), (2.9, .35, .1), 28)], [SEC(stage=5, fungi=True)], size='MS', on=(14, 'air'), mood='micro_creepy',
      sfx=[['bubbles', .1, -16], ['low rumble', .3, -22]], fxs=[fx('rise', (3.4, .3, -1.8), .6, col=[.8, 1.0, 1.2]), fx('rise', (4.6, .3, -2.0), .5, col=[.8, 1.0, 1.2])])
 # 17  the calm hold before the turn: close on one pile, a few bacteria, very slowly
-shot('hold', 'section_day', [cam((-2.0, -1.4, -2.35), (-2.0, 0, -2.45), 50)], [SEC(stage=5, bugs=True)], size='CU', mood='silence_drop', closeup=True, fstop=4.0, sfx=[['room tone', .0, -24], ['wet lick', .5, -20]],
+shot('hold', 'section_day', [cam((-2.0, -2.6, -2.35), (-2.0, 0, -2.45), 40)], [SEC(stage=5, bugs=True)], size='CU', mood='silence_drop', closeup=True, fstop=4.0, sfx=[['room tone', .0, -24], ['wet lick', .5, -20]],
      fxs=[fx('germs', (-2.0, -.12, -2.3), .16, n=3), fx('germs2', (-1.7, -.12, -2.7), .14, n=2)])
 # 18  the water drops, air gets in, the rot runs
 ROT = [BEAT(0, water=1.0, rot=0.0), EASE(F(16, 'drops', .1), .7, water=.1), EASE(F(16, 'rot', .1), .5, rot=1.0)]
-shot('discover', 'section_dusk', [cam((.2, -10.5, -.4), (.2, 0, -1.2), 32), cam((.0, -8.6, -.6), (-.2, 0, -1.2), 32)], [SEC(*ROT, stage=5, water=1.0)], size='WS', on=(16, 'rot'), mood='micro_creepy', sfx=[['drain', .2, -14], ['creak', .75, -12]])
+shot('discover', 'section_dusk', [cam((1.0, -14.0, .2), (1.0, 0, -1.0), 28), cam((.8, -12.0, 0.0), (.8, 0, -1.0), 28)], [SEC(*ROT, stage=5, water=1.0)], size='WS', on=(16, 'rot'), mood='micro_creepy', sfx=[['drain', .2, -14], ['creak', .75, -12]])
 # 19  next time you walk across Venice: tonight, a visitor on the fondamenta
 shot('follow', 'canal_night', [cam((4.2, 2.6, 1.5), (5.6, 8.0, 1.35), 32), cam((4.3, 1.1, 1.5), (5.6, 6.6, 1.35), 32)], [], subject='tourist', size='MS', mood='silence_drop', sfx=[['footsteps on stone', .05, -16], ['water lap', .0, -20]],
      tourist=man(5.6, 8.6, act='walk', expr='happy', look=(5.6, 3.0), head3q=True, held=held('phone', 'R', 1.0), grip='fist', moves=[BEAT(0, pos=[5.6, 8.6, 0.0]), EASE(0, 1.0, 'line', pos=[5.6, 6.9, 0.0])]))
 # 20  under your feet: the first picture again, at night, down into the forest standing on its head
-shot('look', 'section_night', [cam((-1.2, -9.5, 5.2), (-1.2, 0, 3.6), 32), cam((-1.0, -8.0, -2.4), (-1.0, 0, -3.0), 32)], [SEC(stage=5, lit=.6)], size='EWS', on=(18, 'head'), mood='hook_mystery', closeup=True,
+shot('look', 'section_night', [cam((-.6, -17.0, 8.5), (-.6, 0, 6.0), 28), cam((-.4, -12.5, -2.2), (-.4, 0, -2.6), 28)], [SEC(stage=5, lit=.6)], size='EWS', on=(18, 'head'), mood='hook_mystery', closeup=True,
      sfx=[['water lap', .02, -18], ['low swell', .5, -16]], fxs=[fx('rise', (3.6, .4, -1.6), .5, col=[.8, 1.0, 1.2])])
 assert len(SHOTS) == len(AT), (len(SHOTS), len(AT))
 for a, b in zip(SHOTS, SHOTS[1:]): a['join'] = 'dissolve' if a['location'] != b['location'] else 'cut'
